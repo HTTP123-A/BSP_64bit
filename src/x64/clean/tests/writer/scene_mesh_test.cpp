@@ -91,10 +91,10 @@ void parts() {
         w.fakes.replace<2>(0xB179D0, FAKE { note(nameOf(a.self()) + say(" light %d: %d %d ", a[0], x32::m32(a[1] + 8), x32::m32(a[1] + 60))); return 0; });
         go(0xB937A0, 0, {counted("material"), fresh<u32>(4)}); return fakeLog; });
     compare("readTexture", 0xB93D30, 8, [](Run& go, Random& r) {
-        World w(r); replaceFile(w); numbers = {2, 10, 11, 12, 13}; texts = {"hull.dds"}; static int parts; parts = r.below(4); static bool known; known = r.chance(50);
+        World w(r); replaceFile(w); numbers = {2, 10, 11, 12, 13}; texts = {"hull.dds"}; static int partsLeft; partsLeft = r.below(4); static bool known; known = r.chance(50);
         w.fakes.replace<2>(0xB189F0, FAKE { note(nameOf(a.self()) + say(" texture %d ", a[0]) + nameOf(a[1]) + " "); return 0; });
-        w.fakes.replace<0>(0x715BF0, FAKE { (void)a; return parts > 0; });
-        w.fakes.replace<1>(0xBEA680, FAKE { const u32 to = a[0]; u32* p = fresh<u32>(16); x32::gp<String>(addressOf(p) + 0x10)->construct(known ? "textureaddress" : "Other"); x32::m32(to) = addressOf(p); --parts; return to; });
+        w.fakes.replace<0>(0x715BF0, FAKE { (void)a; return partsLeft > 0; });
+        w.fakes.replace<1>(0xBEA680, FAKE { const u32 to = a[0]; u32* p = fresh<u32>(16); x32::gp<String>(addressOf(p) + 0x10)->construct(known ? "textureaddress" : "Other"); x32::m32(to) = addressOf(p); --partsLeft; return to; });
         w.fakes.replace<0>(0xBE9ED0, FAKE { (void)a; note("close "); return 0; });
         go(0xB93D30, 0, {counted("material"), fresh<u32>(4)}); return say("%d ", static_cast<int>(numberAt)) + fakeLog; });
     auto sectionOf = [](Random& r) {

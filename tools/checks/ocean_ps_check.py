@@ -4,13 +4,14 @@
 #   - discard in the sea PS while the sea writes depth = late Z: sea pixels behind ships / outside the stencil are shaded for nothing.
 #     The host binds the V5_ATEST=0 variants (no discard) when the game's alpha test passes alpha 1.0; they must stay discard-free.
 # Compiles the four PS_OceanV5 variants exactly as renderer/build.py does (fxc /O3) and reads the assembly.
-#   - (hash lattice, 19/12) the noise hash of integer lattice points comes from the 513x513 table at t11 (CS_HashLattice): no PS variant may
-#     compute hash21 / wkHash in ALU except Worley's off-lattice second hash (wkHashOff, 9 per Worley, 16 Worleys = 144 in the wake PS);
-#     every PS variant must read t11. Sources: hash21( / wkHash( may only be called by the lattice fill, wkHashOff and the non-lattice fallback.
+#   - (hash lattice, 19/12; new hash 25/12) the noise hash of integer lattice points comes from the 513x513 table at t11 (CS_HashLattice): no PS
+#     variant may compute a hash in ALU: neither the integer hash hash22 / wkHash2L (its factor 1664525) nor the old frac hash (456.21), which
+#     repeats after 50 x 100 cells at integer points (the star grid in the wake). Every PS variant must read t11. wkHash( may only be called by
+#     the dither of CS_WakeFoam (not scanned), hash22( only by the lattice fill.
 #   - (wakebuf, 19/12; one path since then) the wake PS 'PS_OceanV5 wake' (/D V5_WAKE=1, alpha test) and its
 #     no-discard twin (+ V5_ATEST=0): the per-ship wake terms come from the world-space wake buffer (Texture2DArray at t16, filled by CS_WakeBuf),
 #     so these two variants fail when the asm has a `loop` (the per-ship loop came back), dynamic indexing of cb3 (cb3[r..]: per-ship data read
-#     per pixel), or no t16 (the buffer is not read). Same 144 ALU hashes allowed (the foam lace stays per pixel), t11 still required.
+#     per pixel), or no t16 (the buffer is not read). Same 144 ALU hashes allowed No ALU hash either, t11 still required..
 #   - (wakebuf v2, 19/12) CS_WakeBuf fills only the 8 x 8 tiles the PS can read this frame; the PS must take the tile mask (t17,
 #     R8_UINT, CORE bit) before it samples t16, else it reads tiles the fill skipped (stale texels of another frame / camera): a wake
 #     variant without a t17 read fails. (Runtime twin: BSPCHECK wakebuf, culled fill vs full fill + tile-mask scan at V5 init.)
@@ -35,8 +36,8 @@ if '--plant' in sys.argv:   # J1 plant: the v7 nearest-texel angle read back -> 
     r = subprocess.run([sys.executable, '-B', os.path.abspath(__file__), '--hlsl', f], capture_output=True, text=True); shutil.rmtree(tmp, ignore_errors=True)
     print(r.stdout.strip()); print('plant (nearest-texel angle Load restored): %s' % ('CAUGHT' if r.returncode else 'NOT CAUGHT')); sys.exit(0 if r.returncode else 1)
 fxc = sorted(glob.glob('C:/Program Files (x86)/Windows Kits/10/bin/*/x64/fxc.exe'))[-1]
-VARIANTS = (('PS_OceanV5', [], True, 0), ('PS_OceanV5 wake', ['/D', 'V5_WAKE=1'], True, 144),
-            ('PS_OceanV5 no-discard', ['/D', 'V5_ATEST=0'], False, 0), ('PS_OceanV5 wake no-discard', ['/D', 'V5_WAKE=1', '/D', 'V5_ATEST=0'], False, 144))   # last: ALU hashes allowed (Worley off-lattice)
+VARIANTS = (('PS_OceanV5', [], True, 0), ('PS_OceanV5 wake', ['/D', 'V5_WAKE=1'], True, 0),
+            ('PS_OceanV5 no-discard', ['/D', 'V5_ATEST=0'], False, 0), ('PS_OceanV5 wake no-discard', ['/D', 'V5_WAKE=1', '/D', 'V5_ATEST=0'], False, 0))   # last: ALU hashes allowed
 bad = []
 with tempfile.TemporaryDirectory() as d:
     for name, defs, want, aluMax in VARIANTS:
@@ -48,8 +49,8 @@ with tempfile.TemporaryDirectory() as d:
         if 'SV_SampleIndex' in t or 'linear sample' in t or 'constant sample' in t: bad.append('%s: shades per MSAA sample (SV_SampleIndex / sample interpolation)' % name)
         has = any(l.strip().startswith(('discard', 'discard_')) for l in t.splitlines())
         if has != want: bad.append('%s: discard %s, expected %s' % (name, 'present' if has else 'absent', 'present' if want else 'absent (early Z)'))
-        alu = len(re.findall(r'456\.2', t))   # the hash's literal 456.21: one per ALU hash
-        if alu > aluMax: bad.append('%s: %d ALU noise hashes (allowed %d: Worley off-lattice only) - a lattice hash went back to ALU' % (name, alu, aluMax))
+        alu = len(re.findall(r'456\.2|1664525', t))   # the literals of the old and the new hash
+        if alu > aluMax: bad.append('%s: %d ALU noise hashes (allowed %d) - a lattice hash went back to ALU' % (name, alu, aluMax))
         if 't11' not in t: bad.append('%s: does not read the hash lattice (t11)' % name)
         if 'V5_WAKE=1' in defs:   # one path (19/12): every wake variant reads the buffer   # wakebuf: no per-ship work per pixel
             loops = len(re.findall(r'^\s*loop\b', t, re.M)); dyn = re.findall(r'cb3\[r\d[^\]]*\]', t)
@@ -65,7 +66,7 @@ for f in (HL, os.path.join(os.path.dirname(HL), 'wake_s2.hlsli'), os.path.join(o
     for n, line in enumerate(open(f, encoding='utf-8', errors='replace').read().splitlines(), 1):
         code = line.split('//')[0]
         if re.search(r'\b(tWakeFoam|tWakeBuf)\.Load\s*\(', code): bad.append('%s line %d reads a wake texture with Load (nearest texel; J1: angles are Gathered + wkAxisBlend): %s' % (os.path.basename(f), n, code.strip()[:120]))
-        if re.search(r'\b(hash21|wkHash)\s*\(', code) and not re.search(r'^\s*float (hash21|wkHash|wkHashL|wkHashOff)\(|hash21\(float2\(id\.xy\)', code):
-            bad.append('%s line %d calls the ALU hash outside the lattice fill / wkHashOff: %s' % (os.path.basename(f), n, code.strip()[:120]))
+        if re.search(r'\b(hash21|hash22|wkHash)\s*\(', code) and not re.search(r'^\s*float2? (hash22|wkHash)\(|hash22\(int2\(id\.xy\)', code):
+            bad.append('%s line %d calls the ALU hash outside the lattice fill: %s' % (os.path.basename(f), n, code.strip()[:120]))
 print('\n'.join(bad) if bad else 'ocean_ps_check: ok (%d variants: per pixel; discard only where the alpha test needs it; the 2 wake variants: no per-ship loop, no dynamic cb3, read t16 + the tile mask t17; no nearest-texel angle read of t14 / t16)' % len(VARIANTS))
 sys.exit(1 if bad else 0)

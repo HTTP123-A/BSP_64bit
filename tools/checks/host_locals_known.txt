@@ -24,6 +24,13 @@ ai/captain_moves.cpp|Target nothing|SAFE|value read or filled by the callee duri
 ai/captain_moves.cpp|Vec3 next|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 ai/director.h|Target target|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 ai/formation_members_on_station.cpp|Vec3 across|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
+ai/free_bearing.cpp|Point seen|SAFE|the first hit and the walk along an outline only write it during the call; the exe also holds it in its frame; twin test shipai
+ai/free_bearing.cpp|ZoneQuery box|SAFE|refreshZones only reads it during the call; the exe also holds it in its frame; twin test shipai
+ai/gunnery_rules.cpp|Vec3 gap|SAFE|42B2F0 (length) only reads it; the exe passes its own frame place, too; twin test gunnery
+ai/gunnery_step.cpp|TreePlace<TargetEntry> behind|SAFE|the tree's erase only writes the next place into it; the exe passes its own frame place, too; twin test gunnery
+ai/gunnery_step.cpp|Vec3 gap|SAFE|42B2F0 (length) only reads it; the exe passes its own frame place, too; twin test gunnery
+ai/hull_geometry.cpp|Vec3 fromMiddle|SAFE|the matrix function only reads it during the call; the exe also holds it in its frame; twin test shipai
+ai/hull_geometry.cpp|Vec3 place|SAFE|the matrix function only fills it during the call; the exe also holds it in its frame; twin test shipai
 ai/path_nodes.cpp|Point room|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 ai/ship_avoidance.cpp|Ref<PlaneClassView> planeClass|SAFE|a 32-bit pointer cell used as key or out slot of a container or call; the callee reads or fills it during the call (or the scan took a same-named parameter)
 ai/ship_avoidance.cpp|Ref<PlaneView> plane|SAFE|a 32-bit pointer cell used as key or out slot of a container or call; the callee reads or fills it during the call (or the scan took a same-named parameter)
@@ -59,6 +66,26 @@ effects/particle_states.cpp|Matrix turned|SAFE|value read or filled by the calle
 effects/particle_states.cpp|OwnedString name|SAFE|text read or copied by the callee during the call; OwnedString frees its own block, the callee does not keep the address
 effects/particle_tracers.cpp|OwnedString name|SAFE|text read or copied by the callee during the call; OwnedString frees its own block, the callee does not keep the address
 effects/water_drops.cpp|OwnedString name|SAFE|text read or copied by the callee during the call; OwnedString frees its own block, the callee does not keep the address
+files/disk_folder.cpp|PairPlace next|SAFE|the erase function of the tree writes the place behind the erased name into it and returns; the exe holds it in its frame, too
+files/disk_folder.cpp|String path|SAFE|the folder's own "name inside" fills it during the call and keeps nothing; the exe holds it in its frame, too
+files/downloads.cpp|String dot|SAFE|the unmount function makes its own cleaned copies of both names and keeps no address; the exe holds it in its frame, too
+files/downloads.cpp|String name|SAFE|only the name handed on to the unmount function, which makes its own cleaned copy
+files/downloads.cpp|String title|SAFE|the function that makes a text of wide letters fills it and returns; the exe holds it in its frame, too
+files/file_questions.cpp|Array<String> found|SAFE|the list function of the place appends names to it during the call and keeps no address; the exe holds it in its frame, too
+files/file_questions.cpp|FileDate date|SAFE|the place fills it during the call and returns it; the exe holds it in its frame, too
+files/file_store.cpp|Found<T> next|SAFE|the erase function of the tree writes the place behind the erased file into it and returns; the exe holds it in its frame, too
+files/file_store.cpp|StreamRef file|SAFE|the hit is the file of the store in a loop of the same name; its name is copied by the list
+files/file_store.cpp|String name|SAFE|the functions of the store read or fill it during the call; the store copies the name; the exe holds it in its frame, too
+files/file_system.cpp|NamePair clean|SAFE|its two names are cleaned in place during the call; the list copies the pair; the exe holds it in its frame, too
+files/file_system.cpp|OwnedString copy|SAFE|the open function reads the name during the call and keeps no address; the exe holds it in its frame, too
+files/path_names.cpp|Array<String> parts|SAFE|the split function appends the parts to it during the call and returns; the exe holds it in its frame, too
+files/scene_paths.cpp|Vec3 local|SAFE|the search for the nearest point reads it during the call; the exe holds it in its frame, too
+files/scene_paths.cpp|Vec3 room|SAFE|the source writes the point into it during the call and returns it; the exe holds it in its frame, too
+files/search_names.cpp|PairPlace there|SAFE|filled during the call, nothing keeps it; the exe holds it in its frame, too
+files/search_names.cpp|String folder|SAFE|the function that tries a name joins its own copies and keeps no address; the exe holds it in its frame, too
+files/search_names.cpp|TextBuilder line|SAFE|three strings without links; the game constructs it, appends copies and ends it, all in this function; the exe holds it in its frame, too
+files/structured_file.cpp|String name|SAFE|the reader fills it during the call; the part copies it; the exe holds it in its frame, too
+files/structured_file.cpp|String text|SAFE|the part fills it during the call; the library string copies its letters; the exe holds it in its frame, too
 fx/water_rounds.cpp|Counted<CountedObject> kind|SAFE|out slot of a call that returns a counted reference; the C++ moves the count explicitly (set / set(nullptr)), nothing keeps the slot address
 fx/water_rounds.cpp|Vec3 cut|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 fx/water_rounds.cpp|Vec3 place|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
@@ -85,6 +112,10 @@ menu/hud_unit_order_icon.cpp|BarFill health|SAFE|value read or filled by the cal
 menu/hud_unit_order_icon.cpp|BarFill nothing|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 menu/hud_unit_order_icon.cpp|BarFill rest|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 menu/mission_tree_screen_load_tables.cpp|Frame frame|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
+menu/objective_pages.h|OwnedString source|SAFE|text read or copied by the callee during the call (setTextSource); OwnedString frees its own block, the callee does not keep the address
+menu/objective_pages.h|OwnedString wanted|SAFE|text read by the callee during the call (findChild compares names); OwnedString frees its own block, the callee does not keep the address
+menu/objective_pages.h|Vec2 size|SAFE|the size is copied by the callee (slot 22, as in widgets/scroller.cpp)
+menu/objective_pages.h|Vec3 place|SAFE|the place is copied by the callee (GuiWidget_SetResolvedPosition reads the three numbers)
 menu/screens/screen_base.cpp|WidgetList pages|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 menu/system/story.cpp|OwnedString function|SAFE|text read or copied by the callee during the call; OwnedString frees its own block, the callee does not keep the address
 menu/widgets/drawn_shape.h|OwnedString key|SAFE|text read or copied by the callee during the call; OwnedString frees its own block, the callee does not keep the address
@@ -191,6 +222,9 @@ planes/plane_steps.cpp|Vec3 local|SAFE|value read or filled by the callee during
 planes/plane_steps.cpp|Vec3 place|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 planes/plane_steps.cpp|Vec3 spin|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 planes/plane_steps.cpp|Vec3 spot|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
+planes/plane_trails.cpp|HeldLine line|SAFE|866E60 (part of an effect) writes the counted part into it during the call, ~HeldLine gives the count back; the exe passes its own frame place, too; twin test gunnery
+planes/plane_trails.cpp|Matrix at|SAFE|868420 (start an effect) copies it into the effect; the exe passes its own frame place, too; twin test gunnery
+planes/plane_trails.cpp|Matrix world|SAFE|not a local: the matrix inside the plane, 4142E0 only reads it
 planes/planes_types.h|Vec3 room|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 planes/squadron_world.cpp|LuaValue made|SAFE|text read or copied by the callee during the call; OwnedString frees its own block, the callee does not keep the address
 planes/squadron_world.cpp|Message m|SAFE|message sent synchronously (copied or serialised in the call); the exe also builds it in its frame
@@ -212,6 +246,7 @@ render/renderer_surface_save_capture_opaque_render_targ.cpp|Object_3 local|SAFE|
 render/scene_render.cpp|Matrix fromScreen|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 render/scene_render.cpp|Pair shape|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 render/scene_render.cpp|Pair size|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
+runtime_library/heap.cpp|BadAllocation thrown|SAFE|std::bad_alloc given to _CxxThrowException (BF6885): the catch block and the destruction of the object run below RaiseException, on top of this frame; only the landing after them (Resume) removes it
 scene/animation.cpp|Ref<AnimationGroup> place|SAFE|a 32-bit pointer cell used as key or out slot of a container or call; the callee reads or fills it during the call (or the scan took a same-named parameter)
 scene/foliage.cpp|OwnedString name|SAFE|text read or copied by the callee during the call; OwnedString frees its own block, the callee does not keep the address
 scene/landscape_init_attach_terrain.cpp|Box box|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
@@ -233,6 +268,8 @@ scene/resource_manager.cpp|Ref<NameTree> tree|SAFE|a 32-bit pointer cell used as
 scene/resource_manager.cpp|String name|SAFE|text read or copied by the callee during the call, no destructor run by the game on it
 scene/resources.cpp|Box box|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 scene/resources.cpp|Vec3 point|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
+scene/scene_walk.cpp|OwnedString between|SAFE|the joining of texts only reads it; the exe passes its own frame place, too; twin test named_battle
+scene/scene_walk.cpp|OwnedString name|SAFE|filled by the joining of texts, read by the maker of the model during the call, freed by us; the exe passes its own frame place, too; twin test named_battle
 scene/terrain_heights.cpp|Limits limits|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 scene/terrain_heights.cpp|Sample s|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 scene/texture_animation.cpp|OwnedString path|SAFE|text read or copied by the callee during the call; OwnedString frees its own block, the callee does not keep the address
@@ -253,8 +290,11 @@ shared/library_trees.h|TreeSpot spot|SAFE|value read or filled by the callee dur
 shared/memory.cpp|Lock lock|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 shared/name_map_contains.cpp|MapIterator place|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 shared/save_reader_watched.cpp|Ref<void> object|SAFE|a 32-bit pointer cell used as key or out slot of a container or call; the callee reads or fills it during the call (or the scan took a same-named parameter)
+ships/bow_and_stern_waves.cpp|Vec3 out|SAFE|439820 (point times matrix) only fills it; the exe passes its own frame place, too; twin test shapes
+ships/bow_and_stern_waves.cpp|Vec3 place|SAFE|4842C0 (place of an effect) copies its three numbers; the exe passes its own frame place, too; twin test shapes
 ships/command_building_repair.cpp|OwnedString key|SAFE|text read or copied by the callee during the call; OwnedString frees its own block, the callee does not keep the address
 ships/landing_troop_group_tick.cpp|Vec3 room|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
+text/string_functions.cpp|OwnedString part|SAFE|469840 makes the part in this place (its own string first, then a copy) and gives the same address back; it does not keep it
 units/failures.cpp|Message message|SAFE|message sent synchronously (copied or serialised in the call); the exe also builds it in its frame
 units/mission_things.cpp|Counted<Effect> made|SAFE|out slot of a call that returns a counted reference; the C++ moves the count explicitly (set / set(nullptr)), nothing keeps the slot address
 units/mission_things.cpp|Counted<EffectClass> found|SAFE|out slot of a call that returns a counted reference; the C++ moves the count explicitly (set / set(nullptr)), nothing keeps the slot address
@@ -309,6 +349,102 @@ effects/clouds.cpp|Vec3 eye|SAFE|struct taken by value; lookAt B63F10 only compu
 effects/clouds.cpp|Vec3 middle|SAFE|struct taken by value; lookAt B63F10 only computes with it during the call (S3b)
 effects/lightning.cpp|Vec3 at|SAFE|second name of one declaration (seen since 20.12); a node copies the place it is given
 menu/hud/marker_drawing.cpp|Vec2 size|SAFE|struct taken by value (seen since 20.12, the scan learned parameters); widget slot 22 sets a size, as setScale
+menu/localization_resolve_key.cpp|WideString wide|SAFE|read (locleft 24.12): 4C5E60, 4C53E0, A9FAD0 fill it, 5CF090 copies its text, 436430 gives its text block back; none keeps or links the address
 menu/menu.h|Vec2 scale|SAFE|struct taken by value (seen since 20.12, the scan learned parameters); widget slot 18 sets a scale, as setSize
 planes/plane_control.cpp|Vec3 way|SAFE|struct taken by value (seen since 20.12, the scan learned parameters); holdDirection 7D83D0 copies it (flight_model.cpp)
 scene/texture_atlas.cpp|Text file|SAFE|the scan took a same-named parameter: the argument is an element of the list, read by addFile
+ai/tactics.cpp|Vec3 v|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
+fx/fire_fx.cpp|Counted<CountedObject> kind|SAFE|out slot of a call that returns a counted reference; the C++ moves the count explicitly (set / set(nullptr)), nothing keeps the slot address
+fx/fire_fx.cpp|Vec3 where|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
+fx/flak_splash.cpp|Counted<CountedObject> kind|SAFE|out slot of a call that returns a counted reference; the C++ moves the count explicitly (set / set(nullptr)), nothing keeps the slot address
+fx/flak_splash.cpp|Vec3 where|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
+fx/night_light.cpp|Counted<CountedObject> kind|SAFE|out slot of a call that returns a counted reference; the C++ moves the count explicitly (set / set(nullptr)), nothing keeps the slot address
+fx/night_light.cpp|Vec3 way|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
+fx/night_light.cpp|Vec3 where|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
+menu/airgroup_panel.cpp|OwnedString text|SAFE|text read or copied by the callee during the call; OwnedString frees its own block, the callee does not keep the address
+menu/airgroup_panel.cpp|Vec2 size|SAFE|widget slot 22 sets a size: widget_basics.cpp setSize copies the two numbers and keeps no address
+menu/loadout_line.cpp|OwnedString text|SAFE|text read or copied by the callee during the call; OwnedString frees its own block, the callee does not keep the address
+menu/options/options_root.cpp|String string|SAFE|NativeString_Concat / ConcatInt read and fill the strings during the call; the C++ destroys string3 / string4 and returns the block of string2 itself
+menu/options/options_root.cpp|String string2|SAFE|NativeString_Concat / ConcatInt read and fill the strings during the call; the C++ destroys string3 / string4 and returns the block of string2 itself
+menu/options/options_root.cpp|String string3|SAFE|NativeString_Concat / ConcatInt read and fill the strings during the call; the C++ destroys string3 / string4 and returns the block of string2 itself
+menu/options/options_root.cpp|String string4|SAFE|NativeString_Concat / ConcatInt read and fill the strings during the call; the C++ destroys string3 / string4 and returns the block of string2 itself
+menu/options/video_page.cpp|String string|SAFE|54A0C0 SetHelpLine copies the text into its help widgets during the call and keeps no address
+menu/order_of_battle.cpp|OwnedString text|SAFE|text read or copied by the callee during the call; OwnedString frees its own block, the callee does not keep the address
+menu/order_of_battle.cpp|OwnedString fixed|SAFE|54A0C0 SetHelpLine copies the text into its two help widgets during the call and keeps no address
+menu/order_of_battle.cpp|OwnedString change|SAFE|54A0C0 SetHelpLine copies the text into its two help widgets during the call and keeps no address
+net/local_session.cpp|BitWriter writer|SAFE|message Write serialises into the writer during the call; the reader then copies the bytes into a new message (SessionMessage_CreateFromBitStream), nothing keeps the writer address
+planes/airgroup.cpp|Stock stock|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
+weapons/missiles/missile_flight.cpp|GameVec3 point|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
+weapons/racks/launch.cpp|CountedClass kept|SAFE|out slot of a call that returns a counted reference; the C++ moves the count explicitly (set / set(nullptr)), nothing keeps the slot address
+weapons/racks/launch.cpp|LuaValue globals|SAFE|Lua value filled or read by the callee during the call (globals / byName / byIndex / text); the C++ owns and drops it, the callee does not keep the address
+weapons/racks/launch.cpp|LuaValue kind|SAFE|Lua value filled or read by the callee during the call (globals / byName / byIndex / text); the C++ owns and drops it, the callee does not keep the address
+weapons/racks/launch.cpp|LuaValue v|SAFE|Lua value filled or read by the callee during the call (globals / byName / byIndex / text); the C++ owns and drops it, the callee does not keep the address
+effects/foam_trail.cpp|CurvePoints points|SAFE|no local: a reference to a field of the game object (the scan took a same-named member or parameter)
+effects/foam_trail.cpp|Matrix world|SAFE|value read or filled by the callee during the call; the exe holds it in its frame, too (retired machine-written body); arguments compared by tests/effects_twin
+effects/foam_trail.cpp|Text name|SAFE|text read or copied by the callee during the call; the C++ returns its block as the exe does; arguments compared by tests/effects_twin
+effects/foam_trail.cpp|Vec3 movement|SAFE|value read or filled by the callee during the call; the exe holds it in its frame, too (retired machine-written body); arguments compared by tests/effects_twin
+effects/fog_and_lens_setters.cpp|DecalArray decals|SAFE|no local: a reference to a field of the game object (the scan took a same-named member or parameter)
+effects/material_construct.cpp|String file|SAFE|text read or copied by the callee during the call; the C++ returns its block as the exe does; arguments compared by tests/effects_twin
+effects/material_construct.cpp|String fromScript|SAFE|out text made by the callee during the call; the C++ returns its block as the exe does; arguments compared by tests/effects_twin
+effects/material_effect_draw.cpp|String name|SAFE|no local: a reference to a text of the game (the scan took a same-named parameter); only read
+effects/particle_model_construct.cpp|ParameterName name|SAFE|text read or copied by the callee during the call; the C++ returns its block as the exe does; arguments compared by tests/effects_twin
+effects/post_effect_passes.cpp|Vec2 size|SAFE|value read or filled by the callee during the call; the exe holds it in its frame, too (retired machine-written body); arguments compared by tests/effects_twin
+effects/sinking_spray.cpp|Vec3 low|SAFE|value read or filled by the callee during the call; the exe holds it in its frame, too (retired machine-written body); arguments compared by tests/effects_twin
+effects/small_effect_steps.cpp|String name|SAFE|text read or copied by the callee during the call; the C++ returns its block as the exe does; arguments compared by tests/effects_twin
+effects/unit_damage_smoke.cpp|Place model|SAFE|struct taken by value; std::vector insert copies it into the new places during the call (the exe passes its own argument the same way); compared by tests/effects_twin
+sound/sound_channels.cpp|Vec3 position|SAFE|value read or filled by the callee during the call; the exe holds it in its frame, too (retired machine-written body); arguments compared by tests/effects_twin
+sound/sound_channels.cpp|Vec3 velocity|SAFE|value read or filled by the callee during the call; the exe holds it in its frame, too (retired machine-written body); arguments compared by tests/effects_twin
+sound/sound_resource_cache.cpp|Aliases aliases|SAFE|no local: a reference to a field of the game object (the scan took a same-named member or parameter)
+sound/sound_resource_cache.cpp|String name|SAFE|text read or copied by the callee during the call; the C++ returns its block as the exe does; arguments compared by tests/effects_twin
+sound/sound_resource_cache.cpp|String normalized|SAFE|out text made by the callee during the call; the C++ returns its block as the exe does; arguments compared by tests/effects_twin
+sound/sound_system_step.cpp|Listener listener|SAFE|no local: a reference to a field of the game object (the scan took a same-named member or parameter)
+sound/sound_system_step.cpp|Time difference|SAFE|value read or filled by the callee during the call; the exe holds it in its frame, too (retired machine-written body); arguments compared by tests/effects_twin
+sound/sound_system_step.cpp|Vec3 ahead|SAFE|FMOD setListener copies the vector during the call; the exe holds it in its frame, too; arguments compared by tests/effects_twin
+sound/sound_system_step.cpp|Vec3 position|SAFE|FMOD setListener copies the vector during the call; the exe holds it in its frame, too; arguments compared by tests/effects_twin
+sound/sound_system_step.cpp|Vec3 speed|SAFE|FMOD setListener copies the vector during the call; the exe holds it in its frame, too; arguments compared by tests/effects_twin
+sound/sound_system_step.cpp|Vec3 up|SAFE|FMOD setListener copies the vector during the call; the exe holds it in its frame, too; arguments compared by tests/effects_twin
+weapons/missiles/missile_look.cpp|Vec3 point|SAFE|read by planes::groundHeight during the call (as weapons/sight/sight.cpp and missile_flight.cpp ask it)
+weapons/sight/sight.cpp|Vec3 point|SAFE|read by planes::groundHeight during the call (as ai/captain_landing.cpp and planes/air_traffic.cpp ask it)
+menu/hud/counter_panel.cpp|String label|SAFE|setTextSource (ABAED0) compares and copies the text during the call and keeps no address
+menu/hud/counter_panel.cpp|String text|SAFE|findChild (AA7E00) compares names during the call; the exe holds the string in its frame, too; compared by tests/menu_twin
+menu/hud/counter_panel.cpp|Vec2 size|SAFE|setSize (function 22 of a widget) copies the two numbers during the call; compared by tests/menu_twin
+menu/hud/counter_panel.cpp|WatchedUnit entry|SAFE|watch (694A60) links the entry to the unit, watchEnds (6952A0) and the end (695870) take it out again before the function returns, as the exe does with its frame object; compared by tests/menu_twin
+menu/hud/counters.cpp|String copy|SAFE|its length and characters are handed over by value: the layout destroys the text, the local is not used again
+menu/film/film.cpp|Locked locked|SAFE|the lock of a surface writes row length and pixels during the call; the exe has it in its frame, too; compared by tests/menu_twin
+menu/film/film.cpp|OwnedString path|SAFE|the file search (BDD600) may put another name into it during the call and keeps no address; compared by tests/menu_twin
+menu/film/film_player.cpp|OwnedString name|SAFE|loadPage and findChild compare names during the call; the exe holds the strings in its frame, too; compared by tests/menu_twin
+menu/film/film_player.cpp|OwnedString folder|SAFE|the joining of two strings (4261A0) reads it during the call; compared by tests/menu_twin
+menu/film/film_player.cpp|OwnedString file|SAFE|the joining of two strings (4261A0) writes it during the call, the order copies it; compared by tests/menu_twin
+menu/film/scene_actions.cpp|OrderTarget order|SAFE|the order (77D600) copies the target during the call; the exe has it in its frame, too; compared by tests/menu_twin
+menu/film/scene_actions.cpp|OwnedString effect|SAFE|the unit looks the name up during the call; the exe frees its string right after it, too; compared by tests/menu_twin
+menu/film/scene_actions.cpp|OwnedString noText|SAFE|the fade (5B9BA0) copies the text; the exe frees its string right after the call, too; compared by tests/menu_twin
+menu/film/scene_actions.cpp|Ref<void> kind|SAFE|effectByName writes it during the call; compared by tests/menu_twin
+menu/film/scene_actions.cpp|Counted<CountedObject> made|SAFE|startOnNode writes it during the call; compared by tests/menu_twin
+menu/film/scene_tracks.cpp|Vec3 room|SAFE|the path (4581E0) writes the place during the call; compared by tests/menu_twin
+menu/film/scene_tracks.cpp|OwnedString noText|SAFE|the fades (5B9BA0, 5B9760) copy the text; the exe frees its string right after the call, too; compared by tests/menu_twin
+menu/screens/battle_screens.cpp|OwnedString hint|SAFE|text read or copied by the callee during the call; OwnedString frees its own block, the callee does not keep the address
+menu/screens/battle_screens.cpp|Vec2 size|SAFE|value read by the callee during the call (the widget copies it); the exe also holds it in its frame
+menu/screens/screen_parts.h|OwnedString name|SAFE|text read or copied by the callee during the call; OwnedString frees its own block, the callee does not keep the address
+menu/screens/film_screens.cpp|BarsMessage message|SAFE|the session writes the message out during the call (also in the exe's frame)
+menu/screens/film_screens.cpp|Vector<s32> screens|SAFE|numbers read by the callee during the call; its block is given back here
+menu/screens/loading_screens.cpp|ClockTime room|SAFE|filled by the clock and read during the call (also in the exe's frame)
+menu/widgets/scroller.cpp|Vec2 size|SAFE|value read by the callee during the call (the widget copies it); the exe also holds it in its frame
+menu/widgets/list_rows.cpp|Vec2 size|SAFE|value read by the callee during the call (the widget copies it); the exe also holds it in its frame
+menu/widgets/list_rows.cpp|OwnedString name|SAFE|the reader assigns its text during the call and keeps no address
+menu/widgets/widget_manager.cpp|OwnedString source|SAFE|text read or copied by the callee during the call; OwnedString frees its own block, the callee does not keep the address
+menu/widgets/widget_manager.cpp|Ref<OrderedPage> added|SAFE|value copied by the callee (insert of the library) during the call
+menu/widgets/widget_tree.cpp|OwnedString name|SAFE|text read or filled by the callee during the call; the callee does not keep the address
+menu/hud/mission_texts.cpp|MissionInfoMessage message|SAFE|the session (770B50, 783C80) writes the message out as bits during the call; the exe holds it in its frame, too; compared by tests/menu_twin
+menu/widgets/film_widget.cpp|ExtraTitle sample|SAFE|the insert of the library (AAFB20) copies the record first and keeps no address; the exe holds it on its stack, too; compared by tests/menu_twin
+settings/awards.cpp|NamedRecord entry|SAFE|the insert of the library's map copies the entry into its new node during the call (50E1C0 -> 50DD50); the entry is ended here afterwards, as in the exe
+settings/awards.cpp|TreePlace<NamedCounter> place|SAFE|two words written by the callee during the call (4C8B80); it keeps no address
+weapons/bomb_sight.cpp|OwnedString text|SAFE|text read by the callee during the call (findChild), as in menu/hud_readouts.cpp
+weapons/bomb_sight.cpp|OwnedString shown|SAFE|text copied by the callee during the call (setTextSource), as in menu/hud_readouts.cpp
+menu/aids/aa_aids.cpp|Meeting m|SAFE|not passed to the game: the scan took the member m.distance (filled by LeadTarget during the call, as in weapons/gun.h)
+menu/aids/aa_aids.cpp|Ref<FogMarker> marker|SAFE|read by the vector's append during the call (it copies the reference and counts it), as in the exe's own 640A20
+menu/aids/aa_aids.cpp|Settings v|SAFE|not passed to the game: the scan took the same-named Vec3 v of velocityOf (filled during the call)
+menu/aids/aa_aids.cpp|V point|SAFE|not passed to the game: the scan took the same-named Vec3 point of meet (filled by LeadTarget during the call)
+menu/aids/aa_aids.cpp|Vec3 p|SAFE|read by Camera_ProjectWorldToScreen during the call, as in weapons/missiles/aam_lock.cpp
+weapons/bomb_sight.cpp|Vec3 world|SAFE|read by Camera_ProjectWorldToScreen during the call, as in weapons/missiles/aam_lock.cpp
+menu/loadout_line.cpp|Vec2 ground|SAFE|widget slot 22 sets a size: it copies the two numbers during the call, as widget_update.cpp Vec2 size
+effects/lightning.cpp|Ref<StormCamera> camera|SAFE|strike() takes a reference to the camera of the game (GameOfStorm::camera), an object of the guest; no local of ours is behind the address

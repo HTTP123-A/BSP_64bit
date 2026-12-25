@@ -11,6 +11,7 @@
 #include <cstring>
 #include <map>
 #include <string>
+#include "../shared/player_text.h"
 
 namespace airgroup {
 // plants of the offline test (tests/airgroup): the test defines AIRGROUP_PLANTS and planted(); the game build has none
@@ -24,7 +25,7 @@ bool planted(const char* name);
 enum Role : int { kFighter = 0, kBomber = 1, kTorpedo = 2, kRoles = 3, kOther = 3 };     // kBomber: dive and level bombers
 enum Kind : int { kGunsW = 0, kTorpedoW, kBombW, kDepthW, kRocketW, kMissileW };
 enum Want : int { kKeep = 0, kGuns, kHeavyBomb, kLightBomb, kTorpedoWant, kDepthWant, kRocketWant };
-constexpr int kMostPerSquadron = 7;                                         // the game's limit (squadron.cpp kMostPlanes)
+constexpr int kMostPerSquadron = 5;                                         // the game's limit (squadron_record.h kMostInFormation)
 constexpr int kPresets = 3;
 
 // ---- the data rows
@@ -133,7 +134,7 @@ inline int pickLoadout(int cls, int want) {
     return -1;
 }
 
-// ---- planes per squadron: at least 1, at most the game's 7 and the planes the base may have outside at once
+// ---- planes per squadron: at least 1, at most the game's 5 and the planes the base may have outside at once
 inline int clampSquad(int want, int mostInAir) {
     const int most = std::min(kMostPerSquadron, std::max(1, mostInAir));
     if (AIRGROUP_PLANTED("squad")) return std::max(1, want);
@@ -170,6 +171,55 @@ inline void largestRemainder(const double* want, int n, int total, int* out) {
         for (int i = 1; i < n; ++i) if (rest[i] > rest[k]) k = i;
         ++out[k]; rest[k] = -1.0; ++given;
     }
+}
+// ---- which squadrons stand on the slots. The base flies at most `room` planes more (MaxInAirPlanes less what its slots hold already). The
+// game's own FillSlot (6C0F00) never goes over that number, but it gets the planes for a new squadron by TAKING them from the slots filled
+// before: four squadrons of 5 on a deck of 12 became 5, 2, 0, 5 ("D3A Val x0 ready", 25.12). So the squadrons are worked out first and only
+// what fits is ordered: every role of the shares gets its first squadron before any role gets its second one, and a squadron is
+//   - as the preset says (squad > 0): whole or not at all, the slot stays empty and its planes stay in the hangar;
+//   - the mission's own size (squad = 0): at least missionSquad planes, then what room is left goes round, up to the mission's SquadLimit.
+// limit: planes per squadron of each stock row; out: fighters first, as the slots lie on the ring. Answers the number of squadrons.
+struct SlotPlan { int item = -1; int planes = 0; };
+constexpr int kMissionSquad = 3;                                              // what the missions put on a slot; for a carrier that starts with empty slots
+inline int planSlots(const StockIn* in, const int* left, int n, const int* limit, const Preset& p, int missionSquad, int slots, int room, SlotPlan* out) {
+    n = std::min(n, 64);
+    slots = std::min(slots, 32);
+    int rest[64] = {}, ofRole[kRoles] = {}, present = 0;
+    for (int i = 0; i < n; ++i) { rest[i] = std::max(0, left[i]); if (in[i].role < kRoles) ofRole[in[i].role] += rest[i]; }
+    double weight[kRoles];
+    for (int r = 0; r < kRoles; ++r) { weight[r] = ofRole[r] > 0 ? std::max(1, p.share[r]) : 0; present += ofRole[r] > 0; }
+    if (slots <= 0 || present == 0) return 0;
+    const int least = slots >= present ? 1 : 0;
+    int perRole[kRoles] = {};
+    largestRemainder(weight, kRoles, slots - least * present, perRole);
+    for (int r = 0; r < kRoles; ++r) if (ofRole[r] > 0) perRole[r] += least;
+    if (AIRGROUP_PLANTED("overfill")) room = 1000;                             // as before 25.12: every slot ordered, the deck's limit not looked at
+    struct Squadron { SlotPlan plan; int role, most; } got[32];
+    int count = 0;
+    for (int turn = 0; turn < slots; ++turn)
+        for (int r = 0; r < kRoles; ++r) {
+            if (turn >= perRole[r] || count >= slots) continue;
+            const int i = pickSlotClass(in, rest, n, r, true);
+            if (i < 0) continue;
+            const int most = std::min(limit[i], rest[i]);
+            const int size = p.squad[r] > 0 ? most : std::min(most, std::max(1, missionSquad));
+            if (size <= 0 || size > room) continue;
+            got[count++] = {{i, size}, r, p.squad[r] > 0 ? size : most};
+            rest[i] -= size;
+            room -= size;
+        }
+    for (bool grew = true; grew && room > 0;) {
+        grew = false;
+        for (int k = 0; k < count && room > 0; ++k) {
+            Squadron& s = got[k];
+            if (s.plan.planes >= s.most || rest[s.plan.item] <= 0) continue;
+            ++s.plan.planes; --rest[s.plan.item]; --room;
+            grew = true;
+        }
+    }
+    int written = 0;
+    for (int r = 0; r < kRoles; ++r) for (int k = 0; k < count; ++k) if (got[k].role == r) out[written++] = got[k].plan;
+    return written;
 }
 inline void compose(const StockIn* in, int n, const int share[kRoles], const int squad[kRoles], int* out) {
     int have[kRoles] = {}, total = 0, present = 0;
@@ -309,7 +359,7 @@ inline bool readTriple(const char*& s, int v[3]) {
 }
 inline void parse(Profile& p, const std::string& text) {
     int cls = -1;
-    size_t at = 0;
+    size_t at = text.compare(0, 3, "\xEF\xBB\xBF") ? 0 : 3;                    // a file saved by an editor of Windows may begin with a mark
     while (at < text.size()) {
         size_t end = text.find('\n', at);
         if (end == std::string::npos) end = text.size();
@@ -339,12 +389,23 @@ inline void parse(Profile& p, const std::string& text) {
 }
 
 // ---- the panel (gui_support_full.lua airgroup_Text): one line per squadron slot
+// Every line is one line in every language: a line wider than the panel is drawn smaller (25.12: the Vietnamese title of preset 2 broke in two and
+// lay over the line below). tools/airgroup/panel_width.py measures every line the panel can show with the fonts and texts of the game: the widest
+// still fits at kLeastTextScale. Steps of 0.02, so that a running clock does not make the letters swim.
+constexpr float kLeastTextScale = 0.70f;
+inline float textScale(float widest, float room) {
+    if (!(widest > room) || AIRGROUP_PLANTED("noscale")) return 1.0f;
+    return std::max(kLeastTextScale, std::floor(room / widest * 50.0f) / 50.0f);
+}
 inline int clock(char* out, size_t size, float seconds) {
     const int s = static_cast<int>(std::ceil(std::max(0.0f, seconds)));
     return std::snprintf(out, size, "%d:%02d", s / 60, s % 60);
 }
-inline int slotLine(char* out, size_t size, int number, const char* planeName, int planes, const char* loadoutName, const char* state) {
-    return std::snprintf(out, size, "%d  %-16.16s x%d  %-26.26s %s", number, planeName, planes, loadoutName, state);
+// rearm: the time left ("2:10"), "" = the state is shown. A text for the lookup (player_text.h): every language puts the parts in its own order
+inline std::string slotLine(int number, const char* planeName, int planes, const char* loadoutName, const char* state, const char* rearm = "") {
+    using ::text::playerText;
+    if (*rearm) return playerText("%1  %2 x%3  %4   rearm %5", {std::to_string(number), planeName, std::to_string(planes), loadoutName, rearm});
+    return playerText("%1  %2 x%3  %4   %5", {std::to_string(number), planeName, std::to_string(planes), loadoutName, state});
 }
 
 }  // namespace airgroup

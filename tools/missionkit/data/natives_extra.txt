@@ -1,0 +1,5 @@
+# script functions of the exe that binding_text.inc and addresses.h do not name; source: src/game/lua_binding/include (name, binding address)
+Effect
+PilotSetTarget
+SetForcedReconLevel     # 0x8AA8F0
+AddUntouchableUnit      # 0x8AC140

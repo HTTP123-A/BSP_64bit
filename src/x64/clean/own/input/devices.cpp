@@ -48,6 +48,7 @@ void updateDevices(InputDevices* d, float seconds) {                       // 0x
         }
 }
 Device* activeDevice(InputDevices* d, s32 deviceClass, s32 number) {       // 0x4BA6D0
+    if (static_cast<u32>(deviceClass) >= static_cast<u32>(limits::kDeviceClasses)) return nullptr;
     const ClassDevices& c = d->classes[deviceClass];
     if (!c.active.first || static_cast<u32>(number) >= static_cast<u32>(activeCount(c))) return nullptr;
     return c.active.first.get()[number].get();
@@ -182,7 +183,7 @@ template<int Axis> s32 setAccumulated(Mouse* mouse, s32 value) {
 }
 
 // ---- keyboard
-bool keyDown(Keyboard* k, u32 key) { return keyboardState(k).down[key] != 0; }           // 0xA95E70
+bool keyDown(Keyboard* k, u32 key) { return key < static_cast<u32>(limits::kKeys) && keyboardState(k).down[key] != 0; }   // 0xA95E70. A binding of the profile may hold any number
 float keyValue(Keyboard* k, u32 key) { return callVirtual<bool>(k, kIsDown, {key}) ? 1.0f : 0.0f; }   // 0xA95E90
 u32 firstKeyDown(Keyboard* k) {                                            // 0xA95F10: for binding a key; -1 none
     for (u32 key = 0; key < limits::kKeys; ++key) if (callVirtual<bool>(k, kIsDown, {key})) return key;

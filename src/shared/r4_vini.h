@@ -23,7 +23,7 @@ namespace r4vini {
 
 // the host's own [v] keys, in the host's order (the V string is built in this order)
 inline const char* const kHostKeys[] = {
-    "shadow_zbias", "scale", "sharp", "upscaler", "cas", "lodbias", "dof", "shipmetal", "shadow_cull", "texhd", "scene_cull",
+    "shadow_zbias", "scale", "sharp", "upscaler", "dlss", "cas", "lodbias", "dof", "shipmetal", "shadow_cull", "texhd", "scene_cull",
     "post_native", "magenta", "white_guard", "white_heal", "white_test", "white_min_side", "white_min_px", "white_fill",
     "white_dump", "white_dump_small", "r7_strict", "r7_tail", "scene_cull_px", "scene_cull_shadow_px", "scene_cull_dist", "ocean_v5",
     "ocean_v5_preset", "ocean_v5_mix", "ocean_v5_debug", "ocean_v5_foam", "ocean_v5_sun", "ocean_v5_haze", "ocean_v5_foamcov",
@@ -52,10 +52,14 @@ template <class LogFn = std::nullptr_t>
 inline std::string R4VHostPart(const char* ini, LogFn log = nullptr) {
     std::string s;
     for (const char* k : kHostKeys) {
-        if (!strcmp(k, "upscaler")) {   // taa 22/12: a word (off|fsr1|taa|fsr2|dlss) or 0..4; GetPrivateProfileInt would read "taa" as 0
+        // words read as text (GetPrivateProfileInt would read "taa" as 0): a listed word or its index as one digit; anything else = not given
+        //   upscaler (taa 22/12): off|fsr1|taa|fsr2|dlss or 0..4;  dlss (dlss_linux 23/12, the menu's DLSS row, temporal::parseDlss): off|quality|balanced|performance or 0..3
+        static const char* const kUp[] = {"off", "fsr1", "taa", "fsr2", "dlss"}; static const char* const kDl[] = {"off", "quality", "balanced", "performance"};
+        const bool up = !strcmp(k, "upscaler"), dl = !strcmp(k, "dlss");
+        if (up || dl) {
             char w[32] = {}; GetPrivateProfileStringA("v", k, "", w, sizeof w, ini); std::string t; for (char* c = w; *c && *c != ';'; ++c) if (*c != ' ' && *c != '\t') t += (char)tolower((unsigned char)*c);
-            static const char* const kUp[] = {"off", "fsr1", "taa", "fsr2", "dlss"}; int x = -1;
-            for (int i = 0; i < 5; i++) if (t == kUp[i] || (t.size() == 1 && t[0] == '0' + i)) x = i;
+            const char* const* words = up ? kUp : kDl; const int n = up ? 5 : 4; int x = -1;
+            for (int i = 0; i < n; i++) if (t == words[i] || (t.size() == 1 && t[0] == '0' + i)) x = i;
             if (x >= 0) { Append(s, k, x); if constexpr (!std::is_same_v<LogFn, std::nullptr_t>) log(k, x, nullptr); }
             continue;
         }

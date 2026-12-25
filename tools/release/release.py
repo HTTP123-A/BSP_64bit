@@ -53,7 +53,7 @@ def check_tree():
     if m: bad.append('conflict markers in ' + m.replace('\n', ' ')[:200])
     if not mod_changes(t): bad.append('MOD_CHANGES.tsv is not up to date: python -B src/x64/clean/port.py changes')
     r = kit.py(t + '/tools/build/exe_names.py', 'check', cwd=t)
-    if r.returncode: print('WARNING (not a stop, owner 22.12 "chỉ kiểm phần cần kiểm"): exe_names.py check: ' + r.stdout.strip()[-200:])   # number spelling is bookkeeping
+    if r.returncode: print('WARNING (not a stop, owner 22.12 "chỉ kiểm phần cần kiểm"): exe_names.py check FAILED:\n' + r.stdout.strip()[-3000:] + '\n*** the names limits only go down: put this right before the next merge ***')   # number spelling is bookkeeping
     if git('merge-base', '--is-ancestor', 'main', 'HEAD', ok=True).returncode: bad.append('HEAD does not contain main, the installed release: work of it would be lost')
     s = stray(git('status', '--ignored', '--porcelain', '--', 'src', ok=True).stdout)
     if s: bad.append('ignored sources the checks would read (21.12: an old clean/gen_src made fixed_limits fail), move them to out/: ' + ' '.join(s[:6]))
@@ -198,6 +198,10 @@ def record_data(S, d):
     if os.path.exists(sg):
         r = kit.py(sg, cfg('game'), d)
         if r.returncode: refuse('the data overlay puts units outside the spatial grid (tools/checks/scene_grid.py): ' + r.stdout.strip()[-400:])
+    mb = cfg('tree') + '/tools/checks/mode_boxes.py'                       # 24.12 (siege11 Lua error): every skirmish mode makes the units the sold game's scene makes
+    if os.path.exists(mb):
+        r = kit.py(mb, 'auto', d)
+        if r.returncode: refuse('the data overlay loses units of a skirmish mode (tools/checks/mode_boxes.py; layer modebox missing?): ' + r.stdout.strip()[-400:])
     if old and old['id'] != data_id(md5): print('data overlay changed (%s -> %s): the flights fly again' % (old['id'], data_id(md5)))
     S['data'] = {'dir': d, 'id': data_id(md5), 'files': len(md5)}; S['data_md5'] = md5; S.save(); print('data overlay %s: %d files, id %s' % (d, len(md5), S['data']['id']))
 

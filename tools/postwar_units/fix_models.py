@@ -1,17 +1,17 @@
-r"""fix_models.py - the open items of the converted MMODs (D:\BSP_work\models_1222\mmod) that the classes need, written to D:\BSP_work\pwunits\mmod:
+r"""fix_models.py - the open items of the converted MMODs (units.MMOD_SRC) that the classes need, written to units.MMOD_FIXED (D:\BSP_work\pw_gear\m\fixed):
   ships: every weapon slot of units.py 'slots' sits on the modelled gun (origin set, the template slot's axis frame kept: conv_ship.py snapped the
          three frame points one by one, which tilted some frames and buried slots in the hull); props / rudder raised so their top is at the hull
          bottom (the waterline-cut hulls end at y ~ 0: the template's props hung up to 4 m under them).
   planes: 'add_slots' {new: (copy of slot, dx)} = a gun slot more (Sea Fury: 4 x 20 mm on the AD-2's 2 wing gun slots).
   + check sheet per ship (sheets\<unit>_slots.png: top + side render, slots numbered, props/rudder magenta).
   python -B fix_models.py [unit ...] [--private]
-Reads the mmod tools of the conversion (mmodio, conv) from D:\BSP_work\models_1222\mmod\tools. Model files never go into git."""
+Reads the mmod tools of the conversion (mmodio, conv; conv.Edit.save also fits the node spheres) from converter/ beside this file (PW_MMOD_TOOLS = another copy). Model files never go into git."""
 import os, sys, shutil, struct
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import units as U
-sys.path.insert(0, os.path.join(U.MMOD_SRC, 'tools'))
+sys.path.insert(0, os.environ.get('PW_MMOD_TOOLS') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'converter'))   # converter tools (mmodio, conv)
 import mmodio, conv
 from conv import Chunk
 
@@ -77,7 +77,8 @@ def fix(u, log):
             W = np.array([O, O + ex, O + ez]); L = mmodio.xf(W, np.linalg.inv(m.items[i]['w']))[:, :3]
             E.res[r].one('Points').data = L.astype('<f4').tobytes(); rep['slots'][n] = [round(v, 3) for v in xyz]
         # props / rudder: top of the part at the local hull bottom
-        hull = [i for i, it in enumerate(m.items) if not is_gear(it['name'], notes(m, it)) and 'lod4' not in it['name'].lower()]
+        hull = [i for i, it in enumerate(m.items) if not is_gear(it['name'], notes(m, it)) and 'lod4' not in it['name'].lower()
+                and not ('fizika' in it['name'].lower() and 'ep_fizika' not in it['name'].lower())]   # wreck (hidden, 1e5 away) and debris pieces are not hull
         H = np.vstack([mesh_world(m, i) for i in hull]); C = H.mean(1)
         for i, it in enumerate(m.items):
             if not is_gear(it['name'], notes(m, it)): continue

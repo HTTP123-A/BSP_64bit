@@ -6,62 +6,6 @@
 
 namespace game::xsceneb80c70e {
 namespace {
-// B80C70
-void StringTableRows_Reserve(StringTableRows* self, s32 capacity) {
-    if (capacity < 1) capacity = 1;
-    if (self->field_8 >= capacity) return;
-    const s32 new_ = exe::operator_new(capacity * 12);
-    for (s32 i = 0; i < self->field_4; ++i) {
-        const s32 value = i * 12;
-        Object_2* object = pointer<Object_2>(new_ + value);
-        if (object) {
-            const s32 value2 = self->field_0 + value;
-            object->field_0 = 0;
-            object->field_4 = 0;
-            object->field_8 = 0;
-            exe::NativeStringVector_CopyContents(object, value2);
-        }
-    }
-    const s32 value3 = 0;
-    for (s32 j = 0; j < self->field_4; ++j) {
-        s32* p = pointer<s32>(self->field_0 + j * 12);
-        exe::NativeStringVector_Resize(p, 0);
-        exe::free(*p);
-    }
-    exe::free(self->field_0);
-    self->field_0 = new_;
-    self->field_8 = capacity;
-}
-
-// B80E10
-void StringTableRows_Resize(StringTableRows* self, s32 argument2) {
-    if (argument2 > self->field_8) exe::StringTableRows_Reserve(self, argument2);
-    const s32 value_4 = self->field_4;
-    if (value_4 < argument2) {
-        s32 value = value_4 * 12;
-        s32 value2 = argument2 - value_4;
-        for (;;) {
-            Object_3* object = pointer<Object_3>(self->field_0 + value);
-            if (object) {
-                object->field_0 = 0;
-                object->field_4 = 0;
-                object->field_8 = 0;
-            }
-            value += 12;
-            const s32 value3 = value2 - 1;
-            if (value2 == 1) break;
-            value2 = value3;
-        }
-    }
-    while (argument2 < self->field_4) {
-        --self->field_4;
-        s32* p = pointer<s32>(self->field_0 + self->field_4 * 12);
-        exe::NativeStringVector_Resize(p, 0);
-        exe::free(*p);
-    }
-    self->field_4 = argument2;
-}
-
 // B82650
 // to polish: 4 places without a name
 Object_5* SceneRegistry_EqualRange(SceneRegistry* self, Object_5* object, u32* to) {
@@ -515,8 +459,6 @@ Object_16* SceneRegistry_InsertUnique(SceneRegistry* self, Object_16* object, u3
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::other::BSP_StringTableRows_Reserve), "auto_scene", "StringTableRows_Reserve", GAME_MEMBER(StringTableRows_Reserve)},
-    {EXE_ROW(fn::stringTableRows::resize), "auto_scene", "StringTableRows_Resize", GAME_MEMBER(StringTableRows_Resize)},
     {EXE_ROW(fn::other::BSP_SceneRegistry_EqualRange), "auto_scene", "SceneRegistry_EqualRange", GAME_MEMBER(SceneRegistry_EqualRange)},
     {EXE_ROW(fn::other::BSP_SceneRegistry_EraseListEntry), "auto_scene", "SceneRegistry_EraseListEntry", GAME_MEMBER(SceneRegistry_EraseListEntry)},
     {EXE_ROW(fn::scene::fn_B82DD0), "auto_scene", "function_B82DD0", GAME_STDCALL(function_B82DD0)},
@@ -528,7 +470,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_SceneRegistry_Construct), "auto_scene", "SceneRegistry_Construct", GAME_MEMBER(SceneRegistry_Construct)},
     {EXE_ROW(fn::sceneRegistry::insertUnique), "auto_scene", "SceneRegistry_InsertUnique", GAME_MEMBER(SceneRegistry_InsertUnique)},
 };
-extern "C" const x32::Fn k3a_00B80C70 = GAME_MEMBER(StringTableRows_Reserve); extern "C" void k3_00B80C70(x32::Cpu& c) { k3a_00B80C70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B82650 = GAME_MEMBER(SceneRegistry_EqualRange); extern "C" void k3_00B82650(x32::Cpu& c) { k3a_00B82650(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B827C0 = GAME_MEMBER(SceneRegistry_EraseListEntry); extern "C" void k3_00B827C0(x32::Cpu& c) { k3a_00B827C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B82DD0 = GAME_STDCALL(function_B82DD0); extern "C" void k3_00B82DD0(x32::Cpu& c) { k3a_00B82DD0(c); }   // K3 direct target

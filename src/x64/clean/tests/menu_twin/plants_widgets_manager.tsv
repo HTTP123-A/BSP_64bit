@@ -1,0 +1,45 @@
+manager: pointer not in the middle	own/menu/widgets/widget_manager.cpp	m->pointer = {0.5f, 0.5f};	m->pointer = {0.0f, 0.5f};
+manager: a field forgotten	own/menu/widgets/widget_manager.cpp	m->unknown40 = m->unknown6C = 0;	m->unknown40 = 0;
+destroy: page not closed first	own/menu/widgets/widget_manager.cpp	        callVirtual(page->get(), 8);\n	
+destroy: names of the textures stay	own/menu/widgets/widget_manager.cpp	    m->textures.destroy();\n	    release(m->textures.head.get()); m->textures.head.address = 0; m->textures.count = 0;\n
+destroy: the white picture is kept	own/menu/widgets/widget_manager.cpp	    m->whitePicture.set(nullptr);\n	    m->whitePicture.address = 0;\n
+destroy: free without a list of pages	own/menu/widgets/widget_manager.cpp	if (m->pages.first) release(m->pages.first.get());	release(m->pages.first.get());
+pages: before one of the same order	own/menu/widgets/widget_manager.cpp	if (page->order >= (*place)->order) continue;	if (page->order > (*place)->order) continue;
+pages: added twice	own/menu/widgets/widget_manager.cpp	    call(exe::fn::hud::BSP_GuiManager_RemovePagePointer, m, {page});\n	
+films: only the first pages	own/menu/widgets/widget_manager.cpp	call(exe::fn::other::fn_AA8E40, page, {on});	call(exe::fn::other::fn_AA8E40, page, {!on});
+texts: no other text first	own/menu/widgets/widget_manager.cpp	        call(exe::fn::widget::setText, w, {exe::var::strings::dot, 1});	        
+texts: children forgotten	own/menu/widgets/widget_manager.cpp	    for (const Ref<Widget>& child : w->children) setTextsAgain(m, child.get());\n	
+showOnly: rounded instead of cut	own/menu/widgets/widget_manager.cpp	->visibility);\n	->visibility + 0.5f);\n
+showOnly: parents stay hidden	own/menu/widgets/widget_manager.cpp	for (const Widget* w = (*wanted)[i].get(); w; w = w->parent.get()) setVisibility	if (const Widget* w = (*wanted)[i].get()) setVisibility
+showOnly: grandchildren stay	own/menu/widgets/widget_manager.cpp	i < all.size(); ++i) {	i < m->pages.size(); ++i) {
+cameras: scale not compared	own/menu/widgets/widget_manager.cpp	 && a.unknown0C == b.unknown0C	
+cameras: order compared	own/menu/widgets/widget_manager.cpp	return a.kind == b.kind	return a.order == b.order && a.kind == b.kind
+cameras: camera and scene changed about	own/menu/widgets/widget_manager.cpp	setRef(made->camera, camera);\n    setRef(made->scene, scene);	setRef(made->camera, static_cast<SceneNode*>(scene));\n    setRef(made->scene, static_cast<void*>(camera));
+cameras: users not 0	own/menu/widgets/widget_manager.cpp	made->layers = 0;	made->layers = 1;
+cameras: wrong key	own/menu/widgets/widget_manager.cpp	CameraEntry entry{settings->drawnAt, {}};	CameraEntry entry{settings->farthest, {}};
+remove: block kept	own/menu/widgets/widget_manager.cpp	        if (camera) release(node->value.camera.get());\n	
+remove: entry stays	own/menu/widgets/widget_manager.cpp	        m->cameras.erase(node);\n	
+widget: scale 0	own/menu/widgets/widget_tree.cpp	w->scale = {1, 1};	w->scale = {0, 0};
+widget: visible	own/menu/widgets/widget_tree.cpp	w->flag74 = w->visible75 = w->isToBeDeleted	w->visible75 = 1; w->flag74 = w->isToBeDeleted
+widget: kind lost	own/menu/widgets/widget_tree.cpp	w->kind = kind;	w->kind = kPlain;
+deleteMarked: next read too late	own/menu/widgets/widget_tree.cpp	        next = node->next.get();\n        if (child->isToBeDeleted) deleteWidget(child);\n        else deleteMarked(child);	        if (child->isToBeDeleted) deleteWidget(child);\n        else deleteMarked(child);\n        next = node->next.get();
+deleteMarked: not deeper	own/menu/widgets/widget_tree.cpp	        else deleteMarked(child);\n	
+nameBefore: turned round	own/menu/widgets/widget_tree.cpp	compareNames(*first, *second) < 0	compareNames(*first, *second) > 0
+nameBefore: same names	own/menu/widgets/widget_tree.cpp	compareNames(*first, *second) < 0	compareNames(*first, *second) <= 0
+childrenByName: not sorted	own/menu/widgets/widget_tree.cpp	{list->exactSize(), 0});	{list->exactSize() - 1, 0});
+kindOfKey: first line	own/menu/widgets/widget_tree.cpp	rfind('_')	find('_')
+kindOfKey: kinds changed about	own/menu/widgets/widget_tree.cpp	{"Curve", kCurve}, {"Sound", kSound}	{"Curve", kSound}, {"Sound", kCurve}
+describe: no dot	own/menu/widgets/widget_tree.cpp	joined(path, &dot, &under);	joined(path, path, &under);
+describe: path of the parent	own/menu/widgets/widget_tree.cpp	callVirtual(child.get(), 27, {&own});	callVirtual(child.get(), 27, {&under});
+findByEnding: longer ending	own/menu/widgets/widget_tree.cpp	static_cast<u32>(ending->length) > static_cast<u32>(name->length)	static_cast<u32>(ending->length) >= static_cast<u32>(name->length)
+findByEnding: the start	own/menu/widgets/widget_tree.cpp	substr(static_cast<size_t>(name->length - ending->length))	substr(0, static_cast<size_t>(ending->length))
+path: dot stays	own/menu/widgets/widget_tree.cpp	partOf(&rest, length + 1, kToTheEnd, &behind);	partOf(&rest, length, kToTheEnd, &behind);
+path: a page that is not there	own/menu/widgets/widget_tree.cpp	    while (w) {\n        at.removeFirst(length);	    for (;;) {\n        at.removeFirst(length);
+path: wrong flag	own/menu/widgets/widget_tree.cpp	findChild, w, {&name, 0});	findChild, w, {&name, 1});
+pointer: edge left out	own/menu/widgets/widget_tree.cpp	x >= left && right >= x	x > left && right >= x
+pointer: bottom left out	own/menu/widgets/widget_tree.cpp	y >= top && bottom >= y	y >= top && bottom > y
+pointer: pivot forgotten	own/menu/widgets/widget_tree.cpp	toCorner{w->pivot.x * size.x,	toCorner{w->pivot.x * size.y,
+measure: margin half	own/menu/widgets/widget_tree.cpp	*place = {-margin->x * 0.5f, -margin->y * 0.5f};	*place = {-margin->x, -margin->y * 0.5f};
+measure: given width with margin	own/menu/widgets/widget_tree.cpp	+ margin->x : textWidth;	+ margin->x : textWidth + margin->x;
+measure: the bug of the game mended	own/menu/widgets/widget_tree.cpp	else if (text->alignment == kAtEnd) move(place->y	else if (text->upAlignment == kAtEnd) move(place->y
+measure: steps not rounded	own/menu/widgets/widget_tree.cpp	return kept(whole - kept(static_cast<double>(used) - edges));	return whole - (static_cast<double>(used) - edges);

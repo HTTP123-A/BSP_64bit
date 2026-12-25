@@ -26,51 +26,6 @@ void GuiSection_ReadProperties(GuiSection* self, Object_2* object) {
     string.destroy();
 }
 
-// AC06C0
-// to polish: block left with break
-void GuiWidget_MeasurePaddedRelativeBounds(GuiWidget* self, Object_5* object, Object_6* object2, Object_7* object3, float x3) {
-    auto* size = exe::GuiWidget_GetSize(self);
-    const float x = size->field_4 + object3->field_4;
-    object->field_0 = size->field_0 + object3->field_0;
-    object->field_4 = x;
-    const float x2 = 0.5f * -object3->field_4;
-    object2->field_0 = -object3->field_0 * 0.5f;
-    object2->field_4 = x2;
-    if (callVirtual<s32>(self, 23 /* GetTypeId */) == 3) {
-        if (x3 == 0.0f) x3 = self->field_114 / 9.6e+02f + object3->field_0;
-        s32 secondPair{};
-        do {
-            object->field_0 = x3;
-            const float normalizedTextHeight = exe::TextContext_GetNormalizedTextHeight(self);
-            object->field_4 = normalizedTextHeight + object3->field_4;
-            secondPair = self->secondPair;
-            float x4{};
-            if (secondPair == 1) {
-                auto* size2 = exe::GuiWidget_GetSize(self);
-                x4 = (size2->field_0 - (object->field_0 - object3->field_0)) * 0.5f;
-            }
-            else {
-                if (secondPair != 2) break;
-                auto* size3 = exe::GuiWidget_GetSize(self);
-                x4 = size3->field_0 - (object->field_0 - object3->field_0);
-            }
-            object2->field_0 = x4 + object2->field_0;
-        } while (false);
-        if (self->field_104 == 1) {
-            auto* size4 = exe::GuiWidget_GetSize(self);
-            const float x_4 = object2->field_4;
-            const float x5 = (size4->field_4 - (object->field_4 - object3->field_4)) * 0.5f + x_4;
-            object2->field_4 = x5;
-        }
-        else if (secondPair == 2) {
-            auto* size5 = exe::GuiWidget_GetSize(self);
-            const float x_42 = object2->field_4;
-            const float x6 = size5->field_4 - (object->field_4 - object3->field_4) + x_42;
-            object2->field_4 = x6;
-        }
-    }
-}
-
 // AC2DE0
 void GuiLine_ReadProperties(GuiLine* self, Object_2* object) {
     exe::GuiWidget_ReadPropertiesAndChildren(self, object);
@@ -90,102 +45,6 @@ void GuiLine_ReadProperties(GuiLine* self, Object_2* object) {
             ++value;
         }
     }
-}
-
-// AC3570
-FontRegistry* FontRegistry_FindByName(FontRegistry* self, Object_14* name) {
-    auto* object = &self->field_4;
-    auto* child_0 = self->field_4.field_4->field_0.get();
-    for (;;) {
-        auto* child_4 = object->field_4.get();
-        checked::checkIterator(addressOf(object) == addressOf(object));
-        if (child_0 == child_4) return nullptr;
-        checked::checkIterator(child_0 != object->field_4.get());
-        auto* fontRegistry_8 = child_0->fontRegistry_8.get();
-        const s32 value_0 = name->field_0;
-        const s32 value_8 = fontRegistry_8->field_4.field_8;
-        auto* object2 = as<Object_16>(&fontRegistry_8->field_4.field_8);
-        if (value_0 == value_8) {
-            s32 stricmp{};
-            if (value_0 == 0) {
-                stricmp = value_8 != 0 ? -1 : 0;
-            }
-            else if (value_8 == 0) {
-                stricmp = value_8 + 1;
-            }
-            else {
-                stricmp = exe::stricmp(name->field_4, object2->field_4);
-            }
-            if (stricmp == 0) {
-                checked::checkIterator(child_0 != object->field_4.get());
-                return child_0->fontRegistry_8.get();
-            }
-        }
-        checked::checkIterator(child_0 != object->field_4.get());
-        child_0 = child_0->field_0.get();
-    }
-}
-
-// AC3610
-void FontRegistry_ReloadPaths(FontRegistry* self, s32 arg1, s32 arg2) {
-    auto* child_0 = self->field_4.field_4->field_0.get();
-    auto* object = &self->field_4;
-    for (;;) {
-        auto* child_4 = object->field_4.get();
-        checked::checkIterator(addressOf(object) == addressOf(object));
-        if (child_0 == child_4) return;
-        checked::checkIterator(child_0 != object->field_4.get());
-        exe::FontRegistry_ReplacePath(child_0->fontRegistry_8, arg1, arg2);
-        checked::checkIterator(child_0 != object->field_4.get());
-        child_0 = child_0->field_0.get();
-    }
-}
-
-// AC3690
-FontRegistry* FontRegistry_Construct(FontRegistry* self) {
-    auto* object = &self->field_4;
-    self->vtable = kTable_FontRegistry;
-    object->field_4.address = addressOf(exe::FontRegistry_AllocateListSentinel_Provisional());
-    object->field_8 = 0;
-    return self;
-}
-
-// AC36F0
-void FontRegistry_Destroy(FontRegistry* self) {
-    self->vtable = kTable_FontRegistry;
-    auto* child_0 = self->field_4.field_4->field_0.get();
-    auto* object = &self->field_4;
-    for (;;) {
-        auto* child_4 = object->field_4.get();
-        checked::checkIterator(addressOf(object) == addressOf(object));
-        if (child_0 == child_4) break;
-        checked::checkIterator(child_0 != object->field_4.get());
-        auto* fontRegistry_8 = child_0->fontRegistry_8.get();
-        if (fontRegistry_8) {
-            exe::Font_Destroy(fontRegistry_8);
-            exe::free(fontRegistry_8);
-        }
-        checked::checkIterator(child_0 != object->field_4.get());
-        child_0 = child_0->field_0.get();
-    }
-    auto* child_42 = object->field_4.get();
-    auto* child_02 = child_42->field_0.get();
-    child_42->field_0.address = addressOf(child_42);
-    auto* child_43 = object->field_4.get();
-    child_43->field_4.address = addressOf(child_43);
-    object->field_8 = 0;
-    if (child_02 != object->field_4.get()) {
-        for (;;) {
-            auto* child_03 = child_02->field_0.get();
-            exe::free(child_02);
-            if (child_03 == object->field_4.get()) break;
-            child_02 = child_03;
-        }
-    }
-    exe::free(object->field_4);
-    object->field_4.address = 0;
-    g_F8BF44 = 0;
-    self->vtable = kText_A;
 }
 
 // AC59A0
@@ -653,19 +512,12 @@ Object_36* GuiProgbar_WriteQuad(GuiProgbar* self, Object_36* object, Object_37* 
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::menu::GuiSection_ReadProperties), "auto_menu", "GuiSection_ReadProperties", GAME_MEMBER(GuiSection_ReadProperties)},
-    {EXE_ROW(fn::hud::BSP_GuiWidget_MeasurePaddedRelativeBounds), "auto_menu", "GuiWidget_MeasurePaddedRelativeBounds", GAME_REGISTERS(GuiWidget_MeasurePaddedRelativeBounds)},
     {EXE_ROW(fn::menu::GuiLine_ReadProperties), "auto_menu", "GuiLine_ReadProperties", GAME_MEMBER(GuiLine_ReadProperties)},
-    {EXE_ROW(fn::menu::findFont), "auto_menu", "FontRegistry_FindByName", GAME_MEMBER(FontRegistry_FindByName)},
-    {EXE_ROW(fn::hud::BSP_FontRegistry_ReloadPaths), "auto_menu", "FontRegistry_ReloadPaths", GAME_MEMBER(FontRegistry_ReloadPaths)},
-    {EXE_ROW(fn::menu::FontRegistry_Construct), "auto_menu", "FontRegistry_Construct", GAME_MEMBER(FontRegistry_Construct)},
-    {EXE_ROW(fn::menu::FontRegistry_Destroy), "auto_menu", "FontRegistry_Destroy", GAME_MEMBER(FontRegistry_Destroy)},
     {EXE_ROW(fn::menu::GuiLayer_AcquireCameraStore), "auto_menu", "GuiLayer_AcquireCameraStore", enter_AC59A0},
     {EXE_ROW(fn::menu::GuiGroup_ReadProperties), "auto_menu", "GuiGroup_ReadProperties", GAME_MEMBER(GuiGroup_ReadProperties)},
     {EXE_ROW(fn::menu::GuiWidget_DescribeProperties), "auto_menu", "GuiWidget_DescribeProperties", GAME_MEMBER(GuiWidget_DescribeProperties)},
     {EXE_ROW(fn::menu::GuiProgbar_WriteQuad), "auto_menu", "GuiProgbar_WriteQuad", GAME_MEMBER(GuiProgbar_WriteQuad)},
 };
-extern "C" const x32::Fn k3a_00AC06C0 = GAME_REGISTERS(GuiWidget_MeasurePaddedRelativeBounds); extern "C" void k3_00AC06C0(x32::Cpu& c) { k3a_00AC06C0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00AC3610 = GAME_MEMBER(FontRegistry_ReloadPaths); extern "C" void k3_00AC3610(x32::Cpu& c) { k3a_00AC3610(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

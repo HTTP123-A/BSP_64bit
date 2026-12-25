@@ -5,104 +5,6 @@
 
 namespace game::xplanes60c7d0e {
 namespace {
-// 60C7D0
-Object_2* HudPlaneSpawnScreen_OnObjectReleased(HudScreenSlot40* self, s32 arg1) {
-    auto* child_1C = self->field_1C.get();
-    if (child_1C && child_1C->field_7C == arg1) self->field_1C.address = 0;
-    if (self->field_18 == arg1) self->field_18 = 0;
-    if (self->field_14 == arg1) self->field_14 = 0;
-    return child_1C;
-}
-
-// 60C830
-void HudPlaneSpawnScreen_Update(HudPlaneSpawnScreen* self, s32 extra, u32) {
-    auto* plane_20 = self->plane_20.get();
-    if (!plane_20) {
-        exe::InGameHudRoot_ForceSelectUnit(g_E198C4->inGameHudRoot_40, extra);
-        return;
-    }
-    if (exe::Plane_IsLocalInputEnabled(plane_20)) {
-        exe::InGameHudRoot_SetSpectatedUnit(g_E198C4->inGameHudRoot_40, self->plane_20->squadron);
-    }
-}
-
-// 60C870
-s32 HudPlaneSpawnScreen_Enter() {
-    return exe::HudWarningScreen_ShowWait(g_E198C4->hudWarningScreen_C4);
-}
-
-// 60C880
-s32 HudPlaneSpawnScreen_Exit(HudPlaneSpawnScreen* self) {
-    auto* plane_20 = self->plane_20.get();
-    if (plane_20) {
-        exe::Observer_UnregisterPair(plane_20, &self->field_8);
-        self->plane_20.address = 0;
-    }
-    auto* child_24 = self->field_24.get();
-    if (child_24) {
-        exe::Observer_UnregisterPair(child_24->observer_7C, &self->field_8);
-        self->field_24.address = 0;
-    }
-    auto* observer_1C = self->observer_1C.get();
-    if (observer_1C) {
-        exe::Observer_UnregisterPair(observer_1C, &self->field_8);
-        self->observer_1C.address = 0;
-    }
-    auto* plane_202 = self->plane_20.get();
-    if (plane_202) {
-        exe::Observer_UnregisterPair(plane_202, &self->field_8);
-        self->plane_20.address = 0;
-    }
-    auto* child_242 = self->field_24.get();
-    if (child_242) {
-        exe::Observer_UnregisterPair(child_242->observer_7C, &self->field_8);
-        self->field_24.address = 0;
-    }
-    auto* observer_1C2 = self->observer_1C.get();
-    if (observer_1C2) {
-        exe::Observer_UnregisterPair(observer_1C2, &self->field_8);
-        self->observer_1C.address = 0;
-    }
-    return exe::HudWarningScreen_HideWait(g_E198C4->hudWarningScreen_C4);
-}
-
-// 60CA20
-s32 HudPlaneSpawnScreen_GetHomeEntity(HudPlaneSpawnScreen* self) {
-    auto* plane_20 = self->plane_20.get();
-    if (plane_20->field_904 == 0) {
-        if (plane_20->field_538->field_198 != 0.0f) {
-            auto* squadron = plane_20->squadron.get();
-            if (squadron) return squadron->field_404;
-        }
-    }
-    else {
-        auto* base = plane_20->base.get();
-        if (base) return base->field_4->field_7C;
-    }
-    return 0;
-}
-
-// 60CAE0
-HudPlaneSpawnScreen* HudPlaneSpawnScreen_Construct(HudPlaneSpawnScreen* self) {
-    exe::FrontEndScreen_Construct(self);
-    self->field_8 = kTable_EntityWarning;
-    self->field_C = 0;
-    self->field_10 = 0;
-    self->field_14 = 0;
-    self->field_18 = 0;
-    self->observer_1C.address = 0;
-    self->plane_20.address = 0;
-    self->field_24.address = 0;
-    self->field_0 = kTable_HudPlaneSpawnScreen;
-    self->field_8 = kTable_HudPlaneSpawnScreen_;
-    return self;
-}
-
-// 60CB20
-s32 HudPlaneSpawnScreen_GetScreenId() {
-    return 65;
-}
-
 // 60CB60
 Vec3* PlaneSpawnCamera_GetTargetPosition(PlaneSpawnCamera* self, Vec3* host) {
     auto* airOps_384 = self->airOps_384.get();
@@ -196,48 +98,11 @@ void PlaneSpawnCamera_SetTargets(PlaneSpawnCamera* self, AirOps* airOps, EntityP
     exe::Matrix_Copy4x4X87(&self->field_74, &self->field_38C);
 }
 
-// 60D130
-void HudPlaneSpawnScreen_Destroy(HudPlaneSpawnScreen* self) {
-    self->field_0 = kTable_HudPlaneSpawnScreen;
-    self->field_8 = kTable_HudPlaneSpawnScreen_;
-    auto* orCreate = exe::GuiManager_GetOrCreate(self);
-    exe::GuiManager_RemoveAndDestroyPage(orCreate, self->field_28);
-    exe::HudScreenSlot40_Destruct(self);
-}
-
-// 60D1C0
-void HudPlaneSpawnScreen_Register(HudPlaneSpawnScreen* self, s32 extra) {
-    exe::FrontEndScreen_Register(self);
-    String string{};
-    string.construct(pointer<char>(kText_GUI_plane_spawn));
-    self->field_28 = exe::GuiManager_LoadPage(exe::GuiManager_GetOrCreate(0), extra, &string, 1, 0);
-    string.destroy();
-}
-
-// 60D280
-s32 HudPlaneSpawnScreen_CollectChildren(HudPlaneSpawnScreen* self, s32 arg1) {
-    return exe::function_4D6790(arg1, &self->field_28);
-}
-
-// ---- functions whose arguments come in registers
-void enter_60C830(Cpu& c) { enterPrivate(c, 1, [&] { return HudPlaneSpawnScreen_Update(incoming<HudPlaneSpawnScreen*>(c.ecx), incoming<s32>(c.edi), incomingArgument<u32>(c, 0)); }); }
-void enter_60D1C0(Cpu& c) { enterPrivate(c, 0, [&] { return HudPlaneSpawnScreen_Register(incoming<HudPlaneSpawnScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::planes::HudPlaneSpawnScreen_OnObjectReleased), "auto_planes", "HudPlaneSpawnScreen_OnObjectReleased", GAME_MEMBER(HudPlaneSpawnScreen_OnObjectReleased)},
-    {s32(game::exe::fn::planes::BSP_HudPlaneSpawnScreen_Update), "auto_planes", "HudPlaneSpawnScreen_Update", enter_60C830},
-    {EXE_ROW(fn::planes::HudPlaneSpawnScreen_Enter), "auto_planes", "HudPlaneSpawnScreen_Enter", GAME_STDCALL(HudPlaneSpawnScreen_Enter)},
-    {EXE_ROW(fn::planes::HudPlaneSpawnScreen_Exit), "auto_planes", "HudPlaneSpawnScreen_Exit", GAME_MEMBER(HudPlaneSpawnScreen_Exit)},
-    {EXE_ROW(fn::planes::HudPlaneSpawnScreen_GetHomeEntity), "auto_planes", "HudPlaneSpawnScreen_GetHomeEntity", GAME_MEMBER(HudPlaneSpawnScreen_GetHomeEntity)},
-    {EXE_ROW(fn::planes::BSP_HudPlaneSpawnScreen_Construct), "auto_planes", "HudPlaneSpawnScreen_Construct", GAME_MEMBER(HudPlaneSpawnScreen_Construct)},
-    {EXE_ROW(fn::planes::HudPlaneSpawnScreen_GetScreenId), "auto_planes", "HudPlaneSpawnScreen_GetScreenId", GAME_STDCALL(HudPlaneSpawnScreen_GetScreenId)},
     {EXE_ROW(fn::planes::PlaneSpawnCamera_GetTargetPosition), "auto_planes", "PlaneSpawnCamera_GetTargetPosition", GAME_MEMBER(PlaneSpawnCamera_GetTargetPosition)},
     {EXE_ROW(fn::planes::BSP_PlaneSpawnCamera_SetTargets), "auto_planes", "PlaneSpawnCamera_SetTargets", GAME_MEMBER(PlaneSpawnCamera_SetTargets)},
-    {EXE_ROW(fn::planes::BSP_HudPlaneSpawnScreen_Destroy), "auto_planes", "HudPlaneSpawnScreen_Destroy", GAME_MEMBER(HudPlaneSpawnScreen_Destroy)},
-    {s32(game::exe::fn::planes::BSP_HudPlaneSpawnScreen_Register), "auto_planes", "HudPlaneSpawnScreen_Register", enter_60D1C0},
-    {EXE_ROW(fn::planes::HudPlaneSpawnScreen_CollectChildren), "auto_planes", "HudPlaneSpawnScreen_CollectChildren", GAME_MEMBER(HudPlaneSpawnScreen_CollectChildren)},
 };
-extern "C" const x32::Fn k3a_0060CAE0 = GAME_MEMBER(HudPlaneSpawnScreen_Construct); extern "C" void k3_0060CAE0(x32::Cpu& c) { k3a_0060CAE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0060CD50 = GAME_MEMBER(PlaneSpawnCamera_SetTargets); extern "C" void k3_0060CD50(x32::Cpu& c) { k3a_0060CD50(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

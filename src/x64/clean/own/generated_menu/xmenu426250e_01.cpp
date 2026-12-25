@@ -57,11 +57,6 @@ void VehicleClassRegistry_ResetIndexTables(VehicleClassRegistry* self) {
     }
 }
 
-// 436490
-void NativeStringAt0C_DestroyStorage(s32 value) {
-    as<String>(pointer<void>(value + 12))->destroy();
-}
-
 // 4394F0
 s32 function_4394F0(Bad_alloc_std* self) {
     if (!self) {
@@ -78,25 +73,6 @@ s32 function_4394F0(Bad_alloc_std* self) {
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 16)));
-}
-
-// 439AC0
-// to be polished: plain form, because: takes a list of arguments
-void enter_439AC0(Cpu& c) {
-    using namespace plain;
-    u32 &eax = c.eax, &ecx = c.ecx;
-    const u32 entry = c.esp;
-    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
-    u32 &word10 = memory<u32>(entry - 0x10);
-    ecx = arg1;
-    eax = entry + 8;
-    word4 = eax;
-    word8 = ecx;
-    wordC = 0x400u;
-    word10 = game::exe::var::data::data_E177E8;
-    enter(c, entry - 0x10, game::exe::fn::other::fn_BF7289, game::exe::fn::other::BSP_String_FormatStatic + 0x19);
-    eax = game::exe::var::data::data_E177E8;
-    c.esp = entry + 4; return;
 }
 
 // 43A870
@@ -196,14 +172,11 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::other::BSP_AutoLog_Memory), "auto_menu", "AutoLog_Memory", enter_427040},
     {s32(game::exe::fn::menu::fn_42A930), "auto_menu", "function_42A930", enter_42A930},
     {EXE_ROW(fn::other::BSP_VehicleClassRegistry_ResetIndexTables), "auto_menu", "VehicleClassRegistry_ResetIndexTables", GAME_MEMBER(VehicleClassRegistry_ResetIndexTables)},
-    {EXE_ROW(fn::other::BSP_NativeStringAt0C_DestroyStorage_00436490), "auto_menu", "NativeStringAt0C_DestroyStorage", GAME_MEMBER(NativeStringAt0C_DestroyStorage)},
     {EXE_ROW(fn::menu::function_4394F0), "auto_menu", "function_4394F0", GAME_MEMBER(function_4394F0)},
-    {s32(game::exe::fn::other::BSP_String_FormatStatic), "auto_menu", "String_FormatStatic", enter_439AC0},
     {EXE_ROW(fn::camera::BSP_Camera_ProjectWorldToScreenXY), "auto_menu", "Camera_ProjectWorldToScreenXY", GAME_REGISTERS(Camera_ProjectWorldToScreenXY)},
     {EXE_ROW(fn::hud::BSP_Text_FormatPlayTime), "auto_menu", "Text_FormatPlayTime", GAME_MEMBER(Text_FormatPlayTime)},
     {EXE_ROW(fn::menu::fn_441440), "auto_menu", "function_441440", GAME_STDCALL(function_441440)},
 };
-extern "C" const x32::Fn k3a_00436490 = GAME_MEMBER(NativeStringAt0C_DestroyStorage); extern "C" void k3_00436490(x32::Cpu& c) { k3a_00436490(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0043A870 = GAME_REGISTERS(Camera_ProjectWorldToScreenXY); extern "C" void k3_0043A870(x32::Cpu& c) { k3a_0043A870(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00441440 = GAME_STDCALL(function_441440); extern "C" void k3_00441440(x32::Cpu& c) { k3a_00441440(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004356F0 = GAME_MEMBER(VehicleClassRegistry_ResetIndexTables); extern "C" void k3_004356F0(x32::Cpu& c) { k3a_004356F0(c); }   // K3 direct target

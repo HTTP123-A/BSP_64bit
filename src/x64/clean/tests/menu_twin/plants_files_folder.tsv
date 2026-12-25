@@ -1,0 +1,39 @@
+reading: the size is not copied	own/files/disk_folder.cpp	        to.size[1] = from.size[1];\n	
+reading: whenReady is not copied	own/files/disk_folder.cpp	        to.whenReady = from.whenReady;\n	
+reading copied: askedAs is the file	own/files/disk_folder.cpp	to.askedAs.construct(from.askedAs);	to.askedAs.construct(from.file);
+reading assigned: the file stays	own/files/disk_folder.cpp	to.file.assign(from.file); 	
+reading ends: askedAs is lost	own/files/disk_folder.cpp	{ reading.askedAs.destroy(); reading.file.destroy(); }	{ reading.file.destroy(); }
+reading ends in the other order	own/files/disk_folder.cpp	{ reading.askedAs.destroy(); reading.file.destroy(); }	{ reading.file.destroy(); reading.askedAs.destroy(); }
+reading taken out: the last one takes its place	own/files/disk_folder.cpp	assignReading(&(*readings)[number], &(*readings)[number + 1])	assignReading(&(*readings)[number], &(*readings)[readings->count - 1])
+reading taken out: not counted	own/files/disk_folder.cpp	    --readings->count;\n	
+place: the device is 0	own/files/disk_folder.cpp	    place->device = -1;	    place->device = 0;
+place: nobody has it	own/files/disk_folder.cpp	    place->users = 1;	    place->users = 0;
+place ends: its name is lost	own/files/disk_folder.cpp	    place->systemName.destroy();\n	
+place ends: the count is not told	own/files/disk_folder.cpp	    call(exe::fn::counted::end, place);\n	
+folder: not for saving	own/files/disk_folder.cpp	    folder->isForSaving = isForSaving;\n	    folder->isForSaving = 0;\n
+folder: the table of the base	own/files/disk_folder.cpp	    folder->place.table = exe::var::rdata::rdata_D69168;\n    folder->readings = {};	    folder->readings = {};
+folder ends: the readings are lost	own/files/disk_folder.cpp	    folder->readings.destroy();\n	
+folder ends: unknown20 is lost	own/files/disk_folder.cpp	    folder->unknown20.destroy();\n	
+folder ends: the names are counted still	own/files/disk_folder.cpp	    folder->names.count = 0;\n	
+folder deleted: always given back	own/files/disk_folder.cpp	    if (flags & 1) call(exe::fn::physicalProviderPool	    if (flags) call(exe::fn::physicalProviderPool
+factory deleted: the place still has it	own/files/disk_folder.cpp	    global<u32>(owners::directoryFactoryPlace()) = 0;\n	
+factory deleted: tables swapped	own/files/disk_folder.cpp	{exe::vtable::FileStoreFactory, exe::vtable::NoTable}	{exe::vtable::NoTable, exe::vtable::FileStoreFactory}
+open: a file will do, too	own/files/disk_folder.cpp	 || systemName->characters.get()[systemName->length - 1] != '\\') return nullptr;	) return nullptr;
+open: always for saving	own/files/disk_folder.cpp	construct(folder, systemName, isForSaving) : nullptr	construct(folder, systemName, true) : nullptr
+name in the index: a longer one will do	own/files/disk_folder.cpp	        else return compareNames(a.name, b) < 0;	        else return compareNames(a.name, b) <= 0;
+date: the policy is not asked	own/files/disk_folder.cpp	    if (theFileSystem()->tellsPolicy) return to;	   
+date: the name of the game is taken	own/files/disk_folder.cpp	    callVirtual(folder, kContainsName, {&path});	   
+date: when it was made	own/files/disk_folder.cpp	{&file.written, &time}	{&file.made, &time}
+date: minutes and seconds swapped	own/files/disk_folder.cpp	(time.hour * 60 + time.minute) * 60 + time.second	(time.hour * 60 + time.second) * 60 + time.minute
+date: the day of the week	own/files/disk_folder.cpp	time.month, time.day,	time.month, time.dayOfWeek,
+date: a file that is missing has one	own/files/disk_folder.cpp	{textOf(path), 0, &file}) != 0	{textOf(path), 0, &file}) != 77
+list: a second slash	own/files/disk_folder.cpp	    if (path.characters.get()[path.length - 1] != '\\') call(	    call(
+list: the names with a dot are there	own/files/disk_folder.cpp	            if (file.name[0] == '.') continue;\n	
+list: folders are always looked into	own/files/disk_folder.cpp	isFolder ? !below :	isFolder ? false :
+list: a name that is the ending only	own/files/disk_folder.cpp	static_cast<u32>(length) <= static_cast<u32>(ending->length)	static_cast<u32>(length) < static_cast<u32>(ending->length)
+list: any ending	own/files/disk_folder.cpp	            if (!isFolder && !call<bool>(exe::fn::nativeString::equalsCStringInsensitive, ending, {file.name + length - ending->length})) continue;\n	
+list: the list of the downloads is there	own/files/disk_folder.cpp	            if (!isFolder && compareNames(file.name, "MidwayDL_Content") == 0) continue; 	           
+list: folders inside are files	own/files/disk_folder.cpp	if (isFolder) callVirtual(folder, kList, {&whole, ending, below, to});\n            else call(	call(
+list: the name without its folder	own/files/disk_folder.cpp	exe::fn::stringArray::append, to, {&whole}	exe::fn::stringArray::append, to, {&name}
+list: the search stays open	own/files/disk_folder.cpp	        windows(exe::var::imports::findClose, {search});\n	
+list: the whole name is lost	own/files/disk_folder.cpp	            whole.destroy();\n	

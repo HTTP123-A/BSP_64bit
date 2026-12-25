@@ -1,0 +1,6 @@
+# from the start of the game to the main menu (the profile signs in by itself: xlive_stub.ini mode=auto)
+strict
+state 5 120
+screen main 1 60
+w 2
+mark main menu

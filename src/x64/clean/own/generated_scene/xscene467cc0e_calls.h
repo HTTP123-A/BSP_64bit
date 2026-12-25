@@ -20,11 +20,11 @@ inline bool SceneNameHash_IteratorNext(Word self) { return callVia<bool>(k3_0046
 inline s32 PodPointerArray_Reserve(Word self, Word a1) { return callVia<s32>(k3_004674F0, game::exe::fn::other::BSP_PodPointerArray_Reserve, self, {a1}); }
 inline s32 RawList_ClearStorage(Word self) { return callVia<s32>(k3_004683B0, game::exe::fn::other::BSP_RawList_ClearStorage_004683B0, self); }
 inline s32 STL_MapNativeStringPtr_Find(Word self, Word a1, Word a2) { return callVia<s32>(k3_00468CD0, game::exe::fn::other::STL_MapNativeStringPtr_Find, self, {a1, a2}); }
-inline s32 SceneTokenizer_ConsumeToken(Word self) { return callVia<s32>(k3_008D8960, game::exe::fn::other::BSP_SceneTokenizer_ConsumeToken, self); }
-inline CString* SceneTokenizer_PeekToken(Word self) { return callVia<CString*>(k3_008D8A70, game::exe::fn::other::BSP_SceneTokenizer_PeekToken, self); }
-inline bool SceneTokenizer_ExpectToken(Word self, Word a1) { return callVia<bool>(k3_008D9930, game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, self, {a1}); }
-inline s32 SceneTokenizer_ReadToken(Word self) { return callVia<s32>(k3_008D9980, game::exe::fn::other::BSP_SceneTokenizer_ReadToken, self); }
-inline s32 SceneTokenizer_ReadInt(Word self, Word a1) { return callVia<s32>(k3_008D9AD0, game::exe::fn::other::BSP_SceneTokenizer_ReadInt, self, {a1}); }
-inline u32 SceneProperty_ArrayElementCount(Word self) { return callVia<u32>(k3_008EF7F0, game::exe::fn::other::BSP_SceneProperty_ArrayElementCount, self); }
+inline s32 SceneTokenizer_ConsumeToken(Word self) { return callVia<s32>(k3_008D8960, game::exe::fn::text::takeWord, self); }
+inline CString* SceneTokenizer_PeekToken(Word self) { return callVia<CString*>(k3_008D8A70, game::exe::fn::text::peekWord, self); }
+inline bool SceneTokenizer_ExpectToken(Word self, Word a1) { return callVia<bool>(k3_008D9930, game::exe::fn::text::expectWord, self, {a1}); }
+inline s32 SceneTokenizer_ReadToken(Word self) { return callVia<s32>(k3_008D9980, game::exe::fn::text::readWord, self); }
+inline s32 SceneTokenizer_ReadInt(Word self, Word a1) { return callVia<s32>(k3_008D9AD0, game::exe::fn::text::readInteger, self, {a1}); }
+inline u32 SceneProperty_ArrayElementCount(Word self) { return callVia<u32>(k3_008EF7F0, game::exe::fn::sceneProperty::elementCount, self); }
 }
 }

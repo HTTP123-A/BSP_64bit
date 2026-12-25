@@ -1,0 +1,28 @@
+clean: big letters stay	own/files/path_names.cpp	*out++ = smallLetter(*in++);	*out++ = *in++;
+clean: a backslash is a letter	own/files/path_names.cpp	return c == '/' || c == '\\';	return c == '/';
+clean: slashes are not joined	own/files/path_names.cpp	            if (!atStart) *out++ = '/';	            *out++ = '/';
+clean: '..' goes behind the first slash	own/files/path_names.cpp	in = out = root = work + 1;	in = out = work + 1;
+clean: a dot at the end stays	own/files/path_names.cpp	atStart && *in == '.' && left == 1	false
+clean: a dot at the end keeps its slash	own/files/path_names.cpp	            if (out > work) --out;\n	
+clean: './' stays	own/files/path_names.cpp	atStart && *in == '.' && isSlash(in[1])	false
+clean: '..' at the end stays	own/files/path_names.cpp	(left == 2 || isSlash(in[2]))	isSlash(in[2])
+clean: '..x' goes back	own/files/path_names.cpp	in[1] == '.' && (left == 2 || isSlash(in[2]))	in[1] == '.'
+clean: '..' at the root goes nowhere	own/files/path_names.cpp	                root = out;\n	
+clean: '..' takes the slash, too	own/files/path_names.cpp	while (out != work && out[-1] != '/') --out;	while (out != work && *out != '/') --out;
+clean: the memory of a long name is lost	own/files/path_names.cpp	    if (isLong) release(work);\n	
+clean: 255 characters are long	own/files/path_names.cpp	static_cast<u32>(from->length) >= kShortName	static_cast<u32>(from->length) >= 32
+join: an empty folder gives a slash	own/files/path_names.cpp	    if (folder->isEmpty()) return cleanPath(to, name);\n	
+join: an empty name gives a slash	own/files/path_names.cpp	    if (name->isEmpty()) return cleanPath(to, folder);\n	
+join: no slash between	own/files/path_names.cpp	slash.construct("/");	slash.construct("");
+join: the result is not cleaned	own/files/path_names.cpp	    to->construct(clean);	    to->construct(whole);
+join: the clean name is lost	own/files/path_names.cpp	    clean.destroy();\n    return to;	    return to;
+block name: a comma stays	own/files/path_names.cpp	" <>=?:;\"*+,./\\|"	" <>=?:;\"*+./\\|"
+block name: 32 is long	own/files/path_names.cpp	<= kLong) return;	< kLong) return;
+block name: two parts are enough	own/files/path_names.cpp	parts.count >= 3	parts.count >= 2
+block name: 11 parts are too many	own/files/path_names.cpp	3 * parts.count - 1 <=	3 * parts.count <
+block name: numbers are cut	own/files/path_names.cpp	                if (isNumber(part)) {	                if (false) {
+block name: the last number is cut	own/files/path_names.cpp	if (isLast && isNumber(part))	if (false)
+block name: 63 characters	own/files/path_names.cpp	kKept = 64;	kKept = 63;
+block name: the end is there	own/files/path_names.cpp	{&last, -kKept, kKept}	{&last, name.length - kKept, kKept}
+block name: the parts are lost	own/files/path_names.cpp	    call(exe::fn::stringArray::resize, &parts, {0});\n	
+clean: a long name leaves its block	own/files/path_names.cpp	if (!isLong || out < end) *out++	if (!isLong || out <= end) *out++

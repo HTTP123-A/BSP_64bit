@@ -1,0 +1,435 @@
+# Path	Audit line (advisory)	Condition	Reason or outstanding review
+src/entry_x64/common/entry_ipc.h	22	#if !defined(_M_IX86) && !defined(_M_X64)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/entry_x64/common/file_table.h	25	#if !defined(_M_IX86) && !defined(_M_X64)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/entry_x64/common/vfs_link.h	47	#if !defined(_M_IX86) && !defined(_M_X64)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/entry_x64/common/world_link.h	39	#if !defined(_M_IX86) && !defined(_M_X64)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/game/ai/ai/src/ship_drive.cpp	70	#ifdef _MSC_VER	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/game/anim/drive/anim_drive.cpp	447	#if defined(_M_IX86) && defined(_MSC_VER)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/game/app_core_lift/include/ac_env.h	341	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/app_core_lift/include/ac_env.h	425	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/app_core_lift/src/ac_dcall_rows.cpp	10	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/bot_ai_lift/include/ba_env.h	341	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/bot_ai_lift/include/ba_env.h	425	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/bot_ai_lift/src/ba_dcall_rows.cpp	10	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/camera/camera_input/hook/cam_sites.h	10	#if defined(_MSC_VER)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/game/camera/camera_input/include/ci_env.h	125	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/camera/camera_input/src/ci_camera.h	1	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/camera/camera_input/src/ci_camera.h	185	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/camera/camera_input/src/ci_modes.h	1	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/camera/camera_input/src/ci_modes.h	521	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/camera/camera_input/src/ci_modes.h	564	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/camera/camera_input/src/ci_modes.h	610	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/camera/camera_input/src/ci_modes.h	615	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/camera/camera_input/src/ci_modes.h	629	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/camera/camera_input/src/ci_round3.h	1	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/camera/camera_input/src/ci_round3.h	77	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/camera/camera_input/src/ci_round3.h	121	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/core/app_core/include/appc_env.h	165	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/core/app_core/src/appc_game32.cpp	157	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/core/argchk/bsp_argchk.h	12	#if defined(_M_IX86) && defined(_MSC_VER)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/game/core/audio_port/include/aup_env.h	23	#if defined(_MSC_VER)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/game/core/audio_port/include/aup_env.h	158	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/core/audio_port/src/aup_game32.cpp	155	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/core/b8/b8_patched.cpp	1	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/core/b8/b8_patched.cpp	83	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/core/common/port_export.h	3	#if defined(_WIN32)	export mark of a function for each compiler
+src/game/core/platform_core/include/pcore_env.h	170	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/core/platform_core/src/pcore_game32.cpp	178	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/core/vfs_asset/include/vfsa_env.h	224	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/core/vfs_asset/src/vfsa_game32.cpp	346	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/core/x32common/include/dcall.h	29	#ifndef DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/core/x32common/include/x32lift.h	13	#if defined(_MSC_VER)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/game/dll/features/cam_game32.cpp	10	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/dll/features/cam_game32.cpp	16	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/dll/features/cam_game32.cpp	57	#if defined(_MSC_VER)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/game/dll/features/cam_game32.cpp	1379	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/dll/features/phy_game32.cpp	310	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/dll/features/render_core_game32.cpp	49	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/dll/features/render_core_game32.cpp	93	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/dll/features/render_core_game32.cpp	246	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/dyn_physics_lift/include/dp_env.h	342	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/dyn_physics_lift/include/dp_env.h	426	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/dyn_physics_lift/src/dp_dcall_rows.cpp	10	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/effects/effect/include/fx_env.h	375	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/effects/effect/include/fx_env.h	475	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/effects/effect/src/fx_dcall_rows.cpp	10	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/effects/ocean/include/bsp_half.h	100	#if defined(_M_X64) || defined(_M_IX86) || defined(__SSE2__)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/game/effects/ocean/include/bsp_ocean.h	12	#if defined(_WIN32) && defined(BSPO_BUILD_DLL)	export mark of a function for each compiler
+src/game/effects/ocean/src/ocean_scalar.cpp	17	#if defined(_MSC_VER)	MSVC intrinsics versus GCC CPU capability test. Windows also requires FMA, although kernel requires separate rounding.
+src/game/effects/ocean/src/ocean_scalar.cpp	225	#if defined(_MSC_VER)	MSVC intrinsics versus GCC CPU capability test. Windows also requires FMA, although kernel requires separate rounding.
+src/game/features/camera64_exe_movie.h	6	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/features/camera64_exe_movie.h	100	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/features/camera64_exe_movie.h	121	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/features/camera64_exe_movie.h	265	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/features/camera64_exe_movie.h	294	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/features/camera64_exe_movie.h	305	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/features/camera64_exe_movie.h	358	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/features/frame_packet_core.cpp	175	#if defined(_MSC_VER)	Interlocked word must be four bytes on both hosts.
+src/game/features/last46_g3.h	1	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/features/last46_g3.h	115	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/features/last46_g3.h	122	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/features/last46_g3.h	162	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/flight/fast/include/flight_fast.h	21	#elif defined(_WIN32)	export mark of a function for each compiler
+src/game/flight/fast/src/flight_fast.cpp	6	#if defined(_MSC_VER)	MSVC CPUID and XGETBV versus GCC AVX2 feature detection.
+src/game/flight/fast/src/flight_fast.cpp	16	#if defined(_MSC_VER)	MSVC CPUID and XGETBV versus GCC AVX2 feature detection.
+src/game/frontend_ui_lift/include/fu_env.h	342	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/frontend_ui_lift/include/fu_env.h	426	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/frontend_ui_lift/src/fu_dcall_rows.cpp	10	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/fxcam64/include/lg_fxcam64.h	37	#if defined(_MSC_VER)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/game/fxcam64/include/lg_fxcam64.h	54	#if defined(_MSC_VER)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/game/hard_lift/src/ai_zone/ai_zone.h	251	#if defined(_MSC_VER) && defined(_M_IX86)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/game/hard_lift/src/dyn_b/dyn_b.h	15	#if defined(_MSC_VER)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/game/logic64/adapter32/lg_client.h	50	#ifndef WIN32_LEAN_AND_MEAN	Reduce Windows SDK header surface.
+src/game/lua_lift/include/ll_env.h	353	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/lua_lift/include/ll_env.h	501	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/lua_lift/src/ll_dcall_rows.cpp	10	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/math/math_geom/include/mg_env.h	153	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/math/math_geom/src/mg_fast.h	26	#if defined(_MSC_VER)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/game/math/math_geom/src/mg_game32.cpp	962	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/mission/mission_rules/include/mr_env.h	157	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/mmod_hook/mmodload_core.cpp	67	#if defined(_M_X64)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/game/model_anim/lift/include/fx_env.h	374	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/model_anim/lift/include/fx_env.h	474	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/model_anim/lift/src/ma_dcall_rows.cpp	10	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/model_anim/src/ma_internal.h	12	#ifdef _MSC_VER	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/game/model_anim/src/ma_model.cpp	103	#if defined(_M_IX86) && defined(_MSC_VER)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/game/model_anim/src/ma_model.cpp	467	#ifdef _MSC_VER	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/game/model_anim/src/ma_part_anim.cpp	16	#if defined(_M_IX86) && defined(_MSC_VER)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/game/model_anim/src/ma_part_anim.cpp	868	#ifdef _MSC_VER	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/game/model_anim/src/ma_part_geom.cpp	50	#if defined(_M_IX86) && defined(_MSC_VER)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/game/model_anim/src/ma_part_geom.cpp	523	#ifdef _MSC_VER	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/game/net_lift/include/nl_env.h	341	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/net_lift/include/nl_env.h	425	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/net_lift/src/nl_dcall_rows.cpp	10	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/physics/physics_port/include/phy_env.h	153	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/physics/physics_port/src/phy_planeset.h	1	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/physics/physics_port/src/phy_planeset.h	83	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/physics/physics_port/src/phy_port2.h	1	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/physics/physics_port/src/phy_port2.h	74	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/render/render_core/bind_geometry.cpp	1	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/render/render_core/bind_geometry.cpp	46	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/render/render_core/bind_geometry.cpp	51	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/render/scene_lod/include/slod_env.h	153	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/render/scene_lod/src/slod_game32.cpp	134	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/render/scene_lod/src/slod_scene.h	1	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/render/scene_lod/src/slod_scene.h	174	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/render_rest/include/rr_env.h	376	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/render_rest/include/rr_env.h	480	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/render_rest/src/rr_dcall_rows.cpp	10	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/render_rest/src/rr_draw_entries32.h	2	#if defined(_MSC_VER) && defined(_M_IX86)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/game/render_rest/src/rr_draw_sort32.h	2	#if defined(_MSC_VER) && defined(_M_IX86)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/game/rest_lift/src/rl_dcall_rows.cpp	10	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/rest_lift2/src/r2_dcall_rows.cpp	10	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/rest_lift3/src/rl3_dcall_rows.cpp	10	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/ui/gui/gui_manager_widget/manager.h	1	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/ui/gui/gui_manager_widget/manager.h	173	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/ui/gui/markers_support/steering.h	1	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/ui/gui/markers_support/steering.h	48	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/ui/gui/pick_counters/binoculars.h	1	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/ui/gui/pick_counters/binoculars.h	83	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/ui/gui/pick_counters/binoculars.h	88	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/units/unit_entity/include/ue_env.h	146	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/units/unit_entity/src/ue_game32.cpp	503	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/units/unit_entity/src/ue_l3_a.h	1	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/units/unit_entity/src/ue_l3_a.h	489	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/units/unit_entity/src/ue_l3_a.h	545	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/units/vehicle_device/replace/vd_classes.h	50	#if defined(_MSC_VER) && defined(_M_IX86)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/game/weapons/collide/damage/dmg_core.cpp	52	#ifdef _WIN32	export mark of a function for each compiler
+src/game/weapons/collide/hook/fast/dyn_fast.cpp	15	#if defined(_M_X64) || defined(__x86_64__) || defined(_M_IX86) || defined(__i386__) || defined(__SSE2__)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/game/weapons/collide/hook/fast/dyn_fast.cpp	19	#if defined(_MSC_VER)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/game/weapons/collide/hook/fast/dyn_fast.cpp	44	#if defined(_MSC_VER) && !defined(__clang__)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/game/weapons/guns/fast/guns_fast.h	14	#if defined(_MSC_VER)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/game/weapons/guns/fast/guns_fast.h	54	#if defined(_MSC_VER)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/game/weapons/guns/fast/guns_fast_kernels.cpp	4	#if defined(_MSC_VER)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/game/weapons/guns/fast/guns_fast_kernels.cpp	14	#if defined(GUNS_FAST_AVX) && defined(_MSC_VER)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/game/weapons/guns/include/guns_env.h	162	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/weapons/guns/src/guns_game32.cpp	485	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/weapons/weapon/src/weapon_game32.cpp	617	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/weapons/weapon/src/weapon_proj.h	391	#if defined(_M_X64)	MSVC linker alias spelling differs for x86 and x64.
+src/game/world/game_world/include/gw_env.h	153	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/world/game_world/src/gw_game32.cpp	381	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/world/game_world/src/gw_world3.h	1	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/world/game_world/src/gw_world3.h	232	#ifdef X64_PORT	Both module builds select the port via port.py or pre_x64.h. Keep the guest alternative for other targets.
+src/game/world/scene_data/include/scd_env.h	170	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/world/scene_data/src/scd_game32.cpp	227	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/world/world_geo/include/wgeo_env.h	196	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/game/world/world_geo/src/wgeo_game32.cpp	356	#if DCALL_ENABLE	Module builds both define DCALL_ENABLE=0. Direct calls belong to the DLL configuration.
+src/runtime/x32lift.h	14	#if defined(_MSC_VER)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/shared/entry/motion_kernel.h	45	#if defined(__GNUC__)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/shared/entry/plane_kernel.h	82	#if defined(__GNUC__)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/shared/entry/ship_kernel.h	69	#if defined(__GNUC__)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/shared/entry/world_shots_link.h	16	#if !defined(_M_IX86) && !defined(_M_X64)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/shared/ipc/lift_counter.h	7	#if defined(BSP_LIFT_PLAIN_COUNTER) && BSP_LIFT_PLAIN_COUNTER	Windows long is four bytes. Linux uses the four-byte interlocked helper.
+src/shared/low32.h	12	#if defined(BSP_CHECK_ADDRESSES)	Checked memory in sanitizer or oracle runs.
+src/shared/msl_step.h	33	#if defined(_MSC_VER) && defined(_M_IX86)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/shared/msl_trace.h	77	#ifdef _MSC_VER	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/shared/n3/n3_shadow_cascade.cpp	5	#ifdef _MSC_VER	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/shared/n3/n3_shadow_cascade.cpp	13	#if defined(_MSC_VER)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/shared/ocean_snap_ipc.h	18	#if defined(_MSC_VER)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/shared/ocean_snap_ipc.h	69	#if defined(_MSC_VER)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/shared/ocean_snap_ipc.h	76	#if defined(_MSC_VER)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/shared/ocean_snap_ipc.h	86	#if defined(_MSC_VER)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/shared/ocean_snap_ipc.h	88	#if defined(_M_X64) || defined(_M_IX86)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/boot/engine_log.cpp	5	#ifdef _WIN32	engine.log with each system's lock and clock; clean/tests/lx_boot
+src/x64/boot/engine_log.cpp	16	#ifdef _WIN32	engine.log with each system's lock and clock; clean/tests/lx_boot
+src/x64/boot/engine_log.cpp	50	#ifdef _WIN32	engine.log with each system's lock and clock; clean/tests/lx_boot
+src/x64/boot/engine_log.cpp	85	#ifdef _WIN32	engine.log with each system's lock and clock; clean/tests/lx_boot
+src/x64/clean/entry.h	36	#elif !(defined(_MSC_VER) && defined(_M_X64))	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/clean/entry.h	42	#if defined(_MSC_VER) && defined(_M_X64)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/clean/guestfn.h	7	#if defined(_WIN32)	the program's own address range, stack bounds, headers and function table: named differently by each system
+src/x64/clean/guestfn.h	14	#if defined(_WIN32)	the program's own address range, stack bounds, headers and function table: named differently by each system
+src/x64/clean/guestfn.h	67	#ifdef _WIN32	the program's own address range, stack bounds, headers and function table: named differently by each system
+src/x64/clean/jobs.cpp	8	#if defined(_WIN32)	start of a thread, clock and the guard of a late helper (__try / signal); the pool itself is one text, clean/tests/jobs
+src/x64/clean/jobs.cpp	31	#if defined(_WIN32)	start of a thread, clock and the guard of a late helper (__try / signal); the pool itself is one text, clean/tests/jobs
+src/x64/clean/jobs.cpp	60	#if defined(_WIN32)	start of a thread, clock and the guard of a late helper (__try / signal); the pool itself is one text, clean/tests/jobs
+src/x64/clean/late_fault.h	6	#if !defined(_WIN32)	start of a thread, clock and the guard of a late helper (__try / signal); the pool itself is one text, clean/tests/jobs
+src/x64/clean/linux/boot/main_linux.cpp	11	#if defined(BOOT_ROWS)	Linux boot with player rows linked, omitted in the standalone runtime test.
+src/x64/clean/linux/boot/main_linux.cpp	28	#if defined(BOOT_ROWS)	Linux boot with player rows linked, omitted in the standalone runtime test.
+src/x64/clean/linux/boot/main_linux.cpp	77	#if defined(BOOT_ROWS)	Linux boot with player rows linked, omitted in the standalone runtime test.
+src/x64/clean/linux/boot/main_linux.cpp	99	#if defined(BOOT_ROWS)	Linux boot with player rows linked, omitted in the standalone runtime test.
+src/x64/clean/linux/boot/main_linux.cpp	114	#if defined(BOOT_ROWS)	Linux boot with player rows linked, omitted in the standalone runtime test.
+src/x64/clean/linux/boot/main_linux.cpp	120	#if defined(BOOT_ROWS)	Linux boot with player rows linked, omitted in the standalone runtime test.
+src/x64/clean/linux/boot/main_linux.cpp	124	#if defined(BOOT_ROWS)	Linux boot with player rows linked, omitted in the standalone runtime test.
+src/x64/clean/linux/media/film_hash_test.cpp	41	#ifdef _WIN32	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/clean/linux/media/imp_film_test.cpp	13	#ifdef _WIN32	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/clean/linux/media/imp_film_test.cpp	62	#ifdef _WIN32	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/clean/linux/media/imp_fmod_test.cpp	12	#ifdef _WIN32	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/clean/linux/media/imp_fmod_test.cpp	263	#ifdef _WIN32	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/clean/linux/media/media_rt.cpp	6	#ifndef _WIN32	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/clean/linux/media/media_rt.cpp	31	#ifdef _WIN32	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/clean/linux/native/compat_gcc.h	5	#if !defined(_MSC_VER)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/clean/linux/native/compat_gcc.h	37	#if defined(BSP_ORACLE_RUNTIME)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/clean/lowstack.h	9	#if defined(_WIN32)	the program's own address range, stack bounds, headers and function table: named differently by each system
+src/x64/clean/own/crt.cpp	9	#if defined(_WIN32)	a header, and the width of a wide letter (16 bits in the game on both)
+src/x64/clean/own/crt.cpp	87	#if defined(_MSC_VER)	a header, and the width of a wide letter (16 bits in the game on both)
+src/x64/clean/own/crt/crt2008_fmt.cpp	12	#ifdef _WIN32	letters above U+00FF: Windows asks the system, Linux has the list of its blanks (the only class the game asks there)
+src/x64/clean/own/crt/crt2008_fmt.cpp	528	#ifdef _WIN32	letters above U+00FF: Windows asks the system, Linux has the list of its blanks (the only class the game asks there)
+src/x64/clean/own/crt/crt2008_math.c	15	#if !defined(CRT2008_X87_SOFT) && defined(_MSC_VER) && (defined(_M_IX86) || defined(_M_X64)) && !defined(_M_ARM64EC)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/clean/own/crt/crt2008_math.c	20	#if defined(_MSC_VER)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/clean/own/crt/crt2008_num.c	6	#ifdef _MSC_VER	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/clean/own/crt/crt2008_num.c	10	#ifdef _MSC_VER	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/clean/own/crt/crt2008_shim.h	27	#ifdef _WIN32	a header, and the width of a wide letter (16 bits in the game on both)
+src/x64/clean/own/crt/crt2008_x87hw.h	50	#if defined(_M_X64)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/clean/own/crt/vm64_num.c	12	#if defined(_M_X64) || defined(__x86_64__) || defined(_M_IX86) || defined(__i386__)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/clean/own/crt/vm64_num.h	23	#if defined(_MSC_VER)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/clean/own/effects/clouds.cpp	11	#if defined(_MSC_VER)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/clean/own/fx/flags.cpp	157	#ifdef _WIN32	the path of a flag texture for the renderer: UTF-16 to UTF-8 / a host path that is UTF-8 already
+src/x64/clean/own/fx/hull_decals.cpp	31	#if defined(_WIN32) || defined(BSP_LINUX_BOOT) /* the Linux boot has the ring (d3d9/ring.cpp) and wrap_fn: same path as Windows */	the #else is the logic test host without a renderer; the Linux player (BSP_LINUX_BOOT) takes the Windows text
+src/x64/clean/own/fx/hull_decals.cpp	130	#if defined(_WIN32) || defined(BSP_LINUX_BOOT) /* the Linux boot has the ring (d3d9/ring.cpp) and wrap_fn: same path as Windows */	the #else is the logic test host without a renderer; the Linux player (BSP_LINUX_BOOT) takes the Windows text
+src/x64/clean/own/fx/hull_decals.cpp	149	#if defined(_WIN32) || defined(BSP_LINUX_BOOT) /* the Linux boot has the ring (d3d9/ring.cpp) and wrap_fn: same path as Windows */	the #else is the logic test host without a renderer; the Linux player (BSP_LINUX_BOOT) takes the Windows text
+src/x64/clean/own/fx/hull_decals.cpp	268	#if defined(_WIN32) || defined(BSP_LINUX_BOOT) /* the Linux boot has the ring (d3d9/ring.cpp) and wrap_fn: same path as Windows */	the #else is the logic test host without a renderer; the Linux player (BSP_LINUX_BOOT) takes the Windows text
+src/x64/clean/own/fx/night_light.cpp	34	#if defined(_WIN32) || defined(BSP_LINUX_BOOT) /* the Linux boot has the ring (d3d9/ring.cpp) and wrap_fn: same path as Windows */	the #else is the logic test host without a renderer; the Linux player (BSP_LINUX_BOOT) takes the Windows text
+src/x64/clean/own/fx/night_light.cpp	128	#if defined(_WIN32) || defined(BSP_LINUX_BOOT) /* the Linux boot has the ring (d3d9/ring.cpp) and wrap_fn: same path as Windows */	the #else is the logic test host without a renderer; the Linux player (BSP_LINUX_BOOT) takes the Windows text
+src/x64/clean/own/fx/night_light.cpp	204	#if defined(_WIN32) || defined(BSP_LINUX_BOOT) /* the Linux boot has the ring (d3d9/ring.cpp) and wrap_fn: same path as Windows */	the #else is the logic test host without a renderer; the Linux player (BSP_LINUX_BOOT) takes the Windows text
+src/x64/clean/own/fx/night_light.cpp	336	#if defined(_WIN32) || defined(BSP_LINUX_BOOT) /* the Linux boot has the ring (d3d9/ring.cpp) and wrap_fn: same path as Windows */	the #else is the logic test host without a renderer; the Linux player (BSP_LINUX_BOOT) takes the Windows text
+src/x64/clean/own/fx/night_light.cpp	408	#if defined(_WIN32) || defined(BSP_LINUX_BOOT) /* the Linux boot has the ring (d3d9/ring.cpp) and wrap_fn: same path as Windows */	the #else is the logic test host without a renderer; the Linux player (BSP_LINUX_BOOT) takes the Windows text
+src/x64/clean/own/fx/night_light.cpp	422	#ifndef _WIN32	the #else is the logic test host without a renderer; the Linux player (BSP_LINUX_BOOT) takes the Windows text
+src/x64/clean/own/fx/splash_foam.cpp	17	#if defined(_WIN32) || defined(BSP_LINUX_BOOT) /* the Linux boot has the ring (d3d9/ring.cpp) and wrap_fn: same path as Windows */	the #else is the logic test host without a renderer; the Linux player (BSP_LINUX_BOOT) takes the Windows text
+src/x64/clean/own/fx/splash_foam.cpp	49	#if defined(_WIN32) || defined(BSP_LINUX_BOOT) /* the Linux boot has the ring (d3d9/ring.cpp) and wrap_fn: same path as Windows */	the #else is the logic test host without a renderer; the Linux player (BSP_LINUX_BOOT) takes the Windows text
+src/x64/clean/own/fx/splash_foam.cpp	103	#if defined(_WIN32) || defined(BSP_LINUX_BOOT) /* the Linux boot has the ring (d3d9/ring.cpp) and wrap_fn: same path as Windows */	the #else is the logic test host without a renderer; the Linux player (BSP_LINUX_BOOT) takes the Windows text
+src/x64/clean/own/hot.h	29	#if defined(BSP_CHECK_ADDRESSES)	Checked memory in sanitizer or oracle runs.
+src/x64/clean/own/lua64.cpp	12	#ifdef _WIN32	a header, and the width of a wide letter (16 bits in the game on both)
+src/x64/clean/own/lua64.cpp	37	#if defined(_MSC_VER)	a header, and the width of a wide letter (16 bits in the game on both)
+src/x64/clean/own/lua64.cpp	90	#if !defined(_MSC_VER)	a header, and the width of a wide letter (16 bits in the game on both)
+src/x64/clean/own/lua64.cpp	251	#if defined(_MSC_VER)	a header, and the width of a wide letter (16 bits in the game on both)
+src/x64/clean/own/lua64/lauxlib.c	541	#ifdef _WIN32	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/clean/own/lua64/lauxlib.c	547	#ifdef _WIN32	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/clean/own/lua64/luaconf.h	33	#if !defined(LUA_ANSI) && defined(_WIN32)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/clean/own/lua64/luaconf.h	84	#if defined(_WIN32)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/clean/own/lua64/luaconf.h	114	#if defined(_WIN32)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/clean/own/lua64/luaconf.h	186	#elif defined(__GNUC__) && ((__GNUC__*100 + __GNUC_MINOR__) >= 302) && \	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/clean/own/lua64/table_cache.h	2	#ifdef _WIN32	the library of the hash is named to the Windows linker
+src/x64/clean/own/lua64/vm64_num.c	5	#if defined(_M_X64) || defined(__x86_64__) || defined(_M_IX86) || defined(__i386__)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/clean/own/lua64/vm64_num.h	22	#if defined(_MSC_VER)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/clean/own/menu/options/perf_overlay_option.cpp	8	#ifndef WIN32_LEAN_AND_MEAN	Reduce Windows SDK header surface.
+src/x64/clean/own/menu/options/perf_overlay_option.cpp	12	#if !defined(_WIN32)	"/" in file names, rename and named event of each system; the same keys and files are written
+src/x64/clean/own/menu/options/perf_overlay_option.cpp	61	#if defined(_WIN32)	"/" in file names, rename and named event of each system; the same keys and files are written
+src/x64/clean/own/menu/options/perf_overlay_option.cpp	89	#if defined(_WIN32)	"/" in file names, rename and named event of each system; the same keys and files are written
+src/x64/clean/own/menu/options/perf_overlay_option.cpp	181	#if defined(_WIN32)	"/" in file names, rename and named event of each system; the same keys and files are written
+src/x64/clean/own/menu/options/video_caps.inl	19	#ifndef WIN32_LEAN_AND_MEAN	Reduce Windows SDK header surface.
+src/x64/clean/own/menu/options/video_caps.inl	23	#if defined(_WIN32)	what the graphics card can do: DXGI / D3D12 on Windows, Vulkan on Linux
+src/x64/clean/own/menu/options/video_caps.inl	45	#if defined(_WIN32)	what the graphics card can do: DXGI / D3D12 on Windows, Vulkan on Linux
+src/x64/clean/own/menu/options/video_page.cpp	14	#if !defined(_WIN32)	"/" in file names, rename and named event of each system; the same keys and files are written
+src/x64/clean/own/menu/options/video_page.cpp	50	#if defined(_WIN32)	"/" in file names, rename and named event of each system; the same keys and files are written
+src/x64/clean/own/menu/options/video_page.cpp	74	#if !defined(_WIN32)	"/" in file names, rename and named event of each system; the same keys and files are written
+src/x64/clean/own/menu/options/video_page.cpp	81	#if defined(_WIN32)	"/" in file names, rename and named event of each system; the same keys and files are written
+src/x64/clean/own/planes/airgroup.cpp	27	#if defined(_WIN32)	the new file takes the place of the old one: MoveFileExW here, the same two functions for Linux in linux/native/compat_gcc.h
+src/x64/clean/own/script/lua_scan.cpp	13	#ifdef _MSC_VER	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/clean/own/shared/exe_fields.h	11	#ifdef _MSC_VER	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/clean/own/shared/exe_fields.h	196	#ifdef _MSC_VER	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/clean/own/shared/handles.h	26	#if !defined(BSP_OWNER_PAGES) && defined(BSP_CHECK_ADDRESSES) && (defined(_WIN32) || defined(BSP_ASAN) || !defined(BSP_LINUX_BOOT))	Checked memory in sanitizer or oracle runs.
+src/x64/clean/own/shared/handles.h	29	#if defined(_WIN32)	reserving and giving memory above 4 GB with each system's call; which builds give every block pages of its own; tools/checks/owner_high.py
+src/x64/clean/own/shared/handles.h	58	#if defined(_WIN32)	reserving and giving memory above 4 GB with each system's call; which builds give every block pages of its own; tools/checks/owner_high.py
+src/x64/clean/own/shared/handles.h	69	#if defined(BSP_ASAN) && !defined(_WIN32)	reserving and giving memory above 4 GB with each system's call; which builds give every block pages of its own; tools/checks/owner_high.py
+src/x64/clean/own/shared/handles.h	83	#if defined(BSP_CHECK_ADDRESSES)	Checked memory in sanitizer or oracle runs.
+src/x64/clean/own/shared/handles.h	93	#if !defined(_WIN32)	reserving and giving memory above 4 GB with each system's call; which builds give every block pages of its own; tools/checks/owner_high.py
+src/x64/clean/own/shared/handles.h	110	#if defined(_WIN32) && defined(BSP_CHECK_ADDRESSES)	Checked memory in sanitizer or oracle runs.
+src/x64/clean/own/shared/handles.h	130	#if defined(_WIN32)	reserving and giving memory above 4 GB with each system's call; which builds give every block pages of its own; tools/checks/owner_high.py
+src/x64/clean/own/shared/handles.h	147	#if defined(BSP_CHECK_ADDRESSES)	Checked memory in sanitizer or oracle runs.
+src/x64/clean/own/shared/handles.h	172	#if defined(_WIN32)	reserving and giving memory above 4 GB with each system's call; which builds give every block pages of its own; tools/checks/owner_high.py
+src/x64/clean/own/shared/handles.h	269	#if defined(BSP_CHECK_ADDRESSES)	Checked memory in sanitizer or oracle runs.
+src/x64/clean/own/shared/handles.h	293	#elif defined(_WIN32)	reserving and giving memory above 4 GB with each system's call; which builds give every block pages of its own; tools/checks/owner_high.py
+src/x64/clean/own/shared/handles.h	302	#if defined(_WIN32) && defined(BSP_CHECK_ADDRESSES)	Checked memory in sanitizer or oracle runs.
+src/x64/clean/own/shared/handles.h	512	#if defined(BSP_CHECK_ADDRESSES) && defined(__GNUC__)	Checked memory in sanitizer or oracle runs.
+src/x64/clean/own/shared/os_sync.h	7	#if defined(_WIN32)	wait and wake: WaitOnAddress / futex
+src/x64/clean/own/shared/retired_watch.cpp	8	#if defined(_WIN32)	see env BSP_WATCH_RETIRED: the log of a test uses Windows guard pages, the stop works on both
+src/x64/clean/own/shared/retired_watch.cpp	24	#if defined(_WIN32)	see env BSP_WATCH_RETIRED: the log of a test uses Windows guard pages, the stop works on both
+src/x64/clean/own/shared/retired_watch.cpp	34	#if defined(_WIN32)	see env BSP_WATCH_RETIRED: the log of a test uses Windows guard pages, the stop works on both
+src/x64/clean/own/shared/retired_watch.cpp	274	#if defined(_WIN32)	see env BSP_WATCH_RETIRED: the log of a test uses Windows guard pages, the stop works on both
+src/x64/clean/own/shared/retired_watch.cpp	292	#if defined(_WIN32)	see env BSP_WATCH_RETIRED: the log of a test uses Windows guard pages, the stop works on both
+src/x64/clean/own/shared/va_places.h	10	#if defined(_MSC_VER)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/clean/own/shared/va_places.h	12	#elif defined(__x86_64__) && defined(__GNUC__)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/clean/own/ships/hydro.cpp	31	#ifdef _MSC_VER	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/clean/pre_x64.h	4	#if defined(_WIN32)	the program's own address range, stack bounds, headers and function table: named differently by each system
+src/x64/clean/replace.cpp	115	#if !defined(_WIN32)	the program's own address range, stack bounds, headers and function table: named differently by each system
+src/x64/clean/win_long.h	7	#if defined(_MSC_VER)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/d3d9/device.cpp	34	#ifdef _WIN32	the window of the game: a HWND, on Linux asked from the window side (SDL)
+src/x64/d3d9/facade.cpp	69	#if !defined(_WIN32)	on Linux the window system must be started before the monitor's sizes can be asked; Windows answers at once; who says that the sizes are the monitor's: Windows whenever it lists any, Linux only with SDL's own list and a window (d3d9p_monitorRead)
+src/x64/d3d9/facade.cpp	79	#if defined(_WIN32)	on Linux the window system must be started before the monitor's sizes can be asked; Windows answers at once; who says that the sizes are the monitor's: Windows whenever it lists any, Linux only with SDL's own list and a window (d3d9p_monitorRead)
+src/x64/d3d9/picture.h	52	#ifdef _WIN32	PNG and JPG inside .dds files: Windows' decoder / libpng and libjpeg, pictures compared by d3d9/linux/pic_check.py
+src/x64/d3d9/player_root.h	9	#ifdef _WIN32	the folder of boot.ini: above bin\ on Windows, the run folder on Linux; tests/lx_picture
+src/x64/d3d9/player_root.h	17	#ifdef _WIN32	the folder of boot.ini: above bin\ on Windows, the run folder on Linux; tests/lx_picture
+src/x64/d3d9/ring.cpp	32	#ifdef _WIN32	a loaded DLL or renderer=1 (own process) exist on Windows only; options of bsp_user.ini come from bsp.sh on Linux; the hand-over of the records is one text (tests/d3d9/linux/render_thread.py); the wait for a batch lets window messages through on Windows and is a condition variable on Linux; the thread's name in top
+src/x64/d3d9/ring.cpp	52	#ifdef _WIN32	a loaded DLL or renderer=1 (own process) exist on Windows only; options of bsp_user.ini come from bsp.sh on Linux; the hand-over of the records is one text (tests/d3d9/linux/render_thread.py); the wait for a batch lets window messages through on Windows and is a condition variable on Linux; the thread's name in top
+src/x64/d3d9/ring.cpp	107	#ifdef _WIN32	a loaded DLL or renderer=1 (own process) exist on Windows only; options of bsp_user.ini come from bsp.sh on Linux; the hand-over of the records is one text (tests/d3d9/linux/render_thread.py); the wait for a batch lets window messages through on Windows and is a condition variable on Linux; the thread's name in top
+src/x64/d3d9/ring.cpp	219	#ifdef _WIN32	a loaded DLL or renderer=1 (own process) exist on Windows only; options of bsp_user.ini come from bsp.sh on Linux; the hand-over of the records is one text (tests/d3d9/linux/render_thread.py); the wait for a batch lets window messages through on Windows and is a condition variable on Linux; the thread's name in top
+src/x64/d3d9/ring.cpp	256	#ifdef _WIN32	a loaded DLL or renderer=1 (own process) exist on Windows only; options of bsp_user.ini come from bsp.sh on Linux; the hand-over of the records is one text (tests/d3d9/linux/render_thread.py); the wait for a batch lets window messages through on Windows and is a condition variable on Linux; the thread's name in top
+src/x64/d3d9/ring.cpp	377	#ifdef _WIN32	a loaded DLL or renderer=1 (own process) exist on Windows only; options of bsp_user.ini come from bsp.sh on Linux; the hand-over of the records is one text (tests/d3d9/linux/render_thread.py); the wait for a batch lets window messages through on Windows and is a condition variable on Linux; the thread's name in top
+src/x64/d3d9/ring.cpp	387	#ifndef _WIN32	a loaded DLL or renderer=1 (own process) exist on Windows only; options of bsp_user.ini come from bsp.sh on Linux; the hand-over of the records is one text (tests/d3d9/linux/render_thread.py); the wait for a batch lets window messages through on Windows and is a condition variable on Linux; the thread's name in top
+src/x64/d3d9/ring.cpp	408	#ifndef _WIN32	a loaded DLL or renderer=1 (own process) exist on Windows only; options of bsp_user.ini come from bsp.sh on Linux; the hand-over of the records is one text (tests/d3d9/linux/render_thread.py); the wait for a batch lets window messages through on Windows and is a condition variable on Linux; the thread's name in top
+src/x64/d3d9/ring.cpp	418	#ifdef _WIN32	a loaded DLL or renderer=1 (own process) exist on Windows only; options of bsp_user.ini come from bsp.sh on Linux; the hand-over of the records is one text (tests/d3d9/linux/render_thread.py); the wait for a batch lets window messages through on Windows and is a condition variable on Linux; the thread's name in top
+src/x64/d3d9/ring.cpp	429	#ifdef _WIN32	a loaded DLL or renderer=1 (own process) exist on Windows only; options of bsp_user.ini come from bsp.sh on Linux; the hand-over of the records is one text (tests/d3d9/linux/render_thread.py); the wait for a batch lets window messages through on Windows and is a condition variable on Linux; the thread's name in top
+src/x64/d3d9/ring.cpp	442	#ifndef _WIN32	a loaded DLL or renderer=1 (own process) exist on Windows only; options of bsp_user.ini come from bsp.sh on Linux; the hand-over of the records is one text (tests/d3d9/linux/render_thread.py); the wait for a batch lets window messages through on Windows and is a condition variable on Linux; the thread's name in top
+src/x64/d3d9/ring.cpp	450	#ifdef _WIN32	a loaded DLL or renderer=1 (own process) exist on Windows only; options of bsp_user.ini come from bsp.sh on Linux; the hand-over of the records is one text (tests/d3d9/linux/render_thread.py); the wait for a batch lets window messages through on Windows and is a condition variable on Linux; the thread's name in top
+src/x64/d3d9/ring.cpp	456	#ifdef _WIN32	a loaded DLL or renderer=1 (own process) exist on Windows only; options of bsp_user.ini come from bsp.sh on Linux; the hand-over of the records is one text (tests/d3d9/linux/render_thread.py); the wait for a batch lets window messages through on Windows and is a condition variable on Linux; the thread's name in top
+src/x64/d3d9/ring.h	37	#ifndef _WIN32	the window of the game: a HWND, on Linux asked from the window side (SDL)
+src/x64/d3d9/short_many.h	181	#ifdef _WIN32	start of a thread, clock and the guard of a late helper (__try / signal); the pool itself is one text, clean/tests/jobs
+src/x64/d3d9/short_many.h	184	#ifdef _WIN32	start of a thread, clock and the guard of a late helper (__try / signal); the pool itself is one text, clean/tests/jobs
+src/x64/d3d9/video_pace.cpp	20	#if defined(_WIN32)	refresh rate of the monitor and replacing boot.ini with each system's call; tests/lx_picture
+src/x64/d3d9/video_pace.cpp	48	#if defined(_WIN32)	refresh rate of the monitor and replacing boot.ini with each system's call; tests/lx_picture
+src/x64/d3d9/video_pace.cpp	56	#if defined(_WIN32)	refresh rate of the monitor and replacing boot.ini with each system's call; tests/lx_picture
+src/x64/d3d9/video_pace.cpp	103	#if defined(_WIN32)	refresh rate of the monitor and replacing boot.ini with each system's call; tests/lx_picture
+src/x64/d3d9/video_pace.cpp	119	#if defined(_WIN32)	refresh rate of the monitor and replacing boot.ini with each system's call; tests/lx_picture
+src/x64/eh/eh.cpp	4	#if defined(_WIN32)	name of a thread for the debugger
+src/x64/eh/eh.cpp	58	#if defined(_WIN32)	name of a thread for the debugger
+src/x64/imports/audio/media_os.h	20	#ifdef _WIN32	one mixer on both: thread, file and library calls, Pulse / ALSA instead of WASAPI, the film library by name
+src/x64/imports/audio/media_os.h	35	#ifdef _WIN32	one mixer on both: thread, file and library calls, Pulse / ALSA instead of WASAPI, the film library by name
+src/x64/imports/audio/media_os.h	42	#ifdef _WIN32	one mixer on both: thread, file and library calls, Pulse / ALSA instead of WASAPI, the film library by name
+src/x64/imports/audio/media_os.h	55	#ifdef _WIN32	one mixer on both: thread, file and library calls, Pulse / ALSA instead of WASAPI, the film library by name
+src/x64/imports/audio/media_os.h	74	#ifdef _WIN32	one mixer on both: thread, file and library calls, Pulse / ALSA instead of WASAPI, the film library by name
+src/x64/imports/audio/media_os.h	86	#ifdef _WIN32	one mixer on both: thread, file and library calls, Pulse / ALSA instead of WASAPI, the film library by name
+src/x64/imports/audio/media_os.h	94	#ifdef _WIN32	one mixer on both: thread, file and library calls, Pulse / ALSA instead of WASAPI, the film library by name
+src/x64/imports/audio/media_os.h	102	#ifdef _WIN32	one mixer on both: thread, file and library calls, Pulse / ALSA instead of WASAPI, the film library by name
+src/x64/imports/audio/media_os.h	109	#ifdef _WIN32	one mixer on both: thread, file and library calls, Pulse / ALSA instead of WASAPI, the film library by name
+src/x64/imports/films/bik_file.h	4	#ifdef _WIN32	file, library and clock calls; the same film decoder
+src/x64/imports/films/bik_file.h	14	#ifdef _WIN32	file, library and clock calls; the same film decoder
+src/x64/imports/films/bink64/glue/bink64.h	9	#if !defined(_WIN32)	export mark of a function for each compiler
+src/x64/imports/films/bink64/glue/config.h	104	#ifndef _WIN32	the film decoder's settings for each compiler
+src/x64/imports/films/film_play.h	13	#ifndef _WIN32	file, library and clock calls; the same film decoder
+src/x64/imports/films/film_play.h	23	#ifdef _WIN32	file, library and clock calls; the same film decoder
+src/x64/imports/films/film_play.h	30	#ifdef _WIN32	file, library and clock calls; the same film decoder
+src/x64/imports/imp.h	4	#ifdef __linux__	the headers and types behind the same imports; files go through linux/file_posix.cpp there
+src/x64/imports/imp_input.cpp	66	#ifndef _WIN32	dinput8 and user32 over SDL2 on Linux; tests/user_test.sh
+src/x64/imports/imp_kernel32.cpp	4	#ifndef __linux__	the headers and types behind the same imports; files go through linux/file_posix.cpp there
+src/x64/imports/imp_kernel32.cpp	63	#ifndef __linux__	the headers and types behind the same imports; files go through linux/file_posix.cpp there
+src/x64/imports/imp_kernel32_file.cpp	2	#ifdef _WIN32	the headers and types behind the same imports; files go through linux/file_posix.cpp there
+src/x64/imports/imp_system.cpp	4	#ifndef __linux__	registry: Linux keeps the game's writes in registry.ini of the save folder, Windows only for the run; security and random calls written out
+src/x64/imports/imp_system.cpp	12	#ifdef __linux__	registry: Linux keeps the game's writes in registry.ini of the save folder, Windows only for the run; security and random calls written out
+src/x64/imports/imp_system.cpp	26	#ifdef __linux__	registry: Linux keeps the game's writes in registry.ini of the save folder, Windows only for the run; security and random calls written out
+src/x64/imports/imp_system.cpp	91	#ifdef __linux__	registry: Linux keeps the game's writes in registry.ini of the save folder, Windows only for the run; security and random calls written out
+src/x64/imports/imp_system.cpp	109	#ifndef __linux__	registry: Linux keeps the game's writes in registry.ini of the save folder, Windows only for the run; security and random calls written out
+src/x64/imports/imp_system.cpp	117	#ifdef __linux__	registry: Linux keeps the game's writes in registry.ini of the save folder, Windows only for the run; security and random calls written out
+src/x64/imports/imp_system.cpp	125	#ifndef __linux__	registry: Linux keeps the game's writes in registry.ini of the save folder, Windows only for the run; security and random calls written out
+src/x64/imports/imp_system.cpp	130	#ifdef __linux__	registry: Linux keeps the game's writes in registry.ini of the save folder, Windows only for the run; security and random calls written out
+src/x64/imports/imp_system.cpp	205	#ifdef __linux__	registry: Linux keeps the game's writes in registry.ini of the save folder, Windows only for the run; security and random calls written out
+src/x64/imports/imp_system.cpp	257	#ifndef __linux__	registry: Linux keeps the game's writes in registry.ini of the save folder, Windows only for the run; security and random calls written out
+src/x64/imports/imp_user32.cpp	2	#ifndef _WIN32	dinput8 and user32 over SDL2 on Linux; tests/user_test.sh
+src/x64/imports/imp_xlive.cpp	6	#ifndef __linux__	profile screen and frame limiter: file, key, mouse and sleep calls of each system; clean/tests/profile_screen
+src/x64/imports/imp_xlive.cpp	38	#ifndef __linux__	profile screen and frame limiter: file, key, mouse and sleep calls of each system; clean/tests/profile_screen
+src/x64/imports/imp_xlive.cpp	123	#ifdef __linux__	profile screen and frame limiter: file, key, mouse and sleep calls of each system; clean/tests/profile_screen
+src/x64/imports/imp_xlive.cpp	147	#ifdef __linux__	profile screen and frame limiter: file, key, mouse and sleep calls of each system; clean/tests/profile_screen
+src/x64/imports/imp_xlive.cpp	334	#ifdef __linux__	profile screen and frame limiter: file, key, mouse and sleep calls of each system; clean/tests/profile_screen
+src/x64/imports/imp_xlive.cpp	728	#ifndef __linux__	profile screen and frame limiter: file, key, mouse and sleep calls of each system; clean/tests/profile_screen
+src/x64/imports/linux/file_posix.cpp	9	#ifndef _WIN32	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/imports/linux/file_posix.cpp	212	#ifndef _WIN32	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/imports/linux/file_posix.h	85	#ifndef _WIN32	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/imports/linux/k32_posix.cpp	1	#ifdef __linux__	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/imports/live_miniaudio.cpp	2	#ifdef _WIN32	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/imports/picker.cpp	2	#ifdef _WIN32	profile screen and frame limiter: file, key, mouse and sleep calls of each system; clean/tests/profile_screen
+src/x64/imports/picker.cpp	31	#ifdef _WIN32	profile screen and frame limiter: file, key, mouse and sleep calls of each system; clean/tests/profile_screen
+src/x64/imports/picker.h	15	#ifndef _WIN32	profile screen and frame limiter: file, key, mouse and sleep calls of each system; clean/tests/profile_screen
+src/x64/renderer/rt_vk/rt_dxr.cpp	20	#ifndef WIN32_LEAN_AND_MEAN	Reduce Windows SDK header surface.
+src/x64/renderer/rt_vk/rt_test.cpp	21	#ifdef _WIN32	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/renderer/rt_vk/rt_test.cpp	25	#ifndef WIN32_LEAN_AND_MEAN	Reduce Windows SDK header surface.
+src/x64/renderer/rt_vk/rt_test.cpp	168	#ifdef _WIN32	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/renderer/rt_vk/rt_test.cpp	181	#ifdef _WIN32	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/renderer/rt_vk/rt_test.cpp	218	#ifdef _WIN32	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/renderer/rt_vk/rt_test.cpp	496	#ifdef _WIN32	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/renderer/rt_vk/rt_test.cpp	515	#ifdef _WIN32	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/renderer/rt_vk/rt_test.cpp	531	#ifdef _WIN32	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/renderer/rt_vk/rt_test.cpp	546	#ifdef _WIN32	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/renderer/rt_vk/rt_test.cpp	569	#ifdef _WIN32	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/renderer/rt_vk/rt_test.cpp	573	#ifdef _WIN32	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/renderer/rt_vk/rt_test.cpp	577	#ifdef _WIN32	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/renderer/rt_vk/rt_test.cpp	589	#ifndef _WIN32	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/renderer/rt_vk/rt_vk.cpp	11	#ifdef _WIN32	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/renderer/src/host_dx11/bsp_r4host.cpp	131	#ifdef _WIN32	the sizes of the panel, the desktop and the window come from SDL (Windows: the game counts real pixels); PNG writer, monitor rate, folder of the shader cache, and no window of its own on Linux (the game's SDL window); off screen a frame's end waits for the frame before (Windows always has a swap chain, which does it)
+src/x64/renderer/src/host_dx11/bsp_r4host.cpp	148	#ifdef _WIN32	the sizes of the panel, the desktop and the window come from SDL (Windows: the game counts real pixels); PNG writer, monitor rate, folder of the shader cache, and no window of its own on Linux (the game's SDL window); off screen a frame's end waits for the frame before (Windows always has a swap chain, which does it)
+src/x64/renderer/src/host_dx11/bsp_r4host.cpp	2470	#ifndef _WIN32	the sizes of the panel, the desktop and the window come from SDL (Windows: the game counts real pixels); PNG writer, monitor rate, folder of the shader cache, and no window of its own on Linux (the game's SDL window); off screen a frame's end waits for the frame before (Windows always has a swap chain, which does it)
+src/x64/renderer/src/host_dx11/bsp_r4host.cpp	2704	#if defined(__linux__)	the sizes of the panel, the desktop and the window come from SDL (Windows: the game counts real pixels); PNG writer, monitor rate, folder of the shader cache, and no window of its own on Linux (the game's SDL window); off screen a frame's end waits for the frame before (Windows always has a swap chain, which does it)
+src/x64/renderer/src/host_dx11/bsp_r4host.cpp	2714	#if defined(__linux__)	the sizes of the panel, the desktop and the window come from SDL (Windows: the game counts real pixels); PNG writer, monitor rate, folder of the shader cache, and no window of its own on Linux (the game's SDL window); off screen a frame's end waits for the frame before (Windows always has a swap chain, which does it)
+src/x64/renderer/src/host_dx11/bsp_r4host.cpp	2800	#ifndef _WIN32	the sizes of the panel, the desktop and the window come from SDL (Windows: the game counts real pixels); PNG writer, monitor rate, folder of the shader cache, and no window of its own on Linux (the game's SDL window); off screen a frame's end waits for the frame before (Windows always has a swap chain, which does it)
+src/x64/renderer/src/host_dx11/bsp_r4host.cpp	3034	#ifndef _WIN32	the sizes of the panel, the desktop and the window come from SDL (Windows: the game counts real pixels); PNG writer, monitor rate, folder of the shader cache, and no window of its own on Linux (the game's SDL window); off screen a frame's end waits for the frame before (Windows always has a swap chain, which does it)
+src/x64/renderer/src/host_dx11/bsp_r4host.cpp	3055	#ifndef _WIN32	the sizes of the panel, the desktop and the window come from SDL (Windows: the game counts real pixels); PNG writer, monitor rate, folder of the shader cache, and no window of its own on Linux (the game's SDL window); off screen a frame's end waits for the frame before (Windows always has a swap chain, which does it)
+src/x64/renderer/src/host_dx11/bsp_r4host.cpp	3060	#ifndef _WIN32	the sizes of the panel, the desktop and the window come from SDL (Windows: the game counts real pixels); PNG writer, monitor rate, folder of the shader cache, and no window of its own on Linux (the game's SDL window); off screen a frame's end waits for the frame before (Windows always has a swap chain, which does it)
+src/x64/renderer/src/host_dx11/bsp_r4host.cpp	3115	#ifndef _WIN32	the sizes of the panel, the desktop and the window come from SDL (Windows: the game counts real pixels); PNG writer, monitor rate, folder of the shader cache, and no window of its own on Linux (the game's SDL window); off screen a frame's end waits for the frame before (Windows always has a swap chain, which does it)
+src/x64/renderer/src/host_dx11/bsp_r4host.cpp	4473	#ifndef _WIN32	the sizes of the panel, the desktop and the window come from SDL (Windows: the game counts real pixels); PNG writer, monitor rate, folder of the shader cache, and no window of its own on Linux (the game's SDL window); off screen a frame's end waits for the frame before (Windows always has a swap chain, which does it)
+src/x64/renderer/src/host_dx11/bsp_r4host.cpp	4480	#ifdef _WIN32	the sizes of the panel, the desktop and the window come from SDL (Windows: the game counts real pixels); PNG writer, monitor rate, folder of the shader cache, and no window of its own on Linux (the game's SDL window); off screen a frame's end waits for the frame before (Windows always has a swap chain, which does it)
+src/x64/renderer/src/host_dx11/bsp_r4host_flags.inl	93	#if defined(__linux__)	Linux has no HLSL compiler: shaders come from the cache of the package, pack.py checks that none is missing
+src/x64/renderer/src/host_dx11/bsp_r4host_rt.inl	44	#ifdef _MSC_VER	a function name that differs between the compilers' libraries
+src/x64/renderer/src/host_dx11/bsp_r4host_rt.inl	108	#ifdef _WIN32	a function name that differs between the compilers' libraries
+src/x64/renderer/src/host_dx11/bsp_r4host_temporal.inl	35	#if defined(__linux__)	NVIDIA's DLSS part and its runtime have other names and places (registry, nvngx_dlss.dll beside the exe / libnvidia-ngx.so.1, lib/ of the package); Linux also asks for DXVK's NVX extensions (env DXVK_NATIVE_NVX); tools/checks/dlss_linux_check.py
+src/x64/renderer/src/host_dx11/bsp_r4host_temporal.inl	96	#if defined(__linux__)	NVIDIA's DLSS part and its runtime have other names and places (registry, nvngx_dlss.dll beside the exe / libnvidia-ngx.so.1, lib/ of the package); Linux also asks for DXVK's NVX extensions (env DXVK_NATIVE_NVX); tools/checks/dlss_linux_check.py
+src/x64/renderer/src/host_dx11/bsp_r4host_temporal.inl	138	#if defined(__linux__)	NVIDIA's DLSS part and its runtime have other names and places (registry, nvngx_dlss.dll beside the exe / libnvidia-ngx.so.1, lib/ of the package); Linux also asks for DXVK's NVX extensions (env DXVK_NATIVE_NVX); tools/checks/dlss_linux_check.py
+src/x64/renderer/src/host_dx11/bsp_r4host_temporal.inl	154	#if defined(__linux__)	NVIDIA's DLSS part and its runtime have other names and places (registry, nvngx_dlss.dll beside the exe / libnvidia-ngx.so.1, lib/ of the package); Linux also asks for DXVK's NVX extensions (env DXVK_NATIVE_NVX); tools/checks/dlss_linux_check.py
+src/x64/renderer/src/host_dx11/bsp_r4host_temporal.inl	162	#if defined(__linux__)	NVIDIA's DLSS part and its runtime have other names and places (registry, nvngx_dlss.dll beside the exe / libnvidia-ngx.so.1, lib/ of the package); Linux also asks for DXVK's NVX extensions (env DXVK_NATIVE_NVX); tools/checks/dlss_linux_check.py
+src/x64/renderer/src/host_dx11/bsp_r4host_temporal.inl	623	#if !defined(_MSC_VER)	NVIDIA's DLSS part and its runtime have other names and places (registry, nvngx_dlss.dll beside the exe / libnvidia-ngx.so.1, lib/ of the package); Linux also asks for DXVK's NVX extensions (env DXVK_NATIVE_NVX); tools/checks/dlss_linux_check.py
+src/x64/renderer/src/host_dx11/lib/bsp_r4lib_impl.inl	25	#ifndef _WIN32	the swap chain sits on the game's own SDL window; a child window on Windows
+src/x64/renderer/src/host_dx11/lib/bsp_r4lib_impl.inl	45	#ifdef _WIN32	the swap chain sits on the game's own SDL window; a child window on Windows
+src/x64/renderer/src/host_dx11/shader_cache.inl	39	#ifndef _WIN32	Linux has no HLSL compiler: shaders come from the cache of the package, pack.py checks that none is missing
+src/x64/renderer/src/host_dx11/shader_cache.inl	64	#ifdef _WIN32	Linux has no HLSL compiler: shaders come from the cache of the package, pack.py checks that none is missing
+src/x64/renderer/src/host_dx11/shader_cache.inl	109	#ifdef _WIN32	Linux has no HLSL compiler: shaders come from the cache of the package, pack.py checks that none is missing
+src/x64/renderer/src/host_dx11/shader_cache.inl	163	#ifndef _WIN32	Linux has no HLSL compiler: shaders come from the cache of the package, pack.py checks that none is missing
+src/x64/renderer/src/host_dx11/shader_cache.inl	182	#ifndef _WIN32	Linux has no HLSL compiler: shaders come from the cache of the package, pack.py checks that none is missing
+src/x64/renderer/src/host_dx11/shader_cache.inl	192	#ifdef _WIN32	Linux has no HLSL compiler: shaders come from the cache of the package, pack.py checks that none is missing
+src/x64/renderer/src/host_dx11/shader_cache.inl	199	#ifdef _WIN32	Linux has no HLSL compiler: shaders come from the cache of the package, pack.py checks that none is missing
+src/x64/renderer/src/host_dx11/shader_cache.inl	244	#ifdef _WIN32	Linux has no HLSL compiler: shaders come from the cache of the package, pack.py checks that none is missing
+src/x64/renderer/src/host_dx11/shader_cache.inl	266	#ifdef _WIN32	Linux has no HLSL compiler: shaders come from the cache of the package, pack.py checks that none is missing
+src/x64/renderer/src/host_dx11/shader_cache.inl	287	#ifdef _WIN32	Linux has no HLSL compiler: shaders come from the cache of the package, pack.py checks that none is missing
+src/x64/renderer/src/host_dx11/shot_file.h	17	#ifdef _WIN32	folder of the screenshots: Documents\My Games\BSP / the save folder
+src/x64/renderer/src/host_dx11/shot_file.h	27	#ifdef _WIN32	folder of the screenshots: Documents\My Games\BSP / the save folder
+src/x64/renderer/src/host_dx11/shot_file.h	41	#ifdef _WIN32	folder of the screenshots: Documents\My Games\BSP / the save folder
+src/x64/renderer/src/host_dx11/temporal/fsr2_dx11.inl	7	#if !defined(_MSC_VER)	a function name that differs between the compilers' libraries
+src/x64/renderer/src/shared/perf_overlay.h	128	#ifndef _WIN32	letters, graphics load and memory of the panel: GDI and PDH / built-in letters, NVML and /proc; tests/lx_picture
+src/x64/renderer/src/shared/perf_overlay.h	345	#ifndef _WIN32	letters, graphics load and memory of the panel: GDI and PDH / built-in letters, NVML and /proc; tests/lx_picture
+src/x64/renderer/src/shared/perf_overlay.h	371	#ifndef _WIN32	letters, graphics load and memory of the panel: GDI and PDH / built-in letters, NVML and /proc; tests/lx_picture
+src/x64/runtime/async_log.h	26	#ifdef _WIN32	the same ring on both sides: clock, sleep, write call, thread and its priority of each system; tests/async_log runs the same plants on both
+src/x64/runtime/async_log.h	43	#ifdef _WIN32	the same ring on both sides: clock, sleep, write call, thread and its priority of each system; tests/async_log runs the same plants on both
+src/x64/runtime/async_log.h	49	#ifdef _WIN32	the same ring on both sides: clock, sleep, write call, thread and its priority of each system; tests/async_log runs the same plants on both
+src/x64/runtime/async_log.h	66	#ifdef _WIN32	the same ring on both sides: clock, sleep, write call, thread and its priority of each system; tests/async_log runs the same plants on both
+src/x64/runtime/async_log.h	77	#ifdef _WIN32	the same ring on both sides: clock, sleep, write call, thread and its priority of each system; tests/async_log runs the same plants on both
+src/x64/runtime/async_log.h	85	#ifdef _WIN32	the same ring on both sides: clock, sleep, write call, thread and its priority of each system; tests/async_log runs the same plants on both
+src/x64/runtime/async_log.h	94	#ifdef _WIN32	the same ring on both sides: clock, sleep, write call, thread and its priority of each system; tests/async_log runs the same plants on both
+src/x64/runtime/async_log.h	211	#ifdef _WIN32	the same ring on both sides: clock, sleep, write call, thread and its priority of each system; tests/async_log runs the same plants on both
+src/x64/runtime/async_log.h	235	#ifdef _WIN32	the same ring on both sides: clock, sleep, write call, thread and its priority of each system; tests/async_log runs the same plants on both
+src/x64/runtime/async_log.h	247	#ifdef _WIN32	the same ring on both sides: clock, sleep, write call, thread and its priority of each system; tests/async_log runs the same plants on both
+src/x64/runtime/async_log.h	281	#if defined(__GNUC__)	the attribute that checks a printf text, only g++ has it
+src/x64/runtime/async_log.h	296	#ifdef _WIN32	the same ring on both sides: clock, sleep, write call, thread and its priority of each system; tests/async_log runs the same plants on both
+src/x64/runtime/home.cpp	10	#if defined(_WIN32)	the folder of the program: from the exe's path / G64_HOME
+src/x64/runtime/mem.cpp	28	#if !defined(_WIN32)	Linux: room below 2 GB kept for the graphics driver, the image read from a file
+src/x64/runtime/mem.cpp	40	#if !defined(_WIN32)	Linux: room below 2 GB kept for the graphics driver, the image read from a file
+src/x64/runtime/paths.cpp	5	#ifdef _WIN32	the headers and types behind the same imports; files go through linux/file_posix.cpp there
+src/x64/runtime/rt.cpp	153	#if !defined(_WIN32)	Linux: room below 2 GB kept for the graphics driver, the image read from a file
+src/x64/runtime/rt.cpp	158	#if !defined(_WIN32)	Linux: room below 2 GB kept for the graphics driver, the image read from a file
+src/x64/runtime/x32lift.h	14	#if defined(_MSC_VER)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified
+src/x64/runtime/x32lift.h	129	#if defined(_MSC_VER)	OPEN: compiler or host guard, player reachability and equivalent behaviour unverified

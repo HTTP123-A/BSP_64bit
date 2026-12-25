@@ -1,0 +1,36 @@
+# carrier4_panel.txt - G64_INPUT scenario (window 1280x720, JM07 started by G64_TEST): the air group presets by the player's own keys on Linux.
+# Return skips the film; Z = Support Manager, Escape closes it (its first entry is a carrier); F6 / F7 = preset 2 / 3 while set-up is free; after 90 s of mission
+# (setup_seconds) F5 = a change in battle: rearm m:ss; F8 = launch all (held until rearmed); wait for "airborne".
+# (Shift+F7 = save is not here: the input script takes one-word key names only, "Left Shift" is two; the ag flight saves by the test action.)
+state 13 90
+unit 90
+w 10
+mark skip the film: Return, twice
+key Return
+w 3
+key Return
+w 5
+key Return
+w 3
+mark support manager: Z
+key Z
+w 5
+mark preset 2: F6
+key F6
+w 5
+mark preset 3: F7
+key F7
+w 5
+clock 95 150
+mark in battle, preset 1: F5
+key F5
+w 6
+mark launch all: F8
+key F8
+w 10
+w 90
+mark support manager closed: Escape
+key Escape
+w 4
+meter
+end

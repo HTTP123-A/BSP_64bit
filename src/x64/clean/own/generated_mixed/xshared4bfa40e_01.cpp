@@ -98,30 +98,6 @@ s32 function_4C6880(MissionEntityLock* self) {
     return get->field_4;
 }
 
-// 4C7F10
-Object_11* NativeStringSet_Find(Object_10* self, Object_11* object, s32 arg2) {
-    const s32 result = exe::function_4C2140(self, arg2);
-    Object_12 local{};
-    local.field_4 = result;
-    checked::checkIterator(addressOf(self) != 0);
-    const s32 value_4 = self->field_4;
-    local.field_0.address = addressOf(self);
-    Object_12 local2{};
-    Object_12* object2{};
-    if (result != value_4 && !exe::NativeString_LessCaseInsensitive(arg2, result + 12)) {
-        object2 = &local;
-    }
-    else {
-        local2.field_4 = self->field_4;
-        local2.field_0.address = addressOf(self);
-        object2 = &local2;
-    }
-    const s32 value_42 = object2->field_4;
-    object->field_0.address = object2->field_0.address;
-    object->field_4 = value_42;
-    return object;
-}
-
 // 4C7F80
 Record14* Record14_Clear(Record14* self) {
     self->field_0 = 0;
@@ -149,11 +125,9 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mixed::ProfilerScope_End), "auto_mixed", "ProfilerScope_End", GAME_MEMBER(ProfilerScope_End)},
     {EXE_ROW(fn::mixed::function_4C6260), "auto_mixed", "function_4C6260", enter_4C6260},
     {EXE_ROW(fn::shared::fn_4C6880), "auto_mixed", "function_4C6880", GAME_MEMBER(function_4C6880)},
-    {EXE_ROW(fn::other::BSP_NativeStringSet_Find), "auto_mixed", "NativeStringSet_Find", GAME_MEMBER(NativeStringSet_Find)},
     {EXE_ROW(fn::other::BSP_Record14_Clear_004c7f80), "auto_mixed", "Record14_Clear", GAME_MEMBER(Record14_Clear)},
     {EXE_ROW(fn::shared::fn_4C8B30), "auto_mixed", "function_4C8B30", GAME_MEMBER(function_4C8B30)},
 };
-extern "C" const x32::Fn k3a_004C7F10 = GAME_MEMBER(NativeStringSet_Find); extern "C" void k3_004C7F10(x32::Cpu& c) { k3a_004C7F10(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

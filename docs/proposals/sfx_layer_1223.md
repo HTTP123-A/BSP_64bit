@@ -64,3 +64,18 @@ aa_ab.py check (23.12): PASS with the layer off and on. With the layer on the ba
 against -13.7 LUFS, tengo -13.1 against -11.6) and the limiter works as little as before (tengo > 1 dB 0.7 %, max 1.6 dB).
 Found on the way: a stereo copy of a mono wave sums up to 3 dB hotter in the mixer (tengo limiter 4-5 %); shaped Oerlikon loops
 and beds from the new waves blurred the v3 burst / plant checks - hence mono kept, loops EQ only, beds from the game's waves.
+
+## GUNSND_1224 (owner 24.12): wrong sounds and the loudness ladder
+
+- **Two playback routes were the cause of the uneven level.** Event sounds go through the distance curves and the family trims (the 5" got -10.5 dB). The direct banks
+  (`muzzle_6_inch.fsb`, 140 mm, 5_inch2, 12, nagato, 1600) play flat: 2D, no distance, first wave only, +11.4 dB in our fold of `setSpeakerMix`. Every gun is on an event now;
+  6", 12", 16" and 20" are aliases (`muzzle_8_inch~6in`, `muzzle_14_inch~12in`, `~16in`, `muzzle_jamato~1600`).
+  The fold itself is unchanged: other 2D sounds use it and it was never measured against FMOD.
+- **Mapping** by the real calibre (`gun_calibres.tsv`): `gun_table.py make` writes `scripts\datatables\autoload\zz_weapon_sound.lua` (runs last; new Effects rows 800-820 are copies of
+  the old row with another Sample, so flash and shake stay). `sfx_layer.py tables <dir>` puts it into a staging folder. Full list: `gun_sounds_1224.tsv`.
+- **Ladder**: `kLayerTrimDb` / `kLayerDuckDb` in `aa_mix.h` (layer off = byte-identical) and `level=` per bank in `sfx_layer.py`. The exe and the data belong together: ship both.
+- **Whole batteries** (recorded in the game, 24.12): gun against gun was not enough. The massed-fire bed took neither the family trim nor the volume the game sets on
+  its events (0.5), so a destroyer's 40 mm barrage was 1.7 dB over its 5" at 150 m and 6.9 dB at 400 m. Now the bed follows the event volume (`EventVol`, layer on or off) and
+  `kLayerBedDb`; far big guns get `BigMakeup`. After: 5" 8.1 dB over at 150 m, 5.1 dB at 400 m. `aa_ab.py check` with the layer on holds it ("battery ladder", plant `bedloud`).
+- **Check**: `tools/checks/gun_sound_ladder.py`, last step of `sfx_layer.py build`; meter `loudness.py`; barrage headroom `aa_ab.py check` (Ten-Go scene sets the level of the whole ladder).
+- **In the game**: `tools/win4060/flights/GUNSOUND.sh`; `sound_log=1|2|3` (live.ini / launcher key, off) logs each started event and writes the mix to `sound_mix.wav` (private).

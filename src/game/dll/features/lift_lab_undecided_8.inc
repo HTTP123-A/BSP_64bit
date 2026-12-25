@@ -2,7 +2,7 @@
 {::game::exe::fn::app::STL_UninitializedCopySettingsKeyedStrings_00839D, "app_core_lift", 5}, // STL_UninitializedCopySettingsKeyedStrings_00839DF0
 {::game::exe::fn::mission::writeKeyboard, "camera_input", 5}, // BSP_InputSettings_WriteKeyboardArchive
 {::game::exe::fn::other::BSP_PanelSequenceMap_BuyNode, "frontend_ui_lift", 5}, // BSP_PanelSequenceMap_BuyNode
-{::game::exe::fn::other::BSP_AwardRecord_DestroyActualStorage, "frontend_ui_lift", 5}, // BSP_AwardRecord_DestroyActualStorage
+{::game::exe::fn::awards::destroyRecord, "frontend_ui_lift", 5}, // BSP_AwardRecord_DestroyActualStorage
 {::game::exe::fn::other::BSP_AwardTracker_TickCooldowns, "frontend_ui_lift", 5}, // BSP_AwardTracker_TickCooldowns
 {::game::exe::fn::awardTracker::addStoredHint, "frontend_ui_lift", 5}, // BSP_AwardTracker_AddStoredHint
 {::game::exe::fn::other::BSP_RamImage_SaveTgaFile, "hard_lift", 5}, // BSP_RamImage_SaveTgaFile

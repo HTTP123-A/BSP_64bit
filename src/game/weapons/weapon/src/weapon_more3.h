@@ -1050,7 +1050,7 @@ enum : u32 {
     X_STL_ERASE_RANGE_4954F0 = ::game::exe::fn::other::STL_CheckedNativeStringVector_EraseRange_004954f,    // thiscall(vec, it* out, cont, first, cont, last), ret 14h
     X_STL_REC12_COPY_FWD = ::game::exe::fn::other::STL_Record12_CopyForward_00B6C360,        // cdecl(dst, end, src, alloc x3) -> eax
     X_LANDSCAPE_FWD_HEIGHT = ::game::exe::fn::entity::groundHeight,      // thiscall(land, x, z), ret 8 -> st0
-    G_GUNBOT_AIM_ERR_TABLE = ::game::exe::var::data::data_E19990,      // con tro bang 28 byte/muc: [+0Ch] thang, [+10h] mu
+    G_GUNBOT_AIM_ERR_TABLE = ::game::exe::var::skills::artillery,      // con tro bang 28 byte/muc: [+0Ch] thang, [+10h] mu
     X_NODE_BOUNDS_98A710 = ::game::exe::fn::other::node_bounds_0098a710,        // thiscall(node, V3* a, V3* b), ret 8
     X_TORPEDO_BOT_ATTACK_RANGE = ::game::exe::fn::torpedo::botAttackRange,  // thiscall(bot, float size, bool), ret 8 -> st0
 };

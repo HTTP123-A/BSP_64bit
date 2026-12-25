@@ -6,7 +6,7 @@
 
 namespace game::xshared94e780e {
 constexpr u32 kImport_WriteFile = game::exe::var::imports::writeFile;   // import
-constexpr u32 kTable_SceneTextChunkList = game::exe::var::rdata::rdata_D19B74;   // table of functions
+constexpr u32 kTable_SceneTextChunkList = game::exe::var::text::textChunkTable;   // table of functions
 constexpr u32 kTable_ZIterator___TOrderedMap_PBDVZString_iostdnet = game::exe::var::rdata::rdata_D250E0;   // table of functions
 constexpr u32 kTable_ZIterator___TRedBlackTree_V__TOrderedMapElement_PBDVZString_iostdnet = game::exe::var::rdata::rdata_D25084;   // table of functions
 constexpr u32 kTable_ZIterator___TRedBlackTree_V__TOrderedMapElement_PBDVZString_iostdnet_ = game::exe::var::rdata::rdata_D25064;   // table of functions

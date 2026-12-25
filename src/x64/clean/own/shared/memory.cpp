@@ -1,6 +1,7 @@
 // memory.cpp - the pool of small blocks. Every string of the game takes its memory here, some 10,000 times a second.
 #include "../shared/owners.h"
 #include "memory.h"
+#include "block_ring.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "game_calls.h"
 #include "../exe/addresses.h"
@@ -27,43 +28,7 @@ Singletons& singletons() {
 
 namespace {
 constexpr u32 kSizes = 150;                                               // blocks of 150 bytes and more come from the heap
-constexpr u32 kPlaces = 0x80000, kPlaceMask = kPlaces - 1;
-
-// The free blocks of all sizes share one ring of places. A size owns the places first .. last; when its part grows into the next one, that part moves
-// up by one place (its first block goes to its end), and so on.
-struct FreeRing {
-    Ref<void> places[kPlaces];
-    u32 first[kSizes], last[kSizes];                                      // last + 1 == first: none free
-    s32 count, most;
-
-    static u32 after(u32 place) { return (place + 1) & kPlaceMask; }
-    bool isEmpty(u32 size) const { return after(last[size]) == first[size]; }
-    void* take(u32 size) {
-        --count;
-        void* block = places[last[size]].get();
-        last[size] = (last[size] - 1) & kPlaceMask;
-        return block;
-    }
-    void put(void* block, u32 size) {
-        u32 carried = addressOf(block), part = size;
-        last[part] = after(last[part]);
-        for (u32 next = (size + 1) % kSizes; next != size && last[part] == first[next]; next = (next + 1) % kSizes) {
-            if (!isEmpty(next)) std::swap(carried, places[first[next]].address);
-            first[next] = after(first[next]);
-            last[next] = after(last[next]);
-            part = next;
-        }
-        places[last[part]].address = carried;
-        most = std::max(most, ++count);
-    }
-    void clear() {
-        for (u32 size = 0; size < kSizes; ++size) {
-            first[size] = size * (kPlaces / kSizes);
-            last[size] = (first[size] - 1) & (size == 0 ? kPlaceMask : ~0u);
-        }
-        count = most = 0;
-    }
-};
+using FreeRing = BlockRing<kSizes>;
 AT(FreeRing, first, 0x200000); AT(FreeRing, last, 0x200258); AT(FreeRing, count, 0x2004B0);
 
 struct Pool {

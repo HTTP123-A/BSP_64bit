@@ -922,6 +922,7 @@ modules/mission_rules/src/mr_sites5_ping.inc	src/game/mission/mission_rules/src/
 modules/mission_rules/src/mr_sites5_warn_a.inc	src/game/mission/mission_rules/src/mr_sites5_warn_a.inc
 modules/mission_rules/src/mr_sites5_warn_load.inc	src/game/mission/mission_rules/src/mr_sites5_warn_load.inc
 modules/mission_rules/src/mr_sites5_warn_rep.inc	src/game/mission/mission_rules/src/mr_sites5_warn_rep.inc
+modules/mission_rules/src/mr_spawn_ending.h	src/game/mission/mission_rules/src/mr_spawn_ending.h
 modules/mmod/mmod.cpp	src/game/mmod/mmod.cpp
 modules/mmod/mmod.h	src/game/mmod/mmod.h
 modules/mmod_hook/mmodload.cpp	src/game/mmod_hook/mmodload.cpp
@@ -1357,6 +1358,7 @@ shared/r4_perf_ipc.h	src/shared/r4_perf_ipc.h
 shared/r4_vini.h	src/shared/r4_vini.h
 shared/r7_ipc.h	src/shared/r7_ipc.h
 shared/r7g_encode.h	src/shared/r7g_encode.h
+shared/player_text.h	src/shared/player_text.h
 shared/r7g_ipc.h	src/shared/r7g_ipc.h
 shared/r7s_dec.h	src/shared/r7s_dec.h
 shared/r7s_enc.h	src/shared/r7s_enc.h
@@ -1367,3 +1369,4 @@ shared/ship_avoid.cpp	src/shared/ship_avoid.cpp
 shared/ship_avoid.h	src/shared/ship_avoid.h
 shared/sub_core.cpp	src/shared/sub_core.cpp
 shared/sub_core.h	src/shared/sub_core.h
+modules/camera64/bomb_sight_view.h	src/game/camera/camera64/bomb_sight_view.h

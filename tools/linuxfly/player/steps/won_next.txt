@@ -1,0 +1,36 @@
+# the mission is won (player_tail.lua, PLAYER_FLIGHT=win): the debriefing, and Return on Return into the next mission of the campaign
+clock 78 400
+hints off
+state 5 240
+w 8
+mark debriefing
+key Return
+w 5
+mark campaign: the next mission
+key Return
+w 5
+mark briefing of the next mission
+key Return
+w 3
+move -3000 -3000 1
+w 0.5
+move 152 422 60
+w 1
+pos 316 630
+w 0.3
+mark objectives, units, difficulty
+click left
+w 4
+click left
+w 4
+key Return
+state 12 120
+w 2
+key Return
+state 13 60
+unit 120
+w 3
+mark in the next mission
+hints on
+w 8
+meter

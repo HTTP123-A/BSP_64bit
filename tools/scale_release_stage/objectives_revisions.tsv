@@ -1,0 +1,23 @@
+mission	kind	num	where	key	en	vi	ja	zh-TW	th
+CHG07	hidden	1	hint	L.19dc588d5d2ad478	Two cruisers first. Cargo last.	Hai tuần dương hạm trước, tàu hàng sau.	巡洋艦2隻が先、貨物船は後。	先對付兩艘巡洋艦，再打貨船。	จัดการเรือลาดตระเวนสองลำก่อน เรือสินค้าทีหลัง
+CHG07	hidden	2	hint	L.a0a39c0c77292d02	Save the two prize freighters for last.	Để hai tàu hàng then chốt lại sau cùng.	重要貨物船2隻は最後に。	兩艘關鍵貨船留到最後。	เก็บเรือสินค้าเป้าหมายสองลำไว้ท้ายสุด
+IJN03	hidden	1	hint	L.601d8e085aa65c01	A general may be fleeing underwater.	Có lẽ một vị tướng đang trốn dưới biển.	海中を逃げるのは将軍か。	將軍可能正從水下逃走。	นายพลอาจกำลังหนีไปใต้น้ำ
+IJN04	hidden	1	hint	L.9f28fc721352c364	That island has a wake.	Hòn đảo kia để lại vệt sóng.	あの島、航跡を引いている。	那座島後方有航跡。	เกาะนั้นมีคลื่นท้ายเรือ
+IJN21	secondary	1	hud	L.69f53960218f7a3b	Personally shoot down 50 planes!	Tự bắn hạ 50 máy bay!	自ら敵機50機を撃墜せよ！	親自擊落 50 架敵機！	ยิงเครื่องบินตกด้วยตัวเอง 50 ลำ!
+IJN28	hidden	1	hint	L.37accf9f7ad76a4c	Level bombers inbound. Let none through.	Máy bay ném bom bay bằng đang tới. Không để lọt chiếc nào.	水平爆撃隊接近。一機も通すな。	水平轟炸機來襲，別放過一架。	ฝูงบินทิ้งระเบิดแนวระดับมาแล้ว อย่าให้ผ่าน!
+USN19	hidden	1	hint	usn14.obj_h1_hint	Stop the giant before she beaches.	Chặn con tàu khổng lồ trước khi nó ủi bãi.	巨艦が海岸に乗り上げる前に止めよ。	在巨艦搶灘前攔住她。	หยุดเรือยักษ์ก่อนเกยหาด
+USN19	secondary	1	hud	L.67bcb8c1f4afe9e0	Down all Ohka carrier planes!	Hạ hết máy bay mẹ Ohka!	桜花母機を全機撃墜！	擊落所有櫻花母機！	ยิงเครื่องบินบรรทุก Ohka ตกทุกลำ!
+USN19	secondary	2	hud	L.897dedd30326e94c	Down all enemy scout planes!	Hạ hết máy bay trinh sát địch!	敵偵察機を全機撃墜！	擊落所有敵偵察機！	ยิงเครื่องบินลาดตระเวนข้าศึกตกทุกลำ!
+USN19	secondary	3	hud	L.cf204861d872f152	Sink the entire destroyer flotilla!	Đánh chìm cả hải đội khu trục!	駆逐隊を全滅させよ！	擊沉全隊驅逐艦！	จมเรือพิฆาตทั้งกอง!
+USN19	secondary	4	hud	L.67ef836da522743e	Sink all enemy submarines!	Đánh chìm mọi tàu ngầm địch!	敵潜水艦を全艦撃沈せよ！	擊沉所有敵潛艦！	จมเรือดำน้ำศัตรูทุกลำ!
+WW2DMST	secondary	2	briefing	FE.mtree_ww2dmst_obj_s2	Keep Bismarck's hull at 80% or more	Giữ độ bền Bismarck từ 80% trở lên	Bismarck の耐久を80%以上に保て	讓 Bismarck 耐久保持 80% 以上	รักษาพลังชีวิต Bismarck ให้ไม่ต่ำกว่า 80%
+WW2DMST	secondary	2	hud	missionglobals.newmis_dstrait_sec2	Keep Bismarck's hull at 80% or more	Giữ độ bền Bismarck từ 80% trở lên	Bismarck の耐久を80%以上に保て	讓 Bismarck 耐久保持 80% 以上	รักษาพลังชีวิต Bismarck ให้ไม่ต่ำกว่า 80%
+EMPFL	hidden	1	hint	L.9d94706d8ebfb6e8	Four British flight decks. Leave none afloat.	Bốn boong bay Anh. Đừng để chiếc nào nổi.	英空母4隻。海に残すな。	英軍四座飛行甲板，一艘不留。	เรือบรรทุกเครื่องบินอังกฤษ 4 ลำ อย่าให้เหลือ
+ESMP01	secondary	1	briefing	L.d18e6d19a4ee2d14	Reduce USS Yorktown's hull to 45% or less!	Hạ độ bền USS Yorktown xuống 45% hoặc thấp hơn!	USS Yorktownの耐久を45%以下にせよ！	將 USS Yorktown 耐久度降至 45% 以下！	ลดความทนทาน USS Yorktown ให้เหลือไม่เกิน 45%!
+ESMP01	secondary	1	hud	L.d18e6d19a4ee2d14	Reduce USS Yorktown's hull to 45% or less!	Hạ độ bền USS Yorktown xuống 45% hoặc thấp hơn!	USS Yorktownの耐久を45%以下にせよ！	將 USS Yorktown 耐久度降至 45% 以下！	ลดความทนทาน USS Yorktown ให้เหลือไม่เกิน 45%!
+ESMP05	hidden	1	hint	L.0cf9c23058eb5c01	Bring every flight deck home.	Đưa mọi tàu sân bay về an toàn.	空母は全艦、無事に帰せ。	讓每艘航艦平安返航。	พาเรือบรรทุกเครื่องบินทุกลำกลับบ้าน
+ESMP09	hidden	1	hint	L.b15fad89062764cb	Even Yamato needs a shield.	Ngay cả Yamato cũng cần được che chở.	大和にも盾が要る。	大和號也需要護衛。	แม้แต่ Yamato ก็ต้องการเรือคุ้มกัน
+USNRM01	secondary	1	briefing	L.0070c3847e28589a	Personally down 15 aircraft in the first wave!	Tự bắn hạ 15 máy bay địch trong đợt đầu!	第一波で自ら敵機15機を撃墜！	第一波親自擊落15架敵機！	ยิงเครื่องบินตกเอง 15 ลำในระลอกแรก!
+USNRM01	secondary	1	hud	L.7947b218fdea3f99	Personally down 15 planes in wave one!	Tự hạ 15 máy bay trong đợt đầu!	第一波で自ら15機撃墜！	第一波親自擊落15架！	ยิงเองให้ตก 15 ลำในระลอกแรก!
+LOMP03	secondary	2	hud	L.10f1ab90c6f3178e	Sink I-168!	Đánh chìm I-168!	伊168を撃沈せよ！	擊沉 I-168！	จม I-168!
+PRCP05	hidden	1	hud	usn09.obj_h1	Destroy all 3 forts before Musashi sinks!	Phá cả 3 pháo đài trước khi Musashi chìm!	武蔵沈没前に要塞3か所を破壊せよ！	武藏沉沒前摧毀三座要塞！	ทำลายป้อมทั้ง 3 แห่งก่อน Musashi จม!

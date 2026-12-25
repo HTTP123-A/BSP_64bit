@@ -1,6 +1,7 @@
 // xscript980e00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
+#include "own/script/dead_unit.h"
 #include "xscript980e00e_calls.h"
 
 namespace game::xscript980e00e {
@@ -144,7 +145,9 @@ AiCommand* AiCommand_CreateFromLua(float self, s32 arg1, s32 arg2, s32 arg3, s32
                                 auto* allocate5 = as<AiCommand>(allocate(32u));
                                 if (allocate5) {
                                     exe::LuaObject_GetByName(&luaObject7, &luaObject, kText_target);
-                                    allocate2 = exe::AiCommand_CloseAttack_Construct(allocate5, self, exe::AiGroup_FromLuaEntityArgument_placed(&luaObject));
+                                    const auto target = exe::AiGroup_FromLuaEntityArgument_placed(&luaObject);
+                                    if (::script::gone(pointer<void>(target), "AISetCommand", "the target has no group")) allocate2 = nullptr, call<s32>(::game::exe::fn::ship::deleteSlot, 0, {allocate5});
+                                    else allocate2 = exe::AiCommand_CloseAttack_Construct(allocate5, self, target);
                                     allocate3 = exe::NativeString_DestroyStorage(&string);
                                     exe::LuaObject_Destruct(&luaObject7, allocate3);
                                     return allocate2;
@@ -155,7 +158,9 @@ AiCommand* AiCommand_CreateFromLua(float self, s32 arg1, s32 arg2, s32 arg3, s32
                             auto* allocate6 = as<AiCommand>(allocate(44u));
                             if (allocate6) {
                                 exe::LuaObject_GetByName(&luaObject7, &luaObject, kText_target);
-                                allocate2 = exe::AiCommand_CautiousAttack_Construct(allocate6, self, exe::AiGroup_FromLuaEntityArgument_placed(&luaObject));
+                                const auto target = exe::AiGroup_FromLuaEntityArgument_placed(&luaObject);
+                                if (::script::gone(pointer<void>(target), "AISetCommand", "the target has no group")) allocate2 = nullptr, call<s32>(::game::exe::fn::ship::deleteSlot, 0, {allocate6});
+                                else allocate2 = exe::AiCommand_CautiousAttack_Construct(allocate6, self, target);
                                 allocate3 = exe::NativeString_DestroyStorage(&string);
                                 exe::LuaObject_Destruct(&luaObject7, allocate3);
                                 return allocate2;
@@ -166,7 +171,9 @@ AiCommand* AiCommand_CreateFromLua(float self, s32 arg1, s32 arg2, s32 arg3, s32
                         auto* allocate7 = as<AiCommand>(allocate(32u));
                         if (allocate7) {
                             exe::LuaObject_GetByName(&luaObject7, &luaObject, kText_target);
-                            allocate2 = exe::AiCommand_MoveToAttack_Construct(allocate7, self, exe::AiGroup_FromLuaEntityArgument_placed(&luaObject));
+                            const auto target = exe::AiGroup_FromLuaEntityArgument_placed(&luaObject);
+                            if (::script::gone(pointer<void>(target), "AISetCommand", "the target has no group")) allocate2 = nullptr, call<s32>(::game::exe::fn::ship::deleteSlot, 0, {allocate7});
+                            else allocate2 = exe::AiCommand_MoveToAttack_Construct(allocate7, self, target);
                             allocate3 = exe::NativeString_DestroyStorage(&string);
                             exe::LuaObject_Destruct(&luaObject7, allocate3);
                             return allocate2;

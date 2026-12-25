@@ -8,7 +8,6 @@ sys.path.insert(0, os.path.join(REPO, 'tools', 'build')); import toolchain
 PLANTS = ['off', 'elev45', 'nogravity', 'noclamp', 'norepitch', 'ai_he', 'cycle_ap', 'mount_low', 'torp50', 'reach50', 'grid_in', 'spawn40', 'sea50', 'far_origin', 'name_none', 'name_any', 'unit_fades', 'prop_kept']
 # the bodies that run write the numbers of own/weapons/scale_fire.h themselves (src/game cannot include it): they must agree
 SITES = [('src/game/weapons/weapon/src/weapon_more5_f.h', ['? 250000.0f : 50000.0f', '{bitsf(torpedo_world_bound())}']),
-         ('src/game/lua_binding/include/lua_binding_t4_stl.h', ['? 300000.0 : 50000.0', 'x.mul(-s, border_cross_reach())', 'x.mul(border_cross_reach(), c)']),
          ('src/x64/clean/own/lanec_shared/xshared84e640_01.cpp', ['::scale_fire::kBigTorpedoBound : ::scale_fire::kTorpedoBound']),
          ('src/x64/clean/own/script/placing.cpp', ['::scale_fire::kBigBorderReach : ::scale_fire::kBorderReach']),
          ('src/x64/clean/own/ai/ship_avoidance.cpp', ['if (::scale_fire::settings().bigMap && outsideGround(c)) { leaveFloat(c, 2, 0.0f); return; }']),

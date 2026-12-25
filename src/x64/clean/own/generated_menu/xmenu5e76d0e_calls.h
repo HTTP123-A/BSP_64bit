@@ -34,7 +34,7 @@ inline s32& g_E19900 = global<s32>(game::exe::var::mission::awards);
 inline Ref<Object_31>& g_F8A2FC = global<Ref<Object_31>>(game::exe::var::networkSession);
 inline Ref<XenonSystemManager>& g_F8ABE8 = global<Ref<XenonSystemManager>>(game::exe::var::users);
 namespace exe {
-inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, self); }
+inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::users::hasSelectedUser, self); }
 inline s32 XenonSystemManager_GetSelectedSignInState(Word self) { return callVia<s32>(k3_00A3EAD0, game::exe::fn::other::BSP_XenonSystemManager_GetSelectedSignInState, self); }
 inline bool XenonSystemManager_GetCommunicationPrivilege(Word self, Word a1) { return callVia<bool>(k3_00A3EB30, game::exe::fn::other::BSP_XenonSystemManager_GetCommunicationPrivilege, self, {a1}); }
 inline s32 function_A4D452(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A4D452, game::exe::fn::network::fn_A4D452, 0, {a1, a2, a3}); }
@@ -79,8 +79,8 @@ inline bool FrontEnd_ActionEdgeOrRepeat(Word self, Word a1) { return callVia<boo
 inline s32 FrontEndScreen_Destruct(Word self) { return callVia<s32>(k3_004F71A0, game::exe::fn::weaponGroups::endScreen, self); }
 inline s32 FrontEndScreen_CommitVisibility(Word self) { return callVia<s32>(k3_004F83B0, game::exe::fn::screen::commitVisibility, self); }
 inline s32 GuiWidget_SetUniformScale(Word self, Word a1) { return callVia<s32>(k3_004FB9E0, game::exe::fn::hud::BSP_GuiWidget_SetUniformScale, self, {a1}); }
-inline Object_17* AwardRecord_DestroyActualStorage(Word self) { return callVia<Object_17*>(k3_00501FA0, game::exe::fn::other::BSP_AwardRecord_DestroyActualStorage, self); }
-inline s32 AwardRecord_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_0050A210, game::exe::fn::other::BSP_AwardRecord_CopyConstruct, self, {a1}); }
+inline Object_17* AwardRecord_DestroyActualStorage(Word self) { return callVia<Object_17*>(k3_00501FA0, game::exe::fn::awards::destroyRecord, self); }
+inline s32 AwardRecord_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_0050A210, game::exe::fn::awards::copyRecord, self, {a1}); }
 inline s32 AwardTable_FindRecord(Word self, Word a1) { return callVia<s32>(k3_0050FC30, game::exe::fn::mission::findAward, self, {a1}); }
 inline s32 FrontEndFrame_SetFlag(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::app::BSP_FrontEndFrame_SetFlag, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline s32 FrontEndFrame_Select(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00518D60, game::exe::fn::app::BSP_FrontEndFrame_Select, self, edx_, {a1, a2}); }

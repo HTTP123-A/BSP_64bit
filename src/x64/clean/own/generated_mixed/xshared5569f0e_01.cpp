@@ -29,20 +29,6 @@ void TMPL_StringVecPair_Destroy_556BD0(String* self) {
     self->destroy();
 }
 
-// 557A90
-String* PooledStringList_PopFront(PooledStringList* self, String* string) {
-    auto* child_4 = self->field_4.get();
-    const s32 child_42 = *child_4;
-    checked::checkIterator(u32(child_42) != addressOf(child_4));
-    String* string2 = pointer<String>(child_42 + 8);
-    string->length = 0;
-    string->characters.address = 0;
-    string->assign(*string2);
-    u32 local[2]{};
-    exe::RenderAliasList_EraseNode(self, local, self, *self->field_4.get());
-    return string;
-}
-
 // 559DC0
 void TMPL_NativeStringVector_Tidy(Object_3* object) {
     const s32 value_4 = object->field_4;
@@ -239,7 +225,6 @@ void function_5B9F50(VoiceLine* self, u32, VoiceLine* voiceLine, u32 arg3, Objec
 x32::Rep rows[] = {
     {EXE_ROW(fn::mixed::TMPL_StringVecPair_Destroy_5569F0), "auto_mixed", "TMPL_StringVecPair_Destroy_5569F0", GAME_MEMBER(TMPL_StringVecPair_Destroy_5569F0)},
     {EXE_ROW(fn::mixed::TMPL_StringVecPair_Destroy_556BD0), "auto_mixed", "TMPL_StringVecPair_Destroy_556BD0", GAME_MEMBER(TMPL_StringVecPair_Destroy_556BD0)},
-    {EXE_ROW(fn::other::BSP_PooledStringList_PopFront), "auto_mixed", "PooledStringList_PopFront", GAME_MEMBER(PooledStringList_PopFront)},
     {EXE_ROW(fn::mixed::TMPL_NativeStringVector_Tidy), "auto_mixed", "TMPL_NativeStringVector_Tidy", GAME_STDCALL(TMPL_NativeStringVector_Tidy)},
     {EXE_ROW(fn::mixed::CG_scalar_deleting_dtor_568330), "auto_mixed", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
     {EXE_ROW(fn::shared::fn_581290), "auto_mixed", "function_581290", GAME_MEMBER(function_581290)},
@@ -250,7 +235,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_Record14_Clear_005b7fa0), "auto_mixed", "Record14_Clear", GAME_MEMBER(Record14_Clear)},
     {EXE_ROW(fn::mixed::function_5B9F50), "auto_mixed", "function_5B9F50", GAME_MEMBER(function_5B9F50)},
 };
-extern "C" const x32::Fn k3a_00557A90 = GAME_MEMBER(PooledStringList_PopFront); extern "C" void k3_00557A90(x32::Cpu& c) { k3a_00557A90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00581290 = GAME_MEMBER(function_581290); extern "C" void k3_00581290(x32::Cpu& c) { k3a_00581290(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0059CAE0 = GAME_MEMBER(function_59CAE0); extern "C" void k3_0059CAE0(x32::Cpu& c) { k3a_0059CAE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0059BD20 = GAME_MEMBER(OptionalVector3_GetOrDefault); extern "C" void k3_0059BD20(x32::Cpu& c) { k3a_0059BD20(c); }   // K3 direct target

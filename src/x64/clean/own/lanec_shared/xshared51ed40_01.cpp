@@ -26,11 +26,6 @@ at51ED58:
     c.esp = entry + 8; return;
 }
 
-// 51F040
-s32 HudBinocularsScreen_CollectChildren(HudBinocularsScreen* self, s32 arg1) {
-    return exe::function_4D6790(arg1, &self->field_1C);
-}
-
 // 51F370
 void function_51F370() {
 
@@ -172,7 +167,6 @@ at538F78:
 
 x32::Rep rows[] = {
     {s32(game::exe::fn::shared::fn_51ED40), "lanec_shared", "sub_51ED40", enter_51ED40},
-    {EXE_ROW(fn::shared::HudBinocularsScreen_CollectChildren), "lanec_shared", "HudBinocularsScreen_CollectChildren", GAME_MEMBER(HudBinocularsScreen_CollectChildren)},
     {EXE_ROW(fn::shared::function_51F370), "lanec_shared", "function_51F370", GAME_STDCALL(function_51F370)},
     {EXE_ROW(fn::shared::CheatMenuScreen_IsSelfManaged), "lanec_shared", "CheatMenuScreen_IsSelfManaged", GAME_STDCALL(CheatMenuScreen_IsSelfManaged)},
     {EXE_ROW(fn::shared::callback_collect_member), "lanec_shared", "callback_collect_member", GAME_MEMBER(callback_collect_member)},

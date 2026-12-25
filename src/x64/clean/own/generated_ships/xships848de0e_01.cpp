@@ -3,10 +3,13 @@
 #include "own/auto/checked_iterators.h"
 #include "xships848de0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include "own/scene/property_or_zero.h"
 #include "../auto/plain_support.h"
 
 namespace game::xships848de0e {
 namespace {
+struct Key { u32 word[4]; };                                               // a key of a scene file: its value is word 3
+
 // 848DE0
 Object_2* function_848DE0(Object_1* self, Object_2* object, s32 arg2, s32 arg3, s32 arg4) {
     const s32 value_4 = self->field_4;
@@ -326,11 +329,11 @@ at849D94:
     wordD4 = game::exe::var::text::Count;  // "Count"
     ecx = edi;
     enter(c, entry - 0xD4, game::exe::fn::scenePropertyBag::find, game::exe::fn::ships::BSP_Shipyard_SceneAttach + 0x3B5);  // ScenePropertyBag_Find
-    ebx = memory<u32>(eax + 0xC);
+    ebx = ::scene::orZero(pointer<Key>(eax), "Count")->word[3];   // memreview: a Stock group need not have its keys
     wordD4 = game::exe::var::planes::nameType;  // "Type"
     ecx = edi;
     enter(c, entry - 0xD4, game::exe::fn::scenePropertyBag::find, game::exe::fn::ships::BSP_Shipyard_SceneAttach + 0x3C4);  // ScenePropertyBag_Find
-    ecx = memory<u32>(eax + 0xC);
+    ecx = ::scene::orZero(pointer<Key>(eax), "Type")->word[3];
     if (s32(ecx) <= 0) goto at849E04;
     setLow(edx, 1);
     enter(c, entry - 0xD0, game::exe::fn::unitClass::byNumber, game::exe::fn::ships::BSP_Shipyard_SceneAttach + 0x3D2);  // VehicleClass_GetOrCreate
@@ -342,7 +345,11 @@ at849E04:
     ecx = edi;
     enter(c, entry - 0xD4, game::exe::fn::scenePropertyBag::find, game::exe::fn::ships::BSP_Shipyard_SceneAttach + 0x3E8);  // ScenePropertyBag_Find
     ecx = eax;
-    enter(c, entry - 0xD0, game::exe::fn::sceneProperty::getStringValue, game::exe::fn::ships::BSP_Shipyard_SceneAttach + 0x3EF);  // SceneProperty_GetStringValue
+    if (eax == 0) {
+        x32::glog("scene: a stock of a shipyard without its \"Names\", its ships have none");
+        eax = game::exe::var::strings::empty;
+    }
+    else enter(c, entry - 0xD0, game::exe::fn::sceneProperty::getStringValue, game::exe::fn::ships::BSP_Shipyard_SceneAttach + 0x3EF);  // SceneProperty_GetStringValue
     wordD4 = eax;
     wordD8 = ebx;
     wordDC = ebp;
@@ -367,7 +374,7 @@ at849E5E:
     ecx = memory<u32>(ecx + 8);
     wordD4 = game::exe::var::text::NumSlots;  // "NumSlots"
     enter(c, entry - 0xD4, game::exe::fn::scenePropertyBag::find, game::exe::fn::ships::BSP_Shipyard_SceneAttach + 0x455);  // ScenePropertyBag_Find
-    ecx = memory<u32>(eax + 0xC);
+    ecx = ::scene::orZero(pointer<Key>(eax), "NumSlots")->word[3];
     eax = (entry - 0x11C);
     memory<u32>(eax) = game::exe::var::rdata::rdata_CF6544;
     memory<u32>(eax + 4) = ebp;

@@ -8,7 +8,7 @@ namespace game::xmission97efa0e {
 constexpr u32 kImport_EnterCriticalSection = game::exe::var::imports::enterCriticalSection;   // import
 constexpr u32 kImport_LeaveCriticalSection = game::exe::var::imports::leaveCriticalSection;   // import
 constexpr u32 kTable_LuaReader = game::exe::vtable::LuaReader;   // table of functions
-constexpr u32 kTable_LuaReader_ = game::exe::var::rdata::rdata_CE374C;   // table of functions
+constexpr u32 kTable_LuaReader_ = game::exe::vtable::ReadArchive;   // table of functions
 namespace exe {
 inline s32 LuaReader_Construct_placed(Word self, const void* arguments) { return callPlaced<s32>(game::exe::fn::script::BSP_LuaReader_Construct, {{&Cpu::ecx, self}}, {}, arguments); }
 inline s32 LuaObject_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00B66FA0, game::exe::fn::luaObject::copyConstruct, self, {a1}); }

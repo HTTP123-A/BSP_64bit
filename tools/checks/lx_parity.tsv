@@ -1,0 +1,188 @@
+# lx_parity.tsv - every difference between the Windows and the Linux build that tools/checks/lx_parity.py finds, with its reason (lxparity 24.12).
+# kind, item, Windows, Linux, reason (tab separated). "OPEN" = known, not yet the same; the reason names what is missing.
+# A new difference: make the other side the same, or write the line here. A line whose difference is gone must go.
+bootini	game	yes	-	Linux has it as game_dir= in ~/.local/share/bsp/bsp.conf (or BSP_GAME_DIR): bsp.sh must know the folder before it makes boot.ini
+bootini	instance	yes	-	test harness only (hidden_run.ps1 -Slot): a second name for the lock of the running game. On Linux the lock belongs to the run folder, a second flight has its own BSP_RUN_DIR
+bootini	short_many_check	-	yes	test switch of d3d9/short_many.h; bsp.sh hands it over for the first Linux flight of the short path, on Windows it is written into d3d9.ini by hand
+bootdef	args	empty	-	the same: no line = no arguments
+bootdef	box	-	1	the same: launcher.cpp shows the box unless box=0
+bootdef	msaa	4	-	4 on Windows, no line on Linux: a cap over the menu row Anti-aliasing. Linux leaves the choice to the row (lxmsaa 23.12); its shipped value is 4 too
+bootdef	options	-	$OPT${UOPT:+,$UOPT}	the same text: Windows takes OPT of d3d9/ring.cpp when there is no line, bsp.sh writes the same OPT and the [render] lines of bsp_user.ini itself (m7_pack.sh compares both)
+bootdef	perf_overlay	0	-	the same: overlay= is written only for 1, no line = off (d3d9/facade.cpp, overlay_lib.inl)
+bootdef	short_many	5	-	OPEN: 5 on Windows, off on Linux. The helper threads are there since 24.12 (clean/jobs.cpp), but no Linux flight has compared the short path; switch on after a flight with short_path=1 short_many=5 short_many_check=1 and 0 differences
+bootdef	short_path	1	-	OPEN: 1 on Windows, off on Linux (the long way through the exe: same picture, more processor time). Needs the flight named at short_many
+bootdef	vsync	-	$G	the same rule: vsync= falls back to sync=, that to 1; hidden test runs of Linux have no VSync
+template	game	yes	-	see bootini game: Linux writes it into bsp.conf
+template	render_thread	yes	-	both sides default to 1; the Linux file does not show the line
+live	clip	yes	-	switches of the Windows mouse clip (ClipCursor); Linux holds the mouse with SDL_SetWindowGrab (imports/linux/user_sdl.cpp), the launcher never writes the keys
+live	clip_fullscreen_only	yes	-	switches of the Windows mouse clip (ClipCursor); Linux holds the mouse with SDL_SetWindowGrab (imports/linux/user_sdl.cpp), the launcher never writes the keys
+live	own_folders	yes	-	Linux always has the game's own folders in the save folder (imp_system.cpp SHGetSpecialFolderPathA), what own_folders=1 of the launcher asks for
+live	posted	yes	-	test switch: keys posted by a test program. Linux tests send keys with G64_INPUT (input_script_linux.cpp)
+cfg	host	yes	-	renderer=1, the renderer as a program of its own (bsp_r4host.exe) for old measurements; Windows only, nobody ships it
+cfg	max_lead	yes	-	renderer=1, the renderer as a program of its own (bsp_r4host.exe) for old measurements; Windows only, nobody ships it
+cfg	offscreen	-	yes	hidden test runs of Linux: a renderer without a window; Windows tests have a desktop of their own
+env	BOOT_EH_PLANT	-	yes	a fault put in on purpose by a test of a Linux-only file
+env	BSP_RETIRED_STOP	yes	-	test switch: watch of retired memory with Windows guard pages (own/shared/retired_watch.h); never set by a start program
+env	BSP_WATCH_RETIRED	yes	-	test switch: watch of retired memory with Windows guard pages (own/shared/retired_watch.h); never set by a start program
+env	DXVK_BSP_RT_ON	-	yes	set by our DXVK patch when it could switch ray tracing on; on Windows D3D12 answers directly (rt_dxr.cpp)
+env	DXVK_NATIVE_NVX	-	yes	set by bsp.sh when DLSS is chosen: DXVK keeps the Vulkan extensions that NGX needs only then; on Windows NGX talks to D3D11 directly
+env	FILE_POSIX_PLANT	-	yes	a fault put in on purpose by a test of a Linux-only file
+env	G64_ARGS	-	yes	Linux is told by variables of bsp.sh what the Windows launcher writes into boot\paths.txt (args=, base=, overlay=, limit=, stop=)
+env	G64_BASE	-	yes	Linux is told by variables of bsp.sh what the Windows launcher writes into boot\paths.txt (args=, base=, overlay=, limit=, stop=)
+env	G64_FILE_LOG	-	yes	log switch for tests of the Linux imports; off for a player
+env	G64_FIRST	yes	-	Windows starts boot.exe a second time with its memory above 4 GB (launcher.cpp start_high); the Linux program is linked at 0x70000000 and needs no second start
+env	G64_GUEST	-	yes	the image of the game is a file of the Linux package; on Windows it is a resource inside boot.exe
+env	G64_HIGH	yes	-	Windows starts boot.exe a second time with its memory above 4 GB (launcher.cpp start_high); the Linux program is linked at 0x70000000 and needs no second start
+env	G64_INPUT	-	yes	test runs: on Windows a test dll beside boot.exe (boot/test_host.cpp) reads the same from its ini, on Linux the driver is linked in and asleep without the variable
+env	G64_INPUT_PLANT	-	yes	a fault put in on purpose by a test of a Linux-only file
+env	G64_LIMIT	-	yes	Linux is told by variables of bsp.sh what the Windows launcher writes into boot\paths.txt (args=, base=, overlay=, limit=, stop=)
+env	G64_MSG_LOG	-	yes	log switch for tests of the Linux imports; off for a player
+env	G64_OVERLAY	-	yes	Linux is told by variables of bsp.sh what the Windows launcher writes into boot\paths.txt (args=, base=, overlay=, limit=, stop=)
+env	G64_SAMPLE	-	yes	log switch for tests of the Linux imports; off for a player
+env	G64_SHADER_CHECK	-	yes	pack.py runs every shader through the cache of the package: Linux has no shader compiler, Windows compiles a missing one
+env	G64_SHADER_CHECK_LOG	-	yes	pack.py runs every shader through the cache of the package: Linux has no shader compiler, Windows compiles a missing one
+env	G64_STOP	-	yes	Linux is told by variables of bsp.sh what the Windows launcher writes into boot\paths.txt (args=, base=, overlay=, limit=, stop=)
+env	G64_TEST	-	yes	test runs: on Windows a test dll beside boot.exe (boot/test_host.cpp) reads the same from its ini, on Linux the driver is linked in and asleep without the variable
+env	G64_TEST_ENTER	-	yes	test runs: on Windows a test dll beside boot.exe (boot/test_host.cpp) reads the same from its ini, on Linux the driver is linked in and asleep without the variable
+env	HOME	-	yes	where each system keeps the player's folders and name
+env	NATIVE_INPUT_PLANT	-	yes	a fault put in on purpose by a test of a Linux-only file
+env	USER	-	yes	where each system keeps the player's folders and name
+env	USERNAME	-	yes	where each system keeps the player's folders and name
+env	USERPROFILE	yes	-	where each system keeps the player's folders and name
+env	XDG_CACHE_HOME	-	yes	where each system keeps the player's folders and name
+env	XDG_DATA_HOME	-	yes	where each system keeps the player's folders and name
+ini	debug.watch_retired	yes	-	see env BSP_WATCH_RETIRED: a test switch of the Windows guard pages
+import	kernel32.ConnectNamedPipe	yes	-	only the exe's pipe to the Games for Windows program asks for it, and clean/own/no_online.cpp answers that pipe at its entry on both systems; a call on Linux would stop with the function's name (rt.cpp)
+import	kernel32.CreateNamedPipeW	yes	-	only the exe's pipe to the Games for Windows program asks for it, and clean/own/no_online.cpp answers that pipe at its entry on both systems; a call on Linux would stop with the function's name (rt.cpp)
+import	kernel32.CreatePipe	yes	-	only one function of the exe's C runtime names it (IMPORTS.tsv), never seen called; a call on Linux would stop with the name
+import	kernel32.CreateToolhelp32Snapshot	yes	-	only the exe's pipe to the Games for Windows program asks for it, and clean/own/no_online.cpp answers that pipe at its entry on both systems; a call on Linux would stop with the function's name (rt.cpp)
+import	kernel32.Process32FirstW	yes	-	only the exe's pipe to the Games for Windows program asks for it, and clean/own/no_online.cpp answers that pipe at its entry on both systems; a call on Linux would stop with the function's name (rt.cpp)
+import	kernel32.Process32NextW	yes	-	only the exe's pipe to the Games for Windows program asks for it, and clean/own/no_online.cpp answers that pipe at its entry on both systems; a call on Linux would stop with the function's name (rt.cpp)
+import	kernel32.ReleaseMutex	-	yes	not among the imports of the exe (IMPORTS.tsv), so Windows has no row; the Linux row is never asked
+import	kernel32.SetNamedPipeHandleState	yes	-	only the exe's pipe to the Games for Windows program asks for it, and clean/own/no_online.cpp answers that pipe at its entry on both systems; a call on Linux would stop with the function's name (rt.cpp)
+quit	capture of calls	yes	-	see unit capture_calls.cpp: an instrument, off without its list file
+quit	mouseclip	yes	-	gives the mouse back (ClipCursor) at the end of the Windows game; on Linux the step "sdl" does it with the window
+quit	sdl	-	yes	closes the SDL window, pads and mouse grab in order; Windows does that for a program that ends
+boot	SetErrorMode	yes	-	keeps Windows from showing its own boxes at a fault; Linux shows none
+boot	_exit	-	yes	see env G64_SHADER_CHECK: the run that checks the shader cache ends there
+boot	_fsopen	yes	-	reads boot\paths.txt; Linux gets the same as variables from bsp.sh
+boot	home	yes	-	reads boot\paths.txt; Linux gets the same as variables from bsp.sh
+boot	alog::flush	-	yes	the log ring (runtime/async_log.h) is written out before _exit of the shader check run (see _exit below); Windows writes it out in rt.cpp and quit.cpp, which the Linux program has too
+boot	kuser_start	-	yes	the page 7FFE0000 with the clock, which Windows itself keeps up to date
+boot	launcher_main	yes	-	the Windows start program is inside boot.exe; on Linux it is tools/linux_pkg/bsp.sh
+boot	launcher_wanted	yes	-	the Windows start program is inside boot.exe; on Linux it is tools/linux_pkg/bsp.sh
+boot	ring::close	yes	-	Windows names the step "renderer" here; on Linux ring.cpp adds the same step when the renderer starts (quit_add "renderer")
+boot	sample_start	-	yes	see env G64_SAMPLE: call stacks for measurements
+boot	setenv	-	yes	the variables of bsp.sh instead of boot\paths.txt, and the ones Windows gives every program (USERNAME, NUMBER_OF_PROCESSORS)
+boot	shader_check	-	yes	see env G64_SHADER_CHECK: the run that checks the shader cache ends there
+boot	start_high	yes	-	see env G64_HIGH: the second start with memory above 4 GB
+boot	std::getenv	-	yes	the variables of bsp.sh instead of boot\paths.txt, and the ones Windows gives every program (USERNAME, NUMBER_OF_PROCESSORS)
+boot	std::to_string	-	yes	the variables of bsp.sh instead of boot\paths.txt, and the ones Windows gives every program (USERNAME, NUMBER_OF_PROCESSORS)
+boot	sysconf	-	yes	NUMBER_OF_PROCESSORS, which Windows gives every program and the exe's frame jobs read; 14 at most on Linux
+boot	test_load	yes	-	the test driver: a dll on Windows, linked in and asleep on Linux (see env G64_TEST)
+boot	test_load_linux	-	yes	the test driver: a dll on Windows, linked in and asleep on Linux (see env G64_TEST)
+unit	src/x64/boot/launcher.cpp	yes	-	the Windows start program; Linux: tools/linux_pkg/bsp.sh, compared line by line by clean/tests/lx_start
+unit	src/x64/boot/main.cpp	yes	-	main() of each system; the calls are compared as kind "boot"
+unit	src/x64/boot/test_host.cpp	yes	-	the test driver: a dll beside boot.exe on Windows, linked in on Linux and asleep without G64_TEST / G64_INPUT
+unit	src/x64/clean/capture_calls.cpp	yes	-	an instrument that writes machine code in front of functions for measurements; off without its list file, never shipped
+unit	src/x64/clean/linux/boot/input_script_linux.cpp	-	yes	the test driver: a dll beside boot.exe on Windows, linked in on Linux and asleep without G64_TEST / G64_INPUT
+unit	src/x64/clean/linux/boot/kobj.cpp	-	yes	Windows' own events, threads, files and settings, made from POSIX calls
+unit	src/x64/clean/linux/boot/live_linux.cpp	-	yes	the live window, keyboard and pads of Windows and the reader of live.ini; on Linux live_linux.cpp reads live.ini and user_sdl.cpp does the rest
+unit	src/x64/clean/linux/boot/lowstack_linux.S	-	yes	the same assembler routine for each assembler (MASM / GNU)
+unit	src/x64/clean/linux/boot/main_linux.cpp	-	yes	main() of each system; the calls are compared as kind "boot"
+unit	src/x64/clean/linux/boot/quit_linux.cpp	-	yes	the way out: the same steps (kind "quit") with each system's threads and signals
+unit	src/x64/clean/linux/boot/rows_weak.cpp	-	yes	stand-ins for names only the tests of the Linux link have
+unit	src/x64/clean/linux/boot/seh_linux.cpp	-	yes	faults and the thread table: Windows exceptions, Linux signals
+unit	src/x64/clean/linux/boot/space_linux.S	-	yes	the same assembler routine for each assembler (MASM / GNU)
+unit	src/x64/clean/linux/boot/test_linux.cpp	-	yes	the test driver: a dll beside boot.exe on Windows, linked in on Linux and asleep without G64_TEST / G64_INPUT
+unit	src/x64/clean/linux/boot/threads_linux.cpp	-	yes	Windows' own events, threads, files and settings, made from POSIX calls
+unit	src/x64/clean/linux/boot/x87_linux.S	-	yes	the same assembler routine for each assembler (MASM / GNU)
+unit	src/x64/clean/linux/native_player/native_input.cpp	-	yes	window, keyboard, mouse and pads: user32 and dinput8 on Windows, SDL2 on Linux; tests/user_test.sh
+unit	src/x64/clean/lowstack.asm	yes	-	the same assembler routine for each assembler (MASM / GNU)
+unit	src/x64/clean/time_calls.cpp	yes	-	an instrument that writes machine code in front of functions for measurements; off without its list file, never shipped
+unit	src/x64/eh/seh.cpp	yes	-	faults and the thread table: Windows exceptions, Linux signals
+unit	src/x64/eh/threads.cpp	yes	-	faults and the thread table: Windows exceptions, Linux signals
+unit	src/x64/imports/imp_live.cpp	yes	-	the live window, keyboard and pads of Windows and the reader of live.ini; on Linux live_linux.cpp reads live.ini and user_sdl.cpp does the rest
+unit	src/x64/imports/linux/file_posix.cpp	-	yes	Windows' own events, threads, files and settings, made from POSIX calls
+unit	src/x64/imports/linux/k32_posix.cpp	-	yes	Windows' own events, threads, files and settings, made from POSIX calls
+unit	src/x64/imports/linux/user_sdl.cpp	-	yes	window, keyboard, mouse and pads: user32 and dinput8 on Windows, SDL2 on Linux; tests/user_test.sh
+unit	src/x64/renderer/linux/r4api_linux.cpp	-	yes	the door of the renderer: r4_init ... for DXVK and an SDL window / for Windows
+unit	src/x64/renderer/linux/win_shim_impl.cpp	-	yes	the few Windows calls of the renderer (events, window size, counters) for Linux
+unit	src/x64/renderer/r4dll.cpp	yes	-	the door of the renderer: r4_init ... for DXVK and an SDL window / for Windows
+unit	src/x64/renderer/r4session.cpp	yes	-	OPEN: after a graphics driver reset Windows starts a new renderer in the running game; Linux cannot yet (r4_reset refuses), the picture stays frozen until the game is started again. Needs a flight with lose_frame=
+unit	src/x64/renderer/rt_vk/rt_dxr.cpp	yes	-	ray traced shadows: D3D12 on Windows, Vulkan on Linux; tools/checks/rt_backend_check.py compares them
+unit	src/x64/renderer/rt_vk/rt_vk.cpp	-	yes	ray traced shadows: D3D12 on Windows, Vulkan on Linux; tools/checks/rt_backend_check.py compares them
+unit	src/x64/runtime/quit.cpp	yes	-	the way out: the same steps (kind "quit") with each system's threads and signals
+unit	src/x64/runtime/space.asm	yes	-	the same assembler routine for each assembler (MASM / GNU)
+unit	src/x64/runtime/x87.asm	yes	-	the same assembler routine for each assembler (MASM / GNU)
+unit	src/x64/test/autostart.cpp	-	yes	the test driver: a dll beside boot.exe on Windows, linked in on Linux and asleep without G64_TEST / G64_INPUT
+unit	src/x64/test/formation_test.cpp	-	yes	the test driver: a dll beside boot.exe on Windows, linked in on Linux and asleep without G64_TEST / G64_INPUT
+ifdef	src/game/core/common/port_export.h	1 blocks	1 blocks	export mark of a function for each compiler
+ifdef	src/game/effects/ocean/include/bsp_ocean.h	1 blocks	1 blocks	export mark of a function for each compiler
+ifdef	src/game/flight/fast/include/flight_fast.h	1 blocks	1 blocks	export mark of a function for each compiler
+ifdef	src/game/weapons/collide/damage/dmg_core.cpp	1 blocks	1 blocks	export mark of a function for each compiler
+ifdef	src/x64/boot/engine_log.cpp	4 blocks	4 blocks	engine.log with each system's lock and clock; clean/tests/lx_boot
+ifdef	src/x64/clean/guestfn.h	3 blocks	3 blocks	the program's own address range, stack bounds, headers and function table: named differently by each system
+ifdef	src/x64/clean/jobs.cpp	3 blocks	3 blocks	start of a thread, clock and the guard of a late helper (__try / signal); the pool itself is one text, clean/tests/jobs
+ifdef	src/x64/clean/late_fault.h	1 blocks	1 blocks	start of a thread, clock and the guard of a late helper (__try / signal); the pool itself is one text, clean/tests/jobs
+ifdef	src/x64/clean/lowstack.h	1 blocks	1 blocks	the program's own address range, stack bounds, headers and function table: named differently by each system
+ifdef	src/x64/clean/own/crt.cpp	1 blocks	1 blocks	a header, and the width of a wide letter (16 bits in the game on both)
+ifdef	src/x64/clean/own/crt/crt2008_fmt.cpp	2 blocks	2 blocks	letters above U+00FF: Windows asks the system, Linux has the list of its blanks (the only class the game asks there)
+ifdef	src/x64/clean/own/crt/crt2008_shim.h	1 blocks	1 blocks	a header, and the width of a wide letter (16 bits in the game on both)
+ifdef	src/x64/clean/own/fx/hull_decals.cpp	4 blocks	4 blocks	the #else is the logic test host without a renderer; the Linux player (BSP_LINUX_BOOT) takes the Windows text
+ifdef	src/x64/clean/own/fx/flags.cpp	1 blocks	1 blocks	the path of a flag texture for the renderer: UTF-16 to UTF-8 / a host path that is UTF-8 already
+ifdef	src/x64/clean/own/fx/night_light.cpp	6 blocks	6 blocks	the #else is the logic test host without a renderer; the Linux player (BSP_LINUX_BOOT) takes the Windows text
+ifdef	src/x64/clean/own/fx/splash_foam.cpp	3 blocks	3 blocks	the #else is the logic test host without a renderer; the Linux player (BSP_LINUX_BOOT) takes the Windows text
+ifdef	src/x64/clean/own/lua64.cpp	1 blocks	1 blocks	a header, and the width of a wide letter (16 bits in the game on both)
+ifdef	src/x64/clean/own/menu/options/perf_overlay_option.cpp	4 blocks	4 blocks	"/" in file names, rename and named event of each system; the same keys and files are written
+ifdef	src/x64/clean/own/menu/options/video_caps.inl	2 blocks	2 blocks	what the graphics card can do: DXGI / D3D12 on Windows, Vulkan on Linux
+ifdef	src/x64/clean/own/menu/options/video_page.cpp	4 blocks	4 blocks	"/" in file names, rename and named event of each system; the same keys and files are written
+ifdef	src/x64/clean/own/planes/airgroup.cpp	1 blocks	1 blocks	the new file takes the place of the old one: MoveFileExW here, the same two functions for Linux in linux/native/compat_gcc.h
+ifdef	src/x64/clean/own/shared/handles.h	10 blocks	10 blocks	reserving and giving memory above 4 GB with each system's call; which builds give every block pages of its own; tools/checks/owner_high.py
+ifdef	src/x64/clean/own/shared/os_sync.h	1 blocks	1 blocks	wait and wake: WaitOnAddress / futex
+ifdef	src/x64/clean/own/shared/retired_watch.cpp	5 blocks	5 blocks	see env BSP_WATCH_RETIRED: the log of a test uses Windows guard pages, the stop works on both
+ifdef	src/x64/clean/pre_x64.h	1 blocks	1 blocks	the program's own address range, stack bounds, headers and function table: named differently by each system
+ifdef	src/x64/clean/replace.cpp	1 blocks	1 blocks	the program's own address range, stack bounds, headers and function table: named differently by each system
+ifdef	src/x64/d3d9/device.cpp	1 blocks	1 blocks	the window of the game: a HWND, on Linux asked from the window side (SDL)
+ifdef	src/x64/d3d9/picture.h	1 blocks	1 blocks	PNG and JPG inside .dds files: Windows' decoder / libpng and libjpeg, pictures compared by d3d9/linux/pic_check.py
+ifdef	src/x64/d3d9/player_root.h	2 blocks	2 blocks	the folder of boot.ini: above bin\ on Windows, the run folder on Linux; tests/lx_picture
+ifdef	src/x64/d3d9/ring.cpp	13 blocks	13 blocks	a loaded DLL or renderer=1 (own process) exist on Windows only; options of bsp_user.ini come from bsp.sh on Linux; the hand-over of the records is one text (tests/d3d9/linux/render_thread.py); the wait for a batch lets window messages through on Windows and is a condition variable on Linux; the thread's name in top
+ifdef	src/x64/d3d9/ring.h	1 blocks	1 blocks	the window of the game: a HWND, on Linux asked from the window side (SDL)
+ifdef	src/x64/d3d9/short_many.h	2 blocks	2 blocks	start of a thread, clock and the guard of a late helper (__try / signal); the pool itself is one text, clean/tests/jobs
+ifdef	src/x64/d3d9/video_pace.cpp	5 blocks	5 blocks	refresh rate of the monitor and replacing boot.ini with each system's call; tests/lx_picture
+ifdef	src/x64/eh/eh.cpp	2 blocks	2 blocks	name of a thread for the debugger
+ifdef	src/x64/imports/audio/media_os.h	9 blocks	9 blocks	one mixer on both: thread, file and library calls, Pulse / ALSA instead of WASAPI, the film library by name
+ifdef	src/x64/imports/films/bik_file.h	2 blocks	2 blocks	file, library and clock calls; the same film decoder
+ifdef	src/x64/imports/films/bink64/glue/bink64.h	1 blocks	1 blocks	export mark of a function for each compiler
+ifdef	src/x64/imports/films/bink64/glue/config.h	1 blocks	1 blocks	the film decoder's settings for each compiler
+ifdef	src/x64/imports/films/film_play.h	3 blocks	3 blocks	file, library and clock calls; the same film decoder
+ifdef	src/x64/imports/imp.h	1 blocks	1 blocks	the headers and types behind the same imports; files go through linux/file_posix.cpp there
+ifdef	src/x64/imports/imp_input.cpp	1 blocks	1 blocks	dinput8 and user32 over SDL2 on Linux; tests/user_test.sh
+ifdef	src/x64/imports/imp_kernel32.cpp	2 blocks	2 blocks	the headers and types behind the same imports; files go through linux/file_posix.cpp there
+ifdef	src/x64/imports/imp_kernel32_file.cpp	1 blocks	1 blocks	the headers and types behind the same imports; files go through linux/file_posix.cpp there
+ifdef	src/x64/imports/imp_system.cpp	10 blocks	10 blocks	registry: Linux keeps the game's writes in registry.ini of the save folder, Windows only for the run; security and random calls written out
+ifdef	src/x64/imports/imp_user32.cpp	1 blocks	1 blocks	dinput8 and user32 over SDL2 on Linux; tests/user_test.sh
+ifdef	src/x64/imports/imp_xlive.cpp	6 blocks	6 blocks	profile screen and frame limiter: file, key, mouse and sleep calls of each system; clean/tests/profile_screen
+ifdef	src/x64/imports/picker.cpp	2 blocks	2 blocks	profile screen and frame limiter: file, key, mouse and sleep calls of each system; clean/tests/profile_screen
+ifdef	src/x64/imports/picker.h	1 blocks	1 blocks	profile screen and frame limiter: file, key, mouse and sleep calls of each system; clean/tests/profile_screen
+ifdef	src/x64/renderer/src/host_dx11/bsp_r4host.cpp	12 blocks	12 blocks	the sizes of the panel, the desktop and the window come from SDL (Windows: the game counts real pixels); PNG writer, monitor rate, folder of the shader cache, and no window of its own on Linux (the game's SDL window); off screen a frame's end waits for the frame before (Windows always has a swap chain, which does it)
+ifdef	src/x64/renderer/src/host_dx11/bsp_r4host_flags.inl	1 blocks	1 blocks	Linux has no HLSL compiler: shaders come from the cache of the package, pack.py checks that none is missing
+ifdef	src/x64/renderer/src/host_dx11/bsp_r4host_rt.inl	1 blocks	1 blocks	a function name that differs between the compilers' libraries
+ifdef	src/x64/renderer/src/host_dx11/bsp_r4host_temporal.inl	5 blocks	5 blocks	NVIDIA's DLSS part and its runtime have other names and places (registry, nvngx_dlss.dll beside the exe / libnvidia-ngx.so.1, lib/ of the package); Linux also asks for DXVK's NVX extensions (env DXVK_NATIVE_NVX); tools/checks/dlss_linux_check.py
+ifdef	src/x64/renderer/src/host_dx11/lib/bsp_r4lib_impl.inl	2 blocks	2 blocks	the swap chain sits on the game's own SDL window; a child window on Windows
+ifdef	src/x64/renderer/src/host_dx11/shader_cache.inl	10 blocks	10 blocks	Linux has no HLSL compiler: shaders come from the cache of the package, pack.py checks that none is missing
+ifdef	src/x64/renderer/src/host_dx11/shot_file.h	3 blocks	3 blocks	folder of the screenshots: Documents\My Games\BSP / the save folder
+ifdef	src/x64/renderer/src/host_dx11/temporal/fsr2_dx11.inl	1 blocks	1 blocks	a function name that differs between the compilers' libraries
+ifdef	src/x64/renderer/src/shared/perf_overlay.h	3 blocks	3 blocks	letters, graphics load and memory of the panel: GDI and PDH / built-in letters, NVML and /proc; tests/lx_picture
+ifdef	src/x64/runtime/async_log.h	11 blocks	11 blocks	the same ring on both sides: clock, sleep, write call, thread start and priority of each system; tests/async_log runs the same plants on Windows and Linux
+ifdef	src/x64/runtime/home.cpp	1 blocks	1 blocks	the folder of the program: from the exe's path / G64_HOME
+ifdef	src/x64/runtime/mem.cpp	2 blocks	2 blocks	Linux: room below 2 GB kept for the graphics driver, the image read from a file
+ifdef	src/x64/runtime/paths.cpp	1 blocks	1 blocks	the headers and types behind the same imports; files go through linux/file_posix.cpp there
+ifdef	src/x64/runtime/rt.cpp	2 blocks	2 blocks	Linux: room below 2 GB kept for the graphics driver, the image read from a file
+bootini	monitor	-	yes	OPEN the screen the game opens on (boot.ini, bsp.sh --monitor). On Windows the game opens at 0,0, which is always the main monitor; the choice there and a Monitor row in Options > Video are train 5
+template	monitor	-	yes	OPEN the screen the game opens on (boot.ini, bsp.sh --monitor). On Windows the game opens at 0,0, which is always the main monitor; the choice there and a Monitor row in Options > Video are train 5
+live	monitor	-	yes	OPEN the screen the game opens on (boot.ini, bsp.sh --monitor). On Windows the game opens at 0,0, which is always the main monitor; the choice there and a Monitor row in Options > Video are train 5
+env	SDL_MOUSE_RELATIVE_MODE_WARP	-	yes	X11 pointer pin: the player told SDL to measure by warping, then ours stays out
+env	WAYLAND_DISPLAY	-	yes	X11 pointer pin: Wayland holds the pointer itself
+ifdef	src/x64/clean/own/lua64/table_cache.h	1 blocks	1 blocks	the library of the hash is named to the Windows linker
+ifdef	src/x64/d3d9/facade.cpp	2 blocks	2 blocks	on Linux the window system must be started before the monitor's sizes can be asked; Windows answers at once; who says that the sizes are the monitor's: Windows whenever it lists any, Linux only with SDL's own list and a window (d3d9p_monitorRead)

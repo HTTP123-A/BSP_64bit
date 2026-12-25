@@ -6,13 +6,6 @@
 namespace game::lanef_plain_crt {
 namespace {
 using x32::Cpu;
-// BF55BE operator_new
-void enter_BF55BE(Cpu& c) {
-    using namespace plain;
-    const u32 entry = c.esp;
-    { leaveTo(c, entry, 0xBF681Bu); return; }  // operator_new_00bf681b
-}
-
 // BF5879 __Getctype
 void enter_BF5879(Cpu& c) {
     using namespace plain;
@@ -51,13 +44,6 @@ atBF58D0:
     eax = esi;
     esi = word4;
     c.esp = entry + 4; return;
-}
-
-// BF65AC _free
-void enter_BF65AC(Cpu& c) {
-    using namespace plain;
-    const u32 entry = c.esp;
-    { leaveTo(c, entry, 0xBF9DC8u); return; }  // _free_00bf9dc8
 }
 
 // BF65BB __invoke_watson
@@ -147,64 +133,6 @@ void enter_BF6802(Cpu& c) {
     eax = esi;
     esi = word4;
     c.esp = entry + 4; return;
-}
-
-// BF681B operator_new_00bf681b
-void enter_BF681B(Cpu& c) {
-    using namespace plain;
-    u32 &eax = c.eax, &ecx = c.ecx, &ebp = c.ebp, &esi = c.esi;
-    bool zero = false;
-    const u32 entry = c.esp;
-    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14);
-    u32 &word18 = memory<u32>(entry - 0x18);
-    word4 = ebp;
-    ebp = (entry - 4);
-    goto atBF6830;
-atBF6823:
-    word14 = arg1;
-    enter(c, entry - 0x14, 0xC055B1u, 0xBF682Bu);  // __callnewh
-    { const u32 result = u32(eax); zero = result == 0; }
-    ecx = word14;
-    if (zero) goto atBF683F;
-atBF6830:
-    word14 = arg1;
-    enter(c, entry - 0x14, 0xBF9F1Au, 0xBF6838u);  // _malloc
-    { const u32 result = u32(eax); zero = result == 0; }
-    ecx = word14;
-    if (zero) goto atBF6823;
-    ebp = word4;
-    c.esp = entry + 4; return;
-atBF683F:
-    { const u8 result = u8(memory<u8>(0x109DD74u) & 1); zero = result == 0; }
-    esi = 0x109DD68u;
-    if (!zero) goto atBF6866;
-    memory<u32>(0x109DD74u) |= 1;
-    ecx = esi;
-    enter(c, entry - 0x10, 0xBF6802u, 0xBF685Bu);  // bad_alloc
-    word14 = 0xCE1122u;
-    enter(c, entry - 0x14, 0xBF6FF5u, 0xBF6865u);
-    ecx = word14;
-atBF6866:
-    word14 = esi;
-    ecx = entry - 0x10;
-    enter(c, entry - 0x14, 0xBF63A6u, 0xBF686Fu);  // exception_00bf63a6
-    word14 = 0xE03CC0u;
-    eax = entry - 0x10;
-    word18 = eax;
-    word10 = 0xD6923Cu;
-    enter(c, entry - 0x18, 0xBF6885u, 0xBF6884u);
-    x32::trap(c, 0xBF6884u); return;
-}
-
-// BF6989 _free_00bf6989
-void enter_BF6989(Cpu& c) {
-    using namespace plain;
-    const u32 entry = c.esp;
-    goto atBF6989;
-atBF65AC:
-    { leaveTo(c, entry, 0xBF9DC8u); return; }  // _free_00bf9dc8
-atBF6989:
-    goto atBF65AC;
 }
 
 // BF6AA6 _CallMemberFunction0
@@ -358,163 +286,6 @@ void enter_BF9886(Cpu& c) {
 atBF98C0:
     esp = ebp; ebp = pop(c);
     c.esp = esp + 4; return;
-}
-
-// BF9DC8 _free_00bf9dc8
-void enter_BF9DC8(Cpu& c) {
-    using namespace plain;
-    u32 &eax = c.eax, &ecx = c.ecx, &ebp = c.ebp, &esi = c.esi;
-    u32& esp = c.esp;
-    push(c, 0xCu);
-    push(c, 0xE02DF0u);
-    enter(c, esp, 0xC07C00u, 0xBF9DD4u);
-    esi = memory<u32>(ebp + 8);
-    if (esi == 0) goto atBF9E50;
-    if (memory<u32>(0x109ED7Cu) != 3) goto atBF9E27;
-    push(c, 4);
-    enter(c, esp, 0xC11C21u, 0xBF9DEBu);
-    ecx = pop(c);
-    memory<u32>(ebp - 4) &= 0;
-    push(c, esi);
-    enter(c, esp, 0xC11D3Du, 0xBF9DF6u);
-    ecx = pop(c);
-    memory<u32>(ebp - 0x1C) = eax;
-    if (eax == 0) goto atBF9E07;
-    push(c, esi);
-    push(c, eax);
-    enter(c, esp, 0xC11D68u, 0xBF9E05u);  // ___sbh_free_block
-    ecx = pop(c);
-    ecx = pop(c);
-atBF9E07:
-    memory<u32>(ebp - 4) = 0xFFFFFFFEu;
-    enter(c, esp, 0xBF9E1Eu, 0xBF9E13u);  // LIBCRT_Free_UnlockLock4_00bf9e1e
-    if (memory<u32>(ebp - 0x1C) != 0) goto atBF9E50;
-    push(c, memory<u32>(ebp + 8));
-    goto atBF9E28;
-atBF9E27:
-    push(c, esi);
-atBF9E28:
-    push(c, 0);
-    push(c, memory<u32>(0x109E1BCu));
-    enter(c, esp, memory<u32>(0xCE20FCu), 0xBF9E36u);
-    if (eax != 0) goto atBF9E50;
-    enter(c, esp, 0xBFFB8Bu, 0xBF9E3Fu);  // LIBCRT_unmatched_00bffb8b
-    esi = eax;
-    enter(c, esp, memory<u32>(0xCE2258u), 0xBF9E47u);
-    push(c, eax);
-    enter(c, esp, 0xBFFB50u, 0xBF9E4Du);  // LIBCRT_MapOsErrorToErrno_00bffb50
-    memory<u32>(esi) = eax;
-    ecx = pop(c);
-atBF9E50:
-    enter(c, esp, 0xC07C45u, 0xBF9E55u);  // __SEH_epilog4
-    c.esp = esp + 4; return;
-}
-
-// BF9E1E LIBCRT_Free_UnlockLock4_00bf9e1e
-void enter_BF9E1E(Cpu& c) {
-    using namespace plain;
-    u32 &ecx = c.ecx;
-    const u32 entry = c.esp;
-    u32 &word4 = memory<u32>(entry - 4);
-    word4 = 4;
-    enter(c, entry - 4, 0xC11B31u, 0xBF9E25u);  // __unlock
-    ecx = word4;
-    c.esp = entry + 4; return;
-}
-
-// BF9F1A _malloc
-void enter_BF9F1A(Cpu& c) {
-    using namespace plain;
-    u32 &eax = c.eax, &ecx = c.ecx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
-    bool zero = false;
-    const u32 entry = c.esp;
-    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
-    u32 &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C);
-    word4 = ebp;
-    ebp = arg1;
-    if (ebp > 0xFFFFFFE0u) goto atBF9FC7;
-    word8 = ebx;
-    ebx = memory<u32>(0xCE20F8u);
-    wordC = esi;
-    word10 = edi;
-atBF9F31:
-    esi = 0;
-    { const u32 left = memory<u32>(0x109E1BCu), right = esi, result = u32(left - right); zero = result == 0; }
-    edi = ebp;
-    if (!zero) goto atBF9F55;
-    enter(c, entry - 0x10, 0xC05B68u, 0xBF9F42u);
-    word14 = 0x1Eu;
-    enter(c, entry - 0x14, 0xC059A8u, 0xBF9F49u);
-    word18 = 0xFFu;
-    enter(c, entry - 0x18, 0xBFBA53u, 0xBF9F53u);
-    ecx = word18;
-    ecx = word14;
-atBF9F55:
-    eax = memory<u32>(0x109ED7Cu);
-    if (eax != 1) goto atBF9F6D;
-    if (ebp == esi) goto atBF9F67;
-    eax = ebp;
-    goto atBF9F6A;
-atBF9F67:
-    eax = 0;
-    ++eax;
-atBF9F6A:
-    word14 = eax;
-    goto atBF9F8B;
-atBF9F6D:
-    if (eax != 3) goto atBF9F7D;
-    word14 = ebp;
-    enter(c, entry - 0x14, 0xBF9E56u, 0xBF9F78u);
-    { const u32 left = eax, right = esi, result = u32(left - right); zero = result == 0; }
-    ecx = word14;
-    if (!zero) goto atBF9F94;
-atBF9F7D:
-    if (ebp != esi) goto atBF9F84;
-    edi = 0;
-    ++edi;
-atBF9F84:
-    edi += 0xFu;
-    edi &= 0xFFFFFFF0u;
-    word14 = edi;
-atBF9F8B:
-    word18 = esi;
-    word1C = memory<u32>(0x109E1BCu);
-    enter(c, entry - 0x1C, ebx, 0xBF9F94u);
-atBF9F94:
-    esi = eax;
-    if (esi != 0) goto atBF9FC0;
-    { const u32 left = memory<u32>(0x109E314u), right = eax, result = u32(left - right); zero = result == 0; }
-    word14 = 0xCu;
-    edi = word14;
-    if (zero) goto atBF9FB2;
-    word14 = ebp;
-    enter(c, entry - 0x14, 0xC055B1u, 0xBF9FABu);  // __callnewh
-    { const u32 result = u32(eax); zero = result == 0; }
-    ecx = word14;
-    if (!zero) goto atBF9F31;
-    goto atBF9FB9;
-atBF9FB2:
-    enter(c, entry - 0x10, 0xBFFB8Bu, 0xBF9FB7u);  // LIBCRT_unmatched_00bffb8b
-    memory<u32>(eax) = edi;
-atBF9FB9:
-    enter(c, entry - 0x10, 0xBFFB8Bu, 0xBF9FBEu);  // LIBCRT_unmatched_00bffb8b
-    memory<u32>(eax) = edi;
-atBF9FC0:
-    edi = word10;
-    eax = esi;
-    esi = wordC;
-    ebx = word8;
-    ebp = word4;
-    c.esp = entry + 4; return;
-atBF9FC7:
-    word8 = ebp;
-    enter(c, entry - 8, 0xC055B1u, 0xBF9FCDu);  // __callnewh
-    ecx = word8;
-    enter(c, entry - 4, 0xBFFB8Bu, 0xBF9FD3u);  // LIBCRT_unmatched_00bffb8b
-    memory<u32>(eax) = 0xCu;
-    eax = 0;
-    ebp = word4;
-    c.esp = entry + 4; return;
 }
 
 // BFA52F __fpclass
@@ -10378,21 +10149,14 @@ void enter_C28548(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0x00BF55BE, "lanef_plain", "operator_new", enter_BF55BE},
     {0x00BF5879, "lanef_plain", "__Getctype", enter_BF5879},
-    {0x00BF65AC, "lanef_plain", "_free", enter_BF65AC},
     {0x00BF65BB, "lanef_plain", "__invoke_watson", enter_BF65BB},
     {0x00BF6802, "lanef_plain", "bad_alloc", enter_BF6802},
-    {0x00BF681B, "lanef_plain", "operator_new_00bf681b", enter_BF681B},
-    {0x00BF6989, "lanef_plain", "_free_00bf6989", enter_BF6989},
     {0x00BF6AA6, "lanef_plain", "_CallMemberFunction0", enter_BF6AA6},
     {0x00BF704D, "lanef_plain", "LIBCRT_sqrt_worker", enter_BF704D},
     {0x00BF7EB7, "lanef_plain", "___ascii_stricmp", enter_BF7EB7},
     {0x00BF838E, "lanef_plain", "_fopen", enter_BF838E},
     {0x00BF9886, "lanef_plain", "__time64", enter_BF9886},
-    {0x00BF9DC8, "lanef_plain", "_free_00bf9dc8", enter_BF9DC8},
-    {0x00BF9E1E, "lanef_plain", "LIBCRT_Free_UnlockLock4_00bf9e1e", enter_BF9E1E},
-    {0x00BF9F1A, "lanef_plain", "_malloc", enter_BF9F1A},
     {0x00BFA52F, "lanef_plain", "__fpclass", enter_BFA52F},
     {0x00BFB483, "lanef_plain", "LIBCRT_unmatched_00bfb483", enter_BFB483},
     {0x00BFBAB2, "lanef_plain", "__get_osplatform", enter_BFBAB2},

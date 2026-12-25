@@ -422,8 +422,9 @@ void border_layout_4c71c0(E& e, u32 s) {
     if (t) call_v(e, ::game::exe::fn::scene::Traffic_RefreshCurrentLayersIfSet, t, {});
 }
 
-// 004C74C0 World_BorderZoneAtPoint(point, out iterator {list, node}) (ret 8). No zone (point inside the map) -> the exe
-// indexes the zone with the POINT POINTER (ebx = [esp+28]); kept literally, callers only pass outside points.
+// 004C74C0 World_BorderZoneAtPoint(point, out iterator {list, node}) (ret 8). memreview: a point as far out to one side as to the other
+// (the diagonal of a corner) belongs to the first of them; for a point inside the map the exe took the POINT POINTER for the number of
+// the side: it gets the side it is nearest to.
 template <class E>
 void border_zone_at_4c74c0(E& e, u32 s, u32 p, u32 out) {
     const float pz = fbits(x87copy(e.r32(p + 8)));
@@ -437,7 +438,10 @@ void border_zone_at_4c74c0(E& e, u32 s, u32 p, u32 out) {
     else if (b > 0.0f && b > c && b > d) z = 2;
     else if (c > 0.0f && c > a && c > b) z = 1;
     else if (d > 0.0f && d > a && d > b) z = 3;
-    else z = p;
+    else {
+        const float most = std::max({a, b, c, d});
+        z = a == most ? 0 : b == most ? 2 : c == most ? 1 : 3;
+    }
     const u32 L = border_list(e, s, z);
     const u32 it = e.r32(e.r32(L + 4));
     e.w32(out, L);
@@ -510,7 +514,7 @@ u32 border_find_closest_4c7730(E& e, u32 s, u32 p, u32 filt, u32 opos, u32 odir)
             }
         }
         if (!brec) {
-            if (f == 0 || f == 1) return 0;
+            if (f == 0 || f == 1 || f == -1) return 0;                    // memreview: -1 = every side was searched: the map has no way out
             f = -1;
             continue;
         }

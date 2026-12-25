@@ -328,6 +328,12 @@ constexpr u32 Storage = 0xD68C10;   // lifted
 constexpr u32 FileWriter = 0xCE4104;   // lifted
 constexpr u32 ReadPart = 0xCE3768;   // lifted
 constexpr u32 WritePart = 0xCE3794;   // lifted
+constexpr u32 ReadArchive = 0xCE374C;   // the bare archive that is read: an object that ends has it last
+constexpr u32 WriteArchive = 0xCE3784;   // the bare archive that is written
+constexpr u32 FilmTrack = 0xCE4DB8;   // one track of a cut scene
+constexpr u32 FilmCameraTrack = 0xCE4DCC;   // the track of its camera
+constexpr u32 PackedStream = 0xD64400;   // a file that is unpacked while it is read
+constexpr u32 EndedQuestion = 0xD68380;   // a question to the places of files that is over
 constexpr u32 AiGroup = 0xD23084;   // lifted
 constexpr u32 GroupObserver = 0xD2306C;   // lifted
 constexpr u32 AiCommand = 0xD22968;   // lifted
@@ -599,7 +605,20 @@ constexpr u32 UnitsTable = 0xCE7008;   // lifted; ? named after where it is used
 constexpr u32 UnitsTable2 = 0xCE6FEC;   // lifted; ? named after where it is used
 constexpr u32 UnitsTable3 = 0xCE6FE4;   // lifted; ? named after where it is used
 constexpr u32 ResourceRegistry = 0xD5E59C;   // lifted; ? the TABLE argument of the registry singleton row
+constexpr u32 LoadingScreen = 0xCEF264;   // the loading screen
+constexpr u32 LoadingScreenLifetime = 0xCEF28C;   // its part for the manager of single objects
+constexpr u32 BlackBarsMessage = 0xCF17F8;   // message of the host: the black bars of a film come or go
+constexpr u32 HudPlaneSpawnObserver = 0xCF4A64;   // its observer
+constexpr u32 HudPlaneSpawnScreen = 0xCF4A7C;   // screen while a plane of the player starts
+constexpr u32 HudSceneInitObserver = 0xCF5684;   // its observer
+constexpr u32 HudSceneInitScreen = 0xCF569C;   // screen before the battle starts
+constexpr u32 HudSubmarineScreen = 0xCF61D4;   // submarine screen
+constexpr u32 MissionText = 0xCFE960;   // a text that waits, with its script function
+constexpr u32 MissionTextLengths = 0xCFE964;   // part of the texts of a mission: how long the shown one stays
+constexpr u32 MissionTextsPart38 = 0xCFE968;   // part of the texts of a mission (?)
+constexpr u32 MissionTexts = 0xCFE9C0;   // the texts that a mission tells the player
 constexpr u32 MouseDevice = 0xD5B850;   // Mouse base dispatch
+constexpr u32 GuiManager = 0xD5BFCC;   // the manager of the widgets
 }  // namespace exe::vtable
 namespace exe::slot {
 namespace object {
@@ -665,6 +684,7 @@ constexpr u32 orderedTarget = 0x2C;   // the unit it was ordered to
 }  // namespace director
 namespace gun {
 constexpr u32 canFireNow = 0x1D0;   // byte offset in the class table
+constexpr u32 mayShootAt = 0x1D4;   // (target) the line of fire is free (small and dual-purpose guns; true for all others)
 constexpr u32 trigger = 0x1E8;   // byte offset in the class table
 constexpr u32 fire = 0x1D8;   // byte offset in the class table
 constexpr u32 launch = 0x1F0;   // byte offset in the class table
@@ -678,6 +698,7 @@ constexpr u32 isKind = 0xC;   // byte offset in the class table
 }  // namespace message
 namespace crew {
 constexpr u32 targetOf = 0x44;   // byte offset in the class table
+constexpr u32 hasTarget = 0x40;   // an object or a place
 constexpr u32 forgetTarget = 0x38;   // byte offset in the class table
 constexpr u32 acceptsTarget = 0x1C;   // byte offset in the class table
 constexpr u32 scatterFactorOf = 0x24;   // byte offset in the class table

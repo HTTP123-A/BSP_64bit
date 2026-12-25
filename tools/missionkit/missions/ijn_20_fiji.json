@@ -1,0 +1,536 @@
+{
+ "format": "missionkit/1",
+ "id": "ijn/ijn_20_fiji",
+ "title": "Seizing the Fijis (IJN) - missionkit redesign",
+ "tree_id": "IJN20",
+ "date": [1942, 8, 12],
+ "player_party": "Japanese",
+ "kind": "capture",
+ "source": {"scn": "universe/scenes/missions/ijn/ijn_20_fiji.scn", "nav": "universe/scenes/missions/ijn/ijn_20_fiji.nav", "lua": "scripts/missions/ijn/ijn_20_fiji.lua"},
+ "map": {"border_x": 100000, "border_y": 100000, "border_full_width": true, "nav_half": 52000, "nav_cells": 1040, "landscapes": [{"name": "jm_11_fi/invasion_of_fiji_islands", "x": 1200, "z": -1500, "entity": "Landscape 01"}, {"name": "islands/DLC_S_04_S", "x": 6000, "z": -1000, "entity": "Landscape DLCS04S"}, {"name": "islands/DLC_S_03_S", "x": 5000, "z": -5000, "entity": "Landscape DLCS03S"}, {"name": "islands/DLC_M_02_S", "x": 7000, "z": -3000, "entity": "Landscape DLCM02S"}, {"name": "islands/DLC_M_01_S", "x": 2000, "z": -7000, "entity": "Landscape DLCM01S"}, {"name": "usn_09_leyte/usn09_leyte", "x": -9000, "z": 6500, "entity": "Landscape 03"}], "fog_end": 20000},
+ "bases": [
+  {"name": "Airfield1", "side": "Allied", "type": "AirField", "x": -4622, "z": 1821, "capturable": false, "inferior": true, "ranges": {"gun": 0, "air": 20000}, "planes": {"stock": [{"slot": "PlaneStock 1", "class": "Corsair", "class_id": 102, "count": 40}, {"slot": "PlaneStock 2", "class": "Avenger", "class_id": 113, "count": 40}, {"slot": "PlaneStock 3", "class": "Helldiver", "class_id": 38, "count": 40}, {"slot": "PlaneStock 4", "class": "FlyingFortress", "class_id": 116, "count": 40}]}, "parent": "Landscape 01", "lua_planes": [102, 116, 38]},
+  {"name": "Airfield2", "side": "Allied", "type": "AirField", "x": 886, "z": 3788, "capturable": false, "inferior": true, "ranges": {"gun": 0, "air": 20000}, "planes": {"stock": [{"slot": "PlaneStock 1", "class": "Hellcat", "class_id": 26, "count": 40}, {"slot": "PlaneStock 2", "class": "Avenger", "class_id": 113, "count": 40}, {"slot": "PlaneStock 3", "class": "Helldiver", "class_id": 38, "count": 40}, {"slot": "PlaneStock 4", "class": "FlyingFortress", "class_id": 116, "count": 40}]}, "parent": "Landscape 01", "lua_planes": [102, 116, 38]},
+  {"name": "CB1", "side": "Allied", "type": "CommandBuilding", "x": 7282, "z": 4886, "capturable": true, "class": "CommandStation", "parent": "Landscape 01"},
+  {"name": "CB2", "side": "Allied", "type": "CommandBuilding", "x": -5068, "z": -3929, "capturable": true, "class": "CommandStation", "parent": "Landscape 01"},
+  {"name": "HQ1", "side": "Allied", "type": "CommandBuilding", "x": -4484, "z": 1819, "capturable": true, "class": "Headquarter", "parent": "Landscape 01"},
+  {"name": "HQ2", "side": "Allied", "type": "CommandBuilding", "x": 736, "z": 3922, "capturable": true, "class": "Headquarter", "parent": "Landscape 01"},
+  {"name": "Shipyard 02", "side": "Allied", "type": "Shipyard", "x": 7109, "z": 4835, "capturable": false, "inferior": true},
+  {"name": "AirField 01", "side": "Allied", "type": "AirField", "x": -8133, "z": 9354, "capturable": false, "inferior": true, "ranges": {"gun": 0, "air": 20000}, "planes": {"stock": [{"slot": "PlaneStock 1", "class": "Zero", "class_id": 150, "count": 40}, {"slot": "PlaneStock 2", "class": "Oscar", "class_id": 154, "count": 40}]}, "parent": "Landscape 03", "lua_planes": [102, 116, 38]},
+  {"name": "Shipyard_North", "side": "Allied", "type": "Shipyard", "x": -4627, "z": 8253, "capturable": false, "inferior": true},
+  {"name": "Shipyard_Center", "side": "Allied", "type": "Shipyard", "x": -6556, "z": 9984, "capturable": false, "inferior": true},
+  {"name": "Shipyard_South", "side": "Allied", "type": "Shipyard", "x": -5698, "z": 8160, "capturable": false, "inferior": true},
+  {"name": "Fortress element, Small 01", "side": "Allied", "type": "LandFort", "class": "fortress_small", "class_id": 63, "x": -4782, "z": 1922, "capturable": false, "ranges": {"gun": 5495, "gun_game": 1500}},
+  {"name": "Fortress element, Small 02", "side": "Allied", "type": "LandFort", "class": "fortress_small", "class_id": 63, "x": -4798, "z": 1819, "capturable": false, "ranges": {"gun": 5495, "gun_game": 1500}},
+  {"name": "Fortress element, Small 03", "side": "Allied", "type": "LandFort", "class": "fortress_small", "class_id": 63, "x": -4793, "z": 1686, "capturable": false, "ranges": {"gun": 5495, "gun_game": 1500}},
+  {"name": "Fortress element, Small 06", "side": "Allied", "type": "LandFort", "class": "fortress_small", "class_id": 63, "x": 1263, "z": 3779, "capturable": false, "ranges": {"gun": 5495, "gun_game": 1500}},
+  {"name": "Capture Post 01", "side": "Allied", "type": "LandFort", "class": "fortress_left_tower", "class_id": 84, "x": -4551, "z": 1490, "capturable": false, "ranges": {"gun": 10990, "gun_game": 3000}},
+  {"name": "Capture Post 02", "side": "Allied", "type": "LandFort", "class": "fortress_left_tower", "class_id": 84, "x": -4476, "z": 1901, "capturable": false, "ranges": {"gun": 10990, "gun_game": 3000}},
+  {"name": "Capture Post 04", "side": "Allied", "type": "LandFort", "class": "fortress_left_tower", "class_id": 84, "x": -4700, "z": 2127, "capturable": false, "ranges": {"gun": 10990, "gun_game": 3000}},
+  {"name": "Capture Post 03", "side": "Allied", "type": "LandFort", "class": "fortress_left_tower", "class_id": 84, "x": 1109, "z": 3757, "capturable": false, "ranges": {"gun": 10990, "gun_game": 3000}},
+  {"name": "Capture Post 05", "side": "Allied", "type": "LandFort", "class": "fortress_left_tower", "class_id": 84, "x": 556, "z": 3929, "capturable": false, "ranges": {"gun": 10990, "gun_game": 3000}}
+ ],
+ "paths": [
+  {"name": "PatrolPath1", "points": [[-6500, -2500], [-4500, -2250], [-3250, -3000], [-4250, -4750], [-6500, -5700], [-8500, -4400]]},
+  {"name": "PatrolPath2", "points": [[6000, -100], [8000, 150], [8900, -600], [8250, -2350], [6000, -3300], [5000, -2000]]},
+  {"name": "PatrolPath3", "points": [[6050, 5950], [8050, 6200], [8950, 5450], [8300, 3700], [6050, 2750], [5050, 4050]]},
+  {"name": "CVPath", "points": [[-8000, 11000], [-6000, 11250], [-5100, 10500], [-5750, 8750], [-8000, 7800], [-9000, 9100]]},
+  {"name": "CVLPath", "points": [[8500, -4000], [10500, -3750], [11400, -4500], [10750, -6250], [8500, -7200], [7500, -5900]]},
+  {"name": "MK_KidoPath", "new": true, "points": [[-24500, 7000], [-21500, 8000], [-19500, 6200], [-20500, 3800], [-23500, 3600], [-25500, 5200]]},
+  {"name": "MK_SentaiPath", "new": true, "points": [[-17000, -1600], [-12000, -2100], [-8200, -2200], [-4800, -1900], [-2000, -1200], [-500, 1800]]},
+  {"name": "MK_InvasionPath", "new": true, "points": [[-18000, -3300], [-13000, -2700], [-9300, -2500], [-6500, -2300], [-3800, -1600]]},
+  {"name": "MK_EssexPath", "new": true, "points": [[15000, 15500], [10000, 13500], [7500, 15500], [9000, 19000], [14000, 19500], [17000, 17500]]}
+ ],
+ "points": [
+  {"name": "Shipyard2SpawnPoint", "x": 6871, "z": 4808, "kind": "NavPoint"}
+ ],
+ "redesign_of": "missions/orig/ijn__ijn_20_fiji.orig.json",
+ "mk": {"script": "lua/ijn_20_fiji.lua", "runtime": "runtime/mk_stages.lua", "key_prefix": "mk_ijn20_", "log_id": "ijn_20_fiji", "tick": "luaCheckObjectives", "think": "lua_Think", "hooks": {"setup": "luaMkSetupUnit", "wave": "luaMkWaveSpawned", "enemies": "luaMkEnemiesOf", "say": "luaMkSay", "status": "luaMkStatus"}},
+ "units": [
+  {"name": "NWElcoNorth", "side": "Allied", "class": "Elco", "class_id": 27, "type": "TorpedoBoat", "kind": "TBoatGen", "cat": "ship", "x": -4680, "z": 8250, "hdg": 270, "hidden": true, "group": "PTGang", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 24},
+  {"name": "NWElcoCenter", "side": "Allied", "class": "Elco", "class_id": 27, "type": "TorpedoBoat", "kind": "TBoatGen", "cat": "ship", "x": -6645, "z": 9980, "hdg": 270, "hidden": true, "group": "PTGang", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 24},
+  {"name": "NWElcoSouth", "side": "Allied", "class": "Elco", "class_id": 27, "type": "TorpedoBoat", "kind": "TBoatGen", "cat": "ship", "x": -5775, "z": 8165, "hdg": 270, "hidden": true, "group": "PTGang", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 24},
+  {"name": "BaseFourElco", "side": "Allied", "class": "Elco", "class_id": 27, "type": "TorpedoBoat", "kind": "TBoatGen", "cat": "ship", "x": 6871, "z": 4808, "hdg": 270, "hidden": true, "group": "PTGang", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 24},
+  {"name": "BaseTwoElco", "side": "Allied", "class": "Elco", "class_id": 27, "type": "TorpedoBoat", "kind": "TBoatGen", "cat": "ship", "x": -4000, "z": 1800, "hdg": 92, "hidden": true, "group": "PTGang", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 24},
+  {"name": "I-111", "side": "Japanese", "class": "TypeB_Jake", "class_id": 93, "type": "Submarine", "kind": "SubmarineGen", "cat": "ship", "x": -19500, "z": 12500, "hdg": 110, "hidden": false, "group": "Picket", "designated": false, "upgradeable": true, "ranges": {"gun": 4960, "radar": 0, "air": 0, "sight": 4500}, "removed": false, "length": 100, "command": "Cruise", "orig": {"x": 46416, "z": -47971, "hdg": 270, "hidden": false}},
+  {"name": "Betty1", "side": "Japanese", "class": "Betty", "class_id": 167, "type": "LevelBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": -21000, "z": 9100, "hdg": 90, "hidden": false, "group": "LandAir", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 17, "y": 40, "wing": 3, "command": "Moveto", "command_target": "Ryujo", "orig": {"x": 14500, "z": -8000, "hdg": 270, "hidden": false}},
+  {"name": "Betty2", "side": "Japanese", "class": "Betty", "class_id": 167, "type": "LevelBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": -21000, "z": 9700, "hdg": 90, "hidden": false, "group": "LandAir", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 17, "y": 40, "wing": 3, "command": "Moveto", "command_target": "Ryujo", "orig": {"x": 15000, "z": -8000, "hdg": 270, "hidden": false}},
+  {"name": "Shinden", "side": "Japanese", "class": "Shinden", "class_id": 189, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": -21500, "z": 9400, "hdg": 90, "hidden": false, "group": "LandAir", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 40, "wing": 3, "command": "Moveto", "command_target": "Betty1", "orig": {"x": 14750, "z": -7750, "hdg": 270, "hidden": false}},
+  {"name": "Ryujo", "side": "Japanese", "class": "Ryujo", "class_id": 300, "type": "MotherShip", "kind": "MotherShipGen", "cat": "ship", "x": -26000, "z": 7900, "hdg": 90, "hidden": false, "group": "KidoButai", "designated": true, "upgradeable": false, "ranges": {"gun": 4588, "radar": 13500, "air": 20000, "sight": 9000}, "removed": false, "length": 204, "command": "Cruise", "planes": {"stock": [{"slot": "PlaneStock 1", "class": "A7M_Reppu", "class_id": 322, "count": 40}, {"slot": "PlaneStock 2", "class": "B7A_Ryusei", "class_id": 328, "count": 40}, {"slot": "PlaneStock 3", "class": "Judy", "class_id": 159, "count": 40}], "slots": [{"slot": "Slot 1", "class": "A7M_Reppu", "class_id": 322, "count": 3}, {"slot": "Slot 2", "class": "B7A_Ryusei", "class_id": 328, "count": 3}, {"slot": "Slot 3", "class": "Judy", "class_id": 159, "count": 3}]}, "orig": {"x": 47416, "z": -47971, "hdg": 270, "hidden": false}},
+  {"name": "Takao", "side": "Japanese", "class": "Takao", "class_id": 69, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": -25550, "z": 1800, "hdg": 90, "hidden": false, "group": "Sentai", "designated": false, "upgradeable": true, "ranges": {"gun": 9114, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 203, "command": "Cruise", "orig": {"x": 46916, "z": -47971, "hdg": 270, "hidden": false}},
+  {"name": "Oyodo", "side": "Japanese", "class": "Oyodo", "class_id": 373, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": -24600, "z": 1100, "hdg": 90, "hidden": false, "group": "Sentai", "designated": false, "upgradeable": true, "ranges": {"gun": 8494, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 162, "command": "Cruise", "orig": {"x": 47166, "z": -47471, "hdg": 270, "hidden": false}},
+  {"name": "Niyodo", "side": "Japanese", "class": "Oyodo", "class_id": 373, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": -24600, "z": 2500, "hdg": 90, "hidden": false, "group": "Sentai", "designated": false, "upgradeable": true, "ranges": {"gun": 8494, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 162, "command": "Cruise", "orig": {"x": 47166, "z": -48471, "hdg": 270, "hidden": false}},
+  {"name": "Shira1", "side": "Japanese", "class": "Shiratsuyu", "class_id": 289, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": -25300, "z": 1100, "hdg": 90, "hidden": false, "group": "Sentai", "designated": false, "upgradeable": true, "ranges": {"gun": 5704, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 118, "command": "Cruise", "orig": {"x": 46666, "z": -48221, "hdg": 270, "hidden": false}},
+  {"name": "Shira2", "side": "Japanese", "class": "Shiratsuyu", "class_id": 289, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": -26000, "z": 1100, "hdg": 90, "hidden": false, "group": "Sentai", "designated": false, "upgradeable": true, "ranges": {"gun": 5704, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 118, "command": "Cruise", "orig": {"x": 46666, "z": -47721, "hdg": 270, "hidden": false}},
+  {"name": "Shira3", "side": "Japanese", "class": "Shiratsuyu", "class_id": 289, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": -26700, "z": 1100, "hdg": 90, "hidden": false, "group": "Sentai", "designated": false, "upgradeable": true, "ranges": {"gun": 5704, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 118, "command": "Cruise", "orig": {"x": 47666, "z": -48471, "hdg": 270, "hidden": false}},
+  {"name": "Shira4", "side": "Japanese", "class": "Shiratsuyu", "class_id": 289, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": -27400, "z": 1100, "hdg": 90, "hidden": false, "group": "Sentai", "designated": false, "upgradeable": true, "ranges": {"gun": 5704, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 118, "command": "Cruise", "orig": {"x": 47666, "z": -47471, "hdg": 270, "hidden": false}},
+  {"name": "SB1", "side": "Japanese", "class": "Type1", "class_id": 91, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": -24300, "z": -5100, "hdg": 90, "hidden": false, "group": "Invasion", "designated": true, "upgradeable": false, "ranges": {"gun": 4960, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 82, "command": "Cruise", "orig": {"x": 47416, "z": -47721, "hdg": 270, "hidden": false}},
+  {"name": "SB2", "side": "Japanese", "class": "Type1", "class_id": 91, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": -24300, "z": -3900, "hdg": 90, "hidden": false, "group": "Invasion", "designated": true, "upgradeable": false, "ranges": {"gun": 4960, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 82, "command": "Cruise", "orig": {"x": 47416, "z": -48221, "hdg": 270, "hidden": false}},
+  {"name": "JapPT1", "side": "Japanese", "class": "JapPT", "class_id": 77, "type": "TorpedoBoat", "kind": "TBoatGen", "cat": "ship", "x": -21200, "z": -4250, "hdg": 90, "hidden": true, "group": "PTFlotilla", "designated": true, "upgradeable": false, "ranges": {"gun": 4588, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 38, "command": "Cruise", "orig": {"x": 48166, "z": -47721, "hdg": 270, "hidden": false}},
+  {"name": "JapPT2", "side": "Japanese", "class": "JapPT", "class_id": 77, "type": "TorpedoBoat", "kind": "TBoatGen", "cat": "ship", "x": -21200, "z": -4750, "hdg": 90, "hidden": true, "group": "PTFlotilla", "designated": true, "upgradeable": false, "ranges": {"gun": 4588, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 38, "command": "Cruise", "orig": {"x": 48166, "z": -48221, "hdg": 270, "hidden": false}},
+  {"name": "Aoba", "side": "Japanese", "class": "PACK3_Aoba", "class_id": 258, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": -27200, "z": 1800, "hdg": 90, "hidden": false, "group": "Sentai", "designated": false, "upgradeable": true, "ranges": {"gun": 9114, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 162, "command": "Cruise", "orig": {"x": -30632, "z": -4653, "hdg": 92, "hidden": false}},
+  {"name": "Miya", "side": "Japanese", "class": "Miya", "class_id": 305, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": -23600, "z": -5800, "hdg": 90, "hidden": false, "group": "Invasion", "designated": false, "upgradeable": true, "ranges": {"gun": 6045, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 162, "command": "Cruise", "orig": {"x": -30632, "z": -5153, "hdg": 92, "hidden": false}},
+  {"name": "Katsura", "side": "Japanese", "class": "Miya", "class_id": 305, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": -23600, "z": -3200, "hdg": 90, "hidden": false, "group": "Invasion", "designated": false, "upgradeable": true, "ranges": {"gun": 6045, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 162, "command": "Cruise", "orig": {"x": -30632, "z": -4153, "hdg": 92, "hidden": false}},
+  {"name": "Shira5", "side": "Japanese", "class": "Shiratsuyu", "class_id": 289, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": -25300, "z": 2500, "hdg": 90, "hidden": false, "group": "Sentai", "designated": false, "upgradeable": true, "ranges": {"gun": 5704, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 118, "command": "Cruise", "orig": {"x": -30132, "z": -4653, "hdg": 92, "hidden": false}},
+  {"name": "Shira6", "side": "Japanese", "class": "Shiratsuyu", "class_id": 289, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": -26000, "z": 2500, "hdg": 90, "hidden": false, "group": "Sentai", "designated": false, "upgradeable": true, "ranges": {"gun": 5704, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 118, "command": "Cruise", "orig": {"x": -30382, "z": -4903, "hdg": 92, "hidden": false}},
+  {"name": "Shira7", "side": "Japanese", "class": "Shiratsuyu", "class_id": 289, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": -26700, "z": 2500, "hdg": 90, "hidden": false, "group": "Sentai", "designated": false, "upgradeable": true, "ranges": {"gun": 5704, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 118, "command": "Cruise", "orig": {"x": -30382, "z": -4403, "hdg": 92, "hidden": false}},
+  {"name": "Shira8", "side": "Japanese", "class": "Shiratsuyu", "class_id": 289, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": -27400, "z": 2500, "hdg": 90, "hidden": false, "group": "Sentai", "designated": false, "upgradeable": true, "ranges": {"gun": 5704, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 118, "command": "Cruise", "orig": {"x": -31382, "z": -4653, "hdg": 92, "hidden": false}},
+  {"name": "JapPT3", "side": "Japanese", "class": "JapPT", "class_id": 77, "type": "TorpedoBoat", "kind": "TBoatGen", "cat": "ship", "x": -21200, "z": -4000, "hdg": 90, "hidden": true, "group": "PTFlotilla", "designated": true, "upgradeable": false, "ranges": {"gun": 4588, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 38, "command": "Cruise", "orig": {"x": -30882, "z": -4903, "hdg": 92, "hidden": false}},
+  {"name": "JapPT4", "side": "Japanese", "class": "JapPT", "class_id": 77, "type": "TorpedoBoat", "kind": "TBoatGen", "cat": "ship", "x": -21200, "z": -5000, "hdg": 90, "hidden": true, "group": "PTFlotilla", "designated": true, "upgradeable": false, "ranges": {"gun": 4588, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 38, "command": "Cruise", "orig": {"x": -30882, "z": -4403, "hdg": 92, "hidden": false}},
+  {"name": "JapPT5", "side": "Japanese", "class": "JapPT", "class_id": 77, "type": "TorpedoBoat", "kind": "TBoatGen", "cat": "ship", "x": -21200, "z": -3750, "hdg": 90, "hidden": true, "group": "PTFlotilla", "designated": true, "upgradeable": false, "ranges": {"gun": 4588, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 38, "command": "Cruise", "orig": {"x": -31132, "z": -4903, "hdg": 92, "hidden": false}},
+  {"name": "JapPT6", "side": "Japanese", "class": "JapPT", "class_id": 77, "type": "TorpedoBoat", "kind": "TBoatGen", "cat": "ship", "x": -21200, "z": -5250, "hdg": 90, "hidden": true, "group": "PTFlotilla", "designated": true, "upgradeable": false, "ranges": {"gun": 4588, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 38, "command": "Cruise", "orig": {"x": -31132, "z": -4403, "hdg": 92, "hidden": false}},
+  {"name": "SB4", "side": "Japanese", "class": "Type1", "class_id": 91, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": -24900, "z": -3900, "hdg": 90, "hidden": false, "group": "Invasion", "designated": true, "upgradeable": false, "ranges": {"gun": 4960, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 82, "command": "Cruise", "orig": {"x": -30882, "z": -4653, "hdg": 92, "hidden": false}},
+  {"name": "Senjo", "side": "Japanese", "class": "GIFT_Zao", "class_id": 270, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": -25000, "z": 1800, "hdg": 90, "hidden": false, "group": "Sentai", "designated": false, "upgradeable": true, "ranges": {"gun": 10205, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 201, "command": "Cruise", "orig": {"x": -23810, "z": 47701, "hdg": 180, "hidden": false}},
+  {"name": "Tone", "side": "Japanese", "class": "Tone", "class_id": 68, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": -24400, "z": 7000, "hdg": 90, "hidden": false, "group": "KidoButai", "designated": false, "upgradeable": true, "ranges": {"gun": 9114, "radar": 9000, "air": 0, "sight": 9000}, "removed": false, "length": 201, "command": "Cruise", "orig": {"x": -23810, "z": 47201, "hdg": 180, "hidden": false}},
+  {"name": "SB3", "side": "Japanese", "class": "Type1", "class_id": 91, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": -24900, "z": -5100, "hdg": 90, "hidden": false, "group": "Invasion", "designated": true, "upgradeable": false, "ranges": {"gun": 4960, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 82, "command": "Cruise", "orig": {"x": -23810, "z": 48201, "hdg": 180, "hidden": false}},
+  {"name": "Kita1", "side": "Japanese", "class": "Shimakaze", "class_id": 58, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": -26000, "z": 4700, "hdg": 90, "hidden": false, "group": "KidoButai", "designated": false, "upgradeable": true, "ranges": {"gun": 5704, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 118, "command": "Cruise", "orig": {"x": -23310, "z": 47451, "hdg": 180, "hidden": false}},
+  {"name": "Kita2", "side": "Japanese", "class": "Shimakaze", "class_id": 58, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": -26000, "z": 9300, "hdg": 90, "hidden": false, "group": "KidoButai", "designated": false, "upgradeable": true, "ranges": {"gun": 5704, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 118, "command": "Cruise", "orig": {"x": -24310, "z": 47451, "hdg": 180, "hidden": false}},
+  {"name": "Kita3", "side": "Japanese", "class": "Shimakaze", "class_id": 58, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": -23600, "z": 6400, "hdg": 90, "hidden": false, "group": "KidoButai", "designated": false, "upgradeable": true, "ranges": {"gun": 5704, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 118, "command": "Cruise", "orig": {"x": -23310, "z": 47951, "hdg": 180, "hidden": false}},
+  {"name": "Kita4", "side": "Japanese", "class": "Shimakaze", "class_id": 58, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": -28400, "z": 7600, "hdg": 90, "hidden": false, "group": "KidoButai", "designated": false, "upgradeable": true, "ranges": {"gun": 5704, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 118, "command": "Cruise", "orig": {"x": -24310, "z": 47951, "hdg": 180, "hidden": false}},
+  {"name": "JapPT7", "side": "Japanese", "class": "JapPT", "class_id": 77, "type": "TorpedoBoat", "kind": "TBoatGen", "cat": "ship", "x": -21200, "z": -3500, "hdg": 90, "hidden": true, "group": "PTFlotilla", "designated": true, "upgradeable": false, "ranges": {"gun": 4588, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 38, "command": "Cruise", "orig": {"x": -23560, "z": 47201, "hdg": 180, "hidden": false}},
+  {"name": "JapPT8", "side": "Japanese", "class": "JapPT", "class_id": 77, "type": "TorpedoBoat", "kind": "TBoatGen", "cat": "ship", "x": -21200, "z": -5500, "hdg": 90, "hidden": true, "group": "PTFlotilla", "designated": true, "upgradeable": false, "ranges": {"gun": 4588, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 38, "command": "Cruise", "orig": {"x": -24060, "z": 47201, "hdg": 180, "hidden": false}},
+  {"name": "JapPT9", "side": "Japanese", "class": "JapPT", "class_id": 77, "type": "TorpedoBoat", "kind": "TBoatGen", "cat": "ship", "x": -21200, "z": -3250, "hdg": 90, "hidden": true, "group": "PTFlotilla", "designated": true, "upgradeable": false, "ranges": {"gun": 4588, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 38, "command": "Cruise", "orig": {"x": -23310, "z": 47701, "hdg": 180, "hidden": false}},
+  {"name": "JapPT10", "side": "Japanese", "class": "JapPT", "class_id": 77, "type": "TorpedoBoat", "kind": "TBoatGen", "cat": "ship", "x": -21200, "z": -5750, "hdg": 90, "hidden": true, "group": "PTFlotilla", "designated": true, "upgradeable": false, "ranges": {"gun": 4588, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 38, "command": "Cruise", "orig": {"x": -24310, "z": 47701, "hdg": 180, "hidden": false}},
+  {"name": "Hizen", "side": "Japanese", "class": "Hizen", "class_id": 287, "type": "BattleShip", "kind": "DestroyerGen", "cat": "ship", "x": -23000, "z": -4500, "hdg": 90, "hidden": false, "group": "Invasion", "designated": false, "upgradeable": true, "ranges": {"gun": 12005, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 212, "command": "Cruise", "orig": {"x": -3000, "z": -9000, "hdg": 0, "hidden": false}},
+  {"name": "Kii", "side": "Japanese", "class": "Kii", "class_id": 372, "type": "BattleShip", "kind": "DestroyerGen", "cat": "ship", "x": -23650, "z": -4500, "hdg": 90, "hidden": false, "group": "Invasion", "designated": false, "upgradeable": true, "ranges": {"gun": 11036, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 212, "command": "Cruise", "orig": {"x": -3000, "z": -9500, "hdg": 0, "hidden": false}},
+  {"name": "Zao", "side": "Japanese", "class": "GIFT_Zao", "class_id": 270, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": -22100, "z": -4500, "hdg": 90, "hidden": false, "group": "Invasion", "designated": false, "upgradeable": true, "ranges": {"gun": 10205, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 201, "command": "Cruise", "orig": {"x": -3000, "z": -8500, "hdg": 0, "hidden": false}},
+  {"name": "Maru1", "side": "Japanese", "class": "TroopTransJ_light", "class_id": 224, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": -24700, "z": -4500, "hdg": 90, "hidden": false, "group": "Invasion", "designated": true, "upgradeable": false, "ranges": {"gun": 4588, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180, "command": "Cruise", "orig": {"x": -2500, "z": -9500, "hdg": 0, "hidden": false}},
+  {"name": "Maru2", "side": "Japanese", "class": "TroopTransJ_light", "class_id": 224, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": -25400, "z": -4500, "hdg": 90, "hidden": false, "group": "Invasion", "designated": true, "upgradeable": false, "ranges": {"gun": 4588, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180, "command": "Cruise", "orig": {"x": -3500, "z": -9500, "hdg": 0, "hidden": false}},
+  {"name": "Kita5", "side": "Japanese", "class": "Shimakaze", "class_id": 58, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": -22300, "z": -5700, "hdg": 90, "hidden": false, "group": "Invasion", "designated": false, "upgradeable": true, "ranges": {"gun": 5704, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 118, "command": "Cruise", "orig": {"x": -2500, "z": -9000, "hdg": 0, "hidden": false}},
+  {"name": "Kita6", "side": "Japanese", "class": "Shimakaze", "class_id": 58, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": -22300, "z": -3300, "hdg": 90, "hidden": false, "group": "Invasion", "designated": false, "upgradeable": true, "ranges": {"gun": 5704, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 118, "command": "Cruise", "orig": {"x": -3500, "z": -9000, "hdg": 0, "hidden": false}},
+  {"name": "Kita7", "side": "Japanese", "class": "Shimakaze", "class_id": 58, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": -25000, "z": -5900, "hdg": 90, "hidden": false, "group": "Invasion", "designated": false, "upgradeable": true, "ranges": {"gun": 5704, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 118, "command": "Cruise", "orig": {"x": -2000, "z": -9500, "hdg": 0, "hidden": false}},
+  {"name": "Kita8", "side": "Japanese", "class": "Shimakaze", "class_id": 58, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": -25000, "z": -3100, "hdg": 90, "hidden": false, "group": "Invasion", "designated": false, "upgradeable": true, "ranges": {"gun": 5704, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 118, "command": "Cruise", "orig": {"x": -4000, "z": -9500, "hdg": 0, "hidden": false}},
+  {"name": "Kita9", "side": "Japanese", "class": "Shimakaze", "class_id": 58, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": -26000, "z": -5200, "hdg": 90, "hidden": false, "group": "Invasion", "designated": false, "upgradeable": true, "ranges": {"gun": 5704, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 118, "command": "Cruise", "orig": {"x": -2500, "z": -10000, "hdg": 0, "hidden": false}},
+  {"name": "Kita10", "side": "Japanese", "class": "Shimakaze", "class_id": 58, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": -26000, "z": -3800, "hdg": 90, "hidden": false, "group": "Invasion", "designated": false, "upgradeable": true, "ranges": {"gun": 5704, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 118, "command": "Cruise", "orig": {"x": -3500, "z": -10000, "hdg": 0, "hidden": false}},
+  {"name": "Hakuryu", "side": "Japanese", "class": "Hakuryu_1942", "class_id": 291, "type": "MotherShip", "kind": "MotherShipGen", "cat": "ship", "x": -26000, "z": 7000, "hdg": 90, "hidden": false, "group": "KidoButai", "designated": true, "upgradeable": false, "ranges": {"gun": 6944, "radar": 13500, "air": 20000, "sight": 9000}, "removed": false, "length": 250, "command": "Cruise", "planes": {"stock": [{"slot": "PlaneStock 1", "class": "A7M_Reppu", "class_id": 322, "count": 40}, {"slot": "PlaneStock 2", "class": "B7A_Ryusei", "class_id": 328, "count": 40}, {"slot": "PlaneStock 3", "class": "Judy", "class_id": 159, "count": 40}], "slots": [{"slot": "Slot 1", "class": "A7M_Reppu", "class_id": 322, "count": 3}, {"slot": "Slot 2", "class": "B7A_Ryusei", "class_id": 328, "count": 3}, {"slot": "Slot 3", "class": "Judy", "class_id": 159, "count": 3}]}, "orig": {"x": -40507, "z": -47681, "hdg": 0, "hidden": false}},
+  {"name": "Sekiryu", "side": "Japanese", "class": "Hakuryu_1942", "class_id": 291, "type": "MotherShip", "kind": "MotherShipGen", "cat": "ship", "x": -26000, "z": 6100, "hdg": 90, "hidden": false, "group": "KidoButai", "designated": true, "upgradeable": false, "ranges": {"gun": 6944, "radar": 13500, "air": 20000, "sight": 9000}, "removed": false, "length": 250, "command": "Cruise", "planes": {"stock": [{"slot": "PlaneStock 1", "class": "A7M_Reppu", "class_id": 322, "count": 40}, {"slot": "PlaneStock 2", "class": "B7A_Ryusei", "class_id": 328, "count": 40}, {"slot": "PlaneStock 3", "class": "Judy", "class_id": 159, "count": 40}], "slots": [{"slot": "Slot 1", "class": "A7M_Reppu", "class_id": 322, "count": 3}, {"slot": "Slot 2", "class": "B7A_Ryusei", "class_id": 328, "count": 3}, {"slot": "Slot 3", "class": "Judy", "class_id": 159, "count": 3}]}, "orig": {"x": -41007, "z": -47681, "hdg": 0, "hidden": false}},
+  {"name": "Chikuma", "side": "Japanese", "class": "Tone", "class_id": 68, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": -27500, "z": 7000, "hdg": 90, "hidden": false, "group": "KidoButai", "designated": false, "upgradeable": true, "ranges": {"gun": 9114, "radar": 9000, "air": 0, "sight": 9000}, "removed": false, "length": 201, "command": "Cruise", "orig": {"x": -40757, "z": -46681, "hdg": 0, "hidden": false}},
+  {"name": "Maya", "side": "Japanese", "class": "Takao", "class_id": 69, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": -26100, "z": 1800, "hdg": 90, "hidden": false, "group": "Sentai", "designated": false, "upgradeable": true, "ranges": {"gun": 9114, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 203, "command": "Cruise", "orig": {"x": -40007, "z": -47681, "hdg": 0, "hidden": false}},
+  {"name": "Atago", "side": "Japanese", "class": "Takao", "class_id": 69, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": -26650, "z": 1800, "hdg": 90, "hidden": false, "group": "Sentai", "designated": false, "upgradeable": true, "ranges": {"gun": 9114, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 203, "command": "Cruise", "orig": {"x": -41507, "z": -47681, "hdg": 0, "hidden": false}},
+  {"name": "Kita11", "side": "Japanese", "class": "Shimakaze", "class_id": 58, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": -25000, "z": 5400, "hdg": 90, "hidden": false, "group": "KidoButai", "designated": false, "upgradeable": true, "ranges": {"gun": 5704, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 118, "command": "Cruise", "orig": {"x": -40257, "z": -47181, "hdg": 0, "hidden": false}},
+  {"name": "Kita12", "side": "Japanese", "class": "Shimakaze", "class_id": 58, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": -25000, "z": 8600, "hdg": 90, "hidden": false, "group": "KidoButai", "designated": false, "upgradeable": true, "ranges": {"gun": 5704, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 118, "command": "Cruise", "orig": {"x": -41257, "z": -47181, "hdg": 0, "hidden": false}},
+  {"name": "Kita13", "side": "Japanese", "class": "Shimakaze", "class_id": 58, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": -27000, "z": 5400, "hdg": 90, "hidden": false, "group": "KidoButai", "designated": false, "upgradeable": true, "ranges": {"gun": 5704, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 118, "command": "Cruise", "orig": {"x": -40257, "z": -48181, "hdg": 0, "hidden": false}},
+  {"name": "Kita14", "side": "Japanese", "class": "Shimakaze", "class_id": 58, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": -27000, "z": 8600, "hdg": 90, "hidden": false, "group": "KidoButai", "designated": false, "upgradeable": true, "ranges": {"gun": 5704, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 118, "command": "Cruise", "orig": {"x": -41257, "z": -48181, "hdg": 0, "hidden": false}},
+  {"name": "DM1", "side": "Allied", "class": "DesMoines", "class_id": 355, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": 3500, "z": -6500, "hdg": 92, "hidden": false, "group": "SouthPatrol", "designated": false, "upgradeable": false, "ranges": {"gun": 8990, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 180},
+  {"name": "Gear1", "side": "Allied", "class": "Gearing", "class_id": 308, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 4000, "z": -6500, "hdg": 92, "hidden": false, "group": "SouthPatrol", "designated": false, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 110},
+  {"name": "Gear2", "side": "Allied", "class": "Gearing", "class_id": 308, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 3500, "z": -6000, "hdg": 92, "hidden": false, "group": "SouthPatrol", "designated": false, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 110},
+  {"name": "Gear3", "side": "Allied", "class": "Gearing", "class_id": 308, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 3500, "z": -7000, "hdg": 92, "hidden": false, "group": "SouthPatrol", "designated": false, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 110},
+  {"name": "DM2", "side": "Allied", "class": "DesMoines", "class_id": 355, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": 8750, "z": -2500, "hdg": 180, "hidden": false, "group": "EastPatrol", "designated": false, "upgradeable": false, "ranges": {"gun": 8990, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 180},
+  {"name": "Gear4", "side": "Allied", "class": "Gearing", "class_id": 308, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 8750, "z": -3000, "hdg": 180, "hidden": false, "group": "EastPatrol", "designated": false, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 110},
+  {"name": "Gear5", "side": "Allied", "class": "Gearing", "class_id": 308, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 8250, "z": -2500, "hdg": 180, "hidden": false, "group": "EastPatrol", "designated": false, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 110},
+  {"name": "Gear6", "side": "Allied", "class": "Gearing", "class_id": 308, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 9250, "z": -2500, "hdg": 180, "hidden": false, "group": "EastPatrol", "designated": false, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 110},
+  {"name": "Inde1", "side": "Allied", "class": "Independence", "class_id": 298, "type": "MotherShip", "kind": "MotherShipGen", "cat": "ship", "x": 23000, "z": -9000, "hdg": 285, "hidden": true, "group": "IndeGang", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 13500, "air": 20000, "sight": 9000}, "removed": false, "length": 160, "lua_planes": [102, 113, 38], "orig": {"x": 41455, "z": 2741, "hdg": 180, "hidden": false}},
+  {"name": "Inde2", "side": "Allied", "class": "Independence", "class_id": 298, "type": "MotherShip", "kind": "MotherShipGen", "cat": "ship", "x": 23207, "z": -8227, "hdg": 285, "hidden": true, "group": "IndeGang", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 13500, "air": 20000, "sight": 9000}, "removed": false, "length": 160, "lua_planes": [102, 113, 38], "orig": {"x": 41955, "z": 2741, "hdg": 180, "hidden": false}},
+  {"name": "Gear7", "side": "Allied", "class": "Gearing", "class_id": 308, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 22286, "z": -8188, "hdg": 285, "hidden": true, "group": "IndeGang", "designated": false, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 110, "orig": {"x": 41205, "z": 2491, "hdg": 180, "hidden": false}},
+  {"name": "Gear8", "side": "Allied", "class": "Gearing", "class_id": 308, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 21975, "z": -9347, "hdg": 285, "hidden": true, "group": "IndeGang", "designated": false, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 110, "orig": {"x": 42205, "z": 2491, "hdg": 180, "hidden": false}},
+  {"name": "Gear9", "side": "Allied", "class": "Gearing", "class_id": 308, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 24025, "z": -8653, "hdg": 285, "hidden": true, "group": "IndeGang", "designated": false, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 110, "orig": {"x": 41205, "z": 2991, "hdg": 180, "hidden": false}},
+  {"name": "Gear10", "side": "Allied", "class": "Gearing", "class_id": 308, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 23714, "z": -9812, "hdg": 285, "hidden": true, "group": "IndeGang", "designated": false, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 110, "orig": {"x": 42205, "z": 2991, "hdg": 180, "hidden": false}},
+  {"name": "Gear11", "side": "Allied", "class": "Gearing", "class_id": 308, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 17000, "z": 13500, "hdg": 225, "hidden": true, "group": "DesRon1", "designated": false, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 110, "orig": {"x": 46181, "z": 30066, "hdg": 0, "hidden": false}},
+  {"name": "Gear12", "side": "Allied", "class": "Gearing", "class_id": 308, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 17000, "z": 14136, "hdg": 225, "hidden": true, "group": "DesRon1", "designated": false, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 110, "orig": {"x": 46681, "z": 30066, "hdg": 0, "hidden": false}},
+  {"name": "Gear13", "side": "Allied", "class": "Gearing", "class_id": 308, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 17636, "z": 13500, "hdg": 225, "hidden": true, "group": "DesRon1", "designated": false, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 110, "orig": {"x": 47181, "z": 30066, "hdg": 0, "hidden": false}},
+  {"name": "Gear14", "side": "Allied", "class": "Gearing", "class_id": 308, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 17636, "z": 14136, "hdg": 225, "hidden": true, "group": "DesRon1", "designated": false, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 110, "orig": {"x": 47681, "z": 30066, "hdg": 0, "hidden": false}},
+  {"name": "Gear15", "side": "Allied", "class": "Gearing", "class_id": 308, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 18500, "z": 12000, "hdg": 225, "hidden": true, "group": "DesRon2", "designated": false, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 110, "orig": {"x": 48460, "z": 35366, "hdg": 270, "hidden": false}},
+  {"name": "Gear16", "side": "Allied", "class": "Gearing", "class_id": 308, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 18500, "z": 12636, "hdg": 225, "hidden": true, "group": "DesRon2", "designated": false, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 110, "orig": {"x": 48460, "z": 35866, "hdg": 270, "hidden": false}},
+  {"name": "Gear17", "side": "Allied", "class": "Gearing", "class_id": 308, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 19136, "z": 12000, "hdg": 225, "hidden": true, "group": "DesRon2", "designated": false, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 110, "orig": {"x": 48460, "z": 36366, "hdg": 270, "hidden": false}},
+  {"name": "Gear18", "side": "Allied", "class": "Gearing", "class_id": 308, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 19136, "z": 12636, "hdg": 225, "hidden": true, "group": "DesRon2", "designated": false, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 110, "orig": {"x": 48460, "z": 36866, "hdg": 270, "hidden": false}},
+  {"name": "DM3", "side": "Allied", "class": "DesMoines", "class_id": 355, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": -1500, "z": 4000, "hdg": 0, "hidden": false, "group": "NorthCruisers", "designated": false, "upgradeable": false, "ranges": {"gun": 8990, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 180},
+  {"name": "Pepsi1", "side": "Allied", "class": "Pensacola", "class_id": 297, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": -2000, "z": 4000, "hdg": 0, "hidden": false, "group": "NorthCruisers", "designated": false, "upgradeable": false, "ranges": {"gun": 8990, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 180},
+  {"name": "Pepsi2", "side": "Allied", "class": "Pensacola", "class_id": 297, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": -3062, "z": 4478, "hdg": 0, "hidden": false, "group": "NorthCruisers", "designated": false, "upgradeable": false, "ranges": {"gun": 8990, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 180},
+  {"name": "Cleve1", "side": "Allied", "class": "Cleveland", "class_id": 18, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": -3562, "z": 4478, "hdg": 0, "hidden": false, "group": "NorthCruisers", "designated": false, "upgradeable": false, "ranges": {"gun": 7130, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 180},
+  {"name": "KGV1", "side": "Allied", "class": "KingGeorge", "class_id": 9, "type": "BattleShip", "kind": "DestroyerGen", "cat": "ship", "x": -4000, "z": 1500, "hdg": 225, "hidden": false, "group": "Blockade", "designated": false, "upgradeable": false, "ranges": {"gun": 10931, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 220},
+  {"name": "KGV2", "side": "Allied", "class": "KingGeorge", "class_id": 9, "type": "BattleShip", "kind": "DestroyerGen", "cat": "ship", "x": -500, "z": 500, "hdg": 225, "hidden": false, "group": "Blockade", "designated": false, "upgradeable": false, "ranges": {"gun": 10931, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 220},
+  {"name": "KGV3", "side": "Allied", "class": "KingGeorge", "class_id": 9, "type": "BattleShip", "kind": "DestroyerGen", "cat": "ship", "x": 2000, "z": -2500, "hdg": 225, "hidden": false, "group": "Blockade", "designated": false, "upgradeable": false, "ranges": {"gun": 10931, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 220, "orig": {"x": 11938, "z": 2277, "hdg": 225, "hidden": false}},
+  {"name": "York1", "side": "Allied", "class": "York", "class_id": 21, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": -2250, "z": 1000, "hdg": 225, "hidden": false, "group": "Blockade", "designated": false, "upgradeable": false, "ranges": {"gun": 8990, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 175, "orig": {"x": -298, "z": 1387, "hdg": 225, "hidden": false}},
+  {"name": "York2", "side": "Allied", "class": "York", "class_id": 21, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": -1000, "z": -500, "hdg": 225, "hidden": false, "group": "Blockade", "designated": false, "upgradeable": false, "ranges": {"gun": 8990, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 175},
+  {"name": "York3", "side": "Allied", "class": "York", "class_id": 21, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": 500, "z": -1000, "hdg": 225, "hidden": false, "group": "Blockade", "designated": false, "upgradeable": false, "ranges": {"gun": 8990, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 175, "orig": {"x": -1412, "z": 3907, "hdg": 225, "hidden": false}},
+  {"name": "York4", "side": "Allied", "class": "York", "class_id": 21, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": 1000, "z": -3500, "hdg": 225, "hidden": false, "group": "Blockade", "designated": false, "upgradeable": false, "ranges": {"gun": 8990, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 175, "orig": {"x": 10938, "z": 1277, "hdg": 225, "hidden": false}},
+  {"name": "Clem1", "side": "Allied", "class": "Clemson", "class_id": 25, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": -3500, "z": -500, "hdg": 225, "hidden": false, "group": "Blockade", "designated": false, "upgradeable": false, "ranges": {"gun": 4253, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 96, "orig": {"x": 6438, "z": 4277, "hdg": 225, "hidden": false}},
+  {"name": "Clem2", "side": "Allied", "class": "Clemson", "class_id": 25, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": -2500, "z": -1500, "hdg": 225, "hidden": false, "group": "Blockade", "designated": false, "upgradeable": false, "ranges": {"gun": 4253, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 96, "orig": {"x": 7438, "z": 3277, "hdg": 225, "hidden": false}},
+  {"name": "Clem3", "side": "Allied", "class": "Clemson", "class_id": 25, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": -1500, "z": -2500, "hdg": 225, "hidden": false, "group": "Blockade", "designated": false, "upgradeable": false, "ranges": {"gun": 4253, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 96, "orig": {"x": 8438, "z": 2277, "hdg": 225, "hidden": false}},
+  {"name": "Clem4", "side": "Allied", "class": "Clemson", "class_id": 25, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": -500, "z": -3500, "hdg": 225, "hidden": false, "group": "Blockade", "designated": false, "upgradeable": false, "ranges": {"gun": 4253, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 96, "orig": {"x": 9438, "z": 1277, "hdg": 225, "hidden": false}},
+  {"name": "Clem5", "side": "Allied", "class": "Clemson", "class_id": 25, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 500, "z": -4500, "hdg": 225, "hidden": false, "group": "Blockade", "designated": false, "upgradeable": false, "ranges": {"gun": 4253, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 96, "orig": {"x": 10438, "z": 277, "hdg": 225, "hidden": false}},
+  {"name": "SD1", "side": "Allied", "class": "SoDak1920", "class_id": 321, "type": "BattleShip", "kind": "DestroyerGen", "cat": "ship", "x": 2349, "z": 6313, "hdg": 222, "hidden": false, "group": "DMGBB", "designated": false, "upgradeable": false, "ranges": {"gun": 12005, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 190},
+  {"name": "SD2", "side": "Allied", "class": "SoDak1920", "class_id": 321, "type": "BattleShip", "kind": "DestroyerGen", "cat": "ship", "x": 4500, "z": 6000, "hdg": 225, "hidden": false, "group": "DMGBB", "designated": false, "upgradeable": false, "ranges": {"gun": 12005, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 190},
+  {"name": "Essex1", "side": "Allied", "class": "Essex", "class_id": 256, "type": "MotherShip", "kind": "MotherShipGen", "cat": "ship", "x": 24000, "z": 22000, "hdg": 225, "hidden": true, "group": "EssexGang", "designated": false, "upgradeable": false, "ranges": {"gun": 5158, "radar": 13500, "air": 20000, "sight": 9000}, "removed": false, "length": 250, "lua_planes": [102, 113, 38], "orig": {"x": 47680, "z": 19371, "hdg": 92, "hidden": true}},
+  {"name": "Essex2", "side": "Allied", "class": "Essex", "class_id": 256, "type": "MotherShip", "kind": "MotherShipGen", "cat": "ship", "x": 23293, "z": 22707, "hdg": 225, "hidden": true, "group": "EssexGang", "designated": false, "upgradeable": false, "ranges": {"gun": 5158, "radar": 13500, "air": 20000, "sight": 9000}, "removed": false, "length": 250, "lua_planes": [102, 113, 38], "orig": {"x": 47680, "z": 19871, "hdg": 92, "hidden": true}},
+  {"name": "Essex3", "side": "Allied", "class": "Essex", "class_id": 256, "type": "MotherShip", "kind": "MotherShipGen", "cat": "ship", "x": 24707, "z": 21293, "hdg": 225, "hidden": true, "group": "EssexGang", "designated": false, "upgradeable": false, "ranges": {"gun": 5158, "radar": 13500, "air": 20000, "sight": 9000}, "removed": false, "length": 250, "lua_planes": [102, 113, 38], "orig": {"x": 47180, "z": 19621, "hdg": 92, "hidden": true}},
+  {"name": "Cleve2", "side": "Allied", "class": "Cleveland", "class_id": 18, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": 23081, "z": 21081, "hdg": 225, "hidden": true, "group": "EssexGang", "designated": false, "upgradeable": false, "ranges": {"gun": 7130, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 180, "orig": {"x": 48180, "z": 19621, "hdg": 92, "hidden": true}},
+  {"name": "Clem6", "side": "Allied", "class": "Clemson", "class_id": 25, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 22303, "z": 22424, "hdg": 225, "hidden": true, "group": "EssexGang", "designated": false, "upgradeable": false, "ranges": {"gun": 4253, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 96, "orig": {"x": 47930, "z": 19121, "hdg": 92, "hidden": true}},
+  {"name": "Clem7", "side": "Allied", "class": "Clemson", "class_id": 25, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 24424, "z": 20303, "hdg": 225, "hidden": true, "group": "EssexGang", "designated": false, "upgradeable": false, "ranges": {"gun": 4253, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 96, "orig": {"x": 47930, "z": 20121, "hdg": 92, "hidden": true}},
+  {"name": "Clem8", "side": "Allied", "class": "Clemson", "class_id": 25, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 23646, "z": 23768, "hdg": 225, "hidden": true, "group": "EssexGang", "designated": false, "upgradeable": false, "ranges": {"gun": 4253, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 96, "orig": {"x": 47180, "z": 19121, "hdg": 92, "hidden": true}},
+  {"name": "Clem9", "side": "Allied", "class": "Clemson", "class_id": 25, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 25768, "z": 21646, "hdg": 225, "hidden": true, "group": "EssexGang", "designated": false, "upgradeable": false, "ranges": {"gun": 4253, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 96, "orig": {"x": 47180, "z": 20121, "hdg": 92, "hidden": true}},
+  {"name": "Cargo1", "side": "Allied", "class": "FleetOilerUS", "class_id": 35, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 1750, "z": -6000, "hdg": 0, "hidden": false, "group": "HiddenObjTrgs", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180},
+  {"name": "Cargo2", "side": "Allied", "class": "CargoTransUS", "class_id": 37, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 750, "z": -6500, "hdg": 0, "hidden": false, "group": "HiddenObjTrgs", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180},
+  {"name": "Cargo3", "side": "Allied", "class": "CargoTransUS", "class_id": 37, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 3000, "z": -6500, "hdg": 0, "hidden": false, "group": "HiddenObjTrgs", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180},
+  {"name": "Cargo4", "side": "Allied", "class": "TroopTransUS_light", "class_id": 234, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 1750, "z": -7500, "hdg": 0, "hidden": false, "group": "HiddenObjTrgs", "designated": false, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180},
+  {"name": "Cargo5", "side": "Allied", "class": "FleetOilerUS", "class_id": 35, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 3900, "z": -5600, "hdg": 0, "hidden": false, "group": "HiddenObjTrgs", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180},
+  {"name": "Cargo6", "side": "Allied", "class": "CargoTransUS", "class_id": 37, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 3600, "z": -4200, "hdg": 0, "hidden": false, "group": "HiddenObjTrgs", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180},
+  {"name": "Cargo7", "side": "Allied", "class": "CargoTransUS", "class_id": 37, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 5300, "z": -5400, "hdg": 0, "hidden": false, "group": "HiddenObjTrgs", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180},
+  {"name": "Cargo8", "side": "Allied", "class": "TroopTransUS_light", "class_id": 234, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 5100, "z": -4500, "hdg": 0, "hidden": false, "group": "HiddenObjTrgs", "designated": false, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180},
+  {"name": "Cargo9", "side": "Allied", "class": "CargoTransUS", "class_id": 37, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 3000, "z": -4900, "hdg": 0, "hidden": false, "group": "HiddenObjTrgs", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180},
+  {"name": "Cargo10", "side": "Allied", "class": "CargoTransUS", "class_id": 37, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 6000, "z": -3500, "hdg": 0, "hidden": false, "group": "HiddenObjTrgs", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180},
+  {"name": "Cargo11", "side": "Allied", "class": "CargoTransUS", "class_id": 37, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 6500, "z": -2900, "hdg": 0, "hidden": false, "group": "HiddenObjTrgs", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180},
+  {"name": "Cargo12", "side": "Allied", "class": "TroopTransUS_light", "class_id": 234, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 7000, "z": -2300, "hdg": 0, "hidden": false, "group": "HiddenObjTrgs", "designated": false, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180},
+  {"name": "Cargo13", "side": "Allied", "class": "CargoTransUS", "class_id": 37, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 7800, "z": -2100, "hdg": 0, "hidden": false, "group": "HiddenObjTrgs", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180},
+  {"name": "Cargo14", "side": "Allied", "class": "CargoTransUS", "class_id": 37, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 8000, "z": -2500, "hdg": 0, "hidden": false, "group": "HiddenObjTrgs", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180},
+  {"name": "Cargo15", "side": "Allied", "class": "CargoTransUS", "class_id": 37, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 7241, "z": -3633, "hdg": 0, "hidden": false, "group": "HiddenObjTrgs", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180},
+  {"name": "Cargo16", "side": "Allied", "class": "CargoTransUS", "class_id": 37, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 8067, "z": -2301, "hdg": 0, "hidden": false, "group": "HiddenObjTrgs", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180},
+  {"name": "Cargo17", "side": "Allied", "class": "FleetOilerUS", "class_id": 35, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 5700, "z": -2800, "hdg": 0, "hidden": false, "group": "HiddenObjTrgs", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180},
+  {"name": "Cargo18", "side": "Allied", "class": "FleetOilerUS", "class_id": 35, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 5200, "z": -3300, "hdg": 0, "hidden": false, "group": "HiddenObjTrgs", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180},
+  {"name": "Cargo19", "side": "Allied", "class": "FleetOilerUS", "class_id": 35, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 4774, "z": -3388, "hdg": 0, "hidden": false, "group": "HiddenObjTrgs", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180},
+  {"name": "Cargo20", "side": "Allied", "class": "FleetOilerUS", "class_id": 35, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 5750, "z": -400, "hdg": 0, "hidden": false, "group": "HiddenObjTrgs", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180},
+  {"name": "Cargo21", "side": "Allied", "class": "CargoTransUS", "class_id": 37, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 5250, "z": -850, "hdg": 0, "hidden": false, "group": "HiddenObjTrgs", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180},
+  {"name": "Cargo22", "side": "Allied", "class": "CargoTransUS", "class_id": 37, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 7000, "z": -1250, "hdg": 0, "hidden": false, "group": "HiddenObjTrgs", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180},
+  {"name": "Cargo23", "side": "Allied", "class": "TroopTransUS_light", "class_id": 234, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 5750, "z": -2000, "hdg": 0, "hidden": false, "group": "HiddenObjTrgs", "designated": false, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180},
+  {"name": "Cargo24", "side": "Allied", "class": "CargoTransUS", "class_id": 37, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 5500, "z": -850, "hdg": 0, "hidden": false, "group": "HiddenObjTrgs", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180}
+ ],
+ "groups": [
+  {"id": "KidoButai", "side": "Japanese", "role": "carrier_tf", "leader": "Hakuryu", "stage": 1, "spawn": "start", "path": "MK_KidoPath", "units": ["Hakuryu", "Sekiryu", "Ryujo", "Tone", "Chikuma", "Kita11", "Kita12", "Kita13", "Kita14", "Kita1", "Kita2", "Kita3", "Kita4"], "note": "3 CV + 2 CA (Tone, Chikuma: the scout cruisers of the historical Kido Butai) + 8 DD; was HiddenCV + SouthEastGrp carrier + NorthGrp Tone/Kita1-4"},
+  {"id": "Sentai", "side": "Japanese", "role": "surface", "leader": "Senjo", "stage": 1, "spawn": "start", "path": "MK_SentaiPath", "follow": {"group": "KidoButai", "offset": [0, -5200]}, "units": ["Senjo", "Takao", "Maya", "Atago", "Aoba", "Oyodo", "Niyodo", "Shira1", "Shira2", "Shira3", "Shira4", "Shira5", "Shira6", "Shira7", "Shira8"], "note": "5 CA + 2 CL + 8 DD: sails with the carrier force in stage 1, clears the blockade in stage 2"},
+  {"id": "Invasion", "side": "Japanese", "role": "invasion", "leader": "Hizen", "stage": 1, "spawn": "start", "path": "MK_InvasionPath", "wait_for": {"group": "Sentai", "margin": 1500}, "units": ["Hizen", "Kii", "Zao", "Miya", "Katsura", "Kita5", "Kita6", "Kita7", "Kita8", "Kita9", "Kita10", "SB1", "SB2", "SB3", "SB4", "Maru1", "Maru2"], "note": "2 BB (bombardment) + 1 CA + 2 CL + 6 DD close escort + 4 landing ships + 2 troop transports"},
+  {"id": "PTFlotilla", "side": "Japanese", "role": "escort", "leader": "JapPT1", "stage": 2, "spawn": "wave", "path": null, "join": "Invasion", "units": ["JapPT1", "JapPT2", "JapPT3", "JapPT4", "JapPT5", "JapPT6", "JapPT7", "JapPT8", "JapPT9", "JapPT10"], "label": "mk_ijn20_g_pt", "note": "10 torpedo boats: close escort of the transports against the Elco PT boats"},
+  {"id": "Picket", "side": "Japanese", "role": "patrol", "leader": "I-111", "stage": 1, "spawn": "start", "path": null, "units": ["I-111"], "note": "submarine picket north of the carrier force"},
+  {"id": "LandAir", "side": "Japanese", "role": "air", "leader": "Betty1", "stage": 1, "spawn": "start", "path": null, "units": ["Betty1", "Betty2", "Shinden"], "attack": "AirField 01", "note": "G4M strike + J7W escort in flight at the start, 13 km west of AirField 01 and heading for it (intro camera: Betty1)"},
+  {"id": "IndeGang", "side": "Allied", "role": "carrier_tf", "leader": "Inde1", "stage": 1, "spawn": "wave", "path": "CVLPath", "units": ["Inde1", "Inde2", "Gear7", "Gear8", "Gear9", "Gear10"]},
+  {"id": "DesRon1", "side": "Allied", "role": "reinforcement", "leader": "Gear11", "stage": 2, "spawn": "wave", "path": null, "hunt": true, "units": ["Gear11", "Gear12", "Gear13", "Gear14"]},
+  {"id": "DesRon2", "side": "Allied", "role": "reinforcement", "leader": "Gear15", "stage": 2, "spawn": "wave", "path": null, "hunt": true, "units": ["Gear15", "Gear16", "Gear17", "Gear18"]},
+  {"id": "EssexGang", "side": "Allied", "role": "carrier_tf", "leader": "Essex1", "stage": 3, "spawn": "wave", "path": "MK_EssexPath", "units": ["Essex1", "Essex2", "Essex3", "Cleve2", "Clem6", "Clem7", "Clem8", "Clem9"]},
+  {"id": "Blockade", "side": "Allied", "role": "static", "leader": "KGV1", "stage": null, "spawn": "start", "path": null, "units": ["KGV1", "KGV2", "KGV3", "York1", "York2", "York3", "York4", "Clem1", "Clem2", "Clem3", "Clem4", "Clem5"]},
+  {"id": "SouthPatrol", "side": "Allied", "role": "patrol", "leader": "DM1", "stage": null, "spawn": "start", "path": null, "units": ["DM1", "Gear1", "Gear2", "Gear3"]},
+  {"id": "EastPatrol", "side": "Allied", "role": "patrol", "leader": "DM2", "stage": null, "spawn": "start", "path": null, "units": ["DM2", "Gear4", "Gear5", "Gear6"]},
+  {"id": "NorthCruisers", "side": "Allied", "role": "patrol", "leader": "DM3", "stage": null, "spawn": "start", "path": null, "units": ["DM3", "Pepsi1", "Pepsi2", "Cleve1"]},
+  {"id": "DMGBB", "side": "Allied", "role": "static", "leader": "SD1", "stage": null, "spawn": "start", "path": null, "units": ["SD1", "SD2"]},
+  {"id": "HiddenObjTrgs", "side": "Allied", "role": "convoy", "leader": "Cargo1", "stage": null, "spawn": "start", "path": null, "units": ["Cargo1", "Cargo2", "Cargo3", "Cargo4", "Cargo5", "Cargo6", "Cargo7", "Cargo8", "Cargo9", "Cargo10", "Cargo11", "Cargo12", "Cargo13", "Cargo14", "Cargo15", "Cargo16", "Cargo17", "Cargo18", "Cargo19", "Cargo20", "Cargo21", "Cargo22", "Cargo23", "Cargo24"]},
+  {"id": "PTGang", "side": "Allied", "role": "reinforcement", "leader": "NWElcoNorth", "stage": null, "spawn": "wave", "path": null, "units": ["NWElcoNorth", "NWElcoCenter", "NWElcoSouth", "BaseFourElco", "BaseTwoElco"], "note": "spawned by the mission script at the shipyards every 120 s (luaSpawnPTs), not by MK"}
+ ],
+ "objectives": [
+  {"level": "primary", "n": 1, "id": "AK", "text": "mk_ijn20_obj_p1", "kind": "protect", "targets": ["SB1", "SB2", "SB3", "SB4", "Maru1", "Maru2"], "stage": 1, "score": 1000},
+  {"level": "primary", "n": 2, "id": "Cap", "text": "mk_ijn20_obj_p2", "kind": "capture", "targets": ["HQ1", "HQ2", "CB1", "CB2"], "stage": 2, "score": 1000},
+  {"level": "primary", "n": 3, "id": "CV", "text": "mk_ijn20_obj_p3", "kind": "destroy", "targets": ["Essex1", "Essex2", "Essex3"], "stage": 3, "score": 1000, "add": "hook"},
+  {"level": "secondary", "n": 1, "id": "Install", "text": "mk_ijn20_obj_s1", "kind": "destroy", "targets": ["Shipyard_North", "Shipyard_Center", "Shipyard_South", "AirField 01"], "stage": 1, "score": 1000},
+  {"level": "hidden", "n": 1, "id": "Bruh", "text": "mk_ijn20_obj_h1", "kind": "destroy", "targets": ["Cargo1", "Cargo2", "Cargo3", "Cargo4", "Cargo5", "Cargo6", "Cargo7", "Cargo8", "Cargo9", "Cargo10", "Cargo11", "Cargo12", "Cargo13", "Cargo14", "Cargo15", "Cargo16", "Cargo17", "Cargo18", "Cargo19", "Cargo20", "Cargo21", "Cargo22", "Cargo23", "Cargo24"], "stage": 1, "score": 1000, "hidden_mult": true}
+ ],
+ "stages": [
+  {
+   "n": 1,
+   "title": "mk_ijn20_s1_title",
+   "start": {
+    "t": 0
+   },
+   "end": {
+    "any": [
+     {
+      "when": "Mission.InstallsDead"
+     },
+     {
+      "when": "Mission.CapCount >= 1"
+     },
+     {
+      "when": "Mission.TransportNearBase"
+     },
+     {
+      "t": 900
+     }
+    ]
+   },
+   "objectives": [
+    "primary/1",
+    "secondary/1",
+    "hidden/1"
+   ],
+   "orders": [
+    {
+     "group": "KidoButai",
+     "path": "MK_KidoPath",
+     "mode": "circle"
+    },
+    {
+     "group": "Sentai",
+     "follow": "KidoButai",
+     "offset": [
+      0,
+      -5200
+     ]
+    }
+   ],
+   "waves": [
+    {
+     "group": "IndeGang",
+     "side": "Allied",
+     "at": {
+      "t": 420
+     },
+     "how": "GenerateObject",
+     "text": "mk_ijn20_w_inde",
+     "min_enemy_dist": 14000,
+     "max_delay": 300
+    }
+   ],
+   "texts": {
+    "start": "mk_ijn20_s1_title",
+    "extra": [
+     "mk_ijn20_w_betty"
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "title": "mk_ijn20_s2_title",
+   "start": {
+    "after": 1,
+    "delay": 5
+   },
+   "end": {
+    "when": "Mission.CapCount >= 3"
+   },
+   "objectives": [
+    "primary/2"
+   ],
+   "orders": [
+    {
+     "group": "Sentai",
+     "path": "MK_SentaiPath",
+     "mode": "simple"
+    },
+    {
+     "group": "Invasion",
+     "path": "MK_InvasionPath",
+     "mode": "simple",
+     "wait_for": "Sentai",
+     "margin": 1500,
+     "text": "mk_ijn20_hold"
+    }
+   ],
+   "waves": [
+    {
+     "group": "PTFlotilla",
+     "side": "Japanese",
+     "at": {
+      "t": 30
+     },
+     "how": "GenerateObject",
+     "text": "mk_ijn20_w_pt"
+    },
+    {
+     "group": "DesRon1",
+     "side": "Allied",
+     "at": {
+      "any": [
+       {
+        "t": 600
+       },
+       {
+        "when": "Mission.CapCount >= 2"
+       }
+      ]
+     },
+     "how": "GenerateObject",
+     "text": "mk_ijn20_w_desron",
+     "min_enemy_dist": 14000,
+     "max_delay": 300
+    },
+    {
+     "group": "DesRon2",
+     "side": "Allied",
+     "at": {
+      "any": [
+       {
+        "t": 720
+       },
+       {
+        "when": "Mission.CapCount >= 2"
+       }
+      ]
+     },
+     "how": "GenerateObject",
+     "difficulty": [
+      1,
+      2
+     ],
+     "min_enemy_dist": 14000,
+     "max_delay": 300
+    }
+   ],
+   "texts": {
+    "start": "mk_ijn20_s2_title"
+   }
+  },
+  {
+   "n": 3,
+   "title": "mk_ijn20_s3_title",
+   "start": {
+    "after": 2,
+    "delay": 5
+   },
+   "end": {
+    "when": "Mission.EssexDead and Mission.BaseCapped"
+   },
+   "objectives": [
+    "primary/3"
+   ],
+   "waves": [
+    {
+     "group": "EssexGang",
+     "side": "Allied",
+     "at": {
+      "t": 0
+     },
+     "how": "GenerateObject",
+     "text": "mk_ijn20_w_essex",
+     "on_spawn": "luaMkEssexSpawned",
+     "min_enemy_dist": 14000,
+     "max_delay": 240
+    }
+   ],
+   "texts": {
+    "start": "mk_ijn20_s3_title"
+   }
+  }
+ ],
+ "timeline": [
+  {"t": 0, "event": "intro movie (camera on Shipyard_Center, Airfield1, JapPT3, then Betty1 in flight or Kii)", "trigger": "lua_Think first call"},
+  {"t": 0, "event": "stage 1 start: objectives primary/1, secondary/1, hidden/1; Kido Butai sails MK_KidoPath, Sentai follows 5.2 km south; Betty1/2 + Shinden attack AirField 01; PT boats spawn at the shipyards every 120 s (cap)", "trigger": "luaIn -> MK_Start"},
+  {"t": 420, "event": "wave IndeGang (2 CVL + 4 DD) from the south-east, sails CVLPath", "trigger": "stage 1 + 420 s"},
+  {"t": 900, "event": "stage 1 done at the latest (earlier: shipyards + airfield destroyed, a base captured or a transport within 9 km of a base)", "trigger": "stage 1 end"},
+  {"t": 905, "event": "stage 2 start: objective primary/2; Sentai sails MK_SentaiPath into the blockade; Invasion force follows on MK_InvasionPath, never ahead of the Sentai", "trigger": "after stage 1 + 5 s"},
+  {"t": 935, "event": "wave PTFlotilla (10 JapPT) beside the invasion force", "trigger": "stage 2 + 30 s"},
+  {"t": 1505, "event": "wave DesRon1 (4 Gearing) from the north-east, hunts transports", "trigger": "stage 2 + 600 s or 2 bases captured"},
+  {"t": 1625, "event": "wave DesRon2 (4 Gearing, normal + hard)", "trigger": "stage 2 + 720 s or 2 bases captured"},
+  {"t": null, "event": "stage 3 start when 3 bases are captured: wave EssexGang (3 CV + CL + 4 DD) 28 km north-east, MK_EssexPath; objective primary/3 after the movie", "trigger": "Mission.CapCount >= 3"},
+  {"t": null, "event": "won: all 4 bases captured and the Essex carriers sunk -> END dialog -> luaMissionComplete", "trigger": "stage 3 end"},
+  {"t": null, "event": "lost: every transport sunk before all 4 bases are captured", "trigger": "luaCheckObjectives"},
+  {"t": null, "event": "lost: no Japanese ship left (also after the last base, when the carriers still have to be sunk)", "trigger": "luaCheckObjectives"}
+ ],
+ "strings": {
+  "mk_ijn20_narrative": {
+   "en": "August 12th, 1942 - At the Fijian Islands...",
+   "ja": "1942年8月12日 - フィジー諸島にて...",
+   "zh-TW": "1942年8月12日 - 斐濟群島...",
+   "th": "12 สิงหาคม 1942 - ที่|หมู่|เกาะ|ฟิจิ...",
+   "vi": "Ngày 12 tháng 8 năm 1942 - Tại quần đảo Fiji..."
+  },
+  "mk_ijn20_obj_p1": {
+   "en": "Keep at least 1 of your 6 transports afloat!",
+   "ja": "輸送船6隻のうち1隻以上を守り抜け！",
+   "zh-TW": "6 艘運輸艦中至少保住 1 艘！",
+   "th": "รักษา|เรือ|ลำเลียง|ให้|รอด|อย่าง|น้อย 1 ใน 6 ลำ!",
+   "vi": "Giữ ít nhất 1 trong 6 tàu vận tải không bị chìm!"
+  },
+  "mk_ijn20_obj_p2": {
+   "en": "Capture all four Allied bases!",
+   "ja": "連合軍の4つの基地をすべて占領せよ!",
+   "zh-TW": "佔領盟軍全部四座基地！",
+   "th": "ยึด|ฐาน|ทั้ง|สี่|แห่ง|ของ|ฝ่าย|สัมพันธมิตร!",
+   "vi": "Chiếm cả bốn căn cứ của quân Đồng Minh!"
+  },
+  "mk_ijn20_obj_p3": {
+   "en": "Sink all 3 American carriers!",
+   "ja": "米空母3隻をすべて撃沈せよ！",
+   "zh-TW": "擊沉全部 3 艘美軍航艦！",
+   "th": "จม|เรือ|บรรทุก|เครื่องบิน|อเมริกา|ให้|ครบ|ทั้ง 3 ลำ!",
+   "vi": "Đánh chìm cả 3 tàu sân bay Mỹ!"
+  },
+  "mk_ijn20_obj_s1": {
+   "en": "Destroy the 3 shipyards and the airfield in the north-west!",
+   "ja": "北西の造船所3か所と飛行場を破壊せよ!",
+   "zh-TW": "摧毀西北方的3座造船廠與機場！",
+   "th": "ทำลาย|อู่|ต่อ|เรือ 3 แห่ง|และ|สนาม|บิน|ทาง|ตะวันตก|เฉียง|เหนือ!",
+   "vi": "Phá hủy 3 xưởng đóng tàu và sân bay ở phía tây bắc!"
+  },
+  "mk_ijn20_obj_h1": {
+   "en": "Sink all 24 cargo ships around the southern islands!",
+   "ja": "南の島々の周辺にいる貨物船24隻をすべて撃沈せよ!",
+   "zh-TW": "擊沉南方島嶼周圍全部24艘貨船！",
+   "th": "จม|เรือ|สินค้า|ทั้ง 24 ลำ|รอบ|หมู่|เกาะ|ทาง|ใต้!",
+   "vi": "Đánh chìm cả 24 tàu chở hàng quanh các đảo phía nam!"
+  },
+  "mk_ijn20_s1_title": {
+   "en": "Stage 1 of 3 - Approach: strike the north-west airfield and shipyards from the air. The invasion force waits out of range.",
+   "ja": "第1段階(全3段階) - 接近: 北西の飛行場と造船所を航空攻撃せよ。上陸部隊は射程外で待機する。",
+   "zh-TW": "第1階段（共3階段）- 接近：以空襲打擊西北方的機場與造船廠。登陸部隊在射程外待命。",
+   "th": "ขั้น|ที่ 1 จาก 3 - เข้า|ประชิด: โจมตี|ทาง|อากาศ|ที่|สนาม|บิน|และ|อู่|ต่อ|เรือ|ทาง|ตะวันตก|เฉียง|เหนือ กอง|กำลัง|ยก|พล|ขึ้น|บก|รอ|อยู่|นอก|ระยะ|ยิง",
+   "vi": "Giai đoạn 1/3 - Tiếp cận: không kích sân bay và các xưởng đóng tàu ở phía tây bắc. Lực lượng đổ bộ chờ ngoài tầm bắn."
+  },
+  "mk_ijn20_s2_title": {
+   "en": "Stage 2 of 3 - Landings: the surface force clears the way, the transports follow it and capture the four bases.",
+   "ja": "第2段階(全3段階) - 上陸: 水上部隊が進路を切り開き、輸送船がその後に続いて4つの基地を占領する。",
+   "zh-TW": "第2階段（共3階段）- 登陸：水面部隊開路，運輸艦隨後跟進並佔領四座基地。",
+   "th": "ขั้น|ที่ 2 จาก 3 - ยก|พล|ขึ้น|บก: กอง|เรือ|ผิว|น้ำ|เปิด|ทาง เรือ|ลำเลียง|ตาม|ไป|และ|ยึด|ฐาน|ทั้ง|สี่|แห่ง",
+   "vi": "Giai đoạn 2/3 - Đổ bộ: lực lượng tàu nổi mở đường, các tàu vận tải theo sau và chiếm bốn căn cứ."
+  },
+  "mk_ijn20_s3_title": {
+   "en": "Stage 3 of 3 - Counter-attack: American carriers are coming from the north-east. Sink them and hold the islands.",
+   "ja": "第3段階(全3段階) - 反撃: 米空母が北東から接近中。これを撃沈し、諸島を確保せよ。",
+   "zh-TW": "第3階段（共3階段）- 反擊：美軍航艦正從東北方逼近。擊沉它們並守住群島。",
+   "th": "ขั้น|ที่ 3 จาก 3 - การ|ตอบ|โต้: เรือ|บรรทุก|เครื่องบิน|อเมริกัน|กำลัง|มา|จาก|ทิศ|ตะวันออก|เฉียง|เหนือ จม|มัน|และ|รักษา|หมู่|เกาะ|ไว้",
+   "vi": "Giai đoạn 3/3 - Phản công: tàu sân bay Mỹ đang đến từ phía đông bắc. Hãy đánh chìm chúng và giữ quần đảo."
+  },
+  "mk_ijn20_w_betty": {
+   "en": "Land-based bombers from New Caledonia are attacking the north-west airfield.",
+   "ja": "ニューカレドニアの陸上攻撃機が北西の飛行場を攻撃中。",
+   "zh-TW": "來自新喀里多尼亞的陸基轟炸機正在攻擊西北方的機場。",
+   "th": "เครื่องบิน|ทิ้ง|ระเบิด|ภาค|พื้น|ดิน|จาก|นิว|แคลิโดเนีย|กำลัง|โจมตี|สนาม|บิน|ทาง|ตะวันตก|เฉียง|เหนือ",
+   "vi": "Máy bay ném bom trên bộ từ New Caledonia đang tấn công sân bay phía tây bắc."
+  },
+  "mk_ijn20_w_inde": {
+   "en": "Enemy light carriers sighted to the south-east!",
+   "ja": "南東に敵軽空母を発見!",
+   "zh-TW": "東南方發現敵方輕型航艦！",
+   "th": "พบ|เรือ|บรรทุก|เครื่องบิน|เบา|ของ|ข้าศึก|ทาง|ตะวันออก|เฉียง|ใต้!",
+   "vi": "Phát hiện tàu sân bay hạng nhẹ của địch ở phía đông nam!"
+  },
+  "mk_ijn20_w_pt": {
+   "en": "Our torpedo boat squadron has joined the invasion force.",
+   "ja": "我が魚雷艇隊が上陸部隊に合流した。",
+   "zh-TW": "我方魚雷艇中隊已加入登陸部隊。",
+   "th": "กอง|เรือ|ตอร์ปิโด|ของ|เรา|เข้า|ร่วม|กับ|กอง|กำลัง|ยก|พล|ขึ้น|บก|แล้ว",
+   "vi": "Hải đội tàu phóng lôi của ta đã nhập vào lực lượng đổ bộ."
+  },
+  "mk_ijn20_w_desron": {
+   "en": "Enemy destroyers are coming from the north-east to attack our transports!",
+   "ja": "敵駆逐艦が北東から我が輸送船を攻撃しに来る!",
+   "zh-TW": "敵方驅逐艦正從東北方前來攻擊我方運輸艦！",
+   "th": "เรือ|พิฆาต|ข้าศึก|กำลัง|มา|จาก|ทิศ|ตะวันออก|เฉียง|เหนือ|เพื่อ|โจมตี|เรือ|ลำเลียง|ของ|เรา!",
+   "vi": "Khu trục hạm địch đang đến từ phía đông bắc để tấn công các tàu vận tải của ta!"
+  },
+  "mk_ijn20_w_essex": {
+   "en": "Three American fleet carriers are approaching from the north-east!",
+   "ja": "米正規空母3隻が北東から接近中!",
+   "zh-TW": "三艘美軍艦隊航艦正從東北方逼近！",
+   "th": "เรือ|บรรทุก|เครื่องบิน|ของ|อเมริกา 3 ลำ|กำลัง|เข้า|มา|จาก|ทิศ|ตะวันออก|เฉียง|เหนือ!",
+   "vi": "Ba tàu sân bay hạm đội của Mỹ đang tiến đến từ phía đông bắc!"
+  },
+  "mk_ijn20_hold": {
+   "en": "The transports are holding back until the surface force is ahead of them.",
+   "ja": "輸送船は水上部隊が前に出るまで後方で待機する。",
+   "zh-TW": "運輸艦在後方待命，直到水面部隊位於其前方。",
+   "th": "เรือ|ลำเลียง|รอ|อยู่|ด้าน|หลัง|จน|กว่า|กอง|เรือ|ผิว|น้ำ|จะ|นำ|หน้า",
+   "vi": "Các tàu vận tải chờ phía sau cho đến khi lực lượng tàu nổi đi trước."
+  },
+  "mk_ijn20_win": {
+   "en": "The Fijis are ours! - Mission Complete!",
+   "ja": "フィジーは我らのものだ! - 任務完了!",
+   "zh-TW": "斐濟是我們的了！- 任務完成！",
+   "th": "ฟิจิ|เป็น|ของ|เรา|แล้ว! - ภารกิจ|สำเร็จ!",
+   "vi": "Fiji đã thuộc về ta! - Hoàn thành nhiệm vụ!"
+  },
+  "mk_ijn20_fail": {
+   "en": "All transports have been lost. The invasion of the Fijis has failed.",
+   "ja": "輸送船をすべて失った。フィジー攻略は失敗した。",
+   "zh-TW": "所有運輸艦均已損失。斐濟登陸作戰失敗。",
+   "th": "เรือ|ลำเลียง|ถูก|ทำลาย|ทั้ง|หมด การ|บุก|ฟิจิ|ล้ม|เหลว",
+   "vi": "Đã mất toàn bộ tàu vận tải. Cuộc đổ bộ lên Fiji đã thất bại."
+  },
+  "mk_ijn20_failfleet": {
+   "en": "The fleet has been destroyed. The invasion of the Fijis has failed.",
+   "ja": "艦隊は壊滅した。フィジー攻略は失敗に終わった。",
+   "zh-TW": "艦隊已全軍覆沒，斐濟攻略戰失敗。",
+   "th": "กองเรือ|ถูก|ทำลาย|หมดแล้ว |การ|บุก|หมู่เกาะ|ฟิจิ|ล้มเหลว",
+   "vi": "Hạm đội đã bị tiêu diệt. Cuộc đổ bộ lên quần đảo Fiji thất bại."
+  }
+ },
+ "unit_select": {"mission_id": "IJN20", "side": "japanese", "rows": [{"class_id": 58, "class": "Shimakaze", "type": "Destroyer", "count": 14, "kind": "changeable", "units": ["Kita1", "Kita2", "Kita3", "Kita4", "Kita5", "Kita6", "Kita7", "Kita8", "Kita9", "Kita10", "Kita11", "Kita12", "Kita13", "Kita14"]}, {"class_id": 68, "class": "Tone", "type": "Cruiser", "count": 2, "kind": "changeable", "units": ["Tone", "Chikuma"]}, {"class_id": 69, "class": "Takao", "type": "Cruiser", "count": 3, "kind": "changeable", "units": ["Takao", "Maya", "Atago"]}, {"class_id": 77, "class": "JapPT", "type": "TorpedoBoat", "count": 10, "kind": "designated", "units": ["JapPT1", "JapPT2", "JapPT3", "JapPT4", "JapPT5", "JapPT6", "JapPT7", "JapPT8", "JapPT9", "JapPT10"]}, {"class_id": 91, "class": "Type1", "type": "LandingShip", "count": 4, "kind": "designated", "units": ["SB1", "SB2", "SB4", "SB3"]}, {"class_id": 93, "class": "TypeB_Jake", "type": "Submarine", "count": 1, "kind": "changeable", "units": ["I-111"]}, {"class_id": 167, "class": "Betty", "type": "LevelBomber", "count": 6, "kind": "designated", "units": ["Betty1", "Betty2"]}, {"class_id": 189, "class": "Shinden", "type": "Fighter", "count": 3, "kind": "designated", "units": ["Shinden"]}, {"class_id": 224, "class": "TroopTransJ_light", "type": "Cargo", "count": 2, "kind": "designated", "units": ["Maru1", "Maru2"]}, {"class_id": 258, "class": "PACK3_Aoba", "type": "Cruiser", "count": 1, "kind": "changeable", "units": ["Aoba"]}, {"class_id": 270, "class": "GIFT_Zao", "type": "Cruiser", "count": 2, "kind": "changeable", "units": ["Senjo", "Zao"]}, {"class_id": 287, "class": "Hizen", "type": "BattleShip", "count": 1, "kind": "changeable", "units": ["Hizen"]}, {"class_id": 289, "class": "Shiratsuyu", "type": "Destroyer", "count": 8, "kind": "changeable", "units": ["Shira1", "Shira2", "Shira3", "Shira4", "Shira5", "Shira6", "Shira7", "Shira8"]}, {"class_id": 291, "class": "Hakuryu_1942", "type": "MotherShip", "count": 2, "kind": "designated", "units": ["Hakuryu", "Sekiryu"]}, {"class_id": 300, "class": "Ryujo", "type": "MotherShip", "count": 1, "kind": "designated", "units": ["Ryujo"]}, {"class_id": 305, "class": "Miya", "type": "Cruiser", "count": 2, "kind": "changeable", "units": ["Miya", "Katsura"]}, {"class_id": 372, "class": "Kii", "type": "BattleShip", "count": 1, "kind": "changeable", "units": ["Kii"]}, {"class_id": 373, "class": "Oyodo", "type": "Cruiser", "count": 2, "kind": "changeable", "units": ["Oyodo", "Niyodo"]}, {"class_id": 159, "class": "Judy", "type": "plane", "count": 120, "kind": "changeable", "units": ["Ryujo/PlaneStock 3", "Hakuryu/PlaneStock 3", "Sekiryu/PlaneStock 3"]}, {"class_id": 322, "class": "A7M_Reppu", "type": "plane", "count": 120, "kind": "changeable", "units": ["Ryujo/PlaneStock 1", "Hakuryu/PlaneStock 1", "Sekiryu/PlaneStock 1"]}, {"class_id": 328, "class": "B7A_Ryusei", "type": "plane", "count": 120, "kind": "designated", "units": ["Ryujo/PlaneStock 2", "Hakuryu/PlaneStock 2", "Sekiryu/PlaneStock 2"]}]},
+ "notes": ["Redesign 23.12.2026 (missionkit): 5 scattered Japanese groups -> Kido Butai (carriers), Sentai (surface strike, follows the carriers in stage 1) and the invasion force (waits for the Sentai); 3 stages; waves both sides. See docs/missions/FIJI_REDESIGN.md.", "units: ships, subs, planes of the scene (LandForts / buildings are listed under bases with their gun range when armed).", "Cargo25 does not exist in the scene (24 cargo ships): the hidden objective text says 24."],
+ "release": true,
+ "briefing": {"hiddenHints": [{"en": "Cargo ships lie scattered around the southern islands: all 24 must be sunk by the end.", "ja": "貨物船は南部の島々の周囲に点在している。終了までに24隻すべてを沈めること。", "zh-TW": "貨輪散布在南部諸島周圍，任務結束前必須擊沉全部24艘。", "th": "เรือ|สินค้า|กระจาย|อยู่|รอบ|หมู่เกาะ|ทาง|ใต้ ต้อง|จม|ให้|ครบ 24 |ลำ|ก่อน|จบ|ภารกิจ", "vi": "Các tàu chở hàng nằm rải rác quanh các đảo phía nam: phải đánh chìm đủ 24 tàu trước khi kết thúc."}], "hints": [{"en": "Stage 1 belongs to the carriers: let their planes strike the north-west airfield and shipyards while the transports wait.", "ja": "第1段階は空母の出番だ。輸送船を待機させ、艦載機で北西の飛行場と造船所を叩け。", "zh-TW": "第一階段以航空母艦為主：讓艦載機攻擊西北的機場與造船廠，運輸艦在後方等待。", "th": "ช่วง|ที่ 1 |เป็น|หน้าที่|ของ|เรือ|บรรทุก|เครื่องบิน ให้|เครื่องบิน|โจมตี|สนามบิน|และ|อู่|ต่อ|เรือ|ทาง|ตะวันตก|เฉียง|เหนือ ขณะ|ที่|เรือ|ลำเลียง|รอ", "vi": "Giai đoạn 1 là của các tàu sân bay: cho máy bay đánh sân bay và xưởng đóng tàu phía tây bắc trong khi tàu vận tải chờ."}, {"en": "Keep the surface force ahead of the transports. The invasion fails when the last transport is lost.", "ja": "水上部隊を輸送船の前に置け。最後の輸送船を失えば攻略は失敗する。", "zh-TW": "讓水面艦隊走在運輸艦前方。失去最後一艘運輸艦，登陸作戰即告失敗。", "th": "ให้|กองเรือ|ผิวน้ำ|นำ|หน้า|เรือ|ลำเลียง หาก|เสีย|เรือ|ลำเลียง|ลำ|สุดท้าย การ|บุก|จะ|ล้มเหลว", "vi": "Giữ lực lượng tàu nổi đi trước tàu vận tải. Mất tàu vận tải cuối cùng là chiến dịch thất bại."}, {"en": "American fleet carriers come from the north-east after the third base falls: keep fighters ready.", "ja": "3つ目の基地が陥落すると、北東から米正規空母が現れる。戦闘機を待機させておけ。", "zh-TW": "攻下第三座基地後，美軍艦隊航空母艦會從東北方出現，請保留戰鬥機待命。", "th": "เรือ|บรรทุก|เครื่องบิน|อเมริกัน|จะ|มา|จาก|ตะวันออก|เฉียง|เหนือ|หลัง|ยึด|ฐาน|ที่ 3 |ได้ เตรียม|เครื่องบิน|ขับไล่|ไว้|ให้|พร้อม", "vi": "Tàu sân bay Mỹ đến từ phía đông bắc sau khi căn cứ thứ ba thất thủ: giữ sẵn máy bay tiêm kích."}]}
+}

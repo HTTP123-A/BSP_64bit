@@ -1,5 +1,6 @@
 // launch.cpp - how shots and flying bombs come into the world: their classes from the Lua table Bullets, the objects themselves, planes that are bombs.
 #include "own/ai/ranges.h"
+#include "../../shared/exe_fields.h"
 #include "../own_functions.h"
 #include "../../shared/owners.h"
 #include "../../shared/strings.h"
@@ -7,15 +8,19 @@
 #include "saved_table.h"
 #include "../../fx/muzzle_blast.h"
 #include "../shell_kinds.h"
+#include "own/shared/mission_end.h"
 #include "../scale_fire.h"
 #include "../realism.h"
+#include "../night_fire.h"
 #include "../torpedo_sight.h"
 #include "own/ships/sub_realism.h"
 #include "../random.h"
 #include "../../ships/damage_model.h"
 #include "../shell_trails_ini.h"
 #include "own/fx/flak_splash_ini.h"
+#include "../aa/aa_layers_ini.h"
 #include "gen_src/modules/gui/mainmenu_map/missile_icons.h"
+#include "own/planes/loadout_symbol.h"
 
 namespace weapons::racks {
 namespace {
@@ -87,7 +92,7 @@ Flight* makeFlakShell(const ShotClass* cls, u32, u32 party, const Vec3* place, c
     flight->velocity = *direction * cls->speed;
     callVirtual(flight, 9, {0});
     fieldOf<float>(shell, 0x1C8) = 0.0f;
-    fieldOf<float>(shell, 0x290) = global<float>(addressOf(cls) + 0x70) * fuse[1];                                                   // ? where it bursts
+    fieldOf<float>(shell, 0x290) = *reinterpret_cast<const float*>(reinterpret_cast<const u8*>(cls) + 0x70) * (fuse ? fuse[1] : 0.0f);                                               // ? where it bursts
     if (hasTracer) callVirtual(flight, 15);
     return flight;
 }
@@ -103,6 +108,7 @@ constexpr ShotKind kShotKinds[] = {                                       // the
     {"DummyKamikazePlane", 0xE0, make::makeDummyKamikazePlane}, {"DummySubmarine", 0xE0, make::makeDummySubmarine}, {"Paratrooper", 0x100, make::makeParatrooper},
     {"Flak", 0xDC, make::makeFlak}, {"Rocket", missile::kRocketClassSize, make::makeRocket}, {"WaterMine", 0xEC, make::makeWaterMine},
     {"Missile", missile::kMissileClassSize, make::makeRocket, 0, kMissileShot, readVehicle}};   // ours: a rocket with its missile (missile_kind.h)
+constexpr size_t kVehicleClass = 220;                                      // of a shot class with a vehicle (0 = its class does not exist)
 using CountedClass = Counted<CountedObject>;
 // the missile's vehicle (Lua KamikazePlaneClass): what the DummyKamikazePlane class reads at 6FF1CD..6FF1EE, kept behind the rocket's fields
 void readGlobals(LuaValue& out) { call(exe::fn::lua::globals, owners::game<u32>() + 0x1A0C, {&out}); }
@@ -128,19 +134,24 @@ void readVehicle(ShotClass* cls, LuaValue& entry) {
         if (seconds > 0.0f) cls->valueE0 = seconds;
     }
 }
-// a missile (DummyKamikazePlane today, Missile from M5) shows the payload pictures of its look in the weapon selector (missile_icons.h):
+// a missile (DummyKamikazePlane today, Missile from M5) shows the payload pictures of what it is for in the weapon selector and as the symbol of a
+// weapon set (planes/loadout_symbol.h: against planes, against ships, cruise missile), a ship's SAM those of its look (missile_icons.h):
 // ShotClass+78h / +7Ch the small / big picture, +80h / +90h their areas in the atlas, as the class's own load (6E8770) resolves
-// SmallPayloadIcon / BigPayloadIcon. A class of another look, or none, keeps those of its Lua entry.
-struct PayloadPicture { u32 texture, area; const char* missile_icons::Pictures::*name; };
-constexpr PayloadPicture kPayloadPictures[] = {{0x78, 0x80, &missile_icons::Pictures::payloadSmall}, {0x7C, 0x90, &missile_icons::Pictures::payloadBig}};
+// SmallPayloadIcon / BigPayloadIcon. A class without a look (the piloted bombs) keeps those of its Lua entry.
+struct PayloadPicture { u32 texture, area; };
+constexpr PayloadPicture kPayloadPictures[] = {{120, 128}, {124, 144}};   // small, big
 void showAsMissile(ShotClass* cls) {
     const int64_t at = missile::vehicleFieldOf(cls->kind);
     const u32 vehicle = at < 0 ? 0 : *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(cls) + at);
-    const missile_icons::Look look = vehicle ? missile_icons::lookOf(global<s32>(vehicle + missile::kVehicleIdAt)) : missile_icons::kNoLook;
+    const s32 id = vehicle ? global<s32>(vehicle + missile::kVehicleIdAt) : 0;
+    const missile_icons::Look look = missile_icons::lookOf(id);
     if (look == missile_icons::kNoLook) return;
+    const planes_loadout::SymbolPictures* const symbol = planes_loadout::missilePictures(id);
+    const char* const names[] = {symbol ? symbol->smallPicture : missile_icons::kPictures[look].payloadSmall, symbol ? symbol->bigPicture : missile_icons::kPictures[look].payloadBig};
     void* const gui = call<void*>(exe::fn::gui::managerOf, 0);
-    for (const PayloadPicture& p : kPayloadPictures) {
-        const game::OwnedString name(missile_icons::kPictures[look].*p.name);
+    for (int i = 0; i < 2; ++i) {
+        const PayloadPicture& p = kPayloadPictures[i];
+        const game::OwnedString name(names[i]);
         float size[2] = {};
         *reinterpret_cast<u32*>(reinterpret_cast<u8*>(cls) + p.texture) = call(exe::fn::gui::textureOf, gui, {&name, reinterpret_cast<u8*>(cls) + p.area, size, 1.0f});
     }
@@ -167,6 +178,11 @@ CountedObject* loadClass(s32 id) {
         if (kind.table) cls->table = kind.table;
         if (kind.kind) cls->kind = kind.kind;
         callVirtual(cls, 6, {&entry});
+        if ((kind.constructor == make::makeDummyKamikazePlane || kind.constructor == make::makeDummySubmarine) && *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(cls) + kVehicleClass) == 0) {   // memreview: every later step asks its vehicle's class (6FE730, 6FF6A0, 6FEC00, 6FFA40)
+            x32::glog("Bullets: %d is a %s whose vehicle is no class, it is left out", id, kind.name);
+            callVirtual(cls, 0);
+            return nullptr;
+        }
         if (kind.finish) kind.finish(cls, entry);
         showAsMissile(cls);
         *reinterpret_cast<s32*>(cls->unknown0C) = id;
@@ -213,8 +229,38 @@ void readFamily(s32 id, CountedObject* normal) {
     shell_kinds::remember(normal, f);
     if (f.any()) x32::glog("shell kinds: bullet %d, default %s, AP %d APHE %d SAP %d HE %d", id, shell_kinds::nameOf(f.normal), f.ids[1], f.ids[2], f.ids[3], f.ids[4]);
 }
-// ours ([realism], realism.h): ShipGlobals.RealismOpenFire and ShipGlobals.RealismSubmergedSpeed, read once on the game thread when the first
+// ours ([realism], realism.h): ShipGlobals.RealismOpenFire and ShipGlobals.RealismSubmergedKnots, read once on the game thread when the first
 // bullet class is loaded (a later class load tries again while ShipGlobals is not there yet). Class numbers 1 .. 4095 are asked one by one.
+// The mission's Lua state gets ShipGlobals from autoload/shipglobals.lua (tools/sub/fx); the game itself runs ShipGlobals.lua in its settings' state only.
+// No line "realism: open fire" in a log = that file is missing and no table is in force (tests/detection/judge_flight.py fails such a flight).
+// ours ([realism] night_fire=1, night_fire.h): ShipGlobals.RealismNightFire = { Sight = share, Most = metres, { Navy = "UsShip", Type = "BattleShip", From = 421001, Metres = 5270 }, .. }
+void readNightFire(LuaValue& ship) {
+    night_fire::Table& t = night_fire::table();
+    LuaValue all, sight, most;
+    readName(ship, "RealismNightFire", all);
+    if (!isTable(all)) return;
+    readName(all, "Sight", sight);
+    readName(all, "Most", most);
+    t.sight = numberOf(sight);
+    t.most = numberOf(most);
+    t.rows = 0;
+    int wrong = 0;
+    for (s32 i = 1; i <= night_fire::kMostRows + 1; ++i) {
+        LuaValue row, navy, type, from, metres;
+        readIndex(all, i, row);
+        if (!isTable(row)) break;
+        readName(row, "Navy", navy);
+        readName(row, "Type", type);
+        readName(row, "From", from);
+        readName(row, "Metres", metres);
+        if (night_fire::add(t, textOf(navy), textOf(type), numberOf(from), numberOf(metres))) continue;
+        ++wrong;
+        x32::glog("realism: night fire: row %d makes no sense and is left out", static_cast<int>(i));
+    }
+    if (!night_fire::isShare(t.sight) || !night_fire::isLimit(t.most)) { x32::glog("realism: night fire: Sight %.2f or Most %.0f makes no sense, the rule is off", t.sight, t.most); return; }
+    x32::glog("realism: night fire: by sight %.2f of the distance a ship is seen at, at most %.0f m, %d radar rows, %d wrong", t.sight, t.most, t.rows, wrong);
+    t.loaded.store(true, std::memory_order_release);
+}
 void readRealismTables() {
     realism::Tables& t = realism::tables();
     if (t.loaded.load(std::memory_order_acquire)) return;
@@ -232,19 +278,17 @@ void readRealismTables() {
             t.openFire[k] = numberOf(value);
         }
     }
-    readName(ship, "RealismSubmergedSpeed", sub);
+    readName(ship, "RealismSubmergedKnots", sub);
     if (isTable(sub)) {
         for (s32 id = 1; id <= kMostClassId; ++id) {
             LuaValue value;
             readIndex(sub, id, value);
-            const float factor = numberOf(value);
-            if (factor > 0.0f) t.submerged[id] = factor;
+            const float knots = numberOf(value);
+            if (knots > 0.0f) t.submerged[id] = knots;
         }
     }
-    if (realism::settings().sensorEnv) {
-        game::OwnedString key("RealismSensorEnv");
-        call(exe::fn::mission::setNumberAtName, &ship, {&key, 1.0f});
-    }
+    // ShipGlobals.RealismSensorEnv is not set: with it smartweapons.lua (luaWeatherRecon) leaves its rain and storm cut (0.85 / 0.65) to us, but no mission sets
+    // the engine's weather (SetCurrentWeather), so WeatherConfig +34h is always 1 and rain would cut nothing. sensorRangeFactor takes the stronger of cut and night.
     auto readFactors = [&](const char* name, float* factors) {
         LuaValue rows;
         readName(ship, name, rows);
@@ -258,6 +302,8 @@ void readRealismTables() {
     };
     if (realism::settings().radarSize) readFactors("RealismRadarSize", t.radarSize);
     if (realism::settings().nightLookout) readFactors("RealismNightLookout", t.lookout);
+    if (realism::settings().nightSize) readFactors("RealismNightSize", t.nightSize);
+    if (realism::settings().nightFire) readNightFire(ship);
     LuaValue boats;                                                          // the submarine rules (ships/sub_realism.h)
     readName(ship, "RealismSub", boats);
     if (isTable(boats))
@@ -267,8 +313,9 @@ void readRealismTables() {
             sub_realism::takeNumber(key, numberOf(value));
         }
     t.loaded.store(true, std::memory_order_release);
-    x32::glog("realism: open fire DD %.2f CL %.2f CA %.2f BB %.2f, %d submerged speeds", t.openFire[0], t.openFire[1], t.openFire[2], t.openFire[3],
-              static_cast<int>(t.submerged.size()));
+    const auto rowsOf = [](const float (&factors)[4096]) { return static_cast<int>(std::count_if(factors, factors + 4096, [](float f) { return f > 0.0f; })); };
+    x32::glog("realism: open fire DD %.2f CL %.2f CA %.2f BB %.2f, %d submerged speeds, %d radar sizes, %d night lookouts, %d night sizes", t.openFire[0], t.openFire[1],
+              t.openFire[2], t.openFire[3], static_cast<int>(t.submerged.size()), rowsOf(t.radarSize), rowsOf(t.lookout), rowsOf(t.nightSize));
 }
 // ours ([realism] torpedo_settings=1): TorpedoSettings[id] = { Long = other id }: the class of the slower, longer setting is loaded with
 // the fast one and kept (one user of ours) like a shell family
@@ -285,7 +332,7 @@ void readTorpedoSetting(s32 id, CountedObject* fast) {
     const CountedObject* const slow = keepFinished(slowId);
     if (!slow) return;
     realism::rememberLong(fast, slow);
-    constexpr int kLookReady = 0xC8;                                       // BulletClass +C8h: slot 5 has run (LinkedEffect::isResolved)
+    constexpr int kLookReady = offsetof(exe_fields::BulletClass, lookIsReady);
     const bool ready = reinterpret_cast<const u8*>(slow)[kLookReady] != 0;
     x32::glog("torpedo settings: bullet %d, long setting %d%s", id, slowId, ready ? "" : " BSPCHECK shot class unfinished (no look: its first shot stops the game)");
 }
@@ -296,25 +343,25 @@ void readShell(s32 id, CountedObject* object) {
     if (cls->kind < kArtilleryShell || cls->kind > 7) return;                  // shells: 4 as loaded, 5..7 after deriveRange (game_types.h kShellFirst..kShellLast)
     if (fx::blast::mode()) fx::blast::remember(cls, 0);
     LuaValue globals, bullets, entry, shell;
-    call(exe::fn::lua::globals, owners::game<u32>() + 0x1A0C, {&globals});
-    call(exe::fn::lua::byName, &globals, {&bullets, "Bullets"});
-    if (!call<bool>(exe::fn::luaObject::isTable, &bullets)) return;
-    call(exe::fn::lua::byIndex, &bullets, {&entry, id});
-    if (!call<bool>(exe::fn::luaObject::isTable, &entry)) return;
-    call(exe::fn::lua::byName, &entry, {&shell, "Shell"});
-    if (!call<bool>(exe::fn::luaObject::isTable, &shell)) return;
+    readGlobals(globals);
+    readName(globals, "Bullets", bullets);
+    if (!isTable(bullets)) return;
+    readIndex(bullets, id, entry);
+    if (!isTable(entry)) return;
+    readName(entry, "Shell", shell);
+    if (!isTable(shell)) return;
     const auto number = [&shell](const char* key) {
         LuaValue value;
-        call(exe::fn::lua::byName, &shell, {&value, key});
-        return static_cast<double>(callFloat(exe::fn::scriptArgs::toNumber, &value));
+        readName(shell, key, value);
+        return static_cast<double>(numberOf(value));
     };
     const double calibre = number("CalibreMm");
     if (fx::blast::mode()) fx::blast::remember(cls, static_cast<float>(calibre));
     if (!damage_model::settings().enabled) return;
     LuaValue kind;
-    call(exe::fn::lua::byName, &shell, {&kind, "Kind"});
+    readName(shell, "Kind", kind);
     damage_model::Shell s;
-    s.kind = damage_model::kindNamed(call<const char*>(exe::fn::lua::text, &kind));
+    s.kind = damage_model::kindNamed(textOf(kind));
     s.calibre = calibre, s.mass = number("MassKg"), s.pen0 = number("PenMm0"), s.fuse = number("FuseDelay"), s.v0 = number("V0");
     if (!(s.v0 > 0)) s.v0 = cls->speed;                                          // old overlay without Shell.V0: the speed of the class
     if (damage_model::remember(cls, s))
@@ -374,6 +421,23 @@ void readFlakSplash(s32 id, CountedObject* cls) {
                   e.sizeM, e.radiusM, e.foam);
     }
 }
+// The classes of a mission go with it (25.12: 37 of 53 freed), our tables keep their addresses. A new class at such an address must not take over the row of the old one.
+void forgetClass(const CountedObject* cls) {
+    { std::lock_guard g(shell_kinds::state().lock); shell_kinds::state().families.erase(cls); }
+    { std::lock_guard g(realism::tables().lock); realism::tables().longOf.erase(cls); }
+    { std::lock_guard g(shell_trails::state().lock); shell_trails::state().classes.erase(cls); }
+    { std::lock_guard g(flak_splash::state().lock); for (auto& table : flak_splash::state().classes) table.erase(addressOf(cls)); }
+    { std::lock_guard g(torpedo_sight::store().lock); torpedo_sight::store().classes.erase(cls); }
+    damage_model::forgetClass(cls);
+}
+// what is kept by a gun, a unit or a running torpedo is over with the mission
+void missionEnds() {
+    { std::lock_guard g(shell_kinds::state().lock); shell_kinds::state().guns.clear(); shell_kinds::state().chosen.clear(); }
+    { std::lock_guard g(realism::tables().lock); realism::tables().firesLong.clear(); }
+    { std::lock_guard g(torpedo_sight::store().lock); torpedo_sight::store().tracks.clear(); torpedo_sight::store().judged = -1.0f; }
+    damage_model::forgetWorths();
+}
+const game::mission_end::Registered kMissionEnd("shell classes", nullptr, &missionEnds);
 CountedClass* classOfId(CountedClass* out, s32 id) {                      // null for a Type that does not exist
     out->address = 0;
     if (!cachedClass(id)) {
@@ -383,6 +447,7 @@ CountedClass* classOfId(CountedClass* out, s32 id) {                      // nul
         place.set(nullptr);
         const u32 classAt = addressOf(cls);                               // the class in the game's list, and the warhead's key
         place.address = classAt;
+        forgetClass(cls);
         if (::scale_fire::settings().shells) readFamily(id, cls);
         if (realism::settings().any() || sub_realism::settings().any()) readRealismTables();
         if (realism::settings().torpedoSettings) readTorpedoSetting(id, cls);
@@ -390,6 +455,7 @@ CountedClass* classOfId(CountedClass* out, s32 id) {                      // nul
         if (damage_model::settings().enabled && reinterpret_cast<ShotClass*>(cls)->kind == kTorpedoShot) damage_model::rememberTorpedo(classAt, id);   // slice 5: warhead
         if (shell_trails::settings().enabled) readTrail(id, cls);
         if (flak_splash::settings().enabled) readFlakSplash(id, cls);
+        aa_layers::remember(classAt, aa_layers::ceilingOfBullet(aa_layers::ceilings(), id), id == aa_layers::kVtBullet);   // ours [aa] layers: the ceiling of heavy AA guns
         if ((torpedo_sight::settings().wake || torpedo_sight::settings().detect) && reinterpret_cast<ShotClass*>(cls)->kind == kTorpedoShot)
             torpedo_sight::rememberClass(cls, id);             // ours [realism] torpedo_wake / torpedo_detect: the drive of the torpedo
     }
@@ -425,7 +491,7 @@ FIELD_AT(FlyingBomb, target, 0x47C); FIELD_AT(FlyingBomb, squadron, 0x488); FIEL
 struct PropertyBag { u32 words[276 / 4]; };
 Entity* hangsBelow(const Entity* e) { return call<Entity*>(exe::fn::entity::ancestor, e, {1}); }
 void createSquadron(FlyingBomb* bomb) {
-    const u32 planeClass = global<u32>(addressOf(bomb->flight.cls.get()) + 0xDC);
+    const u32 planeClass = *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(bomb->flight.cls.get()) + kVehicleClass);
     const s32 type = global<s32>(planeClass + 0x70);
     const char* name = global<Ref<const char>>(planeClass + 0x13C).get();
     constexpr s32 kFallsFree = 7, kFireAtWill = 2;                        // ?
@@ -527,6 +593,7 @@ void detonate(Unit* ship, Entity* target, const Vec3* towards) {
     if (target && target->isActive && isFit(target) && value(kDamage) > 0.0f) {
         struct { Ref<Entity> entity, shot; Vec3 place; float unknown14, values[5]; u8 unknown2C[0x28]; } hit{};
         static_assert(sizeof(hit) == 0x54);
+        call(exe::fn::hit::reset, &hit);                                     // as the exe: no part and no section (-1) until the trace names them; zeros are the first of both
         const Vec3 end = *towards * ::game::ai::ranges::approachMetres;                              // ? the game does not add the own place
         if (call<bool>(exe::fn::hit::traceInTree, target->collisionNode(), {&place, &end, 0, &hit, 0})) {
             hit.unknown14 = value(kDamage);
@@ -540,7 +607,7 @@ void detonate(Unit* ship, Entity* target, const Vec3* towards) {
         call(exe::fn::hit::letGo, &hit);
     }
     if (value(kBlast) > 0.0f) callRegisters(exe::fn::shot::burstDamage, &place, &value(kBlastDamage), {&value(kBlast), 0, 0, 0});
-    auto* description = global<Ref<Effect>>(addressOf(cls) + kEffect).get();
+    auto* description = reinterpret_cast<const Ref<Effect>*>(cls + kEffect)->get();
     if (!description) return;
     _InterlockedIncrement(reinterpret_cast<WinLong*>(&description->users));
     Counted<Effect> made{};

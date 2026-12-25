@@ -54,7 +54,7 @@ struct Game {
 };
 static_assert(sizeof(Game) == 0x241C);
 // the exe's bit writer with its bytes inside, and the reader over them (76E520 builds both on its stack)
-constexpr u32 kStreamBytes = 0x400;
+constexpr u32 kStreamBytes = 1024;
 struct BitWriter {
     u32 data, room, cursor, bits;
     u8 bytes[kStreamBytes];

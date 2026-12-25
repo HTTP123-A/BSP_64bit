@@ -638,6 +638,18 @@ u32 registry_erase_b19f90(E& e, u32 s, u32 out, u32 cont, u32 node) {
 // &D) (0B803B0 ret 8); pool return D (cached ptr, current len), P; [this+20h] = 0; [[this+24h]+40h] = t0 -
 // [109CEFC]->vt[4](); Release(&h); StructuredReader_Destroy(reader); pool return A; EAX = [this+24h] (read before
 // Release, like the exe). Reader object = 0x68 + 8 bytes (exe frame esp+3Ch..+ACh).
+// memreview: a model file that is not there. The exe counted down the users of the stream at address 0 (write to 4). Instead the resource gets one node
+// without a picture, so that all who build an instance of it find a root (shipped class tables name 125 models that do not exist; no shipped scene uses them).
+template <class E>
+void stand_in_for_missing_model(E& e, u32 resource, u32 name) {
+    x32::glog("model file missing: %s, an empty model is used", e.r32(name) ? reinterpret_cast<const char*>((uintptr_t)e.r32(name + 4)) : "(no name)");
+    const u32 item = call_i(e, ::game::exe::fn::scene::takeHierarchyItem, 0x84, {});
+    if (!item) return;
+    for (u32 k = 0; k < 0x84; k += 4) e.w32(item + k, 0);
+    e.w32(item, 0xFFFFFFFFu);                                             // below nobody
+    for (u32 k = 0; k < 4; ++k) e.w32(item + 0xC + 20 * k, bitsf(1.0f));  // its place: the middle of the model
+    call_v(e, ::game::exe::fn::scene::appendHierarchyItem, resource, {item});
+}
 template <class E>
 u32 resman_load_and_cache_b80720(E& e, u32 s, u32 name, u32 factory) {
     const u32 m = e.local_mark();
@@ -670,6 +682,8 @@ u32 resman_load_and_cache_b80720(E& e, u32 s, u32 name, u32 factory) {
     const u32 vfs = e.r32(::game::exe::var::mission::fileSystem);
     const u32 stream = call_i(e, vfn(e, vfs, 4), vfs, {A, 2});
     call_v(e, ::game::exe::fn::other::BSP_StructuredReader_Construct, reader, {});
+    if (!stream) stand_in_for_missing_model(e, e.r32(s + 0x24), name);
+    else {
     call_v(e, ::game::exe::fn::files::BSP_StreamReader_AssignStream, reader, {stream});
     const u32 B = reader + 0x68;
     call_v(e, kStrResize, B, {e.r32(A), 1});
@@ -677,6 +691,7 @@ u32 resman_load_and_cache_b80720(E& e, u32 s, u32 name, u32 factory) {
     if (iat_call(e, kIatInterlockedDec, {stream + 4}) == 0) call_v(e, vfn(e, stream, 0), stream, {});
     call_v(e, ::game::exe::fn::other::BSP_StructuredReader_CreateRoot, reader, {h});
     call_v(e, ::game::exe::fn::files::BSP_ResourceManager_DispatchRoot, s, {h});
+    }
     const u32 res = e.r32(s + 0x24);
     e.w32(C, 0);
     e.w32(C + 4, 0);
@@ -704,7 +719,7 @@ u32 resman_load_and_cache_b80720(E& e, u32 s, u32 name, u32 factory) {
     const u32 t1 = call_i(e, vfn(e, clk, 4), clk, {});
     e.w32(e.r32(s + 0x24) + 0x40, t0 - t1);
     const u32 ret = e.r32(s + 0x24);
-    call_v(e, kNodeRelease, h, {});
+    if (stream) call_v(e, kNodeRelease, h, {});
     call_v(e, ::game::exe::fn::other::BSP_StructuredReader_Destroy, reader, {});
     str_free(e, A);
     e.local_release(m);
@@ -824,10 +839,29 @@ void cache_preload_8fafc0(E& e, u32 s) {
 // inst.nodes[j] (checked), every k: this.[10h][nd.[4Ch][k]]->vt[18h](inst, nd, node, a0). BindAnimatorsSkin...
 // (0B79BC0) and BindMeshBonesAndBounds (0B87E80) on inst. EAX = inst.
 template <class E>
+void leave_out_missing_items(E& e, u32 s) {   // memreview: "Resource" and "Parent" of a node are numbers from the model file: only those that the file has
+    const u32 items = e.r32(s + 0x14), nodes = e.r32(s + 0x20);
+    for (u32 i = 0; (i32)i < (i32)nodes; ++i) {
+        const u32 node = e.r32(e.r32(s + 0x1C) + 4 * i), list = e.r32(node + 0x4C), count = e.r32(node + 0x50);
+        u32 kept = 0;
+        for (u32 k = 0; (i32)k < (i32)count; ++k) {
+            const u32 number = e.r32(list + 4 * k);
+            if (number < items) e.w32(list + 4 * kept++, number);
+            else x32::glog("model file: node %u names the resource %d of %u, it is left out", i, (i32)number, items);
+        }
+        e.w32(node + 0x50, kept);
+        if ((i32)e.r32(node) >= (i32)nodes || (i > 0 && e.r32(node) == i)) {
+            x32::glog("model file: node %u hangs below the node %d of %u, it goes to the root", i, (i32)e.r32(node), nodes);
+            e.w32(node, 0xFFFFFFFFu);
+        }
+    }
+}
+template <class E>
 u32 build_node_instance_graph_b891a0(E& e, u32 s, u32 a0) {
     const u32 m = e.local_mark();
     const u32 F = e.local(0xC), N = e.local(8), U = e.local(8), V = e.local(8), W = e.local(8), Y = e.local(8),
               Z = e.local(8);
+    leave_out_missing_items(e, s);
     const u32 inst = call_i(e, vfn(e, s, 0x10), s, {});
     call_v(e, ::game::exe::fn::files::STL_ResourceNodeVector_Resize_00b88b60, inst + 0x10, {e.r32(s + 0x20), 0});
     const u32 F1 = F, F2 = F + 4, F3 = F + 8;

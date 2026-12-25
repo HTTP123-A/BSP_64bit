@@ -43,9 +43,16 @@ void jobpool_drain_be2fa0(E& e, u32 self) {
 }
 
 // 00BE3020 BSP_FrameJobPool_Enqueue (thiscall, 2 args, ret 8). eax = pending index read (exe leaves it in EAX).
+// The pool is one block of the game with 10,000 places (13,8A8h bytes). The exe has no check and writes past the end (24.12: IJN06, C0000005 here). Ours: a job
+// that finds no place is run at once by the thread that brings it; the jobs of one list do not depend on each other's order. tools/checks/fixed_limits.py.
+constexpr u32 kFrameJobPlaces = 10000;
 template <class E>
 u32 jobpool_enqueue_be3020(E& e, u32 self, u32 target, u32 arg) {
     const u32 i = e.r32(self + 0x20);
+    if (i >= kFrameJobPlaces) {
+        call_v(e, vfn(e, target, 0), target, {arg});
+        return i;
+    }
     e.w32(self + i * 8u + 0x24, target);
     e.w32(self + i * 8u + 0x28, arg);
     e.w32(self + 0x20, e.r32(self + 0x20) + 1);   // plain add (not atomic), re-read like `add dword [ecx+20h], 1`

@@ -50,7 +50,12 @@ def compute(root):
         for m in IFDEF.finditer(t):
             ifdefs.append((p, m.group(1) or m.group(2)))
     out = {}
+    # gui_gen.py enumerates weapon packages by matching .inc and .h stems.
+    packages = set(headers)
     for p in headers:
+        if (os.path.dirname(p) == 'src/x64/clean/own/weapons' and p.endswith('.inc')
+                and not p.endswith('/new_functions.inc') and p[:-4] + '.h' in packages):
+            continue
         if inc_named[os.path.basename(p)] == 0: out['header:' + p] = 1
     def pasted(n):
         return any(n.endswith(x) and words[n[:-len(x)]] for x in pasted_suffix) or any(n.startswith(x) and words[n[len(x):]] for x in pasted_prefix)
@@ -65,15 +70,18 @@ def selftest():
              'src/a/main.cpp': '#include "used.h"\nint f() { return helper_used(1); }\n#ifdef HAS_THING\nint g();\n#endif\n',
              'tools/build.py': "FLAGS = ['/DHAS_THING']\n",
              'src/a/rerun.h': '#define RERUN(name) inline void name() { name##_with(); }\ninline void rotate_with() { }\nRERUN(rotate)\n'}
-    plant = {'src/a/orphan.h': '#pragma once\nint orphan_api();\n',
+    weapons = 'src/x64/clean/own/weapons/'
+    clean.update({weapons + 'paired.inc': 'GUI_ROW(1)\n', weapons + 'paired.h': '#pragma once\n'})
+    plant = {weapons + 'unpaired.inc': 'GUI_ROW(2)\n', 'src/a/orphan.h': '#pragma once\nint orphan_api();\n',
              'src/a/used.h': clean['src/a/used.h'] + 'inline int helper_nobody_calls(int x) { return x * 2; }\n',
              'src/a/worker.h': '#pragma once\n#ifdef NEVER_BUILT_WORKER\nvoid RegisterThing();\n#endif\n',
              'src/a/main.cpp': clean['src/a/main.cpp'] + '#include "worker.h"\n',
              'tools/checks/dead_code_baseline.tsv': 'fn:src/a/used.h:helper_nobody_calls\t1\nheader:src/a/orphan.h\t1\n'}   # a baseline is no reader
-    bad = T.selftest(compute, clean, plant, ['header:src/a/orphan.h', 'fn:src/a/used.h:helper_nobody_calls', 'ifdef:src/a/worker.h:NEVER_BUILT_WORKER'], 'dead_code')
+    bad = T.selftest(compute, clean, plant, ['header:' + weapons + 'unpaired.inc', 'header:src/a/orphan.h', 'fn:src/a/used.h:helper_nobody_calls', 'ifdef:src/a/worker.h:NEVER_BUILT_WORKER'], 'dead_code')
     root = T.plant_repo(dict(clean, **{'src/a/gen/generated_x/x_calls.h': 'inline int only_here_generated(int a) { return a; }\n'}))
     try:
         got = compute(root)
+        if 'header:' + weapons + 'paired.inc' in got: bad.append('dead_code: gui_gen package reported')
         if any('only_here_generated' in k for k in got): bad.append('dead_code: a generated header was reported')
         if any('rotate_with' in k for k in got): bad.append('dead_code: a function a ## macro calls (rotate_with) was reported')
     finally:

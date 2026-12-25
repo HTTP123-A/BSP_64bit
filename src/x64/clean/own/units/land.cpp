@@ -100,9 +100,9 @@ void vehicleKilled(Vehicle* vehicle) {
     call(exe::fn::units::sceneHandleGone, vehicle);
 }
 void drive(Drive* convoy, float seconds) {                                // the road is a ring
-    if (!convoy->stands) {
+    if (!convoy->road) return;                                            // memreview: its "Path" is no path of the scene (said once by 7420B0): it stays where it is
+    if (const float length = convoy->road->length; !convoy->stands && length > 0.0f) {   // a road of one point has no length: the laps never ended
         convoy->along += convoy->step(seconds);
-        const float length = convoy->road->length;
         // Each lap rounds the distance back to float.
         while (convoy->along < 0.0f) convoy->along += length;
         while (convoy->along >= length) convoy->along -= length;

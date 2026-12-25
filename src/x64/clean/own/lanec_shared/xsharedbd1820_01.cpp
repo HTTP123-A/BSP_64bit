@@ -15,14 +15,6 @@ bool NativeTaggedBCBD_ReturnByteOneRetainUpperEAX() {
     return true;
 }
 
-// BD2390
-String* NativeString_CopyConstructInto(String* self, String* string) {
-    string->length = 0;
-    string->characters.address = 0;
-    string->assign(*self);
-    return string;
-}
-
 // BD23E0
 String* AssertionRecord_FormatContext(AssertionRecord* self, String* string) {
     string->length = 0;
@@ -127,7 +119,6 @@ void StorageOperation_EmptyContinuation() {
 x32::Rep rows[] = {
     {EXE_ROW(fn::shared::owner_default_slot3), "lanec_shared", "owner_default_slot3", GAME_STDCALL(owner_default_slot3)},
     {EXE_ROW(fn::shared::NativeTaggedBCBD_ReturnByteOneRetainUpperEAX), "lanec_shared", "NativeTaggedBCBD_ReturnByteOneRetainUpperEAX", GAME_STDCALL(NativeTaggedBCBD_ReturnByteOneRetainUpperEAX)},
-    {EXE_ROW(fn::shared::NativeString_CopyConstructInto), "lanec_shared", "NativeString_CopyConstructInto", GAME_MEMBER(NativeString_CopyConstructInto)},
     {EXE_ROW(fn::shared::AssertionRecord_FormatContext), "lanec_shared", "AssertionRecord_FormatContext", GAME_MEMBER(AssertionRecord_FormatContext)},
     {EXE_ROW(fn::shared::RefCounted_InvokeDeletingDestructor), "lanec_shared", "RefCounted_InvokeDeletingDestructor", GAME_MEMBER(RefCounted_InvokeDeletingDestructor)},
     {EXE_ROW(fn::session::nothingToDo), "lanec_shared", "StorageOperation_EmptyContinuation", GAME_STDCALL(StorageOperation_EmptyContinuation)},

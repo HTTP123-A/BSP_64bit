@@ -1,0 +1,93 @@
+curve: the slope of the point before is lost	own/effects/foam_trail.cpp	last.slope = kLeastStepSeconds > step ? 0.0f : (value - last.value) / step;	(void)step;
+curve: a step of just a millisecond is a jump	own/effects/foam_trail.cpp	kLeastStepSeconds > step	kLeastStepSeconds >= step
+curve: the slope upside down	own/effects/foam_trail.cpp	(value - last.value) / step	(last.value - value) / step
+curve: no more room is asked for	own/effects/foam_trail.cpp	if (points.count == points.room) {	if (points.count > points.room) {
+curve: the first room is none	own/effects/foam_trail.cpp	wanted > 1 ? wanted : 1	wanted
+curve: the wrong number of points	own/effects/foam_trail.cpp	self->points.first.get()[self->count - 1]	self->points.first.get()[self->points.count - 1]
+curve: the place is not looked at	own/effects/foam_trail.cpp	if (CurvePoint* const place = points.first.get() + points.count) *place	CurvePoint* const place = points.first.get() + points.count; *place
+curve: the second count stays	own/effects/foam_trail.cpp	++self->count;	
+trail: the name is one letter short	own/effects/foam_trail.cpp	{characters, literal, this->length + 1}	{characters, literal, this->length}
+trail: a name without memory is copied	own/effects/foam_trail.cpp	if (characters) call(fn::other::memcpy	call(fn::other::memcpy
+trail: a name is not given back	own/effects/foam_trail.cpp	if (!characters) return;	return;
+trail: how long a point lives	own/effects/foam_trail.cpp	self->lifeShare = 1.0f / 6.0f;	self->lifeShare = 6.0f;
+trail: seen from the start	own/effects/foam_trail.cpp	self->visible = self->localSpace = 0;	self->visible = self->localSpace = 1;
+trail: no memory for the material is not seen	own/effects/foam_trail.cpp	memory ? call<Material*>(fn::render::BSP_Material_ConstructWithEffect, memory, {shader}) : nullptr	call<Material*>(fn::render::BSP_Material_ConstructWithEffect, memory, {shader})
+trail: the textures change places	own/effects/foam_trail.cpp	makeMaterial(self, strip->shader.get(), firstTexture, secondTexture);	makeMaterial(self, strip->shader.get(), secondTexture, firstTexture);
+trail: every shader is a static one	own/effects/foam_trail.cpp	if (shader->characters && call(fn::other::strstr, 0, {shader->characters, var::text::static_}) != 0) {	if (shader->characters) {
+trail: a shader without a name is searched	own/effects/foam_trail.cpp	if (shader->characters && call	if (call
+trail: fewer bones	own/effects/foam_trail.cpp	var::text::BoneData0, self->bones[0], kBonesInBlock	var::text::BoneData0, self->bones[0], kBonesInBlock - 1
+trail: both blocks of bones in one place	own/effects/foam_trail.cpp	var::text::BoneData1, self->bones[1]	var::text::BoneData1, self->bones[0]
+trail: the parameter is not kept	own/effects/foam_trail.cpp	self->boneParameters[1] = addParameter	addParameter
+trail: the renderer is asked for late	own/effects/foam_trail.cpp	callVirtual<void*>(renderer, kMakeVerticesSlot, {vertexCount, 1, layout})	callVirtual<void*>(owners::renderer<Ref<void>>().get(), kMakeVerticesSlot, {vertexCount, 1, layout})
+trail: the number of vertices is read late	own/effects/foam_trail.cpp	{vertexCount, 1, layout}	{strip->vertexCount, 1, layout}
+trail: the section stays held	own/effects/foam_trail.cpp	letGo(section);	
+trail: a mesh without memory is let go	own/effects/foam_trail.cpp	if (mesh) letGo(mesh);	letGo(mesh);
+trail: the strip is not held	own/effects/foam_trail.cpp	hold(strip);	
+trail: deleted while somebody holds it	own/effects/foam_trail.cpp	{&object->users}) == 0) callVirtual(object, 0);	{&object->users}) != 5) callVirtual(object, 0);
+foam: starts at once at the least speed	own/effects/foam_trail.cpp	speed > kind.startSpeed	speed >= kind.startSpeed
+foam: just at the speed it is ahead	own/effects/foam_trail.cpp	isAhead = speed > kAheadSpeed	isAhead = speed >= kAheadSpeed
+foam: the way ahead is not asked for	own/effects/foam_trail.cpp	isAhead && kind.forwards	isAhead
+foam: the way astern is not asked for	own/effects/foam_trail.cpp	!isAhead && kind.backwards	!isAhead
+foam: the time astern counts ahead	own/effects/foam_trail.cpp	time = (time < 0.0f ? 0.0f : time) + seconds;	time = time + seconds;
+foam: the time ahead counts astern	own/effects/foam_trail.cpp	time = (time > 0.0f ? 0.0f : time) - seconds;	time = time - seconds;
+foam: the time stays when it is slow	own/effects/foam_trail.cpp	else time = 0.0f;	
+foam: it starts one moment early	own/effects/foam_trail.cpp	std::fabs(time) > kind.startDelay	std::fabs(time) >= kind.startDelay
+foam: astern is never ready	own/effects/foam_trail.cpp	std::fabs(time) > kind.startDelay	time > kind.startDelay
+foam: the way it started is lost	own/effects/foam_trail.cpp	self->startedForwards = time > 0.0f;	self->startedForwards = 1;
+foam: still waiting while it is set up	own/effects/foam_trail.cpp	self->isWaiting = 0;	
+foam: the trail is made outside the lock	own/effects/foam_trail.cpp	const Guard lock(&global<Lock>(var::data::data_F87684));	const Guard lock(nullptr);
+foam: construct without memory	own/effects/foam_trail.cpp	if (!memory) return nullptr;	
+foam: the life of a point	own/effects/foam_trail.cpp	/ (1.0f / self->effect->strengthPerSpeed) + 0.5f	/ (1.0f / self->effect->strengthPerSpeed)
+foam: the trail is read once	own/effects/foam_trail.cpp	const Ref<FoamTrail>& trail = self->trail; 	const Ref<FoamTrail> trail = self->trail; 
+foam: the width the other way round	own/effects/foam_trail.cpp	{atStart, atEnd}	{atEnd, atStart}
+foam: the end of the width is asked for late	own/effects/foam_trail.cpp	const float atEnd = callVirtualFloat(width, kValueSlot, {1.0f}), atStart = callVirtualFloat(width, kValueSlot, {0.0f});	const float atStart = callVirtualFloat(width, kValueSlot, {0.0f}), atEnd = callVirtualFloat(width, kValueSlot, {1.0f});
+foam: waiting is not asked for again	own/effects/foam_trail.cpp	if (self->isWaiting) return;	if (self->isWaiting && self->startTime == 0.0f) return;
+foam: an old place of the ship	own/effects/foam_trail.cpp	if (!(node->flags & kWorldIsFreshFlag)) call(fn::node::refreshWorld, node);	
+foam: the place is asked for once	own/effects/foam_trail.cpp	const Matrix world = worldOf(self->effect->node.get());	const Matrix world = placed;
+foam: the second place is of the first effect	own/effects/foam_trail.cpp	const Matrix world = worldOf(self->effect->node.get());	const Matrix world = worldOf(effect->node.get());
+foam: a value of the point is read late	own/effects/foam_trail.cpp	{&world, self->time, &placed.place, &movement, strength, forPoints}	{&world, self->time, &placed.place, &movement, strength, effect->unknown058}
+foam: the place comes from the second look	own/effects/foam_trail.cpp	&placed.place, &movement	&world.place, &movement
+foam: the strength has no end	own/effects/foam_trail.cpp	strength > 1.0f ? 1.0f : strength	strength
+foam: just the stop speed is slow	own/effects/foam_trail.cpp	kind.stopSpeed > speed	kind.stopSpeed >= speed
+foam: it stops one moment early	own/effects/foam_trail.cpp	!(self->stopTime > kind.stopDelay)	!(self->stopTime >= kind.stopDelay)
+foam: our patch at 872B3F is lost: a stopped ship loses its foam	own/effects/foam_trail.cpp	const bool hasTurned = speed > kAheadSpeed && !self->startedForwards;	const bool hasTurned = speed > kAheadSpeed ? !self->startedForwards : self->startedForwards;
+foam: at the speed itself it has turned	own/effects/foam_trail.cpp	hasTurned = speed > kAheadSpeed	hasTurned = speed >= kAheadSpeed
+foam: running while it is stopped	own/effects/foam_trail.cpp	self->isRunning = 0;	
+foam: every part that runs may stop	own/effects/foam_trail.cpp	if (self->isRunning == 1)	if (self->isRunning)
+foam: the idle time runs while foam is seen	own/effects/foam_trail.cpp	isSeen ? 0.0f : self->idleTime	isSeen ? self->idleTime : self->idleTime
+foam: a trail that is gone is asked	own/effects/foam_trail.cpp	const bool isSeen = self->trail && call	const bool isSeen = call
+fog: red and blue change places	own/effects/fog_and_lens_setters.cpp	self->colour = *colour;	self->colour = {colour->blue, colour->green, colour->red, colour->alpha};
+fog: a colour without alpha	own/effects/fog_and_lens_setters.cpp	{ self->colour = *colour; }	{ self->colour = {colour->red, colour->green, colour->blue, 1}; }
+fog: the next direction	own/effects/fog_and_lens_setters.cpp	directionColours[direction]	directionColours[direction ^ 1]
+fog: one colour for all directions	own/effects/fog_and_lens_setters.cpp	directionColours[direction]	directionColours[0]
+fog: our own density is not told	own/effects/fog_and_lens_setters.cpp	self->density = optics::fog(self).density = value;	self->density = value;
+fog: the object is not told its density	own/effects/fog_and_lens_setters.cpp	self->density = optics::fog(self).density = value;	optics::fog(self).density = value;
+fog: our own start is not told	own/effects/fog_and_lens_setters.cpp	self->start = optics::fog(self).start = value;	self->start = value;
+fog: the object is not told its start	own/effects/fog_and_lens_setters.cpp	self->start = optics::fog(self).start = value;	optics::fog(self).start = value;
+fog: our own end is not told	own/effects/fog_and_lens_setters.cpp	self->end = optics::fog(self).end = value;	self->end = value;
+fog: the object is not told its end	own/effects/fog_and_lens_setters.cpp	self->end = optics::fog(self).end = value;	optics::fog(self).end = value;
+fog: our own height is not told	own/effects/fog_and_lens_setters.cpp	self->height = optics::fog(self).height = value;	self->height = value;
+fog: the object is not told its height	own/effects/fog_and_lens_setters.cpp	self->height = optics::fog(self).height = value;	optics::fog(self).height = value;
+fog: our own verticalDensity is not told	own/effects/fog_and_lens_setters.cpp	self->verticalDensity = optics::fog(self).verticalDensity = value;	self->verticalDensity = value;
+fog: the object is not told its verticalDensity	own/effects/fog_and_lens_setters.cpp	self->verticalDensity = optics::fog(self).verticalDensity = value;	optics::fog(self).verticalDensity = value;
+fog: our own bottom is not told	own/effects/fog_and_lens_setters.cpp	self->bottom = optics::fog(self).bottom = value;	self->bottom = value;
+fog: the object is not told its bottom	own/effects/fog_and_lens_setters.cpp	self->bottom = optics::fog(self).bottom = value;	optics::fog(self).bottom = value;
+fog: our own top is not told	own/effects/fog_and_lens_setters.cpp	self->top = optics::fog(self).top = value;	self->top = value;
+fog: the object is not told its top	own/effects/fog_and_lens_setters.cpp	self->top = optics::fog(self).top = value;	optics::fog(self).top = value;
+lens: two values change places	own/effects/fog_and_lens_setters.cpp	self->lens[2] = c;	self->lens[2] = d;
+lens: the switch is lost	own/effects/fog_and_lens_setters.cpp	self->lensIsOn = isOn;	
+flare: a full word decides	own/effects/fog_and_lens_setters.cpp	void setLensFlare(LensFlare* self, u8 isOn) {	void setLensFlare(LensFlare* self, u32 isOn) {
+flare: the glare stays when it is switched off	own/effects/fog_and_lens_setters.cpp	self->strength = kFaded;	
+flare: off is told every time	own/effects/fog_and_lens_setters.cpp	if (isOn) return;	
+flare: the last value	own/effects/fog_and_lens_setters.cpp	{0, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f}	{0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f}
+clouds: a sky without clouds	own/effects/fog_and_lens_setters.cpp	if (self->clouds) call	call
+clouds: no time goes by	own/effects/fog_and_lens_setters.cpp	{camera, seconds}	{camera, 0.0f}
+decals: the class table stays	own/effects/fog_and_lens_setters.cpp	self->table = var::rdata::decalListVtable;	
+decals: the count is read once	own/effects/fog_and_lens_setters.cpp	for (u32 i = 0; i < decals.count; ++i)	for (u32 i = 0, count = decals.count; i < count; ++i)
+decals: the list is read once	own/effects/fog_and_lens_setters.cpp	const auto decal = [&](u32 i) -> Ref<Decal>& { return decals.first.get()[i]; };	Ref<Decal>* const first = decals.first.get(); const auto decal = [&](u32 i) -> Ref<Decal>& { return first[i]; };
+decals: another order	own/effects/fog_and_lens_setters.cpp	letGo(decal(i)->unknown10);	letGo(decal(i)->link);
+decals: not taken out of the chain	own/effects/fog_and_lens_setters.cpp	call(fn::other::BSP_RefChain_UnlinkAndRelease, decal(i)->chain, {decal(i)->link});	
+decals: deleted while somebody holds it	own/effects/fog_and_lens_setters.cpp	{&object->users}) == 0) callVirtual(object, 0);	{&object->users}), true) callVirtual(object, 0);
+decals: the place is not cleared	own/effects/fog_and_lens_setters.cpp	place.address = 0;	
+decals: emptied only once	own/effects/fog_and_lens_setters.cpp	    call(fn::other::BSP_NativeDwordVector_Resize_0073fc70, &decals, {0});    // once by the list	    // once by the list
+decals: the memory stays	own/effects/fog_and_lens_setters.cpp	call(fn::crt::free, 0, {decals.first});	

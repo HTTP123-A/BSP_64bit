@@ -1,6 +1,7 @@
 // reports.cpp - how a side comes to know a unit: observers add to the certainty of a sighting, the table of the side collects the reports, who is not seen again leaves it.
 #include "../shared/owners.h"
 #include "sight_types.h"
+#include "detection.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace ships { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
@@ -136,25 +137,51 @@ constexpr int kSensorKinds = 7, kRanges = 7, kNightKind = 4;                 // 
 struct SensorRow { Sensors ranges[kRanges + 1]; };
 struct SensorClass { union { FIELD(0x8, SensorRow, rows); }; };
 struct Weather { union { FIELD(0x74, float, sight); FIELD(0x78, float, nightSight); }; };
-bool seesPoint(Ship* unit, const Vec3* point, u32 categories) {              // categories: one bit each
-    constexpr Modifier kSightModifier{12};
-    const auto* const sensors = reinterpret_cast<const Ref<SensorClass>*>(reinterpret_cast<const u8*>(unit->shipClass.get()) + 0xB4)->get();
-    if (!sensors) return false;
+// The exe's rule: any entry of the observer's whole table (every kind of observer, every kind of target) that reaches so far and looks there.
+bool anyEntryReaches(const SensorClass* sensors, Unit* unit, float x, float z, float scaled, u32 senses) {          // senses: one bit each, realism::RawType
     const auto* const weather = static_cast<const Weather*>(owners::game<Ref<Game>>().get()->weather.get());
-    const float sight = weather->sight * modifier(kSightModifier, unit);
-    const float x = point->x - unit->place().x, z = point->z - unit->place().z;
-    const float distance = (x * x + z * z) / (sight * sight);
     for (int kind = 0; kind < kSensorKinds; ++kind) {
         const float factor = kind == kNightKind ? weather->nightSight * weather->nightSight : 1.0f;
         for (int range = 0; range < kRanges; ++range) {
             const Sensors& list = (&sensors->rows)[kind].ranges[range];
             for (const Sensor* s = list.first.get(); s != list.first.get() + list.count; ++s) {
-                if (distance / factor > s->range || !(categories >> (s->category & 31) & 1)) continue;
+                if (scaled / factor > s->range || !(senses >> (s->category & 31) & 1)) continue;
                 if (!s->hasAngle || std::fabs(turnBetween(std::atan2(x, z), vcall<float, exe::slot::unit::heading>(unit))) <= s->angle) return true;
             }
         }
     }
     return false;
+}
+const SensorClass* sensorsOf(const Unit* unit) { return reinterpret_cast<const Ref<SensorClass>*>(reinterpret_cast<const u8*>(static_cast<const Ship*>(unit)->shipClass.get()) + 0xB4)->get(); }
+float sightOf(const Unit* unit) {                                            // the game's factor on every distance of this observer
+    constexpr Modifier kSightModifier{12};
+    return static_cast<const Weather*>(owners::game<Ref<Game>>().get()->weather.get())->sight * modifier(kSightModifier, unit);
+}
+// Does this unit itself see that one? The HUD asks for every mark (InGameHudMarkers), every target it offers or picks (HudUnitPickScreen) and the
+// automatic target of a plane (AutoTargetFilter); a unit of the enemy's that only others hold is neither marked nor offered.
+// Ours: with a rule of detection.h on, the row "sensor" answers, as for the recon table of the side: the entries for this kind of target, at night, by
+// radar size, under a star shell, by the held sonar. The exe's own rule takes the day range against ANY kind of target.
+bool seesUnit(Unit* unit, Unit* target, u32 senses) {
+    if (const int held = detection::hasRules() ? detection::holds(unit, target, senses) : -1; held >= 0) return held != 0;   // ours
+    const SensorClass* const sensors = sensorsOf(unit);
+    if (!sensors) return false;
+    constexpr u32 kSignature = 184;   // hex 0xB8
+    const float size = target->is(Kind::WithHealth) ? *reinterpret_cast<const float*>(reinterpret_cast<const u8*>(static_cast<Ship*>(target)->shipClass.get()) + kSignature) : 1.0f;
+    const float sight = sightOf(unit);
+    const Vec3 at = target->place();
+    const float x = at.x - unit->place().x, z = at.z - unit->place().z;
+    return anyEntryReaches(sensors, unit, x, z, (x * x + z * z) / (sight * sight * size), senses);
+}
+// The same for a place. Its one caller is the call-out of a target's sections (640D70), which gives the address of the place in the target's own matrix.
+bool seesPoint(Ship* unit, const Vec3* point, u32 senses) {
+    constexpr u32 kPlace = 252;   // hex 0xFC
+    if (detection::hasRules())                                                 // ours: the unit that stands there, by the same rule as seesUnit
+        if (const int held = detection::holds(unit, reinterpret_cast<const u8*>(point) - kPlace, senses); held >= 0) return held != 0;
+    const SensorClass* const sensors = sensorsOf(unit);
+    if (!sensors) return false;
+    const float sight = sightOf(unit);
+    const float x = point->x - unit->place().x, z = point->z - unit->place().z;
+    return anyEntryReaches(sensors, unit, x, z, (x * x + z * z) / (sight * sight), senses);
 }
 s32 categoryOfSquadron(const u8* sensedPart) {                               // that of its leader
     constexpr s32 kNoCategory = 6;
@@ -197,11 +224,13 @@ x32::Rep rows[] = {
     {0x8069A0, "ship_reports", "tellBestLevels", GAME_MEMBER(tellBestLevels)},
     {0x806A60, "ship_reports", "tellLevels", GAME_MEMBER(tellLevels)},
     {0x807A50, "ship_reports", "lookNow", GAME_MEMBER(lookNow)},
+    {0x804350, "ship_reports", "seesUnit", GAME_REGISTERS(seesUnit)},
     {0x804620, "ship_reports", "seesPoint", GAME_REGISTERS(seesPoint)},
     {0x7ECFE0, "ship_reports", "categoryOfSquadron", GAME_MEMBER(categoryOfSquadron)},
     {0x85BCE0, "ship_reports", "categoryNamed", GAME_MEMBER(categoryNamed)},
     {0x968470, "ship_reports", "fits", GAME_MEMBER(fits)},
 };
+extern "C" const x32::Fn k3a_00804350 = GAME_REGISTERS(seesUnit); extern "C" void k3_00804350(x32::Cpu& c) { k3a_00804350(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00804620 = GAME_REGISTERS(seesPoint); extern "C" void k3_00804620(x32::Cpu& c) { k3a_00804620(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00805C60 = GAME_MEMBER(setLevel); extern "C" void k3_00805C60(x32::Cpu& c) { k3a_00805C60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00805CF0 = GAME_MEMBER(forceLevel); extern "C" void k3_00805CF0(x32::Cpu& c) { k3a_00805CF0(c); }   // K3 direct target

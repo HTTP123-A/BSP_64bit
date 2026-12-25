@@ -9,6 +9,7 @@
 #include <atomic>
 #include <cmath>
 #include <cstdint>
+#include "../shared/exe_fields.h"
 #include <cstring>
 #include <map>
 #include <mutex>
@@ -63,6 +64,7 @@ struct Model {
     double mountShare = 0.15, mountLow = 6.0, mountHigh = 100.0, mountShield = 10.0, mountMediumFrom = 250.0;
     int fireCap = 3;                                                             // fires burning at once on one ship (seconds of fire / one fire)
     double aiMargin = 1.15;                                                      // the AI leaves its historical kind only for 15 % more
+    double waterShare = 0.5;                                                     // of a hit's water after the pumps (as the game's own estimate, torpedoHitsToSink)
     double aiMarginHeavy = 1.5;                                                  // battleships and carriers: AP by doctrine unless 50 % worse
     // slice 5: a torpedo's contact hit x (warhead kg / 300)^power, within [warheadLow, warheadHigh]: the shock of an underwater burst on the hull
     // goes as the square root of the charge (keel shock factor sqrt(W) / R); 300 kg = the reference torpedo the game's damage was tuned on
@@ -312,7 +314,12 @@ inline double fireToAdd(double left, double one, int cap) {
 
 // ---- slice 4: what a kind of shell is worth against a ship (the AI's choice): the mean factor over the faces a shell meets at that fall,
 // the compartments behind them, the angle to the side and the two rolls (a fixed grid: the same answer every time; damage_sim.py expected_factor)
-inline double expectedFactor(const Shell& sh, const Scheme& s, double beam, double length, double vRatio, double fall, const Model& m = model()) {
+// Slice 6 adds the water and the fire of these hits and keeps the angles apart: a battleship end on turns away what goes through her side.
+constexpr int kAngles = 3;                                                           // target broadside (0-30 degrees off its side), slanting, end on (60-90)
+struct HitShare { double factor = 1.0, leak = 1.0, fire = 1.0; };                    // means over the grid: x the damage, x the water, x the chance of a fire
+struct Expected { HitShare by[kAngles]; };
+inline int angleBin(double sideAngle) { return std::max(0, std::min(kAngles - 1, static_cast<int>(sideAngle / (kPi / 6.0)))); }   // radians off the side, 0 .. pi/2
+inline Expected expectedHits(const Shell& sh, const Scheme& s, double beam, double length, double vRatio, double fall, const Model& m = model()) {
     const double free = std::max(2.5, std::min(10.0, 0.05 * length));
     const double beltBand = 2.0 + std::max(2.0, std::min(4.0, 0.5 * free)), height = free + 2.0 + 0.5 * free;
     const double sideArea = length * height * std::cos(fall), topArea = length * beam * 0.8 * std::sin(fall);
@@ -335,7 +342,9 @@ inline double expectedFactor(const Shell& sh, const Scheme& s, double beam, doub
     add(kTurret, side * high * tw);
     add(kConning, side * high * cw);
     add(kSuperstructure, side * high * (1.0 - tw - cw));
-    double total = 0, weight = 0;
+    Expected out;
+    double weight = 0;
+    for (HitShare& h : out.by) h = {0.0, 0.0, 0.0};
     for (int i = 0; i < n; ++i) {
         const Face f = faces[i].face;
         struct C { Comp c; double w; };
@@ -349,13 +358,34 @@ inline double expectedFactor(const Shell& sh, const Scheme& s, double beam, doub
                 for (int r1 = 0; r1 < 3; ++r1)
                     for (int r2 = 0; r2 < 3; ++r2) {
                         const double sideAngle = (7.5 + 15.0 * a) * kPi / 180.0, u1 = (1 + 2 * r1) / 6.0, u2 = (1 + 2 * r2) / 6.0;
-                        const double w = faces[i].w * c.w / 54.0;
-                        total += w * resolve(sh, plateOf(s, f), f, c.c, vRatio, fall, sideAngle, beam, s.deck, u1, u2, m).factor;
-                        weight += w;
+                        const double w = faces[i].w * c.w / 18.0;                      // 2 angles x 3 x 3 rolls in each bin
+                        const Result r = resolve(sh, plateOf(s, f), f, c.c, vRatio, fall, sideAngle, beam, s.deck, u1, u2, m);
+                        const Effects e = effectsOf(r.outcome, f, c.c, m);
+                        HitShare& h = out.by[a / 2];
+                        h.factor += w * r.factor, h.leak += w * e.leak, h.fire += w * e.fire;
+                        weight += w / kAngles;
                     }
         }
     }
-    return weight > 0 ? total / weight : 1.0;
+    if (!(weight > 0)) return Expected{};
+    for (HitShare& h : out.by) h.factor /= weight, h.leak /= weight, h.fire /= weight;
+    return out;
+}
+inline double expectedFactor(const Shell& sh, const Scheme& s, double beam, double length, double vRatio, double fall, const Model& m = model()) {
+    const Expected e = expectedHits(sh, s, beam, length, vRatio, fall, m);
+    return (e.by[0].factor + e.by[1].factor + e.by[2].factor) / kAngles;
+}
+// Slice 6 (25.12): the worth in HULL POINTS, what the hit takes from the ship as ships/hits.cpp counts it. The factor alone is not the worth: a 20.3 cm HE
+// shell of 105 on 90 of armour does 15 x the factor, the armour-piercing one of 220 does 130 x (Takao fired HE at Baltimore: 9.5 a hit against 214).
+struct Punch { double low = 0, high = 0, water = 0, fire = 0, fireChance = 0; };     // of the bullet class: DamageMin / Max, seconds of water, of fire, chance 0 .. 1
+struct Rates { double water = 100.0, fire = 40.0; };                                 // hull points a second (ShipGlobals WaterTickDamage, FireTickDamage)
+// armour: the class's; burning: seconds of fire the ship already has (a ship with all the fires it can have gains nothing from HE's)
+inline double hullPoints(const HitShare& h, const Punch& p, double armour, double burning, const Rates& rates, int cap, const Model& m = model()) {
+    const double high = std::max(p.low, p.high), width = high - p.low;
+    const double share = armour <= p.low ? 1.0 : armour >= high ? 0.0 : (high - armour) / width;               // of the hits that get past the armour
+    const double through = armour <= p.low ? 0.5 * (p.low + high) - armour : share * 0.5 * (high - armour);
+    return std::max(0.0, through) * h.factor + share * std::min(1.0, p.fireChance * h.fire) * fireToAdd(burning, p.fire, cap) * rates.fire +
+           p.water * h.leak * rates.water * m.waterShare;
 }
 // the kind to fire: the historical one (shell_kinds aiChoice) unless another the gun has is worth more than margin x it (no flip-flop)
 inline int bestKind(const double (&worth)[5], int historical, double margin) {
@@ -470,10 +500,11 @@ inline ShellKind kindNamed(const char* name) {
 // VehicleClass[placeOf[n]] and writes that row number at class + 70h (964F5C: mov [esi+70h], edx), then puts the class in the registry
 // list at the same place (965138: mov [edi], esi; registry = 437F50, +4 the list, +8 its length). BSP_VehicleClass_GetRegistryId (95B9C0)
 // reads the same +70h. So the id of the armour rows (VehicleClass[id]) is class + 70h; hits.cpp also checks registry[id] == the class.
-constexpr uint32_t kClassIdOffset = 0x70;
+constexpr uint32_t kClassIdOffset = offsetof(exe_fields::VehicleClass, number);
 inline int32_t classIdIn(const void* shipClass) { int32_t id; std::memcpy(&id, static_cast<const uint8_t*>(shipClass) + kClassIdOffset, 4); return id; }
+constexpr int32_t kMostClasses = 2048;                                      // no list is longer: a larger number is not a row
 inline bool registryHolds(const uint32_t* slots, int32_t count, int32_t id, uint32_t classAddress) {
-    return slots && id > 0 && id < count && id < 0x800 && slots[id] == classAddress;
+    return slots && id > 0 && id < count && id < kMostClasses && slots[id] == classAddress;
 }
 struct ClassIds { std::mutex lock; std::unordered_map<uint32_t, int32_t> byClass; };   // class address -> id (0 = not a row: the rule)
 inline ClassIds& classIds() { static ClassIds r; return r; }
@@ -508,10 +539,12 @@ inline int32_t torpedoBulletOf(uint32_t classAddress) {
     return it != torpedoIds().byClass.end() ? it->second : 0;
 }
 inline bool plausible(const Shell& s) { return s.kind != kNoShell && s.calibre >= 10 && s.calibre <= 600 && s.mass > 0 && s.v0 >= 150 && s.v0 <= 1600; }
+inline void forgetHits();
 inline bool remember(const void* shellClass, const Shell& s) {
     if (!plausible(s)) return false;
     Known k{s, {}};
     k.table.build(s.mass, s.calibre, s.v0);
+    forgetHits();                                                                    // the object may stand where another class stood
     std::lock_guard g(registry().lock);
     registry().byClass[shellClass] = k;
     return true;
@@ -524,25 +557,60 @@ inline bool known(const void* shellClass, Known* out) {
     return true;
 }
 
-// ---- slice 4: the AI's worth of a shell class against a ship class at a distance (machine metres), remembered per (shell, ship class, km of
-// history): the scheme of the class (its row once a hit has named it, else the rule), the flight of the shell, expectedFactor. 0 = not known
-inline double worthAgainst(const void* shellClass, uint32_t shipClass, ShipType type, double tonnes, double beam, double length, double machineMetres) {
-    Known shell;
-    if (!known(shellClass, &shell) || !(beam > 0.5) || !(length > 2.0)) return 0.0;
+// ---- slice 4 / 6: what the hits of a shell class do to a ship class at a distance (machine metres), remembered per (shell, ship class, its row, km of
+// history): the scheme of the class, the flight of the shell, expectedHits. False = not known. The row is part of the key: a ship judged before its class
+// had a name (weapons/shell_fire.h names it now, hits.cpp named it at the first hit) kept the thin plates of the rule for the whole session.
+struct HitCache { std::mutex lock; std::map<std::tuple<const void*, uint32_t, int32_t, int32_t>, Expected> known; };
+inline HitCache& hitCache() { static HitCache c; return c; }
+inline void forgetHits() { std::lock_guard g(hitCache().lock); hitCache().known.clear(); }
+inline void forgetClass(const void* shellClass) {                                          // a new class at this address: nothing of the old one holds
+    { std::lock_guard g(registry().lock); registry().byClass.erase(shellClass); }
+    forgetHits();
+    std::lock_guard g(torpedoIds().lock);
+    torpedoIds().byClass.erase(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(shellClass)));
+}
+inline bool hitsAgainst(const void* shellClass, uint32_t shipClass, ShipType type, double tonnes, double beam, double length, double machineMetres, Expected* out) {
+    if (!(beam > 0.5) || !(length > 2.0)) return false;
     const double metres = machineMetres * settings().historyPerEngineMetre;
     const int32_t km = static_cast<int32_t>(std::lround(metres / 1000.0));
-    const std::tuple<const void*, uint32_t, int32_t> key{shellClass, shipClass, std::min(255, std::max(0, km))};
-    static std::mutex lock;
-    static std::map<std::tuple<const void*, uint32_t, int32_t>, double> cache;
+    int32_t row = -1;                                                                // no name yet
+    if (!knownShipClass(shipClass, &row)) row = -1;
+    const std::tuple<const void*, uint32_t, int32_t, int32_t> key{shellClass, shipClass, row, std::min(255, std::max(0, km))};
+    HitCache& cache = hitCache();
     {
-        std::lock_guard g(lock);
-        if (const auto it = cache.find(key); it != cache.end()) return it->second;
+        std::lock_guard g(cache.lock);
+        if (const auto it = cache.known.find(key); it != cache.known.end()) { *out = it->second; return true; }
     }
+    Known shell;
+    if (!known(shellClass, &shell)) return false;
     const Scheme s = schemeOf(shipClass, type, tonnes, settings().classRows);
     const Flight f = shell.table.at(std::max(500.0, km * 1000.0));
-    const double worth = expectedFactor(shell.shell, s, beam, length, f.vRatio, std::max(0.0, f.fall));
-    std::lock_guard g(lock);
-    cache[key] = worth;
-    return worth;
+    *out = expectedHits(shell.shell, s, beam, length, f.vRatio, std::max(0.0, f.fall));
+    if (!settings().effects) for (HitShare& h : out->by) h.leak = h.fire = 1.0;
+    std::lock_guard g(cache.lock);
+    cache.known[key] = *out;
+    return true;
+}
+// ---- slice 6: the seconds of fire of a ship, as its last hit left them (hits.cpp cappedFire tells; they burn down with the clock)
+struct Fires { std::mutex lock; std::unordered_map<uint32_t, std::pair<float, float>> byShip; };   // when, how many seconds
+inline Fires& fires() { static Fires f; return f; }
+inline void noteFire(uint32_t ship, float now, float seconds) { std::lock_guard g(fires().lock); fires().byShip[ship] = {now, seconds}; }
+inline double burningOf(uint32_t ship, float now) {
+    std::lock_guard g(fires().lock);
+    const auto it = fires().byShip.find(ship);
+    if (it == fires().byShip.end() || now < it->second.first) return 0.0;            // an earlier clock: a new mission
+    return std::max(0.0f, it->second.second - (now - it->second.first));
+}
+inline void forgetWorths() {                                                               // a mission's end: its classes and ships may go, others come to their addresses
+    forgetHits();
+    { std::lock_guard g(classIds().lock); classIds().byClass.clear(); }
+    std::lock_guard g(fires().lock);
+    fires().byShip.clear();
+}
+// the classes of a mission end with it, and the next ones get their places: a class without a row of its own would inherit the old one's
+inline void forgetClasses() {
+    { std::lock_guard g(registry().lock); registry().byClass.clear(); }
+    { std::lock_guard g(torpedoIds().lock); torpedoIds().byClass.clear(); }
+    forgetWorths();
 }
 }  // namespace damage_model

@@ -11,7 +11,7 @@
 #include <share.h>
 namespace x32 {
 void boot_report(const char*);
-static std::string g_want; static double g_play = 60; static int g_end = 1; static u32 g_dump = 0; static bool g_fixed; static float g_speed = 1; static bool g_resume;
+static std::string g_want; static double g_play = 60; static int g_end = 1; static u32 g_dump = 0; static bool g_fixed; static float g_speed = 1; static bool g_resume; static u32 g_load_delay;   // load_delay=S: PLANT only (runner test): the end of the first mission load is held S s
 static bool ok(u32 p) { return p >= 0x10000 && p < 0xE0000000; }
 static std::string str(u32 s) { const s32 n = (s32)m32(s); const u32 p = m32(s + 4); return n > 0 && n < 400 && ok(p) ? std::string(gp<char>(p), strnlen(gp<char>(p), n)) : std::string(); }
 static u32 tree() { const u32 m = m32(0xE198AC); return ok(m) && ok(m32(m + 0x58)) && ok(m32(m + 0x5C)) && m32(m32(m + 0x5C) + 0x1C) > m32(m32(m + 0x5C) + 0x18) ? m32(m + 0x5C) : 0; }
@@ -43,7 +43,8 @@ static void world(u32 step) {
 }
 static std::string next_() { const size_t k = g_want.find_first_not_of(", "); if (k == g_want.npos) return ""; size_t e = g_want.find_first_of(", ", k); if (e == g_want.npos) e = g_want.size(); const std::string r = g_want.substr(k, e - k); g_want.erase(0, e); return r; }
 static bool g_enter; static u32 presses;
-static void key_(Cpu& c) { if (g_enter && m32(c.esp + 4) == 0x4A) { g_enter = false; c.eax = 1; c.esp += 8; return; } core_fn(0x535EE0)(c); }   // input action 4Ah (confirm) released this frame: bool, ret 4
+static Fn g_key_body, g_frame_body;                                      // what runs at 0x535EE0 and 0x737A50 without the driver (driver_install)
+static void key_(Cpu& c) { if (g_enter && m32(c.esp + 4) == 0x4A) { g_enter = false; c.eax = 1; c.esp += 8; return; } g_key_body(c); }   // input action 4Ah (confirm) released this frame: bool, ret 4
 // fixed=1, so that two runs can be compared: all clocks of the guest show 50 ms more per frame, and both number streams of every thread start again from the game's own seed (0xBD2E00)
 static void same_start(Cpu& c, bool play) {
     g_vtime = 36000000000000ull; const u32 n = m32(0x1090AEC); for (u32 k = 0; k < 2 * n && k < 8; ++k) gcall(c, 0xBD2E00, {}, 0x1090AF0 + k * 0x9C8); gcall(c, 0xBD2E00, {}, 0xE14748);
@@ -59,6 +60,7 @@ static void before_bow(Cpu& c, u32 u, u32 ship) {
     glog("MISSION player at %.0f %.0f ahead %.2f %.2f, the ship from %.0f %.0f to %.0f %.0f", m[12], m[14], x, z, gp<float>(ship + 0xFC)[0], gp<float>(ship + 0xFC)[2], q[0], q[2]);
     c.esp -= 128; gcall(c, m32(m32(ship) + 0x118), {v}, ship); gcall(c, m32(m32(ship) + 0x11C), {*(const u32*)&h}, ship); c.esp = esp;
 }
+bool formation_tick(Cpu& c, float t);   // formation_test.cpp (test.ini formation=): true while the formation screen test runs
 static bool act(Cpu& c, float t) {
     static const char* what = getenv("G64_ACT"); if (!what) return false;
     static int step; static float since = -1; static u32 ship; const u32 u = m32(0xE188D8), g = m32(0xE188A8); if (step == 2) return true;
@@ -82,15 +84,17 @@ static void tick(Cpu& c) {   // one mission after the other: start, "any key", p
     const u32 g = m32(0xE188A8); const s32 st = ok(g) ? (s32)m32(g + 0x5D4) : -1; const float t = clock_(); const u32 now = GetTickCount();
     if (st != last) { glog("MISSION game state %d -> %d  (clock %.3f)", last, st, t); last = st; n = 0; keys = 0;
         if (st == 0x0D && g_fixed) same_start(c, true);
+        if (st == 0x0D && g_load_delay) { const u32 d = g_load_delay; g_load_delay = 0; glog("PLANT load_delay: the end of the load held %u s (a slow load for the runner test)", d); Sleep(d * 1000); }
         if (st == 0x0D) { t0 = shown = clock_(); w0 = wshown = now; frames = fshown = still = 0; simulated = over = false; step0 = ~0u; glog("MISSION loaded: id %s", str(g + 0x2198).c_str()); }
         if (ended && (st == 4 || st == 5)) glog("MISSION back at the menu"); }
     ++n;
     if ((st == 4 || st == 5) && n >= (count ? 120u : 30u) && tree()) {
         static bool done; static std::string want = "?"; if (want == "?") { want = next_(); done = want.empty(); }
-        if (!done) { if (want.empty()) { done = true; glog("MISSION all missions done, %u frames of the menu after the last one: end of the test", n); if (g_end == 2) { glog("MISSION real exit: the flag of both quit questions (0x57D3B0, 0x4BBC50)"); m8(0xE1AE75) = 1; return; } boot_report("end of the test"); quit_all(0, "end of the test"); } n = 0; ++count; ended = false; if (g_fixed) same_start(c, false); start(c, want); want = next_(); } }
+        if (!done) { if (want.empty()) { done = true; glog("MISSION all missions done, %u frames of the menu after the last one: end of the test", n); if (g_end == 3) { glog("MISSION end=3: the menu is the player's now, the input script ends the game"); return; } if (g_end == 2) { glog("MISSION real exit: the flag of both quit questions (0x57D3B0, 0x4BBC50)"); m8(0xE1AE75) = 1; return; } boot_report("end of the test"); quit_all(0, "end of the test"); } n = 0; ++count; ended = false; if (g_fixed) same_start(c, false); start(c, want); want = next_(); } }
     if (st == 0x0C && n >= 20 && keys < 3 && (n - 20) % 180 == 0) { ++keys; glog("MISSION any key (0x4DA6C0), try %d", keys); gcall(c, 0x4DA6C0, {}, g); }
     if (st != 0x0D) return;
     ++frames;
+    if (formation_tick(c, t)) return;
     if (t != seen) { seen = t; still = 0; } else if (++still == 30) { still = 0; g_enter = true; if (++presses < 40) glog("MISSION the game waits at %.2f: Enter", t); }   // a tutorial text holds the game until the player presses Enter
     if (!simulated && t > t0) { simulated = true; glog("MISSION first simulated frame: clock %.4f -> %.4f, frame %u", t0, t, frames); }
     if (g_dump) { const u32 s = m32(0xF876B0); if (step0 == ~0u || s < step0) step0 = s; static u32 d = ~0u; const u32 k = (s - step0) / g_dump; if (s != step0 && k != d) { d = k; world(s); } }
@@ -116,12 +120,20 @@ static void dt_stats(float raw) {   // real frame time in battle (state 0Dh): ev
 }
 static void dt_(Cpu& c) { const u32 p = m32(c.esp + 4), g = m32(0xE188A8); const bool battle = ok(g) && m32(g + 0x5D4) == 0x0D; if (battle && ok(p)) dt_stats(*gp<float>(p)); if (g_fixed && ok(p) && battle) *gp<float>(p) = 1.0f; g_dt_body(c); if (g_speed != 1 && battle) *gp<float>(g + 0x21F0) *= g_speed; }   // speed=2: the result times 2, as the game's own key times 10 / 30 does
 static void dt_install() { if (g_after_prev) g_after_prev(); g_dt_body = wrap_fn(0x4C6E30, dt_); glog("autostart: frame time wrapped at 004C6E30 (speed %.2f, fixed %d): %s", g_speed, (int)g_fixed, g_dt_body ? "ok" : "FAILED, no function there"); }
-static void frame(Cpu& c) { core_fn(0x737A50)(c); const Cpu k = c; c.esp -= 256; tick(c); const u16 cw = c.cw; c = k; c.cw = cw; }
+static void frame(Cpu& c) { g_frame_body(c); const Cpu k = c; c.esp -= 256; tick(c); const u16 cw = c.cw; c = k; c.cw = cw; }
+// 24/12: both go round what runs after the rows (as dt_install). Before, set_fn took the two addresses, the C++ rows were refused and every flight of the driver ran the translation there
+static void (*g_driver_prev)();
+static void driver_install() {
+    if (g_driver_prev) g_driver_prev();
+    g_frame_body = wrap_fn(0x737A50, frame); g_key_body = wrap_fn(0x535EE0, key_);
+    if (!g_frame_body || !g_key_body) gstop(nullptr, "autostart: no function at %s", g_frame_body ? "00535EE0" : "00737A50");
+}
+void load_delay_setup(const std::string& v) { if (!v.empty()) g_load_delay = (u32)atoi(v.c_str()); }
 void autostart(const std::string& mission, const std::string& play, const std::string& end, const std::string& dump, const std::string& fixed, const std::string& speed, const std::string& resume) {
     if (!speed.empty()) g_speed = (float)atof(speed.c_str()); g_fixed = fixed == "1";
     if (g_fixed || !speed.empty()) { void (**slot)() = after_replace_slot(); g_after_prev = *slot; *slot = dt_install; }   // also in menu-driven flights (mission NONE: Duel, Siege): the battle clock runs N times faster; speed=1 only logs FRAMES
     if (mission.empty()) return;   // class 45: without mission= (the owner's own game) nothing of the test driver is installed; before 15/12 it left every mission after play= (60 s) of game time
     g_want = mission; if (!play.empty()) g_play = atof(play.c_str()); if (!end.empty()) g_end = atoi(end.c_str()); if (!dump.empty()) g_dump = (u32)atoi(dump.c_str());
-    set_fn(0x737A50, frame, "autostart"); set_fn(0x535EE0, key_, "autostart: Enter"); g_resume = resume == "1"; 
+    void (**slot)() = after_replace_slot(); g_driver_prev = *slot; *slot = driver_install; g_resume = resume == "1"; 
 }
 }

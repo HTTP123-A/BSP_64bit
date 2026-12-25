@@ -13,10 +13,11 @@
 //   Takes effect after a restart of the game (the keys are read once at start). Cost on the 3080: < 0.1 ms with a few damaged ships near (estimate).
 #pragma once
 #include <cstdint>
+#include "../shared/exe_fields.h"
 #include "../../../renderer/src/host_dx11/hull_decal_packet.h"
 
 namespace hull_decals {
-constexpr uint32_t kFireSecondsAt = 0xA20 + 0x38;    // unit + this: Ship::repair (+A20h) . Repair::fire (+38h), seconds of fire left (ships/hits.cpp asserts it)
+constexpr uint32_t kRepairAt = offsetof(exe_fields::Ship, repair);    // unit + this: the ship's Repair; its fire is asked of the game (fn_939F70, as fx/fire_fx.cpp), never read here (ships/hits.cpp asserts the place)
 const hulldecal::Settings& settings();
 // a hit on a surface ship: unit = its address; place = world point (m); way = the shot's velocity (world; any length); kind = hulldecal::Kind;
 // calibreMm 0 = unknown (then sized from damage); fire = the hit started a fire; beam = the class's beam (m)

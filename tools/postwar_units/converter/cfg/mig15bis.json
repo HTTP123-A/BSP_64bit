@@ -1,0 +1,175 @@
+{
+ "unit": "mig15bis",
+ "template": "planes/us/F86F2.MMOD",
+ "out": "models/planes/japan/mig15bis.mmod",
+ "fus_w": 0.72,
+ "tail_z": -3.0,
+ "items": {
+  "AileronL": [
+   "ctrl:aileron_l"
+  ],
+  "AileronR": [
+   "ctrl:aileron_r"
+  ],
+  "ElevatorL": [
+   "ctrl:elevator:L"
+  ],
+  "ElevatorR": [
+   "ctrl:elevator:R"
+  ],
+  "Rudder": [
+   "ctrl:rudder"
+  ],
+  "FlapL": [
+   "anim:Flap_L"
+  ],
+  "FlapR": [
+   "anim:Flap_R"
+  ],
+  "FrontGear": [
+   "anim:gear_nose",
+   "gearproc:nose"
+  ],
+  "FrontGearDoor": [
+   "drop"
+  ],
+  "Fuselage:Fuselage": [
+   "glass"
+  ],
+  "Fuselage:CockpitIn": [
+   "keep_shift"
+  ],
+  "Fuselage:CockpitOut": [
+   "crew"
+  ],
+  "GearDoorL": [
+   "drop"
+  ],
+  "GearDoorR": [
+   "drop"
+  ],
+  "GearL": [
+   "anim:gear_l",
+   "gearproc:main"
+  ],
+  "GearR": [
+   "anim:gear_r",
+   "gearproc:main"
+  ],
+  "Tail": [
+   "body:fus",
+   "body:tail"
+  ],
+  "WingL": [
+   "body:wing_l"
+  ],
+  "WingR": [
+   "body:wing_r"
+  ]
+ },
+ "gear_proc": {
+  "_note": "the GLB's gear nodes also hold the drop tanks, flap panels, nose ring, guns and aerial, and the wheels are split over three nodes: nodes back into 'body', gear cut out; procedural gear, main 660x160, nose 480x200",
+  "merge": [
+   "gear_l",
+   "gear_r",
+   "gear_nose"
+  ],
+  "cut": [
+   {
+    "box": [
+     1.6,
+     -1.8,
+     0.3,
+     2.4,
+     -0.56,
+     1.35
+    ],
+    "below": -0.75,
+    "mirror": true
+   },
+   {
+    "box": [
+     0,
+     -1.8,
+     3.3,
+     0.24,
+     -0.88,
+     4.25
+    ],
+    "below": 0,
+    "mirror": true,
+    "node": "gear_nose"
+   },
+   {
+    "box": [
+     0,
+     -1.8,
+     3.3,
+     0.3,
+     -1.0,
+     4.25
+    ],
+    "below": -1.16,
+    "mirror": true
+   }
+  ],
+  "main": {
+   "pivot": [
+    1.91,
+    -0.5,
+    0.8
+   ],
+   "axle": [
+    -1.4,
+    0.8
+   ],
+   "wheel": [
+    0.66,
+    0.145
+   ],
+   "leg": 0.04,
+   "fork": [
+    0.003,
+    0.007
+   ],
+   "stow": {
+    "roll": 90.9,
+    "yaw": 21.2,
+    "twist": -1.0,
+    "shift": [
+     -0.0,
+     0.0,
+     0.004
+    ]
+   }
+  },
+  "nose": {
+   "pivot": [
+    0,
+    -0.75,
+    3.85
+   ],
+   "axle": [
+    -1.49,
+    3.89
+   ],
+   "wheel": [
+    0.48,
+    0.2
+   ],
+   "leg": 0.045,
+   "stow": {
+    "roll": 90,
+    "shift": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "still": [
+  "FlapL",
+  "FlapR"
+ ]
+}

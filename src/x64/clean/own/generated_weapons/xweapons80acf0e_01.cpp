@@ -1,12 +1,14 @@
 // xweapons80acf0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xweapons80acf0e_calls.h"
+#include "own/weapons/missiles/missile_flight.h"
 #include "../auto/plain_support.h"
 
 namespace game::xweapons80acf0e {
 namespace {
 // 80ACF0
 void RocketProjectile_Destruct(RocketProjectile* self) {
+    ::weapons::missile::ended(addressOf(self));                            // ours: the list of missiles in flight forgets it
     exe::ObserverLink_DestroyBase(&self->field_468);
     exe::BombProjectile_Destruct(self);
 }

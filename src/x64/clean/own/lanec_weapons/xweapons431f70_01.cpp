@@ -2,6 +2,8 @@
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "../auto/checked_iterators.h"
 #include "xweapons431f70_calls.h"
+#include "own/shared/stock.h"
+#include "own/shared/working_precision.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xweapons431f70 {
@@ -201,7 +203,7 @@ void PlaneActuatorChannel_Step(PlaneActuatorChannel* self, float x1) {
     }
     self->moving = 1;
     const float x = self->target == 0 ? -1.0f : 1.0f;
-    self->value = self->rate * x * x1 + value;
+    self->value = float(WorkingPrecision()(double(self->rate * x) * x1)) + value;   // a step next to nothing is rounded twice, as the exe does it
     float value2 = self->value;
     if (0.0f > value2) {
         value2 = 0.0f;
@@ -894,6 +896,9 @@ extern "C" const x32::Fn k3a_00AE1670 = GAME_MEMBER(FoliageEntry_DebugDrawQuadtr
 extern "C" const x32::Fn k3a_00AE4040 = GAME_MEMBER(FoliageGroup_DebugDrawQuadtree); extern "C" void k3_00AE4040(x32::Cpu& c) { k3a_00AE4040(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B40BE0 = GAME_MEMBER(MaterialSamplerStates_Reserve); extern "C" void k3_00B40BE0(x32::Cpu& c) { k3a_00B40BE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B72730 = GAME_MEMBER(Mesh_GetWeightNames); extern "C" void k3_00B72730(x32::Cpu& c) { k3a_00B72730(c); }   // K3 direct target
+extern "C" const x32::Fn stock_007DE1E0 = GAME_MEMBER(PlaneActuatorChannel_Step);   // for the extension that owns the address (own/shared/stock.h)
+extern "C" const x32::Fn stock_00954210 = GAME_STDCALL(Unit_GunAimMessageAcceptsDevice);   // for the extension that owns the address (own/shared/stock.h)
+extern "C" const x32::Fn stock_00959C20 = GAME_MEMBER(Unit_ApplyGunAimMessage);   // for the extension that owns the address (own/shared/stock.h)
 const bool installed = install(rows);
 }  // namespace
 }

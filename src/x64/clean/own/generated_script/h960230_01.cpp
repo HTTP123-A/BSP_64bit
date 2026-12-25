@@ -1,11 +1,35 @@
 // by hand: fix_rest, 15.12.2026; the judge: weak
 #include "own/auto/checked_iterators.h"
+#include "own/scene/table_places.h"
 #include "own/camera_input/camera_owner/view.h"
 #include "h960230_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include "own/planes/loadout_number.h"
+#include "own/script/dead_unit.h"
 
 namespace game::h960230 {
 namespace {
+// memreview: has DeviceClass[number] of the scripts a Type that 443090 makes a device of? 0 = nothing at this place of a loadout, which is allowed
+bool isDevice(DeviceClass* number) {
+    if (!number) return true;
+    struct Value {                                                          // a value of the scripts
+        LuaObject object{};
+        ~Value() { exe::LuaObject_Destruct(&object); }
+    } globals, table, row, type;                                            // each call makes the object it is given
+    call(::game::exe::fn::lua::globals, x32::m32(::game::exe::var::theGame) + 0x1A0C, {&globals.object});
+    exe::LuaObject_GetByName(&globals.object, &table.object, ::game::exe::var::text::DeviceClass);
+    if (!exe::LuaObject_IsTable(&table.object)) return true;                // the classes of the devices are not read yet
+    exe::LuaObject_GetByIndex(&table.object, &row.object, number);
+    if (!exe::LuaObject_IsTable(&row.object)) return false;
+    exe::LuaObject_GetByName(&row.object, &type.object, ::game::exe::var::planes::nameType);
+    if (!exe::LuaObject_IsString(&type.object)) return false;
+    const String* name = exe::LuaObject_GetString(&type.object);
+    namespace t = ::game::exe::var::text;
+    for (const u32 one : {t::Rapid_Fixed_Slave_Gun, t::Rapid_Turning_Gun, t::Single_Turning_Gun, t::BombPlatform, t::MultiBombPlatform, t::Depth_Charge_Launcher, t::Catapult})
+        if (exe::stricmp(name, one) == 0) return true;
+    return false;
+}
+
 // 960230
 // to polish: 244 places without a name, block left with break, long
 void VehicleClass_ReadLuaFields(VehicleClass* self, LuaObject* luaObject) {
@@ -379,6 +403,11 @@ void VehicleClass_ReadLuaFields(VehicleClass* self, LuaObject* luaObject) {
                 if (addressOf(p2) == listEnd) break;
                 checked::checkIterator(addressOf(p2) != at<u32>(pointer<char>(listOwner), 4));
                 effectHandle.field_0 = exe::DeviceClass_ResolveFromLua(at<s32>(pointer<char>(node), 8), 1);
+                if (::script::gone(pointer<void>(effectHandle.field_0), "gun platform", "the Type of its device class is none")) {   // memreview: 7F6E50 reads the class of every entry
+                    p2 = pointer<char>(at<s32>(pointer<char>(node), 0));
+                    node = addressOf(p2);
+                    continue;
+                }
                 gunPlatform = pointer<GunPlatform>(frame.current);
                 child_20 = gunPlatform->field_20.get();
                 entry = exe::new_class_entry(child_20, child_20->field_4, &effectHandle);
@@ -399,6 +428,7 @@ void VehicleClass_ReadLuaFields(VehicleClass* self, LuaObject* luaObject) {
             auto* deviceClass_38 = construct->deviceClass_38.get();
             if (s32(addressOf(deviceClass_38)) > -1) {
                 effectHandle.field_0 = exe::DeviceClass_ResolveFromLua(deviceClass_38, 1);
+                if (!::script::gone(pointer<void>(effectHandle.field_0), "gun platform", "the Type of its DefaultGun is none")) {
                 GunPlatform* gunPlatform3 = pointer<GunPlatform>(frame.current);
                 auto* child_202 = gunPlatform3->field_20.get();
                 auto* entry2 = exe::new_class_entry(child_202, child_202->field_4, &effectHandle);
@@ -409,6 +439,7 @@ void VehicleClass_ReadLuaFields(VehicleClass* self, LuaObject* luaObject) {
                 if (value_013 != 0) {
                     const s32 value_014 = effectHandle.field_0;
                     letGo(pointer<void>(value_014));
+                }
                 }
             }
             exe::LuaObject_GetByName(&frame.luaObject6, &frame.luaObject7, kText_Windows);
@@ -590,6 +621,7 @@ void VehicleClass_ReadLuaFields(VehicleClass* self, LuaObject* luaObject) {
         GunPlatform* gunPlatform5{};
         DeviceClass* integer5{};
         while (exe::LuaObject_IsNil(&frame.itemObject) == 0) {
+            bool leftOut = false;                                           // memreview: a device of this loadout that is no device
             auto* allocate5 = as<GunPlatform>(allocate(12u));
             if (!allocate5) {
                 frame.current = 0;
@@ -630,6 +662,12 @@ void VehicleClass_ReadLuaFields(VehicleClass* self, LuaObject* luaObject) {
                     integer5 = exe::LuaObject_GetInteger(&frame.luaObject6);
                     integer4 = pointer<DeviceClass>(0x1);
                 }
+                if (!isDevice(integer5)) {                                  // the pages of the hangar and the support ask every loadout for the picture of its first device
+                    x32::glog("scripts: loadout %d of a unit class has the device %d, which has no DeviceClass of a known Type: it is left out", s32(frame.number), s32(addressOf(integer5)));
+                    leftOut = true;
+                    exe::LuaObject_IterateNext(&frame.itemObject, &frame.luaObject4, &frame.luaObject6);
+                    continue;
+                }
                 allocate4 = as<Object_20>(allocate(16u));
                 if (!allocate4) {
                     allocate4 = nullptr;
@@ -665,6 +703,13 @@ void VehicleClass_ReadLuaFields(VehicleClass* self, LuaObject* luaObject) {
                 ++gunPlatform5->table;
                 exe::LuaObject_IterateNext(&frame.itemObject, &frame.luaObject4, &frame.luaObject6);
             }
+            if (leftOut && pointer<GunPlatform>(frame.current)->table == 0u) {
+                x32::glog("scripts: loadout %d of a unit class has no device left: the class ends with the loadout before it", s32(frame.number));   // the numbers of the others stay
+                release(pointer<void>(frame.current));
+                exe::LuaObject_Destruct(&frame.luaObject6);
+                exe::LuaObject_Destruct(&frame.luaObject4);
+                break;
+            }
             auto* allocate6 = as<Object_14>(allocate(12u));
             if (!allocate6) {
                 allocate6 = nullptr;
@@ -696,6 +741,7 @@ void VehicleClass_ReadLuaFields(VehicleClass* self, LuaObject* luaObject) {
         exe::LuaObject_Destruct(&frame.itemObject);
         self = owner;
     }
+    self->field_110.deviceClass_24.address = planes_loadout::held(self, self->field_110.deviceClass_24.address);   // memreview: a DefaultEquipment that is not in Equipments
     exe::LuaObject_Destruct(&frame.entryObject);
     exe::LuaObject_Destruct(&frame.luaObject2);
     const float x3 = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(luaObject, &frame.luaObject5, kText_ReconModifier), 1.0f);
@@ -750,7 +796,12 @@ void VehicleClass_ReadLuaFields(VehicleClass* self, LuaObject* luaObject) {
         exe::LuaObject_Construct(&frame.luaObject6);
         exe::LuaObject_IterateFirst(&frame.entryObject, &frame.luaObject4, &frame.luaObject6);
         while (!exe::LuaObject_IsUnbound(&frame.luaObject4)) {
-            auto* object6 = as<Object_22>(advance(exe::LuaObject_GetInteger(&frame.luaObject4), -1));
+            const s32 cameraPlace = ::scene::cameraPlace(s32(addressOf(exe::LuaObject_GetInteger(&frame.luaObject4))));   // memreview: a key below 1, or one that would make a list of any size
+            auto* object6 = pointer<Object_22>(cameraPlace);
+            if (cameraPlace < 0) {
+                exe::LuaObject_IterateNext(&frame.entryObject, &frame.luaObject4, &frame.luaObject6);
+                continue;
+            }
             frame.camera.name = String{};
             ::camera_input::VehicleCameraLimits limits;
             frame.camera.pureCut = exe::LuaReference_GetBooleanOrDefault(exe::LuaObject_GetByName(&frame.luaObject6, &frame.luaObject5, kText_PureSnitt), 0);

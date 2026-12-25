@@ -140,39 +140,10 @@ void LoadingQueue_StopAndWait(LoadingQueue* self, s32 extra) {
     }
 }
 
-// 5097D0
-s32 Profile_GetNamedCounter(Profile* self, s32 arg1) {
-    const s32 value_A4 = self->field_A4;
-    void* p = &self->field_A0;
-    u32 local[2]{};
-    auto* result = exe::function_4C8B80(p, local, arg1);
-    ::game::checked::checkIteratorOwner(at<u32>(result, 0), addressOf(p));
-    if (result->field_4 == value_A4) return 0;
-    auto* index = exe::STL_CaseInsensitiveStringIntMap_Index(p, arg1);
-    return *index;
-}
-
 // 5457C0
 bool Entity_IsHostileToParty(Entity* self, s32 party) {
     if (self->side != party && party != 2) return true;
     return false;
-}
-
-// 54AA70
-void NativeString_AppendByte(String* self, s32 arg1) {
-    String string{};
-    exe::NativeString_ConstructByte(&string, arg1);
-    const s32 length2 = string.length;
-    auto* characters = string.characters.get();
-    if (length2 != 0) {
-        const s32 length3 = self->length;
-        exe::NativeString_Resize(self, length2 + length3, 1);
-        std::memcpy(self->characters.get() + length3, characters, u32(length2));
-    }
-    if (characters) {
-        auto* singleton = exe::SizedStoragePool_GetSingleton(0);
-        exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, length2 + 1, 1);
-    }
 }
 
 // 557250
@@ -201,9 +172,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::TMPL_DwordVector_ConstructN_00505750), "auto_scene", "TMPL_DwordVector_ConstructN", GAME_MEMBER(TMPL_DwordVector_ConstructN)},
     {EXE_ROW(fn::scene::LoadingQueue_RetireFront), "auto_scene", "LoadingQueue_RetireFront", GAME_MEMBER(LoadingQueue_RetireFront)},
     {s32(game::exe::fn::other::BSP_LoadingQueue_StopAndWait), "auto_scene", "LoadingQueue_StopAndWait", enter_5092E0},
-    {EXE_ROW(fn::files::BSP_Profile_GetNamedCounter), "auto_scene", "Profile_GetNamedCounter", GAME_MEMBER(Profile_GetNamedCounter)},
     {EXE_ROW(fn::entity::isHostileTo), "auto_scene", "Entity_IsHostileToParty", GAME_MEMBER(Entity_IsHostileToParty)},
-    {EXE_ROW(fn::other::BSP_NativeString_AppendByte), "auto_scene", "NativeString_AppendByte", GAME_MEMBER(NativeString_AppendByte)},
     {EXE_ROW(fn::other::TMPL_Vector_ConstructN_00557250), "auto_scene", "TMPL_Vector_ConstructN", GAME_MEMBER(TMPL_Vector_ConstructN)},
 };
 extern "C" const x32::Fn k3a_005048F0 = GAME_MEMBER(LoadingWorkVector_Append); extern "C" void k3_005048F0(x32::Cpu& c) { k3a_005048F0(c); }   // K3 direct target
@@ -212,8 +181,6 @@ extern "C" const x32::Fn k3a_005051A0 = GAME_MEMBER(LoadingJob_DestroyStorage); 
 extern "C" const x32::Fn k3a_00505530 = GAME_MEMBER(ConstructNativeLoadingJob); extern "C" void k3_00505530(x32::Cpu& c) { k3a_00505530(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005055C0 = GAME_MEMBER(EnqueueNativeLoadingJob); extern "C" void k3_005055C0(x32::Cpu& c) { k3a_005055C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00505750 = GAME_MEMBER(TMPL_DwordVector_ConstructN); extern "C" void k3_00505750(x32::Cpu& c) { k3a_00505750(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_005097D0 = GAME_MEMBER(Profile_GetNamedCounter); extern "C" void k3_005097D0(x32::Cpu& c) { k3a_005097D0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0054AA70 = GAME_MEMBER(NativeString_AppendByte); extern "C" void k3_0054AA70(x32::Cpu& c) { k3a_0054AA70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00557250 = GAME_MEMBER(TMPL_Vector_ConstructN); extern "C" void k3_00557250(x32::Cpu& c) { k3a_00557250(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005457C0 = GAME_MEMBER(Entity_IsHostileToParty); extern "C" void k3_005457C0(x32::Cpu& c) { k3a_005457C0(c); }   // K3 direct target
 const bool installed = install(rows);

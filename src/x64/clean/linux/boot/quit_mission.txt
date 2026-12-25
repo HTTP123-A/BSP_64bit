@@ -1,0 +1,93 @@
+# quit_mission.txt - the owner's way out (25.12, two stops: C2B50F at Accept, BF5B81 at the end): Pearl Harbor from the menu, pause > Options > Game: two values
+# changed, Accept, quit the mission, main menu QUIT > EXIT GAME. The program must end by itself with code 0: judged by quit_check.py (a flight that ends with
+# the script's own "end" never runs what stands in the exit list).
+state 5 60
+w 3
+mark title: Return
+key Return
+w 5
+mark main menu: Return (SINGLE PLAYER)
+key Return
+w 5
+mark campaign: Return (mission 1)
+key Return
+w 5
+mark briefing: Return
+key Return
+w 3
+mark objectives: mouse to CONTINUE, click
+move -3000 -3000 1
+w 0.5
+move 152 422 60
+w 1
+pos 316 630
+w 0.3
+click left
+w 4
+mark unit selection: click CONTINUE
+click left
+w 4
+mark difficulty: Return
+key Return
+state 12 90
+w 2
+mark loaded: Return (press any key)
+key Return
+state 13 30
+mark in the mission
+unit 90
+w 5
+mark pause
+key Escape
+w 3
+key Down
+w 1
+key Down
+w 1
+mark OPTIONS
+key Return
+w 4
+key Return
+w 3
+key Down
+w 0.5
+key Right
+w 0.5
+key Down
+w 0.5
+key Down
+w 0.5
+key Right
+w 0.5
+mark ACCEPT
+key Return
+w 6
+mark accepted
+key Escape
+w 4
+mark pause menu, on OPTIONS: Down, Down = QUIT MISSION
+key Down
+w 0.6
+key Down
+w 1
+key Return
+w 3
+mark confirm: Left (YES), Return
+key Left
+w 0.5
+key Return
+state 5 60
+w 6
+mark back at the main menu
+key Up
+w 2
+mark QUIT
+key Return
+w 4
+key Left
+w 1
+mark EXIT GAME
+key Return
+w 25
+mark still here: the quit did not work
+end

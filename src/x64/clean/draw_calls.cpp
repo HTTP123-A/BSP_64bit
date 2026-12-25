@@ -50,7 +50,7 @@ REPLACE(0x00B24840, draw_calls, BindVertexStream) {               // the exe ask
     const u32 self = c.ecx, i = A(0), s = A(1), e = self + 0x1774 + 16 * i; c.esp += 12; Guard g(c, self); const u32 old = m32(e); if (old == s) { c.eax = e; return; }
     if (old && s) {
         const u32 before = vertex_buffer(c, old), vb = vertex_buffer(c, s), stride = m32(method(c, s, 0x24) + 0xCC), offset = method(c, s, 0x28);
-        if (before == vb && m32(e + 4) == stride && m32(e + 8) == offset) { retain(c, e, s); return; }    // another view of the same bytes: nothing for Direct3D
+        if (before == vb && m32(e + 4) == stride && m32(e + 8) == offset) { retain(c, e, s); c.eax = e; return; }    // another view of the same bytes: nothing for Direct3D
     }
     retain(c, e, s); u32 vb = 0, stride = 0, offset = 0; if (s) { vb = vertex_buffer(c, s); stride = m32(method(c, s, 0x24) + 0xCC); offset = method(c, s, 0x28); }
     m32(e + 8) = offset; m32(e + 4) = stride; { gfx::Lock l; c.eax = (u32)gfx::stream(device_at(m32(self + 0x1A10)), i, host<gfx::Buf>(vb), offset, stride); } m32(self + 0x1BB4) += 1;

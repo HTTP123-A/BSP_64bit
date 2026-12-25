@@ -7,18 +7,6 @@
 
 namespace game::xcamera_and_input428e30 {
 namespace {
-// 428E30
-void BitCursor_ReadWordBits(BitCursor* self, u16* outValue, s32 bitCount) {
-    *outValue = 0;
-    exe::BitCursor_ReadBits(self, outValue, bitCount);
-}
-
-// 429120
-void BitCursor_WriteWordBits(BitCursor* self, s32 value, s32 bitCount) {
-    Object_34& local = argumentObject<Object_34>(1);
-    exe::BitCursor_WriteBits(self, &local, local.field_4);
-}
-
 // 429FD0
 void CharacterString_AssignCString(CharacterString* self, u8* text2) {
     const s32 value = addressOf(text2 + 1);
@@ -317,8 +305,6 @@ s32 TrackItem_GetTrackCount(TrackItem* self) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::reader::bits), "lanec_camera_and_input", "BitCursor_ReadWordBits", GAME_MEMBER(BitCursor_ReadWordBits)},
-    {EXE_ROW(fn::other::BSP_BitCursor_WriteWordBits), "lanec_camera_and_input", "BitCursor_WriteWordBits", GAME_MEMBER(BitCursor_WriteWordBits)},
     {EXE_ROW(fn::other::BSP_CharacterString_AssignCString), "lanec_camera_and_input", "CharacterString_AssignCString", GAME_MEMBER(CharacterString_AssignCString)},
     {EXE_ROW(fn::other::BSP_Matrix_BuildFromEulerYXZ), "lanec_camera_and_input", "Matrix_BuildFromEulerYXZ", GAME_REGISTERS(Matrix_BuildFromEulerYXZ)},
     {EXE_ROW(fn::other::STL_NativeStringRange_Assign_0048da50), "lanec_camera_and_input", "STL_NativeStringRange_Assign", GAME_CDECL(STL_NativeStringRange_Assign)},
@@ -341,8 +327,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::files::BSP_ResourceInstanceMap_ClearNodes), "lanec_camera_and_input", "ResourceInstanceMap_ClearNodes", GAME_MEMBER(ResourceInstanceMap_ClearNodes)},
     {EXE_ROW(fn::other::BSP_TrackItem_GetTrackCount), "lanec_camera_and_input", "TrackItem_GetTrackCount", GAME_MEMBER(TrackItem_GetTrackCount)},
 };
-extern "C" const x32::Fn k3a_00428E30 = GAME_MEMBER(BitCursor_ReadWordBits); extern "C" void k3_00428E30(x32::Cpu& c) { k3a_00428E30(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00429120 = GAME_MEMBER(BitCursor_WriteWordBits); extern "C" void k3_00429120(x32::Cpu& c) { k3a_00429120(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00429FD0 = GAME_MEMBER(CharacterString_AssignCString); extern "C" void k3_00429FD0(x32::Cpu& c) { k3a_00429FD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0048DA50 = GAME_CDECL(STL_NativeStringRange_Assign); extern "C" void k3_0048DA50(x32::Cpu& c) { k3a_0048DA50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004954F0 = GAME_MEMBER(STL_CheckedNativeStringVector_EraseRange); extern "C" void k3_004954F0(x32::Cpu& c) { k3a_004954F0(c); }   // K3 direct target

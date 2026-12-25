@@ -1,0 +1,51 @@
+{
+ "tag": "jap_truck",
+ "glb": "D:/BSP_work/models_1222/stock_upgrade/jap_truck/tripo/jap_truck_tripo.glb",
+ "out": "D:/BSP_work/models_1222/stock_upgrade/_work/jap_truck",
+ "stock": {
+  "lo": [
+   -1.0995425772853196,
+   4.553794860839844e-05,
+   -2.901079612354806
+  ],
+  "hi": [
+   1.0853844094090164,
+   2.990723133087158,
+   2.9011679119066685
+  ]
+ },
+ "lod_tris": [
+  10000,
+  1500,
+  300
+ ],
+ "flip": true,
+ "v2": {
+  "body_tris": [
+   7000,
+   1300,
+   300
+  ]
+ },
+ "v3": {
+  "tex": [
+   {
+    "op": "sharpen"
+   }
+  ],
+  "body_tris": [
+   9000,
+   1300,
+   300
+  ],
+  "round": {
+   "lamps": [
+    [
+     0.52,
+     1.52,
+     0.135
+    ]
+   ]
+  }
+ }
+}

@@ -6,26 +6,6 @@
 
 namespace game::xsave994eb0 {
 namespace {
-// 994EB0
-void ContentPackageList_Slot7Noop() {
-
-}
-
-// 994EC0
-void ContentPackageList_Slot8Noop() {
-
-}
-
-// 994ED0
-void ContentPackageList_Slot9Noop() {
-
-}
-
-// 994EE0
-void ContentPackageList_Slot10Noop(u32) {
-
-}
-
 // 9960E0
 BotCondition* BotConditionSimpleTimed_ScalarDelete(BotCondition* self, u32 arg1) {
     self->field_0 = kTable_BotCondition;
@@ -233,10 +213,6 @@ at9A2F38:
 void enter_99C3C0(Cpu& c) { enterPrivate(c, 1, [&] { return Bot_LeadPointOnTarget(incoming<Bot*>(c.ecx), incoming<s32>(c.eax), incomingArgument<EntityPose*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::save::ContentPackageList_Slot7Noop), "lanec_save", "ContentPackageList_Slot7Noop", GAME_STDCALL(ContentPackageList_Slot7Noop)},
-    {EXE_ROW(fn::save::ContentPackageList_Slot8Noop), "lanec_save", "ContentPackageList_Slot8Noop", GAME_STDCALL(ContentPackageList_Slot8Noop)},
-    {EXE_ROW(fn::save::ContentPackageList_Slot9Noop), "lanec_save", "ContentPackageList_Slot9Noop", GAME_STDCALL(ContentPackageList_Slot9Noop)},
-    {EXE_ROW(fn::save::ContentPackageList_Slot10Noop), "lanec_save", "ContentPackageList_Slot10Noop", GAME_STDCALL(ContentPackageList_Slot10Noop)},
     {EXE_ROW(fn::save::BotConditionSimpleTimed_ScalarDelete), "lanec_save", "BotConditionSimpleTimed_ScalarDelete", GAME_MEMBER(BotConditionSimpleTimed_ScalarDelete)},
     {EXE_ROW(fn::save::PilotBot_GetAimBulletThrowMul), "lanec_save", "PilotBot_GetAimBulletThrowMul", GAME_MEMBER(PilotBot_GetAimBulletThrowMul)},
     {EXE_ROW(fn::save::validate_PilotBot_parameters), "lanec_save", "validate_PilotBot_parameters", GAME_STDCALL(validate_PilotBot_parameters)},

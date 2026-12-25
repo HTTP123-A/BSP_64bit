@@ -4,6 +4,10 @@
 #if defined(_WIN32)
 #include <intrin.h>
 #else
+// Match port.py flags for both wrap discovery and compilation. BSP_X86 below
+// selects guest layouts independently of the native owners.
+#define X64_PORT 1
+#define DCALL_ENABLE 0
 #include <immintrin.h>
 #endif
 #include <algorithm>

@@ -41,7 +41,8 @@ void Plane_ScanModelPartRecords(Plane* self) {
                 exe::CharacterString_AssignCounted(&legacySboString.field_1C, child_0, s32(std::strlen(as<char>(child_0))));
                 const s32 indexFromName = exe::PlaneControlSurface_IndexFromName(&legacySboString.field_1C, 0);
                 if (legacySboString.field_34 >= 16u) exe::free(legacySboString.field_20);
-                if (indexFromName != 5) {
+                if (indexFromName != 5 && self->items_DDC[indexFromName] >= 4) x32::glog("plane class: its model has more than 4 moving parts of kind %d, the rest does not move", indexFromName);   // memreview: 4 places, the counts follow
+                else if (indexFromName != 5) {
                     float x = indexFromName != 2 && indexFromName != 3 ? 0.5235988f : 0.2617994f;
                     if (firstOf != -1) {
                         Object_18* constructSubstring = pointer<Object_18>(exe::STL_LegacySboString_ConstructSubstring(&legacySboString, &legacySboString.field_1C, firstOf + 1, -1));

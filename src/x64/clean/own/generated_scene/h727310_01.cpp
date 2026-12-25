@@ -52,6 +52,8 @@ void GeomMeshResourceParser_ParsePayload(GeomMeshResourceParser* self, Structure
     s32 u32_3 = exe::StructuredNode_ReadU32(nodeHandle);
     auto* msvc = &self->field_18;
     exe::function_725B40(msvc, u32_3);
+    const u32 corners = u32(std::clamp(u32_3, 0, 32768));                  // memreview: the game reads the corner numbers of a triangle back as signed 16 bits
+    s32 leftOut = 0;
     if (u32_3 > 0) {
         for (;;) {
             local3.field_20 = exe::StructuredNode_ReadFloat(nodeHandle);
@@ -107,6 +109,17 @@ void GeomMeshResourceParser_ParsePayload(GeomMeshResourceParser* self, Structure
             const s32 value6 = u16(value5);
             const s32 value_0 = local2.field_0;
             local3.field_0 = u16(value6);
+            if (exe::StructuredNode_GetControlWord(nodeHandle) >= 7u) exe::StructuredNode_ReadU32Discarded(nodeHandle);
+            exe::StructuredNode_ReadU32ToOutParam(exe::StructuredNode_ReadU32ToOutParam(exe::StructuredNode_ReadU32ToOutParam(nodeHandle, &local3.field_4), &local3.field_4.field_4), &local3.field_C);
+            Object_6 unused{};
+            exe::StructuredNode_ReadU32ToOutParam(nodeHandle, &unused);
+            exe::StructuredNode_ReadU32ToOutParam(nodeHandle, &unused);
+            exe::StructuredNode_ReadU32ToOutParam(nodeHandle, &unused);
+            if (u32(value_0) >= u32(std::max(u32_, 0)) || u32(local3.field_4.field_0) >= corners || u32(local3.field_4.field_4) >= corners || u32(local3.field_C.field_0) >= corners) {
+                ++leftOut;                                                // memreview: a part or a corner that the file has not: the triangle belongs to no part, nobody asks for it
+                ++value5;
+                continue;
+            }
             ::game::checked::checkIndex<44>(geomMeshElementVector, value_0);
             auto* child_43 = geomMeshElementVector->field_4.get();
             const s32 value7 = s32(u32(value_0) * 44);
@@ -123,11 +136,6 @@ void GeomMeshResourceParser_ParsePayload(GeomMeshResourceParser* self, Structure
                 ::game::checked::checkIteratorRange(value8, addressOf(child_83));
                 exe::STL_CheckedWordVector_InsertOne(object3, &local3.field_20, object3, child_83, &local3);
             }
-            if (exe::StructuredNode_GetControlWord(nodeHandle) >= 7u) exe::StructuredNode_ReadU32Discarded(nodeHandle);
-            exe::StructuredNode_ReadU32ToOutParam(exe::StructuredNode_ReadU32ToOutParam(exe::StructuredNode_ReadU32ToOutParam(nodeHandle, &local3.field_4), &local3.field_4.field_4), &local3.field_C);
-            exe::StructuredNode_ReadU32ToOutParam(nodeHandle, &local);
-            exe::StructuredNode_ReadU32ToOutParam(nodeHandle, &local);
-            exe::StructuredNode_ReadU32ToOutParam(nodeHandle, &local);
             auto* child_1C = local3.field_1C.get();
             child_1C->field_0 = part<u16>(local3.field_4.field_0, 0);
             child_1C->field_2 = part<u16>(local3.field_4.field_4, 0);
@@ -135,6 +143,7 @@ void GeomMeshResourceParser_ParsePayload(GeomMeshResourceParser* self, Structure
             ++value5;
         } while (value5 < local.field_4);
     }
+    if (leftOut) x32::glog("model file: collision mesh: %d triangles with a part or a corner that the file has not (corners 0 to 32767) are left out", leftOut);
     s32 value10 = 0;
     s32 value_02 = 0;
     Object_13* child_84{};

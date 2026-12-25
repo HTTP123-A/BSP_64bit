@@ -4,6 +4,7 @@ What it adds: the machine's game data are made equal to the main PC before the f
 is asked what it REALLY ran: package, exe, data folder, data manifest, mission, settings. A flight of something else is never a PASS."""
 import hashlib, os, re, shutil, sys, tempfile, threading, time
 import kit
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'win4060')); import pkg_key
 from kit import cfg, refuse
 OLD = '2001-01-01'
 
@@ -34,7 +35,8 @@ class Machine:
         for l in open('%s/machines/%s.env' % (tools(), name), encoding='utf-8'):
             m = re.match(r"(\w+)=('[^']*'|\S+)", l)
             if m: s.e[m[1]] = m[2].strip("'")
-        s.root = s.e['M_ROOT']; s.env = {'W4060_MACHINE': name, 'G': cfg('tree'), 'W4060_HR_ARGS': ''}     # settings left over in the caller's shell must not reach a flight
+        s.root = s.e['M_ROOT']; s.share = s.e.get('M_SHARE') or s.root     # review4: win4060_2 keeps no packages and game data of its own (M_SHARE), its runs lie in its root
+        s.env = {'W4060_MACHINE': name, 'G': cfg('tree'), 'W4060_HR_ARGS': ''}     # settings left over in the caller's shell must not reach a flight
 
     def ps(s, text):
         r = kit.run([kit.bash(), '-c', 'cd "$KIT_TOOLS" && . ./machine.sh && mload && Wr "$KIT_PS"'], env=dict(s.env, KIT_TOOLS=tools(), KIT_PS=text)); return (r.stdout or '').replace('\r', '').strip()
@@ -47,6 +49,7 @@ class Machine:
 
     def lock(s, owner, wait=3600):
         r = s._lock('acquire', owner, '--wait', str(wait)); t = (r.stdout or '').strip().split('\n')[-1]
+        if r.returncode == 2: refuse('[%s] the lock tool REFUSED (not a busy machine): %s' % (s.name, (r.stderr or r.stdout or '').strip()[-300:]))   # review4 item 13: was read as busy, waited 3600 s
         if r.returncode or not t: return False
         s.tok = t; s.env.update({s.e.get('M_TOKVAR', 'W4060_LOCK_TOKEN'): t, 'W4060_LOCK_TOKEN': t}); return True
 
@@ -72,7 +75,7 @@ class Machine:
         r = kit.run([sys.executable, '-B', g, s.name], env=s.env, stdout=-1, stderr=-1); t = ((r.stdout or '') + (r.stderr or '')).strip()
         return r.returncode == 0, '[%s] %s' % (s.name, t.splitlines()[-1] if t else 'main_gate.py exit %d' % r.returncode)
 
-    def manifest(s): return manifest_of(s.ps("Get-Content '%s\\game\\_sync_manifest.txt' -EA 0" % s.root))
+    def manifest(s): return manifest_of(s.ps("Get-Content '%s\\game\\_sync_manifest.txt' -EA 0" % s.share))
 
     def sync(s, want, say):
         have = s.manifest()
@@ -84,7 +87,7 @@ class Machine:
 
     def prepare(s, pkg):
         """package on the machine, the files of user\\ marked as read long ago (so that a read shows)"""
-        rp = '%s\\pkg_%s' % (s.root, pkg_id(pkg))
+        rp = '%s\\pkg_%s' % (s.share, pkg_id(pkg))
         if 'True' not in s.ps("Test-Path '%s\\BSP64\\%s'" % (rp, kit.EXE)):
             t = tempfile.mkdtemp().replace('\\', '/'); n = 'p_%s.tar' % pkg_id(pkg)
             if kit.run([kit.bash(), '-c', 'cd "$1" && tar --force-local -cf "$2" BSP64', 'x', pkg, t + '/' + n]).returncode: refuse('tar failed for ' + pkg)
@@ -118,8 +121,9 @@ def manifest_of(text):
 
 
 def pkg_id(pkg):
-    """as w4060_run.sh names the package on the machine: the sha of its SHA256.txt"""
-    return kit.digest(pkg + '/SHA256.txt')[:12]
+    """as w4060_run.sh names the package on the machine (tools/win4060/pkg_key.py, one rule for both)"""
+    try: return pkg_key.key(pkg)
+    except OSError as e: refuse('no package key for %s: %s' % (pkg, e))
 
 
 def make_package(base, overlays, label):

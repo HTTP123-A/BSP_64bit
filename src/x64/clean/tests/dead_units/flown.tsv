@@ -1,0 +1,86 @@
+# function	name	argument	in the game (USN04, Lexington sunk, A40, 24.12, L20.11b without these fixes)	judgement	why
+88CBB0	SupportManagerEnable	1	lives	does without	nothing happens to the game in the 7 s after it
+88E1B0	ExplodeToParts	1	ends the game at 00001018	needs	as the scan
+88EDC0	GetControlFactor	1	ends the game at 00000000	needs	as the scan
+891FB0	GameCameraLookAtTarget	1	lives	does without	nothing happens to the game in the 7 s after it
+892860	GetLastCatapulted	1	lives	does without	nothing happens to the game in the 7 s after it
+892AA0	GetNumCatapulted	1	lives	does without	nothing happens to the game in the 7 s after it
+892C30	SetCatapultStock	1	lives	does without	nothing happens to the game in the 7 s after it
+892DE0	GetCatapultStock	1	lives	does without	nothing happens to the game in the 7 s after it
+892F70	HitTarget	3	lives	does without	nothing happens to the game in the 7 s after it
+893240	SetPump	1	lives	does without	nothing happens to the game in the 7 s after it
+894440	SubmarineAttack	2	lives	does without	nothing happens to the game in the 7 s after it
+899500	TrulyDead	1	lives	does without	nothing happens to the game in the 7 s after it
+899D10	JoinFormation	2	lives	needs	77C8D0 reads +174 of it without asking once the first unit may join
+89A660	Order	3	ends the game at 00000004	not decided	the made-up call ends the game with a living unit as well
+89A8B0	SetFireTarget	2	lives	does without	nothing happens to the game in the 7 s after it
+89ADB0	SetBeachFight	1	lives	does without	nothing happens to the game in the 7 s after it
+89BB70	KillTorpedoesFromUnit	1	lives	does without	nothing happens to the game in the 7 s after it
+89BEF0	ReplaceDeviceWithEntity	1	lives	needs	our own version runs in the game; the exe reads its first word without asking
+89E050	PlaneSetGunfire	1	lives	does without	nothing happens to the game in the 7 s after it
+89E220	SquadronSetHomeBase	2	lives	does without	nothing happens to the game in the 7 s after it
+89FAF0	SquadronSetBaseUnsupported	1	lives	does without	nothing happens to the game in the 7 s after it
+8A2BC0	NavigatorMoveToPos	2	lives	does without	nothing happens to the game in the 7 s after it
+8A2D70	NavigatorDirectMoveToRange	2	lives	does without	nothing happens to the game in the 7 s after it
+8A2F20	NavigatorMoveToRange	2	lives	does without	nothing happens to the game in the 7 s after it
+8A30D0	NavigatorAttackMove	2	lives	does without	nothing happens to the game in the 7 s after it
+8A4150	PilotMoveTo	2	lives	does without	nothing happens to the game in the 7 s after it
+8A4590	PilotMoveToRange	2	lives	does without	nothing happens to the game in the 7 s after it
+8A47B0	PilotLand	2	lives	does without	nothing happens to the game in the 7 s after it
+8A4960	PilotCloseToShip	2	lives	does without	nothing happens to the game in the 7 s after it
+8A4C90	PilotSetTarget	1	lives	does without	nothing happens to the game in the 7 s after it
+8A4C90	PilotSetTarget	2	lives	does without	nothing happens to the game in the 7 s after it
+8A4F00	PilotBomb	2	lives	does without	nothing happens to the game in the 7 s after it
+8A5310	PilotTorpedo	2	lives	does without	nothing happens to the game in the 7 s after it
+8A6AC0	UnitHoldFire	1	lives	needs	our own version runs in the game; the exe reads its first word without asking
+8A9730	Effect	3	lives	does without	nothing happens to the game in the 7 s after it
+8AB260	SetSelectedUnit	1	lives	does without	nothing happens to the game in the 7 s after it
+8AB3D0	MultiSelectUnit	2	lives	does without	nothing happens to the game in the 7 s after it
+8ACD10	AddFire	1	lives	does without	nothing happens to the game in the 7 s after it
+8ADC40	GetRepairLevel	1	lives	needs	our own version runs in the game; the exe reads its first word without asking
+8ADE00	AddMatrixInterpolator	1	lives	does without	nothing happens to the game in the 7 s after it
+8AF020	IsInBorderZone	1	lives	does without	nothing happens to the game in the 7 s after it
+8AF700	GetBorderCross	1	lives	does without	nothing happens to the game in the 7 s after it
+8B2AD0	Force3dVisibility	1	lives	does without	nothing happens to the game in the 7 s after it
+8B2CC0	MovCam_HandMode_Targeted	1	lives	does without	nothing happens to the game in the 7 s after it
+8B2FE0	MovCam_HandMode_Deck	1	lives	does without	nothing happens to the game in the 7 s after it
+8B3270	MovCam_HandMode_Overview	1	ends the game at 00000000	needs	the same call with a living unit goes on
+8B3740	MovCam_RefPos	1	ends the game at 00000000	needs	the same call with a living unit goes on
+8B3C70	MovCam_RefPos_Polar	1	ends the game at 00000000	needs	the same call with a living unit goes on
+8B4270	MovCam_RefPos_Radius	1	ends the game at 00000000	needs	the same call with a living unit goes on
+8B47E0	MovCam_PathWalk	1	ends the game at 00000008	needs	as the scan; the made-up call fails with a living unit as well
+8B47E0	MovCam_PathWalk	2	ends the game at 00000008	not decided	the made-up call ends the game with a living unit as well
+8B4DA0	MovCam_PathWalkPathPointPropertyPotlekokkal	1	ends the game: STOP: UnhandledExceptionFilter: code C000000D at 00BF671F	not decided	the made-up call ends the game with a living unit as well
+8B52F0	MovCam_ViktorMode	1	ends the game at 000000C8	not decided	the made-up call ends the game with a living unit as well
+8B52F0	MovCam_ViktorMode	3	ends the game at 000000C8	not decided	the made-up call ends the game with a living unit as well
+8B5870	MovCam_TompiModeWeak	1	ends the game at 00000000	needs	the same call with a living unit goes on
+8B5870	MovCam_TompiModeWeak	3	lives	does without	nothing happens to the game in the 7 s after it
+8B5DF0	MovCam_TompiMode	1	lives	does without	nothing happens to the game in the 7 s after it
+8B5DF0	MovCam_TompiMode	3	lives	does without	nothing happens to the game in the 7 s after it
+8B60C0	MovCam_SetSecondaryTarget	1	lives	does without	nothing happens to the game in the 7 s after it
+8B6AD0	MovCam_PickSnittDeckPosition	2	ends the game at 00000000	needs	the same call with a living unit fails elsewhere (F4)
+8B6AD0	MovCam_PickSnittDeckPosition	3	ends the game at 000000F4	not decided	the made-up call ends the game with a living unit as well
+8BE2F0	GetPlayerActWeapon	1	lives	does without	nothing happens to the game in the 7 s after it
+8BED80	GetShipTorpedoes	1	lives	does without	nothing happens to the game in the 7 s after it
+8BEF80	GetSquadTorpedoes	1	lives	does without	nothing happens to the game in the 7 s after it
+8C1B10	DisplayUnitHP	2	ends the game at 00000174	in the function	lists: the unit that is gone is left out there
+8C27C0	MapUnitHighlight	1	lives	does without	nothing happens to the game in the 7 s after it
+8C5B80	TempAddFloatsam	1	lives	does without	nothing happens to the game in the 7 s after it
+8C5CD0	TempAddAnim	1	ends the game at 0000001C	not decided	the made-up call ends the game with a living unit as well
+8C6760	AddListener	3	ends the game at 00000000	not decided	the made-up call ends the game with a living unit as well
+8C9730	AddProximityTrigger	4	lives	does without	nothing happens to the game in the 7 s after it
+8CBCB0	ForceArrows	1	lives	does without	nothing happens to the game in the 7 s after it
+8CC330	Scoring_IgnoreEntityKill	1	lives	does without	nothing happens to the game in the 7 s after it
+8CD440	Objectives_Add	7	lives	in the function	lists: the unit that is gone is left out there
+8CD440	Objectives_Add	8	lives	in the function	lists: the unit that is gone is left out there
+8CDD60	Objectives_AddUnit	4	lives	in the function	lists: the unit that is gone is left out there
+8CDD60	Objectives_AddUnit	5	lives	in the function	lists: the unit that is gone is left out there
+8CE510	Objectives_RemoveUnit	4	lives	in the function	lists: the unit that is gone is left out there
+8CE510	Objectives_RemoveUnit	5	lives	in the function	lists: the unit that is gone is left out there
+8CFE40	EnableMessages	1	lives	does without	nothing happens to the game in the 7 s after it
+8D08B0	DisplayMessage	3	ends the game at 64205060	not decided	the made-up call ends the game with a living unit as well
+8D08B0	DisplayMessage	4	ends the game at 64205060	not decided	the made-up call ends the game with a living unit as well
+8D0EA0	OverrideMessage	2	lives	does without	nothing happens to the game in the 7 s after it
+8D0EA0	OverrideMessage	3	lives	does without	nothing happens to the game in the 7 s after it
+8EA610	PreparePowerup	1	lives	does without	nothing happens to the game in the 7 s after it
+8EE410	AddPowerup	2	lives	does without	nothing happens to the game in the 7 s after it

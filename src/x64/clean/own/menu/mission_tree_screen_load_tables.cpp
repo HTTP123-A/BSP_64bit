@@ -36,7 +36,7 @@ void openMissionTree(Frame& frame) {
     exe::STL_inst(&frame.reader.objects, &made->objects);
     frame.temporary.table = game::exe::vtable::LuaReader;
     exe::LuaObjectVector_Tidy(&frame.temporary.objects);
-    frame.temporary.table = game::exe::var::rdata::rdata_CE374C;
+    frame.temporary.table = game::exe::vtable::ReadArchive;
 }
 
 void closeMissionTree(Frame& frame) {
@@ -47,7 +47,7 @@ void closeMissionTree(Frame& frame) {
         exe::free(objects.first);
     }
     objects.first.address = objects.last.address = objects.end.address = 0;
-    frame.reader.table = game::exe::var::rdata::rdata_CE374C;
+    frame.reader.table = game::exe::vtable::ReadArchive;
     exe::LuaObject_Destruct(&frame.missionTree);
     exe::LuaStateOwner_Close(&frame.lua);
 }

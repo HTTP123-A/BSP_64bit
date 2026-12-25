@@ -23,8 +23,8 @@ void WarningManager_AddListener(WarningManager* self, WarningManager* warningMan
     local.field_14.vtable = kTable_LuaReader;
     exe::LuaObjectVector_Tidy(&local.field_18);
     local.field_14.vtable = kTable_LuaReader_;
-    auto* result = exe::function_978D60(exe::WarningManager_ChannelIndex(advance(self, 248), warningManager), arg2);
-    *result = exe::WarningManager_ParseEventBlock(warningManager, &local);
+    const auto made = exe::WarningManager_ParseEventBlock(warningManager, &local);
+    if (made) *exe::function_978D60(exe::WarningManager_ChannelIndex(advance(self, 248), warningManager), arg2) = made;   // memreview: an event that does not exist listens to nothing
     local.field_0 = kTable_LuaReader;
     s32 tidy = exe::LuaObjectVector_Tidy(&local.field_4);
     local.field_0 = kTable_LuaReader_;

@@ -1,0 +1,38 @@
+new: one trial path is left out	own/files/file_system.cpp	exe::var::text::a_b_c_d_D68400}	exe::var::text::a_b_c_d}
+new: it does not log	own/files/file_system.cpp	files->logs = true;	files->logs = false;
+new: unknown18 starts with 0	own/files/file_system.cpp	files->unknown18 = -1;	files->unknown18 = 0;
+new: the table of the base stays	own/files/file_system.cpp	    files->table = exe::var::rdata::rdata_D68D04;\n	
+new: it does not know the disk	own/files/file_system.cpp	    addFactory(files, call(exe::fn::other::BSP_PhysicalDirectoryFactory_Get, 0));\n	
+a load ends: it is loading at 0	own/files/file_system.cpp	--files->loads > 0	--files->loads >= 0
+loads are counted: any number but 0	own/files/file_system.cpp	files->isLoading = files->loads > 0	files->isLoading = files->loads != 0
+missing: not told	own/files/file_system.cpp	{ call(files->whenMissing, files); }	{}
+block: the log is the one asked for	own/files/file_system.cpp	files->logs &= logs;	files->logs = logs;
+block: remembered after the change	own/files/file_system.cpp	    files->logsBefore.append(files->logs);\n    files->logs &= logs;	    files->logs &= logs;\n    files->logsBefore.append(files->logs);
+block: the policy always hears of it	own/files/file_system.cpp	    if (files->tellsPolicy) callVirtual(files->policy.get(), kBlockBegins	    callVirtual(files->policy.get(), kBlockBegins
+block: not counted	own/files/file_system.cpp	    ++files->openBlocks;\n	
+block: the name is not kept	own/files/file_system.cpp	    files->block.assign(*name);\n	
+block ends: an empty name is told	own/files/file_system.cpp	name->isEmpty() ? &files->block : name	name
+block ends: the name stays	own/files/file_system.cpp	    files->block.resize(0, false);\n	
+block ends: the log of the outermost one	own/files/file_system.cpp	files->logsBefore.head->previous.get()	files->logsBefore.head->next.get()
+block ends: its mark stays	own/files/file_system.cpp	    files->logsBefore.erase(last);\n	
+block object: the name is not prepared	own/files/file_system.cpp	    call(exe::fn::other::BSP_FileBlock_PrepareIdentifier, block);	   
+block object: begins with the raw name	own/files/file_system.cpp	beginBlock(theFileSystem(), &block->name, logs)	beginBlock(theFileSystem(), name, logs)
+block object: its name is lost	own/files/file_system.cpp	    block->name.destroy();\n	
+whole file: opened with the name of the caller	own/files/file_system.cpp	{&copy, kHow}	{name, kHow}
+whole file: it stays open	own/files/file_system.cpp	    letGo(file);\n	
+whole file: the size is not told	own/files/file_system.cpp	    *size = bytes;\n	
+factory node: the ways are swapped	own/files/file_system.cpp	node->next.address = next;\n    node->previous.address = previous;	node->next.address = previous;\n    node->previous.address = next;
+place: names swapped	own/files/file_system.cpp	kMake, {systemName, mountedAt}	kMake, {mountedAt, systemName}
+rank: the mark is lost	own/files/file_system.cpp	    to->mount.unknown0C = mount->unknown0C;\n    return to;	    return to;
+handed over: the name stays	own/files/file_system.cpp	    mount.name.destroy();\n	
+mount: the slash at the end stays	own/files/file_system.cpp	    call(exe::fn::other::BSP_NativeString_TrimRightSet, &name, {exe::var::rdata::rdata_CE7898});	   
+mount: the ranked name is lost	own/files/file_system.cpp	    ranked.mount.name.destroy();\n	
+mount by name: nobody is told that it is missing	own/files/file_system.cpp	        call(theFileSystem()->whenMissing, 0);\n	
+mount by name: the device is not kept	own/files/file_system.cpp	    place->device = device;\n	
+mount by name: always unmarked	own/files/file_system.cpp	addressOf(place), mountedAt, priority, unknown0C)	addressOf(place), mountedAt, priority, 0)
+place of: the name it is mounted at	own/files/file_system.cpp	at.mount.place->systemName, *systemName	at.mount.name, *systemName
+package: the one that moved here is not looked at	own/files/file_system.cpp	        else at.address += sizeof(String);	        at.address += sizeof(String);
+pair: twice the name	own/files/file_system.cpp	to->meaning.construct(*meaning);	to->meaning.construct(*name);
+alias: the name is not cleaned	own/files/file_system.cpp	    call(exe::fn::effects::normalizePath, &clean.name);\n	
+alias: the meaning is not cleaned	own/files/file_system.cpp	    call(exe::fn::effects::normalizePath, &clean.meaning);\n	
+alias: the copy is lost	own/files/file_system.cpp	    Element<NamePair>::end(clean);\n	

@@ -258,70 +258,6 @@ void GuiListbox_SetInputFilter(GuiListbox* self, s32 routine) {
     self->field_144 = routine;
 }
 
-// A9B7F0
-s32 GuiListbox_DescribeProperties(GuiListbox* self, Object_19* object) {
-    exe::GuiWidget_DescribeProperties(self, object);
-    TaggedValue taggedValue{};
-    part<u8>(taggedValue.value, 0) = self->field_11C;
-    Object_22 local2{};
-    local2.field_0 = 3;
-    local2.field_4 = 0;
-    taggedValue.tag = 3;
-    if (!exe::TaggedValue_Equals(&taggedValue, &local2)) {
-        callVirtual(object, 3, {0, kText_DontMoveTheItems, taggedValue.tag, taggedValue.value});
-    }
-    part<u8>(taggedValue.value, 0) = self->field_11E;
-    local2.field_4 = 0;
-    local2.field_0 = 3;
-    taggedValue.tag = 3;
-    if (!exe::TaggedValue_Equals(&taggedValue, &local2)) {
-        callVirtual(object, 3, {0, kText_AutoControl, taggedValue.tag, taggedValue.value});
-    }
-    part<u8>(taggedValue.value, 0) = self->field_11D;
-    local2.field_0 = 3;
-    local2.field_4 = 0;
-    taggedValue.tag = 3;
-    if (!exe::TaggedValue_Equals(&taggedValue, &local2)) {
-        callVirtual(object, 3, {0, kText_CenterVertical, taggedValue.tag, taggedValue.value});
-    }
-    at<float>(&local2, 4) = 0.0f;
-    const float x_13C = self->field_13C;
-    local2.field_0 = 2;
-    taggedValue.tag = 2;
-    taggedValue.value = bitsOf(x_13C);
-    if (!exe::TaggedValue_Equals(&taggedValue, &local2)) {
-        callVirtual(object, 3, {0, kText_LineDistance, taggedValue.tag, taggedValue.value});
-    }
-    at<float>(&local2, 4) = 0.0f;
-    const float x_128 = self->field_128;
-    local2.field_0 = 2;
-    taggedValue.tag = 2;
-    taggedValue.value = bitsOf(x_128);
-    if (!exe::TaggedValue_Equals(&taggedValue, &local2)) {
-        callVirtual(object, 3, {0, kText_HeightPlus, taggedValue.tag, taggedValue.value});
-    }
-    const s32 value_170 = self->field_170;
-    if (value_170 == 0 || self->field_174 - value_170 >> 3 == 0) return value_170;
-    callVirtual(object, 1, {0, kText_Items});
-    u32 value = 0u;
-    Object_20 local{};
-    for (;;) {
-        const s32 value_1702 = self->field_170;
-        if (value_1702 == 0 || value >= u32(self->field_174 - value_1702 >> 3)) {
-            const s32 result = callVirtual<s32>(object, 2);
-            return result;
-        }
-        checked::checkIterator(value_1702 != 0 && value < u32(s32(u32(self->field_174) - u32(value_1702)) >> 3));
-        Object_23* object2 = pointer<Object_23>(u32(self->field_170) + value * 8);
-        local.field_0 = 0;
-        s32 value_4 = object2->field_4;
-        if (value_4 == 0) value_4 = game::exe::var::data::data_F8BC48;
-        local.field_4 = value_4;
-        ++value;
-        callVirtual(object, 3, {1, value, local.field_0, local.field_4});
-    }
-}
-
 x32::Rep rows[] = {
     {EXE_ROW(fn::hud::BSP_TextListenerBase_Destroy), "auto_menu", "TextListenerBase_Destroy", GAME_MEMBER(TextListenerBase_Destroy)},
     {EXE_ROW(fn::hud::BSP_TextListenerBase_Construct), "auto_menu", "TextListenerBase_Construct", GAME_MEMBER(TextListenerBase_Construct)},
@@ -334,7 +270,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::function_A97CB0), "auto_menu", "function_A97CB0", GAME_MEMBER(function_A97CB0)},
     {EXE_ROW(fn::hud::BSP_GuiListbox_SetListener), "auto_menu", "GuiListbox_SetListener", GAME_MEMBER(GuiListbox_SetListener)},
     {EXE_ROW(fn::camera::BSP_GuiListbox_SetInputFilter), "auto_menu", "GuiListbox_SetInputFilter", GAME_MEMBER(GuiListbox_SetInputFilter)},
-    {EXE_ROW(fn::menu::GuiListbox_DescribeProperties), "auto_menu", "GuiListbox_DescribeProperties", GAME_MEMBER(GuiListbox_DescribeProperties)},
 };
 extern "C" const x32::Fn k3a_00A97140 = GAME_MEMBER(TextListenerBase_Destroy); extern "C" void k3_00A97140(x32::Cpu& c) { k3a_00A97140(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A97260 = GAME_MEMBER(TextListenerBase_Construct); extern "C" void k3_00A97260(x32::Cpu& c) { k3a_00A97260(c); }   // K3 direct target

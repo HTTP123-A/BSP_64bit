@@ -83,7 +83,7 @@ void enter_4BB600(Cpu& c) {
     ecx = memory<u32>(game::exe::var::users);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, game::exe::fn::other::BSP_Platform_SelectedUserLiveByte + 0xE);  // XenonSystemManager_HasSelectedUser
+    enter(c, entry - 4, game::exe::fn::users::hasSelectedUser, game::exe::fn::other::BSP_Platform_SelectedUserLiveByte + 0xE);  // XenonSystemManager_HasSelectedUser
     if (u8(eax) == 0) goto at4BB61E;
     ecx = esi;
     enter(c, entry - 4, game::exe::fn::other::BSP_XenonSystemManager_GetSelectedSignInState, game::exe::fn::other::BSP_Platform_SelectedUserLiveByte + 0x19);  // XenonSystemManager_GetSelectedSignInState

@@ -623,6 +623,10 @@ u32 powerup_rec_time(E& e, u32 rec, u32 fld_off, u32 stored_off) {
 template <class E>
 void powerup_grant_item_8eddc0(E& e, u32 s, u32 side, u32 lobj) {
     if (e.r8(::game::exe::var::modifiersOn) == 0) return;
+    if (side >= 8) {                                                      // memreview: the number is the first word of AddPowerup; behind the 8 lists stand those of the modifiers
+        x32::glog("AddPowerup: there is no player %d", (i32)side);
+        return;
+    }
     const u32 mk = e.local_mark();
     const u32 T = e.local(0x20), reader = e.local(0x20), S = e.local(8), msg = e.local(0x30);
     e.w32(T, 0);
@@ -643,6 +647,12 @@ void powerup_grant_item_8eddc0(E& e, u32 s, u32 side, u32 lobj) {
     const u32 r = e.call_inplace(::game::exe::fn::luaObject::copyConstruct, ca, 1, 0x14, ::game::exe::fn::script::BSP_LuaReader_Construct, reader, RET_EAX).eax;   // LuaReader(LuaObject)
     call_v(e, ::game::exe::fn::script::BSP_PowerupItem_LoadLua, it, {r});            // PowerupItem_LoadLua
     call_v(e, ::game::exe::fn::saved::endReader, reader, {});         // LuaReader_DestroyStackInstance
+    if (e.r32(it + 4) == 0) {                                             // memreview: a classID nobody knows (FindClassByName found none); every user of the item reads its class
+        x32::glog("AddPowerup: there is no power-up of this class, nothing is added");
+        call_v(e, ::game::exe::fn::other::BSP_PowerUpManager_RemoveItem, s, {it});
+        e.local_release(mk);
+        return;
+    }
     call_v(e, ::game::exe::fn::other::BSP_NativeString_Assign, S, {::game::exe::var::text::pup_gain});
     call_v(e, ::game::exe::fn::other::BSP_WarningManager_ReportPowerup, e.r32(G_WARNMGR), {side, it, S});   // WarningManager_ReportPowerup
     str_free(e, S);
@@ -714,7 +724,9 @@ void powerup_use_item_8eada0_t(E& e, u32 s, u32 item, u32 side, u32 unit) {
             return;
         }
         const u8 is2 = e.r32(cls + 8) == 2 ? 1 : 0;
-        e.w32(item, 0);
+        // memreview: a timed item used again while its first effect still runs: the factors of both are counted, or the item goes with the first one
+        // and the others keep its address (8E8C30)
+        if (!is2 || (i32)e.r32(item) < 0) e.w32(item, 0);
         u8 used = 0;
         for (u32 k = 0; k < 16; ++k) {
             const u32 x = e.r32(cls + 0x8C + 4 * k);

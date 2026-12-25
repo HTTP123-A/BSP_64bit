@@ -1,0 +1,14 @@
+# call_targets.tsv - known and accepted for tools/checks/call_targets.py: rule, address, reason. A line whose fault is gone fails the check.
+C1	00BF7680	memcpy: our row is made by the macro M_ (own/auto_lanef and the module crt_memory), which the row reader does not see; every start lists it as on
+C1	00BF87E0	memmove: as 00BF7680
+C1	00CE18F7	the text "1" in the patch's code gap (value of DISABLE_VULKAN_OBS_CAPTURE and others), not a function
+C3	00863819	an unwind table beside random numbers: the middle of an instruction, not a function
+C3	00C71363	a table of random numbers (D26000..D37FFF), not a pointer
+C4	004E86C3	a false start in the middle of cvtsi2ss (the real function runs through 004E86C2); nothing calls it
+C4	00C09B0D	a jump table in the code taken for a function; nothing calls it
+C4	00C10233	a jump table in the code taken for a function; nothing calls it
+C4	01251854	data of the patch section taken for a function; nothing calls it
+C4	01252844	cvtdq2ps in the patch of the old camera; the only way in is 0060AF2B in 0060ABD0, whose row auto_effects is on
+C5	00924D20	only our C++ calls it, by name (own/shared/weak_owner.cpp); the row is for the twin test
+C5	00924D30	only our C++ calls it, by name (own/shared/weak_owner.cpp); the row is for the twin test
+C5	00C2F670	only our C++ calls it, by name (k3_direct); no translated code does

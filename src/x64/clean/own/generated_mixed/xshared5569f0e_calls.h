@@ -11,7 +11,7 @@ constexpr u32 kTable_VoiceLine = game::exe::vtable::Clip;   // table of function
 namespace exe {
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 STL_NativeStringRange_Destroy(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00432050, game::exe::fn::other::STL_NativeStringRange_Destroy_00432050, self, edx_, {a1, a2}); }
-inline s32 RenderAliasList_EraseNode(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_004D0990, game::exe::fn::render::BSP_RenderAliasList_EraseNode, self, {a1, a2, a3}); }
+inline s32 RenderAliasList_EraseNode(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_004D0990, game::exe::fn::text::eraseFromNameList, self, {a1, a2, a3}); }
 inline s32 function_5B5DF0(Word self) { return callVia<s32>(k3_005B5DF0, game::exe::fn::other::fn_5B5DF0, self); }
 inline VoiceLine* function_5B62D0(Word self) { return callVia<VoiceLine*>(k3_005B62D0, game::exe::fn::other::fn_5B62D0, self); }
 inline VoiceLine* function_5B7050(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<VoiceLine*>(k3_005B7050, game::exe::fn::sound::fn_5B7050, self, edx_, {a1, a2, a3, a4}); }

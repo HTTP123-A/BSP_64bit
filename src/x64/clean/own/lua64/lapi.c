@@ -92,7 +92,7 @@ LUA_API int lua_checkstack (lua_State *L, int size) {
   int res;
   lua_lock(L);
   /* vm64: slots and addresses in 32 bits as the exe counts them (A672F0: sar 4, signed compare; the new top wraps) */
-  if ((guestbytes(L->top, L->base) >> 4) + size > LUAI_MAXCSTACK)
+  if (size > LUAI_MAXCSTACK || (guestbytes(L->top, L->base) >> 4) + size > LUAI_MAXCSTACK)  /* the first test: unpack(t, 1, 2^31-1) wrapped the sum */
     res = 0;  /* stack overflow */
   else {
     luaD_checkstack(L, size);

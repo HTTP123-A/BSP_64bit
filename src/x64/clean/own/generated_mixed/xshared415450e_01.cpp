@@ -12,22 +12,6 @@ s32 function_415450(Object_1* self) {
     return 0;
 }
 
-// 415510
-float Math_MinFloatByRef(Math* self, float* b) {
-    const float x_0 = self->field_0;
-    const float b2 = *b;
-    if (!(b2 > x_0)) return b2;
-    return x_0;
-}
-
-// 415550
-float Math_MaxFloatByRef(Math* self, float* b) {
-    const float x_0 = self->field_0;
-    const float b2 = *b;
-    if (!(x_0 > b2)) return b2;
-    return x_0;
-}
-
 // 415690
 void Math_ClampInPlace(Math* self, float* low, float* high) {
     const float x_0 = self->field_0;
@@ -72,11 +56,6 @@ void CriticalSection_DestroyOwned(CriticalSection* self) {
         exe::free(child_0);
         self->field_0.address = 0;
     }
-}
-
-// 41E780
-void NativeStringAt4_DestroyStorage(s32 value) {
-    as<String>(pointer<void>(value + 4))->destroy();
 }
 
 // 420660
@@ -146,19 +125,14 @@ Object_13* function_4214E0(Object_13* self) {
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::shared::fn_415450), "auto_mixed", "function_415450", GAME_MEMBER(function_415450)},
-    {EXE_ROW(fn::other::BSP_Math_MinFloatByRef), "auto_mixed", "Math_MinFloatByRef", GAME_REGISTERS(Math_MinFloatByRef)},
-    {EXE_ROW(fn::other::BSP_Math_MaxFloatByRef), "auto_mixed", "Math_MaxFloatByRef", GAME_REGISTERS(Math_MaxFloatByRef)},
     {EXE_ROW(fn::other::BSP_Math_ClampInPlace), "auto_mixed", "Math_ClampInPlace", GAME_REGISTERS(Math_ClampInPlace)},
     {EXE_ROW(fn::script::pathPointCountCall), "auto_mixed", "function_415870", GAME_MEMBER(function_415870)},
     {EXE_ROW(fn::mixed::GameSettings_DestructSingletonBase), "auto_mixed", "GameSettings_DestructSingletonBase", GAME_MEMBER(GameSettings_DestructSingletonBase)},
     {EXE_ROW(fn::effects::endLock), "auto_mixed", "CriticalSection_DestroyOwned", GAME_MEMBER(CriticalSection_DestroyOwned)},
-    {EXE_ROW(fn::mixed::NativeStringAt4_DestroyStorage), "auto_mixed", "NativeStringAt4_DestroyStorage", GAME_MEMBER(NativeStringAt4_DestroyStorage)},
     {EXE_ROW(fn::mixed::CountedPtrArrayAt30_Destroy), "auto_mixed", "CountedPtrArrayAt30_Destroy", GAME_MEMBER(CountedPtrArrayAt30_Destroy)},
     {EXE_ROW(fn::shared::fn_420B60), "auto_mixed", "function_420B60", GAME_MEMBER(function_420B60)},
     {EXE_ROW(fn::shared::fn_4214E0), "auto_mixed", "function_4214E0", GAME_MEMBER(function_4214E0)},
 };
-extern "C" const x32::Fn k3a_00415510 = GAME_REGISTERS(Math_MinFloatByRef); extern "C" void k3_00415510(x32::Cpu& c) { k3a_00415510(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00415550 = GAME_REGISTERS(Math_MaxFloatByRef); extern "C" void k3_00415550(x32::Cpu& c) { k3a_00415550(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0041CC80 = GAME_MEMBER(CriticalSection_DestroyOwned); extern "C" void k3_0041CC80(x32::Cpu& c) { k3a_0041CC80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00420B60 = GAME_MEMBER(function_420B60); extern "C" void k3_00420B60(x32::Cpu& c) { k3a_00420B60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00415450 = GAME_MEMBER(function_415450); extern "C" void k3_00415450(x32::Cpu& c) { k3a_00415450(c); }   // K3 direct target

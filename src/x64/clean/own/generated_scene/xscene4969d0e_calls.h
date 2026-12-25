@@ -51,9 +51,9 @@ inline s32 QuadTree_CollectNodes(Word self, Word a1, Word a2) { return callVia<s
 inline s32 ScenePropertyBag_IteratorKeyCString(Word self) { return callVia<s32>(k3_00484D20, game::exe::fn::other::BSP_ScenePropertyBag_IteratorKeyCString, self); }
 inline Object_7* function_4857F0(Word a1, Word a2, Word a3) { return callVia<Object_7*>(k3_004857F0, game::exe::fn::shared::makeValueNode, 0, {a1, a2, a3}); }
 inline s32 ListNode_Destruct(Word self) { return callVia<s32>(k3_00489DD0, game::exe::fn::other::BSP_ListNode_Destruct, self); }
-inline s32 EnumSymbol_ReadWord(Word self, Word ebx_, Word a1) { return callWith<s32>(game::exe::fn::other::BSP_EnumSymbol_ReadWord, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
+inline s32 EnumSymbol_ReadWord(Word self, Word ebx_, Word a1) { return callWith<s32>(game::exe::fn::sceneEnumeration::valueOf, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
 inline bool EnumSymbol_Contains(Word self, Word ebx_, Word a1) { return callWith<bool>(game::exe::fn::other::BSP_EnumSymbol_Contains, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
-inline EnumSymbol* EnumTable_ReadWord(Word self, Word ebx_, Word a1) { return callWith<EnumSymbol*>(game::exe::fn::other::BSP_EnumTable_ReadWord, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
+inline EnumSymbol* EnumTable_ReadWord(Word self, Word ebx_, Word a1) { return callWith<EnumSymbol*>(game::exe::fn::namedTable::valueOf, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
 inline bool ScenePropertyBag_Contains(Word self, Word ebx_, Word a1) { return callWith<bool>(game::exe::fn::other::BSP_ScenePropertyBag_Contains, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
 inline s32 function_48FC80(Word self, Word a1) { return callVia<s32>(k3_0048FC80, game::exe::fn::other::valueListGrow, self, {a1}); }
 inline s32 function_4906D0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_004906D0, game::exe::fn::other::fn_4906D0, self, {a1, a2, a3, a4, a5}); }

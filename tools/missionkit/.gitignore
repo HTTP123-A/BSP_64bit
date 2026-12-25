@@ -1,0 +1,6 @@
+# generated, or read out of the game's files (mk.py extract / view / script unpack make them again)
+/cache/
+/out/
+/missions/orig/
+/lua/*.lua
+!/lua/*.own.lua

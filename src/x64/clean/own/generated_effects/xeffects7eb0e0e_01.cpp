@@ -40,30 +40,6 @@ void Mit_PoolAllocator_532_2_FreeThunk(PoolAllocator* self) {
     exe::Mit_PoolAllocator_532_2_Free(game::exe::var::data::data_F87478, self);
 }
 
-// 800B20
-void RainModel_SubmitDrawSections(RainModel* self, Object_7* object, float x2, s32 arg3, s32 arg4) {
-    auto* transform_8 = object->transform_8.get();
-    if (transform_8->field_198 != 0) return;
-    self->field_1F8 = 0.0f;
-    self->field_1FC = 0.0f;
-    self->field_200 = 0.0f;
-    self->field_210 = g_F876A4;
-    if (!(transform_8->flags & 2)) exe::Transform_RefreshWorldMatrix(transform_8);
-    const float x_1EC = self->field_1EC;
-    const float x = transform_8->field_110 * x_1EC;
-    const float x3 = transform_8->field_114 * x_1EC;
-    const float x4 = x_1EC * transform_8->field_118;
-    if (!(transform_8->flags & 2)) exe::Transform_RefreshWorldMatrix(transform_8);
-    const float x5 = transform_8->field_124 + x3;
-    const float x6 = transform_8->field_128 + x4;
-    self->field_204 = x + transform_8->field_120;
-    self->field_208 = x5;
-    self->field_20C = x6;
-    if (!(transform_8->flags & 2)) exe::Transform_RefreshWorldMatrix(transform_8);
-    callVirtual(self, 13 /* SetWorldMatrix */, {&transform_8->world});
-    exe::NativeGeneratedModel_Render(self, object, x2, arg3, arg4);
-}
-
 // 8010F0
 // to polish: 5 places without a name
 Object_9* LIBINST_fill_five_floats(Object_9* object, Object_9* object2, Object_10* object3) {
@@ -201,7 +177,6 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::planes::BSP_PlaneFxComponent_StopAllEffects), "auto_effects", "PlaneFxComponent_StopAllEffects", enter_7EB0E0},
     {EXE_ROW(fn::rain::setDropNumPercent), "auto_effects", "Rain_SetDropNumPercent", GAME_STDCALL(Rain_SetDropNumPercent)},
     {EXE_ROW(fn::effects::Mit_PoolAllocator_532_2_FreeThunk), "auto_effects", "Mit_PoolAllocator_532_2_FreeThunk", GAME_MEMBER(Mit_PoolAllocator_532_2_FreeThunk)},
-    {EXE_ROW(fn::effects::RainModel_SubmitDrawSections), "auto_effects", "RainModel_SubmitDrawSections", GAME_MEMBER(RainModel_SubmitDrawSections)},
     {EXE_ROW(fn::effects::LIBINST_fill_five_floats), "auto_effects", "LIBINST_fill_five_floats", GAME_CDECL(LIBINST_fill_five_floats)},
     {EXE_ROW(fn::effects::function_801160), "auto_effects", "function_801160", GAME_CDECL(function_801160)},
     {EXE_ROW(fn::effects::fn_8012A0), "auto_effects", "function_8012A0", GAME_CDECL(function_8012A0)},

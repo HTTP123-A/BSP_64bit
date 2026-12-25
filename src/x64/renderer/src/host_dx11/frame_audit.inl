@@ -19,6 +19,7 @@ static void open(const std::string& path) {
     fopen_s(&frames,(base+".csv").c_str(),"wb");
     if (!frames) { Log("frame audit: cannot open %s.csv",base.c_str()); return; }
     fprintf(frames,"frame,game_ms,lua_ms,walk_ms,build_ms,replay_ms,present_ms,view,%s\n",columns);
+    framesTo=x32::alog::add_file(frames,"frame audit",x32::alog::Lf);
     began=gpuQpc();
     loadVsRegs(regs);
     gpuOpen(base+"_gpu.csv");
@@ -50,10 +51,12 @@ static void finish(unsigned frame) {
     for (int i=0;i<Views;++i) {
         if (received) rows[i].add(sample.rows[i]);
         totals[i].add(rows[i]);
-        fprintf(frames,"%u",frame);
-        for (double t:sample.cpu) fprintf(frames,",%.4f",received?t:-1);
-        fprintf(frames,",%.4f,%.4f,%s",ms,g_gpuPresentMs,names[i]);
-        rows[i].print(frames);
+        char line[1600];
+        int n=snprintf(line,sizeof line,"%u",frame);
+        for (double t:sample.cpu) n+=snprintf(line+n,sizeof line-n,",%.4f",received?t:-1);
+        n+=snprintf(line+n,sizeof line-n,",%.4f,%.4f,%s",ms,g_gpuPresentMs,names[i]);
+        n+=rows[i].text(line+n,sizeof line-n);
+        x32::alog::put(framesTo,line,n);
         rows[i]={};
     }
     ++samples;
@@ -64,6 +67,7 @@ static void finish(unsigned frame) {
     began=gpuQpc();
 }
 static void summary() {
+    x32::alog::close_file(framesTo);
     fclose(frames);
     frames=nullptr;
     FILE* out=nullptr;

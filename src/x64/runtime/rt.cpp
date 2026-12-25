@@ -1,6 +1,7 @@
 // rt.cpp - address table, calls, import registry, objects, log and stop.
 #include "guest.h"
 #include "quit.h"
+#include "async_log.h"
 #define NOMINMAX
 #include <windows.h>
 #include <dbghelp.h>
@@ -22,14 +23,14 @@ static Fn* g_dir;                                                    // [va - T0
 static std::vector<std::pair<std::string, Fn>> g_host;               // [k] at STUB0 + 8 * k
 static std::map<std::string, u32> g_imp;                             // "dll!name" -> guest pointer
 static std::recursive_mutex g_mx;
-static FILE* g_log; static LARGE_INTEGER g_t0, g_tf;
 static void lower(std::string& s) { for (char& ch : s) ch = (char)tolower((u8)ch); if (s.size() > 4 && s.ends_with(".dll")) s.resize(s.size() - 4); }
 
 void glog(const char* fmt, ...) {
     char b[4096]; va_list a; va_start(a, fmt); vsnprintf(b, sizeof b, fmt, a); va_end(a);
-    LARGE_INTEGER t; QueryPerformanceCounter(&t); std::lock_guard l(g_mx);
-    if (!g_log) { g_log = _fsopen("guest64.log", "w", 0x20); QueryPerformanceFrequency(&g_tf); g_t0 = t; }
-    for (FILE* f : {g_log, stdout}) if (f) { fprintf(f, "[%9.3f t%u] %s\n", double(t.QuadPart - g_t0.QuadPart) / g_tf.QuadPart, (unsigned)GetCurrentThreadId(), b); fflush(f); }
+    struct File { uint32_t to; LARGE_INTEGER t0, tf; };                       // the first line opens the file (the start of main); every other line only goes into the ring (async_log.h)
+    static const File g = [] { File f; f.to = alog::add_file(_fsopen("guest64.log", "w", 0x20), "guest64.log", alog::kText64) | alog::console(); QueryPerformanceFrequency(&f.tf); QueryPerformanceCounter(&f.t0); return f; }();
+    LARGE_INTEGER t; QueryPerformanceCounter(&t);
+    alog::print(g.to, "[%9.3f t%u] %s", double(t.QuadPart - g.t0.QuadPart) / g.tf.QuadPart, (unsigned)GetCurrentThreadId(), b);
 }
 void (*g_stop_note)(void** pc, u32 n) = nullptr;                          // clean/replace.cpp: names our own functions on the host stack
 static bool text(u32 v) { return v - T0 < 0x8E1000u; }
@@ -48,7 +49,7 @@ void saves_off(const char* why) { if (!InterlockedExchange(&g_saves_off, 1)) glo
     void* st[40]; const u32 n = CaptureStackBackTrace(1, 40, st, nullptr); std::string s; char q[300];   // names need guest64.pdb next to the program
     const HANDLE pr = GetCurrentProcess(); SymInitialize(pr, nullptr, TRUE);
     for (u32 i = 0; i < n; ++i) { alignas(8) char sb[sizeof(SYMBOL_INFO) + 200] = {}; auto* y = (SYMBOL_INFO*)sb; y->SizeOfStruct = sizeof(SYMBOL_INFO); y->MaxNameLen = 199; DWORD64 d; if (SymFromAddr(pr, (DWORD64)st[i], &d, y)) { snprintf(q, sizeof q, " %s", y->Name); s += q; } }
-    glog("  host:%s", s.c_str()); if (g_stop_note) g_stop_note(st, n); quit_all(3, "STOP");
+    glog("  host:%s", s.c_str()); if (g_stop_note) g_stop_note(st, n); alog::flush(); quit_all(3, "STOP");
 }
 void trap(Cpu& c, u32 va) { gstop(&c, "instruction without translation at %08X", va); }
 
@@ -57,7 +58,14 @@ u32 host_fn(const char* name, Fn fn) {
     if (g_host.size() >= STUBN / 8) gstop(cur(), "host function table full");
     g_host.emplace_back(name, fn); return STUB0 + 8 * u32(g_host.size() - 1);
 }
-static const Entry* entry_of(u32 va) { for (u32 i = 0; i < more_table_n; ++i) if (more_table[i].va == va) return &more_table[i]; u32 lo = 0, hi = exe_table_n; while (lo < hi) { const u32 m = (lo + hi) / 2; if (exe_table[m].va < va) lo = m + 1; else hi = m; } return lo < exe_table_n && exe_table[lo].va == va ? &exe_table[lo] : nullptr; }
+// Functions of the game the translator never saw, because no code calls them directly: they are handed on as a number (atexit) or stand in a table (a destructor,
+// what copies a thrown object, the math function by the kind of its numbers). Our C++ is their only code (own/runtime_library); a row for any other address
+// without a translation stays refused. tools/checks/call_targets.py finds them.
+static void only_ours(Cpu& c) { gstop(&c, "a function that only our C++ has is switched off"); }
+static Fn g_ours[7];
+static const Entry ours_table[] = {{0xBF5668, only_ours, &g_ours[0]}, {0xBF5752, only_ours, &g_ours[1]}, {0xBF5AA2, only_ours, &g_ours[2]}, {0xBF5B81, only_ours, &g_ours[3]},
+                                   {0xBF5CA6, only_ours, &g_ours[4]}, {0xC0829F, only_ours, &g_ours[5]}, {0xCE1122, only_ours, &g_ours[6]}};
+static const Entry* entry_of(u32 va) { for (u32 i = 0; i < more_table_n; ++i) if (more_table[i].va == va) return &more_table[i]; for (const Entry& e : ours_table) if (e.va == va) return &e; u32 lo = 0, hi = exe_table_n; while (lo < hi) { const u32 m = (lo + hi) / 2; if (exe_table[m].va < va) lo = m + 1; else hi = m; } return lo < exe_table_n && exe_table[lo].va == va ? &exe_table[lo] : nullptr; }
 Fn core_fn(u32 va) { const Entry* e = entry_of(va); return e ? e->fn : nullptr; }
 bool set_fn(u32 va, Fn fn, const char* who) {
     static std::map<u32, std::string> own; std::lock_guard l(g_mx);

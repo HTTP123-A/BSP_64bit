@@ -87,7 +87,7 @@ inline s32 function_BFB72B(Word a1, Word a2, Word a3) { return call<s32>(game::e
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline s32 function_4254B0(Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::planes::complain, {{&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 CString_CompareInsensitive(Word self, Word edx_) { return callRegistersVia<s32>(k3_00438E10, game::exe::fn::cString::compareInsensitive, self, edx_); }
-inline bool SceneTokenizer_MatchAndConsumeKeyword(Word self, Word a1) { return callVia<bool>(k3_00467CC0, game::exe::fn::other::BSP_SceneTokenizer_MatchAndConsumeKeyword, self, {a1}); }
+inline bool SceneTokenizer_MatchAndConsumeKeyword(Word self, Word a1) { return callVia<bool>(k3_00467CC0, game::exe::fn::text::acceptWord, self, {a1}); }
 inline InputSettings* InputSettings_GetSingleton(Word self) { return callVia<InputSettings*>(k3_005547D0, game::exe::fn::mission::inputSettings, self); }
 inline s32 InputSettings_WriteKeyboardArchive(Word self, Word a1) { return callVia<s32>(k3_006A51C0, game::exe::fn::mission::writeKeyboard, self, {a1}); }
 inline MemoryStream* MemoryBacking_Construct(Word self, Word a1) { return callVia<MemoryStream*>(k3_008D43C0, game::exe::fn::other::BSP_MemoryBacking_Construct, self, {a1}); }
@@ -95,15 +95,15 @@ inline s32 IntPairVector_FindFirst(Word self, Word a1) { return callVia<s32>(k3_
 inline s32 NativeIntVector_Assign(Word self, Word ebx_, Word a1) { return callWith<s32>(game::exe::fn::other::BSP_NativeIntVector_Assign, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
 inline s32 NativeIntPairVector_Assign(Word self, Word a1) { return callVia<s32>(k3_008D4EA0, game::exe::fn::other::BSP_NativeIntPairVector_Assign, self, {a1}); }
 inline s32 Settings_BuildOptionsPath(Word a1) { return callVia<s32>(k3_008D5150, game::exe::fn::mission::optionsPath, 0, {a1}); }
-inline s32 GameSettings_SelectLanguageByName(Word self, Word ebx_, Word a1) { return callWith<s32>(game::exe::fn::other::BSP_GameSettings_SelectLanguageByName, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
+inline s32 GameSettings_SelectLanguageByName(Word self, Word ebx_, Word a1) { return callWith<s32>(game::exe::fn::settings::selectLanguage, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
 inline s32 Settings_WriteOptionsText(Word self, Word edi_) { return callWith<s32>(game::exe::fn::mission::writeOptionsText, {{&Cpu::ecx, self}, {&Cpu::edi, edi_}}, {}); }
 inline s32 GameSettings_BuildLanguageTable() { return callVia<s32>(k3_008D7BC0, game::exe::fn::other::BSP_GameSettings_BuildLanguageTable, 0); }
-inline s32 SceneTokenizer_ConsumeToken(Word self) { return callVia<s32>(k3_008D8960, game::exe::fn::other::BSP_SceneTokenizer_ConsumeToken, self); }
-inline CString* SceneTokenizer_PeekToken(Word self) { return callVia<CString*>(k3_008D8A70, game::exe::fn::other::BSP_SceneTokenizer_PeekToken, self); }
-inline s32 SceneTokenizer_ReadNonemptyString(Word self, Word a1) { return callVia<s32>(k3_008D99F0, game::exe::fn::other::BSP_SceneTokenizer_ReadNonemptyString, self, {a1}); }
-inline bool SceneTokenizer_ReadBool(Word self, Word a1) { return callVia<bool>(k3_008D9A80, game::exe::fn::other::BSP_SceneTokenizer_ReadBool, self, {a1}); }
-inline Settings* SceneTokenizer_ReadInt(Word self, Word a1) { return callVia<Settings*>(k3_008D9AD0, game::exe::fn::other::BSP_SceneTokenizer_ReadInt, self, {a1}); }
-inline s32 SceneTokenizer_Destroy(Word self) { return callVia<s32>(k3_008D9C30, game::exe::fn::other::BSP_SceneTokenizer_Destroy, self); }
+inline s32 SceneTokenizer_ConsumeToken(Word self) { return callVia<s32>(k3_008D8960, game::exe::fn::text::takeWord, self); }
+inline CString* SceneTokenizer_PeekToken(Word self) { return callVia<CString*>(k3_008D8A70, game::exe::fn::text::peekWord, self); }
+inline s32 SceneTokenizer_ReadNonemptyString(Word self, Word a1) { return callVia<s32>(k3_008D99F0, game::exe::fn::text::readText, self, {a1}); }
+inline bool SceneTokenizer_ReadBool(Word self, Word a1) { return callVia<bool>(k3_008D9A80, game::exe::fn::text::readBool, self, {a1}); }
+inline Settings* SceneTokenizer_ReadInt(Word self, Word a1) { return callVia<Settings*>(k3_008D9AD0, game::exe::fn::text::readInteger, self, {a1}); }
+inline s32 SceneTokenizer_Destroy(Word self) { return callVia<s32>(k3_008D9C30, game::exe::fn::text::destroyTokenizer, self); }
 inline s32 SceneTokenizer_ConstructFromStream(Word self, Word a1, Word a2) { return callVia<s32>(k3_008D9F20, game::exe::fn::files::BSP_SceneTokenizer_ConstructFromStream, self, {a1, a2}); }
 }
 }

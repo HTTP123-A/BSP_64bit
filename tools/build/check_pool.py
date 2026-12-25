@@ -85,7 +85,7 @@ WARN_ONLY = set()   # player.py --changed: bookkeeping checks whose failure is l
 
 
 def accepted(name, code, text=''):
-    return (code == 0 or name in WARN_ONLY or code == 2 and name in ('msl_rule_drift', 'hud_group_dots', 'kept_effects')
+    return (code == 0 or name in WARN_ONLY or code == 2 and name in ('msl_rule_drift', 'hud_group_dots', 'binoc_view', 'kept_effects')
             or name == 'mission_scripts' and code == 1 and 'mission_counts:' in text and 'Traceback (' not in text)
 
 

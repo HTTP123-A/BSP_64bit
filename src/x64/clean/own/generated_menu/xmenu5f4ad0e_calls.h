@@ -64,10 +64,10 @@ inline s32 HardwareInfo_GpuDeviceId(Word self) { return callVia<s32>(k3_0098C870
 inline char* HardwareInfo_SoundDeviceName() { return callVia<char*>(k3_0098D3D0, game::exe::fn::sound::BSP_HardwareInfo_SoundDeviceName, 0); }
 inline s32 HardwareInfo_Construct(Word self, Word a1) { return callVia<s32>(k3_009927D0, game::exe::fn::other::BSP_HardwareInfo_Construct, self, {a1}); }
 inline s32 SystemOptions_ReadLanguageFromOptions() { return callVia<s32>(k3_00992830, game::exe::fn::other::BSP_SystemOptions_ReadLanguageFromOptions, 0); }
-inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, self); }
+inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::users::hasSelectedUser, self); }
 inline u64 XenonSystemManager_GetActiveXuid(Word self) { callVia<u32>(k3_00A3EB00, game::exe::fn::other::BSP_XenonSystemManager_GetActiveXuid, self); return bothWords(); }
 inline s32 function_A4C2D0(Word a1) { return callVia<s32>(k3_00A4C2D0, game::exe::fn::menu::soundAnswerCall, 0, {a1}); }
-inline bool InputManager_ActionsShareBinding(Word self, Word a1, Word a2) { return callVia<bool>(k3_00A92910, game::exe::fn::camera::BSP_InputManager_ActionsShareBinding, self, {a1, a2}); }
+inline bool InputManager_ActionsShareBinding(Word self, Word a1, Word a2) { return callVia<bool>(k3_00A92910, game::exe::fn::input::shareControl, self, {a1, a2}); }
 inline s32 GuiListbox_SetListener(Word self, Word a1) { return callVia<s32>(k3_00A9AC40, game::exe::fn::hud::BSP_GuiListbox_SetListener, self, {a1}); }
 inline ControlBindingScreen* STL_inst(Word self, Word a1) { return callVia<ControlBindingScreen*>(k3_00A9BE00, game::exe::fn::other::STL_inst_00a9be00, self, {a1}); }
 inline s32 GuiListbox_ClearRows(Word self) { return callVia<s32>(k3_00A9BEC0, game::exe::fn::hud::BSP_GuiListbox_ClearRows, self); }
@@ -108,8 +108,8 @@ inline s32 function_5EFF10(Word a1, Word a2, Word a3) { return callVia<s32>(k3_0
 inline s32 OptionRow_Construct(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_005EFFA0, game::exe::fn::other::BSP_OptionRow_Construct, self, {a1, a2, a3, a4}); }
 inline s32 OptionsScreen_SetRowValueText(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_005F0800, game::exe::fn::hud::BSP_OptionsScreen_SetRowValueText, self, {a1, a2, a3, a4}); }
 inline s32 OptionsScreen_RefreshHelpLine() { return callVia<s32>(k3_005F0CD0, game::exe::fn::optionsScreen::refreshHelpLine, 0); }
-inline s32 NativeString_FromUnsigned(Word self, Word a1) { return callVia<s32>(k3_005F1750, game::exe::fn::other::BSP_NativeString_FromUnsigned_005f1750, self, {a1}); }
-inline String* NativeString_ConstructSignedDecimal(Word self, Word a1) { return callVia<String*>(k3_005F1840, game::exe::fn::other::BSP_NativeString_ConstructSignedDecimal, self, {a1}); }
+inline s32 NativeString_FromUnsigned(Word self, Word a1) { return callVia<s32>(k3_005F1750, game::exe::fn::text::constructUnsigned, self, {a1}); }
+inline String* NativeString_ConstructSignedDecimal(Word self, Word a1) { return callVia<String*>(k3_005F1840, game::exe::fn::text::constructSigned, self, {a1}); }
 inline s32 OptionsScreen_BuildSettingsPage(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<s32>(k3_005F24D0, game::exe::fn::other::BSP_OptionsScreen_BuildSettingsPage, self, {a1, a2, a3, a4, a5, a6}); }
 inline s32 ControlBindingScreen_SetSliderRow(Word self, Word edx_) { return callRegistersVia<s32>(k3_005F3750, game::exe::fn::camera::BSP_ControlBindingScreen_SetSliderRow, self, edx_); }
 inline s32 OptionsScreen_BuildControlPage(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::other::BSP_OptionsScreen_BuildControlPage, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }

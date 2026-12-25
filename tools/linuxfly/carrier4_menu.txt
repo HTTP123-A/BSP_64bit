@@ -1,0 +1,60 @@
+# carrier4_menu.txt - G64_INPUT scenario (window 1280x720; the local profile signs in by itself: no title screen): main menu, Single Player, row Training, its page, two missions up, back twice.
+# Needs the B20.11 data (missiontree group "Training ranges") and the all-unlocked save. Rows (menu_side_steps.txt): 0 JC, 1 USC, 2 side J&A,
+# 3 side Allies, 4 Post-War, 5 Training, 6 Challenges. Up x 8 first: the list opens on the row kept in the profile.
+state 5 60
+w 3
+move -3000 -3000 1
+mark main menu: Return (SINGLE PLAYER)
+key Return
+w 4
+mark single player: to the top row
+key Up
+w 0.5
+key Up
+w 0.5
+key Up
+w 0.5
+key Up
+w 0.5
+key Up
+w 0.5
+key Up
+w 0.5
+key Up
+w 0.5
+key Up
+w 1
+mark single player: 5 x Down = Training
+key Down
+w 0.6
+key Down
+w 0.6
+key Down
+w 0.6
+key Down
+w 0.6
+key Down
+w 3
+mark open Training: Return
+key Return
+w 6
+mark training page: Up, Up (it opens on its last mission)
+key Up
+w 2
+key Up
+w 3
+mark training page: back by Escape
+key Escape
+w 5
+mark single player again: Return (Training a second time)
+key Return
+w 5
+mark training page 2: back by Escape
+key Escape
+w 4
+mark single player: back by Escape
+key Escape
+w 4
+mark main menu again
+meter
+end

@@ -36,8 +36,8 @@ u32 path_runtime_construct_body(E& e, u32 s, u32 a0, u32 a1) {
         if (f == h) invalid_param(e);
         const u32 tab = e.r32(::game::exe::var::data::data_E1867C);
         const u32 v = e.r32(f + 0xC);
-        const u32 decl = call_i(e, ::game::exe::fn::other::BSP_EnumTable_ReadWord, tab, {::game::exe::var::text::LandVehicleclasses});         // EnumTable_ReadWord
-        const u32 nm = call_i(e, ::game::exe::fn::other::BSP_SceneEnumDecl_FindNameByValue, decl, {v});                 // SceneEnumDecl_FindNameByValue
+        const u32 decl = call_i(e, ::game::exe::fn::namedTable::valueOf, tab, {::game::exe::var::text::LandVehicleclasses});         // EnumTable_ReadWord
+        const u32 nm = call_i(e, ::game::exe::fn::sceneEnumeration::nameOf, decl, {v});                 // SceneEnumDecl_FindNameByValue
         e.w32(s + 0x130, 0x3F800000u);
         e.w8(s + 0xDC, nm == 0 ? 1 : 0);
         e.w32(s + 0x134, 0x40000000u);
@@ -56,8 +56,8 @@ u32 path_runtime_construct_body(E& e, u32 s, u32 a0, u32 a1) {
             if (n == e.r32(c + 4)) invalid_param(e);
             const u32 tab = e.r32(::game::exe::var::data::data_E1867C);
             const u32 v = e.r32(n + 0xC);
-            const u32 decl = call_i(e, ::game::exe::fn::other::BSP_EnumTable_ReadWord, tab, {::game::exe::var::text::SoldierTypes});
-            const u32 nm = call_i(e, ::game::exe::fn::other::BSP_SceneEnumDecl_FindNameByValue, decl, {v});
+            const u32 decl = call_i(e, ::game::exe::fn::namedTable::valueOf, tab, {::game::exe::var::text::SoldierTypes});
+            const u32 nm = call_i(e, ::game::exe::fn::sceneEnumeration::nameOf, decl, {v});
             e.w32(STR, 0);
             e.w32(STR + 4, 0);
             call_v(e, kStringResize, STR, {strlen_(e, nm), 1});
@@ -152,6 +152,7 @@ template <class E>
 void map_read_extent_4e6c00(E& e, u32 s) {
     auto num = [&](u32 name) -> u32 {
         const u32 p = call_i(e, ::game::exe::fn::scenePropertyBag::find, s, {name});                 // ScenePropertyBag_Find
+        if (!p) return 0;                                                                    // memreview: a map without the key
         if (e.r32(p + 4) == 0) return bitsf((float)(i32)e.r32(p + 0xC));
         return e.r32(p + 0xC);
     };
@@ -165,7 +166,7 @@ void map_read_extent_4e6c00(E& e, u32 s) {
                                    ::game::exe::var::text::Duel_nw, ::game::exe::var::text::Duel_se, ::game::exe::var::text::Escort_nw, ::game::exe::var::text::Escort_se, ::game::exe::var::text::Siege_nw, ::game::exe::var::text::Siege_se, ::game::exe::var::text::Competitive_nw, ::game::exe::var::text::Competitive_se};
     for (u32 k = 0; k < 16; ++k) {
         const u32 p = call_i(e, ::game::exe::fn::scenePropertyBag::find, sub, {kNames[k]});
-        const u32 v0 = e.r32(p + 0xC), v1 = e.r32(p + 0x10), v2 = e.r32(p + 0x14);
+        const u32 v0 = p ? e.r32(p + 0xC) : 0, v1 = p ? e.r32(p + 0x10) : 0, v2 = p ? e.r32(p + 0x14) : 0;
         e.w32(::game::exe::var::data::data_E189A0 + 12 * k, v0);
         e.w32(::game::exe::var::data::data_E189A4 + 12 * k, v1);
         e.w32(::game::exe::var::data::data_E189A8 + 12 * k, v2);

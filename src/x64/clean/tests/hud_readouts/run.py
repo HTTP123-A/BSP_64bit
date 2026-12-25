@@ -7,7 +7,7 @@ if os.name == "nt": ctypes.windll.kernel32.SetErrorMode(3)
 HERE = os.path.dirname(os.path.abspath(__file__)); C = os.path.dirname(os.path.dirname(HERE)); REPO = os.path.dirname(os.path.dirname(os.path.dirname(C)))
 sys.path.insert(0, os.path.join(REPO, 'tools', 'build')); import toolchain
 OWN = 'src/x64/clean/own/'
-PLANTS = ['letter', 'wanted', 'floor', 'nosmooth', 'dial', 'stall', 'nm', 'surfaced', 'nolatch', 'forget', 'tickdepth', 'face', 'named', 'split']
+PLANTS = ['letter', 'wanted', 'floor', 'nosmooth', 'dial', 'stall', 'nm', 'surfaced', 'nolatch', 'forget', 'tickdepth', 'face', 'named', 'split', 'arch', 'lastgun', 'stale']
 # the places that run the rules (game code, not in the test: each must still call them)
 SITES = [(OWN + 'weapons/parts/weapon_groups.cpp', ['const Kind loaded = loadedIn(&gun, normal, f.normal);', 'shell_kinds::nameOf(next), reloading);']),
          (OWN + 'weapons/shots/impact.cpp', ['shell_visuals::hitEffect(shell_visuals::firedKind(cls))', 'missile::aam::playEffect(id, *place, *along)']),
@@ -15,11 +15,12 @@ SITES = [(OWN + 'weapons/parts/weapon_groups.cpp', ['const Kind loaded = loadedI
                                      'sub_oxygen::underWater(height, s->depths[kPeriscopeDepth]);']),
          (OWN + 'weapons/sight/sight.cpp', ['aimPointOf(unit, gun, eye, pitch, yaw, target, out);', 'hud_aim::publish(unit,',
                                             '{0x957BD0, "weapon_sight", "aimPoint", GAME_REGISTERS(aimPoint)},']),
-         (OWN + 'menu/hud_readouts.cpp', ['write(child(page, "ship_shell_Text"), shell);', 'const char* shell = shell_visuals::label(kind);', 'weapon_groups::loadedShellKind(unit)', 'depthLine(line, sizeof line, height, levels[wanted]);', 'feed(g_sub.air, air, t, 3.0f);',
+         (OWN + 'weapons/gun_fire.h', ['if (band == aafire::kCiws) aafire::ciws::spend(gun);']),
+         (OWN + 'menu/hud_readouts.cpp', ['ciwsLine(page, unit);', 'write(child(page, "ship_ciws_Text"), line.c_str(),', 'write(child(page, "ship_shell_Text"), shell);', 'const char* shell = shell_visuals::label(kind);', 'weapon_groups::loadedShellKind(unit)', 'depthLine(line, sizeof line, height, levels[wanted]);', 'feed(g_sub.air, air, t, 3.0f);',
                                           'storeLine(line, sizeof line, "", air,', 'writeSplit(page, "sub_depth_Text", line, " >",', 'writeSplit(page, "sub_battery_Text", line, " ",', 'writeSplit(page, "sub_o2_Text", line, " ",', 'setColour(w, colourOf(readoutColour(c)));', 'plate(page, "sub_store_plate", true);', 'seeThrough(child(page, glyph), std::strcmp(glyph, storeGlyph(battery)) != 0);',
                                           'plate(page, "plane_speed_plate", true);', 'plate(page, "ship_info_plate", aimed || shell[0] != 0);', 'setFrame(face, airFrame(battery));', 'ticksOf(levels, damageDepth,', 'sub_oxygen::read(unit, t, boat);', 'turn(arrow, barAngle(boat.o2));',
                                           'dialAngle(ticks.height[i], levels,', 'seeThrough(mark, !ticks.shown[i], kTickColours[i]);', 'feed(g_plane.climb, height, t, 1.0f);', 'stallOf(speed, global<float>(cls + kStallSpeed), height)',
-                                          'hud_aim::read(unit, now(), kAimFresh, metres)', 'distanceLine(line, sizeof line, metres,']),
+                                          'hud_aim::read(unit, now(), kAimFresh, metres)', 'distanceLine(line, sizeof line, metres,', 'hud_aim::readWay(unit, now(), kAimFresh, seconds);', 'if (isThrown) archLine(line, sizeof line, seconds);', 'write(range, line, markColour(isThrown, way == hud_aim::kWayNone));']),
          ('src/x64/clean/replace.cpp', ['    hud_readouts_install();\n']),
          ('src/x64/clean/modules.json', ['"hud_readouts": {"own": "menu/hud_readouts.cpp"'])]
 def sites(read):

@@ -8,7 +8,7 @@ namespace game::xmenu5c0810e {
 constexpr u32 kTable_EntityWarning = game::exe::vtable::Observer;   // table of functions
 constexpr u32 kTable_HudMinimapScreen = game::exe::var::rdata::rdata_CF1404;   // table of functions
 constexpr u32 kTable_HudMinimapScreen_ = game::exe::var::rdata::rdata_CF13EC;   // table of functions
-constexpr u32 kTable_HudMovieScreen = game::exe::var::rdata::rdata_CF17F8;   // table of functions
+constexpr u32 kTable_HudMovieScreen = game::exe::vtable::BlackBarsMessage;   // table of functions
 constexpr u32 kText_DeckPosName_Text = game::exe::var::text::DeckPosName_Text;   // "DeckPosName_Text"
 constexpr u32 kText_DefaultDeviationFactor = game::exe::var::text::DefaultDeviationFactor;   // "DefaultDeviationFactor"
 constexpr u32 kText_GUI_movie = game::exe::var::text::GUI_movie;   // "GUI_movie"

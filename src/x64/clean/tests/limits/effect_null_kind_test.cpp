@@ -62,3 +62,4 @@ int main() {
     printf(bad ? "effect_null_kind: %d FAILED\n" : "effect_null_kind: all right\n", bad);
     return bad != 0;
 }
+namespace ultra { void Log(const char*, ...) {} }                            // for own/shared/mission_end.cpp

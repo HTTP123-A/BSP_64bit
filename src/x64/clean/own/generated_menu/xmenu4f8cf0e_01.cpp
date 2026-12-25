@@ -6,27 +6,6 @@
 
 namespace game::xmenu4f8cf0e {
 namespace {
-// 4F8CF0
-s32 MoviePlayer_Initialize(MoviePlayer* self, s32 extra) {
-    exe::FrontEndScreen_Register(self);
-    String string{};
-    string.construct(pointer<char>(kText_FullScreenMovies));
-    self->page.address = addressOf(exe::GuiManager_LoadPage(exe::GuiManager_GetOrCreate(0), extra, &string, 1, 0));
-    string.destroy();
-    callVirtual(self->page.get(), 13 /* SetVisible */, {0});
-    string.construct(pointer<char>(kText_ShrinkWideScreen_Movie));
-    self->shrinkWideMovie.address = addressOf(exe::GuiWidget_FindChildByName(self->page, &string, 1));
-    string.destroy();
-    string.construct(pointer<char>(kText_MoviePlay_Movie));
-    self->normalMovie.address = addressOf(exe::GuiWidget_FindChildByName(self->page, &string, 1));
-    string.destroy();
-    String string2{};
-    string2.construct(pointer<char>(kText_BlackMovie_Icon));
-    self->blackBackdrop.address = addressOf(exe::GuiWidget_FindChildByName(self->page, &string2, 1));
-    string2.destroy();
-    return callVirtual<s32>(self->blackBackdrop.get(), 13, {0});
-}
-
 // 4F8F40
 BriefingScreen* function_4F8F40(BriefingScreen* self, u32 arg1) {
     self->vtable = kTable_BriefingScreen;
@@ -180,11 +159,8 @@ s32 TacticalLibraryView_NextEntry(TacticalLibraryView* self) {
     return value * 108 + s32(self->field_14);
 }
 
-// ---- functions whose arguments come in registers
-void enter_4F8CF0(Cpu& c) { enterPrivate(c, 0, [&] { return MoviePlayer_Initialize(incoming<MoviePlayer*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {s32(game::exe::fn::app::BSP_MoviePlayer_Initialize), "auto_menu", "MoviePlayer_Initialize", enter_4F8CF0},
     {EXE_ROW(fn::menu::function_4F8F40), "auto_menu", "function_4F8F40", GAME_MEMBER(function_4F8F40)},
     {EXE_ROW(fn::menu::TacticalLibraryScreen_OnFocus), "auto_menu", "TacticalLibraryScreen_OnFocus", GAME_MEMBER(TacticalLibraryScreen_OnFocus)},
     {EXE_ROW(fn::menu::fn_4F9300), "auto_menu", "function_4F9300", GAME_MEMBER(function_4F9300)},

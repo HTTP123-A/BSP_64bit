@@ -3,6 +3,7 @@
 #include "own/auto/checked_iterators.h"
 #include "xships712440e_calls.h"
 #include "../auto/plain_support.h"
+#include "own/ships/loose_parts.h"
 
 namespace game::xships712440e {
 namespace {
@@ -234,6 +235,7 @@ at712737:
 at712741:
     ecx = memory<u32>(esi + 0xF8);
     ebx += 8;
+    if (ecx >= ::ships::kMostParts) { ::ships::tooManyParts(); goto at7127CB; }   // memreview
     memory<u32>(esi + ecx * 4 + 0xD0) = ebx;
     memory<u32>(esi + 0xF8) += 1;
     goto at7127CB;

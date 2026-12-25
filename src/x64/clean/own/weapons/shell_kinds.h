@@ -73,10 +73,12 @@ struct State {
     std::mutex lock;
     std::unordered_map<const void*, Family> families;                        // by the default class
     std::unordered_map<const void*, GunState> guns;                          // by the gun
-    std::unordered_map<const void*, Kind> chosen;                            // by the player's unit (a unit of a later mission at the same place inherits it: ? rare)
+    std::unordered_map<const void*, Kind> chosen;                            // by the player's unit
 };
 inline State& state() { static State s; return s; }
 inline void remember(const void* normalClass, const Family& f) { std::lock_guard g(state().lock); state().families[normalClass] = f; }
+inline void forgetClasses() { std::lock_guard g(state().lock); state().families.clear(); }
+inline void forgetUnits() { std::lock_guard g(state().lock); state().guns.clear(); state().chosen.clear(); }
 inline bool familyOf(const void* normalClass, Family* out) {
     std::lock_guard g(state().lock);
     const auto it = state().families.find(normalClass);

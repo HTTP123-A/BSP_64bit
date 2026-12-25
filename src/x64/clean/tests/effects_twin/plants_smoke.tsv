@@ -1,0 +1,35 @@
+growPlaces: rounded always as 24 bits	own/effects/unit_damage_smoke.cpp	x32::xmul(cpu().cw, most + 1, damage)	x32::xmul(0x7F, most + 1, damage)
+growPlaces: one place less	own/effects/unit_damage_smoke.cpp	most + 1, damage	most, damage
+growPlaces: no upper limit	own/effects/unit_damage_smoke.cpp	wanted < most ? wanted : most;	wanted;
+growPlaces: counts compared with sign	own/effects/unit_damage_smoke.cpp	if (static_cast<u32>(count) > self->places.size())	if (count > static_cast<s32>(self->places.size()))
+resizePlaces: too many new places	own/effects/unit_damage_smoke.cpp	places->end(), count - size	places->end(), count
+resizePlaces: erases from the wrong place	own/effects/unit_damage_smoke.cpp	places->begin() + count;	places->begin() + count - 1;
+resizePlaces: the model is not let go	own/effects/unit_damage_smoke.cpp	    letGo(model.effect.get());	
+resizePlaces: a broken list is not reported at its start	own/effects/unit_damage_smoke.cpp	T* begin() const { if (first.address > last.address) complain();	T* begin() const {
+resizePlaces: a broken list is not reported at its end	own/effects/unit_damage_smoke.cpp	T* const to = last.get(); if (first.address > last.address) complain();	T* const to = last.get();
+resizePlaces: a place outside the list is not reported	own/effects/unit_damage_smoke.cpp	if (addressOf(from) > places->last.address || addressOf(from) < places->first.address) complain();	
+step: health instead of damage	own/effects/unit_damage_smoke.cpp	{1.0f - health}	{health}
+step: the time since the hit stands still	own/effects/unit_damage_smoke.cpp	    self->sinceHit += seconds;	
+step: 30 s after the hit still counts	own/effects/unit_damage_smoke.cpp	self->sinceHit < kSmokesAfterHitSeconds	self->sinceHit <= kSmokesAfterHitSeconds
+step: the old place of the hull is used	own/effects/unit_damage_smoke.cpp	if (!unit->worldIsFresh) call(	if (false) call(
+step: smoke at exactly 5 m under water	own/effects/unit_damage_smoke.cpp	unit->world.y > kLowestHeightM	unit->world.y >= kLowestHeightM
+step: smokes are not told the visibility	own/effects/unit_damage_smoke.cpp	        setVisibility(place.effect, self->visibility);	
+step: a place that ends just now goes on	own/effects/unit_damage_smoke.cpp	!(place.secondsLeft <= 0.0f)	!(place.secondsLeft < 0.0f)
+putOut: the effect is not given free	own/effects/unit_damage_smoke.cpp	    effect->isReleased = 1;	
+putOut: its count stays	own/effects/unit_damage_smoke.cpp	    letGo(place.effect.get());	
+light: across and along swapped	own/effects/unit_damage_smoke.cpp	light(self, place, reachAcross, reachAlong, height);	light(self, place, reachAlong, reachAcross, height);
+light: height of the hull lost	own/effects/unit_damage_smoke.cpp	0, 0, height, 0, 1};	0, 0, 0, 0, 1};
+light: other random stream for the kind	own/effects/unit_damage_smoke.cpp	call(exe::fn::random::bits, kShowRandom)	call(exe::fn::random::bits, kSimulationRandom)
+light: the kind's count is not raised	own/effects/unit_damage_smoke.cpp	    hold(kind);  	    
+light: a shrunk list of kinds is not reported	own/effects/unit_damage_smoke.cpp	if (!first || i >= size()) complain();	
+light: the call's own count stays	own/effects/unit_damage_smoke.cpp	    letGo(made.get());	
+replace: the old effect is not let go	own/effects/unit_damage_smoke.cpp	    letGo(before);	
+replace: the same effect is let go and held again	own/effects/unit_damage_smoke.cpp	    if (before == with) return;	
+letGo: the last user does not delete	own/effects/unit_damage_smoke.cpp	{&object->users}) == 0)	{&object->users}) == 1)
+showEffects: the script's order is not heard	own/effects/unit_damage_smoke.cpp	 || ::units::roleOf(unit).forcedVisible != 0	
+showEffects: showsAll is not heard	own/effects/unit_damage_smoke.cpp	global<u8>(exe::var::showsAll) != 0 || 	
+showEffects: bow spray without its share	own/effects/unit_damage_smoke.cpp	visibility * bowSpray	visibility
+showEffects: told again each time	own/effects/unit_damage_smoke.cpp	    if (unit->shownVisibility == visibility) return;	
+showEffects: the last value is not kept	own/effects/unit_damage_smoke.cpp	    unit->shownVisibility = visibility;	
+showEffects: the stern wave is forgotten	own/effects/unit_damage_smoke.cpp	    setVisibility(unit->sternWave, visibility);	
+showEffects: one funnel too few	own/effects/unit_damage_smoke.cpp	i < unit->funnelSmokeCount	i < unit->funnelSmokeCount - 1

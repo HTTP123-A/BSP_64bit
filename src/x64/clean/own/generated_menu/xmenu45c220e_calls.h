@@ -49,11 +49,11 @@ inline s32 MovieCameraTrack_Destroy(Word self) { return callVia<s32>(k3_0045BE40
 inline s32 EngineMovie_UpdateTracks(Word self) { return callVia<s32>(k3_0045C560, game::exe::fn::planes::BSP_EngineMovie_UpdateTracks, self); }
 inline Object_15* MovieAction_Create(Word a1, Word a2, Word a3, Word a4) { return callVia<Object_15*>(k3_0045DE50, game::exe::fn::other::BSP_MovieAction_Create, 0, {a1, a2, a3, a4}); }
 inline s32 VoiceManager_BeginSoundFade(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_005B9760, game::exe::fn::sound::BSP_VoiceManager_BeginSoundFade, self, {a1, a2, a3}); }
-inline CString* SceneTokenizer_PeekToken(Word self) { return callVia<CString*>(k3_008D8A70, game::exe::fn::other::BSP_SceneTokenizer_PeekToken, self); }
-inline bool SceneTokenizer_ExpectToken(Word self, Word a1) { return callVia<bool>(k3_008D9930, game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, self, {a1}); }
-inline s32 SceneTokenizer_ReadToken(Word self) { return callVia<s32>(k3_008D9980, game::exe::fn::other::BSP_SceneTokenizer_ReadToken, self); }
-inline Object_16* SceneTokenizer_ReadNonemptyString(Word self, Word a1) { return callVia<Object_16*>(k3_008D99F0, game::exe::fn::other::BSP_SceneTokenizer_ReadNonemptyString, self, {a1}); }
-inline s32 SceneTokenizer_ReadInt(Word self, Word a1) { return callVia<s32>(k3_008D9AD0, game::exe::fn::other::BSP_SceneTokenizer_ReadInt, self, {a1}); }
-inline float SceneTokenizer_ReadFloat(Word self, Word a1) { return callFloatVia(k3_008D9B40, game::exe::fn::other::BSP_SceneTokenizer_ReadFloat, self, {a1}); }
+inline CString* SceneTokenizer_PeekToken(Word self) { return callVia<CString*>(k3_008D8A70, game::exe::fn::text::peekWord, self); }
+inline bool SceneTokenizer_ExpectToken(Word self, Word a1) { return callVia<bool>(k3_008D9930, game::exe::fn::text::expectWord, self, {a1}); }
+inline s32 SceneTokenizer_ReadToken(Word self) { return callVia<s32>(k3_008D9980, game::exe::fn::text::readWord, self); }
+inline Object_16* SceneTokenizer_ReadNonemptyString(Word self, Word a1) { return callVia<Object_16*>(k3_008D99F0, game::exe::fn::text::readText, self, {a1}); }
+inline s32 SceneTokenizer_ReadInt(Word self, Word a1) { return callVia<s32>(k3_008D9AD0, game::exe::fn::text::readInteger, self, {a1}); }
+inline float SceneTokenizer_ReadFloat(Word self, Word a1) { return callFloatVia(k3_008D9B40, game::exe::fn::text::readFloat, self, {a1}); }
 }
 }

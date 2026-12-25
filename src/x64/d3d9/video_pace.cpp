@@ -4,6 +4,7 @@
 // simulation runs in fixed 0.05 s steps and interpolates the drawn poses, so any frame rate gives the same game speed.
 #include "video_pace.h"
 #include "ring.h"
+#include "player_root.h"
 #ifndef NOMINMAX
 #define NOMINMAX
 #endif
@@ -76,21 +77,33 @@ int probe_rates(std::vector<int>& out) {
 #else
 // Linux native (linux_p): SDL2 of the process, found at run time (no link dependency). SDL_DisplayMode = {Uint32 format; int w, h, refresh_rate; void* data}
 struct SdlMode { uint32_t format; int w, h, refresh_rate; void* data; };
-template <class F> F sdl(const char* name) { static void* lib = dlopen("libSDL2-2.0.so.0", RTLD_LAZY | RTLD_NOLOAD); return lib ? (F)dlsym(lib, name) : nullptr; }
-int probe_refresh() { auto f = sdl<int (*)(int, SdlMode*)>("SDL_GetCurrentDisplayMode"); SdlMode m{}; return f && f(0, &m) == 0 && m.refresh_rate > 1 ? m.refresh_rate : 0; }
+template <class F> F sdl(const char* name) {   // looked for again until the window side has loaded it (the first question may come before the window)
+    static std::atomic<void*> lib{nullptr}; if (!lib.load()) lib = dlopen("libSDL2-2.0.so.0", RTLD_LAZY | RTLD_NOLOAD);
+    return lib.load() ? (F)dlsym(lib.load(), name) : nullptr;
+}
+// the monitor the game's window is on, as on Windows (monitor_device); 0 = the first one, before there is a window
+int display() {
+    const u32 w = g_window.load(); void* const h = w && ring::window_of ? ring::window_of(w) : nullptr;
+    auto f = sdl<int (*)(void*)>("SDL_GetWindowDisplayIndex"); const int i = h && f ? f(h) : 0; return i > 0 ? i : 0;
+}
+int probe_refresh() { auto f = sdl<int (*)(int, SdlMode*)>("SDL_GetCurrentDisplayMode"); SdlMode m{}; return f && f(display(), &m) == 0 && m.refresh_rate > 1 ? m.refresh_rate : 0; }
 int probe_rates(std::vector<int>& out) {
     auto n = sdl<int (*)(int)>("SDL_GetNumDisplayModes"); auto g = sdl<int (*)(int, int, SdlMode*)>("SDL_GetDisplayMode"); auto c = sdl<int (*)(int, SdlMode*)>("SDL_GetCurrentDisplayMode");
-    SdlMode cur{}; if (!n || !g || !c || c(0, &cur) != 0) return 0;
-    for (int i = 0, k = n(0); i < k; ++i) { SdlMode m{}; if (g(0, i, &m) == 0 && m.w == cur.w && m.h == cur.h && m.refresh_rate > 1) out.push_back(m.refresh_rate); }
+    SdlMode cur{}; if (!n || !g || !c) return 0; const int at = display(); if (c(at, &cur) != 0) return 0;
+    for (int i = 0, k = n(at); i < k; ++i) { SdlMode m{}; if (g(at, i, &m) == 0 && m.w == cur.w && m.h == cur.h && m.refresh_rate > 1) out.push_back(m.refresh_rate); }
     return (int)out.size();
 }
 #endif
 
-// boot.ini beside bin\ (package) gets [video] fps_cap / vsync; other lines stay as they are. The launcher reads it flat (sections ignored).
+// boot.ini (Windows: beside bin\; Linux: the run folder of bsp.sh) gets [video] fps_cap / vsync; other lines stay as they are. The launcher / bsp.sh read
+// it flat (sections ignored). Linux has no boot.ini until the player changes something: made here, as perf_overlay_option.cpp does.
 bool save_boot_ini(int cap, int vs) {
-    const std::string path = home() + "..\\boot.ini";
-    std::ifstream in(path, std::ios::binary); if (!in) return false;
-    std::stringstream ss; ss << in.rdbuf(); in.close(); std::string t = ss.str();
+    const std::string path = player_root("boot.ini");
+    std::ifstream in(path, std::ios::binary);
+#if defined(_WIN32)
+    if (!in) return false;
+#endif
+    std::stringstream ss; if (in) ss << in.rdbuf(); in.close(); std::string t = ss.str();
     const bool crlf = t.find("\r\n") != std::string::npos; const std::string nl = crlf ? "\r\n" : "\n";
     std::vector<std::string> lines; for (size_t a = 0; a <= t.size();) { size_t b = t.find('\n', a); if (b == std::string::npos) b = t.size(); std::string l = t.substr(a, b - a); if (!l.empty() && l.back() == '\r') l.pop_back(); if (b < t.size() || !l.empty()) lines.push_back(l); a = b + 1; }
     const auto key = [](const std::string& l) { const size_t e = l.find('='); if (e == std::string::npos || l.empty() || l[0] == ';' || l[0] == '[') return std::string(); std::string k = l.substr(0, e); while (!k.empty() && (unsigned char)k.back() <= ' ') k.pop_back(); size_t s = 0; while (s < k.size() && (unsigned char)k[s] <= ' ') ++s; return k.substr(s); };
@@ -102,7 +115,7 @@ bool save_boot_ini(int cap, int vs) {
         for (int i = 1; i >= 0; --i) if (!done[i]) lines.insert(lines.begin() + (ptrdiff_t)at, want[i]);
     }
     std::string o; for (auto& l : lines) o += l + nl;
-    std::ofstream out(path + ".tmp", std::ios::binary); if (!out) return false; out << o; out.close();
+    std::ofstream out(path + ".tmp", std::ios::binary); if (!out) return false; out << o; out.close(); if (!out) return false;   // disk full: the old file stays
 #if defined(_WIN32)
     return MoveFileExA((path + ".tmp").c_str(), path.c_str(), MOVEFILE_REPLACE_EXISTING) != 0;
 #else
@@ -154,7 +167,7 @@ bool set(int cap, int vs, bool save) {
     load();
     { std::lock_guard<std::mutex> l(g_mx); g_cap = NormCap(cap); g_vsync = vs; g_set = true; apply_locked(); }
     ring::resync();
-    if (save && !save_boot_ini(g_cap.load(), vs)) glog("video: boot.ini not written (%s..\\boot.ini): the setting holds for this run only", home().c_str());
+    if (save && !save_boot_ini(g_cap.load(), vs)) glog("video: boot.ini not written (%s): the setting holds for this run only", player_root("boot.ini").c_str());
     return true;
 }
 void apply() { if (!configured()) return; { std::lock_guard<std::mutex> l(g_mx); apply_locked(); } ring::resync(); }

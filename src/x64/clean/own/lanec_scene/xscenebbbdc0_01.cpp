@@ -4,16 +4,6 @@
 
 namespace game::xscenebbbdc0 {
 namespace {
-// BBBDC0
-u8 RawInflateStream_IsOpen(RawInflateStream* self) {
-    return self->field_9;
-}
-
-// BBC1C0
-void RawInflateStream_WriteNoop(u32, u32, u32) {
-
-}
-
 // BBC650
 CausticsFactory* CausticsFactory_ScalarDelete(CausticsFactory* self, u32 arg1) {
     self->field_0 = kTable_ProceduralFactory;
@@ -43,8 +33,6 @@ WaterTextureSourceTable* TableShoreWaveFactory_ScalarDelete(WaterTextureSourceTa
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::scene::RawInflateStream_IsOpen), "lanec_scene", "RawInflateStream_IsOpen", GAME_MEMBER(RawInflateStream_IsOpen)},
-    {EXE_ROW(fn::scene::RawInflateStream_WriteNoop), "lanec_scene", "RawInflateStream_WriteNoop", GAME_STDCALL(RawInflateStream_WriteNoop)},
     {EXE_ROW(fn::scene::CausticsFactory_ScalarDelete), "lanec_scene", "CausticsFactory_ScalarDelete", GAME_MEMBER(CausticsFactory_ScalarDelete)},
     {EXE_ROW(fn::scene::ShoreWaveFactory_ScalarDelete), "lanec_scene", "ShoreWaveFactory_ScalarDelete", GAME_MEMBER(ShoreWaveFactory_ScalarDelete)},
     {EXE_ROW(fn::scene::TableCausticsFactory_ScalarDelete), "lanec_scene", "TableCausticsFactory_ScalarDelete", GAME_MEMBER(TableCausticsFactory_ScalarDelete)},

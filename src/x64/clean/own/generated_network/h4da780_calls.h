@@ -75,7 +75,7 @@ inline s32 FrontEndScreens_SetLevel3Set(Word a1, Word a2, Word a3) { return call
 inline s32 FrontEndScreens_SetLevel4Set(Word a1, Word a2, Word a3) { return callVia<s32>(k3_004F8710, game::exe::fn::menu::level4, 0, {a1, a2, a3}); }
 inline s32 MainMenuCommandOwner_SetHelpVariant(Word self, Word a1) { return callVia<s32>(k3_00549620, game::exe::fn::hud::BSP_MainMenuCommandOwner_SetHelpVariant, self, {a1}); }
 inline s32 Observer_PurgeLocked() { return callVia<s32>(k3_00695E40, game::exe::fn::other::BSP_Observer_PurgeLocked_00695e40, 0); }
-inline s32 LuaMachine_RunString(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_006B8AD0, game::exe::fn::script::BSP_LuaMachine_RunString, self, {a1, a2, a3, a4}); }
+inline s32 LuaMachine_RunString(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_006B8AD0, game::exe::fn::script::runString, self, {a1, a2, a3, a4}); }
 inline s32 MarkerClasses_Clear() { return callVia<s32>(k3_006DB2F0, game::exe::fn::other::BSP_MarkerClasses_Clear, 0); }
 inline s32 Session_PurgeNetEntityMessages(Word self) { return callVia<s32>(k3_0076DA60, game::exe::fn::network::BSP_Session_PurgeNetEntityMessages, self); }
 inline s32 Recon_DestroyAllSlots() { return callVia<s32>(k3_008034E0, game::exe::fn::other::BSP_Recon_DestroyAllSlots, 0); }

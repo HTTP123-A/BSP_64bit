@@ -87,17 +87,25 @@ This software uses code of FFmpeg (http://ffmpeg.org) licensed under the LGPLv2.
 bink64/BUILD_LINUX.sh and put the new libbink64.so into lib/.
 
 --------------------------------------------------------------------------------
-NVIDIA DLSS (Deep Learning Super Sampling) - renderer upscaler (upscaler=dlss), builds made with the NVIDIA DLSS SDK only
+NVIDIA DLSS (Deep Learning Super Sampling) - renderer upscaler (upscaler=dlss, dlss=quality|balanced|performance), builds made with the NVIDIA DLSS SDK only
 --------------------------------------------------------------------------------
-This software contains the NVIDIA DLSS runtime (nvngx_dlss.dll on Windows, libnvidia-ngx-dlss.so on Linux), redistributed in object code
-form under the NVIDIA RTX SDKs licence. Copyright (c) NVIDIA Corporation. All rights reserved.
-NVIDIA, the NVIDIA logo, DLSS and GeForce RTX are trademarks and/or registered trademarks of NVIDIA Corporation in the U.S. and other
+This software contains NVIDIA DLSS / NGX object code of the NVIDIA DLSS SDK, redistributed in object code form only, as part of this application,
+under the NVIDIA RTX SDKs licence:
+  Windows package  nvngx_dlss.dll (the DLSS runtime) beside the program
+  Linux package    lib/libnvidia-ngx-dlss.so.<version> (the DLSS runtime; NGX loads it from lib/, bsp.sh BSP_DLSS_PATH) and the NGX loader
+                   (libnvsdk_ngx.a) linked into bin/bsp_native
+Copyright (c) NVIDIA Corporation. All rights reserved. NVIDIA Corporation and its suppliers keep all rights, title and interest in this code.
+It is provided by NVIDIA "AS IS", without warranty of any kind. You may not reverse engineer, decompile or disassemble it, remove its copyright or
+other notices, bypass its technical limitations, or distribute it on its own (as a stand-alone product); it is licensed for systems with NVIDIA GPUs.
+Without the runtime file, or on a GPU without DLSS, the renderer uses FSR 2 or TAA instead.
+NVIDIA, the NVIDIA logo, DLSS, NVIDIA RTX and GeForce RTX are trademarks and/or registered trademarks of NVIDIA Corporation in the U.S. and other
 countries. This build is not sponsored or endorsed by NVIDIA Corporation.
 
+--------------------------------------------------------------------------------
 DXVK 3.2.1 (zlib licence) - Linux package only: lib/libdxvk_d3d11.so.0, lib/libdxvk_dxgi.so.0 (Direct3D 11 on Vulkan)
-==============================================================================================================Copyright (c) 2017 Philip Rebohle, (c) 2019 Joshua Ashton, (c) 2019 Robin Kertels, (c) 2023 Jeffrey Ellison. This is an ALTERED version: two small patches by the BSP project
+--------------------------------------------------------------------------------
+Copyright (c) 2017 Philip Rebohle, (c) 2019 Joshua Ashton, (c) 2019 Robin Kertels, (c) 2023 Jeffrey Ellison. This is an ALTERED version: two small patches by the BSP project
 (src/x64/renderer/linux/dxvk_bsp: ray-query extensions only with DXVK_BSP_RT=1, VK_NVX extensions kept only with DXVK_NATIVE_NVX=1);
 without those variables it behaves as the original. zlib licence: this software is provided 'as-is', without any express or implied warranty;
 the origin of this software must not be misrepresented; altered source versions must be plainly marked as such; this notice may not be removed
 or altered from any source distribution.
-=======

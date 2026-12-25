@@ -1,0 +1,15 @@
+# shotkey_input_menu.txt - short hidden run (m3_input.sh): title, main menu, Print Screen twice. With BSP_SHOT_DIR pointing at a folder that cannot be made, the
+# plant of the write failure: one log line "screenshot: not saved: ..." per press, a toast "Screenshot failed", no crash, the run ends with code 0.
+state 5 60
+w 3
+mark title: Return
+key Return
+w 5
+mark main menu: PrintScreen
+key PrintScreen
+w 3
+mark main menu: PrintScreen again
+key PrintScreen
+w 3
+mark end
+end

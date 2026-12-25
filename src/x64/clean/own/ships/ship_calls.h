@@ -1,5 +1,6 @@
 // ship_calls.h - the functions and variables of the game that ships need and script/calls.h does not have. The only place with addresses, besides the tables of what we replace.
 #pragma once
+#include "../shared/exe_fields.h"
 #include "../shared/owners.h"
 #include "ship_types.h"
 #include "../exe/addresses.h"
@@ -104,6 +105,13 @@ inline void removeGroups(Shape* shape, u32 groups) { thiscall<void, ::game::exe:
 inline float forwardSpeed(const void* body) { return thiscall<float, ::game::exe::fn::body::axisSpeed>(body); }
 inline float referenceSpeed(const Unit* ship) { return thiscall<float, ::game::exe::fn::hullBody::referenceSpeed>(ship); }       // ? with the power-ups
 inline float waterHeight(float x, float z) { return thiscall<float, ::game::exe::fn::sea::waveHeight>(reinterpret_cast<const Ref<void>*>(reinterpret_cast<const u8*>(owners::game<Ref<Game>>().get()) + 0x19F0)->get(), x, z); }
+// the sea of the picture at x, z without the coast masks waterHeight takes off (those read 0 in whole missions, IJN23 24.12): for what is only seen
+inline float openSeaHeight(float x, float z) {
+    const auto at = [](const void* base, u32 offset) { return reinterpret_cast<const Ref<void>*>(static_cast<const u8*>(base) + offset)->get(); };
+    const void* const world = at(owners::game<Ref<Game>>().get(), offsetof(exe_fields::Game, sea));
+    const void* const field = world ? at(world, offsetof(exe_fields::Sea, waves)) : nullptr;             // ocean/field.cpp WaterOfWorld
+    return field ? thiscall<float, ::game::exe::fn::ocean::BSP_OceanWaveField_SampleHeight>(field, x, z) : 0.0f;
+}
 inline u32 randomBits(u32 stream) { return fastcall<u32, ::game::exe::fn::random::bits>(ptr<void>(stream), 0); }           // 1 = the simulation, 0 = only what is seen
 inline float randomForShow(float low, float high) { return fastcall<float, ::game::exe::fn::random::between>(nullptr, 0, low, high); }
 inline float stepped(float value, float target, float most) { thiscall<void, ::game::exe::fn::math::stepTowards>(&value, target, most); return value; }

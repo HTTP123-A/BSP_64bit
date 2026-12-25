@@ -1,0 +1,50 @@
+take: blocks of 1 byte from the ring, too	own/shared/game_allocator.cpp	kHeapBytes = 1;	kHeapBytes = 2;
+take: without the lock	own/shared/game_allocator.cpp	void* take(GameAllocator* self, u32 bytes) {	void* take(GameAllocator* self, u32 bytes) { struct Guard { explicit Guard(Lock*) {} };
+take: an empty ring is not noticed	own/shared/game_allocator.cpp	if (!self->free.isEmpty(bytes)) return	if (true) return
+take: the ring is not used	own/shared/game_allocator.cpp	if (!self->free.isEmpty(bytes)) return	if (false) return
+take: looks at the ring before it has the lock	own/shared/game_allocator.cpp	void* take(GameAllocator* self, u32 bytes) {	void* take(GameAllocator* self, u32 bytes) { if (bytes < 1 && self->free.isEmpty(bytes)) { Guard late(&self->lock); return self->storage + self->used; }
+take: the storage begins 4 bytes later	own/shared/game_allocator.cpp	self->storage + self->used	self->storage + self->used + 4
+take: the empty block uses up 4 bytes	own/shared/game_allocator.cpp	(bytes + 3) & ~3u	(bytes + 4) & ~3u
+take: the heap is asked for more	own/shared/game_allocator.cpp	malloc, 0, {bytes}	malloc, 0, {bytes + 1}
+ring take: not counted	own/shared/block_ring.h>own/shared/game_allocator.cpp	--count;	
+ring take: no wrap at the start of the ring	own/shared/block_ring.h>own/shared/game_allocator.cpp	(last[size] - 1) & kPlaceMask	last[size] - 1
+ring take: the oldest block	own/shared/block_ring.h>own/shared/game_allocator.cpp	places[last[size]].get()	places[first[size]].get()
+ring put: no wrap at the end of the ring	own/shared/block_ring.h>own/shared/game_allocator.cpp	return (place + 1) & kPlaceMask	return place + 1
+ring put: the next part is overwritten	own/shared/block_ring.h>own/shared/game_allocator.cpp	next != size && last[part] == first[next]	false
+ring put: a block of an empty part is moved	own/shared/block_ring.h>own/shared/game_allocator.cpp	if (!isEmpty(next)) std::swap	std::swap
+ring put: the next part keeps its start	own/shared/block_ring.h>own/shared/game_allocator.cpp	first[next] = after(first[next]);	
+ring put: the next part keeps its end	own/shared/block_ring.h>own/shared/game_allocator.cpp	last[next] = after(last[next]);	
+ring put: the moved block goes to the wrong part	own/shared/block_ring.h>own/shared/game_allocator.cpp	part = next;	
+ring put: the last size is left out	own/shared/block_ring.h>own/shared/game_allocator.cpp	(next + 1) % SIZES	(next + 1) % (SIZES - 1)
+ring put: size 128 has no next one	own/shared/block_ring.h>own/shared/game_allocator.cpp	(size + 1) % SIZES	(size + 1) % (SIZES + 1)
+ring put: the most is lost	own/shared/block_ring.h>own/shared/game_allocator.cpp	std::max(most, ++count)	++count
+ring put: the counts without a sign	own/shared/block_ring.h>own/shared/game_allocator.cpp	std::max(most, ++count)	std::max<u32>(most, ++count)
+ring clear: other parts	own/shared/block_ring.h>own/shared/game_allocator.cpp	size * (kPlaces / SIZES)	size * (kPlaces / SIZES + 1)
+ring clear: the end of size 0 is -1	own/shared/block_ring.h>own/shared/game_allocator.cpp	size == 0 ? kPlaceMask : ~0u	~0u
+ring clear: the counts stay	own/shared/block_ring.h>own/shared/game_allocator.cpp	count = most = 0;	count = 0;
+putSmall: another size	own/shared/game_allocator.cpp	ring->put(block->get(), bytes)	ring->put(block->get(), bytes ^ 1)
+put: without the lock	own/shared/game_allocator.cpp	void put(GameAllocator* self, void* block, u32 bytes) {	void put(GameAllocator* self, void* block, u32 bytes) { struct Guard { explicit Guard(Lock*) {} };
+put: into a pool that is gone	own/shared/game_allocator.cpp	} else if (!poolIsGone()) {	} else {
+put: only a byte of the flag	own/shared/game_allocator.cpp	!poolIsGone()	!static_cast<u8>(poolIsGone())
+put: a heap block is not freed	own/shared/game_allocator.cpp	call(::game::exe::fn::shared::free, 0, {block});	
+construct: the storage is not empty	own/shared/game_allocator.cpp	self->used = 0;	
+construct: the lock counts from chance	own/shared/game_allocator.cpp	self->lock.depth = 0;	
+construct: the ring is left as it is	own/shared/game_allocator.cpp	self->free.clear();	
+construct: the lock is not made	own/shared/game_allocator.cpp	call(global<u32>(::game::exe::var::scene::startLock), 0, {&self->lock});	
+destroy: the pool is not marked as gone	own/shared/game_allocator.cpp	poolIsGone() = 1;	
+destroy: the lock is let go once only	own/shared/game_allocator.cpp	while (self->lock.depth > 0)	if (self->lock.depth > 0)
+destroy: the lock stays	own/shared/game_allocator.cpp	call(global<u32>(::game::exe::var::scene::endLock), 0, {&self->lock});	
+destroy: the place still points at it	own/shared/game_allocator.cpp	allocatorPlace().address = 0;	
+get: without the lock	own/shared/game_allocator.cpp	Guard guard(singletons().lock.get());	
+get: made twice by two threads	own/shared/game_allocator.cpp	if (!place) {	{
+get: too little memory	own/shared/game_allocator.cpp	allocate(sizeof(GameAllocator))	allocate(sizeof(GameAllocator) - 4)
+get: no memory is not noticed	own/shared/game_allocator.cpp	memory ? construct(static_cast<GameAllocator*>(memory)) : nullptr	construct(static_cast<GameAllocator*>(memory))
+get: not in the list	own/shared/game_allocator.cpp	call(::game::exe::fn::scene::endSingleton, &singletons(), {place});	
+get: nothing in the list without memory	own/shared/game_allocator.cpp	call(::game::exe::fn::scene::endSingleton	if (place) call(::game::exe::fn::scene::endSingleton
+scripts take: the wrong size	own/shared/game_allocator.cpp	return take(getAllocator(), bytes); }	return take(getAllocator(), bytes + 1); }
+scripts take: straight from the heap	own/shared/game_allocator.cpp	return take(getAllocator(), bytes); }	return call<void*>(::game::exe::fn::shared::malloc, 0, {bytes}); }
+scripts take: nothing	own/shared/game_allocator.cpp	return take(getAllocator(), bytes); }	getAllocator(); return nullptr; }
+scripts put: size and block changed over	own/shared/game_allocator.cpp	{ put(getAllocator(), block, bytes); }	{ put(getAllocator(), reinterpret_cast<void*>(uintptr_t(bytes)), addressOf(block)); }
+scripts put: size 0	own/shared/game_allocator.cpp	{ put(getAllocator(), block, bytes); }	{ put(getAllocator(), block, 0); }
+scripts put: straight to the heap	own/shared/game_allocator.cpp	{ put(getAllocator(), block, bytes); }	{ call(::game::exe::fn::shared::free, 0, {block}); }
+scripts put: nothing	own/shared/game_allocator.cpp	{ put(getAllocator(), block, bytes); }	{ getAllocator(); }

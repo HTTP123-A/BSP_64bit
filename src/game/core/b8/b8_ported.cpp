@@ -12,12 +12,6 @@ inline float Length(const V3& v) {         // 419440 (the exe sums y, x, z)
     return static_cast<float>(std::sqrt(static_cast<double>(static_cast<float>(double(v.y) * v.y + double(v.x) * v.x + double(v.z) * v.z))));
 }
 inline V3 Scaled(const V3& v, float k) { return {v.x * k, v.y * k, v.z * k}; }   // 414260
-inline V3 Normalized(const V3& v) { const float n = Length(v); return Scaled(v, n > 0.0f ? 1.0f / n : 0.0f); }
-inline float Dot(const V3& a, const V3& b) { return static_cast<float>(double(a.x) * b.x + double(a.y) * b.y + double(a.z) * b.z); }
-inline V3 Cross(const V3& a, const V3& b) {                                      // 4F9B30
-    return {static_cast<float>(double(b.z) * a.y - double(b.y) * a.z), static_cast<float>(double(b.x) * a.z - double(b.z) * a.x),
-            static_cast<float>(double(b.y) * a.x - double(b.x) * a.y)};
-}
 
 // ---- small ones
 B8_FN(f942130);
@@ -272,26 +266,6 @@ u32 __fastcall fBDFD80(u32 self, u32, u32 ret, u32 itMap, u32 node) {
     return ret;
 }
 
-// ---- view matrix: rows x = right, y = up, z = forward in columns 0..2, translation in row 3
-B8_FN(fB63F10);
-u32 __fastcall fB63F10(u32 out, u32 pEye, u32 pTarget, V3 up) {
-    B8_IN(fB63F10);
-    up = Normalized(up);
-    const V3 eye = Vec(pEye), target = Vec(pTarget);
-    const V3 fwd = Normalized({target.x - eye.x, target.y - eye.y, target.z - eye.z});
-    if (std::fabs(Dot(up, fwd)) > M<double>(::game::exe::var::rdata::rdata_D62BA0)) {   // looking along up (> 0.999): tilt up a little
-        const float ax = std::fabs(fwd.x), ay = std::fabs(fwd.y), az = std::fabs(fwd.z);
-        const double k = M<double>(::game::exe::var::rdata::rdata_D7A3A0);              // 0.1
-        if (ax > ay && ax > az) up.z = static_cast<float>(fwd.x * k + up.z);
-        else if (ay > ax && ay > az) up.x = static_cast<float>(fwd.y * k + up.x);
-        else if (az > ax && az > ay) up.x = static_cast<float>(fwd.z * k + up.x);
-    }
-    const V3 r = Normalized(Cross(up, fwd)), u = Normalized(Cross(fwd, r));
-    const float m[16] = {r.x, u.x, fwd.x, 0.0f, r.y, u.y, fwd.y, 0.0f, r.z, u.z, fwd.z, 0.0f, -Dot(eye, r), -Dot(eye, u), -Dot(eye, fwd), 1.0f};
-    memcpy(reinterpret_cast<void*>(out), m, sizeof m);
-    return out;
-}
-
 // ---- gun bots. +34 skill, +38 command target, +50 own unit; vtable +38 SetTarget, +44 Target
 inline u32 Target(u32 bot) { return Virt(bot, 0x44); }
 inline bool IsKind(u32 entity, u32 kind) { return Virt<u8>(entity, 0x5C, kind) != 0; }
@@ -418,7 +392,6 @@ const Row kRows[] = {
     {::game::exe::fn::ai::GunBot_BallisticAimAndFireTick, 5, {0x83, 0xEC, 0x20, 0x53, 0x56}, B8_ENTRY(f9030C0), &n_f9030C0, "GunBot_BallisticAimAndFireTick"},
     {::game::exe::fn::units::highestPoints, 5, {0xA1, 0xA8, 0x88, 0xE1, 0x00}, B8_ENTRY(f942130), &n_f942130, "team_support_points_cap"},
     {::game::exe::fn::planes::BSP_PilotBot_CreateTakeoffTask, 7, {0x6A, 0xFF, 0x68, 0xBB, 0x01, 0xCB, 0x00}, B8_ENTRY(f9CFF40), &n_f9CFF40, "PilotBot_CreateTakeoffTask"},
-    {::game::exe::fn::cameraInput::lookAt, 6, {0x83, 0xEC, 0x34, 0x56, 0x8B, 0xF1}, B8_ENTRY(fB63F10), &n_fB63F10, "Matrix_BuildLookAt"},
     {::game::exe::fn::other::BSP_NativePhysicalIndex_EraseIterator_00BDFD80, 6, {0x64, 0xA1, 0x00, 0x00, 0x00, 0x00}, B8_ENTRY(fBDFD80), &n_fBDFD80, "NativePhysicalIndex_EraseIterator"},
     {::game::exe::fn::ships::DYN_ConvexHull_SpliceBackToBack_00C38F90, 5, {0x83, 0xEC, 0x08, 0x55, 0x56}, B8_ENTRY(fC38F90), &n_nC38F90, "ConvexHull_SpliceBackToBack"},
 };

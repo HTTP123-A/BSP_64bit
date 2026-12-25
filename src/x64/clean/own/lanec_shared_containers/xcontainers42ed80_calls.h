@@ -29,5 +29,5 @@ inline s32 STL_UninitializedCopySettingsKeyedStrings(Word self, Word edx_, Word 
 inline s32 function_839F70(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00839F70, game::exe::fn::other::fn_839F70, 0, {a1, a2, a3}); }
 inline s32 function_83A7A0(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0083A7A0, game::exe::fn::script::fn_83A7A0, self, {a1, a2, a3}); }
 inline s32 function_83AA60(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0083AA60, game::exe::fn::other::fn_83AA60, self, {a1, a2, a3}); }
-inline Object_35* function_84FC50(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<Object_35*>(k3_0084FC50, game::exe::fn::scene::fn_84FC50, self, {a1, a2, a3, a4, a5}); }
+inline Object_35* function_84FC50(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<Object_35*>(k3_0084FC50, game::exe::fn::text::constructNumberNode, self, {a1, a2, a3, a4, a5}); }
 }

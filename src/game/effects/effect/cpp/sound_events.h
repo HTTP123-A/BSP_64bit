@@ -68,10 +68,12 @@ inline ParameterRange* __fastcall findEventParameter(const SoundEvent* self, Edx
     int32_t found = 0;
     for (int32_t i = 0; i < options->parameterCount; ++i)
         if (compareNoCase(options->parameters[i].name, name) == 0) { found = i; break; }
-    *out = options->parameters[found];
+    if (options->parameterCount <= 0) *out = {0xFFFFFFFFu, 0.0f, 0.0f, nullptr};   // memreview: its .fev has no such event; the game took 16 bytes nobody had written
+    else *out = options->parameters[found];
     return out;
 }
 inline void __fastcall setEventParameter(SoundEvent* self, Edx, int32_t index, float value) {
+    if (index < 0 || index >= optionsOf(self->sample)->parameterCount) return;   // memreview
     if (self->parameters.count <= index) {
         self->parametersChanged = 1;
         resizeEventParameters(&self->parameters, index + 1);

@@ -9,6 +9,7 @@
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../../shared/strings.h"
 #include "../torpedo_sight.h"
+#include "own/effects/effect_parts.h"
 #include "../clock.h"
 
 namespace weapons::parts {
@@ -148,12 +149,21 @@ FIELD_AT(Torpedo, depth, 0x47C); FIELD_AT(Torpedo, swimSeconds, 0x498);
 Vec3 placeIn(const Vec3& v, const Matrix& m) { return turned(v, m) + m.place; }
 constexpr s32 kBubbles = 4;                                                  // the bubbles part of a torpedo's wake (its foam trail)
 void firstBubbles(Effect* wake, Counted<Effect>& part) { call(exe::fn::effect::childOfKind, wake, {&part, kBubbles}); }
-void retireBubbles(Effect* wake, Counted<Effect>& part) {                 // every bubbles part let go, from the one in hand: retire, ask again
-    while (part) {
-        call(exe::fn::effect::retireChild, wake, {part});                    // lets go of our hold
-        part.address = 0;
-        firstBubbles(wake, part);
-    }
+struct Strip : effects::Part { s32 isWaiting, startedForwards; float time, idleTime, startTime; };      // one foam strip (effects/foam_trail.cpp FoamPart)
+FIELD_AT(Strip, isWaiting, 0x1C); FIELD_AT(Strip, startTime, 0x2C);
+void leaveNoTrail(Effect* wake) {                                         // no strip draws from now on: torpedo_sight.h says why they are not all stopped
+    auto* const effect = reinterpret_cast<effects::Effect*>(wake);
+    const game::Guard guard(effects::effectLock());
+    const auto place = [effect](s32 i) {
+        effects::Part* const part = effect->running[i].get();
+        return part && part->type == kBubbles ? static_cast<Strip*>(part) : nullptr;
+    };
+    torpedo_sight::leaveNoTrail(place, effect->running.count, [wake](Strip* strip) {
+        Counted<Strip> hold{};
+        hold.set(strip);
+        call(exe::fn::effect::retireChild, wake, {hold});                    // lets go of our hold
+        hold.address = 0;
+    });
 }
 void updateWakeOf(Torpedo* torpedo, float seconds) {
     torpedo->swimSeconds += seconds;
@@ -174,16 +184,14 @@ void updateWakeOf(Torpedo* torpedo, float seconds) {
     at<u32>(wake, 0x2C) = 0;
     if (sight.wake) {                                                     // ours [realism] torpedo_wake (torpedo_sight.h)
         if (!torpedo_sight::keepsTrail(drive, torpedo->swimSeconds)) {   // oxygen after its launch bubbles, electric: no foam trail
-            Counted<Effect> trail{};
-            firstBubbles(wake, trail);
-            retireBubbles(wake, trail);
+            leaveNoTrail(wake);
             return;                                                       // not the rule below: it stops the whole wake (sound, bubbles) without a trail
         }
     }
     if (!(at<float>(torpedo->flight.cls.get(), 0xF4) > 0.0f)) return;
     Counted<Effect> bubbles{};
     firstBubbles(wake, bubbles);
-    if (2.0f * torpedo->depth > worldOf(torpedo).place.y) retireBubbles(wake, bubbles);
+    if (2.0f * torpedo->depth > worldOf(torpedo).place.y) leaveNoTrail(wake);
     else if (!bubbles) {
         call(exe::fn::pointEffect::stopAllParts, wake);
         call(exe::fn::effect::stop, wake);

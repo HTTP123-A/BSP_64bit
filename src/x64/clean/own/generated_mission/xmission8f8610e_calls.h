@@ -36,7 +36,7 @@ constexpr u32 kText_TorpedoBot = game::exe::var::text::TorpedoBot;   // "Torpedo
 constexpr u32 kText_unnamed_MBotClass = game::exe::var::text::unnamed_MBotClass;   // "unnamed MBotClass"
 inline s32& g_E19988 = global<s32>(game::exe::var::skills::depthCharge);
 inline s32& g_E1998C = global<s32>(game::exe::var::skills::torpedo);
-inline s32& g_E19990 = global<s32>(game::exe::var::data::data_E19990);
+inline s32& g_E19990 = global<s32>(game::exe::var::skills::artillery);
 inline s32& g_E19994 = global<s32>(game::exe::var::skills::aimErrors);
 inline s32& g_E19998 = global<s32>(game::exe::var::skills::bullet);
 inline s32& g_E1999C = global<s32>(game::exe::var::data::data_E1999C);
@@ -56,7 +56,7 @@ inline s32 LuaStateOwner_Open(Word self, Word a1) { return callVia<s32>(k3_00B6A
 inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BF67A7, game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
 inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return callVia<s32>(k3_004134F0, game::exe::fn::other::BSP_Matrix_Copy4x4X87, self, {a1}); }
 inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline s32 NativeString_Duplicate(Word self) { return callVia<s32>(k3_00438E40, game::exe::fn::other::BSP_NativeString_Duplicate, self); }
+inline s32 NativeString_Duplicate(Word self) { return callVia<s32>(k3_00438E40, game::exe::fn::text::duplicateOnHeap, self); }
 inline s32 construct_borrowed_cstring_key(Word self, Word a1) { return callVia<s32>(k3_00438F80, game::exe::fn::other::construct_borrowed_cstring_key_00438f80, self, {a1}); }
 inline s32 transfer_cstring_key(Word self, Word a1) { return callVia<s32>(k3_00438FE0, game::exe::fn::other::transfer_cstring_key_00438fe0, self, {a1}); }
 inline s32 destroy_cstring_key(Word self) { return callVia<s32>(k3_00439000, game::exe::fn::other::destroy_cstring_key_00439000, self); }

@@ -1,6 +1,7 @@
 // by hand: fix_menu, 15.12.2026; the judge: weak
 #include "own/auto/checked_iterators.h"
 #include "h7d3e60_calls.h"
+#include "own/scene/points_or_middle.h"
 
 namespace game::h7d3e60 {
 namespace {
@@ -142,7 +143,7 @@ void PlaneClass_BindModelData_Provisional(PlaneClassBase* self) {
             characterString.field_14 = 0;
             characterString.field_4 = 0;
             exe::CharacterString_AssignCounted(&characterString, kText_groundpoint, 11);
-            auto* lastNamedPointGroup2 = exe::GameResource_FindLastNamedPointGroup(part<s32>(self->items_0, 80), &characterString, value4);
+            auto* lastNamedPointGroup2 = ::scene::pointsOrMiddle(exe::GameResource_FindLastNamedPointGroup(part<s32>(self->items_0, 80), &characterString, value4), "groundpoint", 1, value4);   // memreview
             if (characterString.field_18 >= 16u) exe::free(at<s32>(&characterString, 4));
             characterString.field_18 = 15u;
             characterString.field_14 = 0;
@@ -220,11 +221,17 @@ void PlaneClass_BindModelData_Provisional(PlaneClassBase* self) {
         characterString.field_4 = 0;
         exe::CharacterString_AssignCounted(&characterString, kText_enginefire, 10);
         auto* lastNamedPointGroup3 = exe::GameResource_FindLastNamedPointGroup(part<s32>(self->items_0, 80), &characterString, i);
-        checked::checkIndex<12>(advance(lastNamedPointGroup3, 68), 0);
-        auto* child_4816 = lastNamedPointGroup3->field_48.get();
-        characterString.field_24 = child_4816->field_0;
-        characterString.field_28 = child_4816->field_4;
-        characterString.field_2C = child_4816->field_8;
+        if (lastNamedPointGroup3) {
+            checked::checkIndex<12>(advance(lastNamedPointGroup3, 68), 0);
+            auto* child_4816 = lastNamedPointGroup3->field_48.get();
+            characterString.field_24 = child_4816->field_0;
+            characterString.field_28 = child_4816->field_4;
+            characterString.field_2C = child_4816->field_8;
+        }
+        else {                                                             // memreview: the exe read address 48h
+            x32::glog("plane class: its model has no point \"enginefire%d\", the fire burns in the middle", i);
+            characterString.field_24 = characterString.field_28 = characterString.field_2C = 0.0f;
+        }
         exe::MSVC_Vector12_PushBack(&self->field_148, &characterString.field_24);
         if (characterString.field_18 >= 16u) exe::free(at<s32>(&characterString, 4));
     }
@@ -238,7 +245,7 @@ void PlaneClass_BindModelData_Provisional(PlaneClassBase* self) {
         characterString.field_4 = 0;
         exe::CharacterString_AssignCounted(&characterString, kText_wave, 4);
         const s32 value7 = value6 + 1;
-        auto* lastNamedPointGroup4 = exe::GameResource_FindLastNamedPointGroup(part<s32>(self->items_0, 80), &characterString, value7);
+        auto* lastNamedPointGroup4 = ::scene::pointsOrMiddle(exe::GameResource_FindLastNamedPointGroup(part<s32>(self->items_0, 80), &characterString, value7), "wave");   // memreview
         if (characterString.field_18 >= 16u) exe::free(at<s32>(&characterString, 4));
         characterString.field_18 = 15u;
         characterString.field_14 = 0;
@@ -530,6 +537,10 @@ void PlaneClass_BindModelData_Provisional(PlaneClassBase* self) {
             value2 = (value2 & 0xFFFFFFu) | exe::GameResource_ContainsNamedPointGroup(part<s32>(self->items_0, 80), &characterString, value13) * 0x1000000;
             if (characterString.field_18 >= 16u) exe::free(at<s32>(&characterString, 4));
             if (value2 >> 24 == 0u) break;
+            if (self->field_5A0 >= 4) {                                    // memreview: the class has four places, behind them their number and the effect
+                x32::glog("plane class: its model has more than four points \"contrail\", the rest is left out");
+                break;
+            }
             characterString.field_18 = 15u;
             characterString.field_14 = 0;
             characterString.field_4 = 0;

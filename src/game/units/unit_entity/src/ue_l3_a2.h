@@ -8,7 +8,7 @@ namespace ue {
 constexpr u32 l3a2_kTimedFlagCtor = ::game::exe::fn::other::BSP_MovieTimedFlag_Construct;    // thiscall(rec)(float) ret 4
 constexpr u32 l3a2_kRecAssign = ::game::exe::fn::menu::MovieRecord38_Assign;        // thiscall(dst)(src) ret 4 (MovieRecord38_Assign)
 constexpr u32 l3a2_kRecCopy = ::game::exe::fn::scene::fn_457FF0;          // thiscall(dst)(src) ret 4 (copy construct)
-constexpr u32 l3a2_kDestroyStorage = ::game::exe::fn::scene::NativeStringAt4_DestroyStorage;   // thiscall(rec)
+constexpr u32 l3a2_kDestroyStorage = ::game::exe::fn::text::destroyStringAt4;   // thiscall(rec)
 constexpr u32 l3a2_kPoolGet = ::game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, l3a2_kPoolReturn = ::game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock;   // -> pool; thiscall(pool)(p, n, 1) ret 0Ch
 constexpr u32 l3a2_kLastSampleTime = ::game::exe::fn::other::BSP_EntityTrack_LastSampleTime;   // thiscall(track) -> st0
 constexpr u32 l3a2_kFindSampleBefore = ::game::exe::fn::scene::EntityTrack_FindSampleBefore; // thiscall(track)(it*, t) ret 8

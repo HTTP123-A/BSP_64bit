@@ -392,19 +392,6 @@ void Transform_InvalidateValidDescendants(Transform* self) {
     }
 }
 
-// B6FCB0
-Matrix* Camera_GetViewMatrix(Camera* self) {
-    const u32 value = u8(self->flags);
-    if (!(value & 8)) {
-        if (!(value & 2)) exe::Transform_RefreshWorldMatrix(self);
-        struct { Matrix part; u8 rest[60]; } matrix_{};
-        Matrix& matrix = matrix_.part;
-        exe::Matrix_Copy4x4X87(&self->inverseWorld, exe::Matrix_InvertOrthogonalScaledAffine(&matrix, &self->world));
-        self->flags |= 8;
-    }
-    return &self->inverseWorld;
-}
-
 // B855A0
 s32 DrawSection_GetInstanceCount(DrawSection* self) {
     return self->field_1C;
@@ -475,7 +462,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::LogicalIndexStream_GetBaseIndex), "lanec_scene", "LogicalIndexStream_GetBaseIndex", GAME_MEMBER(LogicalIndexStream_GetBaseIndex)},
     {EXE_ROW(fn::planes::BSP_Plane_Transform), "lanec_scene", "Plane_Transform", GAME_MEMBER(Plane_Transform)},
     {EXE_ROW(fn::scene::forgetWorldPlace), "lanec_scene", "Transform_InvalidateValidDescendants", GAME_MEMBER(Transform_InvalidateValidDescendants)},
-    {EXE_ROW(fn::cameraInput::viewOfCamera), "lanec_scene", "Camera_GetViewMatrix", GAME_MEMBER(Camera_GetViewMatrix)},
     {EXE_ROW(fn::scene::DrawSection_GetInstanceCount), "lanec_scene", "DrawSection_GetInstanceCount", GAME_MEMBER(DrawSection_GetInstanceCount)},
     {EXE_ROW(fn::ocean::random), "lanec_scene", "RandomState_NextU32", GAME_MEMBER(RandomState_NextU32)},
     {EXE_ROW(fn::other::BSP_RandomState_UniformFloatRange), "lanec_scene", "RandomState_UniformFloatRange", GAME_MEMBER(RandomState_UniformFloatRange)},
@@ -483,7 +469,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::random::between), "lanec_scene", "Random_UniformFloatRange", GAME_MEMBER(Random_UniformFloatRange)},
 };
 extern "C" const x32::Fn k3a_00A6F460 = GAME_REGISTERS(luaH_getnum); extern "C" void k3_00A6F460(x32::Cpu& c) { k3a_00A6F460(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00B6FCB0 = GAME_MEMBER(Camera_GetViewMatrix); extern "C" void k3_00B6FCB0(x32::Cpu& c) { k3a_00B6FCB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A6BAD0 = GAME_REGISTERS(luaO_rawequalObj); extern "C" void k3_00A6BAD0(x32::Cpu& c) { k3a_00A6BAD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A6F4F0 = GAME_REGISTERS(luaH_getstr); extern "C" void k3_00A6F4F0(x32::Cpu& c) { k3a_00A6F4F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A6F530 = GAME_REGISTERS(luaH_get); extern "C" void k3_00A6F530(x32::Cpu& c) { k3a_00A6F530(c); }   // K3 direct target

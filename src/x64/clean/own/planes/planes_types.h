@@ -326,7 +326,7 @@ inline const Vec3* fromTouchdown(const void* site, Vec3& local, const Vec3& plac
 }
 
 // ---- squadrons
-constexpr s32 kMostPlanes = 7;
+constexpr s32 kMostPlanes = 7;                                               // words of the list as the game lays it out: five planes, the formation, the tightness
 struct PlaneList {
     s32 count;
     Ref<Plane> items[kMostPlanes];

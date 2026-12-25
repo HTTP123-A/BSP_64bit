@@ -13,7 +13,7 @@ AIP(::game::exe::fn::ai::BSP_LandFort_MayFollowTarget, "fort_mayfollow_744b30", 
 AIP(::game::exe::fn::mission::AttackerHandle_Repoint, "atkhandle_repoint_6e1b90", RK_EAX, atkhandle_repoint_6e1b90)
 AIP(::game::exe::fn::scene::EntityOrder_ApplyFireTargetOrder, "order_firetarget_8438b0", RK_VOID, order_firetarget_8438b0)
 AIP(::game::exe::fn::ai::DYN_TaskManager_Destroy_00C40FF0, "dyn_taskmgr_destroy_c40ff0", RK_VOID, dyn_taskmgr_destroy_c40ff0)
-AIP(::game::exe::fn::ai::BSP_InputActions_RetargetMouseBindings_Provision, "input_retarget_a92840", RK_VOID, input_retarget_a92840)
+AIP(::game::exe::fn::input::bindToMouse, "input_retarget_a92840", RK_VOID, input_retarget_a92840)
 AIP(::game::exe::fn::scene::cameraMoved, "cam_refreshdir_b70660", RK_VOID, cam_refreshdir_b70660)
 AIP(::game::exe::fn::ai::BSP_Ai_CollectSpawnPointClassRecords, "ai_spawnclassrecs_A08020", RK_VOID, ai_spawnclassrecs_a08020)
 AIP(::game::exe::fn::ai::BSP_TurnPathPlanner_Plan, "turnpath_plan_80cfb0", RK_VOID, turnpath_plan_80cfb0)

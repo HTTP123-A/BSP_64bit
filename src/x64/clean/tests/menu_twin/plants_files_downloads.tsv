@@ -1,0 +1,38 @@
+package: unknown14 starts with 0	own/files/downloads.cpp	package = {}; package.unknown14 = -1;	package = {};
+copy: it is not active	own/files/downloads.cpp	        to.isActive = from.isActive;\n	
+copy: the name is the title	own/files/downloads.cpp	to.name.construct(from.name);	to.name.construct(from.title);
+end: the title goes first	own/files/downloads.cpp	{ package.name.destroy(); package.title.destroy(); }	{ package.title.destroy(); package.name.destroy(); }
+assign: the old ones stay	own/files/downloads.cpp	    to->resize(0);\n    to->reserve	    to->reserve
+assign: no room is made first	own/files/downloads.cpp	    to->reserve(from->count);\n	
+title: the whole one	own/files/downloads.cpp	package.title.view().starts_with(wanted.view())	package.title.view() == wanted.view()
+title: one without a text matches	own/files/downloads.cpp	package.title.characters && 	
+known: the next one is not looked at	own/files/downloads.cpp	        last.destroy();\n        --titles->count;	        last.destroy();\n        --titles->count;\n        ++i;
+known: the last text is lost	own/files/downloads.cpp	        last.destroy();\n	
+known: the unknown ones are kept	own/files/downloads.cpp	        if (isKnown) {	        if (!isKnown) {
+offers: the search stays open	own/files/downloads.cpp	    call(exe::fn::network::fn_A4D4A6, 0, {search});\n	
+offers: another kind	own/files/downloads.cpp	what{1, 2, {}}	what{1, 1, {}}
+offers: an error is not seen	own/files/downloads.cpp	{64, &what, &size, &search}) != 0) return;	{64, &what, &size, &search}) == 1) return;
+offers: no more files leaves a number	own/files/downloads.cpp	 == kNoMoreFiles) downloads->offerCount = 0;	 == 1) downloads->offerCount = 0;
+offers: unknown83C may be the count	own/files/downloads.cpp	if (downloads->unknown83C >= downloads->offerCount)	if (downloads->unknown83C > downloads->offerCount + 9)
+offers: 63 of them	own/files/downloads.cpp	sizeof downloads->offers, &	sizeof downloads->offers - 32, &
+refresh: without a user, too	own/files/downloads.cpp	    if (!call<bool>(exe::fn::users::hasSelectedUser, global<u32>(exe::var::users))) return;	    call<bool>(exe::fn::users::hasSelectedUser, global<u32>(exe::var::users));
+refresh: the old ones are not kept	own/files/downloads.cpp	    assignPackages(&downloads->before, &downloads->packages);\n	
+refresh: a title of 257 letters	own/files/downloads.cpp	length <= kMostLetters	length <= kMostLetters + 1
+refresh: a title of 255 letters at most	own/files/downloads.cpp	length <= kMostLetters	length < kMostLetters
+refresh: any answer will do	own/files/downloads.cpp	titleOf(nullptr, &length) == kTooSmall	(titleOf(nullptr, &length), true)
+refresh: always a new package	own/files/downloads.cpp	{ known = &package; break; }	{ break; }
+refresh: the last one that matches	own/files/downloads.cpp	{ known = &package; break; }	{ known = &package; }
+refresh: the list before stays	own/files/downloads.cpp	    downloads->before.resize(0);\n	
+refresh: the title in the hand is lost	own/files/downloads.cpp	            title.destroy();\n	
+new: unknown1C is 0	own/files/downloads.cpp	    downloads->unknown1C = 1;	    downloads->unknown1C = 0;
+new: it does not ask	own/files/downloads.cpp	    askForOffers(downloads);\n    downloads->unknown1C	    downloads->unknown1C
+end: the list before is lost	own/files/downloads.cpp	    downloads->before.destroy();\n	
+end: the table of the class below	own/files/downloads.cpp	    downloads->table = exe::var::rdata::rdata_D1D75C;\n	
+end: a package without a folder is unmounted	own/files/downloads.cpp	        if (folder.isEmpty()) continue;\n	
+end: an archive without a name is unmounted	own/files/downloads.cpp	        if (!archive.isEmpty()) unmount(archive);	        unmount(archive);
+end: the archives stay mounted	own/files/downloads.cpp	        if (!archive.isEmpty()) unmount(archive);\n	
+end: every package is taken out	own/files/downloads.cpp	if (downloads->packages[i].isActive) call(	call(
+end: the archives are lost	own/files/downloads.cpp	    downloads->archives.destroy();\n	
+mounted: those that are not active, too	own/files/downloads.cpp	if (!folder.isEmpty() && downloads->packages[i].isActive)	if (!folder.isEmpty())
+mounted: without a folder, too	own/files/downloads.cpp	if (!folder.isEmpty() && downloads->packages[i].isActive)	if (downloads->packages[i].isActive)
+mounted: the title	own/files/downloads.cpp	names->append(downloads->packages[i].name)	names->append(downloads->packages[i].title)

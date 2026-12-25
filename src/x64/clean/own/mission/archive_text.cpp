@@ -1,6 +1,7 @@
 // archive_text.cpp - writes an archive as Lua text: [...] = value lines in tables. It goes to the storage (saves) or to an open file (other archives).
 #include "../shared/owners.h"
 #include "archive.h"
+#include "own/save/shared_part.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "storage.h"
 
@@ -141,7 +142,6 @@ void openScrambled(TextWriter* writer, u32 keyKind, u32 key) { const Scrambled s
 void writeScrambled(TextWriter* writer, u32 keyKind, u32 key, u32 kind, u32 value) { const Scrambled scrambled; writeInFile(writer, keyKind, key, kind, value); }
 
 // ---- a part of an archive that closes when the last copy of this object is gone
-struct SharedPart { u32 table; Ref<s32> users; Ref<const Archive> archive; };
 template <u32 kTable> SharedPart* openPart(SharedPart* part, const Archive* archive, u32 keyKind, u32 key) {
     part->table = kTable;
     setRef(part->users, static_cast<s32*>(game::allocate(sizeof(s32))));

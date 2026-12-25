@@ -82,111 +82,6 @@ GameGrid* GameGrid_CopyDescriptor(GameGrid* self, Object_5* source) {
     return self;
 }
 
-// 70A710
-void FlagCloth_LockVertexBuffer(FlagCloth* self) {
-    auto* child_30 = g_F8C274->field_30.get();
-    if (child_30) {
-        call(imported(kImport_EnterCriticalSection), 0, {child_30});
-        ++child_30->field_18;
-    }
-    callVirtual(self->field_78.get(), 4, {self->field_4 * 2, 0, 0});
-    if (child_30) {
-        --child_30->field_18;
-        call(imported(kImport_LeaveCriticalSection), 0, {child_30});
-    }
-    auto* child_78 = self->field_78.get();
-    const s32 value_8 = child_78->field_8;
-    if (value_8 != 0) {
-        const s32 value = child_78->field_C * self->field_4 * 2;
-        if (exe::function_CE1C00(value, value_8 + child_78->field_10, value) != 0) {
-            auto* child_8 = self->field_8.get();
-            const float x = 1.0f - 0.0f;
-            const s32 value2 = 0;
-            for (s32 i = 0; i < self->field_4; ++i) {
-                auto* child_782 = self->field_78.get();
-                Vec3* p = pointer<Vec3>(child_782->field_C * i + child_782->field_10 + child_782->field_8);
-                p->x = at<float>(child_8, i * 12);
-                p->y = at<float>(child_8, i * 12 + 4);
-                p->z = at<float>(child_8, i * 12 + 8);
-                auto* child_1C = self->field_1C.get();
-                auto* child_783 = self->field_78.get();
-                auto* p2 = &child_1C->items_0[i];
-                const float x2 = -p2->y * 0.5f;
-                Vec3* p3 = pointer<Vec3>(child_783->field_C * i + child_783->field_1C + child_783->field_8);
-                const float x3 = -p2->z * 0.5f;
-                p3->x = -child_1C->items_0[i].x * 0.5f;
-                p3->y = x2;
-                p3->z = x3;
-                auto* child_784 = self->field_78.get();
-                const s32 value3 = child_784->field_C * (self->field_4 + i) + child_784->field_10;
-                Vec3* p4 = pointer<Vec3>(value3 + child_784->field_8);
-                p4->x = at<float>(child_8, i * 12);
-                p4->y = at<float>(child_8, i * 12 + 4);
-                p4->z = at<float>(child_8, i * 12 + 8);
-                auto* child_1C2 = self->field_1C.get();
-                auto* child_785 = self->field_78.get();
-                auto* p5 = &child_1C2->items_0[i];
-                const float x4 = p5->y * 0.5f;
-                const float x5 = p5->z * 0.5f;
-                const s32 value4 = child_785->field_C * (self->field_4 + i) + child_785->field_1C;
-                Vec3* p6 = pointer<Vec3>(value4 + child_785->field_8);
-                p6->x = child_1C2->items_0[i].x * 0.5f;
-                p6->y = x4;
-                p6->z = x5;
-                const s32 value_3C = self->field_3C;
-                auto* child_786 = self->field_78.get();
-                Object_12* object = pointer<Object_12>(child_786->field_C * i + child_786->field_28 + child_786->field_8);
-                const float x_64 = self->field_64;
-                const float x6 = x_64 + (self->field_6C - x_64) / x * (float(i % value_3C) / float(value_3C - 1) - 0.0f);
-                const float x_68 = self->field_68;
-                const float x7 = x_68 + (self->field_70 - x_68) / x * (float(i / value_3C) / float(self->field_40 - 1) - 0.0f);
-                object->field_0 = x6;
-                object->field_4 = x7;
-                auto* child_787 = self->field_78.get();
-                const s32 value_34 = child_787->field_34;
-                if (value_34 < 0) {
-                    const s32 value5 = child_787->field_C * i + child_787->field_8;
-                    at<float>(child_787->field_38, value5) = 1.0f;
-                    at<float>(child_787->field_3C, value5) = 1.0f;
-                    at<float>(child_787->field_40, value5) = 1.0f;
-                    at<float>(child_787->field_44, value5) = 1.0f;
-                }
-                else {
-                    at<s32>(pointer<u8>(child_787->field_C * i), child_787->field_8 + value_34) = -1;
-                }
-                auto* child_788 = self->field_78.get();
-                const s32 value6 = child_788->field_C * (self->field_4 + i) + child_788->field_28;
-                Object_17* object2 = pointer<Object_17>(value6 + child_788->field_8);
-                object2->field_0 = x6;
-                object2->field_4 = x7;
-                auto* child_789 = self->field_78.get();
-                const s32 value7 = self->field_4 + i;
-                const s32 value_C = child_789->field_C;
-                if (child_789->field_34 < 0) {
-                    const s32 value8 = value_C * value7 + child_789->field_8;
-                    at<float>(child_789->field_38, value8) = 1.0f;
-                    at<float>(child_789->field_3C, value8) = 1.0f;
-                    at<float>(child_789->field_40, value8) = 1.0f;
-                    at<float>(child_789->field_44, value8) = 1.0f;
-                }
-                else {
-                    at<s32>(pointer<u8>(value_C * value7), child_789->field_8 + child_789->field_34) = -1;
-                }
-            }
-        }
-    }
-    auto* child_302 = g_F8C274->field_30.get();
-    if (child_302) {
-        call(imported(kImport_EnterCriticalSection), 0, {child_302});
-        ++child_302->field_18;
-    }
-    callVirtual(self->field_78.get(), 5);
-    if (child_302) {
-        --child_302->field_18;
-        call(imported(kImport_LeaveCriticalSection), 0, {child_302});
-    }
-}
-
 // 70B220
 // to polish: 2 places without a name
 void GameGrid_Destroy(GameGrid* self) {
@@ -339,7 +234,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::effects::FogCloudModel_ScalarDeletingDestructor), "auto_effects", "FogCloudModel_ScalarDeletingDestructor", GAME_MEMBER(FogCloudModel_ScalarDeletingDestructor)},
     {EXE_ROW(fn::other::BSP_GameGrid_ReleaseCpuArrays), "auto_effects", "GameGrid_ReleaseCpuArrays", GAME_MEMBER(GameGrid_ReleaseCpuArrays)},
     {EXE_ROW(fn::script::BSP_GameGrid_CopyDescriptor), "auto_effects", "GameGrid_CopyDescriptor", GAME_MEMBER(GameGrid_CopyDescriptor)},
-    {EXE_ROW(fn::effects::FlagCloth_LockVertexBuffer), "auto_effects", "FlagCloth_LockVertexBuffer", GAME_MEMBER(FlagCloth_LockVertexBuffer)},
     {EXE_ROW(fn::effects::GameGrid_Destroy), "auto_effects", "GameGrid_Destroy", GAME_MEMBER(GameGrid_Destroy)},
     {EXE_ROW(fn::effects::GameGrid_Construct), "auto_effects", "GameGrid_Construct", GAME_MEMBER(GameGrid_Construct)},
     {EXE_ROW(fn::other::BSP_UnitPartEffect_AttachAtPart), "auto_effects", "UnitPartEffect_AttachAtPart", GAME_MEMBER(UnitPartEffect_AttachAtPart)},

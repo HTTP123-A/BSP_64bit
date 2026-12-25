@@ -168,7 +168,7 @@ def borrows(tables, ids):
 def judge(d):
     """(list of holes, {effect: callers})"""
     bad = []; defs = d['defs']; by = {}
-    for n, name, particle in [(1100, 'GreenWaterBow', 'green_water_bow.pes'), (1101, 'GreenWaterSpray', 'splash_big_main.pes')]:
+    for n, name, particle in [(1100, 'GreenWaterBow', 'green_water_bow.pes'), (1101, 'GreenWaterSpray', 'green_water_spray.pes')]:   # tools/sea/green_water_layer.py
         if defs.get(n) != (name, [particle], []):
             bad.append('Effects[%d] needs %s and %s' % (n, name, particle))
     for n, kind in enumerate(('AP', 'APHE', 'SAP', 'HE'), 953):

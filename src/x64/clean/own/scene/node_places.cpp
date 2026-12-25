@@ -195,6 +195,7 @@ u32 lightingOf(Scene* self) { return self->lighting.address; }
 #define ROW(VA, F) {VA, "scene_places", #F, GAME_MEMBER(F)},
 x32::Rep rows[] = {
     ROW(0xB6DB10, setPlace) ROW(0xB6DBC0, sizeChanged) ROW(0xB6DBE0, worldSizeChanged) ROW(0xB6E0A0, positionOf) ROW(0xB6E0D0, inverseWorld)
+    ROW(0xB6FCB0, inverseWorld)                                           // of a camera: its view. The exe has the same function twice
     ROW(0xB6E7E0, placeFromWorld) ROW(0xB8F100, worldSphereOfGroup) ROW(0x955970, moveNodeOf) ROW(0x427D10, includePoint) ROW(0x414F50, containsPoint)
     {0xB64CE0, "scene_places", "matrixFromPose", GAME_REGISTERS(matrixFromPose)}, {0x439820, "scene_places", "toPicture", GAME_REGISTERS(toPicture)},
     ROW(0xB6E680, setParent) ROW(0xB6D980, childCount) ROW(0xB721F0, addRoot) ROW(0xB6D990, drawChildren) ROW(0xB6F310, releaseNode)
@@ -214,4 +215,5 @@ extern "C" const x32::Fn k3a_00B6D980 = &x32::FnT<decltype(&::game::childCount)>
 extern "C" const x32::Fn k3a_00B6D990 = &x32::FnT<decltype(&::game::drawChildren)>::adapt<x32::CC_THISCALL, &::game::drawChildren>; extern "C" void k3_00B6D990(x32::Cpu& c) { k3a_00B6D990(c); }   // K3 direct target (batch 6: adapter of this module)
 extern "C" const x32::Fn k3a_00B6E0A0 = &x32::FnT<decltype(&::game::positionOf)>::adapt<x32::CC_THISCALL, &::game::positionOf>; extern "C" void k3_00B6E0A0(x32::Cpu& c) { k3a_00B6E0A0(c); }   // K3 direct target (batch 6: adapter of this module)
 extern "C" const x32::Fn k3a_00B6E0D0 = &x32::FnT<decltype(&::game::inverseWorld)>::adapt<x32::CC_THISCALL, &::game::inverseWorld>; extern "C" void k3_00B6E0D0(x32::Cpu& c) { k3a_00B6E0D0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B6FCB0 = &x32::FnT<decltype(&::game::inverseWorld)>::adapt<x32::CC_THISCALL, &::game::inverseWorld>; extern "C" void k3_00B6FCB0(x32::Cpu& c) { k3a_00B6FCB0(c); }   // the same function for a camera
 extern "C" const x32::Fn k3a_00B72110 = &x32::FnT<decltype(&::game::lightingOf)>::adapt<x32::CC_THISCALL, &::game::lightingOf>; extern "C" void k3_00B72110(x32::Cpu& c) { k3a_00B72110(c); }   // K3 direct target (batch 6: adapter of this module)

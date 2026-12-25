@@ -1,0 +1,11 @@
+# NAME<TAB>FILE<TAB>OLD TEXT<TAB>NEW TEXT: a wrong change that cases_ceiling.cpp must catch ("* ": also with --quick, in the check pool)
+* the leader still reckons with the surface	own/ai/throttle_ceiling.cpp	return ::ships::speedAtDepth(self->ship.get(), exe::UnitInstance_GetReferenceSpeed(self->ship));	return exe::UnitInstance_GetReferenceSpeed(self->ship);
+the formation is as fast as above	own/ai/throttle_ceiling.cpp	return isBelow ? now : kept;	return kept;
+always the speeds of now	own/ai/throttle_ceiling.cpp	return isBelow ? now : kept;	return 0.5f * kept;
+a member forgotten	own/ai/throttle_ceiling.cpp	i < at<s32>(group, kMembers); ++i	i < at<s32>(group, kMembers) - 1; ++i
+widest turn: the larger one	own/ai/throttle_ceiling.cpp	ofGroup > ofSize ? ofSize : ofGroup	ofGroup > ofSize ? ofGroup : ofSize
+no catching up	own/ai/throttle_ceiling.cpp	constexpr double kCatchUp = 6.70421028137207;	constexpr double kCatchUp = 0.0;
+a follower against its place: wrong sign	own/ai/throttle_ceiling.cpp	(against ? -throttle : throttle)	throttle
+the key is not asked	own/ships/depth_speed.cpp	!realism::settings().subSpeed || ship == nullptr	ship == nullptr
+any ship below 3 m	own/ships/depth_speed.cpp	ship->kind == static_cast<s32>(Kind::Submarine) && ship->place()	ship->place()
+below 1 m	own/ships/depth_speed.cpp	constexpr float kSubmerged = -3.0f;	constexpr float kSubmerged = -1.0f;

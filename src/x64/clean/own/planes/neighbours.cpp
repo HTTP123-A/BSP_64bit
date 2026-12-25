@@ -1,6 +1,7 @@
 // neighbours.cpp - which other planes are near: whom a pilot may shoot at, whom he must not hit, who flies in his way.
 #include "../shared/owners.h"
 #include "air_base.h"
+#include "own/shared/working_precision.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::planes {
@@ -155,10 +156,57 @@ void step(Neighbours* n, float seconds) {
 }
 void forgetTarget(Neighbours* n) { n->aim(nullptr); }
 
+// How hard the planes around push this one aside, so that a squadron does not fly into itself; the pilot adds it to the way he wants to go.
+// Along each axis of the plane only the nearest one on either side counts: 0 at the edge of the reach, 1 at the plane itself.
+// everybody: all planes near by, otherwise those of the squadron. reach: metres; a plane further away on any axis is left out. gap: metres of room to keep; who is
+// closer counts as if at the gap, on the side the numbers in the formation say, so two planes at one place part in opposite directions.
+// both: the pushes from the two sides together, strongest: the size of the stronger one
+void keepApart(const Squadron* squadron, const Plane* plane, const Vec3* reach, Vec3* both, Vec3* strongest, const Vec3* gap, bool everybody) {
+    static constexpr float Vec3::* kAxes[] = {&Vec3::x, &Vec3::y, &Vec3::z};
+    if (!plane) return;
+    *both = *strongest = {};
+    const Matrix axes = worldInverse(plane);
+    const WorkingPrecision kept;
+    Vec3 above = *reach, below = *reach;                                     // how far the nearest one is, to the plus and to the minus side of each axis
+    bool isAlone = true;
+    const auto meet = [&](const Plane* other) {
+        if (other == plane) return;
+        const Vec3 place = placeOf(other);
+        Vec3 way;                                                            // seen from the plane
+        for (const auto axis : kAxes) {
+            const double level = kept(kept(double(place.x) * axes.right.v.*axis) + kept(double(place.y) * axes.up.v.*axis));
+            way.*axis = float(kept(kept(level + kept(double(place.z) * axes.front.v.*axis)) + axes.place.v.*axis));
+        }
+        for (const auto axis : kAxes) if (!(reach->*axis > std::abs(way.*axis))) return;
+        isAlone = false;
+        for (const auto axis : kAxes) {
+            const bool isHeight = axis == &Vec3::y;
+            const float away = std::abs(way.*axis), room = gap->*axis > 0.0f ? float(kept(kept(kept(double(away) / reach->*axis) * gap->*axis) + 1.0)) : 0.0f;
+            if (room > away) way.*axis = (isHeight ? other->formationIndex > plane->formationIndex : other->formationIndex < plane->formationIndex) ? room : -room;
+            float& nearest = way.*axis >= 0.0f ? above.*axis : below.*axis;
+            nearest = std::min(nearest, std::abs(way.*axis));
+        }
+    };
+    if (const auto* around = static_cast<const Neighbours*>(plane->neighbours.get()); everybody && around) {
+        for (const auto& one : around->near.units) if (one && isKind(one.get(), kWarPlane)) meet(static_cast<const Plane*>(one.get()));
+    } else {
+        for (const Plane* other : rosterOf(squadron)) meet(other);
+    }
+    if (isAlone) return;
+    for (const auto axis : kAxes) {
+        const float edge = reach->*axis;
+        const float fromAbove = edge > above.*axis ? float(kept(1.0 - kept(double(above.*axis) / edge))) : 0.0f;
+        const float fromBelow = edge > below.*axis ? float(kept(kept(double(below.*axis) / edge) - 1.0)) : 0.0f;
+        both->*axis = float(kept(double(fromBelow) + fromAbove));
+        strongest->*axis = fromAbove > -fromBelow ? fromAbove : -fromBelow;
+    }
+}
+
+extern "C" const x32::Fn k3a_007F0280 = GAME_MEMBER(keepApart); extern "C" void k3_007F0280(x32::Cpu& c) { k3a_007F0280(c); }   // K3 direct target
 x32::Rep rows[] = {
     {0x7DEDB0, "planes_neighbours", "friendInLineOfFire", GAME_MEMBER(friendInLineOfFire)}, {0x7DEEC0, "planes_neighbours", "score", GAME_MEMBER(score)}, {0x7DF360, "planes_neighbours", "isWayBlocked", GAME_MEMBER(isWayBlocked)},
     {0x7E11D0, "planes_neighbours", "refresh", GAME_MEMBER(refresh)}, {0x7E2010, "planes_neighbours", "step", GAME_MEMBER(step)}, {0x7E2070, "planes_neighbours", "forgetTarget", GAME_MEMBER(forgetTarget)},
-    {0x7E2090, "planes_neighbours", "findTarget", GAME_MEMBER(findTarget)},
+    {0x7E2090, "planes_neighbours", "findTarget", GAME_MEMBER(findTarget)}, {0x7F0280, "planes_neighbours", "keepApart", k3a_007F0280},
 };
 extern "C" const x32::Fn k3a_007DEDB0 = GAME_MEMBER(friendInLineOfFire); extern "C" void k3_007DEDB0(x32::Cpu& c) { k3a_007DEDB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007DF360 = GAME_MEMBER(isWayBlocked); extern "C" void k3_007DF360(x32::Cpu& c) { k3a_007DF360(c); }   // K3 direct target

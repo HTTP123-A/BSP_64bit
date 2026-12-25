@@ -1,0 +1,4 @@
+# the films of the start: the first one runs to its end, the second is skipped with Return as a player does; the legal page cannot be skipped
+mark films
+w 6
+key Return

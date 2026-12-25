@@ -68,8 +68,8 @@ inline Object_19* LogicalVertexStream_ReadColour(Word self, Word a1, Word a2) { 
 inline s32 CloudParticleArray_Reserve(Word self, Word a1) { return callVia<s32>(k3_00476550, game::exe::fn::ocean::BSP_CloudParticleArray_Reserve, self, {a1}); }
 inline Vec3* LogicalVertexStream_ReadPosition(Word self, Word a1, Word a2) { return callVia<Vec3*>(k3_004768D0, game::exe::fn::render::readPosition, self, {a1, a2}); }
 inline s32 CloudParticleArray_Clear(Word self) { return callVia<s32>(k3_00477020, game::exe::fn::ocean::BSP_CloudParticleArray_Clear_00477020, self); }
-inline s32 ScenePropertyBag_FindByCString_A(Word self, Word a1) { return callVia<s32>(k3_004772C0, game::exe::fn::other::BSP_ScenePropertyBag_FindByCString_A, self, {a1}); }
-inline Object_8* ScenePropertyBag_FindByCString_B(Word self, Word a1) { return callVia<Object_8*>(k3_004773A0, game::exe::fn::other::BSP_ScenePropertyBag_FindByCString_B, self, {a1}); }
+inline s32 ScenePropertyBag_FindByCString_A(Word self, Word a1) { return callVia<s32>(k3_004772C0, game::exe::fn::scenePropertyBag::findByText, self, {a1}); }
+inline Object_8* ScenePropertyBag_FindByCString_B(Word self, Word a1) { return callVia<Object_8*>(k3_004773A0, game::exe::fn::scenePropertyBag::findByTextToo, self, {a1}); }
 inline s32 ClassEntity37_SEntityInitBase(Word self) { return callVia<s32>(k3_0048DBD0, game::exe::fn::app::BSP_ClassEntity37_SEntityInitBase, self); }
 inline Object_10* ScenePropertyBag_Find(Word self, Word a1) { return callVia<Object_10*>(k3_008F2260, game::exe::fn::scenePropertyBag::find, self, {a1}); }
 }

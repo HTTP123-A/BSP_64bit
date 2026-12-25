@@ -1,6 +1,7 @@
 // bases.cpp - script functions for airfields, carriers, shipyards, command buildings, spawn points and land convoys.
 #include "call.h"
 #include "calls.h"
+#include "own/planes/loadout_number.h"
 
 namespace script {
 namespace {
@@ -9,7 +10,10 @@ AirBase* baseArgument(const Call& call) {
     return unit != nullptr ? airBaseOf(unit) : nullptr;
 }
 // Slots are the places where planes get ready. Scripts count them from 1
-HangarSlot* slotArgument(const Call& call, const AirBase* base) { return base != nullptr && base->slots ? &base->slots[call.integer(1) - 1] : nullptr; }
+HangarSlot* slotArgument(const Call& call, const AirBase* base) {
+    const int32_t place = base != nullptr && base->slots ? call.place(1, base->slotCount, 1) : -1;
+    return place >= 0 ? &base->slots[place] : nullptr;
+}
 
 // ---- slots
 void getAirBaseStatus(Call& call) {
@@ -28,10 +32,11 @@ void setAirBaseSlot(Call& call) {
     if (slot == nullptr) return;
     const int32_t i = call.integer(1) - 1, planes = call.integer(3);
     VehicleClass* const kind = planes != 0 ? vehicleClass(call.integer(2)) : nullptr;
+    if (planes != 0 && kind == nullptr) return;                              // no such class (0x964790 said so in the log)
     updateSlot(base, i, kind, planes, call.integer(4, -1));
     if (slot->state == kSlotPreparing) orderSlot(base, i);
     fillSlot(base, i, kind, planes);
-    if (call.has(4)) slot->ordnance = call.integer(4);
+    if (call.has(4)) slot->ordnance = static_cast<int32_t>(planes_loadout::held(kind, static_cast<uint32_t>(call.integer(4))));   // memreview
     tellSlot(base, i);
 }
 void getAirBaseSlotStatus(Call& call) {
@@ -60,7 +65,7 @@ void launchAirBaseSlot(Call& call) {
     updateAirBase(base, 0.0f);
     runOneStep();
     slot = slotArgument(call, base);                                         // the steps can have moved the list
-    if (slot->squadron) call.pushUnit(slot->squadron.get());
+    if (slot != nullptr && slot->squadron) call.pushUnit(slot->squadron.get());
 }
 // LaunchSquadron(base, kind of plane, planes [, ordnance]) -> slot. ? words of the last two
 void launchSquadron(Call& call) {
@@ -68,6 +73,7 @@ void launchSquadron(Call& call) {
     if (base == nullptr) return;
     const int32_t kind = call.integer(1);
     const VehicleClass* const plane = vehicleClass(kind);
+    if (plane == nullptr) return;                                            // no such class
     const int32_t slot = launch(base, kind, call.integer(2), call.count() == 4 ? call.integer(3) : plane->squadronSize);
     initNewUnits();
     call.push(slot + 1);
@@ -79,6 +85,7 @@ void addAirBaseStock(Call& call) {
     AirBase* const base = baseArgument(call);
     if (base == nullptr) return;
     VehicleClass* const kind = vehicleClass(call.integer(1));
+    if (kind == nullptr) return;                                             // no such class
     needClassFor(kind, unit->side);
     addStock(base, kind, call.integer(2));
 }

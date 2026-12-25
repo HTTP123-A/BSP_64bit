@@ -30,6 +30,7 @@ cbuffer cbV5 : register(b2) {
     float4 v5Ext;       // V5.1: x = 1 dung do lo mat troi tu cube, y = san roughness cho nang, z = lod cube x roughness, w = chu ky nhieu tron bot (m)
     float4 v5ShoreA;    // J3 22/12 (ocean_v5_shore, sea_presets.tsv): rgb shallow tint over a bed near the surface (linear), w = its largest weight (0 = off)
     float4 v5ShoreB;    // rgb shallow tint over a bed some metres down, w = shore foam strength (0 = none)
+    float4 v5Cloud;     // x = share of the sun's disc that is seen (sky::sunDisc: 1 clear, 0 behind thick cloud): the sea's highlights are mirrors of the disc; yzw 0
 };
 Texture2D T0 : register(t0); SamplerState S0 : register(s0); // Reflection
 Texture2D T1 : register(t1); SamplerState S1 : register(s1); // ShadowTexture (a = bong, b = bot vet tau, rg = spray)
@@ -51,6 +52,107 @@ static const float PI = 3.14159265;
 #define SUNVIS_HI 2.15
 #endif
 static const float2x2 ROT1 = float2x2(0.8660254, -0.5, 0.5, 0.8660254);   // 30 do
+// lookrender (23/12, [v] ocean_v5_look 0 / 1 / 2): the sea colour of the Blender menu renders (D:\BSP_work\newmis_pics WW2RPLT / PW02 / WW2SAVO):
+//   deep, slightly desaturated body by view angle, stronger Fresnel sky mirror at grazing angles, darker troughs / lighter crests, the far sea
+//   takes the haze's hue (no flat cyan band); High adds a soft sun glint path and a blurrier sky toward the horizon (one more cube tap).
+//   Built as separate PS blobs (/D V5_LOOK=1 or 2, renderer/build.py); V5_LOOK=0 (Off) compiles NOTHING of it: the Off blob is byte for byte the
+//   stock PS (tools/checks/sea_look.py proves it against b20rel). The body colour stays a function of the region colour (v5Scatter = sea_presets.tsv).
+#ifndef V5_LOOK
+#define V5_LOOK 0
+#endif
+#if V5_LOOK
+#if V5_LOOK >= 2   // look_dlss 24/12: High stronger (the owner: High differs too little from Off; the menu renders have a darker, greyer body, a clear sky mirror and a broad glint). Low keeps the values below
+#ifndef LK_DESAT
+#define LK_DESAT 0.25
+#endif
+#ifndef LK_DESAT_GRAZE
+#define LK_DESAT_GRAZE 0.35
+#endif
+#ifndef LK_DOWN
+#define LK_DOWN 0.45
+#endif
+#ifndef LK_CREST
+#define LK_CREST 0.20
+#endif
+#ifndef LK_TROUGH
+#define LK_TROUGH 0.25
+#endif
+#ifndef LK_FRES
+#define LK_FRES 0.60
+#endif
+#ifndef LK_HAZE
+#define LK_HAZE 0.60
+#endif
+#ifndef LK_HAZE_D
+#define LK_HAZE_D 0.50
+#endif
+#ifndef LK_FAR_MIX
+#define LK_FAR_MIX 0.75
+#endif
+#ifndef LK_GLINT
+#define LK_GLINT 1.0
+#endif
+#ifndef LK_GLINT_N0
+#define LK_GLINT_N0 220.0
+#endif
+#ifndef LK_GLINT_N1
+#define LK_GLINT_N1 26.0
+#endif
+#endif
+#ifndef LK_GREY
+#define LK_GREY float3(0.86, 1.04, 0.98)   // grey-green of luminance ~1 (Rec.709): the hue the body tends to
+#endif
+#ifndef LK_DESAT
+#define LK_DESAT 0.25        // body desaturation looking straight down ...
+#endif
+#ifndef LK_DESAT_GRAZE
+#define LK_DESAT_GRAZE 0.45  // ... + this much toward the horizon
+#endif
+#ifndef LK_DOWN
+#define LK_DOWN 0.80         // body brightness looking straight down (1 at the horizon): deep water looks dark from above
+#endif
+#ifndef LK_CREST
+#define LK_CREST 0.12        // body x (1 + LK_CREST x h), h = wave height in standard deviations (+-1.5)
+#endif
+#ifndef LK_TROUGH
+#define LK_TROUGH 0.12       // sky reflection lost in a trough (h = -1): the wave walls hide the sky
+#endif
+#ifndef LK_FRES
+#define LK_FRES 0.35         // share of the smooth Schlick Fresnel put back over the rough split-sum F (never lowers F)
+#endif
+#ifndef LK_HAZE
+#define LK_HAZE 0.60         // far sea -> haze hue (same luminance) ...
+#endif
+#ifndef LK_HAZE_D
+#define LK_HAZE_D 0.50       // ... over this x the preset's haze distance (v5Haze.y, 2.6 - 7 km)
+#endif
+#if V5_LOOK >= 2
+#ifndef LK_FAR0
+#define LK_FAR0 400.0        // High: distance (m) where the blurred sky reflection starts ...
+#endif
+#ifndef LK_FAR
+#define LK_FAR 3000.0        // ... and where it reaches its full share
+#endif
+#ifndef LK_FAR_LOD
+#define LK_FAR_LOD 1.5       // High: extra cube mips of the blurred reflection
+#endif
+#ifndef LK_FAR_MIX
+#define LK_FAR_MIX 0.6
+#endif
+#ifndef LK_GLINT
+#define LK_GLINT 0.35        // High: soft sun glint path (wide lobe round the mirror direction, x F x sun colour)
+#endif
+#ifndef LK_GLINT_N0
+#define LK_GLINT_N0 300.0    // lobe exponent on a calm sea (~4 deg) ...
+#endif
+#ifndef LK_GLINT_N1
+#define LK_GLINT_N1 40.0     // ... on a rough sea (~11 deg)
+#endif
+#ifndef LK_GLINT_OVC
+#define LK_GLINT_OVC 0.10    // share left when the sun is hidden (sunVis 0; ocean_v5_sunvis=0 keeps sunVis 1)
+#endif
+#endif
+#endif
 
 float3 dx9_nrm(float3 v) { float d = dot(v, v); return d > 0 ? v * rsqrt(d) : float3(0, 0, 0); }
 struct DX9V { float4 pos : SV_Position; float4 t0 : TEXCOORD0; float4 t1 : TEXCOORD1; float4 t2 : TEXCOORD2; float4 t3 : TEXCOORD3; float4 t4 : TEXCOORD4; float4 t5 : TEXCOORD5; float4 t6 : TEXCOORD6; float4 t7 : TEXCOORD7; float4 t8 : COLOR0; };
@@ -58,20 +160,25 @@ struct DX9V { float4 pos : SV_Position; float4 t0 : TEXCOORD0; float4 t1 : TEXCO
 // ------------------------------------------------------------------ tien ich
 // gap p ve +-256 truoc khi bam: xa goc ban do p * 456 vuot do chinh xac float32, frac() ra gan hang so (nhieu bot thanh
 // khoi / phang tu ~1-3 km). |p| < 256 cho ket qua y het ban cu (nen mang macro xz/700 khong doi).
-// oceanopt 19/12 (hash lattice): hash21 runs only in CS_HashLattice (end of this file), once at V5 init, into a 513 x 513 R32F table:
-// entry (x + 256, y + 256) = hash21(x, y), x, y = -256..256. The PS needs hash21 only at integer points (value noise corners, and
-// wake_s2.hlsli's wkNoiseD / Worley through wkHashL): it wraps the point as hash21 does (exact for integers) and Loads the entry.
-// Same values, ~10 ALU less per hash. tools/checks/ocean_ps_check.py: no PS variant may contain the ALU hash outside Worley's off-lattice one.
-float hash21(float2 p) { p -= 512.0 * round(p / 512.0); p = frac(p * float2(123.34, 456.21)); p += dot(p, p + 45.32); return frac(p.x * p.y); }
-Texture2D<float> tHashLattice : register(t11);
-float latticeHash(float2 i) { float2 w = i - 512.0 * round(i / 512.0); return tHashLattice.Load(int3(int2(w) + 256, 0)); }   // i: integer-valued
+// oceanopt 19/12 (hash lattice): the noise hash runs only in CS_HashLattice (end of this file), once at V5 init, into a 513 x 513 table:
+// entry (x + 256, y + 256) = hash22(x, y), x, y = -256..256. The PS needs it only at integer points and Loads the entry of the wrapped point.
+// 25.12 (owner: the wake seen from above is a grid of one star): the old hash frac(p * float2(123.34, 456.21)) .. repeats at integer points after
+// exactly 50 x 100 cells (0.34 * 50 and 0.21 * 100 are whole numbers): 0.27 m bubbles came back every 13.5 m. Now an integer hash (pcg2d, Jarzynski &
+// Olano 2020, JCGT 9(3)) with the full period of 512 cells, two independent values an entry (Worley takes both from one Load, no ALU hash per pixel).
+// The same function: wkHash2L (wake_s2.hlsli, sea VS) and cpuHash22 (bsp_r4host.cpp, BSPCHECK ocean_hash, bit-exact).
+float2 hash22(int2 i) {
+    uint2 v = (uint2(i) & 511u) * 1664525u + 1013904223u;
+    v.x += v.y * 1664525u; v.y += v.x * 1664525u; v ^= v >> 16u; v.x += v.y * 1664525u; v.y += v.x * 1664525u; v ^= v >> 16u;
+    return float2(v >> 8u) / 16777216.0;
+}
+Texture2D<float2> tHashLattice : register(t11);
+float2 latticeHash2(float2 i) { return tHashLattice.Load(int3((int2(i) + 256) & 511, 0)); }   // i: integer-valued
+float latticeHash(float2 i) { return latticeHash2(i).x; }
 #define WK_LATTICE 1
-// Wrap both ends separately. At half periods round-to-even picks either edge.
-float4 latticeQuad(float2 i) {
-    float4 q = float4(i, i + 1.0);
-    int4 t = int4(q - 512.0 * round(q / 512.0)) + 256;
-    return float4(tHashLattice.Load(int3(t.xy, 0)), tHashLattice.Load(int3(t.zy, 0)),
-                  tHashLattice.Load(int3(t.xw, 0)), tHashLattice.Load(int3(t.zw, 0)));
+float4 latticeQuad(float2 i) {   // both ends wrapped separately
+    int2 a = int2(i) + 256; int4 t = int4(a, a + 1) & 511;
+    return float4(tHashLattice.Load(int3(t.xy, 0)).x, tHashLattice.Load(int3(t.zy, 0)).x,
+                  tHashLattice.Load(int3(t.xw, 0)).x, tHashLattice.Load(int3(t.zw, 0)).x);
 }
 // J3 (22/12) shallow water: depth of the bed under this pixel (m below the surface, + = under water). The game's depth buffer holds no bottom
 // over deep sea, Pb is then the camera (above the surface): <= 0 = no bed seen. v5ShallowW = weight of the shallow tint: 0 without a bed,
@@ -94,6 +201,14 @@ float3 skyGame(float3 d, float lod) {
     float l = dot(sc, float3(0.3, 0.59, 0.11));
     return C[91].w * (l - c * s) + sc;
 }
+// The reflected ray mirrored at the horizon. The texels along the cube's horizon are mixed with its dark lower half: abs(y) alone let every point of a
+// wave whose ray is exactly level read them = thin dark contour lines round every facet and dark grain farther out (24.12, seen in storms). The ray
+// stays 1.5 texels of the mip it reads above the horizon (smoothly: no new edge), plus the height a rough patch of sea reflects from on average: its
+// lobe is about rough^2 wide, a single level ray would still mark the haze band of the sky as a line. Judge: tools/visuals/sea_judge.py (dark lines).
+float3 v5AboveHorizon(float3 r, float lod, float width, float rough) {
+    float e = 3.0 * exp2(ceil(lod)) / max(width, 1.0) + rough * rough;   // a texel at the middle of a face spans 2 / width of the direction
+    return normalize(float3(r.x, sqrt(r.y * r.y + e * e), r.z));
+}
 float fresnelSchlick(float f0, float c) { return f0 + (1.0 - f0) * pow(1.0 - c, 5.0); }
 float fresnelSchlickRough(float f0, float c, float r) { return f0 + (max(1.0 - r, f0) - f0) * pow(1.0 - c, 5.0); }
 float ggxD(float nh, float a) { float a2 = a * a, d = nh * nh * (a2 - 1.0) + 1.0; return a2 / (PI * d * d); }
@@ -108,6 +223,25 @@ float envBRDF(float f0, float nv, float r) {
     return f0 * AB.x + AB.y;
 }
 float lumW(float3 c) { return dot(c, float3(0.2126, 0.7152, 0.0722)); }
+
+// Whitecap foam (24.12; owner: "flat pure-white hard-edged blobs"): opacity of the foam at xz for the amount d (0..1, soft: the wave tile's folding).
+// A froth of three cell sizes (1.9 / 0.7 / 0.27 m; a size below 5 .. 2 pixels fades to its mean, px = metres a pixel) is compared with the amount: thin foam
+// = separate bubbles and lace, thick foam = a sheet that keeps holes; the edge is as wide as the amount needs to fall, never a cut. At most 0.85.
+float v5FoamLace(float2 xz, float d, float px) {
+    float3 w = float3(0.40, 0.33, 0.27) * saturate(1.67 - px * float3(1.75, 4.76, 12.3));   // whole from 5 pixels a cell, its mean at 2 (25.12: at 3 pixels it was still drawn: blocks from 1000 m)
+    float2 q = xz + (vnoise(xz / 3.1 + 5.7) - 0.5) * float2(1.1, -0.8);   // bends the cells: no square lattice in the lace
+    float3 n = float3(vnoise(q / 1.9 + v5Mix.y * 0.04), vnoise(mul(ROT1, q) / 0.7 + 3.3), vnoise(q / 0.27 + 11.0)) - 0.5;
+    float p = 0.5 + 1.8 * dot(w, n);
+    d = saturate(d * 1.15) * 0.80;
+    float lace = smoothstep(0.70 - d, 1.30 - d, p) * (0.30 + 0.70 * d) * (1.0 + 1.6 * w.z * n.z + 0.6 * w.y * n.y);   // bubbles show inside the sheet too
+    float film = 0.22 * d * (1.0 + n.x);                                                                             // the thin milky water round the froth
+    return min(max(lace, film) * smoothstep(0.0, 0.15, d), 0.85);
+}
+// Light of foam: a matt white surface under the scene's sun and sky, as a white ship side has it. The result is divided by the game's own water factor
+// (C90.y, 1 .. 2.5 by scene), which the whole sea is multiplied with at the end: it is a gain of the water's colour, foam took it too and burnt out.
+float3 v5FoamLight(float3 sun, float up, float nl, float sunVis, float3 sky) {
+    return v5Foam.z * 0.65 * (sun * nl * saturate(up + 0.1) * lerp(0.35, 1.0, sunVis) + sky) / max(C[90].y, 1.0);
+}
 
 #ifndef V5_WAKE
 #define V5_WAKE 0
@@ -321,9 +455,9 @@ PSOUT PS_OceanV5(DX9V IN) {
                 float age = saturate(1.0 - fh.r / max(fh.b, 0.02));
                 // v12 (render_replay B10.63: the wash behind the stern read as one flat white sheet): the turbulent wake breaks into patches of
                 // several metres within seconds (boils, slicks between them); the bubble cells (0.2-0.5 m) are below a pixel at game distances
-                float pat = wkNoiseD(xz / 9.0 + 5.3).x * 0.65 + wkNoiseD(xz / 3.7 + 1.9).x * 0.35;
+                float pat = 0.5 + (wkNoiseD(xz / 9.0 + 5.3).x - 0.5) * 0.65 * wkSeen(9.0, fpx) + (wkNoiseD(xz / 3.7 + 1.9).x - 0.5) * 0.35 * wkSeen(3.7, fpx);
                 Ft *= lerp(1.0, smoothstep(0.1, 0.6, pat) * 1.15, 0.5 * saturate(0.3 + 1.5 * age));   // v12b: half weight (isotropic: round holes)
-                float s1 = wkStreakAged(xz, th, fpx, age), s2 = wkStreakFixed(xz + 61.7, th, fpx, 0.25);   // v8: fixed stretches (the rings)
+                float s1 = wkStreakAged(xz, th, fpx, age);   // v8: fixed stretches (the rings)
                 float tw8 = wkMap2.w;
                 float dT = saturate(Ft * 1.4), dN = saturate(max(Fn * 0.9, wkNear * wkLight.y * wkFade));
                 // one bubble field for both kinds (cost): age / core of the stronger one
@@ -335,19 +469,20 @@ PSOUT PS_OceanV5(DX9V IN) {
                 // and only the bright cores near opaque
                 float Dt = 0.7 * pow(saturate(Ft), 1.6) * (1.0 - 0.4 * age) * lerp(0.85, 1.0, saturate(3.0 * age));
                 float Pf = 0.5, Pc = 0.5, wf = 1.0 - smoothstep(0.15, 0.6, age);
-                [branch] if (wf > 0.01) Pf = wkFrothFlow(xz, th, 0.9, 5.0, s1);
-                [branch] if (wf < 0.99) Pc = wkFrothFlow(xz + 13.1, th, 2.4, 7.0, s1);
+                [branch] if (wf > 0.01) Pf = wkFrothFlow(xz, th, 0.9, 5.0, s1, fpx);
+                [branch] if (wf < 0.99) Pc = wkFrothFlow(xz + 13.1, th, 2.4, 7.0, s1, fpx);
                 float vt = lerp(wkCover(Dt, Pc, fpx, 2.4, 0.28), wkCover(Dt, Pf, fpx, 0.9, 0.28), wf);
                 vt *= (0.55 + 0.37 * smoothstep(0.3, 0.7, Dt * (0.6 + 0.8 * lerp(Pc, Pf, wf)))) * bb;   // opacity ~0.55, bright cores 0.92 (fresh race near the stern)
    // even the fresh race keeps holes; thin wash = lace
                 float Dn = max(saturate(Fn * 0.9), saturate(wkNear * wkLight.y * wkFade) * 0.95);
-                float vn = wkCover(Dn, wkFroth(xz + 31.3, 1.2, 11.0, s2), fpx, 1.2, 0.12) * bb;
-                vn = max(vn, wkCover(saturate(wkArmF.x * wkLight.y * wkFade) * 0.8, wkFroth(xz + 7.7, 1.2, 23.0, s2), fpx, 1.2, 0.12) * (0.5 + 0.5 * s1));
+                // 25/12 bow wave: torn like the sea's own whitecaps (v5FoamLace), in patches of some metres, never a closed sheet; the arms' dashes and the
+                // flecks of steep water with it (one call: they were cut-out blobs beside it)
+                float vn = v5FoamLace(xz + 31.3, min(max(Dn, saturate(wkArmF.x * wkLight.y * wkFade) * 0.7), 0.9) * (0.7 + 0.6 * pat), fpx);
                 wkFoam = min(max(vt, vn), 0.9);                            // the densest froth still lets a little water through
                 wkAer = saturate(Ft * 1.0) * (1.0 - wkFoam);   // v8c: 1.6 -> 1.0 (beige sheet)              // aerated water next to the foam (light, not turquoise: see body below)
                 // foam relief: the foam is lumpy, not a decal (normal from the churn noise, x0.45 of the foam)
                 float3 fb = wkNoiseD(xz / 1.7 + 17.0);
-                Nv = normalize(Nv + float3(-fb.y, 0.0, -fb.z) * (0.45 * 0.5 / 1.7) * wkFoam);
+                Nv = normalize(Nv + float3(-fb.y, 0.0, -fb.z) * (0.45 * 0.5 / 1.7) * wkFoam * wkSeen(1.7, fpx));
                 wkSpk = wkFoam * (wkNoiseD(xz / 0.3 + 77.0).x > 0.62 ? 1.0 : 0.0) * smoothstep(1.2, 0.4, fpx);   // v7: sparkle on bubble films (near only)
             }
         } else if (wkHead.x > 0.5 || wkMap.w > 0.0) {
@@ -371,12 +506,15 @@ PSOUT PS_OceanV5(DX9V IN) {
         float3 dN = fwidth(Nv);
         float roughS = sqrt(saturate(rough * rough + min(2.0 * dot(dN, dN), 0.18)));
         // V5.1: ty le phan chieu = tich phan BRDF (da gom Fresnel + che khuat vi mat), thay cho Schlick-rough x Smith G1
-        float F = envBRDF(v5Rough.w, nv, roughS);
+        // the reflected sky takes only a little of that: at full weight a facet edge made one 2 x 2 pixel block rough = dark, grain all over a rough sea (24.12)
+        float roughR = sqrt(saturate(rough * rough + min(dot(dN, dN), 0.03)));
+        float F = envBRDF(v5Rough.w, nv, roughR);
         float3 Rv = reflect(-V, Nv);
         float down = saturate(-Rv.y * 8.0);   // tia phan chieu chui xuong: trung song khac, khong thay troi
-        Rv.y = abs(Rv.y);
         float cw, chh, cmips; T2.GetDimensions(0, cw, chh, cmips);
-        float3 skyR = skyGame(Rv, roughS * v5Ext.z * max(cmips - 1.0, 0.0));
+        float skyLod = roughR * v5Ext.z * max(cmips - 1.0, 0.0);
+        Rv = v5AboveHorizon(Rv, skyLod, cw, roughR);
+        float3 skyR = skyGame(Rv, skyLod);
         skyR *= lerp(1.0, 0.5, down);
         float3 refl = lerp(skyR, lr.rgb, lrw) * C[87].xyz * v5Tile.z;
         // than nuoc: anh sang troi (cube mip cao) + nang
@@ -398,6 +536,16 @@ PSOUT PS_OceanV5(DX9V IN) {
         float back = pow(saturate(dot(V, -float3(L.x, 0.0, L.z) * 0.9 + float3(0, -0.1, 0))), 4.0);
         float sssK = v5SSS.w * crest * crest * (back * 0.8 + 0.2 * pow(saturate(1.0 - nv), 2.0)) * saturate(L.y * 3.0 + 0.2) * lerp(0.25, 1.0, sunVis);
         body += v5SSS.rgb * sunC * sssK * 0.08;
+#if V5_LOOK
+        // lookrender: the region's body colour by view angle. Straight down = the region's own deep colour, darker; toward the horizon the light
+        // comes back from the upper metres = greyer, greener. Desaturated at equal luminance: the regions keep their hue order and brightness.
+        float lkVy = saturate(V.y), lkG = (1.0 - lkVy) * (1.0 - lkVy);
+        body = lerp(body, lumW(body) * LK_GREY, LK_DESAT + LK_DESAT_GRAZE * lkG) * lerp(LK_DOWN, 1.0, lkG);
+        // troughs darker, crests lighter (light through the thin crest): h = normalised wave height of the tile (0 without the tile = no change)
+        // look_dlss 24/12: only near: h is in standard deviations of the wave tile, so far off the same dark spots came back tile after tile (Pearl Harbor replay)
+        float lkH = clamp(h, -1.5, 1.5) * saturate(1.0 - (dist - 120.0) * (1.0 / 380.0));
+        body *= 1.0 + LK_CREST * lkH;
+#endif
         // khuc xa that cua game qua hap thu theo kenh (nuoc nong thay day, nuoc sau = body)
         float3 ab = v5Absorb.rgb + C[28].x * v5Absorb.w;
         // bien sau: bo dem do sau khong co day -> Pb khong nam duoi mat nuoc (game dung abs(Pb.y) = do cao camera) -> than nuoc
@@ -411,6 +559,7 @@ PSOUT PS_OceanV5(DX9V IN) {
         // A hull seen through the water is a near-vertical bed: its depth changes along the surface as fast as the view ray falls (tan of the view
         // elevation), a reef or a beach much slower -> weight faded where the bed is steeper than ~1 : 1.5 (hulls seen from above, cliffs).
         float tintWeight = 0.0, shore = 0.0;
+        float pixM = max(length(ddx(xz)), length(ddy(xz)));   // metres of sea a pixel (outside the branches: derivatives)
         float bedSlope = length(float2(ddx(below), ddy(below))) / max(length(float2(length(ddx(xz)), length(ddy(xz)))), 1e-3);   // outside the branch (derivatives)
         [branch] if (v5ShoreA.w > 0.0 && below > 0.05 && below < V5_SHALLOW_MAX) {
             float nearBlend = smoothstep(0.0, 6.0, below);
@@ -426,34 +575,53 @@ PSOUT PS_OceanV5(DX9V IN) {
         float spec = ggxD(saturate(dot(Nv, H)), a) * smithG1(nv, a) * smithG1(max(nl, 1e-3), a) / (4.0 * nv + 1e-3);
         float3 specC = min(sunC * spec * fresnelSchlick(v5Rough.w, saturate(dot(V, H))) * nl * v5Sun.w * sunVis, v5SunCol.w);
         // bot Jacobian (bac dau song) + bo nhieu. V5.1: chi tinh nhieu (6 vnoise) o pixel co bot va trong tam bot (phan lon pixel bo qua)
-        float fm = 0.0;
+        float fm = 0.0, froth = shore;   // froth = amount of foam for the lace below: whitecaps and shore in one call (cost)
         // V5.1: bot tat het o ~0.5 x khoang cach xa (1,5 km p1): xa hon thi o 75 m thanh luoi cham deu
         [branch] if (foam * fDist > 0.002) {
-            float foamN = (0.5 * vnoise(xz * 0.9 + v5Mix.y * 0.05) + 0.3 * vnoise(xz * 1.83 + 7.0) + 0.2 * vnoise(xz * 3.7)) * 0.6 + vnoise(xz * 3.7 + 11.0) * 0.4;
             // V5.1: bac dau chi o cac cum (nhom song lon, ~130 m, troi cham): o song lap lai nhung cum thi khong -> het luoi cham deu
             float clusN = 0.6 * vnoise(xz / 160.0 + v5Mix.y * 0.015) + 0.4 * vnoise(mul(ROT1, xz) / 61.0 + 3.1);
             float clus = v5Foam2.x > 0.5 ? smoothstep(0.25, 0.70, clusN) : smoothstep(0.55, 0.80, clusN);   // foam2: more of the sea has whitecaps
             float fmRaw = foam * v5Foam.x * clus * (0.6 + 0.8 * mac);
-            fm = saturate((fmRaw - foamN * v5Foam.y * 1.6) * 4.0) * fDist;   // nguong theo nhieu -> mang/vet bot, khong phai khoi trang
             [branch] if (v5Foam2.x > 0.5) {
-                // foam2: mep mem (doc 4 -> 4 / (1 + z)), giua mang co van (bot loang, lo thung) thay cho mang trang phang
-                float e = saturate((fmRaw * 1.6 - foamN * v5Foam.y * 0.7) * 4.0 / (1.0 + v5Foam2.z));
-                float tex = vnoise(xz * 2.3 + v5Mix.y * 0.11) * 0.55 + vnoise(mul(ROT1, xz) * 5.1 + 3.3) * 0.45;
-                fm = e * e * (3.0 - 2.0 * e) * lerp(1.0, smoothstep(0.15, 0.85, tex) * 0.75 + 0.25, v5Foam2.w) * fDist;
+                froth = max(shore, fmRaw * fDist);
+            } else {
+                float foamN = (0.5 * vnoise(xz * 0.9 + v5Mix.y * 0.05) + 0.3 * vnoise(xz * 1.83 + 7.0) + 0.2 * vnoise(xz * 3.7)) * 0.6 + vnoise(xz * 3.7 + 11.0) * 0.4;
+                fm = saturate((fmRaw - foamN * v5Foam.y * 1.6) * 4.0) * fDist;   // nguong theo nhieu -> mang/vet bot, khong phai khoi trang
             }
         }
-        [branch] if (shore > 0.0) {   // shore foam: broken by a slow noise, never a solid white line
-            shore *= smoothstep(0.3, 0.7, vnoise(xz * 0.7 + v5Mix.y * 0.3));
-            fm = max(fm, shore * 0.8);
+        [branch] if (froth > 0.0) fm = max(fm, v5FoamLace(xz, froth, pixM));   // the shore foam is the same froth (24.12: it was flat sheets with cut edges)
+        float3 foamC = v5FoamLight(sunC, L.y, 0.5 + 0.5 * nl, sunVis, skyIrr) * lerp(float3(0.80, 0.90, 0.96), 1.0, smoothstep(0.2, 0.7, fm));   // thin foam = bubbles under water: a little bluer
+#if V5_LOOK
+        // lookrender: the split-sum F of a rough surface loses the grazing mirror of the renders -> part of the smooth Schlick back (never lower);
+        // a trough sees the wave walls rather than the sky
+        F = lerp(F, max(F, fresnelSchlick(v5Rough.w, nv)), LK_FRES);
+        refl *= 1.0 - LK_TROUGH * saturate(-lkH);
+#if V5_LOOK >= 2
+        // High (1): toward the horizon a blurrier sky (one more cube tap, LK_FAR_LOD mips up): the far sea is a soft mirror, not a sparkling band
+        float lkFar = saturate((dist - LK_FAR0) / (LK_FAR - LK_FAR0)) * LK_FAR_MIX;   // none near the camera: the extra tap is skipped there
+        [branch] if (lkFar > 0.0) {
+            float3 lkSky = skyGame(Rv, min(roughS * v5Ext.z * max(cmips - 1.0, 0.0) + LK_FAR_LOD, top)) * lerp(1.0, 0.5, down);
+            refl = lerp(refl, lerp(lkSky, lr.rgb, lrw) * C[87].xyz * v5Tile.z, lkFar);
         }
-        float3 foamC = v5Foam.z * (sunC * (0.5 + 0.5 * nl) * saturate(L.y + 0.1) * lerp(0.35, 1.0, sunVis) + skyIrr);
+        // High (2): soft sun glint path: a wide lobe round the mirror direction (narrow on a calm sea), x F, broken by the macro swell, none on foam
+        float lkN = lerp(LK_GLINT_N0, LK_GLINT_N1, saturate(roughS * 2.5));
+        float lkLobe = pow(saturate(dot(Rv, L)), lkN) * saturate(L.y * 10.0);
+        specC += min(sunC * (F * LK_GLINT * lkLobe * lerp(LK_GLINT_OVC, 1.0, sunVis) * lerp(0.6, 1.4, mac) * (1.0 - fm)), v5SunCol.w);
+#endif
+#endif
+        specC *= v5Cloud.x;   // after the caps: every highlight above fades alike
         float3 cv = lerp(water, refl * C[90].x, F) + specC;
         [branch] if (rfFlash.w > 0.0) {   // V4 lightning: the flash in the sea, reflected like a bright patch of sky (lobe toward the strike) + a little light into the water
             float3 fd = normalize(float3(rfFlash.x, max(rfFlash.y, 0.03), rfFlash.z));
             float lobe = pow(saturate(dot(Rv, fd)), 10.0);
-            float3 fc = float3(0.80, 0.86, 1.0) * (rfFlash.w * rfSea.z) * max(lumW(zenith), 0.05);
-            cv += fc * (F * (1.0 + 12.0 * lobe) + 0.04);
+            // 24.12: the sea mirrors the sky the flash has lit, no more: the sky pass is drawn (1 + 2 x flash) times brighter (weather_fx_logic.h kSkyLift 2.0 =
+            // 4.45 x kSeaFlash, which comes in rfSea.z), so the reflection, the light in the water and on the foam gain that factor, up to 2.2 x of it toward the
+            // strike. Before, a gain of the raw sky cube without the scene's reflection scale (C87) was added: the sea shone brighter than the sky, a white sheet.
+            float3 lift = float3(0.90, 0.95, 1.0) * (rfFlash.w * rfSea.z * 4.45);
+            cv += lift * (refl * C[90].x * F * (1.0 + 1.2 * lobe) + body * (1.0 - F));
+            foamC *= 1.0 + lift;   // the foam is lit by the same sky
         }
+        cv += rfRingLight(skyIrr);   // V4 rain: crests and splashes of the rings catch the sky (0 when dry)
         cv = lerp(cv, foamC, fm);
 #if V5_WAKE
         // wake foam (v12, render_replay of B10.63 USN17: the wake read as a tan carpet): lit exactly as the sea's own whitecap foam (foamC),
@@ -461,10 +629,10 @@ PSOUT PS_OceanV5(DX9V IN) {
         // 6 x the open sea: the scene light counted twice, so under an overcast sky the foam came out at ~1/3 of the whitecaps = sky-tinted grey (tan)
         float wkBack = saturate(dot(V, -float3(L.x, 0.0, L.z))) * 0.6 + 0.4;
         cv += float3(0.0, 0.20, 0.17) * lumW(sunC) * saturate(L.y + 0.1) * 0.33 * wkCrest * wkBack * (1.0 - wkFoam);   // translucent crest seen against the light
-        float3 wkFc = v5Foam.z * (sunC * (0.2 + 0.8 * nl) * saturate(L.y + 0.1) * lerp(0.35, 1.0, sunVis) + skyIrr);
+        float3 wkFc = v5FoamLight(sunC, L.y, 0.2 + 0.8 * nl, sunVis, skyIrr);
         wkFc *= lerp(float3(0.80, 0.90, 0.96), 1.0, smoothstep(0.35, 0.8, wkFoam));   // v12c: thin foam = bubbles under water: blue-grey, translucent
         cv = lerp(cv, wkFc, wkFoam);
-        cv += sunC * pow(saturate(dot(Nv, H)), 300.0) * 0.25 * wkSpk * sunVis;   // v7: slight sun sparkle on the bubbles (foam otherwise matte)
+        cv += sunC * pow(saturate(dot(Nv, H)), 300.0) * 0.25 * wkSpk * sunVis * v5Cloud.x;   // v7: slight sun sparkle on the bubbles (foam otherwise matte)
 #endif
 #if V5_WAKE
         cv *= wkAo;
@@ -492,13 +660,26 @@ PSOUT PS_OceanV5(DX9V IN) {
         c = lerp(cg, cv, saturate(v5Mix.x));
     }
     // ---------------- duoi cung nhu game: suong, mat na nuoc, ma hoa HDR
-    float k = (C[90].z * 60.0 + 1.0) * s;
+    // C90.z = the game's own flash on the sea (0.16 .. 0.72 while a strike shows: the whole sea x 11 .. 44, a white sheet). With the V4 lightning on, the sea's
+    // flash is the lit sky above (rfFlash); both together burnt the sea out (24.12, logged and measured per term). Judge: tools/visuals/sea_judge.py.
+    float k = (C[90].z * 60.0 * (rfFlash.w > 0.0 ? 1.0 - saturate(v5Mix.x) : 1.0) + 1.0) * s;
     float fog = saturate(v4.y);
     if (v5Mix.x > 0.0 && v5Haze.x > 0.5) {   // V5: suong chan troi them (cung mau suong game) -> giap troi lien
         float dist2 = length(v5.zw - C[6].xz) / max(length(I.xz), 1e-3);
         fog = lerp(fog, 1.0 - (1.0 - fog) * exp(-dist2 / v5Haze.y), saturate(v5Mix.x));
     }
+#if V5_LOOK
+    // lookrender: the far sea takes the hue of the haze at its own brightness before the game's fog (no flat cyan band at the horizon)
+    float3 ck = c * k, fogC = float3(v4.zw, v5.x);
+    [branch] if (v5Mix.x > 0.0) {
+        float dl = length(v5.zw - C[6].xz) / max(length(I.xz), 1e-3);
+        float hz = (1.0 - exp(-dl / (LK_HAZE_D * max(v5Haze.y, 1.0)))) * LK_HAZE * saturate(v5Mix.x);
+        ck = lerp(ck, fogC * (lumW(ck) / max(lumW(fogC), 1e-4)), hz);
+    }
+    float3 o = lerp(ck, fogC, fog);
+#else
     float3 o = lerp(c * k, float3(v4.zw, v5.x), fog);
+#endif
     o = dc.x * (o - refr) + refr;
     if (0.5 < C[34].y) o = min(o * 120.0, pow(abs(o), 0.25) * 23.0);
     float4 oC0 = float4(o, 1.0);
@@ -542,12 +723,12 @@ void CS_SurfaceV5(uint3 id : SV_DispatchThreadID) {
     csOut[p] = float4(slope, J, foam);
 }
 
-// oceanopt 19/12: the hash lattice table (see hash21): one thread per entry, 513 x 513, run once by the host at V5 init
-RWTexture2D<float> latOut : register(u0);
+// oceanopt 19/12: the hash lattice table (see hash22): one thread per entry, 513 x 513, run once by the host at V5 init
+RWTexture2D<float2> latOut : register(u0);
 [numthreads(8, 8, 1)]
 void CS_HashLattice(uint3 id : SV_DispatchThreadID) {
     if (id.x > 512 || id.y > 512) return;
-    latOut[id.xy] = hash21(float2(id.xy) - 256.0);
+    latOut[id.xy] = hash22(int2(id.xy) - 256);
 }
 
 // J3 (22/12): the shallow tint's depth rule, run by tools/checks/sea_presets.py on WARP (tools/checks/sea_shore/shore_test.cpp).

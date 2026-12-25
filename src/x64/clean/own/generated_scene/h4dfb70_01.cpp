@@ -1,6 +1,8 @@
 // by hand: fix_rest, 15.12.2026; the judge: weak
 #include "own/auto/checked_iterators.h"
 #include "h4dfb70_calls.h"
+#include "own/mission/day_clock.h"
+#include "own/ships/radar_date.h"
 
 namespace game::h4dfb70 {
 namespace {
@@ -443,6 +445,8 @@ void Game_LoadMissionScene(Game* self) {
     exe::Game_ConstructGlobalSubsystems(self);
     auto* sceneBlock = createSceneBlock(self, frame);
     readScene(self, frame);
+    ::day_clock::startFromScene();                                        // ours: a night scene starts at night, not at 12:00
+    ::radar_date::startFromScene();                                       // ours: the radar of the day of the battle
     prepareLua(self, frame);
     exe::SceneDatabase_RegisterEntityClasses();
     self->controlsUnit = 0;

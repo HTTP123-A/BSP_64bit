@@ -18,7 +18,7 @@ SITES = [(OWN + 'generated_menu/h5f42d0_01.cpp', ['video_page::adjust(self, int(
          ('src/game/features/settings.cpp', ['if (const char* v = UserValue(s, k))']),
          ('src/x64/d3d9/ring.cpp', ['user_render_options()']),
          (OWN + 'generated_menu/xmenu5f7050b_01.cpp', ['if (eax >= 8u && eax <= 10u) goto at5F7A28;']),
-         (OWN + 'menu/options/video_page.cpp', ['namespace gui::pause_options { inline uint32_t g_extraHelpTables[16] = {}; }']),
+         (OWN + 'menu/options/video_page.cpp', ['namespace gui::pause_options { inline uint32_t g_extraHelpTables[16] = {}; }', 'bsp::video_layout::fitRows(rows, ']),
          ('src/x64/clean/modules.json', ['"video_page": {"own": "menu/options/video_page.cpp"', '"options_root": {"own": "menu/options/options_root.cpp"'])]
 
 BRANCHES = ['visland', 'vrain', 'vfoam', 'vsea', 'vglare', 'rt_vk', 'taa', 'vfire']   # features whose rows wait for a merge (coordinator 22.12)
@@ -35,6 +35,7 @@ def facts():
     defaults['scale'] = '100'          # kScale[preset 0]
     defaults.setdefault('aniso', '0')   # kAniso[preset 0]
     defaults['upscaler'] = '0'         # preset 0 (4 = Laptop: 1)
+    defaults.setdefault('dlss', '0')   # dlss_linux: read as a word (raw.count, temporal::parseDlss); not given = off
     opt = re.search(r'static const char\* const OPT = "([^"]*)"', read('src/x64/d3d9/ring.cpp')).group(1)
     ini, section = {}, ''
     for line in read('config/game/bsp_ultra.ini').splitlines():

@@ -17,7 +17,7 @@ inline s32& g_10902A0 = global<s32>(game::exe::var::data::data_10902A0);
 namespace exe {
 inline s32 InputBackend_RemoveActiveDevice_Provisional(Word self, Word a1) { return callVia<s32>(k3_00A90EE0, game::exe::fn::camera::BSP_InputBackend_RemoveActiveDevice_Provisional, self, {a1}); }
 inline s32 InputBackend_ActivateDeviceSlot_Provisional(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A91620, game::exe::fn::inputDevices::takeInUse, self, {a1, a2}); }
-inline s32 InputActions_RetargetMouseBindings_Provisional(Word self, Word a1) { return callVia<s32>(k3_00A92840, game::exe::fn::ai::BSP_InputActions_RetargetMouseBindings_Provision, self, {a1}); }
+inline s32 InputActions_RetargetMouseBindings_Provisional(Word self, Word a1) { return callVia<s32>(k3_00A92840, game::exe::fn::input::bindToMouse, self, {a1}); }
 inline Camera* CameraPool_AllocateStaticRawSlot() { return callVia<Camera*>(k3_00B71930, game::exe::fn::render::takeCamera, 0); }
 inline s32 Camera_Construct(Word self, Word a1) { return callVia<s32>(k3_00B71A80, game::exe::fn::render::startCamera, self, {a1}); }
 inline s32 ResourceItem_DestroyReferenceBase(Word self) { return callVia<s32>(k3_00B86890, game::exe::fn::physics::endResource, self); }

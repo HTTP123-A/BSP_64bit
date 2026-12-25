@@ -1,21 +1,24 @@
 # Options > Graphics / Sea and weather / Realism (22.12, menu/options/video_page.cpp): the Options list in its new order (Game, Audio, Video,
-# Graphics, Sea and weather, Realism, Controls, Control layout, Downloadable content), both new pages, a preset change by the arrow, the page opened again (the value
+# Graphics, Sea and weather, Realism, Controls, Control layout, Downloadable content), both new pages (row y: Video 180, Graphics 197, Sea 214, Realism 231, first row of a page 153; the rows of our pages sit 0.913 of the game's step apart, video_layout.h), a preset change by the arrow, the page opened again (the value
 # read back from bsp_user.ini), Back by the command bar and by Escape. MENU_STEPS=tools/win4060/flights/menu_video_steps.txt bash tools/win4060/flights/MENU_MOUSE.sh PK
 main            | T_main     | w:1 | 1
 options_row     | T_options  | @315,224;CLICK | 4
 graphics_row    | -          | @80,197;CLICK | 4
-graphics_help   | -          | @200,200;w:0.5 | 2
-preset_right    | -          | @456,166;CLICK | 3
-aa_right        | -          | @456,218;CLICK | 3
+graphics_help   | -          | @200,185;w:0.5 | 2
+graphics_last   | -          | @200,358;w:0.5 | 2
+preset_right    | -          | @456,153;CLICK | 3
+aa_right        | -          | @456,200;CLICK | 3
 graphics_back   | T_options  | BACK | 4
 graphics_again  | -          | @80,197;CLICK | 4
 graphics_esc    | T_options  | key:27 | 4
 sea_row         | -          | @80,214;CLICK | 4
+sea_last        | -          | @200,358;w:0.5 | 2
 sea_back        | T_options  | BACK | 4
 realism_row     | -          | @80,231;CLICK | 4
+realism_last    | -          | @200,358;w:0.5 | 2
 realism_back    | T_options  | BACK | 4
 video_row       | T_videoopt | @80,180;CLICK | 4
 video_cancel    | T_options  | BACK | 4
-game_row        | T_gameopt  | @80,145;CLICK | 4
+game_row        | T_gameopt  | @80,146;CLICK | 4
 game_cancel     | T_options  | BACK | 4
 options_back    | T_main     | BACK | 4

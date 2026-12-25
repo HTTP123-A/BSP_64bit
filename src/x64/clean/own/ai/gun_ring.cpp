@@ -3,11 +3,14 @@
 #include "gun_ring_owner.h"
 #include "own/shared/working_precision.h"
 #include "own/shared/word_watch.h"
+#include "../shared/exe_fields.h"
 #include "own/weapons/realism.h"
+#include "own/weapons/night_fire.h"
+#include "own/mission/day_clock.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include "tactics_range.h"
 
 namespace game::ai {
-bool dayClockNow(realism::DayClock& out);                                   // below: the day clock of the mission, one reader
 namespace {
 bool ringOfFight(u32 state, native64::Check& check, std::vector<u32>& found) {
     if (!check.pointer(state, sizeof(GunFightState), "fight")) return false;
@@ -110,27 +113,31 @@ bool rams(const FireControl* ring) {                                            
     return targetOf(ring) && isKind(targetOf(ring), static_cast<UnitKind>(kSubmarine)) && !callVia<bool>(k3_00827F70, ::game::exe::fn::mission::isSmallBoat, ring->brain->type);
 }
 // ours ([realism] open_fire=1, realism.h): the share of its gun range at which this ship opens fire (1 = no row: the game's choice)
-float openFireShare(const FireControl* ring) {
-    if (!realism::settings().openFire) return 1.0f;
-    const Ship* ship = ring->ship();
+realism::ShipType shipTypeOf(const Ship* ship) {
     const auto* type = reinterpret_cast<const VehicleClass*>(ship->type.get());
     const bool cruiser = isKind(ship, static_cast<UnitKind>(kCruiser));
-    return realism::openFireShare(realism::typeOf(isKind(ship, static_cast<UnitKind>(kDestroyer)), cruiser, cruiser && type && type->isHeavyCruiser,
-                                                  isKind(ship, static_cast<UnitKind>(kBattleShip))));
+    return realism::typeOf(isKind(ship, static_cast<UnitKind>(kDestroyer)), cruiser, cruiser && type && type->isHeavyCruiser, isKind(ship, static_cast<UnitKind>(kBattleShip)));
 }
-// ours ([realism] sensor_env + open_fire, B20.4): the lookouts' share of their day range now, from the day clock at [game+21C4h] as
-// Recon_EvaluateSensors reads it (lanec_planes xplanes4011d0_01.cpp); 1 with sensor_env off or no clock yet
+s32 classIdOf(const Ship* ship) { const ShipClass* const type = ship->type.get(); return type ? type->id : 0; }
+float openFireShare(const FireControl* ring) { return realism::settings().openFire ? realism::openFireShare(shipTypeOf(ring->ship())) : 1.0f; }
+// ours ([realism] sensor_env + open_fire, B20.4): the lookouts' share of their day range now, from the mission's day clock and the
+// script's cut for rain and storm; 1 with no clock yet
 float visionNow() {
-    if (!realism::settings().sensorEnv) return 1.0f;
     realism::DayClock clock;
-    return dayClockNow(clock) ? realism::sensorRangeFactor(realism::kVision, clock) : 1.0f;
+    return day_clock::now(clock) ? realism::sightNow(clock) : 1.0f;
+}
+// ours ([realism] night_fire=1, night_fire.h): at night inside the distance from which his guns may open fire on this target, else the ship would lie outside of it in silence
+float holdAtNight(const FireControl* ring, float wanted) {
+    realism::DayClock clock{};
+    if (!night_fire::isOn() || !isShipTarget(ring) || !day_clock::now(clock) || !realism::atNight(clock)) return wanted;
+    return night_fire::held(wanted, night_fire::openingOf(ring->ship(), classIdOf(ring->ship()), shipTypeOf(ring->ship()), targetOf(ring), true));
 }
 void chooseRange(FireControl* ring) {
     if (ring->passesRight && ring->passesLeft) ring->range = -ranges::approachMetres;
     else if (ring->skill().fixedRange >= 0.0f) ring->range = ring->skill().fixedRange;
     else if (rams(ring)) ring->range = -ranges::approachMetres;
     else if (const float share = ring->kind != kBombard && ring->kind != kCapture ? openFireShare(ring) : 1.0f; share < 1.0f) {
-        const float openFire = fighting(ring->ship())->longRange * share * realism::holdShareInLight(visionNow());           // held a little inside it, where the gunners fire (gunners.h)
+        const float openFire = holdAtNight(ring, fighting(ring->ship())->longRange * share * realism::holdShareInLight(visionNow()));           // held a little inside it, where the gunners fire (gunners.h)
         if (ring->range < openFire * realism::kHoldNear || ring->range > openFire * realism::kHoldFar) ring->range = randomBetween(openFire * realism::kHoldNear, openFire * realism::kHoldFar);
     }
     else if (ring->kind != kBombard && ring->kind != kCapture && !ring->hasLongGuns) ring->range = bestGunRange(ring);
@@ -139,6 +146,8 @@ void chooseRange(FireControl* ring) {
         const Span span = ring->kind == kBombard ? bombardSpan(ring) : ring->kind == kCapture ? captureSpan(ring) : Span{longRange * 0.92f, longRange * 0.98f};
         if (ring->range < span.least || ring->range > span.most) ring->range = randomBetween(span.least, span.most);
     }
+    // ours ([aitactics] standoff, duel; tactics.cpp): the group stands off (a least range) or closes in (a most range); no row: as it is
+    if (const Ship* ship = ring->ship()) ring->range = tactics_range::bound(addressOf(ship), gameTime(), ring->range);
 }
 
 // ---- other ships
@@ -206,18 +215,6 @@ Vec3 sumOfThreats(FireControl* ring, float seconds) {                           
     return sum;
 }
 }  // namespace
-
-// the day clock at [game+21C4h] (WeatherConfig, realism.h DayClock) as Recon_EvaluateSensors reads it (lanec_planes xplanes4011d0_01.cpp);
-// false while the mission has none. The lookouts of gun_ring (visionNow) and of weapons/torpedo_sight.cpp read it here
-bool dayClockNow(realism::DayClock& out) {
-    const u32 game = owners::game<u32>();
-    if (!game) return false;
-    const u32 clock = owners::slot<u32>(game + 0x21C4);
-    if (!clock) return false;
-    const auto f = [clock](u32 offset) { return owners::slot<float>(clock + offset); };
-    out = realism::DayClock{f(0x4), f(0x8), f(0xC), f(0x10), f(0x14), f(0x18), f(0x34)};
-    return true;
-}
 
 void clearDamageProfile(RangeCurve* curve) { CurveWork(curve).value->values.fill(0); }
 RangeCurve* clearCurve(RangeCurve* curve) {

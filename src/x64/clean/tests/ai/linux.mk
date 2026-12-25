@@ -2,7 +2,7 @@
 A=../fn_ora
 F=-DK3_VIA_DISPATCHER -std=c++20 -I$(A)/rt -I$(A)/rt_gcc -I$(A) -w -fwrapv -fno-strict-aliasing -fno-delete-null-pointer-checks -ffp-contract=off -fno-math-errno -fno-stack-protector -fcf-protection=none -fno-tree-vectorize -fpermissive -fno-pie -O2 -g1
 P=-include $(A)/rt_gcc/pre_gcc.h -include pre_x64.h -I.
-S=$(filter-out own/shared/k3_direct.cpp,$(wildcard own/shared/*.cpp own/ai/*.cpp)) entry.cpp   # k3_direct.cpp: the K3 table needs the build's adapters
+S=$(filter-out own/shared/k3_direct.cpp own/ai/tactics.cpp,$(wildcard own/shared/*.cpp own/ai/*.cpp)) entry.cpp   # k3_direct.cpp: the K3 table needs the build's adapters; tactics.cpp wraps through wrap_fn (linux/left_out.txt; its rules: tests/tactics)
 T=tests/writer/harness.cpp $(wildcard tests/ai/*.cpp)
 B=o/j_rt.o o/j_world.o o/j_uc.o o/j_cmp.o
 L=g++ -no-pie -Wl,-Ttext-segment=0x70000000

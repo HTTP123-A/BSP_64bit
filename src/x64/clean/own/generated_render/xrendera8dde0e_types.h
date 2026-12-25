@@ -22,8 +22,6 @@ struct Transform;
 struct Object_15;
 struct SystemShadowTarget;
 struct RenderCommandQueue;
-struct DirectionalShadowBase;
-struct Object_19;
 struct Object_21;
 struct SizedStoragePool;
 struct Object_23;
@@ -31,7 +29,6 @@ struct Object_24;
 struct RenderCommand;
 struct Object_26;
 struct Object_27;
-struct DirectionalLight;
 struct ShadowDepthTarget;
 struct Object_30;
 struct Object_31;
@@ -139,46 +136,6 @@ struct RenderCommandQueue {
     u8 unknown_0[0x4];
 };
 static_assert(sizeof(RenderCommandQueue) == 0x4);
-struct DirectionalShadowBase {
-    s32 field_0;
-    s32 field_4;
-    float field_8;
-    Ref<Object_19> field_C;
-    Ref<Viewport> viewport_10;
-    Ref<Viewport> viewport_14;
-    Ref<Viewport> viewport_18;
-    Ref<Viewport> viewport_1C;
-    Ref<Camera> camera_20;
-    Ref<Camera> camera_24;
-    Ref<Camera> camera_28;
-    Ref<Camera> camera_2C;
-    s32 field_30;
-    s32 field_34;
-    float field_38;
-    float field_3C;
-    float field_40;
-    u8 unknown_44[0x340];
-    s32 field_384;
-    s32 field_388;
-    s32 field_38C;
-    float field_390;
-    float field_394;
-    float field_398;
-    float field_39C;
-    u8 unknown_3A0[0x150];
-    s32 field_4F0;
-    s32 field_4F4;
-    s32 field_4F8;
-    s32 field_4FC;
-    s32 field_500;
-    Ref<Viewport> viewport_504;
-};
-static_assert(sizeof(DirectionalShadowBase) == 0x508);
-struct Object_19 {
-    u8 unknown_0[0xA4];
-    s32 field_A4;
-};
-static_assert(sizeof(Object_19) == 0xA8);
 struct Object_21 {
     u8 unknown_0[0x4];
 };
@@ -214,10 +171,6 @@ struct Object_27 {
     s32 field_8;
 };
 static_assert(sizeof(Object_27) == 0xC);
-struct DirectionalLight {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(DirectionalLight) == 0x4);
 struct ShadowDepthTarget {
     s32 field_0;
     s32 field_4;

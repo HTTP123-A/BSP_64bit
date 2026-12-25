@@ -1,0 +1,26 @@
+resize: the bytes are not counted twice	own/text/wide_string.cpp	2 * std::min(static_cast<u32>(length), static_cast<u32>(newLength))	std::min(static_cast<u32>(length), static_cast<u32>(newLength))
+resize: the text is not kept	own/text/wide_string.cpp	if (characters) std::memcpy(block	if (false) std::memcpy(block
+resize: a length below 0 is not refused	own/text/wide_string.cpp	if (newLength <= 0) {	if (newLength == 0) {
+resize: the old block is not given back	own/text/wide_string.cpp	    destroy();\n    setRef(characters, block);	    setRef(characters, block);
+assign: the copy of itself is empty	own/text/wide_string.cpp	    if (this == &from) return;\n    resize(from.length);	    if (this == &from) { destroy(); construct(); return; }\n    resize(from.length);
+assign: goes on behind the 0	own/text/wide_string.cpp	if (!(characters.get()[i] = from.characters.get()[i])) return;	characters.get()[i] = from.characters.get()[i];
+assign: reads as far as the 0 of the other	own/text/wide_string.cpp	for (s32 i = 0; i < length; ++i) if (!(	for (s32 i = 0; ; ++i) if (!(
+assign text: the 0 is not copied	own/text/wide_string.cpp	std::memmove(characters.get(), from, bytesFor(static_cast<s32>(count)))	std::memmove(characters.get(), from, count)
+append: behind the new end	own/text/wide_string.cpp	characters.get() + before, more.characters.get()	characters.get() + before + 1, more.characters.get()
+append: only one byte of each	own/text/wide_string.cpp	2 * static_cast<u32>(added)	static_cast<u32>(added)
+construct copy: the old block is used	own/text/wide_string.cpp	constructCopy(WideString* s, const WideString* from) { s->construct(); s->assign	constructCopy(WideString* s, const WideString* from) { s->assign
+construct text: the old block is used	own/text/wide_string.cpp	constructText(WideString* s, const u16* from) { s->construct(); s	constructText(WideString* s, const u16* from) { s
+construct character: only a byte	own/text/wide_string.cpp	s->characters.get()[0] = character;	s->characters.get()[0] = static_cast<u8>(character);
+concat: the other way round	own/text/wide_string.cpp	    constructCopy(out, s);\n    out->append(*more);	    constructCopy(out, more);\n    out->append(*s);
+has at: the end itself is refused	own/text/wide_string.cpp	at > static_cast<u32>(s->length)) return false	at >= static_cast<u32>(s->length)) return false
+has at: a part that goes on is taken	own/text/wide_string.cpp	return *wanted == 0;	return *here == 0 || *wanted == 0;
+find first of: from below 0 finds nothing	own/text/wide_string.cpp	from = std::max(from, 0);	if (from < 0) return -1;
+find first of: the 0 in the middle is no find	own/text/wide_string.cpp	return at == s->length ? -1 : at;                                     //	return -1;                                     //
+find first of: counted from the start of the search	own/text/wide_string.cpp	if (*one == text[at]) return at == s->length ? -1 : at;	if (*one == text[at]) return at - from;
+pad: a real space	own/text/wide_string.cpp	std::memset(s.characters.get() + before, kSpace, 2 * (static_cast<u32>(s.length) - before));	for (u32 i = before; i < static_cast<u32>(s.length); ++i) s.characters.get()[i] = kSpace;
+pad: a longer text is not cut	own/text/wide_string.cpp	    s.resize(width);\n    if	    if (static_cast<s32>(before) < width) s.resize(width);\n    if
+capital: the last pair wins	own/text/wide_string.cpp	if (small[i] != letter) continue;	if (small[i] != letter || i == 0) continue;
+capital: the runtime is not asked	own/text/wide_string.cpp	return latinCapital(call<u16>(exe::fn::other::upperCaseOfRuntime, 0, {letter}));	return latinCapital(letter);
+capital: only a to z	own/text/wide_string.cpp	return latinCapital(call<u16>(exe::fn::other::upperCaseOfRuntime, 0, {letter}));	return call<u16>(exe::fn::other::upperCaseOfRuntime, 0, {letter});
+capital: no complaint	own/text/wide_string.cpp	        call(exe::fn::crt::invalidParameter, 0);                          //	        //
+capitals: the last letter stays small	own/text/wide_string.cpp	i < static_cast<u32>(s->length); ++i) s->characters.get()[i] = capital	i + 1 < static_cast<u32>(s->length); ++i) s->characters.get()[i] = capital

@@ -5,6 +5,7 @@
 #   1) IJN11 60 s through the linked test driver (G64_TEST)   -> m5_check.py
 #   2) the M3 input scenario (G64_INPUT m3_scenario.txt)       -> m3_check.py
 # M7_PLANT=1: the clean copy's lib/libdxvk_dxgi.so.0 removed: bsp.sh must stop at its first-start selftest (CAUGHT).
+[ -f "$(dirname "$0")/play_guard.sh" ] && { . "$(dirname "$0")/play_guard.sh" || exit 75; }   # 23.12: no hidden run while the owner plays on big (play_guard.sh; a host without the guard: go)
 L=$HOME/bsp_ci/agents/${LB_NAME:-lxm1}; X=$PWD; R=$L/pkgrun; rm -rf $R; mkdir -p $R/state
 cp -r $L/pkg $R/pkg || exit 1
 export XDG_DATA_HOME=$R/state BSP_GAME_DIR=$HOME/bsp_ci/game_data_b20 BSP_OFFSCREEN=1 SDL_AUDIODRIVER=dummy SDL_VIDEODRIVER=x11 \

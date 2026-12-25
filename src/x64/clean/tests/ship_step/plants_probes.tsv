@@ -1,0 +1,5 @@
+# NAME<TAB>FILE<TAB>OLD TEXT<TAB>NEW TEXT: a wrong change that cases_probes.cpp must catch ("* ": also with --quick, in the check pool)
+the helm divides by the surface speed (the exe)	own/ai/ship_avoidance.cpp	const float turn = ::ships::speedAtDepth(&ship, callFloat(c, exe::fn::hullBody::referenceSpeed, {}, shipAt));	const float turn = callFloat(c, exe::fn::hullBody::referenceSpeed, {}, shipAt);
+no least speed	own/ai/ship_avoidance.cpp	1.399999976158142 > turn ? kMinimumTurnLimit : turn	turn
+* looks out at the surface speed (the exe)	own/ai/ship_avoidance.cpp	::ships::speedAtDepth(&ship, ship.unitClass->topSpeed) * settings(c)	ship.unitClass->topSpeed * settings(c)
+the key is not asked	own/ships/depth_speed.cpp	!realism::settings().subSpeed || ship == nullptr	ship == nullptr

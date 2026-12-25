@@ -89,7 +89,7 @@ inline bool GunPlatform_AnglesInFireWindow(Word self, Word a1, Word a2) { return
 inline float TurningGun_FilterHeadingToTraverse(Word self, Word ebx_, Word a1, Word a2) { return callWithFloat(game::exe::fn::weapons::BSP_TurningGun_FilterHeadingToTraverse, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
 inline s32 Vector3f_RotateAboutAxis(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_0085C3F0, game::exe::fn::turningGun::turnVector, self, edx_, {a1, a2}); }
 inline s32 SceneProperty_GetStringValue(Word self) { return callVia<s32>(k3_008F0DF0, game::exe::fn::sceneProperty::getStringValue, self); }
-inline u8* SceneProperty_GetValueText(Word self) { return callVia<u8*>(k3_008F0E20, game::exe::fn::hud::BSP_SceneProperty_GetValueText, self); }
+inline u8* SceneProperty_GetValueText(Word self) { return callVia<u8*>(k3_008F0E20, game::exe::fn::sceneProperty::getValueText, self); }
 inline SceneProperty* ScenePropertyBag_Find(Word self, Word a1) { return callVia<SceneProperty*>(k3_008F2260, game::exe::fn::scenePropertyBag::find, self, {a1}); }
 inline s32 SceneNode_Disable(Word self, Word a1) { return callVia<s32>(k3_00922F80, game::exe::fn::planes::disableNode, self, {a1}); }
 inline s32 SEntity_GetSavedEntityLuaData(Word self, Word a1) { return callVia<s32>(k3_009238A0, game::exe::fn::saved::data, self, {a1}); }

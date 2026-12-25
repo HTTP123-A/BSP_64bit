@@ -31,20 +31,6 @@ Object_2* function_4C8B80(Object_1* self, Object_2* object, s32 arg2) {
     return object;
 }
 
-// 4C95D0
-LocalisedEntry* LocalisedEntry_Construct(LocalisedEntry* self, s32 arg1, s32 arg2, s32 arg3, String* string, s32 arg5) {
-    auto* string2 = &self->text;
-    self->flag00 = arg1;
-    self->field_4 = arg2;
-    self->length = arg3;
-    string2->length = 0;
-    string2->characters.address = 0;
-    string2->assign(*string);
-    self->field_14 = u8(arg5);
-    self->field_15 = 0;
-    return self;
-}
-
 // 4C9A60
 void thunk_BSP_GamePointerBlocks_DestroyActualStorage(GamePointerBlocks* self) {
     exe::GamePointerBlocks_DestroyActualStorage(self);
@@ -55,47 +41,6 @@ LocalisedEntry* function_4CC970(s32 arg1, s32 arg2, s32 arg3, String* string, s3
     auto* allocate2 = as<LocalisedEntry>(allocate(24u));
     if (allocate2) exe::LocalisedEntry_Construct(allocate2, arg1, arg2, arg3, string, arg5);
     return allocate2;
-}
-
-// 4CDC20
-void NativeStringVector_Append(Object_7* self, String* string) {
-    const s32 value_8 = self->field_8;
-    if (self->field_4 == value_8) {
-        s32 value = value_8 * 2;
-        if (value <= 1) value = 1;
-        exe::NativeStringVector_Reserve(self, value);
-    }
-    String* string2 = pointer<String>(self->field_0 + self->field_4 * 8);
-    if (string2) {
-        string2->length = 0;
-        string2->characters.address = 0;
-        string2->assign(*string);
-    }
-    ++self->field_4;
-}
-
-// 4D05E0
-void PooledStringList_ClearStorage(PooledStringList* self) {
-    auto* child_4 = self->field_4.get();
-    auto* child_0 = child_4->field_0.get();
-    child_4->field_0.address = addressOf(child_4);
-    auto* child_42 = self->field_4.get();
-    child_42->field_4.address = addressOf(child_42);
-    self->field_8 = 0;
-    if (child_0 != self->field_4.get()) {
-        for (;;) {
-            auto* sizedStoragePool_C = child_0->sizedStoragePool_C.get();
-            auto* child_02 = child_0->field_0.get();
-            if (sizedStoragePool_C) {
-                const s32 value = child_0->field_8 + 1;
-                auto* singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool_C);
-                exe::SizedStoragePool_ReturnBlock(singleton, singleton, sizedStoragePool_C, value, 1);
-            }
-            exe::free(child_0);
-            if (child_02 == self->field_4.get()) break;
-            child_0 = child_02;
-        }
-    }
 }
 
 // 4D0760
@@ -144,13 +89,6 @@ void EnumTable_ClearCEnums(EnumTable* self) {
     }
 }
 
-// 4D0A10
-void PooledStringList_DestroyStorage(PooledStringList* self) {
-    exe::PooledStringList_ClearStorage(self);
-    exe::free(self->field_4);
-    self->field_4.address = 0;
-}
-
 // 4D0A90
 Object_15* function_4D0A90(Object_15* self, u32 arg1) {
     const s32 value_14 = self->field_14;
@@ -188,22 +126,15 @@ void ReferencePointerVector_Tidy(ReferencePointerVector* self) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::shared::fn_4C8B80), "auto_mixed", "function_4C8B80", GAME_MEMBER(function_4C8B80)},
-    {EXE_ROW(fn::other::BSP_LocalisedEntry_Construct), "auto_mixed", "LocalisedEntry_Construct", GAME_MEMBER(LocalisedEntry_Construct)},
+    {EXE_ROW(fn::awards::findCounter), "auto_mixed", "function_4C8B80", GAME_MEMBER(function_4C8B80)},
     {EXE_ROW(fn::mixed::thunk_BSP_GamePointerBlocks_DestroyActualStorage), "auto_mixed", "thunk_BSP_GamePointerBlocks_DestroyActualStorage", GAME_MEMBER(thunk_BSP_GamePointerBlocks_DestroyActualStorage)},
     {EXE_ROW(fn::mixed::function_4CC970), "auto_mixed", "function_4CC970", GAME_STDCALL(function_4CC970)},
-    {EXE_ROW(fn::stringArray::append), "auto_mixed", "NativeStringVector_Append", GAME_MEMBER(NativeStringVector_Append)},
-    {EXE_ROW(fn::other::BSP_PooledStringList_ClearStorage), "auto_mixed", "PooledStringList_ClearStorage", GAME_MEMBER(PooledStringList_ClearStorage)},
     {EXE_ROW(fn::other::BSP_EnumTable_ClearCEnums), "auto_mixed", "EnumTable_ClearCEnums", GAME_MEMBER(EnumTable_ClearCEnums)},
-    {EXE_ROW(fn::mixed::PooledStringList_DestroyStorage), "auto_mixed", "PooledStringList_DestroyStorage", GAME_MEMBER(PooledStringList_DestroyStorage)},
     {EXE_ROW(fn::mixed::function_4D0A90), "auto_mixed", "function_4D0A90", GAME_MEMBER(function_4D0A90)},
     {EXE_ROW(fn::mixed::CG_scalar_deleting_dtor_4D0EB0), "auto_mixed", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
     {EXE_ROW(fn::mixed::ReferencePointerVector_Tidy), "auto_mixed", "ReferencePointerVector_Tidy", GAME_MEMBER(ReferencePointerVector_Tidy)},
 };
 extern "C" const x32::Fn k3a_004C8B80 = GAME_MEMBER(function_4C8B80); extern "C" void k3_004C8B80(x32::Cpu& c) { k3a_004C8B80(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_004C95D0 = GAME_MEMBER(LocalisedEntry_Construct); extern "C" void k3_004C95D0(x32::Cpu& c) { k3a_004C95D0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_004CDC20 = GAME_MEMBER(NativeStringVector_Append); extern "C" void k3_004CDC20(x32::Cpu& c) { k3a_004CDC20(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_004D05E0 = GAME_MEMBER(PooledStringList_ClearStorage); extern "C" void k3_004D05E0(x32::Cpu& c) { k3a_004D05E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004D0760 = GAME_MEMBER(EnumTable_ClearCEnums); extern "C" void k3_004D0760(x32::Cpu& c) { k3a_004D0760(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

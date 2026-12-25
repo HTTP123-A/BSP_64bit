@@ -1,7 +1,6 @@
 // xeffects801db0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
-#include "own/ships/role_state.h"   // the visibility of a unit lives in the owner of the role owner layer
 #include "xeffects801db0e_calls.h"
 #include "own/ships/unit_state.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -110,59 +109,6 @@ UnitMessage* UnitMessage_HullImpactEffect_Construct(UnitMessage* self, s32 arg1,
     return self;
 }
 
-// 815AA0
-void UnitInstance_PublishEffectIntensity(UnitInstance* self, float x1) {
-    float x_2F4{};
-    if (g_F87152 == 0 && ::units::roleOf(self).forcedVisible == 0) {
-        x_2F4 = ::units::roleOf(self).visibility;
-    }
-    else {
-        x_2F4 = 1.0f;
-    }
-    auto* effectGroup_9F0 = self->effectGroup_9F0.get();
-    if (effectGroup_9F0) exe::EffectGroup_SetScalar(effectGroup_9F0, x_2F4 * x1);
-    auto* effectGroup_9F4 = self->effectGroup_9F4.get();
-    if (effectGroup_9F4) exe::EffectGroup_SetScalar(effectGroup_9F4, x_2F4 * x1);
-    if (self->field_9D0 != x_2F4) {
-        auto* effectGroup_9E8 = self->effectGroup_9E8.get();
-        self->field_9D0 = x_2F4;
-        if (effectGroup_9E8) exe::EffectGroup_SetScalar(effectGroup_9E8, x_2F4);
-        auto* effectGroup_9EC = self->effectGroup_9EC.get();
-        if (effectGroup_9EC) exe::EffectGroup_SetScalar(effectGroup_9EC, x_2F4);
-        auto* effectGroup_A00 = self->effectGroup_A00.get();
-        if (effectGroup_A00) exe::EffectGroup_SetScalar(effectGroup_A00, x_2F4);
-        auto* effectGroup_A04 = self->effectGroup_A04.get();
-        if (effectGroup_A04) exe::EffectGroup_SetScalar(effectGroup_A04, x_2F4);
-        auto* effectGroup_A08 = self->effectGroup_A08.get();
-        if (effectGroup_A08) exe::EffectGroup_SetScalar(effectGroup_A08, x_2F4);
-        auto* effectGroup_A0C = self->effectGroup_A0C.get();
-        if (effectGroup_A0C) exe::EffectGroup_SetScalar(effectGroup_A0C, x_2F4);
-        for (s32 i = 0; i < self->partCount; ++i) {
-            auto* child_A14 = self->field_A14.get();
-            auto* p = as<Ref<EffectGroup>>(child_A14 + i);
-            if (child_A14[i] != 0) exe::EffectGroup_SetScalar(*p, x_2F4);
-        }
-        auto* effectGroup_B44 = self->effectGroup_B44.get();
-        if (effectGroup_B44) exe::EffectGroup_SetScalar(effectGroup_B44, x_2F4);
-        auto* effectGroup_B48 = self->effectGroup_B48.get();
-        if (effectGroup_B48) exe::EffectGroup_SetScalar(effectGroup_B48, x_2F4);
-        auto* effectGroup_B4C = self->effectGroup_B4C.get();
-        if (effectGroup_B4C) exe::EffectGroup_SetScalar(effectGroup_B4C, x_2F4);
-        auto* effectGroup_B50 = self->effectGroup_B50.get();
-        if (effectGroup_B50) exe::EffectGroup_SetScalar(effectGroup_B50, x_2F4);
-        auto* object = &self->attachSlots;
-        s32 value = 5;
-        for (;;) {
-            auto* effectGroup_0 = object->effectGroup_0.get();
-            if (effectGroup_0) exe::EffectGroup_SetScalar(effectGroup_0, x_2F4);
-            object = advance(object, 4);
-            const s32 value2 = value - 1;
-            if (value == 1) break;
-            value = value2;
-        }
-    }
-}
-
 // 818110
 ShipExplosionFailureTask* ShipExplosionFailureTask_Construct(ShipExplosionFailureTask* self, TickSubnode* tickSubnode, s32 arg2, float x3, float x4, float x5, float x6, float x7, s32 arg8) {
     Object_16& local = argumentObject<Object_16>(1);
@@ -234,220 +180,6 @@ void ShipExplosionFailureTask_Destruct(ShipExplosionFailureTask* self) {
         self->tickSubnode_34.address = 0;
     }
     exe::TickSubnode_BaseCleanup(self);
-}
-
-// 818970
-// to polish: long
-void ShipUnit_StopWreckEffects(ShipUnit* self) {
-    const s32 global_CE2220 = g_CE2220;
-    auto* pointEffect_BB0 = self->pointEffect_BB0.get();
-    if (pointEffect_BB0) {
-        exe::PointEffect_StopChildren(pointEffect_BB0);
-        pointEffect_BB0->field_9 = 1;
-        auto* pointEffect_BB02 = self->pointEffect_BB0.get();
-        if (pointEffect_BB02) {
-            if (call<s32>(u32(global_CE2220), 0, {&pointEffect_BB02->field_4}) == 0) callVirtual(pointEffect_BB02, 0);
-            self->pointEffect_BB0.address = 0;
-        }
-        self->pointEffect_BB0.address = 0;
-        auto* child_BC0 = self->field_BC0.get();
-        if (child_BC0) {
-            if (call<s32>(u32(global_CE2220), 0, {advance(child_BC0, 4)}) == 0) callVirtual(child_BC0, 0);
-            self->field_BC0.address = 0;
-        }
-        self->field_BC0.address = 0;
-    }
-    auto* pointEffect_BAC = self->pointEffect_BAC.get();
-    if (pointEffect_BAC) {
-        exe::PointEffect_StopChildren(pointEffect_BAC);
-        pointEffect_BAC->field_9 = 1;
-        auto* pointEffect_BAC2 = self->pointEffect_BAC.get();
-        if (pointEffect_BAC2) {
-            if (call<s32>(u32(global_CE2220), 0, {&pointEffect_BAC2->field_4}) == 0) callVirtual(pointEffect_BAC2, 0);
-            self->pointEffect_BAC.address = 0;
-        }
-        self->pointEffect_BAC.address = 0;
-        auto* child_BBC = self->field_BBC.get();
-        if (child_BBC) {
-            if (call<s32>(u32(global_CE2220), 0, {advance(child_BBC, 4)}) == 0) callVirtual(child_BBC, 0);
-            self->field_BBC.address = 0;
-        }
-        self->field_BBC.address = 0;
-    }
-    auto* pointEffect_BA4 = self->pointEffect_BA4.get();
-    if (pointEffect_BA4) {
-        exe::PointEffect_StopChildren(pointEffect_BA4);
-        pointEffect_BA4->field_9 = 1;
-        auto* pointEffect_BA42 = self->pointEffect_BA4.get();
-        if (pointEffect_BA42) {
-            if (call<s32>(u32(global_CE2220), 0, {&pointEffect_BA42->field_4}) == 0) callVirtual(pointEffect_BA42, 0);
-            self->pointEffect_BA4.address = 0;
-        }
-        self->pointEffect_BA4.address = 0;
-        auto* child_BB4 = self->field_BB4.get();
-        if (child_BB4) {
-            if (call<s32>(u32(global_CE2220), 0, {advance(child_BB4, 4)}) == 0) callVirtual(child_BB4, 0);
-            self->field_BB4.address = 0;
-        }
-        self->field_BB4.address = 0;
-    }
-    auto* pointEffect_BA8 = self->pointEffect_BA8.get();
-    if (pointEffect_BA8) {
-        exe::PointEffect_StopChildren(pointEffect_BA8);
-        pointEffect_BA8->field_9 = 1;
-        auto* pointEffect_BA82 = self->pointEffect_BA8.get();
-        if (pointEffect_BA82) {
-            if (call<s32>(u32(global_CE2220), 0, {&pointEffect_BA82->field_4}) == 0) callVirtual(pointEffect_BA82, 0);
-            self->pointEffect_BA8.address = 0;
-        }
-        self->pointEffect_BA8.address = 0;
-        auto* child_BB8 = self->field_BB8.get();
-        if (child_BB8) {
-            if (call<s32>(u32(global_CE2220), 0, {advance(child_BB8, 4)}) == 0) callVirtual(child_BB8, 0);
-            self->field_BB8.address = 0;
-        }
-        self->field_BB8.address = 0;
-    }
-    auto* pointEffect_9F0 = self->pointEffect_9F0.get();
-    if (pointEffect_9F0) {
-        exe::PointEffect_StopChildren(pointEffect_9F0);
-        pointEffect_9F0->field_9 = 1;
-        auto* pointEffect_9F02 = self->pointEffect_9F0.get();
-        if (pointEffect_9F02) {
-            if (call<s32>(u32(global_CE2220), 0, {&pointEffect_9F02->field_4}) == 0) callVirtual(pointEffect_9F02, 0);
-            self->pointEffect_9F0.address = 0;
-        }
-        self->pointEffect_9F0.address = 0;
-    }
-    auto* pointEffect_9F4 = self->pointEffect_9F4.get();
-    if (pointEffect_9F4) {
-        exe::PointEffect_StopChildren(pointEffect_9F4);
-        pointEffect_9F4->field_9 = 1;
-        auto* pointEffect_9F42 = self->pointEffect_9F4.get();
-        if (pointEffect_9F42) {
-            if (call<s32>(u32(global_CE2220), 0, {&pointEffect_9F42->field_4}) == 0) callVirtual(pointEffect_9F42, 0);
-            self->pointEffect_9F4.address = 0;
-        }
-        self->pointEffect_9F4.address = 0;
-    }
-    auto* pointEffect_9E8 = self->pointEffect_9E8.get();
-    if (pointEffect_9E8) {
-        exe::PointEffect_StopChildren(pointEffect_9E8);
-        pointEffect_9E8->field_9 = 1;
-        auto* pointEffect_9E82 = self->pointEffect_9E8.get();
-        if (pointEffect_9E82) {
-            if (call<s32>(u32(global_CE2220), 0, {&pointEffect_9E82->field_4}) == 0) callVirtual(pointEffect_9E82, 0);
-            self->pointEffect_9E8.address = 0;
-        }
-        self->pointEffect_9E8.address = 0;
-    }
-    auto* pointEffect_9EC = self->pointEffect_9EC.get();
-    if (pointEffect_9EC) {
-        exe::PointEffect_StopChildren(pointEffect_9EC);
-        pointEffect_9EC->field_9 = 1;
-        auto* pointEffect_9EC2 = self->pointEffect_9EC.get();
-        if (pointEffect_9EC2) {
-            if (call<s32>(u32(global_CE2220), 0, {&pointEffect_9EC2->field_4}) == 0) callVirtual(pointEffect_9EC2, 0);
-            self->pointEffect_9EC.address = 0;
-        }
-        self->pointEffect_9EC.address = 0;
-    }
-    auto* object = &self->field_A00;
-    s32 value = 4;
-    for (;;) {
-        auto* pointEffect_0 = object->pointEffect_0.get();
-        if (pointEffect_0) {
-            exe::PointEffect_StopChildren(pointEffect_0);
-            pointEffect_0->field_9 = 1;
-        }
-        auto* pointEffect_02 = object->pointEffect_0.get();
-        if (pointEffect_02) {
-            letGo(pointEffect_02);
-            object->pointEffect_0.address = 0;
-        }
-        object->pointEffect_0.address = 0;
-        object = advance(object, 4);
-        const s32 value2 = value - 1;
-        if (value == 1) break;
-        value = value2;
-    }
-    auto* child_A14 = self->field_A14.get();
-    auto* p = child_A14 + self->field_A18;
-    for (; child_A14 != p; ++child_A14) {
-        auto* child_A142 = (*child_A14).get();
-        if (child_A142) {
-            exe::PointEffect_StopChildren(child_A142);
-            child_A142->field_9 = 1;
-            auto* child_A143 = (*child_A14).get();
-            if (child_A143) {
-                letGo(child_A143);
-                (*child_A14).address = 0;
-            }
-            (*child_A14).address = 0;
-        }
-    }
-    u32 value3 = 0u;
-    for (;;) {
-        auto* child_1118 = self->field_1118.get();
-        if (!child_1118 || value3 >= u32(s32(u32(self->field_111C) - addressOf(child_1118)) >> 2)) break;
-        checked::checkIndex<4>(advance(self, 0x1114), value3);
-        auto* child_11182 = self->field_1118.get();
-        const s32 value4 = value3 * 4;
-        if (at<s32>(child_11182, value4) != 0) {
-            checked::checkIndex<4>(advance(self, 0x1114), value3);
-            PointEffect* pointEffect = pointer<PointEffect>(at<s32>(self->field_1118, value4));
-            exe::PointEffect_StopChildren(pointEffect);
-            pointEffect->field_9 = 1;
-            checked::checkIndex<4>(advance(self, 0x1114), value3);
-            auto* p2 = as<Ref<Object_28>>(advance(self->field_1118, value4));
-            auto* p22 = (*p2).get();
-            if (p22) {
-                letGo(p22);
-                (*p2).address = 0;
-            }
-            (*p2).address = 0;
-        }
-        ++value3;
-    }
-    auto* object2 = &self->field_B54;
-    s32 value5 = 5;
-    s32 value6{};
-    for (;;) {
-        auto* pointEffect_03 = object2->pointEffect_0.get();
-        if (pointEffect_03) {
-            exe::PointEffect_StopChildren(pointEffect_03);
-            pointEffect_03->field_9 = 1;
-            auto* pointEffect_04 = object2->pointEffect_0.get();
-            if (pointEffect_04) {
-                letGo(pointEffect_04);
-                object2->pointEffect_0.address = 0;
-            }
-            object2->pointEffect_0.address = 0;
-        }
-        object2 = advance(object2, 4);
-        value6 = value5 - 1;
-        if (value5 == 1) break;
-        value5 = value6;
-    }
-    auto* object3 = &self->field_B44;
-    s32 value7 = value6 + 4;
-    for (;;) {
-        auto* pointEffect_05 = object3->pointEffect_0.get();
-        if (pointEffect_05) {
-            exe::PointEffect_StopChildren(pointEffect_05);
-            pointEffect_05->field_9 = 1;
-            auto* pointEffect_06 = object3->pointEffect_0.get();
-            if (pointEffect_06) {
-                letGo(pointEffect_06);
-                object3->pointEffect_0.address = 0;
-            }
-            object3->pointEffect_0.address = 0;
-        }
-        object3 = advance(object3, 4);
-        const s32 value8 = value7 - 1;
-        if (value7 == 1) return;
-        value7 = value8;
-    }
 }
 
 // 81B630
@@ -540,15 +272,12 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::effects::fn_802170), "auto_effects", "function_802170", GAME_MEMBER(function_802170)},
     {EXE_ROW(fn::models::BSP_RainModel_Construct), "auto_effects", "RainModel_Construct", GAME_MEMBER(RainModel_Construct)},
     {EXE_ROW(fn::unitMessage::hullImpactEffectConstruct), "auto_effects", "UnitMessage_HullImpactEffect_Construct", GAME_MEMBER(UnitMessage_HullImpactEffect_Construct)},
-    {EXE_ROW(fn::effects::UnitInstance_PublishEffectIntensity), "auto_effects", "UnitInstance_PublishEffectIntensity", GAME_MEMBER(UnitInstance_PublishEffectIntensity)},
     {EXE_ROW(fn::failure::startExplosionTask), "auto_effects", "ShipExplosionFailureTask_Construct", GAME_MEMBER(ShipExplosionFailureTask_Construct)},
     {EXE_ROW(fn::effects::ShipExplosionFailureTask_Destruct), "auto_effects", "ShipExplosionFailureTask_Destruct", GAME_MEMBER(ShipExplosionFailureTask_Destruct)},
-    {EXE_ROW(fn::ships::BSP_ShipUnit_StopWreckEffects), "auto_effects", "ShipUnit_StopWreckEffects", GAME_MEMBER(ShipUnit_StopWreckEffects)},
     {EXE_ROW(fn::effects::ShipSectionFailure_FireEffectAndEvent), "auto_effects", "ShipSectionFailure_FireEffectAndEvent", GAME_MEMBER(ShipSectionFailure_FireEffectAndEvent)},
     {EXE_ROW(fn::effects::UnitInstance_ApplyControlledEffectScalar), "auto_effects", "UnitInstance_ApplyControlledEffectScalar", GAME_MEMBER(UnitInstance_ApplyControlledEffectScalar)},
     {EXE_ROW(fn::effects::fn_81DBD0), "auto_effects", "function_81DBD0", GAME_MEMBER(function_81DBD0)},
 };
-extern "C" const x32::Fn k3a_00818970 = GAME_MEMBER(ShipUnit_StopWreckEffects); extern "C" void k3_00818970(x32::Cpu& c) { k3a_00818970(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00802170 = GAME_MEMBER(function_802170); extern "C" void k3_00802170(x32::Cpu& c) { k3a_00802170(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00802250 = GAME_MEMBER(RainModel_Construct); extern "C" void k3_00802250(x32::Cpu& c) { k3a_00802250(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0081DBD0 = GAME_MEMBER(function_81DBD0); extern "C" void k3_0081DBD0(x32::Cpu& c) { k3a_0081DBD0(c); }   // K3 direct target

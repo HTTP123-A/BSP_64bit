@@ -6,29 +6,6 @@
 
 namespace game::xmenu5f1930e {
 namespace {
-// 5F1930
-// to polish: 5 places without a name
-void NativeStringPairArray_RemoveSwapLast(Object_1* self, s32 arg1) {
-    if (arg1 == -1) return;
-    const s32 value_4 = self->field_4;
-    if (arg1 != value_4 - 1) {
-        auto* child_0 = self->field_0.get();
-        auto* string = as<String>(advance(child_0, value_4 * 8 + -8));
-        auto* string2 = as<String>(advance(child_0, arg1 * 8));
-        string2->assign(*string);
-    }
-    const s32 value_42 = self->field_4;
-    auto* child_02 = self->field_0.get();
-    char* p = pointer<char>(at<s32>(child_02, value_42 * 8 + -4));
-    auto* p2 = as<s32>(advance(child_02, value_42 * 8 + -8));
-    if (p) {
-        const s32 value = *p2 + 1;
-        auto* singleton = exe::SizedStoragePool_GetSingleton(p);
-        exe::SizedStoragePool_ReturnBlock(singleton, singleton, p, value, 1);
-    }
-    --self->field_4;
-}
-
 // 5F1BB0
 void OptionsScreen_Destruct(OptionsScreen* self, s32 extra) {
     self->vtable = kTable_OptionsScreen;
@@ -420,7 +397,6 @@ void enter_5F24D0(Cpu& c) { enterPrivate(c, 6, [&] { return OptionsScreen_BuildS
 void enter_5F40F0(Cpu& c) { enterPrivate(c, 0, [&] { return OptionsScreen_BuildControlPage(incoming<OptionsScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::other::BSP_NativeStringPairArray_RemoveSwapLast), "auto_menu", "NativeStringPairArray_RemoveSwapLast", GAME_MEMBER(NativeStringPairArray_RemoveSwapLast)},
     {s32(game::exe::fn::other::BSP_OptionsScreen_Destruct), "auto_menu", "OptionsScreen_Destruct", enter_5F1BB0},
     {EXE_ROW(fn::menu::function_5F1CB0), "auto_menu", "function_5F1CB0", GAME_MEMBER(function_5F1CB0)},
     {EXE_ROW(fn::menu::OptionsScreen_BindWidgets), "auto_menu", "OptionsScreen_BindWidgets", GAME_MEMBER(OptionsScreen_BindWidgets)},
@@ -434,7 +410,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::function_5F4A60), "auto_menu", "function_5F4A60", GAME_STDCALL(function_5F4A60)},
 };
 extern "C" const x32::Fn k3a_005F2F20 = GAME_MEMBER(OptionsScreen_RefreshVideoRows); extern "C" void k3_005F2F20(x32::Cpu& c) { k3a_005F2F20(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_005F1930 = GAME_MEMBER(NativeStringPairArray_RemoveSwapLast); extern "C" void k3_005F1930(x32::Cpu& c) { k3a_005F1930(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005F3750 = GAME_REGISTERS(ControlBindingScreen_SetSliderRow); extern "C" void k3_005F3750(x32::Cpu& c) { k3a_005F3750(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

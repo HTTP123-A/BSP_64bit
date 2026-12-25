@@ -10,7 +10,7 @@ constexpr u32 kText_Part_d = game::exe::var::text::Part_d;   // "Part%d"
 constexpr u32 kText_PartsNum = game::exe::var::text::PartsNum;   // "PartsNum"
 constexpr u32 kText_ShipExplosion = game::exe::var::text::ShipExplosion;   // "ShipExplosion"
 constexpr u32 kText_Weight = game::exe::var::text::Weight;   // "Weight"
-constexpr u32 kText_d = game::exe::var::rdata::rdata_CE3A34;   // "%d"
+constexpr u32 kText_d = game::exe::var::text::formatOfInteger;   // "%d"
 inline PointerVector<ShipPartsTable>& g_tables = global<PointerVector<ShipPartsTable>>(s32(game::exe::var::data::data_E187D8));
 inline s32& g_E188A8 = global<s32>(game::exe::var::theGame);
 namespace exe {

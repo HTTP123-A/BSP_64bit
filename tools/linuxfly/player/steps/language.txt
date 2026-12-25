@@ -1,0 +1,11 @@
+# Options > Game: the next language, ACCEPT: the menu is written in it at once, nothing is asked (seen 25.12)
+row options 0
+key Return
+screen options 1
+row page 0
+key Right
+w 1
+mark ACCEPT on the language
+key Return
+screen options 0 30
+w 1

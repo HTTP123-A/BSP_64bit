@@ -1,0 +1,51 @@
+id	en	reason
+ijn02.hint_1_desc	Out of ammunition: press Retreat in the Orders menu to get a new squadron!	jm02.lua 2507 (comment of the makers)
+ijn02.hint_2_desc	A G3M squadron has joined the airstrike! Press 'Switch Unit' to control it.	jm02.lua 2512 (comment of the makers)
+ijn03.hint_2_dec	#Mission.UnitName#: torpedo reload has started	jm03.lua 1469 (a slip of the pen: no text for it, the makers wrote so themselves)
+ijn12.torpreload	Torpedo reload, #Mission.ReloadName#:	jm12.lua 1801, 1813: countdown of 60 s
+subc1.obj_missionfail1	A crucial cargo ship has escaped from the mission area!	chg_7_cargo.lua 605: the text of line 594
+mp11.nar_comp_lexington_exit	The Lexington has reached the exit zone!	competitive11.lua 747; as mp07.nar_comp_akagi_exit
+usn.obj_p1_failed	You have failed to protect the destroyers!	usn_07_invasion_of_tarawa.lua 545
+ingame.kr_captured	Your Unit Has Been Captured	globals.lua 131, KillReasonMessages; as ingame.kr_sold
+FE.main_cs_allycamp_help	Choose a mission	missiontree.lua, help line of 6 groups
+mp03.nar_comp_kill1_1	#MultiScore.0.7# has shot down the highlighted bomber!	competitive03.lua 1292-1322: slot 7-9 = the name of the player who scored
+mp03.nar_comp_kill1_2	#MultiScore.1.7# has shot down the highlighted bomber!	competitive03.lua 1292-1322: slot 7-9 = the name of the player who scored
+mp03.nar_comp_kill1_3	#MultiScore.2.7# has shot down the highlighted bomber!	competitive03.lua 1292-1322: slot 7-9 = the name of the player who scored
+mp03.nar_comp_kill1_4	#MultiScore.3.7# has shot down the highlighted bomber!	competitive03.lua 1292-1322: slot 7-9 = the name of the player who scored
+mp03.nar_comp_kill1_5	#MultiScore.4.7# has shot down the highlighted bomber!	competitive03.lua 1292-1322: slot 7-9 = the name of the player who scored
+mp03.nar_comp_kill1_6	#MultiScore.5.7# has shot down the highlighted bomber!	competitive03.lua 1292-1322: slot 7-9 = the name of the player who scored
+mp03.nar_comp_kill1_7	#MultiScore.6.7# has shot down the highlighted bomber!	competitive03.lua 1292-1322: slot 7-9 = the name of the player who scored
+mp03.nar_comp_kill1_8	#MultiScore.7.7# has shot down the highlighted bomber!	competitive03.lua 1292-1322: slot 7-9 = the name of the player who scored
+mp03.nar_comp_kill2_1	#MultiScore.0.8# has shot down the highlighted bomber!	competitive03.lua 1292-1322: slot 7-9 = the name of the player who scored
+mp03.nar_comp_kill2_2	#MultiScore.1.8# has shot down the highlighted bomber!	competitive03.lua 1292-1322: slot 7-9 = the name of the player who scored
+mp03.nar_comp_kill2_3	#MultiScore.2.8# has shot down the highlighted bomber!	competitive03.lua 1292-1322: slot 7-9 = the name of the player who scored
+mp03.nar_comp_kill2_4	#MultiScore.3.8# has shot down the highlighted bomber!	competitive03.lua 1292-1322: slot 7-9 = the name of the player who scored
+mp03.nar_comp_kill2_5	#MultiScore.4.8# has shot down the highlighted bomber!	competitive03.lua 1292-1322: slot 7-9 = the name of the player who scored
+mp03.nar_comp_kill2_6	#MultiScore.5.8# has shot down the highlighted bomber!	competitive03.lua 1292-1322: slot 7-9 = the name of the player who scored
+mp03.nar_comp_kill2_7	#MultiScore.6.8# has shot down the highlighted bomber!	competitive03.lua 1292-1322: slot 7-9 = the name of the player who scored
+mp03.nar_comp_kill2_8	#MultiScore.7.8# has shot down the highlighted bomber!	competitive03.lua 1292-1322: slot 7-9 = the name of the player who scored
+mp03.nar_comp_kill3_1	#MultiScore.0.9# has shot down the highlighted bomber!	competitive03.lua 1292-1322: slot 7-9 = the name of the player who scored
+mp03.nar_comp_kill3_2	#MultiScore.1.9# has shot down the highlighted bomber!	competitive03.lua 1292-1322: slot 7-9 = the name of the player who scored
+mp03.nar_comp_kill3_3	#MultiScore.2.9# has shot down the highlighted bomber!	competitive03.lua 1292-1322: slot 7-9 = the name of the player who scored
+mp03.nar_comp_kill3_4	#MultiScore.3.9# has shot down the highlighted bomber!	competitive03.lua 1292-1322: slot 7-9 = the name of the player who scored
+mp03.nar_comp_kill3_5	#MultiScore.4.9# has shot down the highlighted bomber!	competitive03.lua 1292-1322: slot 7-9 = the name of the player who scored
+mp03.nar_comp_kill3_6	#MultiScore.5.9# has shot down the highlighted bomber!	competitive03.lua 1292-1322: slot 7-9 = the name of the player who scored
+mp03.nar_comp_kill3_7	#MultiScore.6.9# has shot down the highlighted bomber!	competitive03.lua 1292-1322: slot 7-9 = the name of the player who scored
+mp03.nar_comp_kill3_8	#MultiScore.7.9# has shot down the highlighted bomber!	competitive03.lua 1292-1322: slot 7-9 = the name of the player who scored
+globals.unitclass_bridge	Bridge	vehicleclasses.lua: name of a kind of building or object
+globals.unitclass_buoy	Buoy	vehicleclasses.lua: name of a kind of building or object
+globals.unitclass_corpse	Wreckage	vehicleclasses.lua: name of a kind of building or object
+globals.unitclass_debrish	Debris	vehicleclasses.lua: name of a kind of building or object
+globals.unitclass_fence	Fence	vehicleclasses.lua: name of a kind of building or object
+globals.unitclass_generalhouse	House	vehicleclasses.lua: name of a kind of building or object
+globals.unitclass_guardtower	Guard Tower	vehicleclasses.lua: name of a kind of building or object
+globals.unitclass_jail	Prison	vehicleclasses.lua: name of a kind of building or object
+globals.unitclass_obstacle	Obstacle	vehicleclasses.lua: name of a kind of building or object
+globals.unitclass_office	Office	vehicleclasses.lua: name of a kind of building or object
+globals.unitclass_opbuilding	Operations Building	vehicleclasses.lua: name of a kind of building or object
+globals.unitclass_pagoda	Pagoda	vehicleclasses.lua: name of a kind of building or object
+globals.unitclass_steamtrainengine	Locomotive	vehicleclasses.lua: name of a kind of building or object
+globals.unitclass_steamtrainwagon	Railway Wagon	vehicleclasses.lua: name of a kind of building or object
+globals.unitclass_tent	Tent	vehicleclasses.lua: name of a kind of building or object
+globals.unitclass_workshop	Workshop	vehicleclasses.lua: name of a kind of building or object
+globals.unitclass_wreck	Wreck	vehicleclasses.lua: name of a kind of building or object

@@ -16,7 +16,7 @@ inline s32 function_4F60E0(Word self, Word a1) { return callVia<s32>(k3_004F60E0
 inline s32 STL_CheckedDwordVector_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_004F6210, game::exe::fn::other::STL_CheckedDwordVector_CopyConstruct_004F6210, self, {a1}); }
 inline s32 TacticalLibraryEntry_Destruct(Word self) { return callVia<s32>(k3_004FD1D0, game::exe::fn::other::BSP_TacticalLibraryEntry_Destruct, self); }
 inline TacticalLibraryEntry* TMPL_Copy_N6C(Word a1, Word a2, Word a3) { return callVia<TacticalLibraryEntry*>(k3_00501E10, game::exe::fn::other::TMPL_Copy_N6C_00501e10, 0, {a1, a2, a3}); }
-inline s32 AwardRecord_ConstructList(Word self) { return callVia<s32>(k3_00502110, game::exe::fn::other::BSP_AwardRecord_ConstructList, self); }
+inline s32 AwardRecord_ConstructList(Word self) { return callVia<s32>(k3_00502110, game::exe::fn::awards::constructNameList, self); }
 inline s32 function_505220(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_00505220, game::exe::fn::other::fn_505220, self, edx_, {a1, a2, a3, a4}); }
 }
 }

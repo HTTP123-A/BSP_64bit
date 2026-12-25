@@ -365,20 +365,6 @@ Object_29* luaS_newudata(Object_28* self, s32 extra, s32 arg1) {
     return result;
 }
 
-// BDEE60
-// to polish: 4 places without a name
-VfsMountRecord* VfsMountRecord_CopyForNode(VfsMountRecord* self, s32* to) {
-    auto* string = &self->field_4;
-    auto* string2 = as<String>(to + 1);
-    self->field_0 = *to;
-    string->length = 0;
-    string->characters.address = 0;
-    string->assign(*string2);
-    at<s32>(string, 8) = at<s32>(string2, 8);
-    at<u8>(string, 12) = at<u8>(string2, 12);
-    return self;
-}
-
 // BEA9E0
 bool PcStorage_StateIsZeroOrOne(PcStorage* self) {
     const s32 value_8 = self->field_8;
@@ -408,7 +394,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mission::fn_96B510), "lanec_script", "function_96B510", GAME_STDCALL(function_96B510)},
     {EXE_ROW(fn::menu::revertVideoCall), "lanec_script", "function_A4D46A", GAME_STDCALL(function_A4D46A)},
     {EXE_ROW(fn::script::luaS_newudata), "lanec_script", "luaS_newudata", GAME_REGISTERS(luaS_newudata)},
-    {EXE_ROW(fn::script::VfsMountRecord_CopyForNode), "lanec_script", "VfsMountRecord_CopyForNode", GAME_MEMBER(VfsMountRecord_CopyForNode)},
     {EXE_ROW(fn::script::PcStorage_StateIsZeroOrOne), "lanec_script", "PcStorage_StateIsZeroOrOne", GAME_MEMBER(PcStorage_StateIsZeroOrOne)},
 };
 extern "C" const x32::Fn k3a_005CF0F0 = GAME_MEMBER(STL_ChatOverlayList_DestroyNodeValue); extern "C" void k3_005CF0F0(x32::Cpu& c) { k3a_005CF0F0(c); }   // K3 direct target

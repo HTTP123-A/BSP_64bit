@@ -8,6 +8,7 @@
 main() {
 G=$(cd "$(dirname "$0")/../../.." && pwd); cd "$G" || exit 2; export G; PK=${1:?package dir}; M=${2:-lg}; O=out/package_test; mkdir -p $O out/w4060; H=tools/win4060; FD=$H/flights; L=$O/r_menu_mouse.txt; P=$O/r_menu_pages.txt
 [ "$M" = win4060 ] && export W4060_SPEED=${W4060_SPEED:-4}   # 21/12: battles on win4060 at 4x (Duel 10 min: same verdict and sinks as 1x; frames over the 50 ms cut do not block, owner 21/12); W4060_SPEED=1 for frame-time runs
+[ -n "$BSP_TESTDLL" ] || [ "$JUDGE_ONLY" = 1 ] || bash $H/build_testdll.sh --if-old >/dev/null 2>&1 || { echo "MENU_MOUSE FAIL $(basename "$PK") | build of the test dll failed"; return 1; }   # its gui=1 = the mouse steps at:
 export W4060_MACHINE=$M BSP_TESTDLL=${BSP_TESTDLL:-$G/out/testdll/bsp_test.dll} W4060_LOCK_WAIT=${W4060_LOCK_WAIT:-10000}
 # 24.12 (B20.11b): the 50 steps took 922 s; the poll ended at 900 s between the move and the click of the last BACK (50_skirmish_back FAIL,
 # "end: stop event" right after "move" in hidden_run.txt). Poll 1500 s / limit 1800 s: the run ends at "done" anyway, the limits only cap a hang.

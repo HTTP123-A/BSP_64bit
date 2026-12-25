@@ -384,7 +384,7 @@ template <class M> uint32_t sq_freeatk_load_9f89f0(M& m, uint32_t t, const uint3
         m.call(::game::exe::fn::mission::valueAssign, Tab, {r});
         m.call(::game::exe::fn::lua::end, Tmp);
         for (uint32_t i = 0; i < 0x18; ++i) {
-            m.call(::game::exe::fn::other::BSP_FormatString4, b % 3 == 1 ? key : 0u, {key, ::game::exe::var::rdata::rdata_CE3A34, i});   // ECX: lea ecx (blocks 2, 5, 8)
+            m.call(::game::exe::fn::other::BSP_FormatString4, b % 3 == 1 ? key : 0u, {key, ::game::exe::var::text::formatOfInteger, i});   // ECX: lea ecx (blocks 2, 5, 8)
             uint32_t r1 = m.call(::game::exe::fn::lua::byName, Tab, {Tmp, key});
             bool present = (uint8_t)m.call(::game::exe::fn::planes::luaIsNil, r1) == 0;
             m.call(::game::exe::fn::lua::end, Tmp);

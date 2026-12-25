@@ -1,0 +1,68 @@
+look: a group is drawn as one part	own/menu/widgets/list_rows.cpp	if (kindOf(row) != kGroup) {	if (true) {
+look: always the usual look	own/menu/widgets/list_rows.cpp	BSP_GuiListbox_ApplyWidgetState, w, {part, look}	BSP_GuiListbox_ApplyWidgetState, w, {part, 0}
+width: a centred text keeps its hit offset wrong	own/menu/widgets/list_rows.cpp	if (text->alignment == 0)	if (text->alignment <= 1)
+width: the height goes, too	own/menu/widgets/list_rows.cpp	const Vec2 size{w->rowWidth, text->size.y};	const Vec2 size{w->rowWidth, w->rowWidth};
+width: 0 sets a width	own/menu/widgets/list_rows.cpp	    if (w->rowWidth == 0) return;\n	
+width: the last text of a group	own/menu/widgets/list_rows.cpp	static_cast<TextWidget*>(part.get()); break; }	static_cast<TextWidget*>(part.get()); }
+width: changes the row when it is only asked	own/menu/widgets/list_rows.cpp	if (text && really)	if (text)
+widest: the narrowest row counts	own/menu/widgets/list_rows.cpp	highlight->size.x > w->rowWidth	highlight->size.x < w->rowWidth
+widest: old width stays	own/menu/widgets/list_rows.cpp	    w->rowWidth = 0;\n    if (!likeTheWidest)	    if (!likeTheWidest)
+widest: no look at a missing highlight	own/menu/widgets/list_rows.cpp	    if (highlight)      	    if (true)      
+rows: the gap is a double	own/menu/widgets/list_rows.cpp	kGapSideBySide = 0.02f	kGapSideBySide = 0.02
+rows: sum is not rounded in between	own/menu/widgets/list_rows.cpp	kept(width + kGapSideBySide)	(width + kGapSideBySide)
+rows: a list that keeps its rows is laid out	own/menu/widgets/list_rows.cpp	    if (w->keepsRows) return;\n	
+rows: centred by the whole height	own/menu/widgets/list_rows.cpp	-static_cast<double>(at) * 0.5	-static_cast<double>(at) * 1.0
+rows: side by side goes down	own/menu/widgets/list_rows.cpp	row, {at, 0.0f});	row, {0.0f, at});
+gap: the row itself goes up	own/menu/widgets/list_rows.cpp	i++ < index ?	i++ <= index ?
+gap: the least distance counts	own/menu/widgets/list_rows.cpp	if (!(distance > kLeastDistance))	if (!(distance >= kLeastDistance))
+gap: an empty list	own/menu/widgets/list_rows.cpp	    if (w->rows.head->next.address == w->rows.head.address) return; 	    
+gap: moves the rows above	own/menu/widgets/list_rows.cpp	{w->rows.count - index}	{index}
+insert: before the place	own/menu/widgets/list_rows.cpp	        if (behind) place.node = place.node->next;\n	
+insert: is not shown	own/menu/widgets/list_rows.cpp	    show(row, true);\n    if (!at)	    if (!at)
+insert: a first row out of use is chosen	own/menu/widgets/list_rows.cpp	first->value->isDisabled ? w->rows.head.get() : first	first
+insert: chosen with the second row	own/menu/widgets/list_rows.cpp	if (w->rows.count == 1)	if (w->rows.count == 2)
+insert: rows are not placed	own/menu/widgets/list_rows.cpp	        redrawRows(w);\n    }\n    callVirtual(w, kPlaceRows);\n	        redrawRows(w);\n    }\n
+delete: the listener hears of it	own/menu/widgets/list_rows.cpp	    w->rowListener.address = 0;\n    for (const Ref<Widget>& row : w->rows) if (row)	    for (const Ref<Widget>& row : w->rows) if (row)
+delete: a missing row	own/menu/widgets/list_rows.cpp	w->rows) if (row) deleteWidget	w->rows) deleteWidget
+delete: redrawn before the listener is back	own/menu/widgets/list_rows.cpp	    w->announced.address = 0;\n    w->rowListener = listener;\n    redrawRows(w);	    w->announced.address = 0;\n    redrawRows(w);\n    w->rowListener = listener;
+page: one row too many	own/menu/widgets/list_rows.cpp	i < w->rowsOfPage &&	i <= w->rowsOfPage &&
+page: starts one row late	own/menu/widgets/list_rows.cpp	i < w->firstOfPage &&	i <= w->firstOfPage &&
+page: walks past the end	own/menu/widgets/list_rows.cpp	i < w->firstOfPage && node != end;	i < w->firstOfPage;
+page: the choice is forgotten	own/menu/widgets/list_rows.cpp	    if (before) call	    if (false) call
+page: rows stay visible	own/menu/widgets/list_rows.cpp	        show(row, false);\n	
+page: arrow of the end is not shown	own/menu/widgets/list_rows.cpp	    show(w->onArrow, true);\n	
+read: names of before stay	own/menu/widgets/list_rows.cpp	    w->names.clear();\n	
+read: the first item is 0	own/menu/widgets/list_rows.cpp	for (s32 i = 1; hasPart(reader, i); ++i)	for (s32 i = 0; hasPart(reader, i); ++i)
+read: wrong field for AutoControl	own/menu/widgets/list_rows.cpp	"AutoControl", Property::at(kYesNoProperty, &w->staysActive)	"AutoControl", Property::at(kYesNoProperty, &w->centresRows)
+read: the highlight is 0	own/menu/widgets/list_rows.cpp	&w->highlightNumber), 1)	&w->highlightNumber), 0)
+read: the part is not closed	own/menu/widgets/list_rows.cpp	        callVirtual(reader, 2);\n	
+write: numbered from 0	own/menu/widgets/list_rows.cpp	{kWholeProperty, i + 1, kTextProperty	{kWholeProperty, i, kTextProperty
+write: height for distance	own/menu/widgets/list_rows.cpp	"LineDistance", w->lineDistance, 0.0f	"LineDistance", w->highlightHeight, 0.0f
+write: opens a list without names	own/menu/widgets/list_rows.cpp	    if (w->names.isEmpty()) return;\n	
+copy: one field is left out	own/menu/widgets/list_rows.cpp	    w->tellsSecondButton = from->tellsSecondButton;\n	
+copy: the choice is in its own list	own/menu/widgets/list_rows.cpp	w->chosenIn = from->chosenIn;	setRef(w->chosenIn, &w->rows);
+announce: every time	own/menu/widgets/list_choice.cpp	if (!always && w->announced	if (w->announced
+announce: a list with pages is silent	own/menu/widgets/list_choice.cpp	 && !w->hasPages) return;	) return;
+announce: a sound for no row	own/menu/widgets/list_choice.cpp	w->rows.count != 0 && !isEnd(w)	w->rows.count != 0
+announce: does not remember	own/menu/widgets/list_choice.cpp	    setRef(w->announced, chosenRow(w));\n	
+by data: a row out of use	own/menu/widgets/list_choice.cpp	if (!node->value->isDisabled) choose(w, node);	choose(w, node);
+by data: the last one	own/menu/widgets/list_choice.cpp	choose(w, node);\n        break;	choose(w, node);
+down: does not skip a row out of use	own/menu/widgets/list_choice.cpp	    } while (!mayStop(w));\n    if (w->hasPages) while (!isEnd(w) && !mayStop(w)) w->chosen = w->chosen->previous;	    } while (false);\n    if (w->hasPages) while (!isEnd(w) && !mayStop(w)) w->chosen = w->chosen->previous;
+down: one page too far	own/menu/widgets/list_choice.cpp	w->firstOfPage >= most	w->firstOfPage > most
+down: counts signed	own/menu/widgets/list_choice.cpp	static_cast<u32>(w->allRows.count) > static_cast<u32>(w->rowsOfPage) &&	static_cast<u32>(w->allRows.count) >= static_cast<u32>(w->rowsOfPage) &&
+down: walks past the end	own/menu/widgets/list_choice.cpp	while (!isEnd(w) && !mayStop(w)) w->chosen = w->chosen->previous;	while (!mayStop(w)) w->chosen = w->chosen->previous;
+up: end is told as the bottom	own/menu/widgets/list_choice.cpp	tellEndReached(w, true)	tellEndReached(w, false)
+up: a new page starts at its first row	own/menu/widgets/list_choice.cpp	choose(w, w->rows.head->next->next.get());	choose(w, w->rows.head->next.get());
+up: page below 0	own/menu/widgets/list_choice.cpp	w->firstOfPage <= 0	w->firstOfPage < 0
+move: ignores the wish of the list	own/menu/widgets/list_choice.cpp	    if (!w->runsRound) {	    if (false) {
+move: down is the whole word	own/menu/widgets/list_choice.cpp	else if (static_cast<u8>(down))	else if (down)
+mouse: counts without the button	own/menu/widgets/list_choice.cpp	if (!isDown && w->needsButtonDown) return;	
+mouse: a row without a mouse	own/menu/widgets/list_choice.cpp	    if (!mouse) return;\n	
+mouse: the wheel is not looked at	own/menu/widgets/list_choice.cpp	input::kMouseWheel}) != 0) return;	input::kMouseWheel}) > 5) return;
+mouse: arrows do not wait	own/menu/widgets/list_choice.cpp	!(w->arrowWait <= 0)	false
+mouse: arrows changed over	own/menu/widgets/list_choice.cpp	{row != w->backArrow.get()}	{row == w->backArrow.get()}
+mouse: a row that does not take part	own/menu/widgets/list_choice.cpp	(!row || !row->isActive)	!row
+mouse: the chosen row is chosen again	own/menu/widgets/list_choice.cpp	        if (chosenRow(w) != row) {	        if (true) {
+mouse: second button tells of a taken row	own/menu/widgets/list_choice.cpp	tellOfRow(w, kRowSecondButton)	tellOfRow(w, kRowTaken)
+mouse: a row out of use is taken	own/menu/widgets/list_choice.cpp	chosenRow(w) && !chosenRow(w)->isDisabled)	chosenRow(w))
+input: up and down changed over	own/menu/widgets/list_choice.cpp	*up = actionRepeats(kMenuUp)	*up = actionRepeats(kMenuDown)

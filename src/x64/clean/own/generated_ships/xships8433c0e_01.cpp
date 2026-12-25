@@ -2,12 +2,13 @@
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xships8433c0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include "own/scene/property_or_zero.h"
 
 namespace game::xships8433c0e {
 namespace {
 // 8433C0
 void Shipyard_RegisterStockFromProperties(Shipyard* self) {
-    auto* find = exe::ScenePropertyBag_Find(self, kText_Party);
+    auto* find = ::scene::orZero(exe::ScenePropertyBag_Find(self, kText_Party), "Party");
     auto* scenePropertyBag_C = find->scenePropertyBag_C.get();
     s32 value = 1;
     u32 local[8]{};
@@ -17,9 +18,9 @@ void Shipyard_RegisterStockFromProperties(Shipyard* self) {
         if (find2 && find2->field_4 == 6) {
             auto* scenePropertyBag_C2 = find2->scenePropertyBag_C.get();
             if (scenePropertyBag_C2) {
-                auto* find3 = exe::ScenePropertyBag_Find(scenePropertyBag_C2, kText_Type);
+                auto* find3 = ::scene::orZero(exe::ScenePropertyBag_Find(scenePropertyBag_C2, kText_Type), "Type");
                 if (find3->scenePropertyBag_C) {
-                    auto* find4 = exe::ScenePropertyBag_Find(scenePropertyBag_C2, kText_Type);
+                    auto* find4 = ::scene::orZero(exe::ScenePropertyBag_Find(scenePropertyBag_C2, kText_Type), "Type");
                     auto* scenePropertyBag_C3 = find4->scenePropertyBag_C.get();
                     exe::VehicleClass_MarkPartyRequired(scenePropertyBag_C3, scenePropertyBag_C);
                     exe::SceneEntity_RegisterHiddenStockUnit(g_E18680, scenePropertyBag_C3);

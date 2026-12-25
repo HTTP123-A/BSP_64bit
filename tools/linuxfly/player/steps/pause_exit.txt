@@ -1,0 +1,10 @@
+# pause menu > EXIT GAME > YES: the game ends out of a mission
+hints off
+w 1
+key Escape
+w 2
+row pause -1
+mark EXIT GAME out of the mission
+key Return
+prompt yes
+quit 90

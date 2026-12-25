@@ -5,71 +5,6 @@
 
 namespace game::xweapons6e1060y {
 namespace {
-// 6E1060
-// to polish: 25 places without a name
-void BombProjectile_PlaceStepPose(DepthChargeProjectile* self, float x1) {
-    Object_3* result = pointer<Object_3>(at<s32>(self, -208));
-    const float x = result->field_5C * x1;
-    Vec3 place{};
-    Matrix matrix{};
-    if (self->field_2C >= 0.0f) {
-        if (self->field_74 != 0) {
-            const s32 result2 = call<s32>(u32(at<s32>(pointer<u8>(at<s32>(self, -212)), 44)), advance(self, -212));
-            Object_5* object = pointer<Object_5>(at<s32>(self, -996));
-            auto* entityPose = as<EntityPose>(advance(self, -996));
-            const s32 value = result2 != 0 ? object->field_198 : object->field_194;
-            call(u32(value), entityPose, {x});
-        }
-        result = call<Object_3*>(u32(at<s32>(pointer<u8>(at<s32>(self, -212)), 44)), advance(self, -212));
-        if (!result) {
-            BombProjectile* bombProjectile = pointer<BombProjectile>(at<s32>(self, -172));
-            if (bombProjectile) {
-                auto* trailLastPoint = exe::BombProjectile_TrailLastPoint(bombProjectile, &place);
-                auto* entityPose2 = as<EntityPose>(advance(self, -996));
-                if (at<u8>(self, -796) == 0) exe::EntityPose_RefreshWorld(entityPose2, trailLastPoint);
-                result = exe::PointEffect_SetWorldPoint(at<s32>(self, -172), &entityPose2->field_FC);
-                if (entityPose2->worldValid == 0) result = exe::EntityPose_RefreshWorld(entityPose2, result);
-                const float x2 = entityPose2->field_FC - place.x;
-                const float x3 = entityPose2->field_100 - place.y;
-                const float x4 = entityPose2->field_104 - place.z;
-                if (x3 * x3 + x2 * x2 + x4 * x4 > 0.0001f) {
-                    if (entityPose2->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose2, result);
-                    std::memcpy(&matrix, &entityPose2->world, 64u);
-                    matrix.forward = x2;
-                    matrix.field_24 = x3;
-                    matrix.field_28 = x4;
-                    auto* orthonormalizeBasisRows = exe::Matrix_OrthonormalizeBasisRows(&matrix);
-                    if (entityPose2->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose2, orthonormalizeBasisRows);
-                    BombProjectile* bombProjectile2 = pointer<BombProjectile>(at<s32>(self, -172));
-                    matrix.place = entityPose2->field_FC;
-                    matrix.field_34 = entityPose2->field_100;
-                    matrix.field_38 = entityPose2->field_104;
-                    result = exe::PointEffect_SetWorldMatrix(bombProjectile2, &matrix);
-                }
-            }
-        }
-        else {
-            result = pointer<Object_3>(at<s32>(self, -176) != 0 ? -1 : 0);
-            if (addressOf(result) & 0xE186ECu) {
-                EntityPose* entityPose3 = pointer<EntityPose>(at<s32>(self, -8));
-                if (entityPose3->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose3, result);
-                auto* transformAffinePoint = exe::Vector3f_TransformAffinePoint(advance(self, -168), &place, &entityPose3->world);
-                result = exe::PointEffect_SetWorldPoint(at<s32>(self, -176), transformAffinePoint);
-            }
-        }
-    }
-    if (self->field_74 == 0 || !self->field_80) return;
-    auto* entityPose4 = as<EntityPose>(advance(self, -996));
-    if (at<u8>(self, -796) == 0) exe::EntityPose_RefreshWorld(entityPose4, result);
-    auto* child_80 = self->field_80.get();
-    std::memcpy(&matrix, &entityPose4->world, 64u);
-    matrix.w0 = 0.0f;
-    matrix.w1 = 0.0f;
-    matrix.w2 = 0.0f;
-    matrix.one = 1.0f;
-    callVirtual(child_80->field_C.get(), 13, {&matrix});
-}
-
 // 6E1300
 // to polish: 28 places without a name
 void BombProjectile_TickAdvance(DepthChargeProjectile* self, float x1) {
@@ -139,10 +74,8 @@ void BombProjectile_TickAdvance(DepthChargeProjectile* self, float x1) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::weapons::BSP_BombProjectile_PlaceStepPose), "auto_weapons", "BombProjectile_PlaceStepPose", GAME_MEMBER(BombProjectile_PlaceStepPose)},
     {EXE_ROW(fn::bomb::step), "auto_weapons", "BombProjectile_TickAdvance", GAME_MEMBER(BombProjectile_TickAdvance)},
 };
-extern "C" const x32::Fn k3a_006E1060 = GAME_MEMBER(BombProjectile_PlaceStepPose); extern "C" void k3_006E1060(x32::Cpu& c) { k3a_006E1060(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006E1300 = GAME_MEMBER(BombProjectile_TickAdvance); extern "C" void k3_006E1300(x32::Cpu& c) { k3a_006E1300(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

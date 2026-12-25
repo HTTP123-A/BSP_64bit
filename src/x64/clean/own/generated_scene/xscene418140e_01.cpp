@@ -6,6 +6,7 @@
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
+extern "C" void x64_forget_large_bodies(unsigned grid);
 namespace game::xscene418140e {
 namespace {
 // 418140
@@ -230,6 +231,7 @@ SpatialIndex* SpatialIndex_Construct(SpatialIndex* self) {
     std::memset(&self->cellHead, 0, 90000u);
     self->looseCount = 0;
     self->rootListHead = 0;
+    x64_forget_large_bodies(addressOf(self));                               // xscene98a500e_01.cpp: those behind the 30 places
     return self;
 }
 

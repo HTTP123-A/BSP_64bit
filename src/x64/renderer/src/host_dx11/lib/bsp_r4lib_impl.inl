@@ -15,26 +15,26 @@ bool Init(const InitDesc& d) {
     if (s_done) return false;   // static renderer state: one session per process
     CoInitializeEx(nullptr, COINIT_MULTITHREADED);   // WIC (PNG captures); a caller that already chose STA keeps it (RPC_E_CHANGED_MODE is fine)
     if (d.analysisDir && *d.analysisDir) g_analysis = d.analysisDir;
-    if (!g_logf) g_logf = _wfsopen(d.logPath && *d.logPath ? d.logPath : L"bsp_r4lib.log", L"ab", _SH_DENYNO);
+    if (!g_logf) logOpen(_wfsopen(d.logPath && *d.logPath ? d.logPath : L"bsp_r4lib.log", L"ab", _SH_DENYNO));
     Log("---- bsp_r4lib start (in process, no ring / IPC), api %u, analysis=%s", kApiVersion, g_analysis.string().c_str());
     memset(&g_libHdr, 0, sizeof g_libHdr); H = &g_libHdr;
     H->magic = kMagic; H->version = kVersion; H->headerBytes = kHeaderBytes; H->gamePid = GetCurrentProcessId();
     H->msaaMax = std::max(1u, d.msaa); H->syncInterval = d.vsync ? 1 : 0;
     H->presentMode = d.window ? 1 : 0; H->gameWindow = (uint32_t)(uintptr_t)d.window;   // USER handles: low 32 bits are the handle
-    g_benchMode = d.offscreen; g_benchVsync = d.vsync; if (d.offscreen) v5::syncReadback = true;
+    g_benchMode = d.offscreen; g_benchVsync = d.vsync; v5::syncReadback = d.replay;
 #ifndef _WIN32   // linux_p L4: the window is DXVK-native's HWND = SDL_Window* (64 bits, not a USER handle): the swap chain goes straight on it, as on
                  // BSP.exe's own window (g_ownTop); no window = off screen: no window and no swap chain at all, SavePNG reads the back buffer
     H->presentMode = 0; H->gameWindow = 0; g_ownTop = (HWND)d.window; if (!d.window) g_benchMode = true;
 #endif
     if (!hostInitDevice(d.vOptions ? d.vOptions : "", (ID3D11Device*)d.device)) return false;
-    g_presentMode = H->presentMode == 1; H->hostPresenting = 0; g_msaaMax = std::max(1u, (uint32_t)H->msaaMax);
-    if (g_v.msaa) { g_msaaMax = std::min(g_msaaMax, std::max(1u, g_v.msaa)); Log("V: MSAA capped at x%u", g_msaaMax); }
+    g_presentMode = H->presentMode == 1; H->hostPresenting = 0; msaaStart();
     g_r7sDec.init(&g_r7sSink);
     H->reserved[r7s::kHostCapsIndex] |= r7s::kHostCapR7s | r7s::kHostCapState | pt::kHostCapParticles;
     if (g_v.oceanV5Wake) H->reserved[r7s::kHostCapsIndex] |= wake::kHostCapShipWake;   // ship wake S0/S1 (bsp_r4host_wake.inl)
     if (g_v.oceanV5Region) H->reserved[r7s::kHostCapsIndex] |= seasc::kHostCapSeaScene;   // J3: sea colour by scene (OP_SEA_SCENE)
     if (rainfx::on()) H->reserved[r7s::kHostCapsIndex] |= weatherfx::kHostCapWeatherFx;   // V4 rain / lightning (bsp_r4host_rainfx.inl)
     H->reserved[r7s::kHostCapsIndex] |= islandh::caps();   // island life J8 (bsp_r4host_birds.inl): wind / birds as keys and device allow
+    H->reserved[r7s::kHostCapsIndex] |= farmarksh::caps();   // max_altitude2 (bsp_r4host_farmarks.inl): the linked-in renderer (boot.exe, Linux) says so too
     if (g_v.oceanV5SplashFoam) H->reserved[r7s::kHostCapsIndex] |= splash::kHostCapSplashFoam;   // V6 22/12: splash foam seeds (bsp_r4host_wake.inl wakeh::onSplash)
     if (hdecal::on()) H->reserved[r7s::kHostCapsIndex] |= hulldecal::kHostCapHullDecals;   // hull damage decals (bsp_r4host_hulldecal.inl)
     if (g_v.nightLights) H->reserved[r7s::kHostCapsIndex] |= nl::kHostCapNightLight;   // night lights 22/12 (bsp_r4host_night.inl)
@@ -101,7 +101,7 @@ void Shutdown() {
     if (oc::g_snapThread) { oc::g_snapStop = 1; WaitForSingleObject(oc::g_snapThread, 3000); CloseHandle(oc::g_snapThread); oc::g_snapThread = nullptr; }   // G6.3: no thread of the renderer may outlive a session (r4session.cpp reset)
     if (ctx) { ctx->ClearState(); ctx->Flush(); }
     Log("bsp_r4lib: shutdown, %llu records, %llu malformed batches", (unsigned long long)s_recs, (unsigned long long)s_bad);
-    if (g_logf) fflush(g_logf);
+    x32::alog::flush();   // the session is over
     s_on = false; s_done = true;
 }
 }  // namespace bsp_r4

@@ -193,7 +193,7 @@ def part_check(types, notes, plant=None):
             sig = m and re.search(r'^[\w:<>*& ]+\b%s\(([^)]*)\)' % m.group(1), text, re.M)
             if sig and typed.search(sig.group(1)) and va not in user: bad.append('%s: our body %08X %s takes a %s*, but is no user line' % (name, va, m.group(1), name))
     return bad
-def shifted_check(types, notes, text=None, only=None):
+def shifted_check(types, notes, text=None, only=None, running=None):
     """21.12 (A1 flight USN03 stopped: 825F20, a method on the tick part of a unit, this = unit + 0x310, read the group +284 as [edi - 0x8C]; check() looks
     for the displacement +284 only, owned_trace trusted the body as ours): every access that objtrace places on a moved word through a register that does not
     hold the start of the shell (a second base, an adjustor, an interior pointer: hit_types.shifted) is a user. It is explained by a row of the type whose body
@@ -202,7 +202,7 @@ def shifted_check(types, notes, text=None, only=None):
     "shiftedopen TYPE VA" (the 71 uses found when this check came, not read): all read on 22.12 (DESIGN H1 section 17); such a line is red now."""
     text = text or (lambda p: open(R + '/' + p, encoding='utf-8', errors='replace').read())
     import hit_types
-    run = RUNNING(); seen = set(); n = 0
+    run = running or RUNNING(); seen = set(); n = 0
     known = {(r[1], int(r[2], 16)): r for r in notes if r[0] == 'shifted'}
     bad = ['%s: %s: "shiftedopen" is no longer allowed (22.12): read the use and write a "shifted" line' % (r[1], r[2]) for r in notes if r[0] == 'shiftedopen']
     parts = [l.rstrip('\r\n').split('\t') for l in open(R + '/tools/native64/traced_users.tsv', encoding='utf-8') if l[:5] == 'part\t']
@@ -348,7 +348,7 @@ if __name__ == '__main__':
                    'a shifted line too many': (N + [['shifted', 'RoleState', 'B98000', '-', 'planted']], None, 'shifted line for 00B98000, which is no such use'),
                    'a shiftedopen line (22.12: none is left)': (N + [['shiftedopen', 'RoleState', '825F20', 'planted']], None, '"shiftedopen" is no longer allowed')}
         for k, (m, txt, want) in splants.items():
-            if not any(want in x for x in shifted_check(T, m, txt, only={'RoleState'})): bad.append('plant not caught: ' + k); print(bad[-1])
+            if not any(want in x for x in shifted_check(T, m, txt, only={'RoleState'}, running={**RUNNING(), 0x825F20: (g825, 'own')} if txt else None)): bad.append('plant not caught: ' + k); print(bad[-1])   # 25.12: own/ships/motion.cpp runs there now; the plant looks at the generated body
         # endpoint_check plants (DESIGN H1 section 12 B2): a reader's line taken away, a line too many, a reader whose body is switched off (the exe code reads the guest array)
         eplants = {'the endpoint line of 925C90 taken away': ([r for r in N if r[:2] != ['endpoint', '925C90']], None, '00925C90 reads +8 of an endpoint'),
                    'an endpoint line too many': (N + [['endpoint', 'B98000', '-', 'planted']], None, 'endpoint line for 00B98000, which touches no link'),

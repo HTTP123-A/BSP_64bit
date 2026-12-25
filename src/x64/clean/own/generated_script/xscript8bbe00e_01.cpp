@@ -1,6 +1,7 @@
 // xscript8bbe00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
+#include "own/script/dead_unit.h"
 #include "xscript8bbe00e_calls.h"
 #include "../auto/plain_support.h"
 
@@ -251,6 +252,7 @@ EntityPose* LuaBinding_ScoringGetPlayerShotDown(LuaBinding* self) {
         integerOrDefault = exe::LuaReference_GetIntegerOrDefault(exe::LuaObject_ArgumentAt(&luaObject, &luaObject2, 0), 0);
         exe::LuaObject_Destruct(&luaObject2, integerOrDefault);
     }
+    if (::script::noPlayer(s32(addressOf(integerOrDefault)), "Scoring_GetPlayerShotDown")) integerOrDefault = nullptr;
     Object_15* object2 = pointer<Object_15>(g_E188A8->field_21A0 + 4);
     s32 value_8 = s32(addressOf(integerOrDefault) * 644u);
     s32 characters2 = at<s32>(pointer<u8>(at<s32>(object2, s32(u32(value_8) + 184u))), 0);
@@ -391,6 +393,12 @@ EntityPose* LuaBinding_GetCameraRelPosL(LuaBinding* self) {
     LuaObject& luaObject3 = luaObject3_.part;
     auto* fromLuaTable = exe::ObjectHandle_FromLuaTable(exe::LuaObject_ArgumentAt(&luaObject, &luaObject3, 0));
     exe::LuaObject_Destruct(&luaObject3, fromLuaTable);
+    if (::script::gone(fromLuaTable, "GetCameraRelPosL")) {
+        auto* resultCount = exe::LuaObject_ResultCount(&luaObject);
+        exe::LuaObject_Destruct(&luaObject, resultCount);
+        exe::LuaStateOwner_Close(&luaStateOwner);
+        return resultCount;
+    }
     struct { LuaObject part; u8 rest[16]; } luaObject2_{};
     LuaObject& luaObject2 = luaObject2_.part;
     exe::LuaObject_NewTable(&luaObject, &luaObject2);
@@ -446,8 +454,12 @@ EntityPose* LuaBinding_GetInputOn(LuaBinding* self) {
     LuaObject& luaObject2 = luaObject2_.part;
     auto* integer = exe::LuaObject_GetInteger(exe::LuaObject_ArgumentAt(&luaObject, &luaObject2, 0));
     auto* singleton2 = exe::InputManager_GetSingleton(0);
-    Object_22* object2 = pointer<Object_22>(s32(addressOf(integer)) * 48 + singleton2->field_4);
-    const bool yes = object2->field_28 != 0 && object2->field_24 > 0.0f;
+    const s32 number = s32(addressOf(integer));
+    bool yes = false;                                                      // memreview: a number that is no input is not on; the exe read beside the list
+    if (number >= 0 && number < at<s32>(singleton2, 8)) {
+        Object_22* object2 = pointer<Object_22>(number * 48 + singleton2->field_4);
+        yes = object2->field_28 != 0 && object2->field_24 > 0.0f;
+    }
     exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_PushBoolean(&luaObject, yes));
     auto* resultCount = exe::LuaObject_ResultCount(&luaObject);
     exe::LuaObject_Destruct(&luaObject, resultCount);

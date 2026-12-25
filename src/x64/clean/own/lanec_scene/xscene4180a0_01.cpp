@@ -112,18 +112,6 @@ s32 function_428260(Object_12* self) {
     return self->field_4 + 8;
 }
 
-// 429010
-void BitCursor_WriteSignedByteBits(BitCursor* self, s32 arg1, s32 arg2) {
-    Object_14& local = argumentObject<Object_14>(1);
-    exe::BitCursor_WriteBits(self, &local, local.field_4);
-}
-
-// 429030
-void BitCursor_WriteSignedWordBits(BitCursor* self, s32 value, s32 bits) {
-    Object_14& local = argumentObject<Object_14>(1);
-    exe::BitCursor_WriteBits(self, &local, local.field_4);
-}
-
 // 4298F0
 // to polish: 3 places without a name
 s32 STL_Pod10Range_Copy(Object_15* object, Object_15* object2, s32 arg3) {
@@ -340,8 +328,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::TerrainGrid_SaveLayers), "lanec_scene", "TerrainGrid_SaveLayers", GAME_MEMBER(TerrainGrid_SaveLayers)},
     {s32(game::exe::fn::shared::fn_4255C0), "lanec_scene", "sub_4255C0", enter_4255C0},
     {EXE_ROW(fn::ships::fn_428260), "lanec_scene", "function_428260", GAME_MEMBER(function_428260)},
-    {EXE_ROW(fn::other::BSP_BitCursor_WriteSignedByteBits), "lanec_scene", "BitCursor_WriteSignedByteBits", GAME_MEMBER(BitCursor_WriteSignedByteBits)},
-    {EXE_ROW(fn::other::BSP_BitCursor_WriteSignedWordBits), "lanec_scene", "BitCursor_WriteSignedWordBits", GAME_MEMBER(BitCursor_WriteSignedWordBits)},
     {EXE_ROW(fn::other::STL_Pod10Range_Copy_004298F0), "lanec_scene", "STL_Pod10Range_Copy", GAME_CDECL(STL_Pod10Range_Copy)},
     {EXE_ROW(fn::scene::STL_Pod10Range_CopyBackward), "lanec_scene", "STL_Pod10Range_CopyBackward", GAME_CDECL(STL_Pod10Range_CopyBackward)},
     {EXE_ROW(fn::app::STL_Pod10Range_UninitializedCopy_004299D0), "lanec_scene", "STL_Pod10Range_UninitializedCopy", GAME_REGISTERS(STL_Pod10Range_UninitializedCopy)},
@@ -361,8 +347,6 @@ x32::Rep rows[] = {
 };
 extern "C" const x32::Fn k3a_0041EF90 = GAME_MEMBER(TerrainGridLayer_Serialize); extern "C" void k3_0041EF90(x32::Cpu& c) { k3a_0041EF90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00428260 = GAME_MEMBER(function_428260); extern "C" void k3_00428260(x32::Cpu& c) { k3a_00428260(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00429010 = GAME_MEMBER(BitCursor_WriteSignedByteBits); extern "C" void k3_00429010(x32::Cpu& c) { k3a_00429010(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00429030 = GAME_MEMBER(BitCursor_WriteSignedWordBits); extern "C" void k3_00429030(x32::Cpu& c) { k3a_00429030(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004298F0 = GAME_CDECL(STL_Pod10Range_Copy); extern "C" void k3_004298F0(x32::Cpu& c) { k3a_004298F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004299D0 = GAME_REGISTERS(STL_Pod10Range_UninitializedCopy); extern "C" void k3_004299D0(x32::Cpu& c) { k3a_004299D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00429C80 = GAME_CDECL(STL_Pod10Range_Fill); extern "C" void k3_00429C80(x32::Cpu& c) { k3a_00429C80(c); }   // K3 direct target

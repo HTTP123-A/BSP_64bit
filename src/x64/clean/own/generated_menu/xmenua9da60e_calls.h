@@ -34,7 +34,7 @@ inline SizedStoragePool* SizedStoragePool_ReturnBlock(Word self, Word eax_, Word
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BF67A7, game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
 inline s32 wcscspn(Word a1, Word a2) { return callVia<s32>(k3_00C0382C, game::exe::fn::other::wcscspn, 0, {a1, a2}); }
-inline s32 function_C0391C(Word a1) { return call<s32>(game::exe::fn::other::fn_C0391C, 0, {a1}); }
+inline s32 function_C0391C(Word a1) { return call<s32>(game::exe::fn::other::upperCaseOfRuntime, 0, {a1}); }
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, game::exe::fn::nativeString::equalsCStringInsensitive, self, {a1}); }
 inline s32 NativeString_AssignHeader(Word self, Word a1) { return callVia<s32>(k3_00425F40, game::exe::fn::other::BSP_NativeString_AssignHeader, self, {a1}); }
@@ -45,7 +45,7 @@ inline s32 NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return
 inline s32 STL_CheckedNativeStringVector_EraseRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_004954F0, game::exe::fn::other::STL_CheckedNativeStringVector_EraseRange_004954f, self, {a1, a2, a3, a4, a5}); }
 inline s32 WideString_Assign(Word self, Word a1) { return callVia<s32>(k3_004C5E20, game::exe::fn::menu::assignWide, self, {a1}); }
 inline s32 WideString_ConstructFromCString(Word self, Word a1) { return callVia<s32>(k3_004C5E60, game::exe::fn::other::BSP_WideString_ConstructFromCString, self, {a1}); }
-inline s32 function_567EE0(Word self) { return callVia<s32>(k3_00567EE0, game::exe::fn::network::fn_567EE0, self); }
+inline s32 function_567EE0(Word self) { return callVia<s32>(k3_00567EE0, game::exe::fn::text::allocateWideCharacters, self); }
 inline s32 WideString_Append(Word self, Word a1) { return callVia<s32>(k3_005CF090, game::exe::fn::other::BSP_WideString_Append, self, {a1}); }
 inline WideString* WideString_Concat(Word self, Word a1, Word a2) { return callVia<WideString*>(k3_005CF570, game::exe::fn::other::BSP_WideString_Concat, self, {a1, a2}); }
 inline s32 function_73C340() { return callVia<s32>(k3_0073C340, game::exe::fn::menu::fn_73C340, 0); }

@@ -1,7 +1,12 @@
 // resources.cpp - a loaded model file (Resource) and its use in the scene (ResourceInstance): making, reading the hierarchy, finding the items of a node, ending.
 #include "resources.h"
+#include "../shared/mesh_streams.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "game_calls.h"
+#include <algorithm>
+#include <array>
+#include <span>
+#include <vector>
 
 namespace game {
 namespace {
@@ -190,8 +195,34 @@ SceneNode* nodeNamed(ResourceInstance& instance, const String& name) {
     return nullptr;
 }
 Box& boxOf(SceneNode* node) { return *reinterpret_cast<Box*>(reinterpret_cast<u8*>(node) + 0x18); }
-// every vertex of the stream names its bone (a float); the bone's box grows round the vertex
-void includeStream(void* model, VertexStream* stream) {
+// every vertex of the stream names its bone (a float); the bone's box grows round the vertex. The boxes grow here and are written back at the end: three calls of the game for
+// every vertex were a third of the frame in which a fleet appears (JM16, 24.12). No class of nodes has its own function 19 (the box): all of them give the field boxOf writes.
+struct GrowingBox { SceneNode* bone; Box box; };
+class GrowingBoxes {                                                      // of one stream; few bones, so a list is enough
+public:
+    explicit GrowingBoxes(void* model) : model_(model) { placeOfNumber_.fill(kNotAsked); }
+    ~GrowingBoxes() { for (GrowingBox& g : boxes_) boxOf(g.bone) = g.box; }
+    Box* of(s32 number) {                                                 // null: a bone name without a node in the file (guard; the exe calls through address 0)
+        if (number < 0 || number >= static_cast<s32>(placeOfNumber_.size())) return boxAt(ask(number));
+        s32& place = placeOfNumber_[static_cast<size_t>(number)];
+        if (place == kNotAsked) place = ask(number);
+        return boxAt(place);
+    }
+private:
+    static constexpr s32 kNotAsked = -2, kNoBone = -1;
+    Box* boxAt(s32 place) { return place == kNoBone ? nullptr : &boxes_[static_cast<size_t>(place)].box; }
+    s32 ask(s32 number) {
+        auto* bone = call<SceneNode*>(::game::exe::fn::scene::bone, model_, {number});
+        if (!bone) return kNoBone;
+        for (size_t i = 0; i < boxes_.size(); ++i) if (boxes_[i].bone == bone) return static_cast<s32>(i);      // two numbers may name one node
+        Box box;                                                          // on the stack: the game writes only below 4 GB
+        callVirtual(bone, 19, {&box});
+        boxes_.push_back({bone, box});
+        return static_cast<s32>(boxes_.size()) - 1;
+    }
+    void* model_; std::array<s32, 256> placeOfNumber_; std::vector<GrowingBox> boxes_;
+};
+void includeStream(void* model, VertexStream* stream, s32 bones) {
     constexpr int kBoneNumber = 2;                                        // part of a vertex: the number of its bone, as a float
     const u32 layout = callVirtual(stream, 9, {});
     if (!call<bool>(::game::exe::fn::render::has, layout, {kBoneNumber, 0})) return;
@@ -201,16 +232,32 @@ void includeStream(void* model, VertexStream* stream) {
     vertex += offset;
     const s32 stride = stream->stride;
     const s32 count = callVirtual<s32>(stream, 8);
-    for (s32 i = 0; i < count; ++i, vertex += stride) {
-        auto* bone = call<SceneNode*>(::game::exe::fn::scene::bone, model, {static_cast<s32>(*reinterpret_cast<const float*>(vertex))});
-        if (!bone) continue;                                              // guard: a bone name without a node in the file; the exe calls through address 0
-        Box box;
-        callVirtual(bone, 19, {&box});
-        Vec3 point;
-        include(box, *call<const Vec3*>(::game::exe::fn::render::readPosition, stream, {&point, i}));
-        boxOf(bone) = box;
+    s32 wrong = 0;
+    {
+        GrowingBoxes boxes(model);
+        std::array<Vec3, 64> points;
+        for (s32 i = 0; i < count; ++i, vertex += stride) {
+            const s32 place = i % static_cast<s32>(points.size());
+            if (place == 0) mesh_streams::positionsOf(stream, static_cast<u32>(i), std::span(points).first(static_cast<size_t>(std::min<s32>(count - i, static_cast<s32>(points.size())))));
+            const float number = *reinterpret_cast<const float*>(vertex);
+            if (!(number > -1.0f && number < static_cast<float>(bones))) { ++wrong; continue; }   // memreview: the list of the bones was read at any place
+            if (Box* box = boxes.of(static_cast<s32>(number))) include(*box, points[static_cast<size_t>(place)]);
+        }
     }
+    if (wrong) x32::glog("model: %d vertices name a bone that their mesh has not (it has %d)", wrong, bones);
     callVirtual(stream, 5);
+}
+void giveBones(ResourceInstance& self, void* model, const Array<NamePart>& names) {
+    call(::game::exe::fn::scene::setBoneCount, model, {names.count});
+    for (s32 i = 0; i < names.count; ++i) {
+        SceneNode* node = nodeNamed(self, names[i].name);
+        call(::game::exe::fn::scene::setBone, model, {i, node});
+        if (!node) {                                                      // memreview: the file has no node of this name; the drawing takes the model's own place then (hot_draw.cpp setBones)
+            x32::glog("model: a mesh names the bone \"%s\", which the file has not", names[i].name.text());
+            continue;
+        }
+        if (!callVirtual<bool>(node, 3, {call(::game::exe::fn::render::modelType, 0)})) boxOf(node) = kNothing;
+    }
 }
 // B87E80: for every mesh of the instance, its bones are the nodes named by the mesh; a plain node starts empty (a mesh keeps its own
 // size), then every skinned stream gives the bones the size of their vertices
@@ -226,17 +273,11 @@ void bindBones(ResourceInstance* self) {
         const void* const bones = call<const void*>(::game::exe::fn::effects::geometry, model, {0});
         if (!bones) continue;                                             // guard: a model without a mesh has no bone names
         const auto& names = *call<const Array<NamePart>*>(::game::exe::fn::scene::boneNames, bones);
-        call(::game::exe::fn::scene::setBoneCount, model, {names.count});
-        for (s32 i = 0; i < names.count; ++i) {
-            SceneNode* node = nodeNamed(*self, names[i].name);
-            if (!node) continue;
-            call(::game::exe::fn::scene::setBone, model, {i, node});
-            if (!callVirtual<bool>(node, 3, {call(::game::exe::fn::render::modelType, 0)})) boxOf(node) = kNothing;
-        }
+        giveBones(*self, model, names);
         const void* mesh = call<const void*>(::game::exe::fn::effects::geometry, model, {0});
         if (!mesh) continue;
         const s32 streams = call<s32>(::game::exe::fn::scene::streamCount, mesh);
-        for (s32 i = 0; i < streams; ++i) includeStream(model, call<VertexStream*>(::game::exe::fn::effects::vertexStream, mesh, {i}));
+        for (s32 i = 0; i < streams; ++i) includeStream(model, call<VertexStream*>(::game::exe::fn::effects::vertexStream, mesh, {i}), names.count);
     }
 }
 

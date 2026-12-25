@@ -63,27 +63,6 @@ void StdBasicFilebuf_Imbue(StdBasicStreambuf* self, s32 arg1) {
     exe::function_98E250(self);
 }
 
-// 994DC0
-ContentPackageArray* ContentPackageArray_Assign(ContentPackageArray* self, Object_7* object) {
-    exe::ContentPackageArray_Resize(self, 0);
-    exe::ContentPackageArray_Reserve(self, object->field_4);
-    const s32 value = 0;
-    for (s32 i = 0; i < object->field_4; ++i) exe::ContentPackageArray_PushBack(self, object->field_0 + i * 24);
-    return self;
-}
-
-// 994E10
-void ContentPackageList_Destruct(ContentPackageList* self) {
-    self->vtable00 = kTable_ContentPackageList;
-    auto* contentPackageArray = &self->field_10;
-    exe::ContentPackageArray_Resize(contentPackageArray, 0);
-    exe::free_BF6989(contentPackageArray->data);
-    auto* contentPackageArray2 = &self->field_4;
-    exe::ContentPackageArray_Resize(contentPackageArray2, 0);
-    exe::free_BF6989(contentPackageArray2->data);
-    exe::DownloadManagerBase_Destruct(self);
-}
-
 // 9967C0
 BotConditionTurnTo* function_9967C0(BotConditionTurnTo* self, u32 arg1) {
     exe::TargetObserver_Destruct(&self->field_4);
@@ -99,12 +78,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mixed::StdCodecvt_DoLength), "auto_mixed", "StdCodecvt_DoLength", GAME_STDCALL(StdCodecvt_DoLength)},
     {EXE_ROW(fn::mixed::function_991840), "auto_mixed", "function_991840", GAME_MEMBER(function_991840)},
     {EXE_ROW(fn::mixed::StdBasicFilebuf_Imbue), "auto_mixed", "StdBasicFilebuf_Imbue", GAME_MEMBER(StdBasicFilebuf_Imbue)},
-    {EXE_ROW(fn::other::BSP_ContentPackageArray_Assign), "auto_mixed", "ContentPackageArray_Assign", GAME_MEMBER(ContentPackageArray_Assign)},
-    {EXE_ROW(fn::other::BSP_ContentPackageList_Destruct), "auto_mixed", "ContentPackageList_Destruct", GAME_MEMBER(ContentPackageList_Destruct)},
     {EXE_ROW(fn::mixed::function_9967C0), "auto_mixed", "function_9967C0", GAME_MEMBER(function_9967C0)},
 };
-extern "C" const x32::Fn k3a_00994DC0 = GAME_MEMBER(ContentPackageArray_Assign); extern "C" void k3_00994DC0(x32::Cpu& c) { k3a_00994DC0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00994E10 = GAME_MEMBER(ContentPackageList_Destruct); extern "C" void k3_00994E10(x32::Cpu& c) { k3a_00994E10(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

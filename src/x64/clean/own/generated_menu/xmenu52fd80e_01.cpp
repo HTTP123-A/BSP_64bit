@@ -187,26 +187,6 @@ s32 MenuPromptWidgetListener_SetToggle(Object_15* object, s32 arg2) {
     return result2;
 }
 
-// 531030
-String* NativeString_ConstructByte(String* self, s32 value) {
-    self->length = 0;
-    self->characters.address = 0;
-    auto* allocateBlock = exe::SizedStoragePool_AllocateBlock(exe::SizedStoragePool_GetSingleton(self), 2, 1);
-    const s32 length2 = self->length;
-    if (length2 == 0) {
-        std::memcpy(allocateBlock, self->characters.get(), u32(length2));
-    }
-    else {
-        *allocateBlock = *self->characters.get();
-    }
-    self->destroy();
-    self->characters.address = addressOf(allocateBlock);
-    self->length = 1;
-    allocateBlock[1] = 0;
-    *self->characters.get() = u8(value);
-    return self;
-}
-
 // 531130
 // to polish: 3 places without a name
 void TextContext_SetGlyphReference(TextContext* self, WideString* wideString, void* to, GuiWidget* guiWidget) {
@@ -444,14 +424,12 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::function_530800), "auto_menu", "function_530800", GAME_MEMBER(function_530800)},
     {EXE_ROW(fn::menu::MenuPromptScreen_Exit), "auto_menu", "MenuPromptScreen_Exit", GAME_MEMBER(MenuPromptScreen_Exit)},
     {EXE_ROW(fn::hud::BSP_MenuPromptWidgetListener_SetToggle), "auto_menu", "MenuPromptWidgetListener_SetToggle", GAME_STDCALL(MenuPromptWidgetListener_SetToggle)},
-    {EXE_ROW(fn::other::BSP_NativeString_ConstructByte), "auto_menu", "NativeString_ConstructByte", GAME_MEMBER(NativeString_ConstructByte)},
     {EXE_ROW(fn::hud::BSP_TextContext_SetGlyphReference), "auto_menu", "TextContext_SetGlyphReference", GAME_MEMBER(TextContext_SetGlyphReference)},
     {EXE_ROW(fn::menu::MenuPromptScreen_Register), "auto_menu", "MenuPromptScreen_Register", GAME_MEMBER(MenuPromptScreen_Register)},
     {EXE_ROW(fn::menu::MenuPromptScreen_Enter), "auto_menu", "MenuPromptScreen_Enter", GAME_MEMBER(MenuPromptScreen_Enter)},
     {EXE_ROW(fn::menuPromptScreen::raise), "auto_menu", "MenuPromptScreen_Raise", GAME_MEMBER(MenuPromptScreen_Raise)},
     {EXE_ROW(fn::menu::fn_531F10), "auto_menu", "function_531F10", GAME_MEMBER(function_531F10)},
 };
-extern "C" const x32::Fn k3a_00531030 = GAME_MEMBER(NativeString_ConstructByte); extern "C" void k3_00531030(x32::Cpu& c) { k3a_00531030(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00531130 = GAME_MEMBER(TextContext_SetGlyphReference); extern "C" void k3_00531130(x32::Cpu& c) { k3a_00531130(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00531B00 = GAME_MEMBER(MenuPromptScreen_Raise); extern "C" void k3_00531B00(x32::Cpu& c) { k3a_00531B00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00530630 = GAME_MEMBER(function_530630); extern "C" void k3_00530630(x32::Cpu& c) { k3a_00530630(c); }   // K3 direct target

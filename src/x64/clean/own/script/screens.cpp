@@ -114,34 +114,17 @@ void getDistFromCrosshair(Call& call) {
     call.push((square > 1e-10f ? std::sqrt(square) : 0.0f) / optics::camera(&camera).angle);
 }
 
-// ---- counters. DisplayUnitHP([slot,] table of units [, text])
-void displayUnitHp(Call& call) {
-    int32_t next = 0, slot = 0;
-    if (call.isInteger(0)) slot = call.integer(next++);
-    game::Array<Ref<Unit>> units{};
-    const char* text = "";
-    if (call.isTable(next)) {
-        call.read(next++, [&](const LuaObject* table) {
-            Call::forEachEntry(table, [&](const LuaObject* entry) {
-                LuaValue pointer;
-                Ref<Unit> unit;
-                unit.address = game::addressOf(lua_cpp::toPointer(lua_cpp::getByName(entry, &pointer, "Ptr")));
-                units.append(unit);
-            });
-        });
-        if (call.isString(next)) text = call.text(next);
-    }
-    showHealthOf(owners::view<Ref<Hud>>().get()->counters.get(), slot, units, text);
-    units.destroy();
-}
+// ---- counters; DisplayUnitHP: objective_targets.cpp
 void hideUnitHp(Call& call) { hideHealth(owners::view<Ref<Hud>>().get()->counters.get(), call.integer(0, 0)); }
+constexpr int32_t kMostScores = 256;                                         // more than any script shows; a slot costs a widget
 // DisplayScores(slot, player, text, text [, number, number]): only with four or six arguments
 void displayScores(Call& call) {
     void* const counters = owners::view<Ref<Hud>>().get()->counters.get();
+    if (call.place(0, kMostScores) < 0) return;                              // the screen makes every slot up to the number, and a number below 0 is written before its list
     if (call.count() == 6) showScores(counters, call.integer(0), call.integer(1), call.text(2), call.text(3), call.integer(4), call.integer(5));
     else if (call.count() == 4) showScore(counters, call.integer(0), call.integer(1), call.text(2), call.text(3));
 }
-void hideScoreDisplay(Call& call) { hideScore(owners::view<Ref<Hud>>().get()->counters.get(), call.integer(0), call.integer(1)); }
+void hideScoreDisplay(Call& call) { if (call.place(0, kMostScores) >= 0) hideScore(owners::view<Ref<Hud>>().get()->counters.get(), call.integer(0), call.integer(1)); }
 void setCounterTimer(Call& call) { setCounter(owners::view<Ref<Hud>>().get()->counters.get(), call.number(0)); }
 
 // ---- other screens
@@ -184,8 +167,8 @@ void getActDialogIds(Call& call) {
 
 // ---- keys
 void getInputOn(Call& call) {
-    const InputContext& context = inputContext(call.integer(0));
-    call.push(context.isOn != 0 && context.weight > 0.0f);
+    const InputContext* const context = inputContext(call.integer(0));
+    call.push(context != nullptr && context->isOn != 0 && context->weight > 0.0f);
 }
 // SetInputModifiers(swapped sticks, flag, flag): the old ones are remembered. ? the other two, the fourth
 void setInputModifiers(Call& call) {
@@ -276,7 +259,6 @@ const Row kRows[] = {
     ROW(0x8BF6A0, "GetCameraState", getCameraState),
     ROW(0x8BFA70, "MovCam_SetPosRotZoom", movCamSetPosRotZoom),
     ROW(0x8C0560, "GetDistFromCrosshair", getDistFromCrosshair),
-    ROW(0x8C1B10, "DisplayUnitHP", displayUnitHp),
     ROW(0x8C1F50, "HideUnitHP", hideUnitHp),
     ROW(0x8C20D0, "DisplayScores", displayScores),
     ROW(0x8C24B0, "HideScoreDisplay", hideScoreDisplay),

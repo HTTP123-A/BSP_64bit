@@ -97,11 +97,15 @@ s32 GameSettings_GetVoiceLanguageName(GameSettings* self) {
     if (u8(value) != 0) return kText_authentic;
     const s32 value2 = at<s32>(g_F88974, self->width * 32 + 20);
     if (value2 != 0) return value2;
-    return s32(game::exe::var::data::data_F88A3C);
+    return s32(game::exe::var::mission::emptyLanguageText);
 }
 
 // 8DBE90
 bool GlobalConfig_AssignObjectiveSound(GlobalConfig* self, s32 arg1, Object_12* object) {
+    if (u32(arg1) >= 6u) {                                                   // memreview: the time of the last sound and the spawn settings follow
+        x32::glog("Globals: ObjectiveSounds has 6 places, number %d is left out", arg1 + 1);
+        return true;
+    }
     Ref<Object_12> local{};
     local.address = addressOf(object);
     auto* acquireByName = exe::SoundSampleCache_AcquireByName(g_F8BBE8, &local, local);

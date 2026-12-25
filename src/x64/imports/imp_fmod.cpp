@@ -43,11 +43,23 @@ void meter(const float* b, size_t n) {
     E->lim.inPeak = 0;
     sq = peak = 0; frames = 0; hash = 1469598103934665603ull;
 }
+// GUNSOUND 24.12, proof of the sound levels: live.ini sound_log= or G64_SOUND_LOG. 1 = a line "snd ev" for each voice an event starts (fmod_events.h),
+// 2 = the mix of sound=2 in sound_mix.wav beside guest64.log (16 bit, 11.5 MB a minute; PRIVATE, it holds pack audio), 3 = both. 0 (default) = off.
+int sound_log() { static const int v = [] { const char* e = getenv("G64_SOUND_LOG"); return e && *e ? atoi(e) : live("sound_log", 0); }(); return v; }
+void mix_wav(const float* b, size_t n) {   // the mixing thread only
+    static FILE* f; static bool tried; static u32 bytes, shown; const u32 ch = E->opts.channels, sr = E->opts.sampleRate;
+    if (!tried) { tried = true; f = media::open_wb("sound_mix.wav"); glog("snd wav: sound_mix.wav %s, %u Hz, %u channels", f ? "open" : "NOT writable", sr, ch); }
+    if (!f || bytes > 2000000000u) return;
+    const auto head = [&] { const u32 h[11] = {0x46464952u, 36 + bytes, 0x45564157u, 0x20746D66u, 16, 1 | ch << 16, sr, sr * ch * 2, ch * 2 | 16u << 16, 0x61746164u, bytes}; fwrite(h, 1, 44, f); };
+    if (!bytes) head();
+    static std::vector<s16> q; q.resize(n); for (size_t i = 0; i < n; ++i) q[i] = (s16)std::lround(std::clamp(b[i], -1.f, 1.f) * 32767); fwrite(q.data(), 2, n, f); bytes += u32(n * 2);
+    if (bytes - shown >= sr * ch * 2) { shown = bytes; fseek(f, 0, SEEK_SET); head(); fseek(f, 0, SEEK_END); fflush(f); }   // the sizes, each second: a run may end at any moment
+}
 void no_card() {   // sound=2: mixes on a thread of its own in real time, as the thread of a sound card would; like that one without E->mu. Never enters guest code
     std::vector<float> b(480 * E->opts.channels); media::raise_priority();
     while (!g_stop) { const double t = media::now(), due = (t - g_last) * E->opts.sampleRate; if (due > E->opts.sampleRate) { g_last = t; continue; }   // more than a second behind: go on from now
         if (due < 480) { media::sleep_ms(5); continue; } ma_uint64 got = 0; ma_engine_read_pcm_frames(&E->eng, b.data(), 480, &got); g_last += 480.0 / E->opts.sampleRate;
-        meter(b.data(), (size_t)got * E->opts.channels); }
+        meter(b.data(), (size_t)got * E->opts.channels); if (sound_log() & 2) mix_wav(b.data(), (size_t)got * E->opts.channels); }
 }
 // The game's thread never touches the mixer: every call becomes a record in g_q, the sound thread carries them out in the same order once per update (or every 10 ms while nothing updates) and leaves in View what the
 // game may ask for. sound=3 (tests): at once, on the same thread.

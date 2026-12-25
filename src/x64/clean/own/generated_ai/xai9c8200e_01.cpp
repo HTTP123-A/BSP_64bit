@@ -100,6 +100,14 @@ void BotApproachZone_RefreshZone(BotApproachZone* self, World* world) {
     if (entityPose_4->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose_4, world);
     auto* closestBorderZone = exe::World_FindClosestBorderZone(g_E188A8, &entityPose_4->field_FC, value_54, 0, 0);
     self->field_3C.address = addressOf(closestBorderZone);
+    if (!closestBorderZone) {                                                // memreview: a map without a way out: it stays where it is
+        x32::glog("ai: the map has no border zone, the unit has no way out");
+        self->field_40 = self->field_48 = self->field_50 = entityPose_4->field_FC;
+        self->field_44 = self->field_4C = self->field_54 = entityPose_4->field_104;
+        self->field_58 = 0.0f;
+        self->field_5C = 1.0f;
+        return;
+    }
     const float x_24 = closestBorderZone->field_24;
     self->field_40 = closestBorderZone->field_1C;
     self->field_44 = x_24;

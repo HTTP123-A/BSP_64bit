@@ -1,4 +1,4 @@
-"""Review counter writes, string copies and generated stack arrays in the player sources."""
+"""Review counter writes, string copies, generated stack arrays and appends to fixed blocks of the game (its job pool, lists) in the player sources."""
 import ctypes
 if hasattr(ctypes, 'windll'):
     ctypes.windll.kernel32.SetErrorMode(3)
@@ -29,6 +29,44 @@ TOKEN_COPY = re.compile(rb'auto\*\s+(\w+)\s*=\s*as<\w+>\(local\.\w+\);\s*do\s*\{
 LOOP = re.compile(rb'for\s*\(\s*(?:\w+\s+)?(\w+)\s*=\s*0[uU]?\s*;\s*\1\s*<\s*([\w.>\-]+)\s*;[^)]*\)\s*\{?\s*(\w+)\[\1\]\s*=(?!=)')
 
 
+# An append to a block of the game by address: the store at base + count * stride + offset, then the count goes up (24.12.2026: IJN06 ended in
+# FrameJobPool_Enqueue, 10,000 places, no check). Good: the count is compared with a limit just before. Else a line in the .tsv says what the most can be.
+PLACE = re.compile(rb'\*\s*\d+u?\s*\+\s*(?:0x[\dA-Fa-f]+|\d+)u?\s*(?:\)\s*=(?!=)|,)')      # the end of the store, searched first: it is rare
+APPEND = re.compile(rb'(?:\bw32|\bWr<\w+>|\bM|\bm32|\bat<\w+>)\(\s*(?:e\s*,\s*)?[^;(){}]*?\b(\w+(?:->\w+)?)\s*\Z')
+COUNTED = rb'(?:\b(?:w32|Wr<\w+>)\([^;]*\+\s*1u?\s*\)\s*;|\b(?:M|m32)\([^;]*\)\s*\+=\s*1u?\s*;|(?<![\w>])%s\s*=\s*(?:u16\()?%s\s*\+\s*1\b|->\w+\s*=\s*%s\s*\+\s*1\b|\+\+%s\b)'
+LIMIT = rb'(?<![\w>])%s\s*(?:>=|<)\s*(?:\d+|k[A-Z]\w*|[\w.]+[cC]ap)\b'
+
+
+def appends(code):
+    """(what is counted, the place) of every append by address without a limit in sight"""
+    end = 0
+    for place in PLACE.finditer(code):
+        if place.start() < end:
+            continue
+        line = code[max(0, place.start() - 160):place.start()]
+        store = APPEND.search(line[max(line.rfind(b';'), line.rfind(b'\n')) + 1:])
+        if not store:
+            continue
+        index = re.escape(store[1])
+        if not re.search(COUNTED.replace(b'%s', index), code[place.end():place.end() + 260].split(b'\n}')[0]):
+            continue
+        end = place.end() + 260                                             # the second half of the same record
+        if not re.search(LIMIT.replace(b'%s', index), code[max(0, place.start() - 420):place.start()].rsplit(b'\n}', 1)[-1]):
+            yield store[1], place
+
+
+# The places of the frame's job pool, wherever they are written: one number.
+POOL_PLACES = [('src/x64/clean/own/shared/limits.h', r'kMostFrameJobs = (\d+);'),
+               ('src/game/core/app_core/src/appc_jobs.h', r'kFrameJobPlaces = (\d+);'),
+               ('src/game/core/b8/b8_jobs.cpp', r'kFrameJobPlaces = (\d+);'),
+               ('src/game/world/fast_lists/src/fast_lists.cpp', r'0x4C1130\), (\d+)\}')]
+
+
+def pool_places(read):
+    found = {file: re.findall(pattern, read(file)) for file, pattern in POOL_PLACES}
+    return [] if {tuple(v) for v in found.values()} == {('10000',)} else ['the job pool has 10000 places, one number in each: %s' % found]
+
+
 def stack_vectors(image):
     md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
     for match in FRAME.finditer(image):
@@ -46,9 +84,7 @@ def scan(path):
     return inspect(path, path.read_bytes())
 
 
-def inspect(path, code):
-    if b'[' not in code and b'vector_constructor_iterator' not in code and b'advance(' not in code:
-        return []
+def arrays(code):
     hits = []
     if (b'++' in code or b'+=' in code) and b']' in code:
         hits.extend(PUSH.finditer(code))
@@ -67,27 +103,37 @@ def inspect(path, code):
                 hits.append(loop)
     if b'vector_constructor_iterator' in code:
         hits.extend(CTOR.finditer(code))
+    return hits
+
+
+def inspect(path, code):
+    hits = [(place, name) for name, place in appends(code)]
+    if not hits and b'[' not in code and b'vector_constructor_iterator' not in code and b'advance(' not in code:
+        return []
+    if path.is_relative_to(CLEAN):
+        hits += [(hit, hit[3 if hit.re is LOOP else 1]) for hit in arrays(code)]
     if not hits:
         return []
     digest = hashlib.sha256(code.replace(b'\r\n', b'\n')).hexdigest()
     rows = list(ROW.finditer(code))
     results = []
-    for hit in hits:
+    for hit, name in hits:
         address = next((m[1].decode().upper() for m in reversed(rows) if m.start() < hit.start()), '-')
-        name = hit[3 if hit.re is LOOP else 1].decode()
         line = code.count(b'\n', 0, hit.start()) + 1
-        results.append((path.relative_to(CLEAN).as_posix(), address, name, digest, line))
+        place = path.relative_to(CLEAN) if path.is_relative_to(CLEAN) else path.relative_to(ROOT)
+        results.append((place.as_posix(), address, name.decode(), digest, line))
     return results
 
 
 def sources():
     def failed(error):
         raise error
-    for folder, dirs, files in os.walk(CLEAN, onerror=failed):
-        dirs[:] = [d for d in dirs if d not in ('tests', 'obj')]
-        for name in files:
-            if name.endswith(('.cpp', '.h', '.hpp', '.inc', '.c', '.inl')):
-                yield Path(folder) / name
+    for root in (CLEAN, ROOT / 'src/game'):                                 # src/game: only the appends by address
+        for folder, dirs, files in os.walk(root, onerror=failed):
+            dirs[:] = [d for d in dirs if d not in ('tests', 'test', 'obj')]
+            for name in files:
+                if name.endswith(('.cpp', '.h', '.hpp', '.inc', '.c', '.inl')):
+                    yield Path(folder) / name
 
 
 def main():
@@ -102,7 +148,9 @@ def main():
     frames = list(stack_vectors(image))
     if not frames:
         sys.exit('fixed_limits: reference stack vector missing')
-    bad = 0
+    wrong = pool_places(lambda file: (ROOT / file).read_text(encoding='utf8', errors='replace'))
+    print(*wrong, sep='\n', end='\n' if wrong else '')
+    bad = len(wrong)
     for pc, count, stride in frames:
         names = ROOT / 'tools/lifter/names/bsp_names.tsv'
         va = max(int(line[:8], 16) for line in names.read_bytes().splitlines() if int(line[:8], 16) <= pc)

@@ -3,6 +3,7 @@
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
 #include "h849f70_calls.h"
+#include "own/ships/yard_parts.h"
 
 namespace game::h849f70 {
 namespace {
@@ -31,6 +32,12 @@ s32 Shipyard_LoadFromProperties(Shipyard* self) {
                 if (scenePropertyBag_C) {
                     auto* find2 = exe::ScenePropertyBag_Find(scenePropertyBag_C, kText_Object);
                     auto* find3 = exe::ScenePropertyBag_Find(scenePropertyBag_C, kText_Path);
+                    if (!find2 || !find3) {                                  // memreview
+                        x32::glog("shipyard: Hangar %d has no Object or no Path, it is left out", local.address);
+                        vehicleClass6 = advance(local.get(), 1);
+                        local.address = addressOf(vehicleClass6);
+                        continue;
+                    }
                     auto* stringValue = exe::SceneProperty_GetStringValue(find2);
                     auto* object3 = advance(stringValue, 1);
                     for (;;) {
@@ -50,10 +57,16 @@ s32 Shipyard_LoadFromProperties(Shipyard* self) {
                     }
                     auto* stringValue3 = exe::SceneProperty_GetStringValue(find2);
                     auto* entityByName = exe::EntityRegistry_FindEntityByName(g_E188A8->entityRegistry_19CC, stringValue3);
-                    exe::LandFort_SetMaster(entityByName, vehicleClass2.shipyard_4, 0);
                     auto* stringValue4 = exe::SceneProperty_GetStringValue(find3);
                     const s32 pathInterfaceForKind = exe::Entity_PathInterfaceForKind(exe::EntityRegistry_FindEntityByName(g_E188A8->entityRegistry_19CC, stringValue4));
-                    auto* shipyard = pathInterfaceForKind == 0 ? nullptr : pointer<Shipyard>(pathInterfaceForKind - 484);
+                    if (const char* fault = ::ships::faultOfHangar(entityByName, u32(pathInterfaceForKind))) {   // memreview: the launch of a ship reads both
+                        x32::glog("shipyard: Hangar %d is left out: %s", local.address, fault);
+                        vehicleClass6 = advance(local.get(), 1);
+                        local.address = addressOf(vehicleClass6);
+                        continue;
+                    }
+                    exe::LandFort_SetMaster(entityByName, vehicleClass2.shipyard_4, 0);
+                    auto* shipyard = pointer<Shipyard>(pathInterfaceForKind - 484);
                     vehicleClass4.vtable.address = addressOf(pointer<VehicleClass>(kTable_Shipyard));
                     vehicleClass4.shipyard_4.address = addressOf(entityByName);
                     vehicleClass4.shipyard_8.address = addressOf(shipyard);
@@ -109,7 +122,7 @@ s32 Shipyard_LoadFromProperties(Shipyard* self) {
                         scenePropertyBag_C2 = find4->scenePropertyBag_C.get();
                         if (scenePropertyBag_C2) {
                             find5 = exe::ScenePropertyBag_Find(scenePropertyBag_C2, kText_Unit);
-                            if (find5->type == 5) {
+                            if (find5 && find5->type == 5) {                  // memreview: a Slot without Unit
                                 valueText2 = exe::SceneProperty_GetValueText(find5);
                                 object7 = advance(valueText2, 1);
                                 for (;;) {
@@ -128,6 +141,7 @@ s32 Shipyard_LoadFromProperties(Shipyard* self) {
                                         object9->field_4 = 4;
                                         shipyard_538 = entityByName2->shipyard_538.get();
                                         object9->landFort_30.address = addressOf(entityByName2);
+                                        exe::Observer_RegisterPair(entityByName2, &shipyard_45->field_10);   // memreview: as for a slot of a save below: 8455A0 empties the slot when the ship is gone
                                         object5 = &shipyard_45->field_770;
                                         object9->shipyard_8.address = addressOf(shipyard_538);
                                         object9->field_C = 0;
@@ -148,7 +162,8 @@ s32 Shipyard_LoadFromProperties(Shipyard* self) {
                                         }
                                         checked::checkIterator(object5 != nullptr);
                                         checked::checkIterator(addressOf(vehicleClass_4) < object5->vehicleClass_8.address);
-                                        vehicleClass_4->shipyard_8.address = addressOf(advance(vehicleClass_4->shipyard_8.get(), -1));
+                                        if (vehicleClass_4 != vehicleClass2.vtable.get()) vehicleClass_4->shipyard_8.address = addressOf(advance(vehicleClass_4->shipyard_8.get(), -1));
+                                        else x32::glog("shipyard: the ship of a Slot is not in the Stock of the yard");   // memreview: the game counted down behind the list
                                         break;
                                     }
                                 }
@@ -164,7 +179,7 @@ s32 Shipyard_LoadFromProperties(Shipyard* self) {
                                     object6->shipyard_8.address = addressOf(exe::VehicleClass_GetOrCreate(find6->scenePropertyBag_C, (addressOf(shipyard_43) & 0xFFFFFF00u) | 1, 0));
                                     find7 = exe::ScenePropertyBag_Find(scenePropertyBag_C2, kText_UnitEquipment);
                                     object5 = &vehicleClass2.shipyard_4->field_770;
-                                    object6->scenePropertyBag_C.address = find7->scenePropertyBag_C.address;
+                                    object6->scenePropertyBag_C.address = find7 ? find7->scenePropertyBag_C.address : 0;   // memreview: a Slot without UnitEquipment
                                     checked::checkIteratorRange(object5->vehicleClass_4.address, object5->vehicleClass_8.address);
                                     vehicleClass_4 = object5->vehicleClass_4.get();
                                     for (;;) {
@@ -181,7 +196,8 @@ s32 Shipyard_LoadFromProperties(Shipyard* self) {
                                     }
                                     checked::checkIterator(object5 != nullptr);
                                     checked::checkIterator(addressOf(vehicleClass_4) < object5->vehicleClass_8.address);
-                                    vehicleClass_4->shipyard_8.address = addressOf(advance(vehicleClass_4->shipyard_8.get(), -1));
+                                    if (vehicleClass_4 != vehicleClass2.vtable.get()) vehicleClass_4->shipyard_8.address = addressOf(advance(vehicleClass_4->shipyard_8.get(), -1));
+                                    else x32::glog("shipyard: the ship of a Slot is not in the Stock of the yard");   // memreview: the game counted down behind the list
                                 }
                             }
                         }
@@ -268,7 +284,7 @@ s32 Shipyard_LoadFromProperties(Shipyard* self) {
                 vehicleClass4.shipyard_4.address = 0;
                 vehicleClass.vehicleClass_10.address = addressOf(vehicleClass10);
                 vehicleClass.field_C = kText_nameVec_d;
-                exe::FormatToBuffer16(&vehicleClass5);
+                exe::FormatToBuffer16(&vehicleClass5, kText_nameVec_d, addressOf(vehicleClass10));
                 local2.vehicleClass_0.address = addressOf(&vehicleClass.field_C);
                 vehicleClass.field_C = 0;
                 vehicleClass.vehicleClass_10.address = addressOf(&vehicleClass4);

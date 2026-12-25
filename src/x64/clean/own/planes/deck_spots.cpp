@@ -92,7 +92,7 @@ void removeUserOfList(u8* usersWatch, const Plane* p) { removeUser(spotOf(usersW
 void dropStrangers(Spot* s) {
     for (s32 i = 0; i < s->users.count;) {
         const Plane* p = s->users[i].get();
-        if (p && p->site.address != addressOf(s->holder())) removeAt(s, i);
+        if (p && static_cast<const void*>(p->site.get()) != s->holder()) removeAt(s, i);
         else ++i;
     }
     s->hasStrangers = 0;

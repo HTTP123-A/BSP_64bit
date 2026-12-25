@@ -8,7 +8,6 @@ namespace game::xscenebe40b0e {
 struct MemoryStream;
 struct Object_2;
 struct Object_3;
-struct Object_4;
 struct VFS;
 struct Object_6;
 struct Object_7;
@@ -37,10 +36,6 @@ struct Object_3 {
     s32 field_4;
 };
 static_assert(sizeof(Object_3) == 0x8);
-struct Object_4 {
-    s32 field_0;
-};
-static_assert(sizeof(Object_4) == 0x4);
 struct VFS {
     Ref<Object_6> field_0;
 };

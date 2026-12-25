@@ -4,6 +4,7 @@
 #   B: a NEW process on A's profile (overlay kept), JM05 with resume=1 (the menu's "continue from checkpoint" Yes): the script loads the checkpoint; 40 s, quit.
 #   M6_PLANT=1: C = B on A's profile with the save files' last byte flipped (block adler32), D = B on a fresh profile (no checkpoint): both must FAIL (CAUGHT).
 # Result: runs6/{a,b,c,d}_boot.txt, saves_a/ (A's profile), m6_check.py verdict.
+[ -f "$(dirname "$0")/play_guard.sh" ] && { . "$(dirname "$0")/play_guard.sh" || exit 75; }   # 23.12: no hidden run while the owner plays on big (play_guard.sh; a host without the guard: go)
 H=$PWD/clean/linux/boot; BASE=${M1_BASE:-$HOME/bsp_ci/game_data_b20}; R=runs6; M=${M6_MISSION:-JM05}
 rm -rf $R; mkdir -p $R/user
 export M5_ARGS=${M6_ARGS:-skipLogos}   # NOT skipTitle: the game's press-start screen (PressStartScreen_ApplySignIn 0x67CC60) loads the profile and makes

@@ -2,6 +2,7 @@
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu66b6c0c_calls.h"
 #include "../auto/plain_support.h"
+#include "own/menu/set_symbol.h"
 
 namespace game::xmenu66b6c0c {
 namespace {
@@ -223,29 +224,11 @@ at66B930:
     eax = memory<u32>(edi + 0xC54);
     if (eax == 0) goto at66BA1B;
     ecx = memory<u32>(edi + 0x538);
-    push(c, eax);
-    enter(c, esp, game::exe::fn::rack::loadoutOf, game::exe::fn::hud::BSP_HudSupportManager_RefreshInfoPanel + 0x2AA);  // class_loadout_record_009552e0
-    ecx = memory<u32>(eax + 4);
-    eax = memory<u32>(ecx + 8);
-    ecx = memory<u32>(eax + 4);
-    setLow(edx, 0);
-    enter(c, esp, game::exe::fn::gun::loadedClass, game::exe::fn::hud::BSP_HudSupportManager_RefreshInfoPanel + 0x2BA);  // DeviceClass_ResolveAndActivate
-    ecx = memory<u32>(eax + 0x74);
-    eax += 0x74u;
-    eax = memory<u32>(ecx + 0x34);
+    eax = ::menu::setSymbol(ecx, eax);
     ebp = memory<u32>(eax + 0x7C);
     eax = memory<u32>(edi + 0xC54);
     ecx = memory<u32>(edi + 0x538);
-    push(c, eax);
-    enter(c, esp, game::exe::fn::rack::loadoutOf, game::exe::fn::hud::BSP_HudSupportManager_RefreshInfoPanel + 0x2D8);  // class_loadout_record_009552e0
-    edx = memory<u32>(eax + 4);
-    eax = memory<u32>(edx + 8);
-    ecx = memory<u32>(eax + 4);
-    setLow(edx, 0);
-    enter(c, esp, game::exe::fn::gun::loadedClass, game::exe::fn::hud::BSP_HudSupportManager_RefreshInfoPanel + 0x2E8);  // DeviceClass_ResolveAndActivate
-    ecx = memory<u32>(eax + 0x74);
-    eax += 0x74u;
-    eax = memory<u32>(ecx + 0x34);
+    eax = ::menu::setSymbol(ecx, eax);
     edx = memory<u32>(eax + 0x90);
     memory<u32>(esp + 0x30) = edx;
     ecx = memory<u32>(eax + 0x94);
@@ -441,32 +424,12 @@ at66BBEE:
     ecx = esp + 0x28;
     enter(c, esp, game::exe::fn::menu::fn_658FB0, game::exe::fn::hud::BSP_HudSupportManager_RefreshInfoPanel + 0x541);
     ecx = memory<u32>(eax + 4);
-    push(c, ecx);
-    ecx = edi;
-    enter(c, esp, game::exe::fn::rack::loadoutOf, game::exe::fn::hud::BSP_HudSupportManager_RefreshInfoPanel + 0x54C);  // class_loadout_record_009552e0
-    edx = memory<u32>(eax + 4);
-    eax = memory<u32>(edx + 8);
-    ecx = memory<u32>(eax + 4);
-    setLow(edx, 0);
-    enter(c, esp, game::exe::fn::gun::loadedClass, game::exe::fn::hud::BSP_HudSupportManager_RefreshInfoPanel + 0x55C);  // DeviceClass_ResolveAndActivate
-    ecx = memory<u32>(eax + 0x74);
-    eax += 0x74u;
-    eax = memory<u32>(ecx + 0x34);
+    eax = ::menu::setSymbol(edi, ecx);
     ebx = memory<u32>(eax + 0x7C);
     ecx = esp + 0x28;
     enter(c, esp, game::exe::fn::menu::fn_658FB0, game::exe::fn::hud::BSP_HudSupportManager_RefreshInfoPanel + 0x571);
     edx = memory<u32>(eax + 4);
-    push(c, edx);
-    ecx = edi;
-    enter(c, esp, game::exe::fn::rack::loadoutOf, game::exe::fn::hud::BSP_HudSupportManager_RefreshInfoPanel + 0x57C);  // class_loadout_record_009552e0
-    eax = memory<u32>(eax + 4);
-    ecx = memory<u32>(eax + 8);
-    ecx = memory<u32>(ecx + 4);
-    setLow(edx, 0);
-    enter(c, esp, game::exe::fn::gun::loadedClass, game::exe::fn::hud::BSP_HudSupportManager_RefreshInfoPanel + 0x58C);  // DeviceClass_ResolveAndActivate
-    edx = memory<u32>(eax + 0x74);
-    eax += 0x74u;
-    eax = memory<u32>(edx + 0x34);
+    eax = ::menu::setSymbol(edi, edx);
     ecx = memory<u32>(eax + 0x90);
     memory<u32>(esp + 0x30) = ecx;
     edx = memory<u32>(eax + 0x94);
@@ -597,29 +560,11 @@ at66BD62:
     eax = memory<u32>(esp + 0x8C);
     if (eax == 0) goto at66BEF3;
     ecx = memory<u32>(esp + 0x88);
-    push(c, eax);
-    enter(c, esp, game::exe::fn::rack::loadoutOf, game::exe::fn::hud::BSP_HudSupportManager_RefreshInfoPanel + 0x779);  // class_loadout_record_009552e0
-    ecx = memory<u32>(eax + 4);
-    eax = memory<u32>(ecx + 8);
-    ecx = memory<u32>(eax + 4);
-    setLow(edx, 0);
-    enter(c, esp, game::exe::fn::gun::loadedClass, game::exe::fn::hud::BSP_HudSupportManager_RefreshInfoPanel + 0x789);  // DeviceClass_ResolveAndActivate
-    ecx = memory<u32>(eax + 0x74);
+    eax = ::menu::setSymbol(ecx, eax);
     edx = memory<u32>(esp + 0x8C);
-    eax += 0x74u;
-    eax = memory<u32>(ecx + 0x34);
     ecx = memory<u32>(esp + 0x88);
     edi = memory<u32>(eax + 0x7C);
-    push(c, edx);
-    enter(c, esp, game::exe::fn::rack::loadoutOf, game::exe::fn::hud::BSP_HudSupportManager_RefreshInfoPanel + 0x7A9);  // class_loadout_record_009552e0
-    eax = memory<u32>(eax + 4);
-    ecx = memory<u32>(eax + 8);
-    ecx = memory<u32>(ecx + 4);
-    setLow(edx, 0);
-    enter(c, esp, game::exe::fn::gun::loadedClass, game::exe::fn::hud::BSP_HudSupportManager_RefreshInfoPanel + 0x7B9);  // DeviceClass_ResolveAndActivate
-    edx = memory<u32>(eax + 0x74);
-    eax += 0x74u;
-    eax = memory<u32>(edx + 0x34);
+    eax = ::menu::setSymbol(ecx, edx);
     ecx = memory<u32>(eax + 0x90);
     memory<u32>(esp + 0x44) = ecx;
     edx = memory<u32>(eax + 0x94);
@@ -809,30 +754,11 @@ at66C0B9:
     eax = memory<u32>(edi + 0x10);
     if (eax == 0) goto at66C1A8;
     ecx = memory<u32>(edi + 4);
-    push(c, eax);
-    enter(c, esp, game::exe::fn::rack::loadoutOf, game::exe::fn::hud::BSP_HudSupportManager_RefreshInfoPanel + 0xA20);  // class_loadout_record_009552e0
-    eax = memory<u32>(eax + 4);
-    ecx = memory<u32>(eax + 8);
-    ecx = memory<u32>(ecx + 4);
-    setLow(edx, 0);
-    enter(c, esp, game::exe::fn::gun::loadedClass, game::exe::fn::hud::BSP_HudSupportManager_RefreshInfoPanel + 0xA30);  // DeviceClass_ResolveAndActivate
-    edx = memory<u32>(eax + 0x74);
-    eax += 0x74u;
-    eax = memory<u32>(edx + 0x34);
+    eax = ::menu::setSymbol(ecx, eax);
     ebx = memory<u32>(eax + 0x7C);
     eax = memory<u32>(edi + 0x10);
     edi = memory<u32>(edi + 4);
-    push(c, eax);
-    ecx = edi;
-    enter(c, esp, game::exe::fn::rack::loadoutOf, game::exe::fn::hud::BSP_HudSupportManager_RefreshInfoPanel + 0xA4A);  // class_loadout_record_009552e0
-    ecx = memory<u32>(eax + 4);
-    eax = memory<u32>(ecx + 8);
-    ecx = memory<u32>(eax + 4);
-    setLow(edx, 0);
-    enter(c, esp, game::exe::fn::gun::loadedClass, game::exe::fn::hud::BSP_HudSupportManager_RefreshInfoPanel + 0xA5A);  // DeviceClass_ResolveAndActivate
-    ecx = memory<u32>(eax + 0x74);
-    eax += 0x74u;
-    eax = memory<u32>(ecx + 0x34);
+    eax = ::menu::setSymbol(edi, eax);
     edx = memory<u32>(eax + 0x90);
     memory<u32>(esp + 0x30) = edx;
     ecx = memory<u32>(eax + 0x94);

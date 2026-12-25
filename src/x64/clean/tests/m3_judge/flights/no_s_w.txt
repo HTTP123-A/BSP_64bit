@@ -1,0 +1,69 @@
+[    7.648 t3126519] INPUT mark title: Return
+[   12.648 t3126519] INPUT mark main menu: Return (SINGLE PLAYER)
+[   17.652 t3126519] INPUT mark campaign: Return (mission 1)
+[   22.668 t3126519] INPUT mark briefing: Return
+[   25.675 t3126519] INPUT mark objectives: mouse to CONTINUE, click
+[   31.519 t3126519] INPUT mark unit selection: click CONTINUE
+[   35.536 t3126519] INPUT mark difficulty: Return
+[  127.554 t3126519] INPUT mark loaded: Return (press any key)
+[  127.554 t3126519] INPUT state 13 reached after -0.0 s
+[  127.554 t3126519] INPUT mark in the mission
+[  127.554 t3126519] INPUT unit there (kind 18)
+[  127.841 t3126519] INPUT meter t 127.8 state 13 clock 101.2 unit 18 pos 448 2269 alt 302 heading 164.6 speed 51.08 shells 0 events 82 pushed 78 dropped 0 focus 10000 di kb 8/58 [1C] mouse 0/58 pad buttons 0000 lt 127 rt 127 lx 0 ly 0
+[  128.857 t3126519] INPUT meter t 128.9 state 13 clock 101.4 unit 18 pos 452 2257 alt 302 heading 164.6 speed 51.12 shells 0 events 84 pushed 80 dropped 0 focus 10000 di kb 8/58 [1C] mouse 0/58 pad buttons 0000 lt 127 rt 127 lx 0 ly 0
+[  129.857 t3126519] INPUT meter t 129.9 state 13 clock 101.8 unit 18 pos 457 2236 alt 302 heading 164.6 speed 51.19 shells 0 events 86 pushed 82 dropped 0 focus 10000 di kb 8/49 [1C] mouse 0/49 pad buttons 0000 lt 127 rt 127 lx 0 ly 0
+[  130.874 t3126519] INPUT meter t 130.9 state 13 clock 102.9 unit 18 pos 472 2186 alt 302 heading 164.3 speed 51.49 shells 0 events 86 pushed 82 dropped 0 focus 10000 di kb 0/47 mouse 0/47 pad buttons 0000 lt 127 rt 127 lx 0 ly 0
+[  131.570 t3126519] INPUT meter (step) t 131.6 state 13 clock 103.6 unit 18 pos 482 2151 alt 302 heading 163.6 speed 51.92 shells 0 events 86 pushed 82 dropped 0 focus 10000 di kb 0/29 mouse 0/29 pad buttons 0000 lt 127 rt 127 lx 0 ly 0
+[  131.571 t3126519] INPUT mark slow down: S 2 s
+[  131.900 t3126519] INPUT meter t 131.9 state 13 clock 103.9 unit 18 pos 487 2135 alt 302 heading 163.2 speed 52.05 shells 0 events 86 pushed 82 dropped 0 focus 10000 di kb 0/14 mouse 0/14 pad buttons 0000 lt 127 rt 127 lx 0 ly 0
+[  132.902 t3126519] INPUT meter t 132.9 state 13 clock 104.9 unit 18 pos 503 2086 alt 301 heading 162.1 speed 52.09 shells 0 events 86 pushed 82 dropped 0 focus 10000 di kb 0/38 mouse 0/38 pad buttons 0000 lt 127 rt 127 lx 0 ly 0
+[  133.579 t3126519] INPUT meter (step) t 133.6 state 13 clock 105.6 unit 18 pos 514 2051 alt 300 heading 161.5 speed 52.06 shells 0 events 86 pushed 82 dropped 0 focus 10000 di kb 0/28 mouse 0/28 pad buttons 0000 lt 127 rt 127 lx 0 ly 0
+[  133.579 t3126519] INPUT mark speed up: W 7 s
+[  133.907 t3126519] INPUT meter t 133.9 state 13 clock 105.9 unit 18 pos 520 2036 alt 300 heading 161.3 speed 51.99 shells 0 events 86 pushed 82 dropped 0 focus 10000 di kb 0/13 mouse 0/13 pad buttons 0000 lt 127 rt 127 lx 0 ly 0
+[  134.923 t3126519] INPUT meter t 134.9 state 13 clock 106.9 unit 18 pos 537 1987 alt 300 heading 161.3 speed 51.81 shells 0 events 86 pushed 82 dropped 0 focus 10000 di kb 0/42 mouse 0/42 pad buttons 0000 lt 127 rt 127 lx 0 ly 0
+[  135.927 t3126519] INPUT meter t 135.9 state 13 clock 107.9 unit 18 pos 555 1938 alt 299 heading 161.8 speed 51.50 shells 0 events 86 pushed 82 dropped 0 focus 10000 di kb 0/44 mouse 0/44 pad buttons 0000 lt 127 rt 127 lx 0 ly 0
+[  136.943 t3126519] INPUT meter t 136.9 state 13 clock 108.9 unit 18 pos 572 1889 alt 298 heading 162.2 speed 51.17 shells 0 events 86 pushed 82 dropped 0 focus 10000 di kb 0/45 mouse 0/45 pad buttons 0000 lt 127 rt 127 lx 0 ly 0
+[  137.953 t3126519] INPUT meter t 138.0 state 13 clock 109.9 unit 18 pos 588 1840 alt 298 heading 162.3 speed 50.75 shells 0 events 86 pushed 82 dropped 0 focus 10000 di kb 0/43 mouse 0/43 pad buttons 0000 lt 127 rt 127 lx 0 ly 0
+[  138.967 t3126519] INPUT meter t 139.0 state 13 clock 110.9 unit 18 pos 604 1792 alt 297 heading 162.3 speed 50.39 shells 0 events 86 pushed 82 dropped 0 focus 10000 di kb 0/42 mouse 0/42 pad buttons 0000 lt 127 rt 127 lx 0 ly 0
+[  139.975 t3126519] INPUT meter t 140.0 state 13 clock 111.9 unit 18 pos 620 1745 alt 298 heading 161.7 speed 50.41 shells 0 events 86 pushed 82 dropped 0 focus 10000 di kb 0/40 mouse 0/40 pad buttons 0000 lt 127 rt 127 lx 0 ly 0
+[  140.591 t3126519] INPUT meter (step) t 140.6 state 13 clock 112.5 unit 18 pos 630 1716 alt 298 heading 161.4 speed 50.64 shells 0 events 86 pushed 82 dropped 0 focus 10000 di kb 0/28 mouse 0/28 pad buttons 0000 lt 127 rt 127 lx 0 ly 0
+[  140.591 t3126519] INPUT mark rudder left: A 2 s
+[  140.991 t3126519] INPUT meter t 141.0 state 13 clock 112.9 unit 18 pos 637 1697 alt 299 heading 160.2 speed 50.75 shells 0 events 87 pushed 83 dropped 0 focus 10000 di kb 19/19 [1E] mouse 0/19 pad buttons 0000 lt 127 rt 127 lx 0 ly 0
+[  142.004 t3126519] INPUT meter t 142.0 state 13 clock 113.9 unit 18 pos 658 1649 alt 299 heading 147.6 speed 50.70 shells 0 events 87 pushed 83 dropped 0 focus 10000 di kb 50/50 [1E] mouse 0/50 pad buttons 0000 lt 127 rt 127 lx 0 ly 0
+[  142.602 t3126519] INPUT meter (step) t 142.6 state 13 clock 114.5 unit 18 pos 676 1625 alt 299 heading 136.9 speed 50.64 shells 0 events 87 pushed 84 dropped 0 focus 10000 di kb 32/32 [1E] mouse 0/32 pad buttons 0000 lt 127 rt 127 lx 0 ly 0
+[  142.602 t3126519] INPUT mark rudder right: D 2 s
+[  143.019 t3126519] INPUT meter t 143.0 state 13 clock 115.0 unit 18 pos 691 1610 alt 297 heading 131.9 speed 50.77 shells 0 events 89 pushed 85 dropped 0 focus 10000 di kb 23/23 [20] mouse 0/23 pad buttons 0000 lt 127 rt 127 lx 0 ly 0
+[  144.037 t3126519] INPUT meter t 144.0 state 13 clock 116.0 unit 18 pos 730 1576 alt 293 heading 134.6 speed 51.41 shells 0 events 89 pushed 85 dropped 0 focus 10000 di kb 52/52 [20] mouse 0/52 pad buttons 0000 lt 127 rt 127 lx 0 ly 0
+[  144.615 t3126519] INPUT meter (step) t 144.6 state 13 clock 116.6 unit 18 pos 751 1554 alt 291 heading 141.1 speed 51.92 shells 0 events 89 pushed 86 dropped 0 focus 10000 di kb 31/31 [20] mouse 0/31 pad buttons 0000 lt 127 rt 127 lx 0 ly 0
+[  144.615 t3126519] INPUT mark roll: mouse right
+[  145.047 t3126519] INPUT meter t 145.0 state 13 clock 117.0 unit 18 pos 765 1538 alt 290 heading 145.4 speed 51.99 shells 0 events 109 pushed 106 dropped 0 focus 10000 di kb 0/20 mouse 0/20 pad buttons 0000 lt 127 rt 127 lx 0 ly 0
+[  146.058 t3126519] INPUT meter t 146.1 state 13 clock 118.0 unit 18 pos 794 1494 alt 287 heading 147.9 speed 52.12 shells 0 events 140 pushed 136 dropped 0 focus 10000 di kb 0/54 mouse 0/54 pad buttons 0000 lt 127 rt 127 lx 0 ly 0
+[  146.130 t3126519] INPUT meter (step) t 146.1 state 13 clock 118.0 unit 18 pos 796 1491 alt 287 heading 147.8 speed 52.12 shells 0 events 140 pushed 136 dropped 0 focus 10000 di kb 0/4 mouse 0/4 pad buttons 0000 lt 127 rt 127 lx 0 ly 0
+[  146.130 t3126519] INPUT mark pitch: mouse up
+[  147.070 t3126519] INPUT meter t 147.1 state 13 clock 119.0 unit 18 pos 823 1450 alt 284 heading 147.0 speed 52.51 shells 0 events 180 pushed 176 dropped 0 focus 10000 di kb 0/50 mouse 0/50 pad buttons 0000 lt 127 rt 127 lx 0 ly 0
+[  147.640 t3126519] INPUT meter (step) t 147.6 state 13 clock 119.6 unit 18 pos 840 1425 alt 282 heading 146.5 speed 52.91 shells 0 events 180 pushed 176 dropped 0 focus 10000 di kb 0/27 mouse 0/27 pad buttons 0000 lt 127 rt 127 lx 0 ly 0
+[  147.640 t3126519] INPUT mark fire: left button 2 s
+[  148.081 t3126519] INPUT meter t 148.1 state 13 clock 120.0 unit 18 pos 853 1405 alt 280 heading 146.1 speed 53.15 shells 13 events 181 pushed 177 dropped 0 focus 10000 di kb 0/23 mouse 23/23 pad buttons 0000 lt 127 rt 127 lx 0 ly 0
+[  149.092 t3126519] INPUT meter t 149.1 state 13 clock 121.0 unit 18 pos 883 1361 alt 275 heading 145.2 speed 53.34 shells 35 events 181 pushed 177 dropped 0 focus 10000 di kb 0/52 mouse 52/52 pad buttons 0000 lt 127 rt 127 lx 0 ly 0
+[  150.099 t3126519] INPUT meter t 150.1 state 13 clock 122.0 unit 18 pos 912 1319 alt 271 heading 144.4 speed 53.34 shells 21 events 182 pushed 178 dropped 0 focus 10000 di kb 0/43 mouse 24/43 pad buttons 0000 lt 127 rt 127 lx 0 ly 0
+[  150.143 t3126519] INPUT meter (step) t 150.1 state 13 clock 122.0 unit 18 pos 914 1317 alt 271 heading 144.4 speed 53.34 shells 18 events 182 pushed 178 dropped 0 focus 10000 di kb 0/2 mouse 0/2 pad buttons 0000 lt 127 rt 127 lx 0 ly 0
+[  150.143 t3126519] INPUT mark pad: right trigger 2 s
+[  151.109 t3126519] INPUT meter t 151.1 state 13 clock 123.0 unit 18 pos 943 1276 alt 267 heading 143.5 speed 53.20 shells 1 events 183 pushed 178 dropped 0 focus 10000 di kb 0/46 mouse 0/46 pad buttons 0000 lt 127 rt 255 lx 0 ly 0
+[  152.132 t3126519] INPUT meter t 152.1 state 13 clock 124.0 unit 18 pos 975 1232 alt 263 heading 142.7 speed 53.14 shells 1 events 183 pushed 178 dropped 0 focus 10000 di kb 0/48 mouse 0/48 pad buttons 0000 lt 127 rt 255 lx 0 ly 0
+[  153.148 t3126519] INPUT meter t 153.2 state 13 clock 125.0 unit 18 pos 1008 1189 alt 259 heading 141.8 speed 53.22 shells 1 events 184 pushed 178 dropped 0 focus 10000 di kb 0/46 mouse 0/46 pad buttons 0000 lt 127 rt 0 lx 0 ly 0
+[  153.176 t3126519] INPUT meter (step) t 153.2 state 13 clock 125.0 unit 18 pos 1009 1188 alt 259 heading 141.8 speed 53.22 shells 1 events 184 pushed 178 dropped 0 focus 10000 di kb 0/1 mouse 0/1 pad buttons 0000 lt 127 rt 0 lx 0 ly 0
+[  153.176 t3126519] INPUT mark pause menu: Escape, 4 x Down, Return (QUIT MISSION)
+[  154.161 t3126519] INPUT meter t 154.2 state 13 clock 125.0 unit 18 pos 1010 1187 alt 259 heading 141.8 speed 53.22 shells 1 events 186 pushed 180 dropped 0 focus 10000 di kb 9/60 [01] mouse 0/60 pad buttons 0000 lt 127 rt 0 lx 0 ly 0
+[  155.173 t3126519] INPUT meter t 155.2 state 13 clock 125.0 unit 18 pos 1010 1187 alt 259 heading 141.8 speed 53.22 shells 1 events 186 pushed 180 dropped 0 focus 10000 di kb 0/59 mouse 0/59 pad buttons 0000 lt 127 rt 0 lx 0 ly 0
+[  156.175 t3126519] INPUT meter t 156.2 state 13 clock 125.0 unit 18 pos 1010 1187 alt 259 heading 141.8 speed 53.22 shells 1 events 192 pushed 186 dropped 0 focus 10000 di kb 24/59 [D0] mouse 0/59 pad buttons 0000 lt 127 rt 0 lx 0 ly 0
+[  157.178 t3126519] INPUT meter t 157.2 state 13 clock 125.0 unit 18 pos 1010 1187 alt 259 heading 141.8 speed 53.22 shells 1 events 194 pushed 188 dropped 0 focus 10000 di kb 7/59 [D0] mouse 0/59 pad buttons 0000 lt 127 rt 0 lx 0 ly 0
+[  158.180 t3126519] INPUT meter t 158.2 state 13 clock 125.0 unit 18 pos 1010 1187 alt 259 heading 141.8 speed 53.22 shells 1 events 196 pushed 190 dropped 0 focus 10000 di kb 8/60 [1C] mouse 0/60 pad buttons 0000 lt 127 rt 0 lx 0 ly 0
+[  159.183 t3126519] INPUT meter t 159.2 state 13 clock 125.0 unit 18 pos 1010 1187 alt 259 heading 141.8 speed 53.22 shells 1 events 196 pushed 190 dropped 0 focus 10000 di kb 0/60 mouse 0/60 actions none pad buttons 0000 lt 127 rt 0 lx 0 ly 0
+[  159.400 t3126519] INPUT mark confirm: Left (YES), Return
+[  162.009 t3126519] INPUT meter t 162.0 state 5 clock -1.0 unit 0 pos 0 0 alt 0 heading 0.0 speed 53.22 shells 0 events 199 pushed 194 dropped 0 focus 10000 di kb 13/48 [CB 1C] mouse 0/48 actions none pad buttons 0000 lt 127 rt 0 lx 0 ly 0
+[  163.013 t3126519] INPUT meter t 163.0 state 5 clock -1.0 unit 0 pos 0 0 alt 0 heading 0.0 speed 53.22 shells 0 events 200 pushed 194 dropped 0 focus 10000 di kb 0/61 mouse 0/61 actions none pad buttons 0000 lt 127 rt 0 lx 0 ly 0
+[  164.013 t3126519] INPUT meter t 164.0 state 5 clock -1.0 unit 0 pos 0 0 alt 0 heading 0.0 speed 53.22 shells 0 events 200 pushed 194 dropped 0 focus 10000 di kb 0/60 mouse 0/60 actions none pad buttons 0000 lt 127 rt 0 lx 0 ly 0
+[  165.013 t3126519] INPUT meter t 165.0 state 5 clock -1.0 unit 0 pos 0 0 alt 0 heading 0.0 speed 53.22 shells 0 events 200 pushed 194 dropped 0 focus 10000 di kb 0/60 mouse 0/60 actions none pad buttons 0000 lt 127 rt 0 lx 0 ly 0
+[  166.013 t3126519] INPUT mark back at the main menu
+[  166.013 t3126519] INPUT meter (step) t 166.0 state 5 clock -1.0 unit 0 pos 0 0 alt 0 heading 0.0 speed 53.22 shells 0 events 200 pushed 194 dropped 0 focus 10000 di kb 0/60 mouse 0/60 actions none pad buttons 0000 lt 127 rt 0 lx 0 ly 0
+[  166.013 t3126519] QUIT: code 0, end of the input script

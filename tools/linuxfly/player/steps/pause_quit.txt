@@ -1,0 +1,13 @@
+# pause menu > QUIT MISSION > YES, back in the menus, up to the main menu
+hints off
+w 1
+key Escape
+w 2
+row pause 5
+key Return
+prompt yes
+state 5 90
+w 6
+mark the mission is left
+back main 1 60
+w 2

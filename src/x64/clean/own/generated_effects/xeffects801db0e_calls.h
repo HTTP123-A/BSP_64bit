@@ -15,7 +15,6 @@ constexpr u32 kText_Explosion = game::exe::var::text::Explosion;   // "Explosion
 constexpr u32 kText_v = game::exe::var::script::textV;   // "`&v"
 inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
 inline Ref<Object_32>& g_E188A8 = global<Ref<Object_32>>(game::exe::var::theGame);
-inline u8& g_F87152 = global<u8>(game::exe::var::showsAll);
 inline float& g_F87470 = global<float>(game::exe::var::data::data_F87470);
 inline float& g_F876A4 = global<float>(game::exe::var::gameTime);
 inline Ref<WarningManager>& g_F8A0C4 = global<Ref<WarningManager>>(game::exe::var::missionEvents);
@@ -33,7 +32,6 @@ inline u32 STL_Vector_InsertN(Word self, Word a1, Word a2, Word a3, Word a4) { r
 inline s32 EffectGroup_SetScalar(Word self, Word a1) { return callVia<s32>(k3_00815370, game::exe::fn::other::BSP_EffectGroup_SetScalar, self, {a1}); }
 inline s32 STL_CopyRefPtr(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00817E00, game::exe::fn::other::STL_CopyRefPtr_00817E00, 0, {a1, a2, a3}); }
 inline s32 STL_DestroyRangeRefPtrPair(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_0081C980, game::exe::fn::other::STL_DestroyRangeRefPtrPair_0081C980, self, edx_, {a1, a2}); }
-inline s32 PointEffect_StopChildren(Word self) { return callVia<s32>(k3_00867B10, game::exe::fn::pointEffect::stopAllParts, self); }
 inline Ref<Object_33>* PointEffect_CreateFromPosition(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<Ref<Object_33>*>(k3_008685E0, game::exe::fn::effect::startAtPlace, self, edx_, {a1, a2, a3, a4}); }
 inline Object_16* EffectHandle_Acquire(Word self, Word edx_, Word a1) { return callRegistersVia<Object_16*>(k3_00870CD0, game::exe::fn::units::effectByName, self, edx_, {a1}); }
 inline s32 TickSubnode_BaseCleanup(Word self) { return callVia<s32>(k3_00875B30, game::exe::fn::other::BSP_TickSubnode_BaseCleanup, self); }

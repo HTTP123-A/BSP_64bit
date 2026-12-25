@@ -34,14 +34,19 @@ bool alphaHit(rayQueryEXT rq) {
 }
 layout(push_constant) uniform PC {
     mat4 invVP;     // D3D NDC (z 0..1, y up) -> world
-    vec4 cam;       // xyz camera
+    vec4 cam;       // xyz camera, w = 1: invVP gives positions relative to the camera (0: world)
     vec4 sun;       // xyz towards the sun, w = cos(cone half angle) for soft samples
     ivec4 p;        // x rays, y frame, z width, w height
     vec4 q;         // x water height, y bias (m), z bias per m of distance, w reflections: shadow ray at the hit
 } pc;
 
 uint pcg(uint v) { uint s = v * 747796405u + 2891336453u; uint w = ((s >> ((s >> 28u) + 4u)) ^ s) * 277803737u; return (w >> 22u) ^ w; }
-vec2 rnd2(uvec2 px, uint i) { uint h = pcg(px.x + pcg(px.y + pcg(i + uint(pc.p.y) * 7919u))); return vec2(h & 0xffffu, h >> 16) / 65536.0; }
+// sample i of this frame: the R2 low-discrepancy sequence (steps 1/g, 1/g^2 as 0.32 fixed point; uint wrap = exact mod 1) running on over the
+// frames, shifted by a fixed hash per pixel. The mean over a few frames is nearly constant, so the temporal filter gets no white noise.
+vec2 rnd2(uvec2 px, uint i) {
+    uint hx = pcg(px.x + pcg(px.y)), hy = pcg(hx), k = uint(pc.p.y) * uint(max(pc.p.x, 1)) + i;
+    return vec2((uvec2(hx, hy) + k * uvec2(3242174889u, 2447445414u)) >> 8u) / 16777216.0;
+}
 vec3 coneDir(vec3 d, float cosMax, vec2 u) {
     float c = mix(1.0, cosMax, u.x), s = sqrt(max(0.0, 1.0 - c * c)), ph = 6.2831853 * u.y;
     vec3 t = normalize(abs(d.y) < 0.99 ? cross(d, vec3(0, 1, 0)) : cross(d, vec3(1, 0, 0))), b = cross(d, t);
@@ -61,7 +66,7 @@ bool occluded(vec3 o, vec3 d) {
 vec3 worldAt(ivec2 px, float z) {
     vec2 uv = (vec2(px) + 0.5) / vec2(pc.p.zw);
     vec4 w = pc.invVP * vec4(uv.x * 2.0 - 1.0, 1.0 - uv.y * 2.0, z, 1.0);
-    return w.xyz / w.w;
+    return w.xyz / w.w + pc.cam.xyz * pc.cam.w;
 }
 
 void main() {
@@ -81,7 +86,10 @@ void main() {
     vec3 nrm = cross(dy, dx); float nl = length(nrm);
     vec3 toCam = normalize(pc.cam.xyz - wp);
     nrm = nl > 1e-12 ? nrm / nl : toCam; if (dot(nrm, toCam) < 0.0) nrm = -nrm;
-    float bias = pc.q.y + distance(wp, pc.cam.xyz) * pc.q.z;
+    // + what one pixel covers: a quarter of the surface step between neighbour pixels, up to 3x where the sun grazes (a facet of the traced mesh
+    // a little above the drawn one then hides a whole strip), at most 1 m. ~1 cm at 50 m, so near shadows keep their contact.
+    float foot = 0.25 * max(length(dx), length(dy)) * (3.0 - 2.0 * min(abs(dot(nrm, pc.sun.xyz)), 1.0));
+    float bias = pc.q.y + distance(wp, pc.cam.xyz) * pc.q.z + min(foot, 1.0);
     // (no early "faces away from the sun" = shadow: the game's N.L does that, and depth normals on foliage are too noisy for it)
     vec3 o = wp + nrm * bias + pc.sun.xyz * (0.25 * bias);
     int n = max(pc.p.x, 1); float lit = 0.0;
@@ -89,7 +97,7 @@ void main() {
         vec3 d = n == 1 ? pc.sun.xyz : coneDir(pc.sun.xyz, pc.sun.w, rnd2(uvec2(px), uint(i)));
         lit += occluded(o, d) ? 0.0 : 1.0;
     }
-    if (pc.q.w > 1.5) { occluded(o, pc.sun.xyz); imageStore(outImg, px, vec4(min(g_hitT / 256.0, 1.0))); return; }   // debug: distance to the blocker / 256 m
+    if (pc.q.w > 1.5 && pc.q.w < 2.5) { occluded(o, pc.sun.xyz); imageStore(outImg, px, vec4(min(g_hitT / 256.0, 1.0))); return; }   // debug (q.w = 2 only: q.w = 3 is motion, 23.12 rtwin fix): distance to the blocker / 256 m
     imageStore(outImg, px, vec4(lit / float(n)));
     if (pc.q.w > 2.5) {   // object motion: the instance under the pixel (a ray from the eye to just past the surface), its object-space hit
         vec3 dv = wp - pc.cam.xyz; float dl = length(dv);   // through last frame's transform

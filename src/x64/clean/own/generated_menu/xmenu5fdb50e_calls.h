@@ -33,9 +33,9 @@ inline s32 function_4B7AC0(Word self, Word a1) { return callVia<s32>(k3_004B7AC0
 inline s32 function_4B7D60(Word self) { return callVia<s32>(k3_004B7D60, game::exe::fn::menu::fn_4B7D60, self); }
 inline GuiManager* GuiManager_GetOrCreate(Word self) { return callVia<GuiManager*>(k3_004C12B0, game::exe::fn::gui::managerOf, self); }
 inline s32 HintDefinition_Destruct(Word self) { return callVia<s32>(k3_004C8F00, game::exe::fn::app::BSP_HintDefinition_Destruct_004c8f00, self); }
-inline s32 LocalisedEntryVector_Destruct(Word self) { return callVia<s32>(k3_004CC650, game::exe::fn::other::BSP_LocalisedEntryVector_Destruct, self); }
+inline s32 LocalisedEntryVector_Destruct(Word self) { return callVia<s32>(k3_004CC650, game::exe::fn::text::destroyNamedHint, self); }
 inline s32 PooledStringList_ClearStorage(Word self) { return callVia<s32>(k3_004D05E0, game::exe::fn::other::BSP_PooledStringList_ClearStorage, self); }
-inline Object_14* RenderAliasList_EraseNode(Word self, Word a1, Word a2, Word a3) { return callVia<Object_14*>(k3_004D0990, game::exe::fn::render::BSP_RenderAliasList_EraseNode, self, {a1, a2, a3}); }
+inline Object_14* RenderAliasList_EraseNode(Word self, Word a1, Word a2, Word a3) { return callVia<Object_14*>(k3_004D0990, game::exe::fn::text::eraseFromNameList, self, {a1, a2, a3}); }
 inline s32 FrontEndScreen_Destruct(Word self) { return callVia<s32>(k3_004F71A0, game::exe::fn::weaponGroups::endScreen, self); }
 inline s32 function_5822A0(Word self) { return callVia<s32>(k3_005822A0, game::exe::fn::other::fn_5822A0, self); }
 inline s32 function_5FCF50(Word self) { return callVia<s32>(k3_005FCF50, game::exe::fn::menu::fn_5FCF50, self); }
@@ -43,7 +43,7 @@ inline Object_18* function_5FD0C0(Word self, Word a1) { return callVia<Object_18
 inline u8* HudPauseScreen_Resume(Word self) { return callVia<u8*>(k3_005FD440, game::exe::fn::mission::closePauseMenu, self); }
 inline String* function_5FD650(Word self) { return callVia<String*>(k3_005FD650, game::exe::fn::menu::fn_5FD650, self); }
 inline IdNamePair* IdNamePair_Construct(Word self, Word a1, Word a2) { return callVia<IdNamePair*>(k3_005FDCA0, game::exe::fn::other::BSP_IdNamePair_Construct, self, {a1, a2}); }
-inline HintDefinition* HintDefinition_CopyConstruct(Word self, Word a1) { return callVia<HintDefinition*>(k3_005FE010, game::exe::fn::app::BSP_HintDefinition_CopyConstruct_005fe010, self, {a1}); }
+inline HintDefinition* HintDefinition_CopyConstruct(Word self, Word a1) { return callVia<HintDefinition*>(k3_005FE010, game::exe::fn::hints::copyDefinition, self, {a1}); }
 inline NamedValue* NamedValue_ConstructFromString(Word self, Word a1, Word a2) { return callVia<NamedValue*>(k3_005FE370, game::exe::fn::other::BSP_NamedValue_ConstructFromString_005fe370, self, {a1, a2}); }
 inline Object_18* function_5FEC30(Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<Object_18*>(k3_005FEC30, game::exe::fn::other::fn_5FEC30, 0, {a1, a2, a3, a4, a5}); }
 inline s32 function_5FEDC0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_005FEDC0, game::exe::fn::other::fn_5FEDC0, self, {a1, a2, a3, a4, a5}); }

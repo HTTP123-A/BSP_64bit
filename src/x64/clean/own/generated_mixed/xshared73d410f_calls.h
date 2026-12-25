@@ -9,6 +9,8 @@ constexpr u32 kFunction_Application_IgnoreMountFailure = game::exe::fn::app::BSP
 constexpr u32 kFunction_Application_IgnoreVfsCallback = game::exe::fn::files::BSP_Application_IgnoreVfsCallback;
 constexpr u32 kFunction_InputStartup_DevicesChangedNoop = game::exe::fn::camera::BSP_InputStartup_DevicesChangedNoop;
 constexpr u32 kFunction_XLiveApplication_ApplyProfileName = game::exe::fn::network::BSP_XLiveApplication_ApplyProfileName;
+constexpr u32 kFunction_XLiveApplication_SetContextFour = game::exe::fn::hud::BSP_XLiveApplication_SetContextFour;
+constexpr u32 kFunction_XLiveApplication_SetContextSix = game::exe::fn::hud::BSP_XLiveApplication_SetContextSix;
 constexpr u32 kImport_GetCurrentDirectoryA = game::exe::var::import::kernel32_GetCurrentDirectoryA;   // import
 constexpr u32 kTable_Application = game::exe::vtable::Application;   // table of functions
 constexpr u32 kTable_Application_ = game::exe::var::rdata::rdata_CFEA98;   // table of functions
@@ -116,7 +118,7 @@ inline s32 strstr(Word a1, Word a2) { return callVia<s32>(k3_00BF9440, game::exe
 inline s32 function_BF97CB(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00BF97CB, game::exe::fn::other::fn_BF97CB, 0, {a1, a2, a3}); }
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
-inline String* NativeString_Duplicate(Word self) { return callVia<String*>(k3_00438E40, game::exe::fn::other::BSP_NativeString_Duplicate, self); }
+inline String* NativeString_Duplicate(Word self) { return callVia<String*>(k3_00438E40, game::exe::fn::text::duplicateOnHeap, self); }
 inline s32 Application_CaptureModulePath() { return callVia<s32>(k3_00439040, game::exe::fn::app::BSP_Application_CaptureModulePath, 0); }
 inline ResourceManager* ResourceManager_GetSingleton(Word self) { return callVia<ResourceManager*>(k3_004C1400, game::exe::fn::effects::resources, self); }
 inline s32 DiagnosticSink_GetOrCreate(Word self) { return callVia<s32>(k3_004C14C0, game::exe::fn::ships::BSP_DiagnosticSink_GetOrCreate, self); }
@@ -147,7 +149,7 @@ inline s32 Application_MountPackages() { return call<s32>(game::exe::fn::app::BS
 inline s32 Application_ParseCommandLine(Word self) { return call<s32>(game::exe::fn::app::BSP_Application_ParseCommandLine, self); }
 inline s32 DecalSystem_LoadDefinitions(Word self) { return callVia<s32>(k3_00740840, game::exe::fn::effects::BSP_DecalSystem_LoadDefinitions, self); }
 inline s32 MetricsSystem_Construct(Word self) { return callVia<s32>(k3_00757FE0, game::exe::fn::other::BSP_MetricsSystem_Construct, self); }
-inline String* GameSettings_GetLanguageName(Word self) { return callVia<String*>(k3_008D4870, game::exe::fn::other::BSP_GameSettings_GetLanguageName, self); }
+inline String* GameSettings_GetLanguageName(Word self) { return callVia<String*>(k3_008D4870, game::exe::fn::settings::languageName, self); }
 inline s32 Settings_ApplyAll(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::menu::applySettings, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline s32 GameSettings_Load(Word self) { return callVia<s32>(k3_008D8190, game::exe::fn::other::BSP_GameSettings_Load, self); }
 inline s32 function_8D88E0() { return callVia<s32>(k3_008D88E0, game::exe::fn::shared::fn_8D88E0, 0); }

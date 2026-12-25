@@ -199,8 +199,13 @@ inline void __stdcall readIndices(Mesh* mesh, NodeHandle* node) {
     IndexStream* const stream = createIndexStream(count, 1, format);
     const uint32_t indexSize = format == 0x65 ? 2 : format == 0x66 ? 4 : 0;
     void* const to = vcall<void*, 0xC>(stream, count, 0, 0);             // lock
-    game::structuredNodeReadRawBytes(node, to, indexSize * count);
-    vcall<void, 0x10>(stream);                                           // unlock
+    if (to) {                                                            // memreview: the card has no room, or the file asks for a buffer that there is not
+        game::structuredNodeReadRawBytes(node, to, indexSize * count);
+        vcall<void, 0x10>(stream);                                       // unlock
+    } else {
+        x32::glog("model: no index buffer for %u indices of format %u", count, format);
+        skipField(node);
+    }
     vcall<void, 0x2C>(stream);
     setIndexStream(mesh, stream);
     release(stream);

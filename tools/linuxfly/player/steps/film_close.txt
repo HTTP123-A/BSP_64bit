@@ -1,0 +1,5 @@
+# the window closed while the first film runs: no question there, the game ends at once (004CA2F0, states 1, 2, 4)
+w 5
+mark the window is closed in a film
+close
+quit 60

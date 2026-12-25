@@ -363,22 +363,6 @@ void STL_Vector_InsertN(Object_8* self, u32, s32 arg2, u32 arg3, s32 arg4) {
     settingsKeyedString.field_4.destroy();
 }
 
-// 84FC50
-// to polish: 3 places without a name
-Object_35* StringRecord_Construct(Object_35* self, s32 arg1, s32 arg2, s32 arg3, String* string, s32 arg5) {
-    auto* string2 = as<String>(advance(self, 12));
-    self->field_0 = arg1;
-    self->field_4 = arg2;
-    self->field_8 = arg3;
-    string2->length = 0;
-    string2->characters.address = 0;
-    string2->assign(*string);
-    at<s32>(string2, 8) = at<s32>(string, 8);
-    self->field_18 = u8(arg5);
-    self->field_19 = 0;
-    return self;
-}
-
 // 8500F0
 Object_35* STL_Tree_BuyNode(s32 arg1, s32 arg2, s32 arg3, String* string, s32 arg5) {
     auto* allocate2 = as<Object_35>(allocate(28u));
@@ -497,13 +481,11 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::STL_FillSettingsKeyedStrings_008399B0), "lanec_shared_containers", "STL_FillSettingsKeyedStrings", GAME_CDECL(STL_FillSettingsKeyedStrings)},
     {EXE_ROW(fn::app::STL_UninitializedFillNSettingsKeyedStrings_00839), "lanec_shared_containers", "STL_UninitializedFillNSettingsKeyedStrings", GAME_REGISTERS(STL_UninitializedFillNSettingsKeyedStrings)},
     {EXE_ROW(fn::other::STL_Vector_InsertN_0083AB40), "lanec_shared_containers", "STL_Vector_InsertN", GAME_MEMBER(STL_Vector_InsertN)},
-    {EXE_ROW(fn::scene::fn_84FC50), "lanec_shared_containers", "StringRecord_Construct", GAME_MEMBER(StringRecord_Construct)},
     {EXE_ROW(fn::network::STL_Tree_BuyNode), "lanec_shared_containers", "STL_Tree_BuyNode", GAME_STDCALL(STL_Tree_BuyNode)},
     {EXE_ROW(fn::other::STL_Tree_LboundU16_00ad4540), "lanec_shared_containers", "STL_Tree_LboundU16", GAME_MEMBER(STL_Tree_LboundU16)},
     {EXE_ROW(fn::other::STL_Tree_InsertUnique_00ad4aa0), "lanec_shared_containers", "STL_Tree_InsertUnique", GAME_MEMBER(STL_Tree_InsertUnique)},
 };
 extern "C" const x32::Fn k3a_00839FD0 = GAME_REGISTERS(STL_UninitializedFillNSettingsKeyedStrings); extern "C" void k3_00839FD0(x32::Cpu& c) { k3a_00839FD0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0084FC50 = GAME_MEMBER(StringRecord_Construct); extern "C" void k3_0084FC50(x32::Cpu& c) { k3a_0084FC50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006A19A0 = GAME_MEMBER(STL_StringDescriptorVectorPair_Construct); extern "C" void k3_006A19A0(x32::Cpu& c) { k3a_006A19A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006A45C0 = GAME_MEMBER(STL_DescriptorVectorMap_Index_N28); extern "C" void k3_006A45C0(x32::Cpu& c) { k3a_006A45C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006AC2F0 = GAME_STDCALL(DwordList_AllocateNode); extern "C" void k3_006AC2F0(x32::Cpu& c) { k3a_006AC2F0(c); }   // K3 direct target

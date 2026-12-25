@@ -74,6 +74,33 @@ inline FILE* _fsopen(const char* name, const char* mode, int /*share: Linux has 
     path[i] = 0;
     return std::fopen(path, mode);
 }
+// _wfopen (train 2, 24.12: own/planes/airgroup.cpp opens x32::path_map's wide path; the Linux rows link lost airgroupKey / airgroupPanel).
+// The Linux runtime's wide paths are host paths, UTF-8 as wide (runtime/paths.cpp): back to UTF-8 here, '\\' as '/' like _fsopen.
+// (renderer/linux/win_shim.h has its own _wfopen: the two headers never meet, as their _fsopen already shows)
+inline void bsp_hostPath(const wchar_t* w, char* out, size_t room) {
+    size_t i = 0;
+    for (; w && *w; ++w) {
+        const uint32_t c = static_cast<uint32_t>(*w) == L'\\' ? '/' : static_cast<uint32_t>(*w);
+        const size_t n = c < 0x80 ? 1 : c < 0x800 ? 2 : c < 0x10000 ? 3 : 4;
+        if (i + n + 1 > room) break;
+        if (n == 1) out[i++] = static_cast<char>(c);
+        else {
+            out[i++] = static_cast<char>((n == 2 ? 0xC0 : n == 3 ? 0xE0 : 0xF0) | (c >> (6 * (n - 1))));
+            for (size_t k = n - 1; k-- > 0;) out[i++] = static_cast<char>(0x80 | ((c >> (6 * k)) & 0x3F));
+        }
+    }
+    out[i] = 0;
+}
+inline FILE* _wfopen(const wchar_t* name, const wchar_t* mode) {
+    char path[4096], how[16]; bsp_hostPath(name, path, sizeof path); bsp_hostPath(mode, how, sizeof how);
+    return std::fopen(path, how);
+}
+// a finished new file takes the place of the old one at once (MoveFileExW with MOVEFILE_REPLACE_EXISTING on Windows); false: the old one stays, the new one is removed
+inline bool bsp_replaceFile(const wchar_t* from, const wchar_t* to) {
+    char a[4096], b[4096]; bsp_hostPath(from, a, sizeof a); bsp_hostPath(to, b, sizeof b);
+    return std::rename(a, b) == 0 || (std::remove(a), false);
+}
+inline void bsp_removeFile(const wchar_t* name) { char a[4096]; bsp_hostPath(name, a, sizeof a); std::remove(a); }
 #define _countof(a) (sizeof(a) / sizeof((a)[0]))
 #define BSP_INT32_INTERLOCKED 1   // k32_posix.h: these are here
 // MSVC intrinsics with the widths of Windows: its long / unsigned long are 4 bytes (LONG, DWORD), so int32_t / uint32_t here (WinLong of

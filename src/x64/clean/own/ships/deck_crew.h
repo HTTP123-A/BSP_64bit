@@ -15,8 +15,9 @@
 // UnitPathRuntime (a path, view gate 0x480C60), deck_crew.cpp goes round both.
 // At battle stations (history: general quarters sends every man not on watch to his station; the open deck is cleared of all but the gun
 // and lookout crews, the rest are below or inside the splinter shields): officers / lookouts stay, sailors on a post within gunPostM of a
-// gun stay (gun crew, loaders), every other sailor and marine leaves; the walkers hurry inside. No new figure is ever made: only the game's
-// own are kept or taken away, so the cost can only go down (sparse: about half of the game's figures; off: none).
+// gun stay (gun crew, loaders), every other sailor and marine leaves; the walkers hurry inside. No figure is made by our hand: only the game's
+// own are kept or taken away (sparse: about half of the game's figures; off: none); the men at the guns (gun_crew.h) and the walkers
+// (crew_places.h) are posts the class gets at mission load.
 // Plain C++, no game header: the offline test (src/x64/clean/tests/deck_crew/run.py --plant) includes this file as it is.
 #pragma once
 #include <algorithm>
@@ -42,6 +43,9 @@ struct Settings {
     float leaveS = 4.0f;
     float gunPostM = 5.0f;                       // a sailor post this near a gun mount is its crew
     int shipsSparse = 6, shipsFull = 16;         // ships with crew on deck, nearest first
+    int figuresMost = 240;                       // men on all decks together (Cap)
+    bool walkers = false;                        // men on the deck paths of crew_places_classes.h
+    int trace = 0, plant = 0;                    // tests: "crew:" lines every 2 game s; the planted fault (crew_places.h Tuning)
     bool log = true;
 };
 inline Settings readSettings() {
@@ -55,6 +59,10 @@ inline Settings readSettings() {
     s.leaveS = std::clamp(ultra::IniFloat("crew", "leave_s", s.leaveS), 0.0f, 30.0f);
     s.shipsSparse = std::clamp(ultra::IniInt("crew", "ships_sparse", s.shipsSparse), 0, 64);
     s.shipsFull = std::clamp(ultra::IniInt("crew", "ships_full", s.shipsFull), 0, 64);
+    s.figuresMost = std::clamp(ultra::IniInt("crew", "figures_most", s.figuresMost), 0, 2000);
+    s.walkers = ultra::IniInt("crew", "walkers", 0) != 0;
+    s.trace = ultra::IniInt("crew", "trace", 0);
+    s.plant = ultra::IniInt("crew", "plant", 0);
     s.log = ultra::IniInt("crew", "log", 1) != 0;
     return s;
 }
@@ -67,6 +75,8 @@ struct Tuning {
     bool gunCrewsStay = true;
     bool cull = true;
     bool capShips = true;
+    bool capFigures = true;
+    bool clockStands = true;                     // a frame ends too while the game clock stands still
     bool sparseHalves = true;
     bool hurry = true;
     bool standDown = true;
@@ -158,5 +168,49 @@ struct Ranker {
         for (size_t i = 0; i < order.size(); ++i) rank[order[i].second] = static_cast<int>(i);
     }
     int rankOf(uint32_t ship) const { const auto it = rank.find(ship); return it == rank.end() ? 0 : it->second; }   // new: first, until ranked
+};
+
+// ---- 7. figures_most over all ships: a man has a tier (1 = the deck posts and the first man of a mount, 2 = the walkers and the second man, 3, 4 =
+// the third and fourth man). A ship shows the tiers up to its level; the nearest ship gets its level first, what is left goes to the next
+constexpr int kTiers = 4;
+struct Cap {
+    struct Ship { int upTo[kTiers + 1] = {}; float at = -1e9f; int level = 0; };          // upTo[l]: its men of the tiers 1 .. l
+    std::unordered_map<uint32_t, Ship> ships;
+    float sharedAt = -1e9f;
+    void tell(uint32_t ship, const int* ofTier, float now, const Ranker& ranker, int most) {
+        if (now < sharedAt) { ships.clear(); sharedAt = -1e9f; }
+        Ship& s = ships[ship];
+        s.at = now;
+        for (int l = 1; l <= kTiers; ++l) s.upTo[l] = s.upTo[l - 1] + ofTier[l];
+        if (now - sharedAt < tuning().rankS) return;
+        sharedAt = now;
+        std::vector<std::pair<int, uint32_t>> order;
+        for (auto it = ships.begin(); it != ships.end();) {
+            if (now - it->second.at > 2.0f) { it = ships.erase(it); continue; }
+            order.emplace_back(ranker.rankOf(it->first), it->first);
+            ++it;
+        }
+        std::sort(order.begin(), order.end());
+        int left = most;
+        for (const auto& [rank, key] : order) {
+            Ship& x = ships[key];
+            int l = kTiers;
+            while (l > 0 && tuning().capFigures && x.upTo[l] > (l > x.level ? left - left / 12 : left)) --l;      // more than now only with room to spare
+            x.level = l;
+            left -= x.upTo[l];
+        }
+    }
+    int levelOf(uint32_t ship) const { const auto it = ships.find(ship); return it == ships.end() ? 0 : it->second.level; }       // new: from the next sharing on
+};
+// ---- 8. frames, for the men and the ms of one: the game clock stands still for some 30 frames at the end of the loading (and in a pause), so the
+// time alone does not tell them apart: every ship ticks once a frame, the first one again = the next frame
+struct Frames {
+    float at = -1.0f;
+    uint32_t first = 0;
+    uint64_t number = 0;
+    void tick(uint32_t ship, float now) {
+        if (now == at && !(tuning().clockStands && ship == first)) return;
+        at = now; first = ship; ++number;
+    }
 };
 }  // namespace deck_crew

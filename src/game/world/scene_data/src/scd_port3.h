@@ -387,13 +387,35 @@ void traffic_update_members_496bd0(E& e, u32 s) {
 // | "{" sub bag "}" ) } "}". Types: I F S B E LUA_S R* V3 BIN FA IA V3A. Values are parsed by the exe tokenizer
 // children; this function only routes them (format = bit-exact: the harness compares every child call + its args).
 // Locals: name = esp+40h (strcpy, 80h bytes in the exe), tok = esp+C0h; ok byte esp+12h is written by ReadInt/ReadFloat.
+// memreview: a token has up to 1023 letters, the frame blocks 80h places (the exe wrote on over its frame): a longer name or enum word is cut
+constexpr u32 kNamePlaces = 0x80;
 template <class E>
 inline void strcpy_(E& e, u32 dst, u32 src) {
-    u8 c;
-    do {
-        c = e.r8(src++);
-        e.w8(dst++, c);
-    } while (c);
+    for (u32 n = 0; n < kNamePlaces; ++n) {
+        const u8 c = n + 1 < kNamePlaces ? e.r8(src + n) : 0;
+        e.w8(dst + n, c);
+        if (!c) return;
+    }
+}
+// memreview: what a property holds (+4), and the type letters of the text. Whole numbers, floats and yes/no share one plain word; every other kind
+// holds an address (text, group, list) or belongs to a table: a template's value of one kind must not be filled from a value of another
+enum PropertyKind : u32 { kInteger = 0, kFloat = 1, kText = 2, kYesNo = 3, kEnum = 4, kGroup = 6, kNoLetter = 0xFFFFFFFF };
+inline bool oneWord(u32 kind) { return kind == kInteger || kind == kFloat || kind == kYesNo; }
+// an enum also takes its word as a text (8F3370 looks it up)
+inline bool fits(u32 written, u32 has) { return written == has || (oneWord(written) && oneWord(has)) || (written == kText && has == kEnum); }
+template <class E>
+u32 kindOfLetter(E& e, u32 token) {
+    static constexpr struct { const char* letter; u32 kind; } kLetters[] = {{"I", 0}, {"F", 1}, {"S", 2}, {"B", 3}, {"E", 4}, {"LUA_S", 4}, {"V3", 7}, {"BIN", 8}, {"FA", 9}, {"IA", 10}, {"V3A", 11}};
+    for (const auto& l : kLetters) {
+        u32 i = 0;
+        for (;; ++i) {
+            u8 c = e.r8(token + i);
+            if (c >= 'a' && c <= 'z') c = u8(c - 32);
+            if (c != u8(l.letter[i])) break;
+            if (!c) return l.kind;
+        }
+    }
+    return kNoLetter;
 }
 // Recursion into a sub bag: the x86 adapter calls the exe entry (hooked -> a fresh entry with its own Env/locals); the
 // harness (and later native64) recurses directly (the exe side runs the real 8F5A00 recursively).
@@ -401,17 +423,25 @@ template <class E> struct scd_direct_rec { static constexpr bool value = false; 
 template <> struct scd_direct_rec<HarnessEnv> { static constexpr bool value = true; };
 template <class E>
 void bag_parse_8f5a00(E& e, u32 bag, u32 tk, u32 strict, u32 db) {
-    const u32 NAME = e.local(0x80), TOK = e.local(0x80),   // 80h each like the exe frame
+    const u32 NAME = e.local(kNamePlaces), TOK = e.local(kNamePlaces),   // 80h each like the exe frame
                OK = e.local(4), V3 = e.local(0x10), STR = e.local(8);
-    auto peek = [&]() { return call_i(e, ::game::exe::fn::other::BSP_SceneTokenizer_PeekToken, tk, {}); };
+    auto peek = [&]() { return call_i(e, ::game::exe::fn::text::peekWord, tk, {}); };
     auto cmpi = [&](u32 str, u32 k) { return e.call(::game::exe::fn::cString::compareInsensitive, str, nullptr, 0, RET_EAX, k).eax; };   // fastcall
-    auto expect = [&](u32 k) { return call_i(e, ::game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, tk, {k}); };
-    auto readtok = [&]() { return call_i(e, ::game::exe::fn::other::BSP_SceneTokenizer_ReadToken, tk, {}); };
-    auto consume = [&]() { call_v(e, ::game::exe::fn::other::BSP_SceneTokenizer_ConsumeToken, tk, {}); };
-    auto match = [&](u32 k) { return (u8)call_i(e, ::game::exe::fn::other::BSP_SceneTokenizer_MatchAndConsumeKeyword, tk, {k}) != 0; };
+    auto expect = [&](u32 k) { return call_i(e, ::game::exe::fn::text::expectWord, tk, {k}); };
+    auto readtok = [&]() { return call_i(e, ::game::exe::fn::text::readWord, tk, {}); };
+    auto consume = [&]() { call_v(e, ::game::exe::fn::text::takeWord, tk, {}); };
+    auto match = [&](u32 k) { return (u8)call_i(e, ::game::exe::fn::text::acceptWord, tk, {k}) != 0; };
     auto equals = [&](u32 k) { return (u8)call_i(e, ::game::exe::fn::scene::SceneToken_Equals, tk, {k}) != 0; };
-    auto readint = [&]() { return call_i(e, ::game::exe::fn::other::BSP_SceneTokenizer_ReadInt, tk, {OK}); };
-    auto readflt = [&]() { return bitsf((float)call_d(e, ::game::exe::fn::other::BSP_SceneTokenizer_ReadFloat, tk, {OK})); };   // fstp dword
+    auto readint = [&]() { return call_i(e, ::game::exe::fn::text::readInteger, tk, {OK}); };
+    const auto textEnds = [&]() { peek(); return e.r8(tk + 5) == 0 && e.r8(tk + 4) == 0; };
+    // memreview: the number of values of a list, from the file: each takes a letter at least, so more than the letters left is a broken file
+    auto readcount = [&]() {
+        const u32 n = readint(), left = e.r32(tk + 0x830) - e.r32(tk + 0x834) + 1;
+        if (n <= left) return n;
+        x32::glog("scene text, line %u: a list of %d values is longer than the text, it stays empty", e.r32(tk + 0x81C), i32(n));
+        return 0u;
+    };
+    auto readflt = [&]() { return bitsf((float)call_d(e, ::game::exe::fn::text::readFloat, tk, {OK})); };   // fstp dword
     auto free2 = [&](u32 p) { call_v(e, kFree2, 0, {p}); };
     auto newc = [&](u32 n) { return call_i(e, kOperatorNew2, 0, {n}); };
     auto ovf = [&](u32 n, u32 m) { const u64 r = (u64)n * m; return (r >> 32) ? 0xFFFFFFFFu : (u32)r; };   // mul/seto/neg/or
@@ -436,6 +466,16 @@ void bag_parse_8f5a00(E& e, u32 bag, u32 tk, u32 strict, u32 db) {
         if (cmpi(peek(), ::game::exe::var::rdata::rdata_CE55BC) != 0) {                            // no "=": "{" sub bag or nothing
             if (cmpi(peek(), ::game::exe::var::rdata::rdata_CE4D38) == 0) {
                 u32 sb;
+                if (pr && e.r32(pr + 4) != kGroup) {                  // memreview: the template has a plain value of that name: the exe took it for the address of a bag
+                    x32::glog("scene text, line %u: \"%s\" is no group, its { } is passed over", e.r32(tk + 0x81C), reinterpret_cast<const char*>(uintptr_t(NAME)));
+                    u32 depth = 0;
+                    do {
+                        if (cmpi(peek(), ::game::exe::var::rdata::rdata_CE4D38) == 0) ++depth;
+                        else if (cmpi(peek(), ::game::exe::var::rdata::rdata_CE4CD4) == 0) --depth;
+                        consume();
+                    } while (depth != 0 && !textEnds());
+                    continue;
+                }
                 if (pr) sb = e.r32(pr + 0xC);
                 else {
                     sb = call_i(e, kOperatorNew, 0, {0x114});
@@ -458,6 +498,16 @@ void bag_parse_8f5a00(E& e, u32 bag, u32 tk, u32 strict, u32 db) {
             continue;
         }
         consume();
+        if (pr) {                                                     // memreview: see PropertyKind
+            const u32 token = peek(), has = e.r32(pr + 4), written = e.r8(tk + 4) != 0 ? u32(kNoLetter) : kindOfLetter(e, token);
+            if (written != kNoLetter && !fits(written, has)) {
+                x32::glog("scene text, line %u: \"%s\" is written as %s, its template has another type: the template's value stays", e.r32(tk + 0x81C),
+                          reinterpret_cast<const char*>(uintptr_t(NAME)), reinterpret_cast<const char*>(uintptr_t(token)));
+                while (!textEnds() && cmpi(peek(), ::game::exe::var::rdata::rdata_CE5698) != 0) consume();
+                e.w8(OK, (u8)expect(::game::exe::var::rdata::rdata_CE5698));
+                continue;
+            }
+        }
         const bool st = (u8)strict != 0;
         auto type_is = [&](u32 t) { return pr != 0 && e.r32(pr + 4) == t; };
         // I / F / S: "letter" compared with CompareInsensitive; an existing property of that type skips the test, and
@@ -477,13 +527,13 @@ void bag_parse_8f5a00(E& e, u32 bag, u32 tk, u32 strict, u32 db) {
         };
         if (sel_cmp(0, ::game::exe::var::rdata::rdata_D16528)) {                                   // I
             u32 v = 0;
-            if (st || (u8)call_i(e, ::game::exe::fn::scene::SceneTokenizer_NextTokenIsInt, tk, {}) != 0) v = readint();
+            if (st || (u8)call_i(e, ::game::exe::fn::text::isInteger, tk, {}) != 0) v = readint();
             if (pr) {
                 if (e.r8(OK)) e.w32(pr + 0xC, v);
             } else call_v(e, ::game::exe::fn::bag::addInt, bag, {NAME, v});
         } else if (sel_cmp(1, ::game::exe::var::rdata::rdata_CFAD04)) {                            // F
             u32 v = 0;
-            if (st || (u8)call_i(e, ::game::exe::fn::other::BSP_SceneTokenizer_NextTokenIsFloat, tk, {}) != 0) v = readflt();
+            if (st || (u8)call_i(e, ::game::exe::fn::text::isFloat, tk, {}) != 0) v = readflt();
             if (pr) {
                 if (e.r8(OK)) e.w32(pr + 0xC, v);
             } else call_v(e, ::game::exe::fn::bag::addFloat, bag, {NAME, x87copy(v)});
@@ -491,7 +541,7 @@ void bag_parse_8f5a00(E& e, u32 bag, u32 tk, u32 strict, u32 db) {
             peek();
             if (e.r8(tk + 4) != 0) {
                 const u32 q = call_i(e, ::game::exe::fn::other::BSP_SceneTokenizer_ReadQuotedStringRuns, bag, {tk});         // ReadQuotedStringRuns (malloc'd)
-                if (pr) call_v(e, ::game::exe::fn::other::BSP_SceneProperty_SetValueFromToken, pr, {q});
+                if (pr) call_v(e, ::game::exe::fn::sceneProperty::setFromWord, pr, {q});
                 else call_v(e, ::game::exe::fn::other::BSP_ScenePropertyBag_AddStringProperty, bag, {NAME, q});
                 free2(q);
             } else if (!pr) call_v(e, ::game::exe::fn::other::BSP_ScenePropertyBag_AddStringProperty, bag, {NAME, ::game::exe::var::strings::empty});
@@ -508,26 +558,34 @@ void bag_parse_8f5a00(E& e, u32 bag, u32 tk, u32 strict, u32 db) {
             strcpy_(e, TOK, readtok());
             if (pr) {
                 if (match(::game::exe::var::rdata::rdata_CF00B0)) strcpy_(e, TOK, readtok());
-                call_v(e, ::game::exe::fn::other::BSP_SceneProperty_SetValueFromToken, pr, {TOK});
+                call_v(e, ::game::exe::fn::sceneProperty::setFromWord, pr, {TOK});
             } else {
-                const u32 ce = call_i(e, ::game::exe::fn::other::BSP_EnumTable_ReadWord, e.r32(::game::exe::var::data::data_E1867C), {TOK});   // EnumTable_ReadWord
-                if (match(::game::exe::var::rdata::rdata_CF00B0)) call_v(e, ::game::exe::fn::scene::ScenePropertyBag_AddEnumPropertyFromSymbol, bag, {NAME, ce, readtok()});
+                const u32 ce = call_i(e, ::game::exe::fn::namedTable::valueOf, e.r32(::game::exe::var::data::data_E1867C), {TOK});   // EnumTable_ReadWord
+                if (match(::game::exe::var::rdata::rdata_CF00B0)) {
+                    const u32 word = readtok();
+                    if (ce) call_v(e, ::game::exe::fn::scene::ScenePropertyBag_AddEnumPropertyFromSymbol, bag, {NAME, ce, word});
+                    else call_v(e, ::game::exe::fn::bag::addInt, bag, {NAME, 0});   // memreview: no enum of that name (logged by 48E960): its readers find the number 0
+                }
             }
         } else if (sel_kw(type_is(4) && (u8)call_i(e, ::game::exe::fn::script::ScenePropertyDecl_IsLuaSLetter, e.r32(pr + 0x28), {}) != 0, ::game::exe::var::text::LUA_S)) {   // LUA_S
             strcpy_(e, TOK, readtok());
             if (pr) {
                 if (match(::game::exe::var::rdata::rdata_CF00B0)) strcpy_(e, TOK, readtok());
-                call_v(e, ::game::exe::fn::other::BSP_SceneProperty_SetValueFromToken, pr, {TOK});
+                call_v(e, ::game::exe::fn::sceneProperty::setFromWord, pr, {TOK});
             } else {
                 u32 ce;
-                if ((u8)call_i(e, ::game::exe::fn::other::BSP_EnumTable_ContainsName, e.r32(::game::exe::var::data::data_E1867C), {TOK}) == 0) {   // EnumTable_ContainsName
+                if ((u8)call_i(e, ::game::exe::fn::namedTable::contains, e.r32(::game::exe::var::data::data_E1867C), {TOK}) == 0) {   // EnumTable_ContainsName
                     const u32 m = call_i(e, kOperatorNew, 0, {0x19C});
                     ce = m ? call_i(e, ::game::exe::fn::other::BSP_CEnum_ConstructStorage, m, {}) : 0u;          // CEnum_ConstructStorage
                     call_v(e, ::game::exe::fn::other::BSP_NativeString_Assign, STR, {TOK});                    // NativeString_Assign (by-value temporary)
                     call_v(e, ::game::exe::fn::script::SceneEnum_DeclareSymbolsFromLua, ce, {e.r32(STR), e.r32(STR + 4)});   // DeclareSymbolsFromLua(NativeString)
-                    call_v(e, ::game::exe::fn::other::BSP_EnumTable_InsertOrReplaceCEnumByName, e.r32(::game::exe::var::data::data_E1867C), {TOK, ce});    // InsertOrReplaceCEnumByName
-                } else ce = call_i(e, ::game::exe::fn::other::BSP_EnumTable_ReadWord, e.r32(::game::exe::var::data::data_E1867C), {TOK});
-                if (match(::game::exe::var::rdata::rdata_CF00B0)) call_v(e, ::game::exe::fn::scene::ScenePropertyBag_AddEnumPropertyFromSymbol, bag, {NAME, ce, readtok()});
+                    call_v(e, ::game::exe::fn::namedTable::replaceValue, e.r32(::game::exe::var::data::data_E1867C), {TOK, ce});    // InsertOrReplaceCEnumByName
+                } else ce = call_i(e, ::game::exe::fn::namedTable::valueOf, e.r32(::game::exe::var::data::data_E1867C), {TOK});
+                if (match(::game::exe::var::rdata::rdata_CF00B0)) {
+                    const u32 word = readtok();
+                    if (ce) call_v(e, ::game::exe::fn::scene::ScenePropertyBag_AddEnumPropertyFromSymbol, bag, {NAME, ce, word});
+                    else call_v(e, ::game::exe::fn::bag::addInt, bag, {NAME, 0});   // memreview: no enum of that name (logged by 48E960): its readers find the number 0
+                }
             }
         } else if (type_is(5)) {                                      // existing reference property
             static constexpr u32 kK[7] = {::game::exe::var::rdata::rdata_CE60EC, ::game::exe::var::text::RPath, ::game::exe::var::text::RPlane, ::game::exe::var::text::RPlnShp, ::game::exe::var::text::RLPlnShp, ::game::exe::var::text::RLand, ::game::exe::var::text::RFort};
@@ -571,7 +629,7 @@ void bag_parse_8f5a00(E& e, u32 bag, u32 tk, u32 strict, u32 db) {
             e.w32(V3 + 8, 0);
             e.w32(V3 + 4, 0);
             e.w32(V3, 0);
-            if ((u8)call_i(e, ::game::exe::fn::other::BSP_SceneTokenizer_NextTokenIsFloat, tk, {}) != 0) {
+            if ((u8)call_i(e, ::game::exe::fn::text::isFloat, tk, {}) != 0) {
                 e.w32(V3, readflt());
                 e.w32(V3 + 4, readflt());
                 e.w32(V3 + 8, readflt());
@@ -585,7 +643,7 @@ void bag_parse_8f5a00(E& e, u32 bag, u32 tk, u32 strict, u32 db) {
         } else if (sel_kw(type_is(8), ::game::exe::var::text::BIN)) {                    // BIN
             u32 n = 0, data = 0;
             if (!equals(::game::exe::var::rdata::rdata_CE5698)) {
-                n = readint();
+                n = readcount();
                 data = newc(n);
                 for (u32 i = 0; i < n; ++i) {
                     const u32 t = readtok();
@@ -604,7 +662,7 @@ void bag_parse_8f5a00(E& e, u32 bag, u32 tk, u32 strict, u32 db) {
         } else if (sel_kw(type_is(9), ::game::exe::var::text::FA)) {                    // FA
             u32 n = 0, data = 0;
             if (!equals(::game::exe::var::rdata::rdata_CE5698)) {
-                n = readint();
+                n = readcount();
                 data = newc(ovf(n, 4));
                 for (u32 i = 0; i < n; ++i) {
                     const u32 v = readflt();
@@ -622,7 +680,7 @@ void bag_parse_8f5a00(E& e, u32 bag, u32 tk, u32 strict, u32 db) {
         } else if (sel_kw(type_is(0xA), ::game::exe::var::text::IA)) {                  // IA
             u32 n = 0, data = 0;
             if (!equals(::game::exe::var::rdata::rdata_CE5698)) {
-                n = readint();
+                n = readcount();
                 data = newc(ovf(n, 4));
                 for (u32 i = 0; i < n; ++i) {
                     const u32 v = readint();
@@ -640,7 +698,7 @@ void bag_parse_8f5a00(E& e, u32 bag, u32 tk, u32 strict, u32 db) {
         } else if (sel_kw(type_is(0xB), ::game::exe::var::text::V3A)) {                  // V3A
             u32 n = 0, data = 0;
             if (!equals(::game::exe::var::rdata::rdata_CE5698)) {
-                n = readint();
+                n = readcount();
                 data = newc(ovf(n, 12));
                 u32 d = data;
                 for (u32 k = n; k != 0; --k) {
@@ -755,7 +813,7 @@ u32 prop_clone_8f4f60(E& e, u32 s) {
         switch (t) {
             case 0: r = call_i(e, ::game::exe::fn::other::BSP_ScenePropertyRecord_ConstructType0, p, {e.r32(s + 0xC)}); break;
             case 1: r = call_i(e, ::game::exe::fn::other::BSP_SceneFloatProperty_Construct, p, {x87copy(e.r32(s + 0xC))}); break;
-            case 2: r = call_i(e, ::game::exe::fn::other::BSP_SceneProperty_ConstructType2StringRawStorage, p, {e.r32(s + 0xC)}); break;
+            case 2: r = call_i(e, ::game::exe::fn::sceneProperty::constructText, p, {e.r32(s + 0xC)}); break;
             case 3: r = call_i(e, ::game::exe::fn::other::BSP_ScenePropertyRecord_ConstructType3Byte, p, {(u32)e.r8(s + 0xC)}); break;
             case 4: r = call_i(e, ::game::exe::fn::other::BSP_SceneProperty_ConstructType4RawStorage, p, {e.r32(s + 0x28), e.r32(s + 0xC)}); break;
             case 5: r = call_i(e, ::game::exe::fn::other::BSP_SceneProperty_ConstructType5RawStorage, p, {e.r32(s + 0x1C), e.r32(s + 0x18), e.r32(s + 8)}); break;
@@ -768,7 +826,7 @@ u32 prop_clone_8f4f60(E& e, u32 s) {
             case 8: r = call_i(e, ::game::exe::fn::other::BSP_SceneProperty_ConstructType8RawStorage, p, {e.r32(s + 0x20), e.r32(s + 0x24), 1}); break;
             default: {                                                // 9 / 10 / 11: (ArrayElementCount(), data, 1)
                 const u32 d = e.r32(s + 0x20);
-                const u32 n = call_i(e, ::game::exe::fn::other::BSP_SceneProperty_ArrayElementCount, s, {});
+                const u32 n = call_i(e, ::game::exe::fn::sceneProperty::elementCount, s, {});
                 static constexpr u32 kCtor[3] = {::game::exe::fn::other::BSP_SceneProperty_ConstructFourByteArrayRawStora, ::game::exe::fn::other::BSP_SceneProperty_ConstructType10RawStorage, ::game::exe::fn::other::BSP_SceneProperty_ConstructType11RawStorage};
                 r = call_i(e, kCtor[t - 9], p, {n, d, 1});
                 break;

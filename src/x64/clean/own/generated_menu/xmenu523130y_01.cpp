@@ -175,7 +175,12 @@ void HudUnitPickScreen_CycleTarget(HudUnitPickScreen* self) {
             if (value7 != 0) {
                 const s32 value_D4 = self->field_D4;
                 checked::checkIndex<24>(&self->field_C4, value_D4);
-                result3 = callVirtual<s32>(pointer<void>(at<s32>(self->field_C4.field_4, value_D4 * 24 + 20)), 4);
+                const s32 unit = value_D4 >= 0 && value_D4 < value7 ? at<s32>(self->field_C4.field_4, value_D4 * 24 + 20) : 0;
+                if (unit == 0) {                                            // memreview: the unit of the entry died
+                    result3 = kText_N_A;
+                    break;
+                }
+                result3 = callVirtual<s32>(pointer<void>(unit), 4);
                 break;
             }
         }

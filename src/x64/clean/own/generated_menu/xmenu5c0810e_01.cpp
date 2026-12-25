@@ -190,35 +190,6 @@ void function_5CA520(Object_18* self) {
     self->field_C = 0;
 }
 
-// 5CBC30
-void HudMovieScreen_ShowBlackBars(HudMovieScreen* self) {
-    self->barsGoingOut = 0;
-    self->barsComingIn = 1;
-    if (0.0f > self->barHeight) self->barHeight = 0.0f;
-    if (g_E188A8->sessionMode != 1) return;
-    SessionMessage sessionMessage{};
-    exe::SessionMessage_ConstructBase(&sessionMessage, 52);
-    sessionMessage.field_4 = 1;
-    sessionMessage.vtable = kTable_HudMovieScreen;
-    sessionMessage.name = 1;
-    exe::function_76A9F0(&g_E188A8->session, &sessionMessage, 0);
-}
-
-// 5CBCC0
-void HudMovieScreen_HideBlackBars(HudMovieScreen* self) {
-    self->barsComingIn = 0;
-    const float fullBarHeight = self->fullBarHeight;
-    self->barsGoingOut = 1;
-    if (self->barHeight > fullBarHeight) self->barHeight = fullBarHeight;
-    if (g_E188A8->sessionMode != 1) return;
-    SessionMessage sessionMessage{};
-    exe::SessionMessage_ConstructBase(&sessionMessage, 52);
-    sessionMessage.field_4 = 1;
-    sessionMessage.vtable = kTable_HudMovieScreen;
-    sessionMessage.name = 0;
-    exe::function_76A9F0(&g_E188A8->session, &sessionMessage, 0);
-}
-
 // 5CC170
 void HudMovieScreen_EnsureCamera(HudMovieScreen* self) {
     if (self->entity) return;
@@ -331,52 +302,6 @@ void HudMovieCameraDebugScreen_Register(HudMovieCameraDebugScreen* self, s32 ext
     exe::LuaStateOwner_Close(&luaStateOwner);
 }
 
-// 5CCA80
-void HudMovieCameraDebugScreen_BindWidgets(HudMovieCameraDebugScreen* self) {
-    String string{};
-    string.construct(pointer<char>(kText_TargetNames_Text));
-    self->field_20.address = addressOf(exe::GuiWidget_FindChildByName(self->guiWidget_1C, &string, 1));
-    string.destroy();
-    string.construct(pointer<char>(kText_DeckPosName_Text));
-    self->field_24.address = addressOf(exe::GuiWidget_FindChildByName(self->guiWidget_1C, &string, 1));
-    string.destroy();
-    string.construct(pointer<char>(kText_TempEditCursor_Icon));
-    self->field_28.address = addressOf(exe::GuiWidget_FindChildByName(self->guiWidget_1C, &string, 1));
-    string.destroy();
-    String string2{};
-    string2.construct(pointer<char>(kText_TempEditArrow_Icon));
-    self->field_2C.address = addressOf(exe::GuiWidget_FindChildByName(self->guiWidget_1C, &string2, 1));
-    string2.destroy();
-    callVirtual(self->field_20.get(), 13, {0});
-    callVirtual(self->field_24.get(), 13, {0});
-    callVirtual(self->field_28.get(), 13, {0});
-    callVirtual(self->field_2C.get(), 13, {0});
-    exe::HudMovieScreen_EnsureMovCam(self);
-    self->field_7C = 0.0f;
-}
-
-// 5CCE70
-Object_38* HudEngineMovieScreen_Register(HudEngineMovieScreen* self) {
-    exe::FrontEndScreen_Register(self);
-    self->field_9 = 0;
-    self->field_8 = 0;
-    String string{};
-    string.construct(pointer<char>(kText_GUI_movie));
-    self->guiWidget_18.address = addressOf(exe::GuiManager_LoadPage(exe::GuiManager_GetOrCreate(0), 0, &string, 1, 0));
-    string.destroy();
-    string.construct(pointer<char>(kText_up_Icon));
-    self->field_10.address = addressOf(exe::GuiWidget_FindChildByName(self->guiWidget_18, &string, 1));
-    string.destroy();
-    String string2{};
-    string2.construct(pointer<char>(kText_down_Icon));
-    self->field_14.address = addressOf(exe::GuiWidget_FindChildByName(self->guiWidget_18, &string2, 1));
-    string2.destroy();
-    auto* object_38 = g_109CF04.get();
-    const float x = object_38->field_D == 0 ? 0.18f : 0.14f;
-    self->field_1C = x;
-    return object_38;
-}
-
 // ---- functions whose arguments come in registers
 void enter_5CC5E0(Cpu& c) { enterPrivate(c, 2, [&] { return MovCam_ShowModeText(incoming<MovCam*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<s32>(c, 0), incomingArgument<s32>(c, 1)); }); }
 void enter_5CC770(Cpu& c) { enterPrivate(c, 0, [&] { return HudMovieCameraDebugScreen_Register(incoming<HudMovieCameraDebugScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
@@ -387,20 +312,14 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::script::BSP_MissionTreeScreen_IsGroupCompleted), "auto_menu", "MissionTreeScreen_IsGroupCompleted", GAME_MEMBER(MissionTreeScreen_IsGroupCompleted)},
     {EXE_ROW(fn::menu::MissionTree_AppendBriefingLayerNames), "auto_menu", "MissionTree_AppendBriefingLayerNames", GAME_MEMBER(MissionTree_AppendBriefingLayerNames)},
     {EXE_ROW(fn::menu::function_5CA520), "auto_menu", "function_5CA520", GAME_MEMBER(function_5CA520)},
-    {EXE_ROW(fn::hudMovieScreen::showBlackBars), "auto_menu", "HudMovieScreen_ShowBlackBars", GAME_MEMBER(HudMovieScreen_ShowBlackBars)},
-    {EXE_ROW(fn::hudMovieScreen::hideBlackBars), "auto_menu", "HudMovieScreen_HideBlackBars", GAME_MEMBER(HudMovieScreen_HideBlackBars)},
     {EXE_ROW(fn::movieCamera::make), "auto_menu", "HudMovieScreen_EnsureCamera", GAME_MEMBER(HudMovieScreen_EnsureCamera)},
     {s32(game::exe::fn::hud::BSP_MovCam_ShowModeText), "auto_menu", "MovCam_ShowModeText", enter_5CC5E0},
     {s32(game::exe::fn::camera::BSP_HudMovieCameraDebugScreen_Register), "auto_menu", "HudMovieCameraDebugScreen_Register", enter_5CC770},
-    {EXE_ROW(fn::menu::HudMovieCameraDebugScreen_BindWidgets), "auto_menu", "HudMovieCameraDebugScreen_BindWidgets", GAME_MEMBER(HudMovieCameraDebugScreen_BindWidgets)},
-    {EXE_ROW(fn::menu::HudEngineMovieScreen_Register), "auto_menu", "HudEngineMovieScreen_Register", GAME_MEMBER(HudEngineMovieScreen_Register)},
 };
 extern "C" const x32::Fn k3a_005CC170 = GAME_MEMBER(HudMovieScreen_EnsureCamera); extern "C" void k3_005CC170(x32::Cpu& c) { k3a_005CC170(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005C0810 = GAME_MEMBER(HudMinimapScreen_Construct); extern "C" void k3_005C0810(x32::Cpu& c) { k3a_005C0810(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005C3470 = GAME_MEMBER(MissionTreeScreen_FindMissionByName); extern "C" void k3_005C3470(x32::Cpu& c) { k3a_005C3470(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005C3BE0 = GAME_MEMBER(MissionTreeScreen_IsGroupCompleted); extern "C" void k3_005C3BE0(x32::Cpu& c) { k3a_005C3BE0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_005CBC30 = GAME_MEMBER(HudMovieScreen_ShowBlackBars); extern "C" void k3_005CBC30(x32::Cpu& c) { k3a_005CBC30(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_005CBCC0 = GAME_MEMBER(HudMovieScreen_HideBlackBars); extern "C" void k3_005CBCC0(x32::Cpu& c) { k3a_005CBCC0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

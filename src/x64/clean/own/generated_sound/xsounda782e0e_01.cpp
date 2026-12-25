@@ -228,6 +228,10 @@ void MusicDirector_SetLevel(MusicDirector* self, s32 arg1) {
     String string{};
     string.length = 0;
     if (self->field_208 == arg1) return;
+    if (u32(arg1) > 8 || u32(self->field_210) > 1) {                      // memreview: 2 sides x 9 levels; the number comes from Music_Control_SetLevel as it is
+        x32::glog("music: there is no level %d (side %d)", arg1, self->field_210);
+        return;
+    }
     const s32 value_210 = self->field_210;
     self->field_208 = arg1;
     SoundStream* soundStream = pointer<SoundStream>(at<s32>(pointer<u8>(self->field_8.length), 4));

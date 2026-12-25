@@ -1,0 +1,9 @@
+# the list of the skirmishes: Escort, Siege, Competitive, Duel, Island Capture
+key Down
+w 0.6
+key Down
+w 0.6
+key Down
+w 1
+key Return
+w 9

@@ -5,9 +5,9 @@
 -- Every visible text is in NMT (the layer translates exactly these strings, tools/newmis/loc.tsv).
 
 NMT = {
-	obj1 = "Damage Admiral Graf Spee until she breaks off the action",
+	obj1 = "Cut Admiral Graf Spee's hull to 65% within 35 minutes!",
 	obj2 = "Keep at least two of your three cruisers afloat",
-	sec1 = "Sink Admiral Graf Spee before she reaches the River Plate",
+	sec1 = "Sink Graf Spee before she reaches the River Plate",
 	score1 = "Admiral Graf Spee hull: #Mission.SpeeHp#%",
 	score2 = "Distance to Montevideo: #Mission.SpeeKm# km",
 	dlg_start = "Enemy in sight: it is a pocket battleship. Exeter, haul out to the west. Ajax and Achilles, follow me to the north-east.",

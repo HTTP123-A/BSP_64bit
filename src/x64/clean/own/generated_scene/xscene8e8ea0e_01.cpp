@@ -524,48 +524,6 @@ void CommandBuildingPowerupBinding_InitFromProperties(CommandBuildingPowerupBind
     }
 }
 
-// 8EE670
-s32 SceneTokenizer_DecodeQuotedStringFragment(SceneTokenizer* self) {
-    if (!self) {
-        g_F88C50 = addressOf(self);
-        return s32(game::exe::var::data::data_F88C50);
-    }
-    s32 base = self->base;
-    Object_31* object{};
-    if (u8(base) == 0) {
-        object = pointer<Object_31>(game::exe::var::data::data_F88C50);
-    }
-    else {
-        object = pointer<Object_31>(game::exe::var::data::data_F88C50);
-        do {
-            if (u8(base) == 92) {
-                const s32 value = s8(self->field_1);
-                self = advance(self, 2);
-                if (value == 92) {
-                    object->field_0 = 92;
-                    object = advance(object, 1);
-                }
-                else if (value == 110) {
-                    object->field_0 = 10;
-                    object = advance(object, 1);
-                }
-                else if (value == 113) {
-                    object->field_0 = 34;
-                    object = advance(object, 1);
-                }
-            }
-            else {
-                object->field_0 = u8(base);
-                object = advance(object, 1);
-                self = advance(self, 1);
-            }
-            base = self->base;
-        } while (u8(base) != 0);
-    }
-    object->field_0 = 0;
-    return s32(game::exe::var::data::data_F88C50);
-}
-
 // 8EEF30
 void function_8EEF30(Object_32* self, s32 extra, Object_32* object, u32, u32) {
     const s32 value = extra - s32(addressOf(self)) >> 2;
@@ -624,7 +582,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mission::variantsOf), "auto_scene", "PowerupRandomNameMap_LookupOrInsert", GAME_MEMBER(PowerupRandomNameMap_LookupOrInsert)},
     {EXE_ROW(fn::units::grantPowerUp), "auto_scene", "CommandBuildingPowerupBinding_GrantToOwner", GAME_MEMBER(CommandBuildingPowerupBinding_GrantToOwner)},
     {EXE_ROW(fn::camera::BSP_CommandBuildingPowerupBinding_InitFromProper), "auto_scene", "CommandBuildingPowerupBinding_InitFromProperties", GAME_MEMBER(CommandBuildingPowerupBinding_InitFromProperties)},
-    {EXE_ROW(fn::scene::SceneTokenizer_DecodeQuotedStringFragment), "auto_scene", "SceneTokenizer_DecodeQuotedStringFragment", GAME_MEMBER(SceneTokenizer_DecodeQuotedStringFragment)},
     {EXE_ROW(fn::scene::function_8EEF30), "auto_scene", "function_8EEF30", GAME_REGISTERS(function_8EEF30)},
 };
 extern "C" const x32::Fn k3a_008EB710 = GAME_STDCALL(PowerUpManager_BroadcastCommandBuildingBindings); extern "C" void k3_008EB710(x32::Cpu& c) { k3a_008EB710(c); }   // K3 direct target

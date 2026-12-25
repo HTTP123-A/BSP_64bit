@@ -286,21 +286,21 @@ u32 filestore_request_be7cd0(E& e, u32 s, u32 name, u32 cookie_slot) {
 template <class E>
 void scene_read_header_469bf0(E& e, u32 tok, u32 rec, u32 flag, u32 bag0, u32 argslot) {
     auto cmpi = [&](u32 a, u32 b) { return e.call(::game::exe::fn::cString::compareInsensitive, a, nullptr, 0, RET_EAX, b).eax; };
-    call_v(e, ::game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, tok, {::game::exe::var::rdata::rdata_CE4D38});
+    call_v(e, ::game::exe::fn::text::expectWord, tok, {::game::exe::var::rdata::rdata_CE4D38});
     for (;;) {
-        call_i(e, ::game::exe::fn::other::BSP_SceneTokenizer_PeekToken, tok, {});
+        call_i(e, ::game::exe::fn::text::peekWord, tok, {});
         if (e.r8(tok + 0x80A)) break;
         if (e.r8(tok + 5) == 0 && e.r8(tok + 4) == 0) break;
-        if (cmpi(call_i(e, ::game::exe::fn::other::BSP_SceneTokenizer_PeekToken, tok, {}), ::game::exe::var::rdata::rdata_CE4CD4) == 0) break;
-        const u32 t = call_i(e, ::game::exe::fn::other::BSP_SceneTokenizer_ReadToken, tok, {});
+        if (cmpi(call_i(e, ::game::exe::fn::text::peekWord, tok, {}), ::game::exe::var::rdata::rdata_CE4CD4) == 0) break;
+        const u32 t = call_i(e, ::game::exe::fn::text::readWord, tok, {});
         if (cmpi(t, ::game::exe::var::text::NextUID) == 0) {
-            call_i(e, ::game::exe::fn::other::BSP_SceneTokenizer_ReadInt, tok, {argslot});
-            call_v(e, ::game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, tok, {::game::exe::var::rdata::rdata_CE5698});
+            call_i(e, ::game::exe::fn::text::readInteger, tok, {argslot});
+            call_v(e, ::game::exe::fn::text::expectWord, tok, {::game::exe::var::rdata::rdata_CE5698});
             continue;
         }
         u32 bag = 0;
         if (cmpi(t, ::game::exe::var::text::properties) == 0) {
-            cmpi(call_i(e, ::game::exe::fn::other::BSP_SceneTokenizer_PeekToken, tok, {}), ::game::exe::var::rdata::rdata_CE4D38);
+            cmpi(call_i(e, ::game::exe::fn::text::peekWord, tok, {}), ::game::exe::var::rdata::rdata_CE4D38);
             const u32 p = call_i(e, kNew, 0, {0x114});
             if (p) bag = call_i(e, ::game::exe::fn::bag::make, p, {0});
             call_v(e, ::game::exe::fn::other::BSP_ScenePropertyBag_Parse, bag, {tok, 1, 0});
@@ -313,22 +313,22 @@ void scene_read_header_469bf0(E& e, u32 tok, u32 rec, u32 flag, u32 bag0, u32 ar
                 if ((u8)flag) call_v(e, ::game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader, rec, {});
             }
         } else if (cmpi(t, ::game::exe::var::text::precache) == 0) {
-            cmpi(call_i(e, ::game::exe::fn::other::BSP_SceneTokenizer_PeekToken, tok, {}), ::game::exe::var::rdata::rdata_CE4D38);
+            cmpi(call_i(e, ::game::exe::fn::text::peekWord, tok, {}), ::game::exe::var::rdata::rdata_CE4D38);
             if (rec) e.w8(rec + 0x905, 1);
             const u32 p = call_i(e, kNew, 0, {0x114});
             if (p) bag = call_i(e, ::game::exe::fn::bag::make, p, {0});
             call_v(e, ::game::exe::fn::other::BSP_ScenePropertyBag_Parse, bag, {tok, 1, 0});
         } else {
             if (cmpi(t, ::game::exe::var::text::uniqueID) == 0) {
-                const u32 v = call_i(e, ::game::exe::fn::other::BSP_SceneTokenizer_ReadInt, tok, {argslot});
+                const u32 v = call_i(e, ::game::exe::fn::text::readInteger, tok, {argslot});
                 e.w32(rec + 0x1098, v);
-                call_v(e, ::game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, tok, {::game::exe::var::rdata::rdata_CE5698});
+                call_v(e, ::game::exe::fn::text::expectWord, tok, {::game::exe::var::rdata::rdata_CE5698});
             }
             continue;
         }
         if (bag) call_v(e, vfn(e, bag, 0), bag, {1});
     }
-    call_v(e, ::game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, tok, {::game::exe::var::rdata::rdata_CE4CD4});
+    call_v(e, ::game::exe::fn::text::expectWord, tok, {::game::exe::var::rdata::rdata_CE4CD4});
 }
 
 // ================================================================== round 2, small functions
@@ -788,6 +788,27 @@ void dialog_update_a789c0(E& e, u32 s, u32 dt) {
 // name = ReadString, u16 n + n strings appended (4CDC20). free(buf).
 // No bound check on any count / length against the buffer size (OUT-OF-BOUNDS READS on a bad .mpak, no writes: every
 // write goes through vector push_back / NativeString Resize). Kept identical.
+// memreview: do all records of the table (files, 4 bytes, folders) lie inside it? The same steps as the reader below, nothing is made
+constexpr u32 kMpakTableMost = 0x4000000;                                    // 64 MB: more than any table of names
+template <class E>
+bool mpak_table_fits(E& e, u32 p, u32 end, u32 nfiles, u32 ndirs) {
+    auto take = [&](unsigned long long n) { if (n > end - p) return false; p += (u32)n; return true; };
+    auto count = [&](u32& n) { if (end - p < 2) return false; n = (u32)e.r8(p) | ((u32)e.r8(p + 1) << 8); p += 2; return true; };
+    auto name = [&] {                                                        // length, letters, 0
+        if (p >= end) return false;
+        const u32 letters = e.r8(p);
+        return end - p >= letters + 2 && e.r8(p + 1 + letters) == 0 && take(letters + 2);
+    };
+    u32 n = 0;
+    for (u32 f = 0; f < nfiles; ++f)
+        if (!take(2 + 9) || !name() || !count(n) || !take(4ull * n)) return false;
+    if (!take(4)) return false;
+    for (u32 d = 0; d < ndirs; ++d) {
+        if (!name() || !count(n)) return false;
+        while (n-- != 0) if (!name()) return false;
+    }
+    return true;
+}
 template <class E>
 void mpak_load_directory_bb7c50(E& e, u32 s) {
     const u32 m = e.local_mark();
@@ -799,11 +820,22 @@ void mpak_load_directory_bb7c50(E& e, u32 s) {
     call_i(e, vfn(e, st, 0x24), st, {H, 0x10, 0});
     const u32 a = le32(H + 4);
     const u32 size = a + le32(H + 8);
-    const u32 nfiles = le16(H + 0xC);
-    const u32 ndirs = le16(H + 0xE);
+    u32 nfiles = le16(H + 0xC);
+    u32 ndirs = le16(H + 0xE);
+    // memreview: a cut or damaged archive: the exe took lengths and counts as they stand and read on behind the table
+    if (const unsigned long long whole = (unsigned long long)a + le32(H + 8); whole > kMpakTableMost) {
+        x32::glog("mpak: an archive has a table of %llu bytes, it is damaged and stays empty", whole);
+        e.local_release(m);
+        return;
+    }
     const u32 buf = call_i(e, ::game::exe::fn::memory::takeBytes, 0, {size + 4});
+    for (u32 i = 0; i < size + 4; ++i) e.w8(buf + i, 0);              // a file that ends early leaves the rest as it is
     st = e.r32(s + 0x14);
     call_i(e, vfn(e, st, 0x24), st, {buf, size + 4, 0});
+    if (!mpak_table_fits(e, buf + 4, buf + 4 + size, nfiles, ndirs)) {
+        x32::glog("mpak: the table of an archive ends before its %u files and %u folders, it is damaged and stays empty", nfiles, ndirs);
+        nfiles = ndirs = 0;
+    }
     u32 p = buf + 4;
     const u32 files = s + 0x1C;
     for (u32 f = 0; f < nfiles; ++f) {

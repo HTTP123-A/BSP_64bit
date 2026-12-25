@@ -100,21 +100,6 @@ void IconAtlas_ApplyById(IconAtlas* self, s32 arg1, GUI* gui) {
     if (entryById) exe::GUI_SetStateTextureAndUV(gui, 0, entryById->field_0, &entryById->field_4);
 }
 
-// 4FB1F0
-void NativeString_ToUpperAscii(String* self, u32 extra) {
-    auto* characters = self->characters.get();
-    if (characters && self->length != 0) {
-        u32 value = 0u;
-        do {
-            const s32 value2 = (extra & 0xFFFFFF00u) | *characters;
-            extra = s8(value2) >= 97 && s8(value2) <= 122 ? u32(s8(value2) - 32) : u32(s8(value2));
-            *characters = u8(extra);
-            ++value;
-            ++characters;
-        } while (value < u32(self->length));
-    }
-}
-
 // 4FBE90
 void TacticalLibraryScreen_SetMapsAvailable(TacticalLibraryScreen* self, s32 arg1) {
     if (u8(arg1) != 0) {
@@ -200,8 +185,6 @@ bool TacticalLibrary_OrderOfBattleContains(s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-// ---- functions whose arguments come in registers
-void enter_4FB1F0(Cpu& c) { enterPrivate(c, 0, [&] { return NativeString_ToUpperAscii(incoming<String*>(c.ecx), incoming<u32>(c.eax)); }); }
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::menu::OwnedObject_Delete), "auto_menu", "OwnedObject_Delete", GAME_MEMBER(OwnedObject_Delete)},
@@ -210,7 +193,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::TacticalLibraryScreen_CountAcademyEntries), "auto_menu", "TacticalLibraryScreen_CountAcademyEntries", GAME_MEMBER(TacticalLibraryScreen_CountAcademyEntries)},
     {EXE_ROW(fn::other::BSP_TacticalLibrary_FindEntryById), "auto_menu", "TacticalLibrary_FindEntryById", GAME_MEMBER(TacticalLibrary_FindEntryById)},
     {EXE_ROW(fn::hud::BSP_IconAtlas_ApplyById), "auto_menu", "IconAtlas_ApplyById", GAME_MEMBER(IconAtlas_ApplyById)},
-    {s32(game::exe::fn::other::BSP_NativeString_ToUpperAscii), "auto_menu", "NativeString_ToUpperAscii", enter_4FB1F0},
     {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_SetMapsAvailable), "auto_menu", "TacticalLibraryScreen_SetMapsAvailable", GAME_MEMBER(TacticalLibraryScreen_SetMapsAvailable)},
     {EXE_ROW(fn::hud::BSP_IconAtlas_ApplyByName), "auto_menu", "IconAtlas_ApplyByName", GAME_MEMBER(IconAtlas_ApplyByName)},
     {EXE_ROW(fn::other::BSP_TacticalLibraryCarousel_StepBack), "auto_menu", "TacticalLibraryCarousel_StepBack", GAME_MEMBER(TacticalLibraryCarousel_StepBack)},

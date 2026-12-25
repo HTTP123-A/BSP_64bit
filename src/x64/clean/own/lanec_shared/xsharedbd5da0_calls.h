@@ -5,7 +5,7 @@
 #include "xsharedbd5da0_types.h"
 
 namespace game::xsharedbd5da0 {
-constexpr u32 kTable_PlayerProfile = game::exe::var::rdata::rdata_CE3784;   // table of functions
+constexpr u32 kTable_PlayerProfile = game::exe::vtable::WriteArchive;   // table of functions
 constexpr u32 kTable_StdioFileStream = game::exe::var::rdata::rdata_D68340;   // table of functions
 namespace exe {
 inline s32 LuaObjectVector_PopBack(Word self) { return callVia<s32>(k3_00BD7130, game::exe::fn::script::BSP_LuaObjectVector_PopBack, self); }

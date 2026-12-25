@@ -19,7 +19,10 @@ static std::deque<u32> g_old;
 static std::vector<Obj*> g_live;                                   // every object, for recreate(); at = its place
 Obj::Obj(Kind k, Dev* d) : kind(k), dev(d) { at = (u32)g_live.size(); g_live.push_back(this); }
 volatile u32 g_generation = 1;                                    // see short.h
-Obj::~Obj() { ++g_generation; g_live[at] = g_live.back(); g_live[at]->at = at; g_live.pop_back(); if (g) { m32(g + 12) = DEAD; g_old.push_back(g); } }
+// Quiet resources wait here for their move above 4 GB (objects_frame), the one locked longest ago first. An object knows its place (waits = place + 1) and leaves the list
+// when it is released (its place becomes null). Used only under Lock, as every object.
+static std::vector<Obj*> g_wait; static size_t g_waitAt;
+Obj::~Obj() { if (waits) g_wait[waits - 1] = nullptr; ++g_generation; g_live[at] = g_live.back(); g_live[at]->at = at; g_live.pop_back(); if (g) { m32(g + 12) = DEAD; g_old.push_back(g); } }
 u32 handle(Obj* o) {
     if (!o) return 0; if (o->g) return o->g;
     if (g_old.size() > 4096) { o->g = g_old.front(); g_old.pop_front(); } else if (!(o->g = gmalloc(16))) gstop(cur(), "d3d9: no guest memory for an object");
@@ -51,7 +54,6 @@ u8* Level::hot() {
     if (!mem) { mem = gmalloc(bytes, !hi); if (!mem) gstop(cur(), "d3d9: no guest memory for a texture level of %u bytes", bytes); g_low += bytes; if (hi) { memcpy(gp(mem), hi, bytes); free(hi); hi = nullptr; g_high -= bytes; } }
     return gp<u8>(mem);
 }
-void Level::cold() { if (!mem || locked) return; hi = (u8*)malloc(bytes); if (!hi) return; memcpy(hi, gp(mem), bytes); gfree(mem); mem = 0; g_low -= bytes; g_high += bytes; }
 void Level::drop() { if (mem) { gfree(mem); mem = 0; g_low -= bytes; } if (hi) { free(hi); hi = nullptr; g_high -= bytes; } }
 // ---- live textures: managed ones nobody locked for 120 frames move above 4 GB (their bytes are in the renderer; the copy only answers a later Lock)
 static std::vector<Tex*> g_tex;
@@ -80,10 +82,44 @@ Buf::~Buf() {
 static void buf_mem(Buf* b) {
     b->lastLock = g_frame; if (b->mem) return; b->mem = gmalloc(b->bytes, !b->hi); if (!b->mem) gstop(cur(), "d3d9: no guest memory for a buffer of %u bytes", b->bytes); g_low += b->bytes; if (b->hi) { memcpy(gp(b->mem), b->hi, b->bytes); free(b->hi); b->hi = nullptr; g_high -= b->bytes; }
 }
+// ---- quiet textures and buffers go above 4 GB. Every 60th frame the ones that are due join g_wait; every frame moves kMoveBytes of the list, because all at once took 100-230 ms after a mission start
+// (24.12). Asked again at the move: a texture that was locked while it waited stays where it is, as one that is not due. When low memory is short nothing waits: the whole list goes in this frame.
+static const u32 kMoveBytes = 2u << 20, kMoveCall = 16u << 10;       // bytes a frame; what one move costs besides its bytes (malloc, the pages given back), in bytes
+static u32 quiet_frames(const Obj* o) { static const u32 age = (u32)cfg("cold_frames", 120), win = (u32)cfg("buffer_frames", 600); return o->kind == K_VB || o->kind == K_IB ? win : age; }   // 0 = never
+static bool is_quiet(const Obj* o, u32 lastLock) { const u32 n = quiet_frames(o); return n && g_frame - lastLock >= n; }
+static bool is_due(const Tex* t) {
+    if (t->pool != D3DPOOL_MANAGED || t->usage & D3DUSAGE_DYNAMIC || !is_quiet(t, t->lastLock)) return false;
+    for (auto& l : t->lv) if (l.mem && !l.locked) return true; return false;
+}
+static bool is_due(const Buf* b) { return b->mem && b->open.empty() && is_quiet(b, b->lastLock); }
+// A large piece (a level, a buffer) is copied over several frames; mem and hi change places when the copy is whole. Lock and release leave the half copy alone: move_quiet drops it.
+static u8* g_copy; static u32 g_copied;
+static void drop_copy() { free(g_copy); g_copy = nullptr; g_copied = 0; }
+static bool move_piece(u32& mem, u8*& hi, u32 bytes, u64 budget, u64& spent) {   // false = goes on in the next frame
+    if (spent >= budget) return false;
+    if (!g_copy && !(g_copy = (u8*)malloc(bytes))) return true;           // no memory: the piece stays
+    const u32 n = (u32)std::min<u64>(bytes - g_copied, budget - spent); memcpy(g_copy + g_copied, gp<u8>(mem) + g_copied, n); g_copied += n; spent += n; if (g_copied < bytes) return false;
+    hi = g_copy; g_copy = nullptr; g_copied = 0; gfree(mem); mem = 0; g_low -= bytes; g_high += bytes; spent += kMoveCall; return true;
+}
+static void find_quiet() {
+    const size_t from = g_wait.size(); const auto age = [](const Obj* o) { return g_frame - (o->kind == K_VB || o->kind == K_IB ? ((const Buf*)o)->lastLock : ((const Tex*)o)->lastLock); };
+    for (Tex* t : g_tex) if (!t->waits && is_due(t)) g_wait.push_back(t);
+    for (Buf* b : g_buf) if (!b->waits && is_due(b)) g_wait.push_back(b);
+    std::stable_sort(g_wait.begin() + from, g_wait.end(), [&](const Obj* a, const Obj* b) { return age(a) > age(b); });
+    for (size_t i = from; i < g_wait.size(); ++i) g_wait[i]->waits = (u32)i + 1;
+}
+static void move_quiet(u64 budget) {
+    for (u64 spent = 0; g_waitAt < g_wait.size(); ++g_waitAt) {
+        Obj* o = g_wait[g_waitAt]; if (!o) { drop_copy(); continue; }
+        if (o->kind == K_VB || o->kind == K_IB) { auto* b = (Buf*)o; if (is_due(b) && !move_piece(b->mem, b->hi, b->bytes, budget, spent)) return; }
+        else if (auto* t = (Tex*)o; is_due(t)) for (auto& l : t->lv) if (l.mem && !l.locked && !move_piece(l.mem, l.hi, l.bytes, budget, spent)) return;
+        drop_copy(); o->waits = 0;                                        // still a copy here: the object was locked in between
+    }
+    g_wait.clear(); g_waitAt = 0;
+}
 void objects_frame() {
-    ++g_frame; static const u32 age = (u32)cfg("cold_frames", 120), win = (u32)cfg("buffer_frames", 600); if (g_frame % 60) return; expire();
-    if (age) for (Tex* t : g_tex) if (t->pool == D3DPOOL_MANAGED && !(t->usage & D3DUSAGE_DYNAMIC) && g_frame - t->lastLock >= age) for (auto& l : t->lv) l.cold();
-    if (win) for (Buf* b : g_buf) if (b->mem && b->open.empty() && g_frame - b->lastLock >= win) { b->hi = (u8*)malloc(b->bytes); if (!b->hi) continue; memcpy(b->hi, gp(b->mem), b->bytes); gfree(b->mem); b->mem = 0; g_low -= b->bytes; g_high += b->bytes; }
+    ++g_frame; if (g_frame % 60 == 0) { expire(); find_quiet(); }
+    if (!g_wait.empty()) move_quiet(gpages_short() ? ~0ull : kMoveBytes);
 }
 // After a driver reset the new renderer knows nothing: everything that lives is made again under its old number, with the bytes of our copies. What only the graphics card had (render targets) is empty, the game fills it.
 void recreate() {
@@ -99,7 +135,7 @@ void recreate() {
             ring::put(r4::OP_CREATE_TEX, {s->id, rt ? (u32)r4::RT_SURF_RT : ds ? (u32)r4::RT_SURF_DS : (u32)r4::RT_SURF_PLAIN, d.Width, d.Height, 1, 1, d.Usage, (u32)d.Format, (u32)d.Pool, (u32)d.MultiSampleType}); if (rt || ds) continue;
             u32 b, k; format_size(d.Format, b, k); Level* l = s->lv; if (const u8* p = l->hi ? l->hi : l->mem ? gp<u8>(l->mem) : nullptr) ring::upload_tex(s->id, 0, 0, 0, 0, 0, l->w, l->h, k, b, p, l->pitch);
         } else if (o->kind == K_VB || o->kind == K_IB) {
-            auto* b = (Buf*)o; ring::put(r4::OP_CREATE_BUF, {b->id, b->kind == K_IB ? 1u : 0u, b->bytes, b->usage, b->kind == K_IB ? (u32)b->fmt : 0u, 0}); if (const u8* p = b->hi ? b->hi : b->mem ? gp<u8>(b->mem) : nullptr) { ring::upload_buf(b->id, 0, p, b->bytes); sum += b->bytes; }
+            auto* b = (Buf*)o; ring::put(r4::OP_CREATE_BUF, {b->id, b->kind == K_IB ? 1u : 0u, b->bytes, b->usage, b->kind == K_IB ? (u32)b->fmt : 0u, 0}); if (const u8* p = b->hi ? b->hi : b->mem ? gp<u8>(b->mem) : nullptr) { ring::upload_buf(b->id, 0, p, b->bytes); sum += b->bytes; b->sent = true; }
         } else if (o->kind == K_DECL) {
             auto* x = (Decl*)o; const u32 e = (u32)x->el.size() - 1; if (auto* r = ring::rec<r4::DeclRec>(r4::OP_CREATE_DECL, e * 8)) { *r = {x->id, e}; memcpy(r + 1, x->el.data(), e * 8); }
         } else if (o->kind == K_VS || o->kind == K_PS) {
@@ -125,10 +161,13 @@ void unlock_level(Obj* o, u32 face, u32 level, Level* l) {         // texture le
 static HRESULT buf_lock(Buf* b, u32 off, u32 n, u32* out, DWORD fl) {
     if (!out) return D3DERR_INVALIDCALL; buf_mem(b); if (off > b->bytes) off = b->bytes; *out = b->mem + off;
     const u32 me = GetCurrentThreadId(); Buf::Open* o = nullptr; for (auto& x : b->open) if (x.tid == me) o = &x; if (!o) { b->open.push_back({me, 0, {}}); o = &b->open.back(); o->r.swap(b->spareRanges); } ++o->depth;
+    // A new managed buffer of Direct3D 9 is dirty as a whole: it goes to the card at its first use, whatever the flags of the lock said. The game counts on it: after
+    // the loss of the device (Apply on the Video page) it writes its saved buffers back through a lock with D3DLOCK_READONLY (LogicalVertexBuffer_RestoreAfterDeviceReset).
+    if (!b->sent && b->bytes && !(b->usage & D3DUSAGE_DYNAMIC)) { o->r.assign(1, {0, b->bytes}); return D3D_OK; }
     if (!(fl & D3DLOCK_READONLY) && off < b->bytes) o->r.push_back({off, n && n <= b->bytes - off ? n : b->bytes - off}); return D3D_OK;
 }
 static HRESULT buf_unlock(Buf* b) {
-    const u32 me = GetCurrentThreadId(); for (size_t i = 0; i < b->open.size(); ++i) { auto& o = b->open[i]; if (o.tid != me) continue; if (--o.depth) return D3D_OK; if (ring::on) for (auto& r : o.r) ring::upload_buf(b->id, r.first, gp<u8>(b->mem) + r.first, r.second); o.r.clear(); o.r.swap(b->spareRanges); b->open.erase(b->open.begin() + i); return D3D_OK; }
+    const u32 me = GetCurrentThreadId(); for (size_t i = 0; i < b->open.size(); ++i) { auto& o = b->open[i]; if (o.tid != me) continue; if (--o.depth) return D3D_OK; if (ring::on) for (auto& r : o.r) { ring::upload_buf(b->id, r.first, gp<u8>(b->mem) + r.first, r.second); b->sent = true; } o.r.clear(); o.r.swap(b->spareRanges); b->open.erase(b->open.begin() + i); return D3D_OK; }
     return D3D_OK;
 }
 // ---- methods every object has

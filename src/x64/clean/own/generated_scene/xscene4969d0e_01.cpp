@@ -4,6 +4,7 @@
 #include "xscene4969d0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
+#include "own/script/dead_unit.h"
 
 namespace game::xscene4969d0e {
 namespace {
@@ -464,14 +465,32 @@ void TrafficRecord_ApplyProperties(TrafficRecord* self, s32 extra, s32 arg1) {
         allocate2 = nullptr;
     }
     else {
-        allocate2->field_0 = value2 + 4;
-        exe::ScenePropertyBag_IteratorBegin(allocate2);
+        allocate2->field_4.address = 0;
+        if (value2 != 0) {                                                // memreview: no "templates" { }: the exe went through a list at address 4
+            allocate2->field_0 = value2 + 4;
+            exe::ScenePropertyBag_IteratorBegin(allocate2);
+        }
     }
     auto* object = &self->field_34;
     String string{};
+    enum class Kind { none, vehicle, soldier } all = Kind::none;           // memreview: PathRuntime_Construct (4A4B70) asks only the first name what the whole list holds
     while (allocate2->field_4) {
         const s32 iteratorKeyCString = exe::ScenePropertyBag_IteratorKeyCString(allocate2);
-        if (!exe::EnumSymbol_Contains(exe::EnumTable_ReadWord(g_E1867C, object, kText_LandVehicleclasses), object, iteratorKeyCString)) {
+        const bool vehicle = exe::EnumSymbol_Contains(exe::EnumTable_ReadWord(g_E1867C, object, kText_LandVehicleclasses), object, iteratorKeyCString);
+        const bool soldier = !vehicle && exe::EnumSymbol_Contains(exe::EnumTable_ReadWord(g_E1867C, object, kText_SoldierTypes), object, iteratorKeyCString);
+        const Kind kind = vehicle ? Kind::vehicle : soldier ? Kind::soldier : Kind::none;
+        if (kind == Kind::none || (all != Kind::none && kind != all)) {
+            x32::glog("traffic: \"%s\" is left out of its templates, %s", as<char>(pointer<void>(iteratorKeyCString)), kind == Kind::none ? "it is no land vehicle and no soldier" : "they cannot mix soldiers and vehicles");
+            exe::ScenePropertyBag_IteratorNext(allocate2);
+            continue;
+        }
+        const s32 vehicleNumber = vehicle ? exe::EnumSymbol_ReadWord(exe::EnumTable_ReadWord(g_E1867C, object, kText_LandVehicleclasses), object, iteratorKeyCString) : 0;
+        if (vehicle && ::script::gone(pointer<void>(exe::VehicleClass_GetOrCreate(vehicleNumber, 1, object)), "traffic", "the Type of a class in its templates is none")) {
+            exe::ScenePropertyBag_IteratorNext(allocate2);
+            continue;
+        }
+        all = kind;
+        if (!vehicle) {
             const s32 iteratorKeyCString2 = exe::ScenePropertyBag_IteratorKeyCString(allocate2);
             local = floatOf(exe::EnumSymbol_ReadWord(exe::EnumTable_ReadWord(g_E1867C, object, kText_SoldierTypes), object, iteratorKeyCString2));
             const s32 iteratorKeyCString3 = exe::ScenePropertyBag_IteratorKeyCString(allocate2);
@@ -480,10 +499,7 @@ void TrafficRecord_ApplyProperties(TrafficRecord* self, s32 extra, s32 arg1) {
             string.destroy();
         }
         else {
-            const s32 iteratorKeyCString4 = exe::ScenePropertyBag_IteratorKeyCString(allocate2);
-            const s32 word2 = exe::EnumSymbol_ReadWord(exe::EnumTable_ReadWord(g_E1867C, object, kText_LandVehicleclasses), object, iteratorKeyCString4);
-            local = floatOf(word2);
-            exe::VehicleClass_GetOrCreate(word2, 1, object);
+            local = floatOf(vehicleNumber);
         }
         auto* child_8 = allocate2->field_4->field_8.get();
         const float x8 = child_8->field_4 != 0 ? child_8->field_C : float(s32(bitsOf(child_8->field_C)));
@@ -498,8 +514,11 @@ void TrafficRecord_ApplyProperties(TrafficRecord* self, s32 extra, s32 arg1) {
         allocate3 = nullptr;
     }
     else {
-        allocate3->field_0 = value3 + 4;
-        exe::ScenePropertyBag_IteratorBegin(allocate3);
+        allocate3->field_4.address = 0;
+        if (value3 != 0) {                                                // memreview: the same for "anims" { }
+            allocate3->field_0 = value3 + 4;
+            exe::ScenePropertyBag_IteratorBegin(allocate3);
+        }
     }
     auto* weatherFloatMap = &self->field_40;
     while (allocate3->field_4) {

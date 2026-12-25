@@ -1,6 +1,7 @@
 // xscript89faf0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript89faf0e_calls.h"
+#include "own/script/dead_unit.h"
 #include "../auto/plain_support.h"
 
 namespace game::xscript89faf0e {
@@ -35,10 +36,12 @@ EntityPose* LuaBinding_SquadronSetBaseUnsupported(LuaBinding* self) {
     LuaObject& luaObject3 = luaObject3_.part;
     auto* fromLuaTable2 = exe::ObjectHandle_FromLuaTable(exe::LuaObject_ArgumentAt(&luaObject, &luaObject3, 1));
     exe::LuaObject_Destruct(&luaObject3, fromLuaTable2);
-    const bool result = callVirtual<bool>(fromLuaTable2, 23, {69});
-    auto* airOpsBlock = &fromLuaTable2->field_72C;
-    if (!result) airOpsBlock = &fromLuaTable2->field_1188;
-    exe::AirOpsBlock_PushBackB8List(airOpsBlock, fromLuaTable);
+    if (!::script::gone(fromLuaTable, "SquadronSetBaseUnsupported") && !::script::gone(fromLuaTable2, "SquadronSetBaseUnsupported", "the base is gone")) {
+        const bool result = callVirtual<bool>(fromLuaTable2, 23, {69});
+        auto* airOpsBlock = &fromLuaTable2->field_72C;
+        if (!result) airOpsBlock = &fromLuaTable2->field_1188;
+        exe::AirOpsBlock_PushBackB8List(airOpsBlock, fromLuaTable);
+    }
     auto* resultCount = exe::LuaObject_ResultCount(&luaObject);
     exe::LuaObject_Destruct(&luaObject, resultCount);
     exe::LuaStateOwner_Close(&luaStateOwner);
@@ -78,6 +81,12 @@ EntityPose* LuaBinding_EntityTurnToEntity(LuaBinding* self) {
     LuaObject& luaObject2 = luaObject2_.part;
     auto* fromLuaTable2 = exe::ObjectHandle_FromLuaTable(exe::LuaObject_ArgumentAt(&matrix.field_40, &luaObject2, 0));
     s32 destruct = exe::LuaObject_Destruct(&luaObject2, fromLuaTable2);
+    if (::script::gone(fromLuaTable2, "EntityTurnToEntity") || ::script::gone(fromLuaTable, "EntityTurnToEntity", "the unit to look at is gone")) {
+        auto* resultCount = exe::LuaObject_ResultCount(&matrix.field_40);
+        exe::LuaObject_Destruct(&matrix.field_40, resultCount);
+        exe::LuaStateOwner_Close(&luaStateOwner);
+        return resultCount;
+    }
     if (fromLuaTable2->worldValid == 0) destruct = exe::EntityPose_RefreshWorld(fromLuaTable2, destruct);
     const s32 worldValid = fromLuaTable->worldValid;
     vector3.field_0 = fromLuaTable2->field_FC;

@@ -12,7 +12,7 @@ Run after layer 23 newmis (build_release.py STEPS), or alone on a built stage: B
 Checks: C1 no land-only class on any carrier hangar / launch slot of any scene (overlay + game); C2 every edited scene = input + exactly the type lines
 of this table; C3 every replacement is a known enum, carrier-capable, and has the Equipment index (Arm) of its slot; C4 files.tsv / before\\;
 C5 the repository's airgroup_data.inc carrier flag = carrier_capable for every plane (the in-game presets / slot UI offer no land type on a carrier);
-C6 no mission Lua PlaneStock table puts a land-only class on a carrier class. Plants: put_back, bad_repl, extra_edit, not_listed, inc_disagree, lua_stock.
+C6 no mission Lua PlaneStock table puts a land-only class on a carrier class. Kamikaze types (24.12) count by their base airframe\n(airgroup_data.py KAMIKAZE_BASE): KamikazeOscar (Ki-43) is land, KamikazeZero / Val / Judy are carrier. Plants: kamikaze_back, put_back, bad_repl, extra_edit, not_listed, inc_disagree, lua_stock.
 """
 import os, re, shutil, sys
 
@@ -48,6 +48,11 @@ REPLACE = {
     'Kikka': [(None, 'A7M_Reppu', 'Kikka: land special attack jet (folding wings for cave dispersal, no hook). A7M Reppu: IJN carrier fighter-bomber of '
                                   '1944-45; Equipment 1 = bomb, as the Kikka slot (Arm 1)')],
 }
+# 24.12 (linux_finish, owner): the kamikaze stocks of the IJN carriers in JM16 Invasion of Hawaii (4 scenes) and USN16 Endgame at Kure held the IJA Ki-43
+# KamikazeOscar beside the naval KamikazeZero / Val / Judy. The Navy's special attack units flew A6Ms off decks; the Army's Ki-43s only from land fields.
+# Same count, same squad size, same table strength (HP 180 both): the waves keep their number and timing.
+REPLACE['KamikazeOscar'] = [(None, 'KamikazeZero', 'KamikazeOscar = IJA Ki-43 Oscar: land fighter, no hook (Army special attack units flew from land fields). '
+                                                   'KamikazeZero: the IJN A6M special attack aircraft that did fly from carriers; same HP 180, same count')]
 REPLACE['Raiden'].append((None, 'A7M_Reppu', 'J2M Raiden: land interceptor (no hook). A7M Reppu: IJN carrier fighter of 1944-45, same table speed '
                                              '(88.9), HP 250 vs 300'))
 
@@ -85,8 +90,10 @@ def vclasses():
 
 
 def land_set():
-    """plane class numbers that may not be on a carrier: airgroup_data's carrier_capable"""
-    return {n for n, c in vclasses().items() if c.get('Type') in AG.ROLE and not AG.carrier_capable(n, c)}
+    """plane class numbers that may not be on a carrier: airgroup_data's carrier_capable; kamikaze types by their base airframe (24.12)"""
+    vc = vclasses()
+    return ({n for n, c in vc.items() if c.get('Type') in AG.ROLE and not AG.carrier_capable(n, c)} |
+            {n for n, c in vc.items() if c.get('Type') == 'Kamikaze' and not AG.kamikaze_carrier_capable(n, vc)})
 
 
 ENT = re.compile(r'^entity "([^"]*)" \((\w+)\) \{(.*?)^\}', re.S | re.M)
@@ -246,7 +253,11 @@ def _unlisted(o): o['files.tsv'] = [l.replace('+' + LAYER, '').replace('\t' + LA
 def _inc(o): o['inc'] = o['inc'].replace('AIRGROUP_PLANE(329, kFighter, "J6K Jinpu", 0, false)', 'AIRGROUP_PLANE(329, kFighter, "J6K Jinpu", 0, true)')
 def _lua(o):
     o['lua']['plant.lua'] = '\t\t{\n\t\t\t["Type"] = 271,\n\t\t\t["PlaneStock 1"] = {\n\t\t\t\t["Type"] = 183, ["Count"] = 30,\n\t\t\t},\n\t\t},\n'
-PLANTS = {'put_back': _put_back, 'bad_repl': _bad_repl, 'extra_edit': _extra, 'not_listed': _unlisted, 'inc_disagree': _inc, 'lua_stock': _lua}
+def _kamikaze_back(o):   # 24.12: a KamikazeOscar put back on a carrier must be caught (C1 sees kamikaze types by their base airframe)
+    r = next((x for x in o['table'] if x[3] == 'KamikazeOscar'), None)
+    if r: o['scenes'][r[0].lower()] = o['input'][r[0].lower()]
+    else: o['table'].append(['plant.scn', 'none', 'none', 'KamikazeOscar', 'KamikazeZero', '0', '', 'no kamikaze row in the table'])
+PLANTS = {'kamikaze_back': _kamikaze_back, 'put_back': _put_back, 'bad_repl': _bad_repl, 'extra_edit': _extra, 'not_listed': _unlisted, 'inc_disagree': _inc, 'lua_stock': _lua}
 
 
 def run_checks(plant):

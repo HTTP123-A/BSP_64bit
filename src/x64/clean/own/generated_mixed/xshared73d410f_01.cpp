@@ -206,15 +206,13 @@ void Application_Initialize(Application* self, s32 arg1, String* string) {
     g_F8BBCC->field_21C = global_F889B0;
     string3.construct(pointer<char>(kText_Battlestations_Pacific));
     Application* application = pointer<Application>(at<s32>(&string3, 28));
-    string2.characters.address = g_E1AE7C;
-    string2.length = addressOf(application);
     const bool yes2 = g_F889E0 != 0;
-    callInterface(g_109CF04.get(), 1, {&string3, g_F8899E, yes2, g_E1AE88, g_E1AE8C, g_F88994, g_F88998, g_F889D8});
+    callInterface(g_109CF04.get(), 1, {&string3, g_F8899E, yes2, g_E1AE88, g_E1AE8C, g_F88994, g_F88998, g_F889D8, application, g_E1AE7C});
     string3.destroy();
     auto* allocate13 = as<FileBlock>(allocate(1008u));
     string3.length = addressOf(allocate13);
     if (allocate13) {
-        exe::XLiveSystem_Initialize(allocate13, 0, 0);
+        exe::XLiveSystem_Initialize(allocate13, kFunction_XLiveApplication_SetContextSix, kFunction_XLiveApplication_SetContextFour);
     }
     g_F8ABE8->field_18 = kFunction_XLiveApplication_ApplyProfileName;
     const s32 value9 = (g_F8899D != 0 ? 2048 : 0) + 2048;

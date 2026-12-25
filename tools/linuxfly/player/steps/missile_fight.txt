@@ -1,0 +1,4 @@
+# the ships of missiles_tail.lua come 20 s after the mission began and fire at each other for a minute
+w 100
+mark missiles were fired
+meter

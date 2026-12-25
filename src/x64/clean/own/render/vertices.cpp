@@ -1,6 +1,7 @@
 // vertices.cpp - reading one point of a vertex stream, whatever way its numbers are packed.
 #include "render_calls.h"
 #include <array>
+#include "own/shared/mesh_streams.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::render {
@@ -22,8 +23,9 @@ const u8* numbersAt(const Stream& s, const Place& place, u32 point) { return rei
 const Range& rangeOf(const Stream& s, s32 i) { return *reinterpret_cast<const Range*>(static_cast<uintptr_t>(s.ranges.address + static_cast<u32>(i) * 32u)); }
 // DIFFS1219: 476ACF..476ADC (readNormal 70FFE9, readPicturePlace 710215): `fmul; fadd; fstp dword` on the x87: the product is rounded to its precision (24 bits on the game's
 // thread, 53 on the workers) and only the sum to a float
-float inRange(float size, float part, float start) {
-    if ((game::cpu().cw & 0x300) == 0) return size * part + start;
+bool roundsProducts() { return (game::cpu().cw & 0x300) == 0; }
+float inRange(float size, float part, float start, bool rounds = roundsProducts()) {
+    if (rounds) return size * part + start;
     return static_cast<float>(static_cast<double>(size) * part + start);
 }
 // half floats: the exe asks D3DX (D3DXFloat16To32Array through its import thunk A4C2AE, stdcall out, in, count; ecx = the numbers' address)
@@ -54,13 +56,13 @@ Vec3 unpackPosition(const Stream& s, u32 point) {
         default: return {0, 0, 0};
     }
 }
-Vec3* readPosition(Stream* self, Vec3* out, u32 point) {
-    if (!self->ranges) { *out = numberAt<Vec3>(numbersAt(*self, self->position, point), 0); return out; }
-    const Range& range = rangeOf(*self, self->position.range);
-    const Vec3 part = unpackPosition(*self, point);
-    *out = {inRange(range.size.x, part.x, range.start.x), inRange(range.size.y, part.y, range.start.y), inRange(range.size.z, part.z, range.start.z)};
-    return out;
+Vec3 positionAt(const Stream& s, u32 point, bool rounds) {
+    if (!s.ranges) return numberAt<Vec3>(numbersAt(s, s.position, point), 0);
+    const Range& range = rangeOf(s, s.position.range);
+    const Vec3 part = unpackPosition(s, point);
+    return {inRange(range.size.x, part.x, range.start.x, rounds), inRange(range.size.y, part.y, range.start.y, rounds), inRange(range.size.z, part.z, range.start.z, rounds)};
 }
+Vec3* readPosition(Stream* self, Vec3* out, u32 point) { *out = positionAt(*self, point, roundsProducts()); return out; }
 // readNormal / readPicturePlace (70FDB0 / 7100A0) know fewer packings than readPosition, each its own: a packing they do not know leaves the numbers
 // unset in the exe (stack left-overs, here 0) and reads nothing. readNormal reads the three-in-one word at 4 x the byte place (exe 70FEA7: [bytes + place * 4]).
 Vec3 unpackNormal(const Stream& s, u32 point) {
@@ -131,3 +133,7 @@ extern "C" const x32::Fn k3a_007100A0 = GAME_MEMBER(readPicturePlace); extern "C
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::render
+void game::mesh_streams::positionsOf(const void* stream, u32 first, std::span<Vec3> to) {
+    const bool rounds = render::roundsProducts();
+    for (Vec3& position : to) position = render::positionAt(*static_cast<const render::Stream*>(stream), first++, rounds);
+}

@@ -6,11 +6,6 @@
 
 namespace game::xships651350 {
 namespace {
-// 651350
-s32 HudSubmarineScreen_CollectChildren(HudSubmarineScreen* self, s32 arg1) {
-    return exe::function_4D6790(arg1, &self->field_8);
-}
-
 // 656420
 SessionMessage130* SessionMessage130_ScalarDelete(SessionMessage130* self, u32 arg1) {
     self->field_0 = kTable_SessionMessageRoot;
@@ -225,7 +220,6 @@ void HudCursorScreen_Exit() {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::ships::HudSubmarineScreen_CollectChildren), "lanec_ships", "HudSubmarineScreen_CollectChildren", GAME_MEMBER(HudSubmarineScreen_CollectChildren)},
     {EXE_ROW(fn::ships::SessionMessage130_ScalarDelete), "lanec_ships", "SessionMessage130_ScalarDelete", GAME_MEMBER(SessionMessage130_ScalarDelete)},
     {EXE_ROW(fn::ships::SessionMessage168_Write), "lanec_ships", "SessionMessage168_Write", GAME_MEMBER(SessionMessage168_Write)},
     {EXE_ROW(fn::ships::SessionMessage168_Read), "lanec_ships", "SessionMessage168_Read", GAME_MEMBER(SessionMessage168_Read)},

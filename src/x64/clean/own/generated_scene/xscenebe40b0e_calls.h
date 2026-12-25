@@ -14,6 +14,6 @@ namespace exe {
 inline s32 FileStorePendingIterator_Advance(Word self) { return callVia<s32>(k3_00BE4E40, game::exe::fn::files::BSP_FileStorePendingIterator_Advance, self); }
 inline Object_17* FileStore_FindNativeName(Word self, Word a1, Word a2) { return callVia<Object_17*>(k3_00BE5A50, game::exe::fn::files::BSP_FileStore_FindNativeName, self, {a1, a2}); }
 inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
-inline s32 NativeString_AppendByte(Word self, Word a1) { return callVia<s32>(k3_0054AA70, game::exe::fn::other::BSP_NativeString_AppendByte, self, {a1}); }
+inline s32 NativeString_AppendByte(Word self, Word a1) { return callVia<s32>(k3_0054AA70, game::exe::fn::text::appendCharacter, self, {a1}); }
 }
 }

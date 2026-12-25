@@ -132,16 +132,6 @@ NamedValue* NamedValue_ConstructFromString(NamedValue* self, String* string, Str
     return self;
 }
 
-// 5FE430
-// to polish: 2 places without a name
-String* NativeStringRecord_CopyConstruct(String* self, String* string) {
-    self->length = 0;
-    self->characters.address = 0;
-    self->assign(*string);
-    exe::HintDefinition_CopyConstruct(advance(self, 8), advance(string, 8));
-    return self;
-}
-
 // 5FE8B0
 void function_5FE8B0(RenderAliasList* self, String* key) {
     String string{};
@@ -555,7 +545,7 @@ at5FFB6D:
     edi = memory<u32>(eax + 4);
     ecx = entry - 0x13C;
     part<u8>(word4, 0) = u8(0);
-    enter(c, entry - 0x278, game::exe::fn::other::BSP_LocalisedEntryVector_Destruct, game::exe::fn::menu::fn_5FFB20 + 0x9F);  // LocalisedEntryVector_Destruct
+    enter(c, entry - 0x278, game::exe::fn::text::destroyNamedHint, game::exe::fn::menu::fn_5FFB20 + 0x9F);  // LocalisedEntryVector_Destruct
     ecx = entry - 0x264;
     word4 = 0xFFFFFFFFu;
     enter(c, entry - 0x278, game::exe::fn::app::BSP_HintDefinition_Destruct_004c8f00, game::exe::fn::menu::fn_5FFB20 + 0xB3);  // HintDefinition_Destruct_004c8f00
@@ -578,9 +568,8 @@ at5FFBE6:
 x32::Rep rows[] = {
     {EXE_ROW(fn::menu::HudPauseScreen_HandleGuiEvent), "auto_menu", "HudPauseScreen_HandleGuiEvent", GAME_MEMBER(HudPauseScreen_HandleGuiEvent)},
     {EXE_ROW(fn::other::BSP_IdNamePair_Construct), "auto_menu", "IdNamePair_Construct", GAME_MEMBER(IdNamePair_Construct)},
-    {EXE_ROW(fn::app::BSP_HintDefinition_CopyConstruct_005fe010), "auto_menu", "HintDefinition_CopyConstruct", GAME_MEMBER(HintDefinition_CopyConstruct)},
+    {EXE_ROW(fn::hints::copyDefinition), "auto_menu", "HintDefinition_CopyConstruct", GAME_MEMBER(HintDefinition_CopyConstruct)},
     {EXE_ROW(fn::other::BSP_NamedValue_ConstructFromString_005fe370), "auto_menu", "NamedValue_ConstructFromString", GAME_MEMBER(NamedValue_ConstructFromString)},
-    {EXE_ROW(fn::menu::NativeStringRecord_CopyConstruct), "auto_menu", "NativeStringRecord_CopyConstruct", GAME_MEMBER(NativeStringRecord_CopyConstruct)},
     {EXE_ROW(fn::menu::fn_5FE8B0), "auto_menu", "function_5FE8B0", GAME_MEMBER(function_5FE8B0)},
     {EXE_ROW(fn::menu::fn_5FEE90), "auto_menu", "function_5FEE90", GAME_MEMBER(function_5FEE90)},
     {EXE_ROW(fn::menu::fn_5FF3B0), "auto_menu", "function_5FF3B0", GAME_MEMBER(function_5FF3B0)},

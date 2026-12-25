@@ -54,7 +54,10 @@ inline InputModifiers& inputModifiersBefore() { return global<InputModifiers>(::
 inline float usualViewAngle() { return global<float>(::game::exe::var::settings::debugCameraValue); }
 inline void saveInputModifiers() { cdecl_<void, ::game::exe::fn::optionsScreen::saveInputModifiers>(); }
 struct InputContext { union { FIELD(0x24, float, weight); FIELD(0x28, uint8_t, isOn); uint8_t size[0x30]; }; };      // ? weight
-inline const InputContext& inputContext(int32_t i) { return field<Ref<InputContext>>(cdecl_<void*, ::game::exe::fn::input::get>(), 4).get()[i]; }
+inline const InputContext* inputContext(int32_t i) {                                                     // null: there is no such one
+    void* const manager = cdecl_<void*, ::game::exe::fn::input::get>();
+    return i >= 0 && i < field<int32_t>(manager, 8) ? &field<Ref<InputContext>>(manager, 4).get()[i] : nullptr;
+}
 inline void pressInput(int32_t input, float value, const String& name, float seconds) { thiscall<void, ::game::exe::fn::hackInput::queuePress>(owners::game<Ref<Game>>().get(), input, value, &name, seconds); }
 inline void inputsOf(int32_t action, game::Vector<String>* keys, game::Vector<String>* pads) { thiscall<void, ::game::exe::fn::inputSettings::collectActionBindingTexts>(cdecl_<void*, ::game::exe::fn::mission::inputSettings>(), action, keys, pads); }      // ? which is which
 inline void activeDialogs(game::Vector<String>* names) { thiscall<void, ::game::exe::fn::dialogRegistry::collectActiveIds>(owners::game<Ref<Game>>().get()->dialogs.get(), names); }

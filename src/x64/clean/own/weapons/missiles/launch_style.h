@@ -6,10 +6,10 @@
 //   inclined:  a fixed canister / box / below-deck inclined cell: along the tube, at its elevation, on the tube's own bearing:
 //              bow = the tubes point ahead (Kirov, Slava), beam = athwartship pairs, the side the target is on (Burke Mk 141,
 //              SmartTubesBurkeMk141 dx = +-0.83). flight_sim.cpp: a Burke Harpoon turned to a target ahead crossed the aft superstructure;
-//   raised:    a trainable arm (or a launcher not in the table): the arm's own elevation, but never below kArmMinPitchDeg.
+//   raised:    a launcher not in the table: its own elevation, but never below kArmMinPitchDeg.
 // No ship missile leaves below kLowestLaunchDeg. Air-launched missiles do not come here (their racks drop them, racks/launch.cpp).
-// The launcher device of a shot is not known here (GunClass has no class number we read), so 973 Standard is "vertical" also on the
-// Mk 13 single arm (device 695, OHP): it leaves straight up there as well, never flat.
+// A trainable arm (Mk 13, Perry) does not come here: rail_arm_nodes.h knows it by its device's name and its missiles, the SM-1 and the Harpoon,
+// leave along the rail (gun_fire.h shipMissileDirection asks it first). The rows below are for the same missiles in cells and boxes.
 // No game headers here so the offline test runs the exact same code.
 #pragma once
 #include <cmath>
@@ -28,7 +28,7 @@ constexpr float kArmMinPitchDeg = 30.0f;                                   // a 
 inline constexpr Row kShipLaunchers[] = {
     {970, Style::Inclined, 35.0f, Train::Beam},                            // Harpoon: Mk 141 canisters athwartship (Burke aft, Iowa 1984)
     {972, Style::Vertical, 90.0f, Train::Aim},                             // Tomahawk: Mk 41 VLS (Burke fore)
-    {973, Style::Vertical, 90.0f, Train::Aim},                             // Standard: Mk 41 VLS (Burke aft); also the Mk 13 arm, see above
+    {973, Style::Vertical, 90.0f, Train::Aim},                             // Standard: Mk 41 VLS (Burke aft)
     {980, Style::Inclined, 15.0f, Train::Bow},                             // P-1000: Slava's paired canisters beside the superstructure, ahead
     {981, Style::Vertical, 90.0f, Train::Aim},                             // YJ-18: Type 055 VLS
     {983, Style::Inclined, 60.0f, Train::Bow},                             // P-700: Kirov's inclined below-deck cells, ahead

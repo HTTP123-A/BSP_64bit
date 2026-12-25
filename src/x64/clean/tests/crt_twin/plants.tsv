@@ -1,0 +1,164 @@
+# NAME (address of the function first)	FILE	OLD TEXT (exactly once)	NEW TEXT
+BF838E open: another sharing	streams.cpp	kDenyNone = 64	kDenyNone = 48
+BF82CA openShared: error number	streams.cpp	errorNumber() = kTooManyFiles; return nullptr; }	errorNumber() = kNoMemory; return nullptr; }
+C0D7F4 openInto: a+ loses write	streams.cpp	(mode.open & ~kOpenWrite) | kOpenBoth	mode.open | kOpenBoth
+C0D7F4 openInto: ccs without case	streams.cpp	small_(*a) == small_(*b)) { ++a; ++b; }	*a == *b) { ++a; ++b; }
+C0DA94 takeStream: first locks	streams.cpp	if (i > 2 && i < kFixedStreams	if (i > 3 && i < kFixedStreams
+C0DA94 takeStream: keeps old flags	streams.cpp	found->flags &= kStreamLocked;	found->flags &= kStreamLocked | kFailed;
+BF8081 close: memory stream	streams.cpp	if (s->flags & kInMemory) { s->flags = 0; return kEnd; }	if (s->flags & kInMemory) { return kEnd; }
+BF800F closeUnlocked: order	streams.cpp	        result = flush(s);\n        freeBuffer(s);	        freeBuffer(s);\n        result = flush(s);
+BFB3ED read: clears always	streams.cpp	        if (room != kNoSize) std::memset(to, 0, room);\n        refuse(kInvalid);	        refuse(kInvalid);
+BFB1CC readUnlocked: failed instead of end	streams.cpp	if (got == 0) return stop(kAtEnd);	if (got == 0) return stop(kFailed);
+BFB1CC readUnlocked: whole buffers	streams.cpp	else if (left >= bufferBytes)	else if (left > bufferBytes)
+BFB49E position: line ends	streams.cpp	held += lineEnds(buffer, static_cast<u32>(held));	held += 0;
+BFB49E position: end mark	streams.cpp	if (s->flags & kControlZ) ++held;	
+BFB72B seek: any origin	streams.cpp	origin != SEEK_CUR && origin != SEEK_END)) return failed	origin != SEEK_CUR && origin != SEEK_END && origin != 3)) return failed
+BFB6A4 seekUnlocked: end flag	streams.cpp	    s->flags &= ~kAtEnd;\n    if (origin	    if (origin
+BFCC8D flush: keeps writing	streams.cpp	else if (s->flags & kBothWays) s->flags &= ~kWriting;	
+C15E03 fillBuffer: end flag	streams.cpp	s->left ? kFailed : kAtEnd	s->left ? kAtEnd : kFailed
+C17718 giveBuffer: size without memory	streams.cpp	&s->oneByteBuffer)); s->size = 2;	&s->oneByteBuffer)); s->size = 1;
+C0D27B freeBuffer: flag stays	streams.cpp	~(kSetBuffer | kOwnBuffer)	~static_cast<u32>(kOwnBuffer)
+C0D24E fileOf	streams.cpp	? s->file : 	? s->file + 1 : 
+BFE4CF lockStream	streams.cpp	lock(kLockFirstStream + static_cast<u32>(s - standardStreams()));\n    s->flags |= kStreamLocked;	lock(kLockFirstStream + static_cast<u32>(s - standardStreams()));
+BFE50B lockStreamOfSlot	streams.cpp	if (slot >= kFixedStreams) { enterSection	if (slot > kFixedStreams) { enterSection
+BFE539 unlockStream	streams.cpp	    s->flags &= ~kStreamLocked;\n    unlock(kLockFirstStream + static_cast<u32>(s - standardStreams()));	    unlock(kLockFirstStream + static_cast<u32>(s - standardStreams()));
+BFE3F8 standardStreams	streams.cpp	{ return &*state::standardStreams; }	{ return &*state::standardStreams + 1; }
+C164E4 readLow: count	low_files.cpp	    if (count > INT_MAX) return badArgument(kInvalid);\n    return whileFileLocked	    return whileFileLocked
+C15F23 readUnlocked: kept bytes	low_files.cpp	encoding == kUtf8 ? 3 : 2;\n        u8*	encoding == kUtf8 ? 2 : 2;\n        u8*
+C15F23 readUnlocked: CR at the end	low_files.cpp	if (following != kLineFeed) *to++ = kCarriageReturn; 	*to++ = kCarriageReturn; 
+C15F23 readUnlocked: half characters	low_files.cpp	if (trails(*p) + 1 == bytes) return p + bytes;	if (trails(*p) == bytes) return p + bytes;
+C16653 seekLow	low_files.cpp	[=] { return seekUnlocked(file, offset, origin); }	[=] { return seekUnlocked(file, offset, origin == 2 ? 0 : origin); }
+C165E1 seekUnlocked: end flag	low_files.cpp	setErrorOfOs(error); return kEnd; }\n    lowFile(file).flags &= ~kLowAtEnd;\n    return at;	setErrorOfOs(error); return kEnd; }\n    return at;
+C27585 seekFar: high word	low_files.cpp	static_cast<u64>(static_cast<u32>(high)) << 32 | low	static_cast<u64>(static_cast<u32>(high + 1)) << 32 | low
+C0D181 closeLow: error of Windows	low_files.cpp	whileFileLocked(file, false	whileFileLocked(file, true
+C0D0ED closeUnlocked: shared handle	low_files.cpp	if (!shared && !system	if (!system
+C1BA4E openUnlocked: secure sharing	low_files.cpp	access == kGenericRead ? kShareRead : 0	access == kGenericRead ? 0 : kShareRead
+C1BA4E openUnlocked: mark	low_files.cpp	encoding == kUtf8 ? 3 : 2;\n                for	encoding == kUtf8 ? 2 : 2;\n                for
+C1C25D openChecked: rights	low_files.cpp	constexpr u32 kRights = 384;	constexpr u32 kRights = 511;
+C1C359 openLow: not secure	low_files.cpp	return openChecked(name, flags, share, mode, file, 1);	return openChecked(name, flags, share, mode, file, 0);
+C27CB3 setHandle	low_files.cpp	    tellConsole(file, handle);\n	
+C27D30 freeHandle	low_files.cpp	    tellConsole(file, 0);\n	
+C27DB1 handleOf	low_files.cpp	return isOpen(file) ? lowFile(file).handle	return isNumber(file) ? lowFile(file).handle
+C27E22 lockFile: the count	low_files.cpp	        ++low.lockReady;\n    });\n    if (made)	        if (made) ++low.lockReady;\n    });\n    if (made)
+C27EC2 unlockFile	low_files.cpp	leaveSection(&lowFile(file).section); }	leaveSection(&lowFile(file)); }
+C27EE4 takeNumber: refused	low_files.cpp	                if (refused) continue;\n	
+C0D36C startLowFiles: pipes	low_files.cpp	!(flags[i] & kPipe) && !system	!system
+C2AFCF defaultFileMode	low_files.cpp	if (!mode) return refuse(kInvalid);	if (!mode) return kInvalid;
+C11A93 makeFirstLocks: the failed one stays	locks.cpp	{ entry.section.address = 0; return 0; }	{ return 0; }
+C11B5E makeLock: raced memory	locks.cpp	if (entry.section) { release(fresh); return 1; }	if (entry.section) { return 1; }
+C11C21 lock: message	locks.cpp	kNoLock = 17	kNoLock = 18
+BFBA68 lockExit	locks.cpp	void lockExit() { lock(kLockExit); }	void lockExit() { lock(kLockHeap); }
+BFBA71 unlockExit	locks.cpp	{ unlock(kLockExit); }	{ unlock(kLockHeap); }
+BF62BE startSectionPlain	locks.cpp	{ system(var::scene::startLock, {section}); }	{ system(var::scene::startLock, {section + 1}); }
+C0481A allocateWaiting: first wait	locks.cpp	for (u32 wait = 0;;)	for (u32 wait = kFirstWait;;)
+C0485A allocateZeroWaiting	locks.cpp	return waitFor([=] { return allocateZero(count, size, nullptr); })	return waitFor([=] { return allocateZero(size, size, nullptr); })
+C048A2 reallocateWaiting: zero bytes	locks.cpp	    if (!bytes) return library<void*>(fn::crt::reallocate, {memory, bytes});       // that frees it\n	
+C1C50F allocateZero: too big	locks.cpp	kMostBytes / count < size	kMostBytes / count <= size
+C1C62D allocateZeroPlain: errno	locks.cpp	if (!memory && error) errorNumber() = error;	
+C07B5C sizeOfBlock: header	locks.cpp	kHeader = 9;	kHeader = 8;
+C050F8 startData: seed	threads.cpp	data->random = 1;	data->random = 0;
+C051B7 threadDataIfAny: last error	threads.cpp	    system(var::import::kernel32_SetLastError, {error});\n	
+C0522E threadData: message	threads.cpp	kNoThreadData = 16	kNoThreadData = 17
+C053DC startThreads: one missing function	threads.cpp	!alloc || !get || !set || !free_	!alloc || !get || !set
+C053DC startThreads: the slot	threads.cpp	if (slot == kNone) return giveUp();	if (slot == kNone) return 0;
+BFFB9E osErrorPlace	threads.cpp	data ? &data->osError :	data ? reinterpret_cast<u32*>(&data->error) :
+BFFBB1 setErrors	threads.cpp	    *osErrorPlace() = osError;\n	
+C04FD5 encodedNull	threads.cpp	return encode(0);	return encode(1);
+BFBDFB keepEncodedPointers	threads.cpp	    setPureCallHandler(none);\n    setInc	    setInc
+BF65B1 setInvalidParameterHandler	threads.cpp	*state::invalidParameterHandler = none	*state::invalidParameterHandler = none + 1
+C05560 setNewHandler	threads.cpp	*state::newHandler = none	*state::newHandler = none + 1
+C05CFB setPureCallHandler	threads.cpp	*state::pureCallHandler = none	*state::pureCallHandler = none + 1
+C1752B setInconsistencyHandler	threads.cpp	*state::inconsistencyHandler = none	*state::inconsistencyHandler = none + 1
+C17037 setSignalActions	threads.cpp	*state::signalActions)	global<u32[3]>(var::crt::signalActions))
+C16E8B setNothing	threads.cpp	void setNothing(u32) {}	void setNothing(u32 none) { (*state::signalActions)[0] = none + 1; }
+C07AF8 setUnhandledFilter	threads.cpp	encode(fn::crt::unhandledCxxException)	encode(fn::crt::unhandledCxxException + 1)
+BF6ED1 addExitFunction: growth	startup.cpp	kMostGrowth = 2048, kLeastGrowth = 16	kMostGrowth = 2048, kLeastGrowth = 32
+BF6F8A startExitFunctions	startup.cpp	constexpr s32 kNoRoom = 24;	constexpr s32 kNoRoom = 25;
+BF6FB9 callAtExit: lock	startup.cpp	whileLocked(kLockExit, [=] { return addExitFunction(function); })	addExitFunction(function)
+BF6FF5 atExit	startup.cpp	callAtExit(function) ? 0 : -1	callAtExit(function) ? 0 : 1
+BFBC47 runStarters: last constructor	startup.cpp	at < &*state::cxxStartersEnd;	at < &*state::cxxStartersEnd - 1;
+C17F70 readArguments: argc	startup.cpp	= words - 1;	= words;
+BFD30A noteStartTime	startup.cpp	*state::startTime = now;	state::startTime->low = now.low;
+C17C88 setExceptionFilter	startup.cpp	{fn::crt::cxxExceptionFilter}	{fn::crt::cxxExceptionFilter + 1}
+BFD0DD start: build number	startup.cpp	platform == kWindowsNt ? build	platform != kWindowsNt ? build
+BFD0DD start: landing	startup.cpp	        c.esp = f.guard.savedStack;\n	
+BFD26A startFilter	startup.cpp	f.exceptionCode = resultOf<const ExceptionRecord*>(pointers->record)->code;	f.exceptionCode = pointers->record;
+BFD2BD programEntry	startup.cpp	{ library(fn::crt::startSecurityCookie); start(c); }	{ start(c); }
+C16DD0 cannotChange	exceptions.cpp	return section && !(	return section && (
+C16EBE actionForException: float error	exceptions.cpp	case kError | 145: return 132;	case kError | 145: return 133;
+C16EBE actionForException: pointers	exceptions.cpp	    data->exceptionPointers = pointersBefore;\n	
+C07C90 handleException: the outer block	exceptions.cpp	                frame.level = outer;\n	
+C07C90 handleException: cookie at the end	exceptions.cpp	    if (asked) checkCookies(table, base);\n	
+BF9A96 constructArray: step	exceptions.cpp	        a.from += a.size;\n	
+BF9AE7 destroyMade	exceptions.cpp	{a.to, a.size, f.made, a.destroy}	{a.to, a.size, f.made + 1, a.destroy}
+BF9410 lowerStack	exceptions.cpp	void lowerStackEntry(Cpu& c) { lowerStack(c, c.eax); }	void lowerStackEntry(Cpu& c) { lowerStack(c, c.eax + 4); }
+C0F700 lowerStackAligned	exceptions.cpp	(c.esp + 4 - bytes) & 15u	(c.esp + 4 - bytes) & 7u
+C273F8 setFloatControl: denormal mask	float_unit.cpp	    mask &= ~static_cast<u32>(kDenormal);  	    // 
+C2D14E floatControl: ambiguous	float_unit.cpp	(kExceptions | kRoundToZero)) != 0;	kExceptions) != 0;
+C0682E useDoublePrecision	float_unit.cpp	setFloatControl(nullptr, kPrecision53, kPrecisions)	setFloatControl(nullptr, kPrecision24, kPrecisions)
+C06893 dividesWrong	float_unit.cpp	return x - x / y * y > 1.0;	return x - x / y * y < 1.0;
+BF69E8 startFloatFormats	float_unit.cpp	fn::crt::floatTable8, fn::crt::floatTable9};	fn::crt::floatTable9, fn::crt::floatTable8};
+BF6A58 startFloatUnit: status	float_unit.cpp	    cpu().sw = 0;\n	
+C27ACC hasSse2 (as C27B1C)	float_unit.cpp	s32 hasSse2() { return 1; }	s32 hasSse2() { return 0; }
+C27B1C hasSse2 (one row for both)	float_unit.cpp	{0xC27B1C, "runtime_float_unit", "hasSse2", GAME_CDECL(hasSse2)}	{0xC27B1C, "runtime_float_unit", "hasSse2", GAME_CDECL(noteSse2ForMemory)}
+C27B7C noteSse2ForFloats	float_unit.cpp	*state::floatsHaveSse2 = hasSse2();	
+C0AC8F noteSse2ForMemory	float_unit.cpp	*state::memoryHasSse2 = hasSse2();	
+BF7E24 takeLocale: mark	locale.cpp	thread->ownLocale |= 2;	thread->ownLocale |= 1;
+C0CC02 updateMultibyte: users	locale.cpp	            if (old) dropTable(old);\n	
+C0CCA6 realCodePage	locale.cpp	 || codePage == kOfLocale;	;
+C0CA78 setCases: lead bytes	locale.cpp	for (u32 c = lead[0]; c <= lead[1]; ++c) letters[c]	for (u32 c = lead[0]; c < lead[1]; ++c) letters[c]
+C0CD20 fillTable: unknown kinds	locale.cpp	for (u32 c = 1; c < 255; ++c)	for (u32 c = 1; c < 256; ++c)
+C0CF35 useMultibyteCodePage: sixth range	locale.cpp	kKeptRanges = 5;	kKeptRanges = 6;
+C0D0CF startMultibyte	locale.cpp	useMultibyteCodePage(kAnsiCodePage); started = 1;	useMultibyteCodePage(kAnsiCodePage);
+C03F8F mapNarrow: terminator	locale.cpp	static_cast<s32>(end - from) + 1;	static_cast<s32>(end - from);
+C04331 mapNarrowOf	locale.cpp	mapNarrow(WithLocale(wanted), language	mapNarrow(WithLocale(nullptr), language
+C205D5 kindsOfNarrow: page	locale.cpp	    const u32 ansi = library(fn::crt::codePageOfLocale, {language});\n    if (ansi == ~0u) return 0;\n    char* converted = nullptr;	    const u32 ansi = library(fn::crt::codePageOfLocale, {language});\n    char* converted = nullptr;
+C2078D kindsOfNarrowOf	locale.cpp	kindsOfNarrow(WithLocale(wanted), type	kindsOfNarrow(WithLocale(nullptr), type
+C0F465 isKind	locale.cpp	& multibyteKinds & 255)	& multibyteKinds & 127)
+C0F623 isLeadByte	locale.cpp	isKind(nullptr, letter, 0, MultibyteTable::kLeadByte)	isKind(nullptr, letter, 1, MultibyteTable::kLeadByte)
+BFDF80 copyText: cut	strings.cpp	    to[room - 1] = 0;\n    return kTruncated;	    return kTruncated;
+C28559 copyCharacters: cut character	strings.cpp	return ((last - p) & 1) != 0;	return ((last - p) & 1) == 0;
+C28559 copyCharacters: last place	strings.cpp	(!*c.rest || c.count == 1)	(!*c.rest)
+C0F6BF copyCharactersPlain	strings.cpp	return copyCharacters(to, room, from, count, nullptr); }	return copyCharacters(to, room, from, count + 1, nullptr); }
+BFAD7B compareNoCase: length first	strings.cpp	if (--count == 0 || !x || x != y) return x - y;	if (!x || x != y || --count == 0) return y - x;
+C2B0FA collateBytes: errno	strings.cpp	    if (order == kNotComparable) errorNumber() = kInvalid;\n	
+C1C377 collateNoCase: locale	strings.cpp	return collateBytes(a, b, count, wanted);	return collateBytes(a, b, count, nullptr);
+C1C463 collateNoCasePlain	strings.cpp	return collateNoCase(a, b, count, nullptr); }	return collateNoCase(b, a, count, nullptr); }
+C03DE0 lengthOf	strings.cpp	static_cast<u32>(std::strlen(text))	static_cast<u32>(std::strlen(text) | 1)
+C0386E upperWide: letters	strings.cpp	if (letter < 256) return	if (letter < 128) return
+C0391C upperWidePlain	strings.cpp	return upperWide(letter, nullptr);	return upperWide(letter & 255, nullptr);
+BF8B45 splitPathInto: ending	strings.cpp	dot && dot >= path	dot && dot > path
+BF8D35 splitPath: drive	strings.cpp	kDrive = 3, 	kDrive = 2, 
+C00342 environmentValue: the value	strings.cpp	return text + length + 1;	return text + length;
+C00653 copyEnvironmentValue: bytes	strings.cpp	if (bytes) *bytes = size;	if (bytes) *bytes = size - 1;
+BF9F1A malloc: errno	heap.cpp	errorNumber() = kNoMemory;	errorNumber() = kInvalid;
+BF9F1A malloc: limit	heap.cpp	bytes > kMostBytes	bytes >= kMostBytes
+BF9F1A malloc: 0 bytes	heap.cpp	bytes ? bytes : 1;	bytes;
+BF9F1A malloc: small block limit	heap.cpp	bytes > *state::smallBlockLimit	bytes >= *state::smallBlockLimit
+BF9F1A malloc: the lock is kept when an exception passes	heap.cpp	return whileLocked(kLockHeap, [bytes] { return library<void*>(fn::crt::smallBlockAllocate, {bytes}); });	lock(kLockHeap); void* block = library<void*>(fn::crt::smallBlockAllocate, {bytes}); unlock(kLockHeap); return block;
+BF9DC8 free: errno	heap.cpp	error = library<s32>(fn::crt::errorOfOsError, {lastError()});	error = kNoMemory;
+BF9DC8 free: null	heap.cpp	    if (!block) return;\n	
+BF9DC8 free: small block goes to Windows, too	heap.cpp	return region != nullptr;	return false;
+BF9DC8 free: the lock is kept when an exception passes	heap.cpp	    return whileLocked(kLockHeap, [block] {\n        void* region = library<void*>(fn::crt::smallBlockFind, {block});\n        if (region) library(fn::crt::smallBlockRelease, {region, block});\n        return region != nullptr;\n    });	    lock(kLockHeap);\n    void* region = library<void*>(fn::crt::smallBlockFind, {block});\n    if (region) library(fn::crt::smallBlockRelease, {region, block});\n    unlock(kLockHeap);\n    return region != nullptr;
+BF65AC delete: does nothing	heap.cpp	{0xBF65AC, "runtime_heap", "releaseBlock", GAME_CDECL(releaseBlock)}	{0xBF65AC, "runtime_heap", "releaseBlock", GAME_CDECL(exitWithoutHeap)}
+BF6989 delete[]: does nothing	heap.cpp	{0xBF6989, "runtime_heap", "releaseBlock", GAME_CDECL(releaseBlock)}	{0xBF6989, "runtime_heap", "releaseBlock", GAME_CDECL(unlockHeap)}
+BF9E1E unlockHeap: another lock	heap.cpp	void unlockHeap() { unlock(kLockHeap); }	void unlockHeap() { unlock(kLockStreams); }
+BF681B new: object without its table	heap.cpp	    thrown.table = var::rdata::rdata_D6923C;\n	
+BF681B new: made every time	heap.cpp	if (!(*state::badAllocationMade & kMade)) {	{
+BF681B new: flag stays	heap.cpp	        *state::badAllocationMade |= kMade;\n	
+BF681B new: no end at exit	heap.cpp	        library(fn::scene::atEnd, {fn::crt::endBadAllocation});\n	
+BF681B new: throws the first one itself	heap.cpp	library(fn::other::fn_BF6885, {&thrown,	library(fn::other::fn_BF6885, {&first,
+BF681B new: null instead of the exception	heap.cpp	        throwBadAllocation();\n	
+BF55BE new[]: is malloc	heap.cpp	{0xBF55BE, "runtime_heap", "newMemory", GAME_CDECL(newMemory)}	{0xBF55BE, "runtime_heap", "newMemory", GAME_CDECL(allocateBlock)}
+C07C00 layFrame: level	frames.cpp	frame.level = kOutside;	frame.level = 0;
+C07C00 layFrame: ranges plain	frames.cpp	frame.ranges = ranges ^ cookie;	frame.ranges = ranges;
+C07C00 layFrame: savedStack	frames.cpp	frame.savedStack = stack; 	frame.savedStack = link; 
+C07C00 layFrame: not in the list	frames.cpp	    newestFrame() = link;\n	
+C07C00 layFrame: esi and edi changed over	frames.cpp	c.edi, c.esi, c.ebx};	c.esi, c.edi, c.ebx};
+C07C00 layFrame: check word	frames.cpp	{cookie ^ base,	{cookie,
+C07C00 layFrame: eax	frames.cpp	    c.eax = newestFrame();\n	
+C07C00 layFrame: ebp of the caller	frames.cpp	    onStack<u32>(base) = c.ebp;\n	
+C07C45 takeFrame: stays in the list	frames.cpp	    newestFrame() = frameBelow<ProtectedFrame>(base).next;\n	
+C07C45 takeFrame: ebx	frames.cpp	    c.ebx = saved.ebx;\n	
+C07C45 takeFrame: esp	frames.cpp	c.esp = base + 4; 	c.esp = base; 
+C07C45 takeFrame: ecx	frames.cpp	c.ecx = call.back; 	(void)call.back; 

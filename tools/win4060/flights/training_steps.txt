@@ -1,0 +1,71 @@
+# training_steps.txt (carrier4, 24.12): Single Player row "Training" (B20.9 TRAINROW) by keyboard and mouse. Flown by TRAINING.sh (all-unlocked save), judged by
+# menu_mouse.py (the known title plates) + training_judge.py (Training / Challenges pages, row highlight, 14 + 8 different missions).
+# Rows of Single Player: 0 Japanese campaign, 1 US campaign, 2 side Japan & Axis, 3 side Allies, 4 Post-War, 5 Training, 6 Challenges, 7 Skirmish.
+# Both mission pages open on their LAST open mission (exe), so the lists are walked with Up (key 38): trn_open = range 14, trn_m02..14 = ranges 13..1.
+# Quit from the pause menu = main menu (stock exe: 58F560 sets page 1 when any mission starts). A range that ENDS (training_end_tail.lua, 40 s after its start) goes to
+# the main menu too, without a rewards screen (stock exe: 8B0470 calls endScene 4D7970 with 1 = training, which skips it). No way leads back to the Training page.
+# A range starts with two boxes that hold the clock (Enter closes each): trn_welcome, trn_welcome2.
+# Flown as TRN_3 with a 240 s hold instead of end_play .. trn_ret (the same keys were posted by hand); this wording of the list has not flown yet.
+main            | T_main     | w:1 | 1
+single_row      | T_single   | @315,183;CLICK | 4
+park            | T_single   | move:-5000:-5000;w:1 | 2
+row1_usc        | T_single   | key:40 | 2
+row2_sja        | T_single   | key:40 | 2
+row3_sal        | T_single   | key:40 | 2
+row4_pw         | T_single   | key:40 | 2
+row5_trn        | T_single   | key:40 | 2
+trn_open        | -          | key:13 | 6
+trn_m02         | -          | key:38 | 1.5
+trn_m03         | -          | key:38 | 1.5
+trn_m04         | -          | key:38 | 1.5
+trn_m05         | -          | key:38 | 1.5
+trn_m06         | -          | key:38 | 1.5
+trn_m07         | -          | key:38 | 1.5
+trn_m08         | -          | key:38 | 1.5
+trn_m09         | -          | key:38 | 1.5
+trn_m10         | -          | key:38 | 1.5
+trn_m11         | -          | key:38 | 1.5
+trn_m12         | -          | key:38 | 1.5
+trn_m13         | -          | key:38 | 1.5
+trn_m14         | -          | key:38 | 1.5
+trn_past_top    | -          | key:38 | 1.5
+trn_back        | T_single   | BACK | 4
+trn_back_park   | T_single   | move:-5000:-5000;w:0.5 | 2
+trn_open2       | -          | key:13 | 6
+trn2_up         | -          | key:38;w:0.7;key:38 | 2.5
+trn_start       | -          | key:13 | 60
+trn_go          | !T_loading | key:13 | 12
+trn_welcome     | -          | key:13 | 4
+trn_welcome2    | -          | key:13 | 4
+fight1          | -          | w:1 | 20
+fight2          | -          | w:1 | 20
+pause           | P_paused   | key:27 | 3
+quit_dialog     | -          | @310,263;CLICK | 3
+quit_yes        | T_main     | @250,311;CLICK | 25
+again_single    | T_single   | move:-5000:-5000;w:0.5;key:13 | 4
+again_trn       | T_single   | key:40;w:0.5;key:40;w:0.5;key:40;w:0.5;key:40;w:0.5;key:40 | 5
+end_open        | -          | key:13 | 6
+end_start       | -          | key:13 | 60
+end_go          | !T_loading | key:13 | 12
+end_welcome     | -          | key:13 | 4
+end_play        | -          | key:13 | 3
+end_main        | T_main     | w:1 | 60
+ret_single      | T_single   | move:-5000:-5000;w:0.5;key:13 | 4
+ret_trn         | T_single   | key:40;w:0.5;key:40;w:0.5;key:40;w:0.5;key:40;w:0.5;key:40 | 5
+trn_ret         | -          | key:13 | 6
+trn_ret_back    | T_single   | BACK | 4
+ret_park        | T_single   | move:-5000:-5000;w:0.5 | 2
+row6_chg        | T_single   | key:40 | 2
+chg_open        | -          | key:13 | 6
+chg_m02         | -          | key:38 | 1.5
+chg_m03         | -          | key:38 | 1.5
+chg_m04         | -          | key:38 | 1.5
+chg_m05         | -          | key:38 | 1.5
+chg_m06         | -          | key:38 | 1.5
+chg_m07         | -          | key:38 | 1.5
+chg_m08         | -          | key:38 | 1.5
+chg_past_top    | -          | key:38 | 1.5
+chg_back        | T_single   | BACK | 4
+chg_back_park   | T_single   | move:-5000:-5000;w:0.5 | 2
+row7_skirmish   | T_single   | key:40 | 2
+single_back     | T_main     | BACK | 4

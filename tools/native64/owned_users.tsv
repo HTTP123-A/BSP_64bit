@@ -1793,7 +1793,7 @@ other	RoleState	284	9DE5B0	the ship of the navigation (+3FC): our body (own/ai/s
 other	RoleState	284	9DF2D0	the ship of the captain (captain +4 -> +AA8): our body (own/ai/captain_moves.cpp) asks formationOf(ship)
 other	RoleState	284	9E1610	the ship of the captain (captain +4 -> +AA8): our body (own/ai/captain_moves.cpp) asks formationOf(ship)
 other	RoleState	284	9E8820	the ship of the captain (captain +4 -> +AA8): our body (own/ai/captain_attacks.cpp) asks formationOf(ship)
-other	RoleState	284	9ECA20	the ship of the navigation (+3FC): our body (generated xai9ec770e) asks roleOf(ship).group
+other	RoleState	284	9ECA20	the ship of the navigation (+3FC): our body (own/ai/ship_layers.cpp) asks roleOf(ship).group
 other	RoleState	284	9ED3E0	the ship of the navigation (+3FC): our body (own/ai/path_search.cpp, ship_navigation.h) asks formationOf(ship)
 other	RoleState	284	9F3240	the ship of the captain ([ebx] -> +AA8): our body (own/ai/captain_gun_fight.cpp) asks formationOf(ship)
 other	RoleState	284	9F4DA0	the ship of the captain (+AA8): our body (generated xai9f3ba0e) asks roleOf(ship).group
@@ -1892,7 +1892,6 @@ typedopen	CloudPuffs	1C	moved before typed_check: members not read yet
 typedopen	DeviceHistory	C	moved before typed_check: members not read yet
 typedopen	DeviceHistory	10C	moved before typed_check: members not read yet
 typedopen	DriveSectors	9C8	moved before typed_check: members not read yet
-typedopen	DriveSectors	9CC	moved before typed_check: members not read yet
 typedopen	GunRing	0	moved before typed_check: members not read yet
 typedopen	GunRing	11D4	moved before typed_check: members not read yet
 typedopen	GunRing	11D5	moved before typed_check: members not read yet
@@ -1911,19 +1910,11 @@ typedopen	InputActionListener	11	moved before typed_check: members not read yet
 typedopen	InputActionListener	12	moved before typed_check: members not read yet
 typedopen	InputActionListener	13	moved before typed_check: members not read yet
 typedopen	InputActionListener	14	moved before typed_check: members not read yet
-typedopen	InputActionListener	18	moved before typed_check: members not read yet
 typedopen	InputActionListener	1C	moved before typed_check: members not read yet
 typedopen	InputActionListener	20	moved before typed_check: members not read yet
 typedopen	LeakCurve	18	moved before typed_check: members not read yet
 typedopen	LeakCurve	1C	moved before typed_check: members not read yet
 typedopen	LeakCurve	20	moved before typed_check: members not read yet
-typedopen	LensFog	68	moved before typed_check: members not read yet
-typedopen	LensFog	6C	moved before typed_check: members not read yet
-typedopen	LensFog	70	moved before typed_check: members not read yet
-typedopen	LensFog	74	moved before typed_check: members not read yet
-typedopen	LensFog	78	moved before typed_check: members not read yet
-typedopen	LensFog	7C	moved before typed_check: members not read yet
-typedopen	LensFog	80	moved before typed_check: members not read yet
 typedopen	LensFog	84	moved before typed_check: members not read yet
 typedopen	LensFog	88	moved before typed_check: members not read yet
 typedopen	LensFog	8C	moved before typed_check: members not read yet
@@ -1944,10 +1935,6 @@ typedopen	PathNode	24	moved before typed_check: members not read yet
 typedopen	PathPlan	4	moved before typed_check: members not read yet
 typedopen	PathPlan	8	moved before typed_check: members not read yet
 typedopen	PathPlan	C	moved before typed_check: members not read yet
-typedopen	PathPlan	10	moved before typed_check: members not read yet
-typedopen	PathPlan	14	moved before typed_check: members not read yet
-typedopen	PathPlan	18	moved before typed_check: members not read yet
-typedopen	PathPlan	1C	moved before typed_check: members not read yet
 typedopen	PathPlan	20	moved before typed_check: members not read yet
 typedopen	Projectile	21	moved before typed_check: members not read yet
 typedopen	Projectile	78	moved before typed_check: members not read yet
@@ -2007,8 +1994,6 @@ typedopen	Threat	14	moved before typed_check: members not read yet
 typedopen	Threat	18	moved before typed_check: members not read yet
 typedopen	Threat	108	moved before typed_check: members not read yet
 typedopen	Threat	120	moved before typed_check: members not read yet
-typedopen	ThrottleCosts	0	moved before typed_check: members not read yet
-typedopen	ThrottleCosts	41	moved before typed_check: members not read yet
 typedopen	TubeCache	ACC	moved before typed_check: members not read yet
 typedopen	TubeCache	ADC	moved before typed_check: members not read yet
 typedopen	UnitState	364	moved before typed_check: members not read yet
@@ -2040,10 +2025,6 @@ typedopen	Wake	8	moved before typed_check: members not read yet
 typedopen	Wake	20	moved before typed_check: members not read yet
 typedopen	Wake	38	moved before typed_check: members not read yet
 typedopen	WarningClock	B40	moved before typed_check: members not read yet
-typedopen	ZoneSearch	0	moved before typed_check (B10.107 ship AI owners; 9DC2E0 is a twin row, marshal_zone_search imports and exports the shell around it): members not read yet
-typedopen	ZoneSearch	4	moved before typed_check (B10.107 ship AI owners; 9DC2E0 is a twin row, marshal_zone_search imports and exports the shell around it): members not read yet
-typedopen	ZoneSearch	14	moved before typed_check (B10.107 ship AI owners; 9DC2E0 is a twin row, marshal_zone_search imports and exports the shell around it): members not read yet
-typedopen	ZoneSearch	18	moved before typed_check (B10.107 ship AI owners; 9DC2E0 is a twin row, marshal_zone_search imports and exports the shell around it): members not read yet
 typed	RoleState	594340	MissionScorePair.field_8	the mission score record inside the pair (+8, a block over +284): another object, its own count +284
 typed	RoleState	5943D0	MissionScorePair.field_8	the mission score record inside the pair (+8, a block over +284): another object, its own count +284
 typed	RoleState	5A6AD0	Object_11.node_130	the HUD map's table of marker models by class number (node_130[classId]): another object
@@ -2283,7 +2264,6 @@ typed	RoleState	9BD380	BotTaskMoveOnPath.field_30C	another object: `this` is the
 typed	RoleState	9BDA30	BotTaskMoveOnPath.field_30C	another object: `this` is the BotTaskMoveOnPath (its own member +30C), not a role owner (BSP_BotTaskMoveOnPath_ConstructFromStream)
 typed	RoleState	9C3510	BotTaskMoveTo.field_30C	another object: `this` is the BotTaskMoveTo (its own member +30C), not a role owner (BSP_BotTaskMoveTo_Save)
 typed	RoleState	9C3990	BotTaskMoveTo.field_30C	another object: `this` is the BotTaskMoveTo (its own member +30C), not a role owner (BSP_BotTaskMoveTo_ConstructFromStream)
-typed	RoleState	9ECA20	ShipAi.gameSettings_30C	another object: `this` is the ship AI (its own game settings pointer +30C), not a role owner
 typed	RoleState	A992F0	JoystickInputDevice.bindings	another object: `this` is the JoystickInputDevice; its member at +29C runs over +30C, a block of its own, not a role owner (BSP_JoystickInputDevice_DescribeObject)
 other	RoleState	2EC	42C610	objtrace: BSP_BomberViewCamera_Construct (class table CEC5F0, made by 00519490); BSP_ShipCamera_ConstructBase (class table CEC440, made by 00519290); BSP_ShipCaptainCamera_Construct (class table CF5CE8, made by 0064B650); BSP_SubmarineCamera_Construct (class table CF6250, made by 00650830)
 other	RoleState	2EC	431480	objtrace: BSP_PlaneChaseCamera_Construct (class table CF4238, made by 00605130)
@@ -3207,10 +3187,6 @@ other	DirectorOrders	5C	84D980	a class table: the call of its slot 23 (isKindOf)
 other	DirectorOrders	5C	9F7B00	a class table: the call of its slot 23 (isKindOf) on the unit (rankOf), no director
 thisopen	DirectorOrders	71EDA0	W2 row: `this` is the director, it asks the queue through activeTarget (71EB60); its own +54 is the side of the unit (+34)
 thisopen	DirectorTargetRule	836680	W2 row: `this` is the director copied into (its rule goes through storeFireTarget 836240); the source director is read through esi
-typed	CrewTarget	6DF520	EntityPose.parent	another object: the gun of the crew (crew +50), its parent in the scene (+3C), not the ordered target
-typed	CrewTarget	8FC080	EntityPose.parent	another object: the gun of the crew (crew +50), its parent in the scene (+3C), not the ordered target
-typed	CrewTarget	902920	Object_7.field_3C	another object: the gun of the crew (crew +50), its parent in the scene (+3C), not the ordered target
-typed	CrewTarget	9030C0	Object_7.field_3C	another object: the gun of the crew (crew +50), its parent in the scene (+3C), not the ordered target
 typed	DirectorOrders	71F290	Object_16.field_5C	another object: the unit of the director (director +34), its own flags
 typed	DirectorOrders	71F290	Object_16.field_5D	another object: the unit of the director (director +34), its own flags
 typed	DirectorOrders	71F290	Object_16.field_5E	another object: the unit of the director (director +34), its own flags
@@ -3280,7 +3256,6 @@ portopen	SquadronLinks	9F7590	the port site in src/game/ai/planner/ports_ai_b11.
 portopen	SquadronLinks	9F7BA0	the port site in src/game/ai/planner/ports_ai_b2.inc runs here, not judged as a twin row
 portopen	SquadronLinks	9F7FE0	the port site in src/game/ai/planner/ports_ai_b6.inc runs here, not judged as a twin row
 portopen	SquadronOrders	9F7590	the port site in src/game/ai/planner/ports_ai_b11.inc runs here, not judged as a twin row
-portopen	SquadronRecord	7EE8F0	the port site in src/game/ai/planner/ports_ai_b4.inc runs here, not judged as a twin row
 portopen	SquadronRecord	7EEC50	the port site in src/game/ai/planner/ports_ai_list.inc runs here, not judged as a twin row
 portopen	SquadronRecord	7F0030	the port site in src/game/core/b8/b8_ported.cpp runs here, not judged as a twin row
 portopen	SquadronRecord	7F35C0	the port site in src/game/dll/features/phy_game32.cpp runs here, not judged as a twin row

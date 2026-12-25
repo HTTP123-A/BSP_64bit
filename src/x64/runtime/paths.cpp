@@ -92,7 +92,7 @@ std::wstring path_map(const char* guest, bool write) { wchar_t b[1024]; MultiByt
 }
 #else
 // Linux (plan L3): the same rules on an ext4 game folder, through imports/linux/file_posix. The guest keeps seeing Windows paths: its game folder
-// is kGuestBase. paths_init gets the host folders (UTF-8 as wide); path_map and overlay_dir answer host paths, which the guest never sees.
+// is kGuestBase. paths_init gets the host folders (their bytes, one per wide character); path_map and overlay_dir answer host paths, which the guest never sees.
 // Each folder of the game folder is listed once and looked up case-blind; the overlay's folder lists are dropped when this process changes them.
 // So path_miss is exact here: it never needs to ask the disk.
 #include "guest.h"
@@ -121,8 +121,10 @@ const wchar_t* writable(const std::wstring& p) {                           // p:
 }
 void paths_rescan() { if (g_overT) g_overT->forgetAll(); }
 void paths_changed(const std::wstring& host) { if (!g_overT) return; std::string h = H(host); const size_t k = h.rfind('/'); if (k != h.npos) g_overT->forget(h.substr(0, k)); }   // a file or folder made / removed there
+// the start gives the bytes of the host path one by one as wide characters (its UTF-8, not decoded); encoded once more, a folder with an accent in its name was not found
+static std::string hostBytes(const wchar_t* w) { std::string s; for (; w && *w; ++w) s += static_cast<char>(*w); return s; }
 void paths_init(const wchar_t* base, const wchar_t* overlay) {
-    const std::string b = H(base), o = overlay && *overlay ? H(overlay) : fposix::defaultOverlay();
+    const std::string b = hostBytes(base), o = overlay && *overlay ? hostBytes(overlay) : fposix::defaultOverlay();
     std::error_code ec; std::filesystem::create_directories(std::filesystem::path(std::u8string(o.begin(), o.end())), ec);
     g_game = std::make_unique<fposix::Tree>(b, true); g_overT = std::make_unique<fposix::Tree>(o, false); g_over = W(g_overT->root());
     guest_chdir(g_base); glog("files: read %s, write %s (guest folder %ls, case-blind)", b.c_str(), o.c_str(), g_base.c_str());

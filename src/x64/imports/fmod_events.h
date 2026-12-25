@@ -135,7 +135,7 @@ bool aa_first(u32 h, EInst& i, double t) {   // first update of an instance. tru
 }
 float aa_gain(u32 h, EInst& i) {   // per update: the pool's gain (fades), the distance low-pass
     if (i.aaLp) { const float x = i.pos[0] - g_ear[0], y = i.pos[1] - g_ear[1], z = i.pos[2] - g_ear[2], cut = aamix::DistCutoff(sqrtf(x * x + y * y + z * z)); if (fabsf(cut - i.aaCut) > 0.03f * cut) put_dsp(i.aaLp, au::DS_PARAM, 0, 0, i.aaCut = cut); }
-    return g_aa.Gain(h);
+    g_aa.EventVol(h, i.vol); return g_aa.Gain(h);
 }
 void aa_end(EInst& i) { if (!i.aaOn) return; i.aaOn = false; g_aa.OnEnd(i.self); if (i.aaLp) { put_dsp(i.aaLp, au::DS_RELEASE); i.aaLp = 0; } }
 u32 aa_bed_sound(int f) {   // the bed wave of a family, made once from the family's own waves (on the sound thread, where the decoded waves are)
@@ -160,7 +160,7 @@ void aa_tick(double t) {   // once per update, after the instances: fades that e
     for (size_t c = 0; c < g_aa.cl.size(); ++c) {
         aamix::Cluster& K = g_aa.cl[c]; auto b = g_aaBeds.find((int)c); const bool want = g_aa.cfg.bed && K.alive && K.bed > 1e-4f && g_aaDef[K.fam] >= 0;
         if (!want) { if (b != g_aaBeds.end()) { q_stop(b->second.ch); put_dsp(b->second.lp, au::DS_RELEASE); q_group({b->second.grp, au::GR_RELEASE, 0, 0, 0, 0, {}}); g_grp.erase(b->second.grp); g_aaBeds.erase(b); } K.bedCh = 0; continue; }
-        const float x = K.c[0] - g_ear[0], y = K.c[1] - g_ear[1], z = K.c[2] - g_ear[2], d = sqrtf(x * x + y * y + z * z), vol = K.bed * ev_dist_gain(P_.e[g_aaDef[K.fam]], d) * aamix::DistMakeup(d), cut = aamix::DistCutoff(d);
+        const float x = K.c[0] - g_ear[0], y = K.c[1] - g_ear[1], z = K.c[2] - g_ear[2], d = sqrtf(x * x + y * y + z * z), vol = K.bed * K.vol * ev_dist_gain(P_.e[g_aaDef[K.fam]], d) * aamix::DistMakeup(d), cut = aamix::DistCutoff(d);
         if (b == g_aaBeds.end()) {
             const u32 sid = aa_bed_sound(K.fam); if (!sid) continue;
             AaBed B; B.grp = GRP + 16 * ++g_ng; g_grp[B.grp].parent = g_aaBus; q_group({B.grp, au::GR_CREATE, 0, 0, 1.f, 1.f, "aa_bed"}); q_group({B.grp, au::GR_PARENT, g_aaBus, 0, 1.f, 1.f, {}});
@@ -206,6 +206,11 @@ void ev_update() {   // lock held, once per EventSystem::update, before the mixe
                 if (s.fin > 0 && at < s.fin) g *= fade(s.tin, at / s.fin, true); if (s.fout > 0 && at > 1 - s.fout) g *= fade(s.tout, (1 - at) / s.fout, false);   // both are lengths, as parts of the sound's own length
                 const Snd* m = snd(c.snd); float f = (m ? (float)m->rate : 44100.f) * v.pitch * exp2f(env); if (s.autop && s.ref > 0) f *= s.atmin + (1 - s.atmin) * x / s.ref; f = (f + s.fine) * exp2f(oct);   // fine: Hz, after the curves, before the pitch of the event
                 c.st.volume = g; c.freq = c.st.frequency = std::max(f, 1.f); memcpy(c.st.pos, i.pos, 12); memset(c.st.vel, 0, 12);   /* the original gives events no Doppler */ const bool first = c.st.paused; c.paused = false; c.st.paused = 0; put_chan(c, au::CH_VOLUME | au::CH_FREQ | au::CH_3D | (first ? au::CH_PAUSED : 0));
+                if (first && (sound_log() & 1)) {   // GUNSOUND 24.12
+                    const char* wb = "?"; if (m) for (const auto& w : P_.set[s.def].w) if (const auto bk = P_.bank.find(w.bank); bk != P_.bank.end() && bk->second == m->parent) wb = w.bank.c_str();
+                    float gv = 1; u32 gh = i.group; for (int n = 0; n < 8; ++n) { const auto it = g_grp.find(gh); if (it == g_grp.end()) break; gv *= it->second.vol; if (gh == GRP) break; gh = it->second.parent; }
+                    glog("snd ev: %s bank %s idx %d d %.0f gain %.4f grp %.4f dB %.1f loop %d", e.name.c_str(), wb, m ? m->sub : -1, dist, g, gv, 20 * log10f(std::max(g * gv, 1e-6f)), once ? 0 : 1);
+                }
             }
         }
         if (i.active()) { i.sounded = true; i.quiet = 0; } else if (i.sounded && ++i.quiet > 2) ev_stop(i);   // over when its last sound is; a parameter at its end does not end it

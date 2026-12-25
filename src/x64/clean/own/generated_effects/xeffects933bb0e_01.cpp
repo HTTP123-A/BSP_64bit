@@ -6,75 +6,6 @@
 
 namespace game::xeffects933bb0e {
 namespace {
-// 933BB0
-void ShipSystems_SinkSprayEffect(ShipSystems* self) {
-    if (exe::RandomThreads_NextU32(1) % 5u == 0u) {
-        auto* singleton = exe::GameSettings_GetSingleton(5);
-        Vec3 place{};
-        Vec3 place2{};
-        exe::function_C31F90(self->object_2C, &place2, &place);
-        Object_2 local{};
-        local.field_C = bitsOf(place.x);
-        local.field_8 = bitsOf(place2.x);
-        PointEffect pointEffect{};
-        pointEffect.field_4 = exe::Random_UniformFloatRange(1, local.field_8, local.field_C);
-        local.field_C = bitsOf(place.z);
-        local.field_8 = bitsOf(place2.z);
-        const float uniformFloatRange = exe::Random_UniformFloatRange(1, local.field_8, local.field_C);
-        auto* object_2C = self->object_2C.get();
-        pointEffect.field_C = uniformFloatRange;
-        auto* fieldAt8Accessor = exe::Object_FieldAt8Accessor(object_2C);
-        const float x_4 = pointEffect.field_4;
-        const float x_C = pointEffect.field_C;
-        const float x_24 = fieldAt8Accessor->field_24;
-        const float x = fieldAt8Accessor->field_18 * x_C + fieldAt8Accessor->field_C * 0.0f + fieldAt8Accessor->field_0 * x_4 + x_24;
-        const float x_28 = fieldAt8Accessor->field_28;
-        const float x2 = fieldAt8Accessor->field_4 * x_4 + fieldAt8Accessor->field_10 * 0.0f + fieldAt8Accessor->field_1C * x_C + x_28;
-        pointEffect.field_0 = bitsOf(x2);
-        const float x_2C = fieldAt8Accessor->field_2C;
-        const float x3 = 0.0f * fieldAt8Accessor->field_14 + x_4 * fieldAt8Accessor->field_8 + x_C * fieldAt8Accessor->field_20 + x_2C;
-        pointEffect.field_C = x3;
-        if (0.0f > floatOf(pointEffect.field_0)) {
-            local.field_C = 0;
-            local.field_8 = 0;
-            Object_4 local2{};
-            local2.field_4 = bitsOf(0.0f);
-            local2.field_8 = 0.0f;
-            local2.field_C = 0.0f;
-            local2.field_10 = 0.0f;
-            local2.field_18 = 0.0f;
-            local2.field_1C = 0.0f;
-            local2.field_20 = 0.0f;
-            local2.field_24 = 0.0f;
-            local2.field_2C = 0.0f;
-            local2.field_34 = 0.0f;
-            local.field_4.address = addressOf(&local2);
-            local.table = addressOf(&local2);
-            local2.field_0 = 1.0f;
-            local2.field_14 = 1.0f;
-            local2.field_28 = 1.0f;
-            local2.field_30 = x;
-            local2.field_38 = pointEffect.field_C;
-            local2.field_3C = 1.0f;
-            const s32 value_19EC = g_E188A8->field_19EC;
-            pointEffect.field_0 = addressOf(&local);
-            local.table = 0u;
-            auto* child_72C = singleton->field_72C.get();
-            if (child_72C) {
-                local.table = addressOf(child_72C);
-                hold(child_72C);
-            }
-            auto* fromMatrix = exe::PointEffect_CreateFromMatrix(&pointEffect, value_19EC, local.table, local.field_4, local.field_8, local.field_C);
-            auto* fromMatrix2 = (*fromMatrix).get();
-            const s32 value_0 = pointEffect.field_0;
-            if (value_0 != 0 && call<s32>(imported(kImport_InterlockedDecrement), 0, {value_0 + 4}) == 0) {
-                callVirtual(pointer<void>(value_0), 0);
-            }
-            if (fromMatrix2) fromMatrix2->field_9 = 1;
-        }
-    }
-}
-
 // 94F9E0
 void SingleEffectEntity_Update(SingleEffectEntity* self, u32) {
     const u32 value = self->field_1E4 ? -1 : 0;
@@ -273,7 +204,6 @@ void function_95A680() {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::shipSystems::sinkSprayEffect), "auto_effects", "ShipSystems_SinkSprayEffect", GAME_MEMBER(ShipSystems_SinkSprayEffect)},
     {EXE_ROW(fn::effects::SingleEffectEntity_Update), "auto_effects", "SingleEffectEntity_Update", GAME_MEMBER(SingleEffectEntity_Update)},
     {EXE_ROW(fn::effects::fn_952B60), "auto_effects", "function_952B60", GAME_MEMBER(function_952B60)},
     {EXE_ROW(fn::other::copy_44_00952df0), "auto_effects", "copy_44", GAME_CDECL(copy_44)},
@@ -285,7 +215,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::effects::fn_958670), "auto_effects", "function_958670", GAME_MEMBER(function_958670)},
     {EXE_ROW(fn::effects::fn_95A680), "auto_effects", "function_95A680", GAME_STDCALL(function_95A680)},
 };
-extern "C" const x32::Fn k3a_00933BB0 = GAME_MEMBER(ShipSystems_SinkSprayEffect); extern "C" void k3_00933BB0(x32::Cpu& c) { k3a_00933BB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00952B60 = GAME_MEMBER(function_952B60); extern "C" void k3_00952B60(x32::Cpu& c) { k3a_00952B60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00955030 = GAME_CDECL(function_955030); extern "C" void k3_00955030(x32::Cpu& c) { k3a_00955030(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00958670 = GAME_MEMBER(function_958670); extern "C" void k3_00958670(x32::Cpu& c) { k3a_00958670(c); }   // K3 direct target

@@ -12,6 +12,7 @@
 #ifdef __linux__
 #include <fstream>
 #include <unistd.h>
+#include "linux/file_posix.h"
 #endif
 #include <mutex>
 #include <vector>
@@ -24,7 +25,7 @@ std::mutex g_mx; struct Val { DWORD type; std::vector<u8> data; };
 std::map<std::string, std::map<std::string, Val>> g_reg;    // our writes: lower-case key path -> value name -> data
 #ifdef __linux__
 static std::filesystem::path registry_file() {
-    return std::filesystem::path(overlay_dir()) / "registry.ini";
+    return std::filesystem::path(fposix::utf8(overlay_dir())) / "registry.ini";   // a path made from wide text throws at the first accent (the "C" locale)
 }
 static std::string hex_data(const u8* data, size_t n) {
     static constexpr char digit[] = "0123456789abcdef";
@@ -267,10 +268,12 @@ IMP(shell32, SHGetSpecialFolderPathA, 4) {   // never creates the folder
     const std::string a = ansi_folder(w, (int)A(2)); if (a.empty()) RET32(0); cpy(AP(char, 1), MAX_PATH, a); RET32(1);
 }
 #else
+namespace x32 { void paths_rescan(); }   // runtime/paths.cpp
 std::string x32::ansi_folder(const std::wstring&, int id) {
     auto guest = game_dir() + L"\\user_folders\\csidl_" + std::to_wstring(id & 255);
     std::error_code ec;
-    std::filesystem::create_directories(path_map(guest, true), ec);
+    std::filesystem::create_directories(fposix::utf8(path_map(guest, true)), ec);
+    paths_rescan();   // made behind the overlay's folder lists: without this a fresh save folder is "not found" until the next start
     return ec ? "" : std::filesystem::path(guest).string();
 }
 IMP(shell32, SHGetSpecialFolderPathA, 4) {

@@ -1,0 +1,49 @@
+copy: what was there stays	own/text/string_lists.cpp	    to->resize(0);\n	
+copy: no room beforehand	own/text/string_lists.cpp	    to->reserve(from->count);\n	
+copy: one short	own/text/string_lists.cpp	for (s32 i = 0; i < from->count; ++i) to->append	for (s32 i = 0; i < from->count - 1; ++i) to->append
+reserve: twice the room	own/text/string_lists.cpp	{ a->reserve(room); }	{ a->reserve(room > a->capacity ? room + 1 : room); }
+append: grows by one	own/text/string_lists.cpp	{ a->append(*s); }	{ if (a->count == a->capacity) a->reserve(a->count + 1); a->append(*s); }
+index: with case	own/text/string_lists.cpp	if (sameName((*a)[i], *name)) return i;	if ((*a)[i].view() == name->view()) return i;
+index: the last is not looked at	own/text/string_lists.cpp	i < a->reach(); ++i) if (sameName	i < a->reach() - 1; ++i) if (sameName
+index: the order of lengths is not asked	own/text/string_lists.cpp	if (sameName((*a)[i], *name)) return i;	if (std::strncmp((*a)[i].text(), name->text(), 1) == 0) return i;
+remove: no bound above	own/text/string_lists.cpp	if (index < 0 || index >= a->count) return;	if (index < 0) return;
+remove: the last string is not given back	own/text/string_lists.cpp	    last.destroy();\n    --a->count;	    --a->count;
+cell: one short	own/text/string_lists.cpp	while (a->count <= index) a->append({});	while (a->count < index) a->append({});
+row: one short	own/text/string_lists.cpp	while (t->count <= index) {	while (t->count < index) {
+row: the empty row is not ended	own/text/string_lists.cpp	        nothing.destroy();                                                //	        //
+row resize: one more	own/text/string_lists.cpp	{ t->resize(count); }	{ t->resize(count + 1); }
+row append: twice	own/text/string_lists.cpp	{ t->append(*row); }	{ t->append(*row); t->append(*row); }
+row reserve: nothing	own/text/string_lists.cpp	{ t->reserve(room); }	{ }
+size: room for size	own/text/string_lists.cpp	{ return v->size(); }	{ return v->capacity(); }
+binding: the one behind the last is good	own/text/string_lists.cpp	if (index >= static_cast<u32>(v->size())) complain();	if (index > static_cast<u32>(v->size())) complain();
+vector destroy: the fields stay	own/text/string_lists.cpp	    if (v->first) v->destroy();\n    v->construct();	    if (v->first) v->destroy();
+vector destroy: null is freed	own/text/string_lists.cpp	    if (v->first) v->destroy();\n	    v->destroy();\n
+vector assign: strings too many stay	own/text/string_lists.cpp	if (common == wanted) for (s32 i = wanted; i < before; ++i) (*v)[i].destroy();	
+vector assign: always a new block	own/text/string_lists.cpp	if (wanted > v->capacity()) {	if (wanted >= v->capacity()) {
+vector assign: copies over raw memory	own/text/string_lists.cpp	(*v)[i].construct((*from)[i]);	(*v)[i].assign((*from)[i]);
+list copy: from the back	own/text/list_places.h>own/text/string_lists.cpp	for (const T& item : *from) l->append(item);	for (const T& item : *from) l->insert(l->head->next.get(), item);
+list destroy: the head stays	own/text/string_lists.cpp	{ l->destroy(); }	{ l->clear(); }
+list clear: only the count	own/text/string_lists.cpp	void clearList(StringList* l) { l->clear(); }	void clearList(StringList* l) { l->count = 0; }
+list erase: answers the node itself	own/text/list_places.h>own/text/string_lists.cpp	setRef(next->node, l->erase(node));	next->node.address = addressOf(node); l->erase(node);
+list erase: no complaint	own/text/list_places.h>own/text/string_lists.cpp	if (!listOfNode || node == listOfNode->head.get()) complain();	
+list erase: the head is no fault	own/text/list_places.h>own/text/string_lists.cpp	if (!listOfNode || node == listOfNode->head.get()) complain();	if (!listOfNode) complain();
+take first: takes the last	own/text/string_lists.cpp	l->head->next.get();	l->head->previous.get();
+take first: from an empty list	own/text/string_lists.cpp	        complain();\n        return out;	        complain();
+find: with case	own/text/string_lists.cpp	set->find(*name, NameOrder())	set->find(*name, [](const String& a, const String& b) { return std::strcmp(a.text(), b.text()) < 0; })
+find: the next one is good enough	own/text/string_lists.cpp	set->find(*name, NameOrder())	set->lowerBound(*name, NameOrder())
+node: parent and right changed over	own/text/string_lists.cpp	    node->parent.address = parent;\n    node->right.address = right;\n    node->value.construct(*name);	    node->parent.address = right;\n    node->right.address = parent;\n    node->value.construct(*name);
+pair: the second is the first	own/text/string_records.cpp	p->second.construct(*second);	p->second.construct(*first);
+copy pair: changed over	own/text/string_records.cpp	constructPair(p, &from->first, &from->second)	constructPair(p, &from->second, &from->first)
+numbered: no number	own/text/string_records.cpp	    p->number = value->number;\n	    p->number = 0;\n
+named list: the list is not copied	own/text/string_records.cpp	call(exe::fn::other::BSP_PooledStringList_CopyConstruct, &n->list, {list});	n->list.construct();
+named list copy: the name is empty	own/text/string_records.cpp	constructNamedList(n, &from->name, &from->list)	(n->name.construct(), call(exe::fn::other::BSP_PooledStringList_CopyConstruct, &n->list, {&from->list}), n)
+alias: one word short	own/text/string_records.cpp	sizeof a->unknown14)	sizeof a->unknown14 - 4)
+named list destroy: the name first	own/text/string_records.cpp	{ n->list.destroy(); n->name.destroy(); }	{ n->name.destroy(); n->list.destroy(); }
+hint copy: the record instead of the hint	own/text/string_records.cpp	n->hint, {from->hint}	n->hint, {from}
+hint destroy: the name stays	own/text/string_records.cpp	n->hint); n->name.destroy(); }	n->hint); }
+entry: the wide text keeps its rubbish	own/text/string_records.cpp	e->text.construct(); return e;	return e;
+entry destroy: the wide text as a narrow one	own/text/string_records.cpp	e->text.destroy();	reinterpret_cast<String*>(&e->text)->destroy();
+three: from the first on	own/text/string_records.cpp	for (s32 i = 2; i >= 0; --i)	for (s32 i = 0; i < 3; ++i)
+number node: black is the end mark	own/text/string_records.cpp	    node->black = black;\n    node->isEnd = 0;	    node->black = 0;\n    node->isEnd = black;
+network name: the second word is the first	own/text/string_lists.h>own/text/string_lists.cpp	to.unknownC = from.unknownC;	to.unknownC = from.unknown8;
+network name: the name stays	own/text/string_lists.h>own/text/string_lists.cpp	static void end(text::NetworkName& item) { item.name.destroy(); }	static void end(text::NetworkName&) {}

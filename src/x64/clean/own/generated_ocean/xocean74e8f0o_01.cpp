@@ -60,7 +60,7 @@ at774B22:
     esi = 0;
     if (memory<u32>(game::exe::var::networkSession) == esi) goto at774CC4;
     ecx = memory<u32>(game::exe::var::users);
-    enter(c, entry - 0x48, game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, game::exe::fn::network::BSP_Session_OnPeerAdded + 0x8B);  // XenonSystemManager_HasSelectedUser
+    enter(c, entry - 0x48, game::exe::fn::users::hasSelectedUser, game::exe::fn::network::BSP_Session_OnPeerAdded + 0x8B);  // XenonSystemManager_HasSelectedUser
     if (u8(eax) == 0) goto at774CC4;
     word14 = 0xFu;
     word18 = esi;

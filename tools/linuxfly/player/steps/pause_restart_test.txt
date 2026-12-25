@@ -1,0 +1,17 @@
+# for a mission started by the test (mission=): the test answers "press any key" itself, state 12 is over within a second. pause menu > RESTART MISSION > YES, and the mission is there again
+hints off
+w 1
+key Escape
+w 2
+row pause 4
+mark RESTART MISSION
+key Return
+prompt yes
+w 5
+state 13 60
+unit 120
+w 3
+mark the mission runs again
+hints on
+w 8
+meter

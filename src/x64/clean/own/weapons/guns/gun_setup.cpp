@@ -20,7 +20,7 @@ s32 setGroup(Gun* gun, s32 size, s32 place) { gun->groupPlace = place; return gu
 }  // namespace
 void selectMode(Gun* any, s32 index, bool isFirst) {                      // another ammunition: every barrel must be loaded anew
     auto* gun = static_cast<ModeGun*>(any);
-    if ((index == 0 && gun->modes().count == 0) || gun->modeIndex() == index) return;
+    if (index < 0 || index >= gun->modes().count || gun->modeIndex() == index) return;   // memreview: a dual-purpose gun with one Bullet row has no second mode
     const GunClass* cls = gun->cls.get();
     gun->mode().address = gun->modes().items.address + static_cast<u32>(index) * sizeof(FireMode);         // 72D5F4: 32-bit address, wraps
     gun->modeIndex() = index;

@@ -8,9 +8,6 @@ namespace game::xeffects865e50e {
 struct LIBINST;
 struct Matrix;
 struct BSP;
-struct EffectManager;
-struct Object_5;
-struct Object_6;
 struct EffectNamedRecord14Array;
 struct Object_8;
 struct EffectNamedRecord14;
@@ -51,22 +48,6 @@ struct BSP {
     Matrix field_90;
 };
 static_assert(sizeof(BSP) == 0x94);
-struct EffectManager {
-    u8 unknown_0[0x8];
-    Ref<Object_5> field_8;
-    s32 field_C;
-};
-static_assert(sizeof(EffectManager) == 0x10);
-struct Object_5 {
-    Ref<Object_5> field_0;
-    Ref<Ref<Object_5>> field_4;
-    Ref<Object_6> field_8;
-};
-static_assert(sizeof(Object_5) == 0xC);
-struct Object_6 {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Object_6) == 0x4);
 struct EffectNamedRecord14Array {
     Ref<Object_8> field_0;
     s32 field_4;

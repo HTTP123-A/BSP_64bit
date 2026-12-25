@@ -12,7 +12,6 @@ struct Object_4;
 struct Object_5;
 struct Object_6;
 struct Object_7;
-struct Game;
 struct LiveEffectReferences;
 struct Object_10;
 struct EffectHandleVector;
@@ -82,15 +81,6 @@ struct Object_7 {
     u8 unknown_0[0x4];
 };
 static_assert(sizeof(Object_7) == 0x4);
-struct Game {
-    u8 unknown_0[0x614];
-    s32 gameMode;
-    u8 unknown_618[0x4];
-    u8 oneSlotAlways;
-    u8 unknown_61D[0x19C7];
-    s32 sessionMode;
-};
-static_assert(sizeof(Game) == 0x1FE8);
 struct LiveEffectReferences {
     Ref<Ref<Object_10>> field_0;
     s32 field_4;

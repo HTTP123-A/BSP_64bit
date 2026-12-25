@@ -1,0 +1,17 @@
+# the mission is won (player_tail.lua, PLAYER_FLIGHT=win, 60 s): the debriefing and what it unlocked, back to the main menu
+clock 59 300
+hints off
+state 5 240
+w 8
+mark debriefing
+key Return
+w 5
+key Return
+w 5
+key Return
+w 5
+key Return
+w 5
+back main 1 60
+mark after the debriefing
+w 2

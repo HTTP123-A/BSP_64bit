@@ -66,8 +66,8 @@ inline void __fastcall syncCursorIterators(HudSupportManagerScreen* self) {
         self->cursorIndex = self->cursorIndex % self->entries.size;
         cursorToFirst(self->entryCursor, self->entries);
         advanceCursor(self, self->entryCursor);
-    }
-    if (self->sites.size == 0) return;
+    } else self->entryCursor = {&self->entries, self->entries.head};         // memreview: no longer on a freed node
+    if (self->sites.size == 0) { self->siteCursor = {&self->sites, self->sites.head}; return; }
     self->cursorIndex = self->cursorIndex % self->sites.size;
     cursorToFirst(self->siteCursor, self->sites);
     for (const SiteNode* site = self->sites.head->next; site != self->sites.head; site = site->next) setVisible(site->icon, 1);

@@ -6,46 +6,11 @@
 
 namespace game::xsave410730e {
 namespace {
-// 410730
-s32 ArchiveReaderRef_ForwardSlot14(ArchiveReaderRef* self, s32 arg1, s32 arg2) {
-    return callVirtual<s32>(self->field_8.get(), 5, {arg1, arg2});
-}
-
-// 410750
-// to be polished: plain form, because: jump at the end, arguments unknown
-void enter_410750(Cpu& c) {
-    using namespace plain;
-    u32 &eax = c.eax, &ecx = c.ecx;
-    const u32 entry = c.esp;
-    ecx = memory<u32>(ecx + 8);
-    eax = memory<u32>(ecx);
-    eax = memory<u32>(eax + 0x18);
-    { leaveTo(c, entry, eax); return; }
-}
-
 // 410790
 PlayerProfile* function_410790(PlayerProfile* self, u32 arg1) {
     self->field_0 = kTable_PlayerProfile;
     if (arg1 & 1) exe::free(self);
     return self;
-}
-
-// 4107B0
-void ArchiveWriterRef_Destroy(ArchiveWriterRef* self) {
-    self->field_0 = kTable_ArchiveWriterRef;
-    auto* child_4 = self->field_4.get();
-    --*child_4;
-    auto* child_42 = self->field_4.get();
-    if (*child_42 == 0) {
-        exe::free(child_42);
-        callVirtual(self->field_8.get(), 2);
-    }
-    self->field_0 = kTable_PlayerProfile;
-}
-
-// 410850
-s32 ArchiveWriterRef_ForwardSlot0C(ArchiveWriterRef* self, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    return callVirtual<s32>(self->field_8.get(), 3, {arg1, arg2, arg3, arg4});
 }
 
 // 435750
@@ -127,11 +92,7 @@ VehicleClassRegistry* VehicleClassRegistry_Construct(VehicleClassRegistry* self)
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::save::ArchiveReaderRef_ForwardSlot14), "auto_save", "ArchiveReaderRef_ForwardSlot14", GAME_MEMBER(ArchiveReaderRef_ForwardSlot14)},
-    {s32(game::exe::fn::files::BSP_ArchiveReaderRef_ForwardSlot18), "auto_save", "ArchiveReaderRef_ForwardSlot18", enter_410750},
     {EXE_ROW(fn::save::function_410790), "auto_save", "function_410790", GAME_MEMBER(function_410790)},
-    {EXE_ROW(fn::files::BSP_ArchiveWriterRef_Destroy), "auto_save", "ArchiveWriterRef_Destroy", GAME_MEMBER(ArchiveWriterRef_Destroy)},
-    {EXE_ROW(fn::save::ArchiveWriterRef_ForwardSlot0C), "auto_save", "ArchiveWriterRef_ForwardSlot0C", GAME_MEMBER(ArchiveWriterRef_ForwardSlot0C)},
     {EXE_ROW(fn::save::ProfileManagerOwner_DestructSingletonBase), "auto_save", "ProfileManagerOwner_DestructSingletonBase", GAME_MEMBER(ProfileManagerOwner_DestructSingletonBase)},
     {EXE_ROW(fn::save::ProfileManager_Destruct), "auto_save", "ProfileManager_Destruct", GAME_MEMBER(ProfileManager_Destruct)},
     {EXE_ROW(fn::save::ProfileManager_Construct), "auto_save", "ProfileManager_Construct", GAME_MEMBER(ProfileManager_Construct)},
@@ -140,7 +101,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_ProfileCheckpointRecord_CopyConstruct), "auto_save", "ProfileCheckpointRecord_CopyConstruct", GAME_MEMBER(ProfileCheckpointRecord_CopyConstruct)},
     {EXE_ROW(fn::save::VehicleClassRegistry_Construct), "auto_save", "VehicleClassRegistry_Construct", GAME_MEMBER(VehicleClassRegistry_Construct)},
 };
-extern "C" const x32::Fn k3a_004107B0 = GAME_MEMBER(ArchiveWriterRef_Destroy); extern "C" void k3_004107B0(x32::Cpu& c) { k3a_004107B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00437490 = GAME_MEMBER(ProfileCheckpointRecord_CopyConstruct); extern "C" void k3_00437490(x32::Cpu& c) { k3a_00437490(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

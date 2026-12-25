@@ -105,8 +105,8 @@ static groups::UnitGroup members[100], source, destination;
 static groups::Object_5 settings;
 static int added, handed, made, copied;
 static material::States storage[8];
-namespace scene = game::xscene4f0eb0e;
-static scene::Object_23 token;
+namespace scene_file = game::xscene4f0eb0e;
+static scene_file::Object_23 token;
 static std::string appended;
 namespace convoy = game::xlayout733b10e;
 namespace profile = game::scene_profile_is_unlock_satisfied;
@@ -129,7 +129,7 @@ void call(Cpu& c, u32 address) {
     namespace fn = game::exe::fn;
     const auto arg = m32(c.esp + 4);
     if (address == fn::other::split_command_line_0094ec70) {
-        auto& result = game::global<scene::Object_20>(c.ecx);
+        auto& result = game::global<scene_file::Object_20>(c.ecx);
         result.field_4.address = game::addressOf(&token);
         result.field_8.address = game::addressOf(&token + 1);
     }
@@ -255,7 +255,8 @@ int main() {
         source.memberCount = handed = n;
         added = 0;
         groups::UnitGroup_JoinOrMerge(members, members + 1);
-        if (added != n || handed) return 8;
+        const int joined = n + 1 <= 24 ? n : 0;                                 // memreview: a group has 24 places, whatever FormationMaxCount says (101 above)
+        if (added != joined || handed != n - joined) return 8;
     }
     static material::Binding bindings[4];
     static material::States states;
@@ -290,7 +291,7 @@ int main() {
         token.field_18 = n + 2;
         const u32 address = addressOf(quoted);
         std::memcpy(token.items_4, &address, sizeof address);
-        scene::SceneHeader_AppendUnquotedNames(as<scene::SceneHeader>(quoted), nullptr);
+        scene_file::SceneHeader_AppendUnquotedNames(as<scene_file::SceneHeader>(quoted), nullptr);
         if (appended != base) return 13;
     }
     static profile::Profile player{};

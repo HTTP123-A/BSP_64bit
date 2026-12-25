@@ -110,13 +110,17 @@ void UnitGroup_ProduceMemberSlots(UnitGroup* self, s32 arg1) {
 void UnitGroup_AddMember(UnitGroup* self, Observer* observer) {
     ::units::roleOf(observer).group = addressOf(self);
     const s32 memberCount = self->memberCount;
-    if (memberCount <= 0) {
+    // by hand (ratchet): the new member at the end, the same steps for an empty group and after the search below
+    const auto append = [self, observer, memberCount] {
         at<s32>(&self->field_18, memberCount * 52) = addressOf(observer);
         at<float>(&self->field_18, self->memberCount * 52 + 48) = 999.0f;
         exe::UnitGroup_ProduceMemberSlots(self, self->memberCount);
         ++self->memberCount;
         exe::Observer_RegisterPair(observer, self);
         exe::UnitGroup_RefreshSpeedCeiling(self);
+    };
+    if (memberCount <= 0) {
+        append();
         return;
     }
     auto* object = &self->field_18;
@@ -134,12 +138,7 @@ void UnitGroup_AddMember(UnitGroup* self, Observer* observer) {
         if (!exe::Observer_IsPairRegistered(observer, self)) exe::Observer_RegisterPair(observer, self);
         return;
     }
-    at<s32>(&self->field_18, memberCount * 52) = addressOf(observer);
-    at<float>(&self->field_18, self->memberCount * 52 + 48) = 999.0f;
-    exe::UnitGroup_ProduceMemberSlots(self, self->memberCount);
-    ++self->memberCount;
-    exe::Observer_RegisterPair(observer, self);
-    exe::UnitGroup_RefreshSpeedCeiling(self);
+    append();
 }
 
 // 71C5B0
@@ -162,12 +161,13 @@ Object_10* GameUnitMessage_ReadTargetDescriptor(GameUnitMessage* self, Object_10
 
 // 727E70
 void Gun_SetBotSkill(TurningGunBase* self, s32 arg1) {
-    if (self->field_394) callVirtual(self->field_394.get(), 6, {arg1});
-    if (self->field_390) callVirtual(self->field_390.get(), 6, {arg1});
-    if (self->field_398) callVirtual(self->field_398.get(), 6, {arg1});
-    if (self->field_3A0) callVirtual(self->field_3A0.get(), 6, {arg1});
-    if (self->field_3A4) callVirtual(self->field_3A4.get(), 6, {arg1});
-    if (self->field_39C) callVirtual(self->field_39C.get(), 6, {arg1});
+    const auto tell = [arg1](const auto& crew) { if (crew) callVirtual(crew.get(), 6, {arg1}); };   // by hand (ratchet): one call, same order
+    tell(self->field_394);
+    tell(self->field_390);
+    tell(self->field_398);
+    tell(self->field_3A0);
+    tell(self->field_3A4);
+    tell(self->field_39C);
 }
 
 // 727F10
@@ -200,11 +200,12 @@ void Gun_SetBotFireTarget(Gun* self, Object_13* object, s32 arg2) {
 
 // 728000
 void Gun_ClearBotFireTarget(Gun* self) {
-    if (self->botSlot4) callVirtual(self->botSlot4.get(), 12);
-    if (self->botSlot16) callVirtual(self->botSlot16.get(), 12);
-    if (self->botSlot1) callVirtual(self->botSlot1.get(), 12);
-    if (self->torpedoTarget) callVirtual(self->torpedoTarget.get(), 12);
-    if (self->field_3A0) callVirtual(self->field_3A0.get(), 12);
+    const auto clear = [](const auto& crew) { if (crew) callVirtual(crew.get(), 12); };   // by hand (ratchet): one call, same order
+    clear(self->botSlot4);
+    clear(self->botSlot16);
+    clear(self->botSlot1);
+    clear(self->torpedoTarget);
+    clear(self->field_3A0);
 }
 
 // 7293D0
@@ -228,7 +229,7 @@ s32 GunBot_DefaultSlot14_EmptyName() {
 
 // 72BC80
 s32 GunBot_SetSkillIndex(GunBot* self, s32 index) {
-    self->field_34 = index;
+    self->field_34 = std::clamp(index, 0, limits::kSkillLevels - 1);      // memreview: row of the tables of robots.lua (gunners.h)
     return index;
 }
 

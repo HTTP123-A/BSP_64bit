@@ -103,6 +103,10 @@ AT(MaterialFields, textures, 0x10); AT(MaterialFields, textureCount, 0x34); AT(M
 struct Effect { u8 a[0xB0]; s32 order; u8 b[4]; String name; u8 group; };
 AT(Effect, order, 0xB0); AT(Effect, group, 0xC0);
 void setTexture(MaterialFields* self, u32 i, Texture* texture) {
+    if (i >= std::size(self->textures)) {                                 // memreview: the number comes from the model file (scene/mesh.cpp readTexture); behind the places stand their count and the colours of the light
+        x32::glog("material: there is no texture place %u", i);
+        return;
+    }
     if (i >= static_cast<u32>(static_cast<s32>(self->textureCount))) self->textureCount = static_cast<s16>(i + 1);
     self->textures[i].set(texture);
 }

@@ -1,6 +1,7 @@
 // xscripta13a60e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
+#include "own/script/dead_unit.h"
 #include "xscripta13a60e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -232,7 +233,7 @@ void AiGroup_FillLuaInfo(AiGroup* self, LuaObject* luaObject) {
 s32 AiGroup_FromLuaEntityArgument(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     ObjectHandle& local = argumentObject<ObjectHandle>(1);
     auto* fromLuaTable = exe::ObjectHandle_FromLuaTable(&local);
-    const s32 value_16C = fromLuaTable->field_16C;
+    const s32 value_16C = ::script::gone(fromLuaTable, "AI group") ? 0 : fromLuaTable->field_16C;
     exe::LuaObject_Destruct(&local, fromLuaTable);
     return value_16C;
 }
@@ -287,8 +288,14 @@ Object_6* LuaBinding_AIEnable(LuaBinding* self) {
     struct { LuaObject part; u8 rest[16]; } luaObject_{};
     LuaObject& luaObject = luaObject_.part;
     auto* integer = exe::LuaObject_GetInteger(exe::LuaObject_ArgumentAt(&luaObject2, &luaObject, 0));
-    Object_20* object2 = pointer<Object_20>(s32(addressOf(integer)) * 28 + game::exe::var::ai::slots);
     exe::LuaObject_Destruct(&luaObject, integer);
+    if (::script::noPlayer(s32(addressOf(integer)), "AIEnable")) {
+        auto* resultCount = exe::LuaObject_ResultCount(&luaObject2);
+        exe::LuaObject_Destruct(&luaObject2, resultCount);
+        exe::LuaStateOwner_Close(&luaStateOwner);
+        return resultCount;
+    }
+    Object_20* object2 = pointer<Object_20>(s32(addressOf(integer)) * 28 + game::exe::var::ai::slots);
     const bool boolean = exe::LuaObject_GetBoolean(exe::LuaObject_ArgumentAt(&luaObject2, &luaObject, 1));
     object2->field_0 = boolean;
     exe::LuaObject_Destruct(&luaObject, boolean);

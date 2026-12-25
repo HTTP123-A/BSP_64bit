@@ -38,13 +38,10 @@ def build_env():
     """environment of player.py and pack_player.py (23.12): BSP_GAME_EXE, and BSP_DLSS_SDK from the environment, else "dlss_sdk" of
     local.json.release, else "dlss_sdk" of local.json of the main checkout. It was the environment only: a build agent started without it
     made an exe with DLSS code that pack_player.py then refused, after the whole player build."""
-    e = {'BSP_GAME_EXE': cfg('game_exe')}
-    d = os.environ.get('BSP_DLSS_SDK') or cfg().get('dlss_sdk')
-    if not d:
-        f = main_checkout() + '/local.json'
-        with contextlib.suppress(OSError, ValueError): d = json.load(open(f, encoding='utf-8')).get('dlss_sdk')
-    if d: e['BSP_DLSS_SDK'] = d.replace('\\', '/').rstrip('/')
-    return e
+    sys.path.insert(0, REPO + '/tools/build')
+    try: import build_env as shared                                     # 24.12: the same function serves a bare player.py
+    finally: sys.path.pop(0)
+    cfg('game_exe'); return shared.build_env(main_checkout(), cfg())
 
 
 def dlss_problem(e):

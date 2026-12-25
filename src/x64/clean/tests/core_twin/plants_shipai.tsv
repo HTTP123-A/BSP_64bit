@@ -1,0 +1,149 @@
+torpedoes: an alert that is over runs on	own/ai/torpedo_avoidance.cpp	if (navigation->alertSeconds >= 0.0f) navigation	navigation
+torpedoes: the old way out stays	own/ai/torpedo_avoidance.cpp	navigation->escape = {0.0f, 0.0f};	
+torpedoes: the time does not run	own/ai/torpedo_avoidance.cpp	track.secondsLeft -= seconds;	
+torpedoes: over at 0 seconds, too	own/ai/torpedo_avoidance.cpp	0.0f > track.secondsLeft	0.0f >= track.secondsLeft
+torpedoes: one that is past stays	own/ai/torpedo_avoidance.cpp	|| track.isPassed ||	||
+torpedoes: a track that watches nothing stays	own/ai/torpedo_avoidance.cpp	 || (!track.boat.watched && !track.torpedo.watched)	
+torpedoes: the boat's watch goes on	own/ai/torpedo_avoidance.cpp	endWatch(track->boat, ::game::exe::var::rdata::rdata_CF5C20);	
+torpedoes: the watches end in another order	own/ai/torpedo_avoidance.cpp	endWatch(track->boat, ::game::exe::var::rdata::rdata_CF5C20);	if (track) { endWatch(track->torpedo, ::game::exe::var::rdata::rdata_D214F8); endWatch(track->boat, ::game::exe::var::rdata::rdata_CF5C20); } else
+torpedoes: the old place of the last track is not emptied	own/ai/torpedo_avoidance.cpp	place < last ? tracks.tracks[last].address : 0	tracks.tracks[last].address
+torpedoes: the one that takes the place is left out	own/ai/torpedo_avoidance.cpp	endTrack(tracks, i--);	endTrack(tracks, i);
+torpedoes: a torpedo just dropped counts	own/ai/torpedo_avoidance.cpp	if (isHarmless(track) || 	if (
+torpedoes: the least time in the water does not count yet	own/ai/torpedo_avoidance.cpp	swimTime >= track	swimTime > track
+torpedoes: the captain is not asked	own/ai/torpedo_avoidance.cpp	 || !mayAvoidTorpedoes(navigation)	
+torpedoes: the track is not refreshed	own/ai/torpedo_avoidance.cpp	callVia<bool>(k3_009DC060, ::game::exe::fn::ships::BSP_ShipAi_RefreshContactTrack_Provisional, &track);	
+torpedoes: the angle is no cosine	own/ai/torpedo_avoidance.cpp	toFloat(std::acos(double(angle)))	angle
+torpedoes: no room for an angle below -1	own/ai/torpedo_avoidance.cpp	-1.0f > angle ? kPi	-1.0f > angle ? 0.0f
+torpedoes: 8 degrees run across	own/ai/torpedo_avoidance.cpp	steepness > kAlongside &&	steepness >= kAlongside &&
+torpedoes: 172 degrees run across	own/ai/torpedo_avoidance.cpp	kAgainst > steepness; }	kAgainst >= steepness; }
+torpedoes: one that is past on the right is not seen	own/ai/torpedo_avoidance.cpp	(aside > 0.0f && m.angle > 0.0f) || 	
+torpedoes: one that is past on the left is not seen	own/ai/torpedo_avoidance.cpp	 || (0.0f > aside && 0.0f > m.angle)	
+torpedoes: the length of the torpedo	own/ai/torpedo_avoidance.cpp	 - track.halfLength;	;
+torpedoes: a distance below 0	own/ai/torpedo_avoidance.cpp	if (0.0f > distance) distance = 0.0f;	
+torpedoes: far ones count	own/ai/torpedo_avoidance.cpp	if (!(track.reach > distance)) return kNoTurn;	
+torpedoes: less than a second	own/ai/torpedo_avoidance.cpp	1.0f > time ? 1.0f : time	time
+torpedoes: a torpedo that stands still	own/ai/torpedo_avoidance.cpp	1.0f > time ? 1.0f : time	std::max(1.0f, time)
+torpedoes: half of the hull	own/ai/torpedo_avoidance.cpp	kHullShare = 0.6f	kHullShare = 0.5f
+torpedoes: the way to the crossing the other way round	own/ai/torpedo_avoidance.cpp	 + p(double(torpedosWay) * cosine)	 - p(double(torpedosWay) * cosine)
+torpedoes: the ship has its speed at once	own/ai/torpedo_avoidance.cpp	if (!(mean > 0.0f) || !(mean > now)) return mean;	if (mean > -1e30f) return mean;
+torpedoes: a mean speed below the present one	own/ai/torpedo_avoidance.cpp	 || !(mean > now)	
+torpedoes: always the smaller root	own/ai/torpedo_avoidance.cpp	return smaller > mean ? smaller : larger;	return smaller;
+torpedoes: no root	own/ai/torpedo_avoidance.cpp	if (0.0f > square) return mean;	
+torpedoes: a band beyond full ahead	own/ai/torpedo_avoidance.cpp	!(band.to > kLeast) || 	
+torpedoes: a band beyond full astern	own/ai/torpedo_avoidance.cpp	 || !(kMost > band.from)	
+torpedoes: astern is left out of the prices	own/ai/torpedo_avoidance.cpp	hitsAstern ? kLeast : band.from, band.to	band.from, band.to
+torpedoes: no turn when nearly full ahead is needed	own/ai/torpedo_avoidance.cpp	band.to > kNearlyFull	false
+torpedoes: ahead is left out of the prices	own/ai/torpedo_avoidance.cpp	addUnitPrice(navigation, band.from, kMost);	addUnitPrice(navigation, band.from, band.to);
+torpedoes: ahead and astern weigh alike	own/ai/torpedo_avoidance.cpp	double(kFullAstern)) * -2.0	double(kFullAstern)) * -1.0
+torpedoes: better ahead is forgotten	own/ai/torpedo_avoidance.cpp	++verdicts.betterAhead;	
+torpedoes: better astern is forgotten	own/ai/torpedo_avoidance.cpp	++verdicts.betterAstern;	
+torpedoes: a priced one is forgotten	own/ai/torpedo_avoidance.cpp	addUnitPrice(navigation, band.from, kMost);	addUnitPrice(navigation, band.from, kMost); --verdicts.priced;
+torpedoes: alongside, less room	own/ai/torpedo_avoidance.cpp	p(20.0 + m.room)	p(10.0 + m.room)
+torpedoes: alongside, a torpedo dead ahead	own/ai/torpedo_avoidance.cpp	m.across >= 0.0f ?	m.across > 0.0f ?
+torpedoes: across, the ship's turn the wrong way	own/ai/torpedo_avoidance.cpp	0.0f > m.angle ? m.turnRoom	m.angle > 0.0f ? m.turnRoom
+torpedoes: across, always one side	own/ai/torpedo_avoidance.cpp	turn == kTurnsOnBothSides ? -most : 0.0	0.0
+torpedoes: across, no end of the room	own/ai/torpedo_avoidance.cpp	 && most > across) return	) return
+torpedoes: along with it, too, when it comes against the ship	own/ai/torpedo_avoidance.cpp	m.steepness > kQuarterTurn ? -2.0f : 2.0f	2.0f
+torpedoes: only the last way out	own/ai/torpedo_avoidance.cpp	navigation->escape = navigation->escape + wayOut	navigation->escape = wayOut
+torpedoes: no flight at full speed	own/ai/torpedo_avoidance.cpp	verdicts.betterAhead != 0 || verdicts.betterAstern != 0	verdicts.betterAhead != 0
+torpedoes: more of them ahead, sooner ahead	own/ai/torpedo_avoidance.cpp	(verdicts.betterAhead - verdicts.betterAstern)	(verdicts.betterAstern - verdicts.betterAhead)
+torpedoes: a throttle of 0 is astern	own/ai/torpedo_avoidance.cpp	goesAhead = throttle >= 0.0f;	goesAhead = throttle > 0.0f;
+torpedoes: full ahead has its price, too	own/ai/torpedo_avoidance.cpp	add(kLeast, 0.98f)	add(kLeast, 1.0f)
+torpedoes: full astern has its price, too	own/ai/torpedo_avoidance.cpp	add(-0.48f, kMost)	add(-0.5f, kMost)
+layers: without a ship	own/ai/ship_layers.cpp	if (!navigation->ship) return;	
+layers: the two speeds are asked for in the other order	own/ai/ship_layers.cpp	const float speed = speedAhead(ship);	const float other = callFloatVia(k3_0080FC30, ::game::exe::fn::hullBody::referenceSpeed, ship); const float speed = speedAhead(ship) * (other == other ? 1.0f : 2.0f);
+layers: a member asks the formation	own/ai/ship_layers.cpp	isLedByPlayer(ship) ?	!isLedByPlayer(ship) ?
+layers: a landing ship at sea	own/ai/ship_layers.cpp	 && callVirtual<bool>(ship, 67)	
+layers: too low for the map	own/ai/ship_layers.cpp	layer < lowest ? lowest : 	
+layers: too high for the map is the lowest	own/ai/ship_layers.cpp	layer > highest ? highest	layer > highest ? lowest
+layers: the choice has no pause	own/ai/ship_layers.cpp	navigation->untilLayerChoice -= seconds;	
+layers: the looks at the goal have no pause	own/ai/ship_layers.cpp	navigation->untilGoalLook -= seconds;	
+layers: both looks in one step	own/ai/ship_layers.cpp	else if (0.0f >= navigation->untilGoalLook) isOther =	if (0.0f >= navigation->untilGoalLook) isOther |=
+layers: the next look just due	own/ai/ship_layers.cpp	if (0.0f >= navigation->untilDepthLook)	if (0.0f > navigation->untilDepthLook)
+layers: the choice just due	own/ai/ship_layers.cpp	0.0f > navigation->untilLayerChoice	0.0f >= navigation->untilLayerChoice
+layers: another layer ahead changes nothing	own/ai/ship_layers.cpp	if (isOther || 0.0f	if (0.0f
+layers: the pause begins anew	own/ai/ship_layers.cpp	navigation->untilDepthLook += pause	navigation->untilDepthLook = pause
+layers: a slow ship looks as often	own/ai/ship_layers.cpp	0.1f, 2.0f, 0.6f, 1.0f	0.1f, 1.0f, 0.6f, 1.0f
+layers: the pauses are mixed up	own/ai/ship_layers.cpp	pause(avoidSettings().depthLook)	pause(avoidSettings().goalLook)
+layers: astern it looks ahead	own/ai/ship_layers.cpp	isAhead ? navigation->placeAhead : navigation->placeAstern	navigation->placeAhead
+layers: astern as far as ahead	own/ai/ship_layers.cpp	0.1f, 0.0f, 0.4f, 1.0f	0.1f, 0.0f, 0.5f, 1.5f
+layers: ahead less far	own/ai/ship_layers.cpp	0.1f, 0.0f, 0.5f, 1.5f	0.1f, 0.0f, 0.5f, 1.0f
+layers: looks again at the same place	own/ai/ship_layers.cpp	if (!hasMoved(place, navigation->depthLookedAt)) return false;	
+layers: does not keep the place of the look	own/ai/ship_layers.cpp	navigation->depthLookedAt = place;	
+layers: one step down only	own/ai/ship_layers.cpp	if (!isForbidden(place, layer)) break;	break;
+layers: down through all layers	own/ai/ship_layers.cpp	if (!isForbidden(place, layer)) break;	
+layers: no way up again	own/ai/ship_layers.cpp	layer < navigation->groupLayer) {	false) {
+layers: up at the layer of the formation, too	own/ai/ship_layers.cpp	layer < navigation->groupLayer) {	layer <= navigation->groupLayer) {
+layers: up into a zone	own/ai/ship_layers.cpp	next > layer && !isForbidden(place, next)	next > layer
+layers: without a goal it keeps the old one	own/ai/ship_layers.cpp	navigation->goalLookedAt = {kNowhere, kNowhere};	
+layers: without a goal, the layer of the last one	own/ai/ship_layers.cpp	navigation->goalLayer = navigation->layerHere;	
+layers: straight to the goal is no goal	own/ai/ship_layers.cpp	 && steering.mode != kGoToPointDirectly	
+layers: the layer at the goal only falls	own/ai/ship_layers.cpp	        layer = navigation->groupLayer;	
+layers: below the need of the class	own/ai/ship_layers.cpp	layer = std::max(layer, navigation->classLayer);	
+layers: the need of the class is another layer	own/ai/ship_layers.cpp	const bool isOther = layer != before;	const bool isOther = std::max(layer, navigation->classLayer) != before;
+layers: near the shore for ever	own/ai/ship_layers.cpp	navigation->isNearShore = 0;	
+layers: the goal does not count	own/ai/ship_layers.cpp	navigation->goalLayer < navigation->groupLayer ? layerForGoal(navigation) : 	
+layers: near the goal as far off	own/ai/ship_layers.cpp	if (isNear(goal)) return navigation->goalLayer;	
+layers: the free water by the goal is not looked for	own/ai/ship_layers.cpp	while (isNear(freeWaterNear(goal, layer)))	while (isNear(goal))
+layers: below the layer of the goal	own/ai/ship_layers.cpp	if (layer <= navigation->goalLayer) break;	if (layer < navigation->goalLayer || layer == below(layer)) break;
+layers: chooses in spite of being high enough	own/ai/ship_layers.cpp	if (navigation->layerHere >= navigation->layer) return;	if (navigation->layerHere > navigation->layer) return;
+layers: up through a zone	own/ai/ship_layers.cpp	if (isForbidden(navigation->place, next)) {	if (false) {
+layers: the clearance	own/ai/ship_layers.cpp	kClearance = 3.0f	kClearance = 4.0f
+layers: at the shore, a way of no length	own/ai/ship_layers.cpp	if (1.0f > distance) {	if (0.0f > distance) {
+layers: the way to the shore instead of off it	own/ai/ship_layers.cpp	freeWaterNear(navigation->place, next) - navigation->place	navigation->place - freeWaterNear(navigation->place, next)
+layers: a shore below the wanted layer	own/ai/ship_layers.cpp	if (next < navigation->layer || 	if (
+layers: farther off than the full circle	own/ai/ship_layers.cpp	 || navigation->shoreDistance > navigation->fullTurnRadius	
+layers: a layer that the map has not	own/ai/ship_layers.cpp	found->number < needed ? above(found->number) : found->number	found->number
+layers: above the layer that is free	own/ai/ship_layers.cpp	std::min(navigation->layerHere, layerOfFormation(navigation))	layerOfFormation(navigation)
+sides: nobody	own/ai/avoided_sides.cpp	if (navigation->avoids < 0) return false;	
+sides: the ship's orders	own/ai/avoided_sides.cpp	!::weapons::director::shipSettingsOf(director).avoidsShips || 	
+sides: another order	own/ai/avoided_sides.cpp	.avoidsShips	.avoidsLand
+sides: the game's settings	own/ai/avoided_sides.cpp	 || !avoidanceRules().avoidFriends	
+sides: all are asked for	own/ai/avoided_sides.cpp	side == kAvoidAll || 	
+sides: all are avoided	own/ai/avoided_sides.cpp	navigation->avoids == kAvoidAll || 	
+bearing: searches while it is off	own/ai/free_bearing.cpp	!zones.isOn || 	
+bearing: a way of nothing	own/ai/free_bearing.cpp	 || kLeastWay > query->reach) return	) return
+bearing: the smaller room for the box	own/ai/free_bearing.cpp	room = std::max(query->roomRight, query->roomLeft)	room = std::min(query->roomRight, query->roomLeft)
+bearing: the box without the room	own/ai/free_bearing.cpp	 + p(double(room) * room)	
+bearing: the zones for another depth	own/ai/free_bearing.cpp	{half, half}, query->layer}	{half, half}, query->layer + 1}
+bearing: no zones	own/ai/free_bearing.cpp	if (!zones.lines.first) return false;	
+bearing: the place that was hit itself	own/ai/free_bearing.cpp	return seen - direction; }	return seen; }
+bearing: round the other side of the second zone	own/ai/free_bearing.cpp	otherSide(side), true	side, true
+bearing: a second zone is not seen	own/ai/free_bearing.cpp	            corner = seen;	
+bearing: any turn will do	own/ai/free_bearing.cpp	return {mostTurn > turn, bearing, turn};	return {true, bearing, turn};
+bearing: easy turns	own/ai/free_bearing.cpp	kEasyTurn = 1.30899704f	kEasyTurn = 1.4f
+bearing: hard turns	own/ai/free_bearing.cpp	kHardTurn = 0.785398185f	kHardTurn = 0.7f
+bearing: a second try after one free side	own/ai/free_bearing.cpp	        if (!on.isFree && !back.isFree) {	        if (!on.isFree || !back.isFree) {
+bearing: the second try walks as the first	own/ai/free_bearing.cpp	wayRound(piece, kOn, false, planned	wayRound(piece, kOn, true, planned
+bearing: the larger turn	own/ai/free_bearing.cpp	on.turn > back.turn	back.turn > on.turn
+bearing: a side that is not free	own/ai/free_bearing.cpp	!(back.isFree && on.turn > back.turn) ? on	false ? on
+bearing: keeps the old direction for the room	own/ai/free_bearing.cpp	            direction = directionTo(query->bearing);	
+bearing: the new way is not looked at	own/ai/free_bearing.cpp	            if (search.pieceInWay(end)) end = search.shortOf(direction);	
+bearing: always asks for room	own/ai/free_bearing.cpp	if (kLeastRoom > query->roomLeft && kLeastRoom > query->roomRight) return isOther;	
+bearing: room on one side is none	own/ai/free_bearing.cpp	kLeastRoom > query->roomLeft && kLeastRoom	kLeastRoom > query->roomLeft || kLeastRoom
+bearing: too short a way gives an answer	own/ai/free_bearing.cpp	if (kLeastWay > corridor.length) return false;	if (kLeastWay > corridor.length) return isOther;
+bearing: the sides are mixed up	own/ai/free_bearing.cpp	std::max(a.x, b.x) > -roomRight && roomLeft > std::min(a.x, b.x)	std::max(a.x, b.x) > -roomLeft && roomRight > std::min(a.x, b.x)
+bearing: pieces astern count	own/ai/free_bearing.cpp	return std::max(a.y, b.y) > 0.0f && 	return 
+bearing: pieces beyond the end count	own/ai/free_bearing.cpp	length > std::min(a.y, b.y) && 	
+bearing: the part astern is not cut off	own/ai/free_bearing.cpp	if (0.0f > a.y) a = {crossing(a, b, 0.0f), 0.0f};	if (0.0f > a.y) {}
+bearing: the part astern of the end is not cut off	own/ai/free_bearing.cpp	else if (0.0f > b.y) b = {crossing(b, a, 0.0f), 0.0f};	
+bearing: the part beyond the start is not cut off	own/ai/free_bearing.cpp	if (a.y > length) a = {crossing(a, b, length), length};	if (a.y > length) {}
+bearing: the part beyond the end is not cut off	own/ai/free_bearing.cpp	else if (b.y > length) b = {crossing(b, a, length), length};	
+bearing: as much room close by	own/ai/free_bearing.cpp	return std::min(room, ahead / kOpening);	return room;
+bearing: another opening	own/ai/free_bearing.cpp	kOpening = 1.25f	kOpening = 1.2f
+bearing: a zone across the way goes to the right	own/ai/free_bearing.cpp	 && !(-mostRight > mostLeft)	 && !(0.0f > mostRight)
+bearing: every zone pushes, not the strongest	own/ai/free_bearing.cpp	pushes.fromLeft = std::min(pushes.fromLeft, 	pushes.fromLeft = (pushes.fromLeft + 
+bearing: the left end of the piece	own/ai/free_bearing.cpp	(b.x - roomAt(corridor.roomLeft, b.y))	(a.x - roomAt(corridor.roomLeft, a.y))
+bearing: the push is not by the distance	own/ai/free_bearing.cpp	+ a.x) / std::max(1.0f, a.y)	+ a.x) / std::max(100.0f, a.y)
+bearing: pushes from the right only	own/ai/free_bearing.cpp	pushes.fromRight + pushes.fromLeft	pushes.fromRight
+bearing: turns to the zone	own/ai/free_bearing.cpp	std::atan(double{push})	std::atan(-double{push})
+bearing: only the first piece	own/ai/free_bearing.cpp	piece; piece = piece->following())	piece; piece = nullptr)
+bearing: the first outline only	own/ai/free_bearing.cpp	next.get() : nextOutline.get()	next.get() : nullptr
+hull: astern as ahead	own/ai/hull_geometry.cpp	placeOnKeel(ship, -navigation->keepsAway)	placeOnKeel(ship, navigation->keepsAway)
+hull: an old matrix	own/ai/hull_geometry.cpp	    positionOf(ship);                                                        // brings	    // brings
+hull: a long direction	own/ai/hull_geometry.cpp	ahead * callFloatVia	ahead * 1.01f * callFloatVia
+hull: right and left	own/ai/hull_geometry.cpp	{-navigation->ahead.y, navigation->ahead.x}	{navigation->ahead.y, -navigation->ahead.x}
+hull: one direction for both sides	own/ai/hull_geometry.cpp	navigation->left = opposite(navigation->right)	navigation->left = navigation->right
+hull: the same circle twice	own/ai/hull_geometry.cpp	navigation->turnCentres[1] = navigation->place - toCentre	navigation->turnCentres[1] = navigation->place + toCentre
+hull: top and bottom	own/ai/hull_geometry.cpp	navigation->mostHeight = most.y;	navigation->mostHeight = least.y;
+hull: no body	own/ai/hull_geometry.cpp	navigation->leastHeight = -10.0f;	

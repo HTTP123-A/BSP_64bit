@@ -135,6 +135,7 @@ def test_release():
     R = T + '/tree'; put('tree/docs/git_scan.md', 'names'); put('tree/a.txt', 'good\n'); put('tree/.gitignore', 'out/\n'); put('tree/tools/build/exe_names.py'); put('tree/tools/checks/mission_counts.py')
     put('tree/src/x64/clean/changes/a.tsv', 'r\n'); put('tree/src/x64/clean/MOD_CHANGES.tsv', 'head\nr\n'); e = {'GIT_%s_%s' % (x, y): 'x' for x in ('AUTHOR', 'COMMITTER') for y in ('NAME', 'EMAIL')}
     git = lambda *a: kit.git('-c', 'core.hooksPath=none', '-c', 'core.autocrlf=false', *a, cwd=R, env=e)
+    for k in ('GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'GIT_COMMON_DIR'): os.environ.pop(k, None)   # set by a git hook: they would win over the folder (temp_git_check.py)
     git('init', '-q', '-b', 'main'); git('add', '-A'); git('commit', '-qm', 'one'); git('update-ref', 'refs/remotes/origin/main', 'HEAD'); git('checkout', '-qb', 'b12'); put('tree/a.txt', 'better\n'); git('commit', '-qam', 'two'); c = git('rev-parse', 'HEAD')
     tree = lambda: (lambda bad: kit.refuse(' '.join(bad)) if bad else None)(release.check_tree()[2])
     case('a clean tree', None, tree); put('tree/a.txt', 'x'); case('changes not committed', 'not committed', tree); put('tree/a.txt', 'better\n')
@@ -284,6 +285,9 @@ def test_data():
     put('tree/tools/checks/scene_grid.py', 'import sys, os; bad = os.path.exists(sys.argv[2] + "/scripts/far.lua"); print("scene_grid: 1 scenes, " + ("1 with units outside" if bad else "every unit inside its grid")); sys.exit(bad)')
     put('dat_far/models/ship.mmod', 'x'); put('dat_far/scripts/far.lua', 'x')
     case('a data overlay with units outside the spatial grid (B20.51 IJN12 STOP)', 'outside the spatial grid', release.record_data, kit.State('B1.2', True), T + '/dat_far')
+    put('tree/tools/checks/mode_boxes.py', 'import sys, os; bad = os.path.exists(sys.argv[2] + "/scripts/box.lua"); print("mode_boxes: planted"); sys.exit(bad)')
+    put('dat_box/models/ship.mmod', 'x'); put('dat_box/scripts/box.lua', 'x')
+    case('a data overlay that loses units of a skirmish mode (siege11 24.12)', 'loses units of a skirmish mode', release.record_data, kit.State('B1.2', True), T + '/dat_box')
     case('--data outside build', '--data belongs to build', release.main, ['fly', 'B1.2', '--data', d, '--dry'])
     S = kit.State('B1.2'); release.record_data(S, d); S = kit.State('B1.2'); did = S['data']['id']; exe = release.meant('B1.2'); data = flights.main_manifest(True)
     assert S['data']['files'] == 2 and len(did) == 16
@@ -320,11 +324,13 @@ def test_linux():
             return 0, ('EXISTS ' if f in big['files'] else '') + ('INSTALLED' if 'R/' + n in big['files'] else '')
         if 'mv %s.part' in cmd or ('mkdir -p $L/release' in cmd):
             f = cmd.split('test ! -e ')[1].split(';')[0]; big['files'].add(f); return 0, 'PKG PASS (10 files)\n%s\n%s\n%s\n' % (ID, 'c' * 16, 'b' * 16)
-        if 'sha256sum' in cmd and 'MANIFEST' in cmd: return 0, ID + '\nPKG PASS (10 files)\n'
-        if 'pctest' in cmd: return 0, big.get('selftest', 'OK x\nFAIL SDL2 (apt: libsdl2-2.0-0): MISSING\nBSP SELFTEST FAIL (1 problem)\n')
-        if 'mkdir -p bsp_release' in cmd:
+        if 'mkdir -p bsp_release;' in cmd:
+            assert 'echo "%s  ' % ID in cmd and '| sha256sum -c' in cmd and 'verify' in cmd and '| tail' not in cmd.split('mv ')[0], cmd   # the id of the build, before `current` moves
             n = cmd.split('test ! -e ')[1].split(';')[0]; big['files'].add('R/' + n); big['previous'] = big['current'] or big['previous']; big['current'] = n
             return 0, 'PKG PASS (10 files)\ncurrent %s previous %s' % (n, big['previous'] or 'none')
+        if 'pctest' in cmd and 'sha256sum' in cmd: return 0, big.get('pc_copy', ID + '  x/MANIFEST.tsv\nPKG PASS (10 files)\n')
+        if 'sha256sum' in cmd and 'MANIFEST' in cmd: return 0, ID + '\nPKG PASS (10 files)\n'
+        if 'pctest' in cmd: return 0, big.get('selftest', 'OK x\nFAIL SDL2 (apt: libsdl2-2.0-0): MISSING\nBSP SELFTEST FAIL (1 problem)\n')
         if 'readlink previous' in cmd: big['current'], big['previous'] = big['previous'], big['current']; return 0, 'current %s previous %s' % (big['current'], big['previous'])
         return 1, 'unknown ' + cmd[:60]
 
@@ -333,9 +339,9 @@ def test_linux():
             return 0, 'DATA %s 100 files\n' % big.get('pc_data', big['data']) + '\n'.join('FLY %s %s x' % (k, big.get('fly_pc_' + k, 'PASS')) for k in ('m1', 'm5', 'm3', 'm4') if ' ' + k in cmd)
         if ' data' in cmd: return 0, 'DATA %s 100 files' % big['data']
         if 'm7_dxvk_check' in cmd: return 0, big.get('dxvk', 'DXVK_BSP PASS\nDXVK_BSP PLANT CAUGHT (rt)\nDXVK_BSP PLANT CAUGHT (nvx)\n')
-        return 0, '\n'.join('FLY %s M%s %s x' % (k, k[1], big.get('fly_' + k, 'PASS')) for k in ('m1', 'm5', 'm3', 'm4') if ' ' + k in cmd)
+        return 0, '\n'.join('FLY %s %s%s x' % (k, 'M%s ' % k[1] if k[0] == 'm' else '', big.get('fly_' + k, 'PASS')) for k in ('m1', 'm5', 'm3', 'm4', 'look') if ' ' + k in cmd)
     good = lambda: ('0' * 40, 'linux_m1', [])   # a new list each time: build appends to it
-    linux.ssh, linux.lane_run, linux.check_tree = ssh, lane_run, good
+    linux.ssh, linux.lane_run, linux.check_tree, linux.rtflicker_run = ssh, lane_run, good, lambda n: 'RT FLICKER GAME %s\nRT FLICKER GAME PLANT CAUGHT (x)' % big.get('rtflicker', 'PASS')
     def krun(cmd, **kw):
         if any('lane_build.sh' in str(x) for x in cmd):
             big['lane_builds'] = big.get('lane_builds', 0) + 1
@@ -377,14 +383,21 @@ def test_linux():
         case('install before any flight', 'no PASS for package', release.main, ['install', 'L20.1', '--linux', '--note', 'the first Linux build'])
         big['fly_m4'] = 'FAIL'; case('a flight fails', 'NOT passed: m4', lambda: release.main(['fly', 'L20.1', '--linux']) and kit.refuse('NOT passed: m4'))
         big['fly_m4'] = 'PASS'; case('fly again: only m4 is missing', None, release.main, ['fly', 'L20.1', '--linux'])
-        assert [r['kind'] for r in kit.State('L20.1')['flights']][-1] == 'm4' and len(kit.State('L20.1')['flights']) == 10, [r['kind'] for r in kit.State('L20.1')['flights']]
+        assert [r['kind'] for r in kit.State('L20.1')['flights']][-1] == 'm4' and len(kit.State('L20.1')['flights']) == 12, [r['kind'] for r in kit.State('L20.1')['flights']]
         big['pc_data'] = 'f' * 16; big['fly_m1'] = 'FAIL'; case('pctest has other game data: its flights fail', 'NOT passed', lambda: release.main(['fly', 'L20.1', '--linux', '--again']) and kit.refuse('NOT passed'))
-        assert all(r['verdict'] == 'FAIL' for r in kit.State('L20.1')['flights'][-9:] if r['kind'].startswith('pc_'))
+        assert all(r['verdict'] == 'FAIL' for r in kit.State('L20.1')['flights'][-10:] if r['kind'].startswith('pc_') and r['kind'] != 'pc_rtflicker')   # (the flicker gate flies on its own game data)
+        for bad in ('b' * 64 + '  x/MANIFEST.tsv\nPKG PASS (10 files)\n', ID + '  x/MANIFEST.tsv\nFAIL bin/bsp_native: DAMAGED\nPKG FAIL (1)\n', ''):   # pctest's bad RAM: another manifest, a damaged file, no answer
+            big['pc_copy'] = bad; case('pctest got a damaged copy: its flights do not count', 'NOT passed', lambda: release.main(['fly', 'L20.1', '--linux', '--again']) and kit.refuse('NOT passed'))
+        big.pop('pc_copy')
+        big['rtflicker'] = 'FAIL: rt (rock 0.340 > 0.057)'; case('ray-traced shadows flicker', 'NOT passed', lambda: release.main(['fly', 'L20.1', '--linux', '--again']) and kit.refuse('NOT passed'))
+        assert [r['verdict'] for r in kit.State('L20.1')['flights'] if r['kind'] == 'pc_rtflicker'][-1] == 'FAIL'; big['rtflicker'] = 'PASS'
         big.pop('pc_data'); big.pop('fly_m1'); case('fly again after the sync', None, release.main, ['fly', 'L20.1', '--linux'])
         big['data'] = 'e' * 16; case('other game data: the flights count no more', 'no PASS for package', release.main, ['install', 'L20.1', '--linux', '--note', 'the first Linux build'])
         big['data'] = 'd' * 16
         assert linux.grade_selftest('FAIL lib/x.so: GLIBC_2.38\nBSP SELFTEST FAIL (1 problem)')[0] == 'FAIL'
         assert linux.grade_selftest('OK a\nFAIL SDL2 (apt: libsdl2-2.0-0): MISSING\nBSP SELFTEST FAIL (1 problem)')[0] == 'PASS'
+        assert linux.grade_rtflicker('RT FLICKER GAME PASS\nRT FLICKER GAME PLANT CAUGHT (x)')[0] == 'PASS'
+        for t in ('RT FLICKER GAME FAIL: rt (rock 0.340 > 0.057)\nRT FLICKER GAME PLANT CAUGHT (x)', 'RT FLICKER GAME PASS\nRT FLICKER GAME PLANT MISSED (x)', 'RT FLICKER GAME PASS', 'ssh: timed out', ''): assert linux.grade_rtflicker(t)[0] == 'FAIL', t
         case('install without a note', 'note', release.main, ['install', 'L20.1', '--linux'])
         case('install L20.1', None, release.main, ['install', 'L20.1', '--linux', '--note', 'the first Linux build'])
         assert big['current'] == 'L20.1'

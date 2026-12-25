@@ -1,0 +1,322 @@
+{
+ "format": "missionkit/1",
+ "id": "newmis/ww2_river_plate_spee",
+ "title": "River Plate: Admiral Graf Spee",
+ "tree_id": "WW2RPLS",
+ "date": [1939, 12, 13],
+ "player_party": "Japanese",
+ "kind": "strike",
+ "source": {"scn": "universe/scenes/missions/newmis/ww2_river_plate_spee.scn", "nav": "universe/scenes/missions/newmis/ww2_river_plate_spee.nav", "lua": "scripts/missions/newmis/ww2_river_plate_spee.lua"},
+ "map": {"border_x": 42000, "border_y": 42000, "border_full_width": true, "nav_half": 22000, "nav_cells": 440, "landscapes": [], "fog_end": 8000},
+ "bases": [],
+ "paths": [
+  {"name": "RP_ForceG", "new": true, "points": [[6000, -4000], [8600, -2500], [11200, -1000]]},
+  {"name": "RP_ExeterWest", "new": true, "points": [[6000, -3700], [2500, -3300], [-2000, -2300], [-6000, -300]]},
+  {"name": "RP_Division1North", "new": true, "points": [[8300, -2200], [8200, 1000], [6000, 4500], [3000, 7500]]},
+  {"name": "RP_ExeterOut", "new": true, "points": [[-1000, -9000], [0, -15000], [0, -19500]]}
+ ],
+ "points": [
+  {"name": "OpenSea", "x": -2000, "z": 14000, "kind": "NavPoint"},
+  {"name": "Montevideo", "x": -17000, "z": 6000, "kind": "NavPoint"}
+ ],
+ "mk": {"script": "lua/ww2_river_plate_spee.own.lua", "runtime": "runtime/mk_stages.lua", "key_prefix": "mk_rpls_", "log_id": "ww2_river_plate_spee", "tick": "luaPlateObjectives", "think": "luaPlate_think", "hooks": {"setup": "luaPlateSetupUnit", "say": "luaPlateSay", "status": "luaPlateStatus"}, "flight": {"stand": 4500, "prio": ["Exeter"], "prio_until": "ExeterOut", "go": {"stage": 3, "to": "OpenSea"}}, "mock": {"want": {"idle": "lost"}, "random": "damage", "scenarios": {"win_sea": {"want": "won", "hits": [{"unit": "Exeter", "from": 250, "per_min": 0.15, "floor": 0.45}, {"unit": "Ajax", "from": 450, "per_min": 0.1, "floor": 0.5}, {"unit": "Achilles", "from": 450, "per_min": 0.1, "floor": 0.5}], "go": [{"unit": "GrafSpee", "at": 900, "to": "OpenSea"}]}, "win_shaken": {"want": "won", "hits": [{"unit": "Exeter", "from": 250, "per_min": 0.15, "floor": 0.45}, {"unit": "Ajax", "from": 450, "per_min": 0.1, "floor": 0.3}, {"unit": "Achilles", "from": 450, "per_min": 0.1, "floor": 0.3}, {"unit": "GrafSpee", "from": 250, "per_min": 0.05, "floor": 0.3}], "go": [{"unit": "GrafSpee", "at": 700, "to": "OpenSea"}]}, "win_time": {"want": "won", "hits": [{"unit": "Exeter", "from": 250, "per_min": 0.15, "floor": 0.45}], "go": [{"unit": "GrafSpee", "at": 900, "to": "OpenSea"}]}, "loss_early_run": {"want": "lost", "go": [{"unit": "GrafSpee", "at": 60, "to": "OpenSea"}]}}}},
+ "scale": {"distance": 0.31, "note": "engine m = history m x 0.31; ship speeds are the real ones (m/s); the on-screen map shows 1 km per 500 m"},
+ "units": [
+  {"name": "Ajax", "side": "Allied", "class": "PACK3_Fiji", "class_id": 263, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": 6000, "z": -4000, "hdg": 60, "hidden": false, "group": "Division1", "designated": false, "upgradeable": false, "ranges": {"gun": 7130, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 180},
+  {"name": "Achilles", "side": "Allied", "class": "PACK3_Fiji", "class_id": 263, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": 5567, "z": -4250, "hdg": 60, "hidden": false, "group": "Division1", "designated": false, "upgradeable": false, "ranges": {"gun": 7130, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 180, "command": "Follow", "command_target": "Ajax"},
+  {"name": "Exeter", "side": "Allied", "class": "York", "class_id": 21, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": 5134, "z": -4500, "hdg": 60, "hidden": false, "group": "ExeterGrp", "designated": false, "upgradeable": false, "ranges": {"gun": 8990, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 175},
+  {"name": "GrafSpee", "side": "Japanese", "class": "GrafSpee", "class_id": 870, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": -3050, "z": 6000, "hdg": 150, "hidden": false, "group": "Raider", "designated": true, "upgradeable": false, "ranges": {"gun": 11315, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 162}
+ ],
+ "groups": [
+  {"id": "Division1", "side": "Allied", "role": "surface", "leader": "Ajax", "units": ["Ajax", "Achilles"], "stage": 1, "spawn": "start", "path": "RP_ForceG", "note": "1st Division: Ajax (Commodore Harwood) and Achilles, 500 m apart"},
+  {"id": "ExeterGrp", "side": "Allied", "role": "surface", "leader": "Exeter", "units": ["Exeter"], "stage": 1, "spawn": "start", "path": null, "follow": {"group": "Division1", "offset": [-866, -500]}, "note": "third ship of the line until the split of stage 2"},
+  {"id": "Raider", "side": "Japanese", "role": "surface", "leader": "GrafSpee", "units": ["GrafSpee"], "stage": 1, "spawn": "start", "path": null, "note": "Admiral Graf Spee alone, as in history"}
+ ],
+ "objectives": [
+  {"level": "primary", "n": 1, "id": "SpeeExeter", "text": "mk_rpls_obj_p1", "kind": "destroy", "targets": ["Exeter"], "stage": 2, "score": 2000, "rule": "done when Exeter hull <= 0.5 (she withdraws) or sunk"},
+  {"level": "primary", "n": 2, "id": "SpeeAlive", "text": "mk_rpls_obj_p2", "kind": "protect", "targets": ["GrafSpee"], "stage": 1, "score": 1000, "rule": "failed when she is sunk; done at the win"},
+  {"level": "primary", "n": 3, "id": "SpeeSea", "text": "mk_rpls_obj_p3", "kind": "other", "targets": [], "stage": 3, "score": 1500, "rule": "done within 1500 m of OpenSea, only after primary/1"},
+  {"level": "secondary", "n": 1, "id": "SpeeShake", "text": "mk_rpls_obj_s1", "kind": "other", "targets": [], "stage": 3, "score": 1500, "rule": "at the win: no living cruiser within 9000 m"},
+  {"level": "secondary", "n": 2, "id": "SpeeHull", "text": "mk_rpls_obj_s2", "kind": "protect", "targets": ["GrafSpee"], "stage": 1, "score": 1000, "rule": "at the win: hull >= 0.50"},
+  {"level": "hidden", "n": 1, "id": "SpeeAll", "text": "mk_rpls_obj_h1", "kind": "destroy", "targets": ["Exeter", "Ajax", "Achilles"], "stage": 2, "score": 2000, "rule": "all three sunk; counts as the win at once"}
+ ],
+ "stages": [
+  {
+   "n": 1,
+   "title": "mk_rpls_s1_title",
+   "start": {
+    "t": 0
+   },
+   "end": {
+    "any": [
+     {
+      "t": 150
+     },
+     {
+      "when": "Mission.SpeeRange <= 11000"
+     }
+    ]
+   },
+   "objectives": [
+    "primary/2",
+    "secondary/2"
+   ],
+   "orders": [
+    {
+     "group": "Division1",
+     "path": "RP_ForceG",
+     "mode": "simple"
+    },
+    {
+     "group": "ExeterGrp",
+     "follow": "Division1",
+     "offset": [
+      -866,
+      -500
+     ]
+    }
+   ],
+   "waves": [],
+   "texts": {
+    "start": "mk_rpls_dlg_masts"
+   }
+  },
+  {
+   "n": 2,
+   "title": "mk_rpls_s2_title",
+   "start": {
+    "after": 1,
+    "delay": 2
+   },
+   "end": {
+    "all": [
+     {
+      "when": "Mission.ExeterOut"
+     },
+     {
+      "when": "Mission.LightsBroken"
+     }
+    ]
+   },
+   "objectives": [
+    "primary/1",
+    "hidden/1"
+   ],
+   "orders": [
+    {
+     "group": "ExeterGrp",
+     "path": "RP_ExeterWest",
+     "mode": "simple"
+    },
+    {
+     "group": "Division1",
+     "path": "RP_Division1North",
+     "mode": "simple"
+    }
+   ],
+   "waves": [],
+   "texts": {
+    "start": "mk_rpls_dlg_cruisers"
+   },
+   "on_start": "luaPlateFight"
+  },
+  {
+   "n": 3,
+   "title": "mk_rpls_s3_title",
+   "start": {
+    "after": 2,
+    "delay": 2
+   },
+   "end": {
+    "any": [
+     {
+      "when": "Mission.SpeeAtSea"
+     },
+     {
+      "when": "Mission.AllSunk"
+     }
+    ]
+   },
+   "objectives": [
+    "primary/3",
+    "secondary/1"
+   ],
+   "orders": [],
+   "waves": [],
+   "texts": {
+    "start": "mk_rpls_dlg_north"
+   },
+   "on_start": "luaPlateShadow"
+  }
+ ],
+ "timeline": [
+  {"t": 0, "event": "Graf Spee on course 150; Force G 13.3 km to the south-east in one line, course 060", "trigger": "luaIn -> MK_Start"},
+  {"t": 150, "event": "the British split: Exeter west, Ajax and Achilles north", "trigger": "stage 1 end"},
+  {"t": 210, "event": "Graf Spee may fire from 11315 m; Exeter comes on to 5000 m, the light cruisers stand off at 6900 m near the edge of their range", "trigger": "range"},
+  {"t": null, "event": "Exeter withdraws south on RP_ExeterOut and is not hunted for the objective any more", "trigger": "Exeter hull <= 0.5 -> ExeterOut"},
+  {"t": null, "event": "the light cruisers make one torpedo run together", "trigger": "once, 300 s after stage 2 start"},
+  {"t": null, "event": "Harwood breaks off: the light cruisers hold fire and shadow at 8500 m, turn away when she closes; one that is hit again (8 % hull) drops back to 11000 m", "trigger": "mean hull of the living light cruisers <= 0.7, one of them sunk, or 480 s of stage 2; and Exeter out"},
+  {"t": null, "event": "WIN: within 1500 m of OpenSea after primary/1, or all three cruisers sunk", "trigger": "stage 3 end / hidden 1", "type": "win"},
+  {"t": null, "event": "LOSS: Graf Spee sunk | t 2700 (British reinforcements)", "trigger": "luaPlateObjectives", "type": "loss"}
+ ],
+ "unit_select": {"mission_id": "WW2RPLS", "side": "japanese", "changeables": [], "rows": [{"class_id": 870, "class": "GrafSpee", "type": "Cruiser", "count": 1, "kind": "designated", "units": ["GrafSpee"]}]},
+ "strings": {
+  "mk_rpls_s1_title": {
+   "en": "Masts on the horizon",
+   "ja": "水平線のマスト",
+   "zh-TW": "海平線上的船影",
+   "th": "เสา|กระโดง|ที่|ขอบ|ฟ้า",
+   "vi": "Cột buồm nơi chân trời"
+  },
+  "mk_rpls_s2_title": {
+   "en": "One against three",
+   "ja": "1対3",
+   "zh-TW": "以一敵三",
+   "th": "หนึ่ง|ต่อ|สาม",
+   "vi": "Một chọi ba"
+  },
+  "mk_rpls_s3_title": {
+   "en": "Break out to the north",
+   "ja": "北へ脱出せよ",
+   "zh-TW": "向北突圍",
+   "th": "ฝ่า|ออก|ไป|ทาง|เหนือ",
+   "vi": "Đột phá lên phía bắc"
+  },
+  "mk_rpls_obj_p1": {
+   "en": "Sink HMS Exeter or drive her out of the fight",
+   "ja": "エクセターを撃沈するか、戦列から離脱させよ",
+   "zh-TW": "擊沉埃克塞特號或迫使她退出戰鬥",
+   "th": "จม|เอ็กซิเตอร์|หรือ|ขับ|ให้|พ้น|การ|รบ",
+   "vi": "Đánh chìm HMS Exeter hoặc buộc nó rời trận"
+  },
+  "mk_rpls_obj_p2": {
+   "en": "Admiral Graf Spee must survive",
+   "ja": "アドミラル・グラーフ・シュペーを守り抜け",
+   "zh-TW": "斯佩伯爵海軍上將號必須存活",
+   "th": "แอดมิรัล|กราฟ|ชเป|ต้อง|รอด",
+   "vi": "Admiral Graf Spee phải sống sót"
+  },
+  "mk_rpls_obj_p3": {
+   "en": "Reach the open sea in the north",
+   "ja": "北の外洋へ到達せよ",
+   "zh-TW": "抵達北方的外海",
+   "th": "ไป|ให้|ถึง|ทะเล|เปิด|ทาง|เหนือ",
+   "vi": "Ra tới biển khơi ở phía bắc"
+  },
+  "mk_rpls_obj_s1": {
+   "en": "Finish at least 18 km from every British cruiser",
+   "ja": "離脱時に全英巡洋艦から18 km以上離れよ",
+   "zh-TW": "撤離時與每艘英軍巡洋艦相距至少18公里",
+   "th": "เมื่อ|ถอนตัว ให้|อยู่|ห่าง|จาก|เรือ|ลาดตระเวน|อังกฤษ|ทุก|ลำ|อย่าง|น้อย 18 กม.",
+   "vi": "Khi thoát ly, giữ khoảng cách ít nhất 18 km với từng tuần dương hạm Anh"
+  },
+  "mk_rpls_obj_s2": {
+   "en": "Finish with at least 50% of Graf Spee's hull intact",
+   "ja": "離脱時にグラーフ・シュペーの船体耐久値を50%以上残せ",
+   "zh-TW": "撤離時斯佩伯爵號的船體耐久度須至少剩下50%",
+   "th": "เมื่อ|ถอนตัว ตัวเรือ|กราฟ|ชเป|ต้อง|เหลือ|อย่าง|น้อย 50%",
+   "vi": "Khi thoát ly, độ bền thân tàu Graf Spee phải còn ít nhất 50%"
+  },
+  "mk_rpls_obj_h1": {
+   "en": "Sink all three British cruisers",
+   "ja": "イギリス巡洋艦3隻をすべて撃沈せよ",
+   "zh-TW": "擊沉全部三艘英國巡洋艦",
+   "th": "จม|เรือ|ลาดตระเวน|อังกฤษ|ทั้ง|สาม|ลำ",
+   "vi": "Đánh chìm cả ba tuần dương hạm Anh"
+  },
+  "mk_rpls_dlg_masts": {
+   "en": "Masts off the starboard bow! A cruiser and two destroyers. That must be the escort of a convoy.",
+   "ja": "右舷前方にマスト! 巡洋艦1隻、駆逐艦2隻。船団の護衛に違いない。",
+   "zh-TW": "右舷前方發現船影！一艘巡洋艦、兩艘驅逐艦。一定是船團的護航艦。",
+   "th": "เห็น|เสา|กระโดง|ทาง|หัว|เรือ|ขวา! เรือ|ลาดตระเวน 1 ลำ|กับ|เรือ|พิฆาต 2 ลำ ต้อง|เป็น|เรือ|คุ้มกัน|กอง|เรือ|สินค้า",
+   "vi": "Cột buồm ở mũi phải! Một tuần dương hạm và hai khu trục hạm. Hẳn là tàu hộ tống của một đoàn tàu."
+  },
+  "mk_rpls_dlg_cruisers": {
+   "en": "Those are no destroyers. Two light cruisers of the Leander class!",
+   "ja": "あれは駆逐艦ではない。リアンダー級軽巡が2隻だ!",
+   "zh-TW": "那不是驅逐艦。是兩艘利安德級輕巡洋艦！",
+   "th": "นั่น|ไม่|ใช่|เรือ|พิฆาต เป็น|เรือ|ลาดตระเวน|เบา|ชั้น|ลีแอนเดอร์ 2 ลำ!",
+   "vi": "Đó không phải khu trục hạm. Hai tuần dương hạm nhẹ lớp Leander!"
+  },
+  "mk_rpls_dlg_exeter_out": {
+   "en": "Exeter is turning away on fire. She is out of the fight!",
+   "ja": "エクセターが炎上しながら反転していく。もう戦えまい!",
+   "zh-TW": "埃克塞特號起火轉向離去。她已退出戰鬥！",
+   "th": "เอ็กซิเตอร์|ไฟ|ลุก|และ|หัน|หนี|ไป เรือ|ลำ|นี้|หมด|สภาพ|รบ|แล้ว!",
+   "vi": "Exeter đang quay đi, bốc cháy. Nó đã bị loại khỏi trận!"
+  },
+  "mk_rpls_dlg_torpedo": {
+   "en": "The light cruisers are closing in to fire torpedoes!",
+   "ja": "軽巡が魚雷を撃つために接近してくる!",
+   "zh-TW": "輕巡洋艦正逼近發射魚雷！",
+   "th": "เรือ|ลาดตระเวน|เบา|กำลัง|เข้า|มา|ใกล้|เพื่อ|ยิง|ตอร์ปิโด!",
+   "vi": "Các tuần dương hạm nhẹ đang áp sát để phóng ngư lôi!"
+  },
+  "mk_rpls_dlg_north": {
+   "en": "Harwood is breaking off and shadowing us. Course north. Montevideo would only be a trap.",
+   "ja": "ハーウッドは戦闘を打ち切り、追尾に移った。針路北。モンテビデオは罠でしかない。",
+   "zh-TW": "哈伍德中止交戰，改為跟蹤我們。航向北。蒙特維多只會是陷阱。",
+   "th": "ฮาร์วูด|ถอน|ตัว|และ|กำลัง|สะกด|รอย|เรา มุ่ง|หน้า|ไป|ทาง|เหนือ มอนเตวิเดโอ|จะ|เป็น|แค่|กับ|ดัก",
+   "vi": "Harwood đang dừng trận và bám theo ta. Hướng bắc. Montevideo chỉ là một cái bẫy."
+  },
+  "mk_rpls_score_hull": {
+   "en": "Admiral Graf Spee hull: #Mission.SpeeHp#%",
+   "ja": "アドミラル・グラーフ・シュペー 船体: #Mission.SpeeHp#%",
+   "zh-TW": "斯佩伯爵海軍上將號 船體：#Mission.SpeeHp#%",
+   "th": "ตัว|เรือ|แอดมิรัล|กราฟ|ชเป: #Mission.SpeeHp#%",
+   "vi": "Thân tàu Admiral Graf Spee: #Mission.SpeeHp#%"
+  },
+  "mk_rpls_score_exeter": {
+   "en": "HMS Exeter hull: #Mission.ExeterHp#%",
+   "ja": "エクセター 船体: #Mission.ExeterHp#%",
+   "zh-TW": "埃克塞特號 船體：#Mission.ExeterHp#%",
+   "th": "ตัว|เรือ|เอ็กซิเตอร์: #Mission.ExeterHp#%",
+   "vi": "Thân tàu HMS Exeter: #Mission.ExeterHp#%"
+  },
+  "mk_rpls_score_sea": {
+   "en": "Distance to the open sea: #Mission.SeaKm# km",
+   "ja": "外洋まで: #Mission.SeaKm# km",
+   "zh-TW": "距離外海：#Mission.SeaKm# 公里",
+   "th": "ระยะ|ถึง|ทะเล|เปิด: #Mission.SeaKm# กม.",
+   "vi": "Khoảng cách ra biển khơi: #Mission.SeaKm# km"
+  },
+  "mk_rpls_win_sea": {
+   "en": "Admiral Graf Spee is free. The hunt for her begins again.",
+   "ja": "アドミラル・グラーフ・シュペーは逃げ切った。追跡は振り出しに戻った。",
+   "zh-TW": "斯佩伯爵海軍上將號脫身了。對她的追獵得重新開始。",
+   "th": "แอดมิรัล|กราฟ|ชเป|เป็น|อิสระ|แล้ว การ|ไล่|ล่า|ต้อง|เริ่ม|ใหม่",
+   "vi": "Admiral Graf Spee đã thoát. Cuộc săn lùng nó phải bắt đầu lại."
+  },
+  "mk_rpls_fail_sunk": {
+   "en": "Admiral Graf Spee has been lost.",
+   "ja": "アドミラル・グラーフ・シュペーは失われた。",
+   "zh-TW": "斯佩伯爵海軍上將號已沉沒。",
+   "th": "เสีย|แอดมิรัล|กราฟ|ชเป|แล้ว",
+   "vi": "Admiral Graf Spee đã mất."
+  },
+  "mk_rpls_fail_time": {
+   "en": "British reinforcements have closed the way to the Atlantic.",
+   "ja": "イギリスの増援が大西洋への道を塞いだ。",
+   "zh-TW": "英國增援部隊封鎖了通往大西洋的航路。",
+   "th": "กำลัง|เสริม|ของ|อังกฤษ|ปิด|ทาง|สู่|มหา|สมุทร|แอตแลนติก|แล้ว",
+   "vi": "Quân tiếp viện Anh đã chặn đường ra Đại Tây Dương."
+  },
+  "mk_rpls_dlg_shaken": {
+   "en": "The cruiser shadowing us has been hit and is dropping back.",
+   "ja": "追尾していた巡洋艦に命中。後退していく。",
+   "zh-TW": "跟蹤我們的巡洋艦中彈，正在後撤。",
+   "th": "เรือ|ลาดตระเวน|ที่|สะกด|รอย|เรา|ถูก|ยิง|และ|กำลัง|ถอย|ออก|ไป",
+   "vi": "Tuần dương hạm bám theo ta đã trúng đạn và đang tụt lại."
+  },
+  "mk_rpls_win_all": {
+   "en": "All three British cruisers have been sunk. The South Atlantic is open.",
+   "ja": "英巡洋艦3隻をすべて撃沈した。南大西洋への道は開かれた。",
+   "zh-TW": "三艘英國巡洋艦全部被擊沉。南大西洋已暢通無阻。",
+   "th": "เรือ|ลาดตระเวน|อังกฤษ|ทั้ง 3 ลำ|จม|แล้ว มหา|สมุทร|แอตแลนติก|ใต้|เปิด|โล่ง",
+   "vi": "Cả ba tuần dương hạm Anh đã bị đánh chìm. Nam Đại Tây Dương đã rộng mở."
+  }
+ },
+ "rules": {"fields": {"SpeeRange": "m from Graf Spee to the nearest living cruiser", "ExeterOut": "Exeter hull <= 0.5 or sunk", "ExeterHp": "hull %", "LightsBroken": "mean hull of the living light cruisers <= 0.7, one of them sunk, or 480 s of stage 2", "SpeeAtSea": "ExeterOut and < 1500 m from OpenSea", "SpeeHp": "hull %", "SeaKm": "m to OpenSea / 500, rounded", "AllSunk": "no British cruiser afloat"}, "exeter_out_hull": 0.5, "exeter_band": [3500, 5000], "lights_band": [6000, 6900], "lights_break_hull": 0.7, "lights_break_latest_s": 480, "torpedo_run_after_s": 300, "torpedo_run_s": 150, "torpedo_run_range": 4300, "shadow_range": 8500, "shadow_hit_drop": 0.08, "shadow_hit_range": 11000, "shake_range": 9000, "sea_range": 1500, "end_delay_s": 8, "mission_limit_s": 2700},
+ "notes": ["The base scene, menu entry and plain script come from tools/newmis (r3_rpls.py): player side and party are fixed in the scene, the compiler cannot change them. The four ships already start at the places of this file there.", "What-if: in history she ran for Montevideo; the way out to the north is a game objective, the briefing says so.", "One ship against three: she wins through the rules (Exeter withdraws at half hull, Harwood breaks off), not through hull points. Tune those first.", "Every number of \"rules\" goes into the compiled script as MK.rules; first guesses from tests/duel_river_plate.py, only a flight can prove the balance."],
+ "release": true
+}

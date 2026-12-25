@@ -3,6 +3,7 @@
 #include "profile.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "settings.h"
+#include "settings_choices.h"
 #include "storage.h"
 #include "own/menu/binding_guard.h"
 #include <cstddef>
@@ -187,6 +188,8 @@ void Settings::read(const Archive& archive) {
             }
         }
     }
+    keepChoices(x32::u32(game::addressOf(this)));
+    static_assert(offsetof(Settings, hints) == kChoices[0] && offsetof(Settings, objectDetail) == kChoices[1] && offsetof(Settings, textureDetail) == kChoices[2] && offsetof(Settings, oldFilmEffect) == kChoices[3]);
     leaveOutWhatTheCardCannot();
 }
 void Settings::readForProfile(u32 whenDone) {

@@ -47,8 +47,8 @@ inline Ref<InputBackend>& g_F8BBF4 = global<Ref<InputBackend>>(game::exe::var::i
 inline Ref<RenderResources>& g_F8D39C = global<Ref<RenderResources>>(game::exe::var::ship::updateSubmarine);
 namespace exe {
 inline bool XenonSystemManager_IsProfileChangePending(Word self) { return callVia<bool>(k3_00A3E3B0, game::exe::fn::other::BSP_XenonSystemManager_IsProfileChangePending, self); }
-inline s32 TRIV_body(Word self) { return callVia<s32>(k3_00A3E500, game::exe::fn::other::TRIV_body_00a3e500, self); }
-inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, self); }
+inline s32 TRIV_body(Word self) { return callVia<s32>(k3_00A3E500, game::exe::fn::users::kindOf, self); }
+inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::users::hasSelectedUser, self); }
 inline bool function_A3E540(Word self) { return callVia<bool>(k3_00A3E540, game::exe::fn::save::fn_A3E540, self); }
 inline s32 OnlineSignin_RequestUser(Word self, Word a1) { return callVia<s32>(k3_00A3F3D0, game::exe::fn::other::BSP_OnlineSignin_RequestUser, self, {a1}); }
 inline s32 XenonSystemManager_ResetSignInState(Word self) { return callVia<s32>(k3_00A40020, game::exe::fn::other::BSP_XenonSystemManager_ResetSignInState, self); }

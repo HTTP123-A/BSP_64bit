@@ -23,6 +23,21 @@ def blocks(text):
     return text[:hits[0].start()], ents, text[tail_at:]
 
 
+SEAT = re.compile(r'("Player(\d)" \{\s*Party = E\s+Party : )(\w+)(\s*;\s*Race = E\s+Races : )(\w+)')
+
+
+def player_side(head, side):
+    """The header with "Multiplay"/"Player1" on this side ('allied' / 'japanese'), the other seats on the other one. In single player the game gives the
+    player the side of Player1 (4C6890 -> 4DFB70 claimSinglePlayer), whatever the mission tree or SetParty say: with a template of the other side the
+    player gets no unit at all (25.12: River Plate, Komandorski, Savo and Tassafaronga could not be played)."""
+    names = {'allied': ('Allied', 'USA'), 'japanese': ('Japanese', 'Japan')}
+    own, other = names[side], names['japanese' if side == 'allied' else 'allied']
+    seats = [int(m[2]) for m in SEAT.finditer(head)]
+    if seats != list(range(1, 9)): raise ValueError('the header has the seats %s, wanted 1..8' % seats)
+    pick = lambda m: own if m[2] == '1' else other
+    return SEAT.sub(lambda m: m[1] + pick(m)[0] + m[4] + pick(m)[1], head)
+
+
 def prop(ent_text, key):
     m = re.search(r'^\s*%s = (\w+) (.*?) ;\s*$' % re.escape(key), ent_text, re.M)
     return m.group(2).strip() if m else None

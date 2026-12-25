@@ -1277,7 +1277,7 @@ at91E7CA:
     edx = esp + 0x40;
     push(c, edx);
     ecx = edi;
-    enter(c, esp, game::exe::fn::other::STL_CaseInsensitiveStringIntMap_Index, game::exe::fn::script::BSP_MissionScoreRecord_EvaluateCampaignAwards + 0x105C);  // STL_CaseInsensitiveStringIntMap_Index
+    enter(c, esp, game::exe::fn::awards::counterFor, game::exe::fn::script::BSP_MissionScoreRecord_EvaluateCampaignAwards + 0x105C);  // STL_CaseInsensitiveStringIntMap_Index
     edi = memory<u32>(eax);
     goto at91E7E2;
 at91E7E0:
@@ -1460,7 +1460,7 @@ at91EA11:
     ecx = esp + 0x40;
     push(c, ecx);
     ecx = ebp;
-    enter(c, esp, game::exe::fn::other::STL_CaseInsensitiveStringIntMap_Index, game::exe::fn::script::BSP_MissionScoreRecord_EvaluateCampaignAwards + 0x12A3);  // STL_CaseInsensitiveStringIntMap_Index
+    enter(c, esp, game::exe::fn::awards::counterFor, game::exe::fn::script::BSP_MissionScoreRecord_EvaluateCampaignAwards + 0x12A3);  // STL_CaseInsensitiveStringIntMap_Index
     edi = memory<u32>(eax);
     goto at91EA29;
 at91EA27:
@@ -1648,7 +1648,7 @@ at91EC5A:
     eax = esp + 0x48;
     push(c, eax);
     ecx = ebp;
-    enter(c, esp, game::exe::fn::other::STL_CaseInsensitiveStringIntMap_Index, game::exe::fn::script::BSP_MissionScoreRecord_EvaluateCampaignAwards + 0x14EA);  // STL_CaseInsensitiveStringIntMap_Index
+    enter(c, esp, game::exe::fn::awards::counterFor, game::exe::fn::script::BSP_MissionScoreRecord_EvaluateCampaignAwards + 0x14EA);  // STL_CaseInsensitiveStringIntMap_Index
     eax = memory<u32>(eax);
     goto at91EC70;
 at91EC6E:
@@ -1780,7 +1780,7 @@ at91EDF3:
     ecx = esp + 0x40;
     push(c, ecx);
     ecx = edi;
-    enter(c, esp, game::exe::fn::other::STL_CaseInsensitiveStringIntMap_Index, game::exe::fn::script::BSP_MissionScoreRecord_EvaluateCampaignAwards + 0x1685);  // STL_CaseInsensitiveStringIntMap_Index
+    enter(c, esp, game::exe::fn::awards::counterFor, game::exe::fn::script::BSP_MissionScoreRecord_EvaluateCampaignAwards + 0x1685);  // STL_CaseInsensitiveStringIntMap_Index
     edi = memory<u32>(eax);
     goto at91EE0B;
 at91EE09:
@@ -1960,7 +1960,7 @@ at91F028:
     edx = esp + 0x40;
     push(c, edx);
     ecx = edi;
-    enter(c, esp, game::exe::fn::other::STL_CaseInsensitiveStringIntMap_Index, game::exe::fn::script::BSP_MissionScoreRecord_EvaluateCampaignAwards + 0x18B8);  // STL_CaseInsensitiveStringIntMap_Index
+    enter(c, esp, game::exe::fn::awards::counterFor, game::exe::fn::script::BSP_MissionScoreRecord_EvaluateCampaignAwards + 0x18B8);  // STL_CaseInsensitiveStringIntMap_Index
     edi = memory<u32>(eax);
     goto at91F03E;
 at91F03C:
@@ -2139,7 +2139,7 @@ at91F254:
     ecx = esp + 0x48;
     push(c, ecx);
     ecx = edi;
-    enter(c, esp, game::exe::fn::other::STL_CaseInsensitiveStringIntMap_Index, game::exe::fn::script::BSP_MissionScoreRecord_EvaluateCampaignAwards + 0x1AE4);  // STL_CaseInsensitiveStringIntMap_Index
+    enter(c, esp, game::exe::fn::awards::counterFor, game::exe::fn::script::BSP_MissionScoreRecord_EvaluateCampaignAwards + 0x1AE4);  // STL_CaseInsensitiveStringIntMap_Index
     eax = memory<u32>(eax);
     goto at91F26A;
 at91F268:
@@ -2272,7 +2272,7 @@ at91F3F1:
     ecx = esp + 0x40;
     push(c, ecx);
     ecx = esi;
-    enter(c, esp, game::exe::fn::other::STL_CaseInsensitiveStringIntMap_Index, game::exe::fn::script::BSP_MissionScoreRecord_EvaluateCampaignAwards + 0x1C83);  // STL_CaseInsensitiveStringIntMap_Index
+    enter(c, esp, game::exe::fn::awards::counterFor, game::exe::fn::script::BSP_MissionScoreRecord_EvaluateCampaignAwards + 0x1C83);  // STL_CaseInsensitiveStringIntMap_Index
     edi = memory<u32>(eax);
     goto at91F409;
 at91F407:
@@ -2367,7 +2367,7 @@ at91F504:
     eax = esp + 0x4C;
     push(c, eax);
     memory<u8>(esp + 0x94) = u8(0x2Cu);
-    enter(c, esp, game::exe::fn::files::BSP_Profile_GetNamedCounter, game::exe::fn::script::BSP_MissionScoreRecord_EvaluateCampaignAwards + 0x1DC1);  // Profile_GetNamedCounter
+    enter(c, esp, game::exe::fn::awards::namedCounter, game::exe::fn::script::BSP_MissionScoreRecord_EvaluateCampaignAwards + 0x1DC1);  // Profile_GetNamedCounter
     eax += memory<u32>(esi + 0x180);
     edx = memory<u32>(esi + 0x250);
     push(c, eax);
@@ -2436,7 +2436,7 @@ at91F61E:
     edx = esp + 0x40;
     push(c, edx);
     ecx = edi;
-    enter(c, esp, game::exe::fn::files::BSP_Profile_GetNamedCounter, game::exe::fn::script::BSP_MissionScoreRecord_EvaluateCampaignAwards + 0x1EB1);  // Profile_GetNamedCounter
+    enter(c, esp, game::exe::fn::awards::namedCounter, game::exe::fn::script::BSP_MissionScoreRecord_EvaluateCampaignAwards + 0x1EB1);  // Profile_GetNamedCounter
     ebp = memory<u32>(esp + 0x1C);
     eax += memory<u32>(ebp + 0x184);
     memory<u8>(esp + 0x8C) = u8(u8(ebx));
@@ -2506,7 +2506,7 @@ at91F6F7:
     push(c, eax);
     ecx = edi;
     memory<u8>(esp + 0x94) = u8(0x31u);
-    enter(c, esp, game::exe::fn::files::BSP_Profile_GetNamedCounter, game::exe::fn::script::BSP_MissionScoreRecord_EvaluateCampaignAwards + 0x1FB2);  // Profile_GetNamedCounter
+    enter(c, esp, game::exe::fn::awards::namedCounter, game::exe::fn::script::BSP_MissionScoreRecord_EvaluateCampaignAwards + 0x1FB2);  // Profile_GetNamedCounter
     eax += memory<u32>(ebp + 0x184);
     edx = memory<u32>(ebp + 0x250);
     push(c, eax);
@@ -2580,7 +2580,7 @@ at91F82A:
     eax = esp + 0x40;
     push(c, eax);
     ecx = edi;
-    enter(c, esp, game::exe::fn::files::BSP_Profile_GetNamedCounter, game::exe::fn::script::BSP_MissionScoreRecord_EvaluateCampaignAwards + 0x20B9);  // Profile_GetNamedCounter
+    enter(c, esp, game::exe::fn::awards::namedCounter, game::exe::fn::script::BSP_MissionScoreRecord_EvaluateCampaignAwards + 0x20B9);  // Profile_GetNamedCounter
     eax += memory<u32>(ebp + 0x188);
     memory<u8>(esp + 0x8C) = u8(u8(ebx));
     { const u32 left = eax, right = memory<u32>(esi), result = u32(left - right); zero = result == 0; }
@@ -2649,7 +2649,7 @@ at91F8FA:
     push(c, ecx);
     ecx = edi;
     memory<u8>(esp + 0x94) = u8(0x36u);
-    enter(c, esp, game::exe::fn::files::BSP_Profile_GetNamedCounter, game::exe::fn::script::BSP_MissionScoreRecord_EvaluateCampaignAwards + 0x21B5);  // Profile_GetNamedCounter
+    enter(c, esp, game::exe::fn::awards::namedCounter, game::exe::fn::script::BSP_MissionScoreRecord_EvaluateCampaignAwards + 0x21B5);  // Profile_GetNamedCounter
     eax += memory<u32>(ebp + 0x188);
     ecx = memory<u32>(game::exe::var::theGame);
     ecx = memory<u32>(ecx + 0x21A0);
@@ -2717,7 +2717,7 @@ at91FA22:
     edx = esp + 0x40;
     push(c, edx);
     ecx = edi;
-    enter(c, esp, game::exe::fn::files::BSP_Profile_GetNamedCounter, game::exe::fn::script::BSP_MissionScoreRecord_EvaluateCampaignAwards + 0x22B1);  // Profile_GetNamedCounter
+    enter(c, esp, game::exe::fn::awards::namedCounter, game::exe::fn::script::BSP_MissionScoreRecord_EvaluateCampaignAwards + 0x22B1);  // Profile_GetNamedCounter
     eax += memory<u32>(ebp + 0x18C);
     memory<u8>(esp + 0x8C) = u8(u8(ebx));
     { const u32 left = eax, right = memory<u32>(esi), result = u32(left - right); zero = result == 0; }
@@ -2786,7 +2786,7 @@ at91FAF3:
     push(c, eax);
     ecx = edi;
     memory<u8>(esp + 0x94) = u8(0x3Bu);
-    enter(c, esp, game::exe::fn::files::BSP_Profile_GetNamedCounter, game::exe::fn::script::BSP_MissionScoreRecord_EvaluateCampaignAwards + 0x23AE);  // Profile_GetNamedCounter
+    enter(c, esp, game::exe::fn::awards::namedCounter, game::exe::fn::script::BSP_MissionScoreRecord_EvaluateCampaignAwards + 0x23AE);  // Profile_GetNamedCounter
     eax += memory<u32>(ebp + 0x18C);
     edx = memory<u32>(ebp + 0x250);
     push(c, eax);

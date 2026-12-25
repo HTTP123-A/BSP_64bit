@@ -36,8 +36,8 @@ inline s32 lua_close(Word self) { return callVia<s32>(k3_00A68A90, game::exe::fn
 inline s32 GuiWidget_DeleteTimedEntry(Word self, Word ebx_, Word a1) { return callWith<s32>(game::exe::fn::hud::BSP_GuiWidget_DeleteTimedEntry, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
 inline s32 RenderFrameCounters_ClearBank(Word self) { return callVia<s32>(k3_00B0CC10, game::exe::fn::render::BSP_RenderFrameCounters_ClearBank, self); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline s32 function_BF5695(Word ebp_) { return callWith<s32>(game::exe::fn::other::fn_BF5695, {{&Cpu::ebp, ebp_}}, {}); }
-inline s32 function_BF56D4(Word ebp_) { return callWith<s32>(game::exe::fn::other::fn_BF56D4, {{&Cpu::ebp, ebp_}}, {}); }
+inline s32 function_BF5695(Word ebp_) { return callWith<s32>(game::exe::fn::crt::stringTooLong, {{&Cpu::ebp, ebp_}}, {}); }
+inline s32 function_BF56D4(Word ebp_) { return callWith<s32>(game::exe::fn::crt::invalidStringPosition, {{&Cpu::ebp, ebp_}}, {}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 function_BF672C(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BF672C, game::exe::fn::other::fn_BF672C, 0, {a1, a2, a3, a4}); }
 template <class... A> s32 sprintf(A... a) { return callVia<s32>(k3_00BF7A6A, game::exe::fn::other::sprintf, 0, {Word(a)...}); }

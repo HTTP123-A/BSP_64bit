@@ -1,0 +1,8 @@
+# main menu > SINGLE PLAYER > Skirmish: the page is chosen in the list, START, a minute of battle
+row main 0
+key Return
+screen main 2
+w 1
+row main -1
+key Return
+w 7

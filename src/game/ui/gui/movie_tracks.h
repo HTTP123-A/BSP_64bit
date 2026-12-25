@@ -206,6 +206,10 @@ inline Vec3 placeAhead(MovieTrack* self, float time) {
 // puts the entity where the movie wants it at 'time' and turns it along its (smoothed) way
 inline void __fastcall updateTrack(MovieTrack* self, int /*edx*/, float time) {
     if (self->entity != nullptr && self->entity->isRemoved != 0) self->entity = nullptr;
+    if ((self->mode == 1 || self->mode == 2) && (self->parent == nullptr || self->parent->entity == nullptr || self->parent->entity->isRemoved != 0)) {   // memreview: the unit it stays beside (or glides to) is lost
+        self->parent = nullptr;
+        self->mode = 0;
+    }
     if (self->entity != nullptr && self->samples.size != 0) {
         const Vec3 fixedDirection = {1.0f, 0.0f, 1.0f};                                    // direction beside a parent, and instead of straight up or down
         Vec3 place = {}, direction;
@@ -361,7 +365,7 @@ template <uint32_t Constructor> inline MovieAction* newAction(float time, uint32
     return memory != nullptr ? thiscall<MovieAction*, Constructor>(memory, time) : nullptr;
 }
 
-// an unknown type (4 or above 1Fh) takes the bits of 'time' as the address of the action, a mistake of the game
+// an unknown type (4 or above 1Fh) gives none; the game took the bits of 'time' as the address of the action
 inline MovieAction* __stdcall createAction(uint32_t type, float time, uint32_t nameLength, char* nameText) {
     MovieAction* action;
     switch (type) {
@@ -396,12 +400,7 @@ inline MovieAction* __stdcall createAction(uint32_t type, float time, uint32_t n
     case 29: action = newAction<game::kMovieActionWideBlackBarsConstruct>(time); break;
     case 30: action = newAction<game::kMovieActionUseCatapultConstruct>(time); break;
     case 31: action = newAction<game::kMovieActionHideEntityConstruct>(time); break;
-    default: {
-        uint32_t bits;
-        std::memcpy(&bits, &time, sizeof bits);
-        action = ptr<MovieAction>(bits);
-        break;
-    }
+    default: { const GivenText unused(nameLength, nameText); return nullptr; }   // memreview: the name is ours to give back
     }
     const GivenText name(nameLength, nameText);
     assignString(&action->name, &name);

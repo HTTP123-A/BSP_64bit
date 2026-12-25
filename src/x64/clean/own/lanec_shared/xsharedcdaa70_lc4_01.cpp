@@ -11,7 +11,7 @@ void enter_CDAA70(Cpu& c) {
     using namespace plain;
     u32 &ecx = c.ecx;
     const u32 entry = c.esp;
-    ecx = game::exe::var::data::nextTip;
+    ecx = game::exe::var::menu::loadingTexts;
     { leaveTo(c, entry, game::exe::fn::script::BSP_Game_ClearPendingMissionName); return; }  // Game_ClearPendingMissionName
 }
 

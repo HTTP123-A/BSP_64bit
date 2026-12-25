@@ -51,7 +51,7 @@ inline s32 SceneEntity_RegisterHiddenStockUnit(Word self, Word a1) { return call
 inline Object_25* Path_Construct(Word self, Word a1) { return callVia<Object_25*>(k3_0047B660, game::exe::fn::other::BSP_Path_Construct, self, {a1}); }
 inline s32 Game_GetEffectiveGameMode(Word self) { return callVia<s32>(k3_004BCA50, game::exe::fn::session::gameMode, self); }
 inline s32 FrameJobPool_GetSingleton(Word self) { return callVia<s32>(k3_004C1130, game::exe::fn::app::BSP_FrameJobPool_GetSingleton, self); }
-inline String* EnumNodePool_Allocate14h(Word self) { return callVia<String*>(k3_004E7C00, game::exe::fn::other::BSP_EnumNodePool_Allocate14h, self); }
+inline String* EnumNodePool_Allocate14h(Word self) { return callVia<String*>(k3_004E7C00, game::exe::fn::namedTable::allocateNode, self); }
 inline s32 SceneUnit_RegisterLaunchStock(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::other::BSP_SceneUnit_RegisterLaunchStock, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline s32 SceneClassMap_Insert(Word self, Word a1, Word a2) { return callVia<s32>(k3_004EE1A0, game::exe::fn::other::BSP_SceneClassMap_Insert, self, {a1, a2}); }
 inline bool ScenePropertyBag_RemoveRecord(Word self, Word a1) { return callVia<bool>(k3_004F01F0, game::exe::fn::other::BSP_ScenePropertyBag_RemoveRecord, self, {a1}); }

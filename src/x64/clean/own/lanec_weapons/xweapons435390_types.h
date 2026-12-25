@@ -17,7 +17,6 @@ struct Object_9;
 struct Object_11;
 struct Object_10;
 struct Object_12;
-struct GunBase;
 struct Out_of_range_std;
 struct Bad_alloc_std;
 struct Exception_std;
@@ -97,11 +96,6 @@ struct Object_12 {
     s32 field_8;
 };
 static_assert(sizeof(Object_12) == 0xC);
-struct GunBase {
-    u8 unknown_0[0x370];
-    float field_370;
-};
-static_assert(sizeof(GunBase) == 0x374);
 struct Out_of_range_std {
     s32 field_0;
     u8 unknown_4[0xC];

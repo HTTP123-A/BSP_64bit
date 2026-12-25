@@ -1,0 +1,32 @@
+named id: the second half is lost	own/text/record_lists.cpp	std::memcpy(to.id, from.id, sizeof to.id);	to.id[0] = from.id[0];
+named id: without its name	own/text/record_lists.cpp	        to.name.construct();\n        to.name.assign(const_cast<text::ByteString&>(from.name), 0, text::ByteString::kAll);\n	        to.name.construct();\n
+named id: the name stays	own/text/record_lists.cpp	static void end(text::NamedId& item) { item.name.destroy(); }	static void end(text::NamedId&) {}
+named id: copied to nowhere	own/text/record_lists.cpp	{ if (to) Element<NamedId>::copy(*to, *from); }	{ Element<NamedId>::copy(*to, *from); }
+session entry: three words	own/text/record_lists.cpp	std::memcpy(to.unknown20, from.unknown20, sizeof to.unknown20);	std::memcpy(to.unknown20, from.unknown20, 12);
+session entry: the byte	own/text/record_lists.cpp	        to.unknown30 = from.unknown30;\n	
+session entry: the word	own/text/record_lists.cpp	to.unknown34 = from.unknown34;	to.unknown34 = from.unknown30;
+session entry: the last bytes	own/text/record_lists.cpp	std::memcpy(to.unknown38, from.unknown38, sizeof to.unknown38);	std::memcpy(to.unknown38, from.unknown38, 3);
+session entry: without its text	own/text/record_lists.cpp	to.text.assign(const_cast<text::ByteString&>(from.text), 0, text::ByteString::kAll);	to.text.assign(const_cast<text::ByteString&>(from.text), 1, text::ByteString::kAll);
+insert: once too often	own/text/record_lists.cpp	for (; count > 0; --count) l->insert(before, *value);	for (++count; count > 0; --count) l->insert(before, *value);
+prepend: at the end	own/text/record_lists.cpp	insertNamedIds(l, 0, l->head->next.get(), count, value);	insertNamedIds(l, 0, l->head.get(), count, value);
+clear: nothing happens	own/text/record_lists.cpp	void clearNamedIds(NamedIds* l) { l->clear(); }	void clearNamedIds(NamedIds*) {}
+typed: first instead of last	own/text/record_lists.cpp	{ q->append(*character); }	{ q->insert(q->head->next.get(), *character); }
+new node: linked the wrong way	own/text/list_places.h>own/text/record_lists.cpp	    node->next.address = next;\n    node->previous.address = previous;	    node->next.address = previous;\n    node->previous.address = next;
+new node: without its value	own/text/list_places.h>own/text/record_lists.cpp	    Element<T>::copy(node->value, *value);\n	
+erase: the place stays	own/text/list_places.h>own/text/record_lists.cpp	setRef(next->node, l->erase(node));	setRef(next->node, node); l->erase(node);
+erase: without the list	own/text/list_places.h>own/text/record_lists.cpp	    setRef(next->list, listOfNode);\n	
+erase: the end is no fault	own/text/list_places.h>own/text/record_lists.cpp	if (!listOfNode || node == listOfNode->head.get()) complain();	if (!listOfNode) complain();
+pooled: released too small	own/text/text_blocks.cpp	poolRelease(text, bytesOf(text));	poolRelease(text, bytesOf(text) - 1);
+pooled: copied without its end	own/text/text_blocks.cpp	std::memcpy(poolAllocate(bytesOf(from)), from, bytesOf(from))	std::memcpy(poolAllocate(bytesOf(from)), from, bytesOf(from) - 1)
+pooled: null leaves the old address	own/text/text_blocks.cpp	    t->characters.address = 0;\n	
+pooled: the old text stays	own/text/text_blocks.cpp	    if (char* before = t->characters.get()) poolRelease(before, bytesOf(before));\n	
+pooled: from nothing nothing remains	own/text/text_blocks.cpp	    if (from->characters) construct(t, from->characters.get());	    construct(t, from->characters.get());
+begin: used is not cleared	own/text/text_blocks.cpp	    chunk->used = 0;\n	
+begin: there is a next one	own/text/text_blocks.cpp	    chunk->next.address = 0;\n	
+begin: another table	own/text/text_blocks.cpp	chunk->table = exe::var::text::textChunkTable;	chunk->table = exe::var::text::textChunkTable + 4;
+begin: the last is unknown	own/text/text_blocks.cpp	    setRef(l->last, chunk);\n	
+clear: the chunks stay	own/text/text_blocks.cpp	    if (l->first) callVirtual(l->first.get(), 0, {1});\n	
+clear: only the first forgotten	own/text/text_blocks.cpp	l->first.address = l->last.address = 0;	l->first.address = 0;
+join: without the end	own/text/text_blocks.cpp	    *to = 0;\n	
+join: only the first chunk	own/text/text_blocks.cpp	chunk = chunk->next.get()	chunk = nullptr
+join: room without the end	own/text/text_blocks.cpp	allocate(l->length + 1)	allocate(l->length)

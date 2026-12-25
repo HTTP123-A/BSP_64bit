@@ -1,0 +1,17 @@
+move -3000 -3000 1
+w 0.5
+move 152 422 60
+w 1
+pos 316 630
+w 0.3
+click left
+unit 180
+w 30
+mark in the battle
+hints on
+w 8
+meter
+hints off
+w 1
+key Escape
+w 2

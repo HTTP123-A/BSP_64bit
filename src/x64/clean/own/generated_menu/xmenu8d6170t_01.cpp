@@ -42,7 +42,7 @@ void enter_8D6170(Cpu& c) {
     word4 = 0;
     edx = memory<u32>(edx + 4);
     if (edx != 0) goto at8D61B4;
-    edx = game::exe::var::data::data_F88A3C;
+    edx = game::exe::var::mission::emptyLanguageText;
 at8D61B4:
     word4C = game::exe::var::rdata::rdata_CE4390;
     ecx = memory<u8>(esi + 0x95);
@@ -202,7 +202,7 @@ at8D61B4:
     enter(c, entry - 0x4C, game::exe::fn::other::BSP_StringBuilder_AppendCString, game::exe::fn::mission::writeOptionsText + 0x27D);  // StringBuilder_AppendCString
     word4C = eax;
     ecx = entry - 0x3C;
-    enter(c, entry - 0x4C, game::exe::fn::other::BSP_StringBuilder_CopyConstruct, game::exe::fn::mission::writeOptionsText + 0x287);  // StringBuilder_CopyConstruct
+    enter(c, entry - 0x4C, game::exe::fn::text::copyBuilder, game::exe::fn::mission::writeOptionsText + 0x287);  // StringBuilder_CopyConstruct
     part<u8>(word4, 0) = u8(2);
     ecx = entry - 0x24;
     enter(c, entry - 0x48, game::exe::fn::other::BSP_StringBuilder_Destroy, game::exe::fn::mission::writeOptionsText + 0x295);  // StringBuilder_Destroy
@@ -212,7 +212,7 @@ at8D61B4:
     enter(c, entry - 0x4C, game::exe::fn::mission::optionsPath, game::exe::fn::mission::writeOptionsText + 0x2A1);  // Settings_BuildOptionsPath
     eax = word40;
     if (eax != 0) goto at8D641E;
-    eax = game::exe::var::data::data_F88A3C;
+    eax = game::exe::var::mission::emptyLanguageText;
 at8D641E:
     word4C = game::exe::var::text::wt;
     word50 = eax;
@@ -221,7 +221,7 @@ at8D641E:
     if (esi == 0) goto at8D6456;
     eax = word38;
     if (eax != 0) goto at8D643F;
-    eax = game::exe::var::data::data_F88A3C;
+    eax = game::exe::var::mission::emptyLanguageText;
 at8D643F:
     ecx = word3C;
     word4C = esi;

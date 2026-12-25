@@ -1,29 +1,11 @@
 // xmenu588640e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu588640e_calls.h"
+#include "own/shared/limits.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu588640e {
 namespace {
-// 588640
-LegacySboStringPair* LegacySboStringPair_Construct(LegacySboStringPair* self, Object_2* object) {
-    self->field_18 = 15u;
-    self->field_14 = 0;
-    self->field_4 = 0;
-    exe::LegacySboString_AssignSubstring(self, object, 0, -1);
-    self->field_20 = object->field_20;
-    self->field_24 = object->field_24;
-    self->field_28 = object->field_28;
-    self->field_2C = object->field_2C;
-    self->field_30 = object->field_30;
-    self->field_34 = object->field_34;
-    self->field_38 = object->field_38;
-    self->field_39 = object->field_39;
-    self->field_3A = object->field_3A;
-    self->field_3B = object->field_3B;
-    return self;
-}
-
 // 588A80
 void MainMenu_ActivateTopLevelItem(MainMenu* self) {
     const s32 selectedData = exe::GuiListbox_GetSelectedData(self->guiListbox_1B8);
@@ -300,8 +282,10 @@ void MainMenu_OnPlayMissionPromptResult(MainMenu* self, s32 extra, s32 arg1) {
     auto* singleton = exe::VehicleClassRegistry_GetSingleton(vehicleClassRegistry);
     const s32 value_8 = local.field_8;
     const s32 value_4 = local.field_4;
-    at<s32>(singleton, value_4 * 4 + 16) = value_8;
-    singleton->items_2010[value_8] = value_4;
+    if (u32(value_4) < u32(::game::limits::kUnitClasses) && u32(value_8) < u32(::game::limits::kUnitClasses)) {   // memreview: -1 / -1 = nothing swapped: the exe wrote -1 over the capacity of the class list
+        at<s32>(singleton, value_4 * 4 + 16) = value_8;
+        singleton->items_2010[value_8] = value_4;
+    }
     exe::MainMenu_PlaySelectedMission(self, extra);
     local.field_C.destroy();
 }
@@ -330,7 +314,6 @@ void enter_588A80(Cpu& c) { enterPrivate(c, 0, [&] { return MainMenu_ActivateTop
 void enter_592640(Cpu& c) { enterPrivate(c, 1, [&] { return MainMenu_OnPlayMissionPromptResult(incoming<MainMenu*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<s32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::other::BSP_LegacySboStringPair_Construct_00588640), "auto_menu", "LegacySboStringPair_Construct", GAME_MEMBER(LegacySboStringPair_Construct)},
     {s32(game::exe::fn::hud::BSP_MainMenu_ActivateTopLevelItem), "auto_menu", "MainMenu_ActivateTopLevelItem", enter_588A80},
     {EXE_ROW(fn::mainMenu::startSelectedMission), "auto_menu", "MainMenu_StartSelectedMission", GAME_STDCALL(MainMenu_StartSelectedMission)},
     {EXE_ROW(fn::menu::DebugTextList_Destruct), "auto_menu", "DebugTextList_Destruct", GAME_MEMBER(DebugTextList_Destruct)},
@@ -342,7 +325,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::script::BSP_MainMenu_UpdateMissionMedal), "auto_menu", "MainMenu_UpdateMissionMedal", GAME_MEMBER(MainMenu_UpdateMissionMedal)},
 };
 extern "C" const x32::Fn k3a_0058BDF0 = GAME_STDCALL(MainMenu_StartSelectedMission); extern "C" void k3_0058BDF0(x32::Cpu& c) { k3a_0058BDF0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00588640 = GAME_MEMBER(LegacySboStringPair_Construct); extern "C" void k3_00588640(x32::Cpu& c) { k3a_00588640(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005902E0 = GAME_MEMBER(MainMenuScreen_Construct); extern "C" void k3_005902E0(x32::Cpu& c) { k3a_005902E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00590A00 = GAME_MEMBER(MainMenu_FinishAsyncTextRequest); extern "C" void k3_00590A00(x32::Cpu& c) { k3a_00590A00(c); }   // K3 direct target
 const bool installed = install(rows);

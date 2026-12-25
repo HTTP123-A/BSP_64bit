@@ -1,0 +1,5 @@
+# as fires, after RESTART MISSION: the engine clock goes on over a restart, the clock of the script starts again, so a wait and not "clock"
+hints on
+w 48
+mark ships burn
+hints off

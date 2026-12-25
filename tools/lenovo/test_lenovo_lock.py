@@ -29,7 +29,8 @@ if PLANT:
 open(LOCK, 'w', encoding='utf-8').write(src)
 shutil.copy(os.path.join(HERE, 'sshguard.py'), TMP); os.environ['SSHGUARD_DIR'] = os.path.join(TMP, 'rate')   # 22/12: lenovo_lock imports sshguard
 ENV = dict(os.environ, LENOVO_SSH='t@fake', LENOVO_SSH_BIN=os.path.join(TMP, 'fakessh.cmd'), LENOVO_LOCK_DIR=os.path.join(TMP, 'lenovo.lock'), FAKE_CFG=os.path.join(TMP, 'cfg.json'),
-           FAKE_HANG='20', LENOVO_SSH_TIMEOUT='4', PYTHONUTF8='1')
+           FAKE_HANG='20', LENOVO_SSH_TIMEOUT='4', PYTHONUTF8='1', BSP_KIT=TMP, BSP_LOCK_STATE=os.path.join(TMP, 'state'))   # lockfix 24.12: the copy in TMP is 'the kit'
+os.makedirs(os.path.join(TMP, 'state'), exist_ok=True)
 ENV.pop('LENOVO_LOCK_TOKEN', None)
 
 
@@ -65,7 +66,7 @@ def s_release_retried():
     expect(rc == 0 and tok, 'acquire failed: %s %s' % (rc, tok))
     rules({'match': 'Remove-Item', 'times': 2, 'do': 'fail'})
     rc, out = cli('release', tok)
-    expect(rc == 0 and not os.path.exists(ENV['LENOVO_LOCK_DIR']), 'release must succeed after 2 dropped calls: %s %s' % (rc, out))
+    expect(rc == 0 and not os.path.exists(ENV['LENOVO_LOCK_DIR'] + '2'), 'release must succeed after 2 dropped calls: %s %s' % (rc, out))
 
 
 def s_roundtrip():
@@ -75,7 +76,7 @@ def s_roundtrip():
     expect('HELD' in cli('status')[1], 'status must show HELD')
     expect(cli('refresh', tok)[0] == 0, 'refresh failed')
     expect(cli('acquire', 'other', '--wait', '0')[0] == 3, 'second acquire must be busy')
-    expect(cli('release', tok)[0] == 0 and cli('status')[1] == 'FREE', 'release/FREE')
+    expect(cli('release', tok)[0] == 0 and cli('status')[1].startswith('FREE'), 'release/FREE')
 
 
 SCEN = [(s_status_ssh_hang, 30), (s_acquire_ssh_hang, 40), (s_release_retried, 60), (s_roundtrip, 60)]
@@ -84,7 +85,8 @@ SCEN = [(s_status_ssh_hang, 30), (s_acquire_ssh_hang, 40), (s_release_retried, 6
 def run():
     bad = []
     for fn, bound in SCEN:
-        shutil.rmtree(ENV['LENOVO_LOCK_DIR'], ignore_errors=True)
+        shutil.rmtree(ENV['LENOVO_LOCK_DIR'], ignore_errors=True); shutil.rmtree(ENV['LENOVO_LOCK_DIR'] + '2', ignore_errors=True)
+        rules(); cli('switch')                                                   # lockfix 24.12: the tombstone (kit switched in) before each scenario
         t0 = time.time()
         try: fn(); err = None
         except Exception as e: err = '%s: %s' % (type(e).__name__, e)

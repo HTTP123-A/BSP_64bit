@@ -3,6 +3,7 @@
 #include "own/auto/checked_iterators.h"
 #include "xrender4ccbd0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include "own/script/dead_unit.h"
 
 namespace game::xrender4ccbd0 {
 namespace {
@@ -167,7 +168,9 @@ void SceneAirField_RegisterStock(SceneAirField* self, s32 extra) {
 // 4F0790
 SceneUnit* SceneUnit_CreateLandingShipGen(s32 extra, s32 extra2, s32 arg1, s32 arg2, ScenePropertyBag* scenePropertyBag, u32) {
     auto* find = exe::ScenePropertyBag_Find(scenePropertyBag, kText_Type);
-    auto* result = callVirtual<SceneUnit*>(exe::VehicleClass_GetOrCreate(find->vehicleClass_C, 1, extra2), 10, {0});
+    auto* unitClass = find ? exe::VehicleClass_GetOrCreate(find->vehicleClass_C, 1, extra2) : nullptr;
+    if (::script::gone(unitClass, "landing ship of a scene", "its Type is no class")) return nullptr;   // memreview
+    auto* result = callVirtual<SceneUnit*>(unitClass, 10, {0});
     auto* singleton = exe::FrameJobPool_GetSingleton(0);
     if (!call<bool>(u32(singleton->field_4->field_10), &singleton->field_4)) {
         callVirtual(result, 38, {arg1, g_E188A8->field_19CC, arg2});
@@ -193,7 +196,9 @@ SceneUnit* SceneUnit_CreateLandingShipGen(s32 extra, s32 extra2, s32 arg1, s32 a
 // 4F0860
 SceneUnit* SceneUnit_CreateMotherShipGen(s32 extra, s32 extra2, s32 arg1, s32 arg2, ScenePropertyBag* scenePropertyBag, u32) {
     auto* find = exe::ScenePropertyBag_Find(scenePropertyBag, kText_Type);
-    auto* result = callVirtual<SceneUnit*>(exe::VehicleClass_GetOrCreate(find->vehicleClass_C, 1, extra2), 10, {0});
+    auto* unitClass = find ? exe::VehicleClass_GetOrCreate(find->vehicleClass_C, 1, extra2) : nullptr;
+    if (::script::gone(unitClass, "mother ship of a scene", "its Type is no class")) return nullptr;   // memreview
+    auto* result = callVirtual<SceneUnit*>(unitClass, 10, {0});
     auto* singleton = exe::FrameJobPool_GetSingleton(0);
     if (!call<bool>(u32(singleton->field_4->field_10), &singleton->field_4)) {
         callVirtual(result, 38, {arg1, g_E188A8->field_19CC, arg2});
@@ -219,7 +224,9 @@ SceneUnit* SceneUnit_CreateMotherShipGen(s32 extra, s32 extra2, s32 arg1, s32 ar
 // 4F0930
 SceneUnit* SceneUnit_CreateAirField(s32 extra, s32 extra2, s32 arg1, s32 arg2, ScenePropertyBag* scenePropertyBag, u32) {
     auto* find = exe::ScenePropertyBag_Find(scenePropertyBag, kText_Type);
-    auto* result = callVirtual<SceneUnit*>(exe::VehicleClass_GetOrCreate(find->vehicleClass_C, 1, extra2), 10, {0});
+    auto* unitClass = find ? exe::VehicleClass_GetOrCreate(find->vehicleClass_C, 1, extra2) : nullptr;
+    if (::script::gone(unitClass, "airfield of a scene", "its Type is no class")) return nullptr;   // memreview
+    auto* result = callVirtual<SceneUnit*>(unitClass, 10, {0});
     auto* singleton = exe::FrameJobPool_GetSingleton(0);
     if (!call<bool>(u32(singleton->field_4->field_10), &singleton->field_4)) {
         callVirtual(result, 38, {arg1, g_E188A8->field_19CC, arg2});
@@ -245,7 +252,9 @@ SceneUnit* SceneUnit_CreateAirField(s32 extra, s32 extra2, s32 arg1, s32 arg2, S
 // 4F0A00
 SceneUnit* SceneUnit_CreateShipyard(s32 extra, s32 extra2, s32 arg1, s32 arg2, ScenePropertyBag* scenePropertyBag, u32) {
     auto* find = exe::ScenePropertyBag_Find(scenePropertyBag, kText_Type);
-    auto* result = callVirtual<SceneUnit*>(exe::VehicleClass_GetOrCreate(find->vehicleClass_C, 1, extra2), 10, {0});
+    auto* unitClass = find ? exe::VehicleClass_GetOrCreate(find->vehicleClass_C, 1, extra2) : nullptr;
+    if (::script::gone(unitClass, "shipyard of a scene", "its Type is no class")) return nullptr;   // memreview
+    auto* result = callVirtual<SceneUnit*>(unitClass, 10, {0});
     auto* singleton = exe::FrameJobPool_GetSingleton(0);
     if (!call<bool>(u32(singleton->field_4->field_10), &singleton->field_4)) {
         callVirtual(result, 38, {arg1, g_E188A8->field_19CC, arg2});

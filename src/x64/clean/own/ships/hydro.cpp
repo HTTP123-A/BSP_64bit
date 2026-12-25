@@ -22,11 +22,15 @@
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "site_types.h"
 #include "turn_loss.h"
+#include "yaw_law.h"
 #include "accel_power_table.h"
 #include "../shared/owners.h"
 #include "repair_orders.h"
 #include <cstdio>
 #include <cstring>
+#ifdef _MSC_VER
+#include <share.h>   // _SH_DENYNO; on Linux compat_gcc.h has it
+#endif
 
 namespace ultra { int IniInt(const char*, const char*, int); float IniFloat(const char*, const char*, float); void Log(const char*, ...); }
 
@@ -96,6 +100,7 @@ struct SinkingState {
     float deadSeconds;                                                       // game seconds since its death
     s32 unitKind;
     bool wasDead;
+    float traceAt, counterSum, pumpSum;                                      // fix2010 [sinking] trace=1: next line (game s), counter-flood / pumps so far
 };
 ShipMemory<SinkingState> sinkingStates;
 bool sinkingIsOn() { return sinkingSettings().isOn && heelLaw().isOn; }
@@ -125,6 +130,7 @@ bool sinkingPoseOf(HullBody* controller, Ship* ship, const BuildingClass& kind, 
         const float crewSpeed = waterCrewSpeed(ship);
         const float room = (1.0f - healthOf(ship)) * settings().floodedShare * leaks.displacement - leaks.waterSum;   // what the game's cap by health still allows
         const sinking::Control c = sinking::damageControl(hull, leaks.water, side, along, count, room, crewSpeed, seconds, s);
+        state.counterSum += c.added; state.pumpSum += c.pumped;
         if (c.added > 0.0f || c.pumped > 0.0f) {                             // the sums as flood() keeps them
             float total = 0.0f;
             for (s32 i = 0; i < count; ++i) total += leaks.water[i];
@@ -137,12 +143,26 @@ bool sinkingPoseOf(HullBody* controller, Ship* ship, const BuildingClass& kind, 
         state.atDeath = sinking::attitudeOf(hull, leaks.water, side, along, count, s, true);   // as it lay alive (list held below capsize), the attitude the fate rule is tested on
         state.fate = sinking::fateOf(state.atDeath, s.kinds[hull.kind]);
         state.deadSeconds = 0.0f;
-        ultra::Log("sinking: ship %08X dies: list %.1f trim %.1f share %.2f -> %s", addressOf(ship), state.atDeath.list / sinking::kDegree, state.atDeath.trim / sinking::kDegree,
+        ultra::Log("sinking: ship %08X dies: list %.1f trim %.1f share %.2f -> %s", logId(ship), state.atDeath.list / sinking::kDegree, state.atDeath.trim / sinking::kDegree,
                    state.atDeath.share, sinking::kFateNames[state.fate]);
     }
     state.wasDead = isDead;
     if (isDead) state.deadSeconds += seconds;
     pose = sinking::poseOf(isDead, state.fate, state.now, state.atDeath, state.deadSeconds, s);   // fix2010: dead kEven no longer follows the rising water
+    // fix2010 (23.12): [sinking] trace=1 (off by default): one line per ship with water every 5 game s, for the SINK flights (list toward the hit,
+    // trim, the crew's counter-flooding, the fate and pose of the dead)
+    static const bool trace = ultra::IniInt("sinking", "trace", 0) != 0;
+    if (trace && state.now.water > 0.0f) {
+        state.traceAt -= seconds;
+        if (state.traceAt <= 0.0f) {
+            state.traceAt = 5.0f;
+            float l = 0.0f, r = 0.0f;
+            for (s32 i = 0; i < count; ++i) (side[i] < 0.0f ? l : r) += leaks.water[i] > 0.0f ? leaks.water[i] : 0.0f;
+            ultra::Log("sinking trace: ship %08X kind %d %s list %.1f trim %.1f pose %.1f/%.1f share %.2f water L %.0f R %.0f counter %.0f pumped %.0f capsize at %.0f%s%s", logId(ship),
+                       static_cast<int>(hull.kind), isDead ? "DEAD" : "alive", state.now.list / sinking::kDegree, state.now.trim / sinking::kDegree, pose.list / sinking::kDegree, pose.trim / sinking::kDegree, state.now.share, l, r,
+                       state.counterSum, state.pumpSum, s.kinds[hull.kind].capsizeDegrees, isDead ? " fate " : "", isDead ? sinking::kFateNames[state.fate] : "");
+        }
+    }
     return true;
 }
 float sinkingSpeedFactor(HullBody* controller, Ship* ship) { return sinkingStateOf(controller, ship).now.speedFactor; }
@@ -151,7 +171,7 @@ float sinkingSpeedFactor(HullBody* controller, Ship* ship) { return sinkingState
 // The shipped [turnloss] lives in clean\\replace.ini (the player's bsp_ultra.ini has no such section), as before the module was made own: a line there
 // wins over bsp_ultra.ini. B10.40 read bsp_ultra.ini only: not one "turnloss:" line in the closeout run although enabled=1 and log=1 were set.
 int replaceIniInt(const char* key, int fallback) {
-    FILE* file = std::fopen("clean\\replace.ini", "r");
+    FILE* file = _fsopen("clean\\replace.ini", "r", _SH_DENYNO);   // as replace.cpp reads it: _fsopen of Linux takes the "\\" (std::fopen did not: no turn loss on Linux until 24.12)
     if (!file) return fallback;
     char line[200], name[64] = "";
     bool inside = false;
@@ -200,7 +220,7 @@ float afterTurnLoss(HullBody* controller, Ship* ship, float wanted, float second
     const float forward = v.x * fx + v.z * fz, turn = std::fabs(dot(w, axes.up));
     float share = 0.0f, drift = 0.0f;
     if (wanted >= setup.tune.floor && forward >= 0.0f) {                     // slow, stopped, astern: no loss, the factor recovers
-        const float hardest = std::fabs(yawRateNow(ship, 1.0f));
+        const float hardest = std::fabs(yaw::rateOf(ship, 1.0f, forwardSpeed(controller)));   // not yawRateNow: with the helm at 1 it answers for the real rudder
         share = hardest > 1e-5f ? turn_loss::Clamp(turn / hardest, 0.0f, 1.0f) : 0.0f;
         if (setup.tune.drift > 0.0f) {
             const float sx = v.x - fx * forward, sz = v.z - fz * forward, side = sx * sx + sz * sz, all = side + forward * forward;
@@ -242,7 +262,7 @@ AccelState accelOf(const BuildingClass& kind, Ship* ship) {
         s.surfaced = accel_power::fitOf(row.tonnes, row.shp, row.kn, row.length, row.hull, false, t);
         if (row.subKn > 0.0f) {
             s.submerged = accel_power::fitOf(row.subTonnes, row.subShp, row.subKn, row.length, row.hull, true, t);
-            s.submergedShare = row.subKn / row.kn;
+            s.submergedShare = kind.topSpeed > 0.1f ? row.subKn * accel_power::kKnot / kind.topSpeed : row.subKn / row.kn;   // of the class as it is: five keep the game's MaxSpeed (realism.h sub_speed)
             s.isSub = true;
         }
         break;
@@ -499,11 +519,36 @@ void drive(HullBody* controller, float wanted, float seconds) {
 }
 
 // ---- 0x92E8C0
+// [helm] real_rudder=1: the real rudder (the drawn one, yaw_law.h) turns the ship from the first moment. The patch RUDDER_LAG does so only once the
+// game's quick rudder has reached the helm: until then (2 s from midships to hard over) the quick one turned the ship, then its yaw fell back to what
+// the real rudder gave (King George V: -2.7, then -1.3, then slowly -2.4 degrees per second), and the same again on the way back.
+// A ship of another machine and a helm that does not reach the rudder (jammed: `wanted` is not the ordered rudder) go on as they were.
+bool realRudderIsOn() { static const bool on = ultra::IniInt("helm", "real_rudder", 0) != 0; return on; }
+float yawOfHelm(HullBody* controller, Ship* ship, float wanted) {
+    if (realRudderIsOn() && !yaw::isRemote(ship) && wanted == yaw::orderedRudder(ship)) return yaw::rateOf(ship, yaw::realRudder(ship), forwardSpeed(controller));
+    return yawRateNow(ship, controller->rudder);
+}
+// The spin set here is not the one the hull moves with: within the same step the world damps it (1 per second) and the water drags on it, and it is damped
+// once more afterwards (physics/integrate.cpp). The class's turn rate is meant as what comes out; every ship turned 8 - 13 % slower, the more the longer the
+// step (= the fewer frames per second). So the share that is left of what was set is measured per ship, and the spin is set that much higher.
+struct SpinState { float set, share; };
+ShipMemory<SpinState> spinStates;
+float spinFor(HullBody* controller, Ship* ship, float left, float wanted, float seconds) {
+    constexpr float kLeastShare = 0.75f, kLeastSpin = 0.003f, kLearnRate = 2.0f;   // a ship that something holds (a shore, another hull) does not push harder and harder
+    const float damping = *reinterpret_cast<const float*>(reinterpret_cast<const u8*>(bodyOf(controller)->motion.get()) + 188);   // hex 0xBC: spinDamping of the physics' Motion
+    const float moved = left / std::max(1.0f - damping * seconds, 0.5f);     // the rate it turned with in the last step
+    bool isNew;
+    SpinState& state = spinStates.of(controller, ship, simulationStep(), isNew);
+    if (isNew) state = {0.0f, 1.0f};
+    if (std::fabs(state.set) > kLeastSpin) state.share += (std::clamp(moved / state.set, kLeastShare, 1.0f) - state.share) * std::min(seconds * kLearnRate, 1.0f);
+    state.set = towards(moved, wanted, seconds * kTurnChange) / state.share;
+    return state.set;
+}
 void applySteering(HullBody* controller, float wanted, float seconds) {
     Ship* const ship = shipOf(controller);
     Body* const body = bodyOf(controller);
     controller->rudder = towards(controller->rudder, wanted, seconds * kRudderSpeed);
-    const float turnWanted = assistedTurn(ship, -yawRateNow(ship, controller->rudder));
+    const float turnWanted = assistedTurn(ship, -yawOfHelm(controller, ship, wanted));
     const Turn& axes = body->pose.turn;
     const Vec3 spin = body->motion->spin;
     float turn = dot(axes.up, spin), nod = dot(axes.right, spin);
@@ -512,7 +557,7 @@ void applySteering(HullBody* controller, float wanted, float seconds) {
         const float pitch = std::asin(std::clamp(axes.front.y, -1.0f, 1.0f));
         if (std::fabs(pitch) > kBoatMostPitch) nod -= ((pitch < 0.0f ? -kBoatMostPitch : kBoatMostPitch) - pitch) * (seconds * kBoatPitchSpring);
     }
-    turn = towards(turn, turnWanted, seconds * kTurnChange);
+    turn = realRudderIsOn() ? spinFor(controller, ship, turn, turnWanted, seconds) : towards(turn, turnWanted, seconds * kTurnChange);
     setSpin(body, axes.up * turn + axes.front * roll + axes.right * nod);
 }
 

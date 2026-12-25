@@ -137,13 +137,14 @@ int main(int argc, char** argv) {
         ref[i] = b; keys[i] = sc::key(j.src.data(), j.src.size(), j.defs.empty() ? nullptr : m.data(), j.entry.c_str(), j.target.c_str(), j.flags);
     }
     printf("dump: %zu compiled, %d failed to compile (as on the host: those shaders are not drawn), %u written\n", jobs.size() - compileFail, compileFail, sc::g_dumped);
+    sc::report();   // writes index.tsv: the read half checks every entry against it
     // plants on the cache
     size_t plantAt = 0; while (plantAt < jobs.size() && !ref[plantAt]) plantAt++;
     if (plant == "miss") fs::remove(sc::entryPath(keys[plantAt]), ec);
     if (plant == "flip") { std::fstream f(sc::entryPath(keys[plantAt]), std::ios::in | std::ios::out | std::ios::binary); f.seekp(ref[plantAt]->GetBufferSize() / 2); char c; f.seekg(ref[plantAt]->GetBufferSize() / 2); f.get(c); f.seekp(ref[plantAt]->GetBufferSize() / 2); f.put(char(c ^ 0x40)); }
     if (!plant.empty()) printf("PLANT %s on %s\n", plant.c_str(), jobs[plantAt].name.c_str());
     // 2. read (the Linux path)
-    sc::g_mode = sc::M_READ; int found = 0, differ = 0, missing = 0;
+    sc::g_mode = sc::M_READ; sc::g_asked.clear(); int found = 0, differ = 0, missing = 0;
     std::ofstream facts(cache / "facts.tsv", std::ios::binary); int factFail = 0, nFacts = 0;
     for (size_t i = 0; i < jobs.size(); i++) {
         if (!ref[i]) continue;
@@ -182,9 +183,9 @@ int main(int argc, char** argv) {
         if (c.size() < 6) continue;
         uint64_t k = strtoull(c[0].c_str(), nullptr, 16);
         if (plant == "miss" && !planted) { k ^= 1; planted = true; }
-        ComPtr<ID3DBlob> b, e; n++;
+        ComPtr<ID3DBlob> b, e; n++; sc::Row row; row.name = c[1]; row.entry = row.target = "?";
         // the host's own call on Linux is bspCompile -> sc::lookup; here the key comes from the Windows run
-        if (FAILED(sc::lookup(k, c[1].c_str(), "?", "?", &b, &e))) { miss++; if (g_lastLog.find(c[1]) == std::string::npos) bad++; continue; }
+        if (FAILED(sc::lookup(k, row, &b, &e))) { miss++; if (g_lastLog.find(c[1]) == std::string::npos) bad++; continue; }
         const std::string want = c[2] + "\t" + c[3] + "\t" + c[4] + "\t" + c[5], got = liteFacts(b.Get());
         if (want != got) { differ++; Log("BSPCHECK dxbc_lite FAIL %s: Windows [%s], Linux [%s]", c[1].c_str(), want.c_str(), got.c_str()); }
     }

@@ -15,7 +15,7 @@ inline Ref<Object_11>& g_E188A8 = global<Ref<Object_11>>(game::exe::var::theGame
 inline s32& g_F87900 = global<s32>(game::exe::var::data::data_F87900);
 inline Ref<Object_14>& g_109CEEC = global<Ref<Object_14>>(game::exe::var::mission::fileSystem);
 namespace exe {
-inline s32 String_SplitNonemptyOnByte(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00BD20A0, game::exe::fn::other::BSP_String_SplitNonemptyOnByte, self, edx_, {a1}); }
+inline s32 String_SplitNonemptyOnByte(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00BD20A0, game::exe::fn::text::splitAt, self, edx_, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 free_BF6989(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
 inline s32 NativeString_AssignHeader(Word self, Word a1) { return callVia<s32>(k3_00425F40, game::exe::fn::other::BSP_NativeString_AssignHeader, self, {a1}); }

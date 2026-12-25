@@ -2,6 +2,7 @@
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
 #include "xscene7b23c0e_calls.h"
+#include "own/scene/property_or_zero.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -201,78 +202,6 @@ at7B2E36:
 }
 
 
-// 7B34F0
-void ScenePath_LoadSourceHolder(Path* self, Object_13* object) {
-    if (object) {
-        const s32 value_4 = object->field_4;
-        struct { Object_15 part; u8 rest[124]; } local2_{};
-        Object_15& local2 = local2_.part;
-        if (value_4 == 1) {
-            auto* find = exe::ScenePropertyBag_Find(object->field_8, kText_Group);
-            if (!find) {
-                self->next = 0.0f;
-            }
-            else {
-                self->next = find->field_C.field_0;
-            }
-            auto* find2 = exe::ScenePropertyBag_Find(object->field_8, kText_PathPoints);
-            const float x_0 = find2->field_C.field_0;
-            exe::FormatString128(&local2.field_20, kText_Point_002i, exe::function_415870(self));
-            auto* find3 = exe::ScenePropertyBag_Find(x_0, &local2.field_20);
-            if (find3) {
-                while (find3->field_4 == 6) {
-                    auto* find4 = exe::ScenePropertyBag_Find(find3->field_C.field_0, kText_Pos);
-                    auto* object2 = &find4->field_C;
-                    local2.field_0 = find4->field_C.field_0;
-                    local2.field_4 = object2->field_4;
-                    local2.field_8 = object2->field_8;
-                    callVirtual(self, 2, {&local2});
-                    exe::FormatString128(&local2.field_20, kText_Point_002i, exe::function_415870(self));
-                    find3 = exe::ScenePropertyBag_Find(x_0, &local2.field_20);
-                    if (!find3) break;
-                }
-            }
-        }
-        else if (value_4 == 2) {
-            const float x_8 = object->field_8;
-            u32 value = 0u;
-            s32 value2 = 0;
-            for (;;) {
-                const s32 value_114 = pointer<ScenePropertyBag>(bitsOf(x_8))->field_114;
-                if (value_114 == 0) break;
-                const u32 value3 = (pointer<ScenePropertyBag>(bitsOf(x_8))->field_118 - value_114) / 12;
-                if (value >= value3) break;
-                ::game::checked::checkIndex<12>(pointer<void>(bitsOf(x_8) + 0x110), value);
-                callVirtual(self, 2, {s32(u32(pointer<ScenePropertyBag>(bitsOf(x_8))->field_114) + u32(value2))});
-                ++value;
-                value2 += 12;
-            }
-        }
-        else if (value_4 == 3) {
-            OnGameStack<Object_14, 20> local_;
-            Object_14& local = *local_.get();
-            exe::SEntity_GetSavedEntityLuaData(self->sEntity_14, &local);
-            exe::LuaReader_Construct_placed(&local2.field_C, &local);
-            exe::LuaReader_EnterKey(&local2.field_C, 0, kText_pathBaseEntity);
-            callVirtual(self, 6 /* LoadFromArchive */, {&local2.field_C});
-            exe::LuaReader_LeaveKeyThunk(&local2.field_C);
-            exe::LuaReader_DestroyStackInstance(&local2.field_C);
-        }
-    }
-    if (self->place == 0) exe::CameraPath_DeriveKnots(self);
-}
-
-// 7B38D0
-void ScenePathEntity_LoadHolderProperties(ScenePathEntity* self) {
-    exe::Entity_InheritRaceAndActivateThunk(self);
-    auto* child_C0 = self->field_C0.get();
-    if (child_C0 && child_C0->field_4 == 1) {
-        auto* find = exe::ScenePropertyBag_Find(child_C0->field_8, kText_Party);
-        self->field_54 = find->field_C.field_0;
-    }
-    exe::ScenePath_LoadSourceHolder(&self->field_1E4, self->field_C0);
-}
-
 x32::Rep rows[] = {
     {EXE_ROW(fn::scene::fn_7B23C0), "auto_scene", "function_7B23C0", GAME_MEMBER(function_7B23C0)},
     {EXE_ROW(fn::other::BSP_Point3PtrArray_InsertAt), "auto_scene", "Point3PtrArray_InsertAt", GAME_MEMBER(Point3PtrArray_InsertAt)},
@@ -284,12 +213,9 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::function_7B2D30), "auto_scene", "function_7B2D30", GAME_MEMBER(function_7B2D30)},
     {EXE_ROW(fn::other::BSP_OwnedPointsPathSource_ConstructEmpty), "auto_scene", "OwnedPointsPathSource_ConstructEmpty", GAME_MEMBER(OwnedPointsPathSource_ConstructEmpty)},
     {EXE_ROW(fn::scene::OwnedPointsPathSource_Load), "auto_scene", "OwnedPointsPathSource_Load", enter_7B2DD0},
-    {EXE_ROW(fn::other::BSP_ScenePath_LoadSourceHolder), "auto_scene", "ScenePath_LoadSourceHolder", GAME_MEMBER(ScenePath_LoadSourceHolder)},
-    {EXE_ROW(fn::scene::ScenePathEntity_LoadHolderProperties), "auto_scene", "ScenePathEntity_LoadHolderProperties", GAME_MEMBER(ScenePathEntity_LoadHolderProperties)},
 };
 extern "C" const x32::Fn k3a_007B23C0 = GAME_MEMBER(function_7B23C0); extern "C" void k3_007B23C0(x32::Cpu& c) { k3a_007B23C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007B2850 = GAME_MEMBER(Point3PtrArray_InsertAt); extern "C" void k3_007B2850(x32::Cpu& c) { k3a_007B2850(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_007B34F0 = GAME_MEMBER(ScenePath_LoadSourceHolder); extern "C" void k3_007B34F0(x32::Cpu& c) { k3a_007B34F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007B28C0 = GAME_MEMBER(PathComponent_Construct); extern "C" void k3_007B28C0(x32::Cpu& c) { k3a_007B28C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007B2D80 = GAME_MEMBER(OwnedPointsPathSource_ConstructEmpty); extern "C" void k3_007B2D80(x32::Cpu& c) { k3a_007B2D80(c); }   // K3 direct target
 const bool installed = install(rows);

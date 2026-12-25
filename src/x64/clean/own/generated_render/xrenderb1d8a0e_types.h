@@ -20,8 +20,6 @@ struct Object_13;
 struct SizedStoragePool;
 struct ShaderConstants;
 struct Object_16;
-struct SingletonLifetime;
-struct Object_18;
 struct RenderCommandPointers;
 struct ShadowQueue;
 struct InstanceGroups;
@@ -118,16 +116,6 @@ struct Object_16 {
     s32 field_C;
 };
 static_assert(sizeof(Object_16) == 0x10);
-struct SingletonLifetime {
-    u8 unknown_0[0x10];
-    Ref<Object_18> field_10;
-};
-static_assert(sizeof(SingletonLifetime) == 0x14);
-struct Object_18 {
-    u8 unknown_0[0x18];
-    s32 field_18;
-};
-static_assert(sizeof(Object_18) == 0x1C);
 struct RenderCommandPointers {
     Ref<Ref<RenderCommand>> field_0;
     s32 field_4;

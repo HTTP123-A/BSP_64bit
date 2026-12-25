@@ -1,9 +1,8 @@
 // aa_rules_test.cpp - own/weapons/aa/aa_rules.h ([aa] of bsp_ultra.ini) on made-up raids of the war. No game.
-//   Built and run by aa_rules.py: once as it is (must pass), then once per plant /DAA_PLANT=1..4 (each must fail):
+//   Built and run by aa_rules.py: once as it is (must pass), then once per plant /DAA_PLANT=1..3 (each must fail):
 //     1 visuals   every round of a light AA mount draws its tracer again (the wall of tracers)
 //     2 spread    no cap: every gun of a side takes the first plane it accepts (all on one plane until it falls)
 //     3 merge     a merged round flies with the damage of one round (the equivalence of merge=k is lost)
-//     4 ciws      a CIWS takes the nearest thing, planes as much as missiles
 // Checks:
 //   bands and tracers  names of the tables (arcade bulletclasses.lua): .50 / 20 mm / 25 mm / 40 mm / CIWS; 1 in 5 / 4 / 4 / 3 drawn, far away half that;
 //                      of 10 Oerlikons at 7.5 rounds/s for 20 s, 1 in 4 drawn; the budget caps a second; one flak puff per mount and salvo.
@@ -11,7 +10,7 @@
 //                      flying away last; a dive bomber in its dive (3 km up, 120 m/s down at the ship) before the torpedo bomber farther out.
 //   spread             12 light guns, 4 planes, every gun accepts every plane: no plane more than 3 guns, all 4 engaged; 8 guns of a side that
 //                      accept only 2 planes: 4 / 4; heavy 5"/38 x 10, 6 planes: at most 4 groups (directors); a gun whose planes are full still fires.
-//   ciws               a missile 1.2 km away before a plane 300 m away; of two missiles the one sooner there; nothing in reach: none.
+//   ciws               ciws_rules_test.cpp
 //   merge (Monte-Carlo, fixed seeds, 20,000 planes each): damage per round fired (all cases, 3 %); rounds until a plane falls (6 %) where a plane
 //                      needs at least 4 merged hits; the chance to down it within one pass is printed (it differs: see merge() below).
 #include "../../own/weapons/aa/aa_rules.h"
@@ -30,7 +29,7 @@ void expect(bool ok, const char* what, double a = 0, double b = 0) {
     if (!ok) { ++failures; std::printf("FAIL %s (%g, %g)\n", what, a, b); }
 }
 
-// ---- what the game does with the rules (gun_fire.h aaRound, shells.h burst, xmixed864fe0r_01.cpp, gunners.h ciwsStep), with the plants
+// ---- what the game does with the rules (gun_fire.h aaRound, shells.h burst, ai/gunnery_step.cpp, gunners.h ciwsStep), with the plants
 int every(const Settings& s, Band b, float camera) {
 #if AA_PLANT == 1
     (void)s; (void)b; (void)camera; return 1;
@@ -51,16 +50,6 @@ float mergedDamage(int k) {
     return static_cast<float>(k);
 #endif
 }
-int ciws(const Threat* t, int n, float reach) {
-#if AA_PLANT == 4
-    int best = -1;
-    for (int i = 0; i < n; ++i) if (t[i].distance < reach && (best < 0 || t[i].distance < t[best].distance)) best = i;
-    return best;
-#else
-    return ciwsPick(t, n, reach);
-#endif
-}
-
 void bandsAndTracers() {
     const Settings s;
     expect(bulletBand(".5 cal twin AA mg") == kMg, ".50 is a machine gun");
@@ -157,15 +146,6 @@ void spread() {
     }
 }
 
-void ciwsChoice() {
-    const Threat t[] = {{false, 300.0f, 4.0f}, {true, 1200.0f, 5.0f}, {true, 800.0f, 3.5f}};
-    expect(ciws(t, 3, 1500.0f) == 2, "the missile sooner there", ciws(t, 3, 1500.0f));
-    expect(ciws(t, 2, 1500.0f) == 1, "a missile before a nearer plane", ciws(t, 2, 1500.0f));
-    expect(ciws(t, 3, 200.0f) == -1, "nothing in reach");
-    const Threat planes[] = {{false, 900.0f, 30.0f}, {false, 700.0f, 1000.0f}};
-    expect(ciws(planes, 2, 1000.0f) == 0, "the plane coming in before the one going away");
-}
-
 // ---- merge: Monte-Carlo
 struct Random {
     uint64_t s;
@@ -235,7 +215,6 @@ int main() {
     bandsAndTracers();
     danger();
     spread();
-    ciwsChoice();
     merge();
     std::printf(failures ? "aa_rules: %d FAILED\n" : "aa_rules: all right\n", failures);
     return failures != 0;

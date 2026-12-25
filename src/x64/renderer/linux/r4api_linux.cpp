@@ -18,7 +18,7 @@
 #define R4_CAT2(a, b) a##b
 #define R4_CAT(a, b) R4_CAT2(a, b)
 #define R4N(n) R4_CAT(R4_PREFIX, n)
-namespace bsp_r4 { void SetOutDir(const wchar_t* dir); volatile unsigned* HostCaps(); bool Close(); unsigned Lost(); void Latency(unsigned); void Sync(unsigned); }   // r4core.cpp
+namespace bsp_r4 { void SetOutDir(const wchar_t* dir); volatile unsigned* HostCaps(); bool Close(); unsigned Lost(); void Latency(unsigned); void Sync(unsigned); int ShaderDump(const wchar_t*, const wchar_t*); }   // r4core.cpp
 namespace bsp_r4 {                                                 // the 2D layer's hand-over (r4dll.cpp's, same rules)
 static std::mutex g_uiMx; static std::vector<uint8_t> g_uiList; static unsigned g_uiSerial;
 void UiSet(const void* p, size_t n) {
@@ -49,5 +49,6 @@ void R4N(pump)() { bsp_r4::Pump(); }
 int R4N(savepng)(const char* path) { return bsp_r4::SavePNG(path); }
 void R4N(ui)(const void* frame, size_t bytes) { bsp_r4::UiSet(frame, bytes); }
 int R4N(close)() { return bsp_r4::Close(); }
+int R4N(shader_dump)(const wchar_t* analysis, const wchar_t* log) { return bsp_r4::ShaderDump(analysis, log); }   // lxcache: every shader against the cache, no device, no window (shader_sweep.inl)
 int R4N(reset)() { return 1; }                                     // no second session in one process on Linux (no r4session sections)
 }

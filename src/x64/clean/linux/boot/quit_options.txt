@@ -1,0 +1,40 @@
+# quit_options.txt - main menu > Options > Game: two values changed, Accept, QUIT > EXIT GAME (50 s; quit_check.py judges)
+state 5 60
+w 5
+key Down
+w 1
+key Down
+w 1
+mark OPTIONS
+key Return
+w 4
+key Return
+w 3
+key Down
+w 0.5
+key Right
+w 0.5
+key Down
+w 0.5
+key Down
+w 0.5
+key Right
+w 0.5
+mark ACCEPT by Return
+key Return
+w 6
+mark accepted
+key Escape
+w 4
+key Down
+w 1
+mark QUIT
+key Return
+w 4
+key Left
+w 1
+mark EXIT GAME
+key Return
+w 25
+mark still here: the quit did not work
+end

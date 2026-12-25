@@ -6,10 +6,10 @@
 -- Every visible text is in NMT (the layer translates exactly these strings, tools/newmis/loc.tsv).
 
 NMT = {
-	obj1 = "Sink at least three of the five Allied heavy cruisers",
+	obj1 = "Sink at least 3 of 5 Allied heavy cruisers in 40 minutes",
 	obj2 = "Chokai must survive",
 	sec1 = "Do not lose a cruiser",
-	sec2 = "Sink all five Allied heavy cruisers",
+	sec2 = "Sink all 5 heavy cruisers within 4 minutes of the third",
 	score1 = "Allied heavy cruisers sunk: #Mission.Sunk# of 5",
 	score2 = "Minutes to dawn: #Mission.Left#",
 	dlg_start = "All ships, this is Chokai. We go in at full speed. Do not fire until the enemy is in sight.",
@@ -48,11 +48,14 @@ function luaSavoInit(this)
 	for i = 1, 7 do table.insert(this.IJNCruisers, this.IJN[i]) end
 	this.Chokai = this.IJN[1]
 	this.Cruisers = { FindEntity("Canberra"), FindEntity("Chicago"), FindEntity("Vincennes"), FindEntity("Quincy"), FindEntity("Astoria") }
+	-- seeRange 1700 m = 5.5 km of history: the ships off Savo saw nothing until flares and shells fell on them from 4 to 7 km. It must stay below the
+	-- distance from which Mikawa's lookouts let their guns speak at night (about 2300 m, [realism] night_fire), else the surprise is gone.
+	-- react: seconds from the alarm to the first shot. Canberra was a wreck before her main guns spoke and Chicago hardly found a target: the southern group needs 75 s
 	this.Groups = {
 		{ name = "south", units = { FindEntity("Canberra"), FindEntity("Chicago"), FindEntity("Bagley"), FindEntity("Patterson") },
-		  path = "SouthPatrol", seeRange = 2600, react = 30 },
+		  path = "SouthPatrol", seeRange = 1700, react = 75 },
 		{ name = "north", units = { FindEntity("Vincennes"), FindEntity("Quincy"), FindEntity("Astoria"), FindEntity("Helm"), FindEntity("Wilson") },
-		  path = "NorthPatrol", seeRange = 2600, react = 45 },
+		  path = "NorthPatrol", seeRange = 1700, react = 45 },
 		{ name = "blue", units = { FindEntity("Blue") }, path = "BluePatrol", seeRange = 1500, react = 20, picket = true },
 		{ name = "talbot", units = { FindEntity("RalphTalbot") }, path = "TalbotPatrol", seeRange = 1500, react = 20, picket = true },
 	}

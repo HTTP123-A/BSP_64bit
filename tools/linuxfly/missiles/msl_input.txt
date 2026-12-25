@@ -1,0 +1,53 @@
+# msl_input.txt - the player's keys and trigger of the MSLX flight, scenario "orders" (G64_INPUT, input_script_linux.cpp), next to G64_TEST mission=BSM03.
+# Key 5 = anti-ship missiles (Harpoon), key 6 = SAM (SM-1), left button = fire. The targets are ordered by msl_tail.lua.
+state 13 300
+unit 60
+clock 24 200
+mark MSLX group anti-ship
+key 1
+w 1
+key 5
+w 1
+clock 38 200
+mark MSLX fire S1
+click left
+clock 66 200
+mark MSLX fire S1
+click left
+clock 83 200
+mark MSLX fire S2
+click left
+clock 108 200
+mark MSLX group SAM
+key 6
+clock 116 200
+mark MSLX fire S3
+click left
+clock 124 200
+mark MSLX fire S3
+click left
+clock 148 200
+mark MSLX fire S4
+click left
+clock 162 200
+mark MSLX fire S4
+click left
+clock 184 200
+mark MSLX group anti-ship
+key 5
+clock 193 200
+mark MSLX fire S5_0
+click left
+clock 218 200
+mark MSLX fire S5_60
+click left
+clock 243 200
+mark MSLX fire S5_120
+click left
+clock 268 200
+mark MSLX fire S5_180
+click left
+clock 293 200
+mark MSLX fire S5_270
+click left
+w 600

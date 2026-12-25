@@ -322,7 +322,19 @@ template <class E> void unit_list_erase_value(E& e, u32 u, u32 off) {
         }
     }
 }
+// memreview: a building that a script takes away (Kill of a yard, an airfield, a command building) is freed three steps later. Its hangars (forts, master +738h) and the
+// paratroopers who took it (+48Ch) are things of their own and kept its address: the next hit on a hangar, the death of a man called through it.
+template <class E> void forget_building(E& e, u32 u) {
+    if (!e.r8(u + 0x5E)) return;                                        // it only changes its place in the world
+    const auto forget = [&](u32 list, u32 owner) {                      // list: last node +4h; node: previous +4h, thing +8h
+        for (u32 n = e.r32(e.r32(u + 0x30) + list + 4); n; n = e.r32(n + 4))
+            if (const u32 place = e.r32(n + 8) + owner; e.r32(place) == u) e.w32(place, 0);
+    };
+    forget(0x15C, 0x738);                                               // forts
+    forget(0x264, 0x48C);                                               // paratroopers
+}
 template <class E> void unit_detach_early_6d3620(E& e, u32 u) {
+    forget_building(e, u);
     call_v(e, kUnlinkFromParentList, u, {});
     unit_list_erase_value(e, u, 0x30);
     unit_list_erase_value(e, u, 0x48);

@@ -8,25 +8,11 @@ namespace game::xeffectsb4d270e {
 struct PostEffectCapture;
 struct Object_2;
 struct Object_3;
-struct Object_5;
-struct Object_4;
-struct Object_7;
-struct Object_6;
-struct Object_8;
-struct Object_9;
-struct Object_10;
-struct Object_11;
-struct PostEffect;
-struct Object_14;
 struct MeshObject;
 struct Camera;
 struct Viewport;
 struct Object_18;
-struct Object_19;
 struct Geometry;
-struct Object_21;
-struct Object_22;
-struct Object_23;
 struct PostEffect20Owner;
 struct Object_25;
 struct Node;
@@ -48,11 +34,8 @@ struct PostEffectDrawRecord;
 struct PostEffect24h;
 struct Object_43;
 struct Object_44;
-struct PostEffectPass;
-struct Object_46;
 struct PostEffectState;
 struct D3D9Surface;
-struct Object_49;
 
 struct PostEffectCapture {
     u8 unknown_0[0x8];
@@ -74,182 +57,6 @@ struct Object_3 {
     u8 unknown_0[0x4];
 };
 static_assert(sizeof(Object_3) == 0x4);
-struct Object_5 {
-    float field_0;
-    float field_4;
-    float field_8;
-    float field_C;
-    float field_10;
-};
-static_assert(sizeof(Object_5) == 0x14);
-struct Object_4 {
-    float field_0;
-    float field_4;
-    float field_8;
-    float field_C;
-    float field_10;
-    float field_14;
-    Object_5 field_18;
-    float field_2C;
-    float field_30;
-    float field_34;
-    float field_38;
-    float field_3C;
-    float field_40;
-    float field_44;
-    float field_48;
-    float field_4C;
-    float field_50;
-    float field_54;
-    float field_58;
-    float field_5C;
-    float field_60;
-    float field_64;
-    float field_68;
-    float field_6C;
-    float field_70;
-    float field_74;
-    float field_78;
-    float field_7C;
-    float field_80;
-    float field_84;
-    float field_88;
-    float field_8C;
-    float field_90;
-    float field_94;
-    float field_98;
-    float field_9C;
-    float field_A0;
-    float field_A4;
-    float field_A8;
-    float field_AC;
-    float field_B0;
-    float field_B4;
-    float field_B8;
-    float field_BC;
-    float field_C0;
-    float field_C4;
-    float field_C8;
-    float field_CC;
-    float field_D0;
-    float field_D4;
-    float field_D8;
-    float field_DC;
-    float field_E0;
-    float field_E4;
-    float field_E8;
-    float field_EC;
-};
-static_assert(sizeof(Object_4) == 0xF0);
-struct Object_7 {
-    float field_0;
-    float field_4;
-    float field_8;
-    float field_C;
-    float field_10;
-};
-static_assert(sizeof(Object_7) == 0x14);
-struct Object_6 {
-    float field_0;
-    float field_4;
-    float field_8;
-    float field_C;
-    float field_10;
-    float field_14;
-    float field_18;
-    Object_7 field_1C;
-    float field_30;
-    float field_34;
-    float field_38;
-    float field_3C;
-    float field_40;
-    float field_44;
-    float field_48;
-    float field_4C;
-    float field_50;
-    float field_54;
-    float field_58;
-    float field_5C;
-    float field_60;
-    float field_64;
-    float field_68;
-    float field_6C;
-    float field_70;
-    float field_74;
-    float field_78;
-    float field_7C;
-    float field_80;
-    float field_84;
-    float field_88;
-    float field_8C;
-    float field_90;
-    float field_94;
-    float field_98;
-    float field_9C;
-    float field_A0;
-    float field_A4;
-    float field_A8;
-    float field_AC;
-    float field_B0;
-    float field_B4;
-    float field_B8;
-    float field_BC;
-    float field_C0;
-    float field_C4;
-    float field_C8;
-    float field_CC;
-    float field_D0;
-    float field_D4;
-    float field_D8;
-    float field_DC;
-    float field_E0;
-    float field_E4;
-    float field_E8;
-    float field_EC;
-};
-static_assert(sizeof(Object_6) == 0xF0);
-struct Object_8 {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Object_8) == 0x4);
-struct Object_9 {
-    float field_0;
-    float field_4;
-    u8 unknown_8[0x8];
-    u32 field_10;
-};
-static_assert(sizeof(Object_9) == 0x14);
-struct Object_10 {
-    float field_0;
-    float field_4;
-    float field_8;
-    float field_C;
-    float field_10;
-    float field_14;
-    float field_18;
-    float field_1C;
-    float field_20;
-    float field_24;
-};
-static_assert(sizeof(Object_10) == 0x28);
-struct Object_11 {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Object_11) == 0x4);
-struct PostEffect {
-    u8 unknown_0[0x8];
-    Ref<FrameTargets> frameTargets_8;
-    Ref<Camera> camera_C;
-    Ref<GeneratedModel> generatedModel_10;
-    Ref<Object_22> field_14;
-    s32 field_18;
-    s32 field_1C;
-};
-static_assert(sizeof(PostEffect) == 0x20);
-struct Object_14 {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Object_14) == 0x4);
 struct MeshObject {
     u8 unknown_0[0x4];
     u32 references;
@@ -268,56 +75,11 @@ struct Object_18 {
     u8 unknown_0[0x4];
 };
 static_assert(sizeof(Object_18) == 0x4);
-struct Object_19 {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Object_19) == 0x4);
 struct Geometry {
     u8 unknown_0[0x4];
     u32 field_4;
 };
 static_assert(sizeof(Geometry) == 0x8);
-struct Object_21 {
-    float field_0;
-    float field_4;
-    float field_8;
-    float field_C;
-    float field_10;
-    float field_14;
-    float field_18;
-    float field_1C;
-    float field_20;
-    float field_24;
-    float field_28;
-    float field_2C;
-    float field_30;
-    float field_34;
-    float field_38;
-    float field_3C;
-    float field_40;
-    float field_44;
-    float field_48;
-    float field_4C;
-    float field_50;
-    float field_54;
-    float field_58;
-    float field_5C;
-    float field_60;
-    float field_64;
-    float field_68;
-    float field_6C;
-};
-static_assert(sizeof(Object_21) == 0x70);
-struct Object_22 {
-    u8 unknown_0[0x7C];
-    Ref<Object_23> field_7C;
-};
-static_assert(sizeof(Object_22) == 0x80);
-struct Object_23 {
-    u8 unknown_0[0x9C];
-    Ref<Object_49> field_9C;
-};
-static_assert(sizeof(Object_23) == 0xA0);
 struct PostEffect20Owner {
     s32 field_0;
     u8 unknown_4[0x4];
@@ -439,17 +201,6 @@ struct Object_44 {
     s32 field_4;
 };
 static_assert(sizeof(Object_44) == 0x8);
-struct PostEffectPass {
-    u8 unknown_0[0x24];
-    float field_24;
-    float field_28;
-};
-static_assert(sizeof(PostEffectPass) == 0x2C);
-struct Object_46 {
-    float field_0;
-    float field_4;
-};
-static_assert(sizeof(Object_46) == 0x8);
 struct PostEffectState {
     u8 unknown_0[0x8];
     float field_8;
@@ -485,9 +236,5 @@ struct D3D9Surface {
     u8 unknown_0[0x4];
 };
 static_assert(sizeof(D3D9Surface) == 0x4);
-struct Object_49 {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Object_49) == 0x4);
 #pragma pack(pop)
 }

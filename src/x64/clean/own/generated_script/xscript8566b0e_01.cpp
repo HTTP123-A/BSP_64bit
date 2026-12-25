@@ -312,6 +312,7 @@ s32 WaterMineClass_ReadLuaFields(WaterMineClass* self, LuaObject* cls) {
 // 861C20
 void FlagGridCC_SetCell(FlagGridCC* self, s32 column, s32 row, s32 value) {
     const s32 value2 = u8(value);
+    if (u32(column) >= 97u || row >= 12) return;                          // memreview: the table has 12 rows of 97 cells; SetWeaponDirectorTargetEnable gives any number
     if (row >= 0) {
         at<u8>(self, row * 97 + column + 204) = u8(value2);
         return;

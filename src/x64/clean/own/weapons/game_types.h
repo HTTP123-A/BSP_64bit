@@ -64,7 +64,7 @@ struct Actor : Entity {
 };
 AT(Actor, identityPart, 0x170); AT(Actor, networkId, 0x174); AT(Actor, value180, 0x180); AT(Actor, cannotLaunch, 0x184); AT(Actor, controllingPlayer, 0x1AC);
 AT(Actor, gunPlayer, 0x1B0);
-enum LockedWeapons : uint32_t { kLockGuns = 1, kLockTorpedoes = 4, kLockDepthCharges = 8 };
+enum LockedWeapons : uint32_t { kLockGuns = 1, kLockArtillery = 2, kLockTorpedoes = 4, kLockDepthCharges = 8 };
 struct Unit : Actor {
     uint8_t unknown1B4[0x298];
     float torpedoRange;                                                       // ships
@@ -123,10 +123,11 @@ struct Plane : Unit {
 AT(Plane, wheels, 0x72C); AT(Plane, flightTime, 0x908); AT(Plane, ledByPlayer, 0x914); AT(Plane, squadron, 0x9D4); AT(Plane, turning, 0xAF8);
 AT(Plane, base, 0xBF4); AT(Plane, launchSteps, 0xC18); AT(Plane, pilot, 0xDF4);
 struct Squadron : Actor {
-    uint8_t unknown1B4[0x21C];
-    Ptr32<Plane> leader;
+    uint8_t unknown1B4[0x218];
+    int32_t planeCount;                                                       // (ai/units.h)
+    Ptr32<Plane> leader, others[4];
 };
-AT(Squadron, leader, 0x3D0);
+AT(Squadron, planeCount, 0x3CC); AT(Squadron, leader, 0x3D0);
 
 // ---- where a turret may turn and fire
 enum SectorUse : uint32_t { kMayTurn = 1, kMayFire = 2 };
@@ -140,10 +141,12 @@ struct Mount {
 };
 AT(Mount, sectors, 0x3C); AT(Mount, sectorCount, 0x40); AT(Mount, frame, 0x4C);
 struct UnitClass {
-    uint8_t unknown000[0x94];
+    uint8_t unknown000[0x70];
+    int32_t id;                                                               // its number in VehicleClass[]
+    uint8_t unknown074[0x20];
     PtrArray<Mount> mounts;
 };
-AT(UnitClass, mounts, 0x94);
+AT(UnitClass, id, 0x70); AT(UnitClass, mounts, 0x94);
 
 // ---- what is fired
 enum ShotKind : int32_t {                                                    // ? words from the crews that fire them
@@ -308,7 +311,7 @@ struct Gun : Actor {
     uint32_t snapshotPart;
     uint8_t unknown4C0[0x10];
     int32_t barrelFromHost;
-    uint8_t salvo;                                                            // ?
+    uint8_t salvo;                                                            // a shot is ordered (launch): it leaves as soon as the gun is loaded and on its mark
     uint8_t unknown4D5[0x3];
     uint8_t betweenBarrels;                                                   // ?
 };
@@ -478,6 +481,27 @@ struct SpotCrew : Crew {
 AT(SpotCrew, firing, 0x58); AT(SpotCrew, wishesToFire, 0x59); AT(SpotCrew, wishLeft, 0x5C); AT(SpotCrew, gun, 0x68); AT(SpotCrew, untilNextSpot, 0x6C);
 AT(SpotCrew, wanted, 0x70); AT(SpotCrew, spot, 0x78); AT(SpotCrew, errorDegrees, 0x84); AT(SpotCrew, spotTimeMin, 0x88); AT(SpotCrew, spotTimeMax, 0x8C);
 AT(SpotCrew, range, 0x90);
+struct ArtilleryCrew : Crew {
+    // the big guns' own crew: shells in an arc, one shot after the other. Here the crew sits in its gun: unit (+50) is the gun, too
+    uint8_t unknown054[0x4];
+    Ptr32<Gun> gun;
+    Angles error;                                                             // now: on its way from errorFrom to errorTo
+    Angles errorFrom;
+    Angles errorTo;
+    float errorLeft;                                                          // seconds until it is there, of errorTime
+    float errorTime;
+    uint8_t mayFireSoon;                                                      // aimed: the shot follows after fireDelay
+    uint8_t unknown07D[0x3];
+    float fireDelay;
+    Vec3 correction;                                                          // metres beside the spot it aims at (the exe's "ErrorOffset")
+    Vec3 corrected;                                                           // so far: it follows at correctionSpeed
+    uint8_t unknown09C[0xC];
+    Vec3 spot;                                                                // on the target, in its own axes
+    float untilNextSpot;
+};
+AT(ArtilleryCrew, gun, 0x58); AT(ArtilleryCrew, error, 0x5C); AT(ArtilleryCrew, errorFrom, 0x64); AT(ArtilleryCrew, errorTo, 0x6C);
+AT(ArtilleryCrew, errorLeft, 0x74); AT(ArtilleryCrew, errorTime, 0x78); AT(ArtilleryCrew, mayFireSoon, 0x7C); AT(ArtilleryCrew, fireDelay, 0x80);
+AT(ArtilleryCrew, correction, 0x84); AT(ArtilleryCrew, corrected, 0x90); AT(ArtilleryCrew, spot, 0xA8); AT(ArtilleryCrew, untilNextSpot, 0xB4);
 struct TorpedoCrew : Crew {
     uint8_t unknown054[0x4];
     Ptr32<Gun> tube;
@@ -494,7 +518,8 @@ struct BulletSkill { float ofTargetSize, unknown04, degrees, unknown0C; };
 struct DepthChargeSkill { float radius, unknown04, pauseIfBelow, pauseMin, pauseMax; };
 struct TorpedoSkill { float degreesMin, degreesMax, unknown08[3]; };
 struct SpotSkill { float unknown00[5], from[4]; };
-static_assert(sizeof(BulletSkill) == 16 && sizeof(DepthChargeSkill) == 20 && sizeof(TorpedoSkill) == 20 && sizeof(SpotSkill) == 36);
+struct ArtillerySkill { float errorMost, errorPower, spotTime, from[4]; };
+static_assert(sizeof(BulletSkill) == 16 && sizeof(DepthChargeSkill) == 20 && sizeof(TorpedoSkill) == 20 && sizeof(SpotSkill) == 36 && sizeof(ArtillerySkill) == 28);
 
 // ---- the game
 struct SeenUnit { uint32_t unknown00; Ptr32<Actor> unit; };

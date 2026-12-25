@@ -5,84 +5,6 @@
 
 namespace game::xmenu5cd1a0e {
 namespace {
-// 5CD1A0
-void HudMovieScreen_EngageMovieInterface(HudMovieScreen* self, UnitInstance* arg) {
-    exe::RandomThreads_Seed(1, 12345);
-    exe::RandomThreads_Seed(0, 54321);
-    exe::FrontEndManager_PushInterfaceRequest(g_E198C4, 44, arg);
-    auto* game2 = g_E188A8.get();
-    if (game2 && game2->sessionMode != 0) {
-        g_E19894 = 1;
-        exe::InputManager_SetContextLevel(exe::InputManager_GetSingleton(0), 30, 5);
-    }
-    exe::HudMovieScreen_EnsureCamera(self);
-    auto* unitInstance = g_E188D8.get();
-    if (unitInstance && exe::UnitInstance_IsLocalPlayerRole(unitInstance, 0)) exe::UnitInstance_SendRoleTransfer(g_E188D8, 511, 0);
-    self->field_20 = 1;
-}
-
-// 5CD9C0
-void HudMovieScreen_Enter(HudMovieScreen* self) {
-    if (self->field_20 == 0) exe::HudMovieScreen_EngageMovieInterface(self, g_E188D8);
-    exe::HudMovieScreen_EnsureCamera(self);
-    g_E188A8->field_61D = 1;
-    Object_5 local{};
-    local.field_8 = 0;
-    local.field_C = 0;
-    local.field_10 = 0;
-    local.field_0 = 54;
-    exe::function_442190(&local.field_4, &local);
-    local.field_0 = 55;
-    exe::function_442190(&local.field_4, &local);
-    local.field_0 = 56;
-    exe::function_442190(&local.field_4, &local);
-    local.field_0 = 83;
-    exe::function_442190(&local.field_4, &local);
-    local.field_0 = 51;
-    exe::function_442190(&local.field_4, &local);
-    local.field_0 = 85;
-    exe::function_442190(&local.field_4, &local);
-    local.field_0 = 71;
-    exe::function_442190(&local.field_4, &local);
-    local.field_0 = 90;
-    exe::function_442190(&local.field_4, &local);
-    exe::GuiScreens_ParkWidgets(&local.field_4, 1);
-    const s32 value_8 = local.field_8;
-    if (value_8 != 0) exe::free(value_8);
-}
-
-// 5CDB00
-void HudMovieScreen_Exit() {
-    auto* renderService = g_F8D39C.get();
-    exe::RenderService_SetValue224(renderService, 0);
-    exe::InputManager_SetContextLevel(exe::InputManager_GetSingleton(renderService), 30, 0);
-    g_E188A8->field_61D = 0;
-    exe::InputManager_SetContextLevel(exe::InputManager_GetSingleton(0), 3, 0);
-    Object_6 local{};
-    local.field_8 = 0;
-    local.field_C = 0;
-    local.field_10 = 0;
-    local.field_0 = 54;
-    exe::function_442190(&local.field_4, &local);
-    local.field_0 = 55;
-    exe::function_442190(&local.field_4, &local);
-    local.field_0 = 56;
-    exe::function_442190(&local.field_4, &local);
-    local.field_0 = 83;
-    exe::function_442190(&local.field_4, &local);
-    local.field_0 = 51;
-    exe::function_442190(&local.field_4, &local);
-    local.field_0 = 85;
-    exe::function_442190(&local.field_4, &local);
-    local.field_0 = 71;
-    exe::function_442190(&local.field_4, &local);
-    local.field_0 = 90;
-    exe::function_442190(&local.field_4, &local);
-    exe::GuiScreens_ParkWidgets(&local.field_4, 0);
-    const s32 value_8 = local.field_8;
-    if (value_8 != 0) exe::free(value_8);
-}
-
 // 5CDC50
 void HudScreen38_ClearCameraMover() {
     exe::Game_SetCameraMover(g_E188A8, 0);
@@ -107,43 +29,6 @@ void HudScreen38_ClearCameraMover() {
     local.field_0 = 90;
     exe::function_442190(&local.field_4, &local);
     exe::GuiScreens_ParkWidgets(&local.field_4, 1);
-    const s32 value_8 = local.field_8;
-    if (value_8 != 0) exe::free(value_8);
-}
-
-// 5CDD70
-void HudEngineMovieScreen_Exit() {
-    exe::RenderService_SetValue224(g_F8D39C, 0);
-    auto* p = &g_E188A8->field_38;
-    if (*p) {
-        auto* p2 = (*p).get();
-        if (p2->field_60 == 4 && p2) {
-            exe::CutscenePlayer_Destruct(p2);
-            exe::free(p2);
-            (*p).address = 0;
-        }
-    }
-    Object_9 local{};
-    local.field_8 = 0;
-    local.field_C = 0;
-    local.field_10 = 0;
-    local.field_0 = 54;
-    exe::function_442190(&local.field_4, &local);
-    local.field_0 = 55;
-    exe::function_442190(&local.field_4, &local);
-    local.field_0 = 56;
-    exe::function_442190(&local.field_4, &local);
-    local.field_0 = 83;
-    exe::function_442190(&local.field_4, &local);
-    local.field_0 = 51;
-    exe::function_442190(&local.field_4, &local);
-    local.field_0 = 85;
-    exe::function_442190(&local.field_4, &local);
-    local.field_0 = 71;
-    exe::function_442190(&local.field_4, &local);
-    local.field_0 = 90;
-    exe::function_442190(&local.field_4, &local);
-    exe::GuiScreens_ParkWidgets(&local.field_4, 0);
     const s32 value_8 = local.field_8;
     if (value_8 != 0) exe::free(value_8);
 }
@@ -414,28 +299,6 @@ HudMovieCameraDebugScreen* HudMovieCameraDebugScreen_Construct(HudMovieCameraDeb
     return self;
 }
 
-// 5CF090
-void WideString_Append(WideString* self, Object_27* object) {
-    const s32 value_0 = object->field_0;
-    if (value_0 != 0) {
-        const s32 length2 = self->length;
-        exe::WideString_Resize(self, value_0 + length2, 1);
-        std::memcpy(pointer<void>(self->text + length2 * 2), pointer<void>(object->field_4), u32(value_0 * 2));
-    }
-}
-
-// 5CF570
-WideString* WideString_Concat(WideString* self, WideString* out, Object_28* rhs) {
-    exe::WideString_CopyConstruct(out, self);
-    const s32 value_0 = rhs->field_0;
-    if (value_0 != 0) {
-        const s32 length2 = out->length;
-        exe::WideString_Resize(out, value_0 + length2, 1);
-        std::memcpy(pointer<void>(out->text + length2 * 2), pointer<void>(rhs->field_4), u32(value_0 * 2));
-    }
-    return out;
-}
-
 // 5D2010
 void MultiErrorScreen_Dismiss() {
     auto* multiMenu = g_E198B4.get();
@@ -456,24 +319,15 @@ void MultiErrorScreen_Dismiss() {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::movieCamera::follow), "auto_menu", "HudMovieScreen_EngageMovieInterface", GAME_MEMBER(HudMovieScreen_EngageMovieInterface)},
-    {EXE_ROW(fn::menu::HudMovieScreen_Enter), "auto_menu", "HudMovieScreen_Enter", GAME_MEMBER(HudMovieScreen_Enter)},
-    {EXE_ROW(fn::menu::HudMovieScreen_Exit), "auto_menu", "HudMovieScreen_Exit", GAME_STDCALL(HudMovieScreen_Exit)},
     {EXE_ROW(fn::menu::HudScreen38_ClearCameraMover), "auto_menu", "HudScreen38_ClearCameraMover", GAME_STDCALL(HudScreen38_ClearCameraMover)},
-    {EXE_ROW(fn::menu::HudEngineMovieScreen_Exit), "auto_menu", "HudEngineMovieScreen_Exit", GAME_STDCALL(HudEngineMovieScreen_Exit)},
     {EXE_ROW(fn::menu::function_5CDFF0), "auto_menu", "function_5CDFF0", GAME_MEMBER(function_5CDFF0)},
     {EXE_ROW(fn::menu::fn_5CE2C0), "auto_menu", "function_5CE2C0", GAME_MEMBER(function_5CE2C0)},
     {EXE_ROW(fn::camera::BSP_HudMovieCameraDebugScreen_Destruct), "auto_menu", "HudMovieCameraDebugScreen_Destruct", GAME_MEMBER(HudMovieCameraDebugScreen_Destruct)},
     {EXE_ROW(fn::camera::BSP_HudMovieCameraDebugScreen_Construct), "auto_menu", "HudMovieCameraDebugScreen_Construct", GAME_MEMBER(HudMovieCameraDebugScreen_Construct)},
-    {EXE_ROW(fn::other::BSP_WideString_Append), "auto_menu", "WideString_Append", GAME_MEMBER(WideString_Append)},
-    {EXE_ROW(fn::other::BSP_WideString_Concat), "auto_menu", "WideString_Concat", GAME_MEMBER(WideString_Concat)},
     {EXE_ROW(fn::other::BSP_MultiErrorScreen_Dismiss), "auto_menu", "MultiErrorScreen_Dismiss", GAME_STDCALL(MultiErrorScreen_Dismiss)},
 };
-extern "C" const x32::Fn k3a_005CD1A0 = GAME_MEMBER(HudMovieScreen_EngageMovieInterface); extern "C" void k3_005CD1A0(x32::Cpu& c) { k3a_005CD1A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005CE2C0 = GAME_MEMBER(function_5CE2C0); extern "C" void k3_005CE2C0(x32::Cpu& c) { k3a_005CE2C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005CE610 = GAME_MEMBER(HudMovieCameraDebugScreen_Construct); extern "C" void k3_005CE610(x32::Cpu& c) { k3a_005CE610(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_005CF090 = GAME_MEMBER(WideString_Append); extern "C" void k3_005CF090(x32::Cpu& c) { k3a_005CF090(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_005CF570 = GAME_MEMBER(WideString_Concat); extern "C" void k3_005CF570(x32::Cpu& c) { k3a_005CF570(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005D2010 = GAME_STDCALL(MultiErrorScreen_Dismiss); extern "C" void k3_005D2010(x32::Cpu& c) { k3a_005D2010(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

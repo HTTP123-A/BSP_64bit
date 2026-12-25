@@ -42,11 +42,11 @@ inline StringBuilder* StringBuilder_Construct(Word self) { return callVia<String
 inline s32 AutoLog_Group(Word a1) { return callVia<s32>(k3_00426E60, game::exe::fn::other::BSP_AutoLog_Group, 0, {a1}); }
 inline s32 Camera_ProjectWorldToScreen(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_0043A660, game::exe::fn::camera::BSP_Camera_ProjectWorldToScreen, self, edx_, {a1, a2}); }
 inline s32 function_43DCA0(Word self, Word a1) { return callVia<s32>(k3_0043DCA0, game::exe::fn::other::fn_43DCA0, self, {a1}); }
-inline s32 FixedStringBuilder_Construct(Word self, Word a1) { return callVia<s32>(k3_00851E90, game::exe::fn::other::BSP_FixedStringBuilder_Construct, self, {a1}); }
-inline s32 FixedStringBuilder_Destruct(Word self) { return callVia<s32>(k3_00851EC0, game::exe::fn::other::BSP_FixedStringBuilder_Destruct, self); }
-inline FixedStringBuilder* FixedStringBuilder_AppendCString(Word self, Word a1) { return callVia<FixedStringBuilder*>(k3_00851F50, game::exe::fn::other::BSP_FixedStringBuilder_AppendCString, self, {a1}); }
-inline FixedStringBuilder* FixedStringBuilder_AppendInteger(Word self, Word a1) { return callVia<FixedStringBuilder*>(k3_00851FA0, game::exe::fn::other::BSP_FixedStringBuilder_AppendInteger, self, {a1}); }
-inline FixedStringBuilder* FixedStringBuilder_AppendNativeString(Word self, Word a1) { return callVia<FixedStringBuilder*>(k3_00852140, game::exe::fn::other::BSP_FixedStringBuilder_AppendNativeString, self, {a1}); }
-inline s32 GameSettings_GetLanguageName(Word self) { return callVia<s32>(k3_008D4870, game::exe::fn::other::BSP_GameSettings_GetLanguageName, self); }
+inline s32 FixedStringBuilder_Construct(Word self, Word a1) { return callVia<s32>(k3_00851E90, game::exe::fn::text::constructFixedText, self, {a1}); }
+inline s32 FixedStringBuilder_Destruct(Word self) { return callVia<s32>(k3_00851EC0, game::exe::fn::text::destroyFixedText, self); }
+inline FixedStringBuilder* FixedStringBuilder_AppendCString(Word self, Word a1) { return callVia<FixedStringBuilder*>(k3_00851F50, game::exe::fn::text::fixedTextAppend, self, {a1}); }
+inline FixedStringBuilder* FixedStringBuilder_AppendInteger(Word self, Word a1) { return callVia<FixedStringBuilder*>(k3_00851FA0, game::exe::fn::text::fixedTextAppendInteger, self, {a1}); }
+inline FixedStringBuilder* FixedStringBuilder_AppendNativeString(Word self, Word a1) { return callVia<FixedStringBuilder*>(k3_00852140, game::exe::fn::text::fixedTextAppendString, self, {a1}); }
+inline s32 GameSettings_GetLanguageName(Word self) { return callVia<s32>(k3_008D4870, game::exe::fn::settings::languageName, self); }
 }
 }

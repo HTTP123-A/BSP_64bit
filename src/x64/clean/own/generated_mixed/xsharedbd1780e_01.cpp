@@ -5,16 +5,6 @@
 
 namespace game::xsharedbd1780e {
 namespace {
-// BD1780
-s32 GameAllocator_Allocate(GameAllocator* self, s32 size) {
-    return exe::GameAllocator_AllocateBlock(exe::GameAllocator_GetSingleton(self), size);
-}
-
-// BD17A0
-void GameAllocator_Release(GameAllocator* gameAllocator, s32 arg2) {
-    exe::GameAllocator_ReturnBlock(exe::GameAllocator_GetSingleton(gameAllocator), gameAllocator, arg2);
-}
-
 // BD17C0
 s32 Event_Wait(Event* self) {
     return call<s32>(imported(kImport_WaitForSingleObject), 0, {self->actualCache, -1});
@@ -84,11 +74,6 @@ void RandomThreads_Initialize() {
     g_1090AE8 = 0;
 }
 
-// BD2FC0
-s32 RandomThreads_NextU32(RandomThreads* self) {
-    return exe::RandomState_NextU32(exe::RandomThreads_GetState(self));
-}
-
 // BD3050
 void RandomThreads_UnregisterCurrent() {
     auto* object_4 = g_1090AC0.get();
@@ -128,12 +113,7 @@ void RandomThreads_UnregisterCurrent() {
     call(imported(kImport_LeaveCriticalSection), 0, {object_4});
 }
 
-// ---- functions whose arguments come in registers
-void enter_BD1780(Cpu& c) { enterPrivate(c, 0, [&] { return GameAllocator_Allocate(incoming<GameAllocator*>(c.ecx), incomingArgument<s32>(c, 0)); }); }
-
 x32::Rep rows[] = {
-    {s32(game::exe::fn::other::BSP_GameAllocator_Allocate), "auto_mixed", "GameAllocator_Allocate", enter_BD1780},
-    {EXE_ROW(fn::other::BSP_GameAllocator_Release), "auto_mixed", "GameAllocator_Release", GAME_CDECL(GameAllocator_Release)},
     {EXE_ROW(fn::mixed::Event_Wait), "auto_mixed", "Event_Wait", GAME_MEMBER(Event_Wait)},
     {EXE_ROW(fn::mixed::function_BD1840), "auto_mixed", "function_BD1840", GAME_MEMBER(function_BD1840)},
     {EXE_ROW(fn::mixed::Event_Signal), "auto_mixed", "Event_Signal", GAME_MEMBER(Event_Signal)},
@@ -142,13 +122,9 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mixed::Event_DeletingDestruct), "auto_mixed", "Event_DeletingDestruct", GAME_MEMBER(Event_DeletingDestruct)},
     {EXE_ROW(fn::other::BSP_RandomState_ConstructDefault), "auto_mixed", "RandomState_ConstructDefault", GAME_MEMBER(RandomState_ConstructDefault)},
     {EXE_ROW(fn::app::BSP_RandomThreads_Initialize), "auto_mixed", "RandomThreads_Initialize", GAME_STDCALL(RandomThreads_Initialize)},
-    {EXE_ROW(fn::random::bits), "auto_mixed", "RandomThreads_NextU32", GAME_MEMBER(RandomThreads_NextU32)},
     {EXE_ROW(fn::shared::threadEnds), "auto_mixed", "RandomThreads_UnregisterCurrent", GAME_STDCALL(RandomThreads_UnregisterCurrent)},
 };
-extern "C" const x32::Fn k3a_00BD17A0 = GAME_CDECL(GameAllocator_Release); extern "C" void k3_00BD17A0(x32::Cpu& c) { k3a_00BD17A0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00BD2FC0 = GAME_MEMBER(RandomThreads_NextU32); extern "C" void k3_00BD2FC0(x32::Cpu& c) { k3a_00BD2FC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BD3050 = GAME_STDCALL(RandomThreads_UnregisterCurrent); extern "C" void k3_00BD3050(x32::Cpu& c) { k3a_00BD3050(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }
-extern "C" const x32::Fn k3a_00BD1780 = &::game::xsharedbd1780e::enter_BD1780; extern "C" void k3_00BD1780(x32::Cpu& c) { k3a_00BD1780(c); }   // K3 direct target (batch 6: adapter of this module)

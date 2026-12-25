@@ -5,7 +5,7 @@
 namespace game::menu_control_binding_screen_open_virtual_keyboard {
 inline Ref<XenonSystemManager>& g_F8ABE8 = global<Ref<XenonSystemManager>>(game::exe::var::users);
 namespace exe {
-inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, self); }
+inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::users::hasSelectedUser, self); }
 inline s32 XenonSystemManager_GetActiveUserSlot(Word self) { return callVia<s32>(k3_00A3EAC0, game::exe::fn::other::BSP_XenonSystemManager_GetActiveUserSlot, self); }
 inline s32 function_A4D43A(Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8) { return callVia<s32>(k3_00A4D43A, game::exe::fn::menu::fn_A4D43A, 0, {a1, a2, a3, a4, a5, a6, a7, a8}); }
 }

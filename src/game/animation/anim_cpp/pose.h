@@ -121,7 +121,12 @@ static_assert(offsetof(Soldier, lastPlace) == 0x19C && offsetof(Soldier, time) =
 // starts the animation with this name; a repeating one somewhere in the middle, so that soldiers do not move in step
 inline void __fastcall startSoldier(Soldier* self, int /*edx*/, const NativeString* name, uint32_t repeats, uint32_t restart) {
     if (!self->animated) return;
-    const int32_t index = game::findAnimation(animations(self->model->node()), name);
+    if (!self->model->node()->animator || animations(self->model->node())->count == 0) return;                             // memreview: a model without movements, or without the one that is named
+    int32_t index = game::findAnimation(animations(self->model->node()), name);
+    if (index < 0) {
+        x32::glog("soldier: its model has no movement \"%s\", it takes the first one", name->text != nullptr ? static_cast<const char*>(name->text) : "");
+        index = 0;
+    }
     if (self->animation != index || static_cast<uint8_t>(restart)) {
         self->animation = index;
         self->length = animationLength(self->model->node(), index);

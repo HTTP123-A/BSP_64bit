@@ -1,0 +1,6 @@
+# left_out_allow.tsv - C++ units of the Windows build (clean/modules.json) that the Linux boot may lack: unit path (as in left_out.txt) TAB the reason.
+# Read by left_out_check.py (lane_build.sh). Keep it short: every line is a feature that works on Windows only (owner 23.12: done = both platforms).
+# A unit left out of the logic host but built in the Linux boot (rows.mk BOOT_EXTRA) needs no line here. Of modules.json none since linuxopts (23.12); the three below are units of clean/ itself.
+jobs.cpp	built for Linux, too: boot.mk o/boot_jobs.o (this check reads the lists of rows.mk only)
+capture_calls.cpp	an instrument of the fault sim, off without boot/capture_calls.txt; not on Linux yet
+time_calls.cpp	an instrument, off without boot/time_calls.txt; not on Linux yet

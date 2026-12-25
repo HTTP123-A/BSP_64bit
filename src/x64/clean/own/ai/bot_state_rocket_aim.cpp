@@ -1,7 +1,9 @@
 // bot_state_rocket_aim.cpp - one tick of a plane's rocket attack: the heading to the aim point, the pitch from its height
 // above the flat distance, the lead time to the aim point, and when the timer ran out and the aim point is close enough the
 // rocket is told its target and released. Then the controls are set from the heading and the pitch.
+#include "own/exe/addresses.h"
 #include "own/shared/game.h"
+#include "own/shared/working_precision.h"
 #include "own/shared/attack_trace.h"
 #include "own/shared/exe_frame.h"
 #include "own/shared/x87_copy.h"
@@ -16,8 +18,8 @@ static_assert(offsetof(Steering, flag2B0) == 0x2B0 && offsetof(Steering, word2B4
 static_assert(offsetof(Steering, word2D0) == 0x2D0 && offsetof(Steering, word2D8) == 0x2D8);
 struct Controls { u8 unknown00[0x40]; float gain; };
 static_assert(offsetof(Controls, gain) == 0x40);
-struct Settings { u8 unknown000[0x108]; float releaseRange; float timerScale; float releaseRatio; };
-static_assert(offsetof(Settings, releaseRange) == 0x108 && offsetof(Settings, timerScale) == 0x10C && offsetof(Settings, releaseRatio) == 0x110);
+struct Settings { u8 unknown000[0x108]; float homingTurnRate /* radians a second the rocket may turn toward its target: StrikeHomingAngle of robots.lua */; float timerScale; float releaseRatio; };
+static_assert(offsetof(Settings, homingTurnRate) == 0x108 && offsetof(Settings, timerScale) == 0x10C && offsetof(Settings, releaseRatio) == 0x110);
 struct Plane {
     u8 unknown00[0xC8]; u8 worldFresh; u8 unknownC9[3]; u8 worldMatrix; u8 unknownCD[0x2F]; Vec3 place; u8 unknown108[4];
     u8 inverseFresh; u8 unknown10D[3]; u8 inverseMatrix;
@@ -46,6 +48,7 @@ float lengthOf(float squared) { return double(squared) > kTinyLengthSquared ? cr
 
 // 7B5430
 void tick(RocketAim* self, float dt) {
+    const WorkingPrecision kept;                                // the squares, their sums and the ratio as the thread's x87 rounds them
     const u32 entry = cpu().esp;
     ExeFrame frame(kFrameBytes);
     Vec3& aim = frameWord<Vec3>(entry, kAimAt);
@@ -65,7 +68,7 @@ void tick(RocketAim* self, float dt) {
     relative.x = rounded(double(aim.x) - plane->place.x);
     relative.y = rounded(double(aim.y) - plane->place.y);
     relative.z = rounded(double(aim.z) - plane->place.z);
-    const float flatSquared = rounded(double(relative.x) * relative.x + double(relative.z) * relative.z);
+    const float flatSquared = rounded(kept(kept(double(relative.x) * relative.x) + kept(double(relative.z) * relative.z)));
     const float flatDistance = lengthOf(flatSquared);
     const float pitch = crtAtan2(relative.y, flatDistance);
     steering = self->pilot.get()->steering.get();
@@ -81,7 +84,7 @@ void tick(RocketAim* self, float dt) {
     callVirtual(self->pilot.get(), kAimPoint, {&aim});
     call(::game::exe::fn::ship::showImpact, &aim, {&relative, &plane->inverseMatrix});
     aim = relative;
-    const float distanceSquared = rounded(double(relative.x) * relative.x + double(relative.y) * relative.y + double(relative.z) * relative.z);
+    const float distanceSquared = rounded(kept(kept(kept(double(relative.x) * relative.x) + kept(double(relative.y) * relative.y)) + kept(double(relative.z) * relative.z)));
     const float distance = lengthOf(distanceSquared);
     const float scaled = rounded(double(distance) * kLeadPerMetre);
     const float lead = scaled > relative.z ? scaled : relative.z;
@@ -96,17 +99,17 @@ void tick(RocketAim* self, float dt) {
     self->timer = work;
     if (0.0f > work && pilot->farthestLead > lead && !rocketMissing && !leadTooShort) {
         aim.z = 0.0f;
-        const double ratio = double(callFloat(::game::exe::fn::math::length, &aim)) / lead;
+        const double ratio = kept(double(callFloat(::game::exe::fn::math::length, &aim)) / lead);
         Settings* settings = pilot->settings.get();
         if (attack_trace::listener) attack_trace::listener->event(pilot->plane.address,
-            "event=gate gate=rocket_aim timer18=%.9g lead=%.9g near=%.9g far=%.9g ratio=%.9g limit=%.9g releaseRange=%.9g timerScale=%.9g test.timer=1 test.far=1 test.rocket=1 test.forward=1 test.near=1 test.ratio=%d",
-            work, lead, pilot->nearestLead, pilot->farthestLead, ratio, settings->releaseRatio, settings->releaseRange, settings->timerScale, settings->releaseRatio > ratio);
+            "event=gate gate=rocket_aim timer18=%.9g lead=%.9g near=%.9g far=%.9g ratio=%.9g limit=%.9g homingTurnRate=%.9g timerScale=%.9g test.timer=1 test.far=1 test.rocket=1 test.forward=1 test.near=1 test.ratio=%d",
+            work, lead, pilot->nearestLead, pilot->farthestLead, ratio, settings->releaseRatio, settings->homingTurnRate, settings->timerScale, settings->releaseRatio > ratio);
         if (settings->releaseRatio > ratio) {
             const u32 rocket = pilot->rocket.address;
             const u32 target = pilot->target;
             *reinterpret_cast<u32*>(&work) = rocket;
-            const u32 offset = call(::game::exe::fn::weapons::BSP_BotApproachRocket_GetBodyAimOffset, pilot, {&aim, settings->releaseRange});
-            call(::game::exe::fn::weapons::BSP_Rocket_SetHomingTarget, *reinterpret_cast<u32*>(&work) + kRocketHomingPart, {target, offset});
+            const u32 offset = call(::game::exe::fn::weapons::BSP_BotApproachRocket_GetBodyAimOffset, pilot, {&aim});
+            call(::game::exe::fn::weapons::BSP_Rocket_SetHomingTarget, *reinterpret_cast<u32*>(&work) + kRocketHomingPart, {target, offset, settings->homingTurnRate});
             call(::game::exe::fn::planes::releaseOrdnance, self->pilot.get()->plane.get());
             settings = self->pilot.get()->settings.get();
             const float jitter = callFloat(::game::exe::fn::random::between, 1, {global<float>(::game::exe::var::rdata::rdata_CE74F8), global<float>(::game::exe::var::rdata::rdata_CE3814)});
@@ -123,8 +126,8 @@ void tick(RocketAim* self, float dt) {
     pilot->controls.get()->gain = 0.0f;
     Steering* const command = pilot->steering.get();
     Controls* const controls = pilot->controls.get();
-    const float heading = callFloat(::game::exe::fn::ai::BSP_BotTask_CommandedHeading, command, {pitch});
-    call(::game::exe::fn::ai::BSP_Bot_SetDirectionFromHeadingPitch, controls, {heading});
+    const float heading = callFloat(::game::exe::fn::ai::BSP_BotTask_CommandedHeading, command);
+    call(::game::exe::fn::ai::BSP_Bot_SetDirectionFromHeadingPitch, controls, {heading, pitch});
 }
 
 x32::Rep rows[] = {

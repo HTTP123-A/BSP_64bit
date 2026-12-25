@@ -470,23 +470,6 @@ at627818:
     c.esp = entry + 8; return;
 }
 
-// 636D80
-Object_21* HudSceneInitScreen_Exit() {
-    auto* object_21 = g_E19698.get();
-    object_21->field_4 = 0;
-    return object_21;
-}
-
-// 636DD0
-bool HudSceneInitScreen_OccludesLowerLevels() {
-    return true;
-}
-
-// 636DE0
-bool HudSceneInitScreen_IsSelfManaged() {
-    return true;
-}
-
 // 636F10
 // to be polished: plain form, because: BUG TypeError("'NoneType' object is not subscriptable")
 void enter_636F10(Cpu& c) {
@@ -504,11 +487,6 @@ at636F28:
     eax = esi;
     esi = word4;
     c.esp = entry + 8; return;
-}
-
-// 637470
-s32 HudSceneInitScreen_CollectChildren(HudSceneInitScreen* self, s32 arg1) {
-    return exe::function_4D6790(arg1, &self->page);
 }
 
 // 6375F0
@@ -540,26 +518,6 @@ at640D68:
     eax = esi;
     esi = word4;
     c.esp = entry + 8; return;
-}
-
-// 643DD0
-bool HudSpectatorScreen_IsSelfManaged() {
-    return true;
-}
-
-// 643DE0
-void HudSpectatorScreen_Exit() {
-
-}
-
-// 643DF0
-void HudSpectatorScreen_Update(u32) {
-
-}
-
-// 644060
-s32 HudSpectatorScreen_CollectChildren(HudSpectatorScreen* self, s32 arg1) {
-    return exe::function_4D6790(arg1, &self->root);
 }
 
 // 644680
@@ -612,18 +570,10 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::STL_Vector_InsertN_626320), "lanec_menu", "STL_Vector_InsertN_626320", GAME_MEMBER(STL_Vector_InsertN_626320)},
     {EXE_ROW(fn::menu::RewardsScreen_GetScreenId), "lanec_menu", "RewardsScreen_GetScreenId", GAME_STDCALL(RewardsScreen_GetScreenId)},
     {s32(game::exe::fn::shared::fn_627800), "lanec_menu", "sub_627800", enter_627800},
-    {EXE_ROW(fn::menu::HudSceneInitScreen_Exit), "lanec_menu", "HudSceneInitScreen_Exit", GAME_STDCALL(HudSceneInitScreen_Exit)},
-    {EXE_ROW(fn::menu::HudSceneInitScreen_OccludesLowerLevels), "lanec_menu", "HudSceneInitScreen_OccludesLowerLevels", GAME_STDCALL(HudSceneInitScreen_OccludesLowerLevels)},
-    {EXE_ROW(fn::menu::HudSceneInitScreen_IsSelfManaged), "lanec_menu", "HudSceneInitScreen_IsSelfManaged", GAME_STDCALL(HudSceneInitScreen_IsSelfManaged)},
     {s32(game::exe::fn::shared::fn_636F10), "lanec_menu", "sub_636F10", enter_636F10},
-    {EXE_ROW(fn::menu::HudSceneInitScreen_CollectChildren), "lanec_menu", "HudSceneInitScreen_CollectChildren", GAME_MEMBER(HudSceneInitScreen_CollectChildren)},
     {EXE_ROW(fn::menu::HudMarkersScreen_Listener04NoOp), "lanec_menu", "HudMarkersScreen_Listener04NoOp", GAME_STDCALL(HudMarkersScreen_Listener04NoOp)},
     {EXE_ROW(fn::menu::function_6377E0), "lanec_menu", "function_6377E0", GAME_MEMBER(function_6377E0)},
     {s32(game::exe::fn::shared::fn_640D50), "lanec_menu", "sub_640D50", enter_640D50},
-    {EXE_ROW(fn::menu::HudSpectatorScreen_IsSelfManaged), "lanec_menu", "HudSpectatorScreen_IsSelfManaged", GAME_STDCALL(HudSpectatorScreen_IsSelfManaged)},
-    {EXE_ROW(fn::menu::HudSpectatorScreen_Exit), "lanec_menu", "HudSpectatorScreen_Exit", GAME_STDCALL(HudSpectatorScreen_Exit)},
-    {EXE_ROW(fn::menu::HudSpectatorScreen_Update), "lanec_menu", "HudSpectatorScreen_Update", GAME_STDCALL(HudSpectatorScreen_Update)},
-    {EXE_ROW(fn::menu::HudSpectatorScreen_CollectChildren), "lanec_menu", "HudSpectatorScreen_CollectChildren", GAME_MEMBER(HudSpectatorScreen_CollectChildren)},
     {EXE_ROW(fn::menu::fn_644680), "lanec_menu", "function_644680", GAME_MEMBER(function_644680)},
     {EXE_ROW(fn::other::STL_Copy_NativeStringPair_006462A0), "lanec_menu", "STL_Copy_NativeStringPair", GAME_CDECL(STL_Copy_NativeStringPair)},
 };

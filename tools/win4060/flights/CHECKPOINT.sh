@@ -7,7 +7,8 @@ main() {
 G=$(cd "$(dirname "$0")/../../.." && pwd); cd "$G" || exit 2; export G; PK=${1:?package dir}; M=${2:-win4060}; O=out/package_test; mkdir -p $O out/w4060; H=tools/win4060; FD=$H/flights; N=CKPT_${3:-RUN}; T=$O/ckpt_pkg_${3:-RUN}
 GAME=${BSP_GAME:-C:/BSP/BSP_Source/out/game}; S=scripts/missions/COTP-IJN/PRCPIJN/jm05.lua
 rm -rf "$G/${T:?}"; cp -r "$PK" "$T" || exit 2; mkdir -p "$T/BSP64/user/$(dirname $S)"; cat "$GAME/$S" $FD/checkpoint_tail.lua > "$T/BSP64/user/$S"; echo "ckpt $(sha256sum < "$T/BSP64/user/$S" | cut -c1-16)" >> "$T/SHA256.txt"   # the test script is part of the package hash (the machine reuses an unpacked package of the same hash)
-at() { echo "move:-5000:-5000;w:0.2;move:$(( ($1-4)*10/13 )):$(( $2+4 ));w:0.6"; }   # x,y of a 620x465 picture -> pointer
+at() { python -c "import sys; print('at:%.4f:%.4f;w:0.6' % (int(sys.argv[1]) / 620, int(sys.argv[2]) / 465))" $1 $2; }   # x,y of a 620x465 picture (4:3) -> menu units, the same place at every resolution
+[ -n "$BSP_TESTDLL" ] || bash $H/build_testdll.sh --if-old >/dev/null 2>&1 || { echo "CHECKPOINT FAIL $(basename "$PK") | build of the test dll failed"; return 1; }   # at: needs its gui=1
 SP=${W4060_SPEED:-1}; sc() { python -c "import math,sys;print(math.ceil(float(sys.argv[1])/float(sys.argv[2]))+(0 if float(sys.argv[2])==1 else int(sys.argv[3])))" $1 $SP $2; }   # W4060_SPEED=2: mission waits shrink with the game clock
 PLAY="w:$(sc 75 5);key:13;w:3;key:13;w:$(sc 45 8)"                                                    # intro, start message, 45 s of mission (save and read back at once)
 STEPS="until:profile: screen open:120;w:2;key:13;until:signed in as:30;w:4;key:13;until:MISSION start:120;$PLAY;key:27;w:3;$(at 310 246);click:150;w:3;$(at 250 311);click:150;w:20;$PLAY;end"

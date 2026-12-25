@@ -45,6 +45,7 @@ constexpr double kAamLaunchSpeed = 285.0;                                 // m/s
 // what the shot host needs from missile_flight.cpp (tests: their own): the salvo plan's count and the log lines for the gate
 struct PlanEnv {
     int (*committedOn)(int32_t target, int32_t side) = nullptr;           // missile_flight.cpp (tests: their own)
+    bool (*gunReaches)(int32_t ship, int32_t target) = nullptr;           // a gun of this AI ship reaches the target (gun.h); false for the ship the player steers
     void (*log)(const char* line) = nullptr;                              // guest64.log (luaSmartLog only renames the ship in the 64-bit game)
 };
 inline PlanEnv& planEnv() { static PlanEnv e; return e; }
@@ -79,6 +80,11 @@ template <class A, class Body> struct ShotHost : msl::LuaHost<A> {
         ++this->kills;
         if (!body->why) body->why = "miss";                              // ended by its law without a hit: fuel out, water, coast timeout
         body->end();
+    }
+    void DownPlane(Ent e) {                                              // the aircraft this shot hit (AAM): its own death (msl_luahost.h, SAMFX 23.12)
+        if (e == self) return Kill(e);
+        body->why = "hit";
+        Base::DownPlane(e);
     }
     void Impact(Ent e, const Vec3& at, Ent plane) { if (e == self) body->why = "hit"; Base::Impact(e, at, plane); }   // SAM proximity hit
     void Log(const std::string& text) {                                  // the air burst lines also to guest64.log (the gate grades them)
@@ -117,6 +123,10 @@ template <class A, class Body> struct ShotHost : msl::LuaHost<A> {
         if constexpr (requires { body->terrainCfg(true, c); }) return body->terrainCfg(Base::Truthy(spec, "land"), c);
         else return false;
     }
+    bool SamTerrainCfgFor(msl::TerrainCfg& c) {                           // a SAM (msl_sam.h): over the ground first, then onto the plane
+        if constexpr (requires { body->samTerrainCfg(c); }) return body->samTerrainCfg(c);
+        else return false;
+    }
 };
 
 // What the launcher gives a new missile: its vehicle (SmartMissile / SmartSamProfiles / SmartAamFlights key),
@@ -124,7 +134,7 @@ template <class A, class Body> struct ShotHost : msl::LuaHost<A> {
 // targetId: what the launch tick chose (the target's ID, 0 = none): missile_flight.cpp keeps it as the shot's target (the side's
 // "missiles in flight" of the salvo plan) and logs it. ordered: the player's own trigger (its target is never re-planned).
 // noLock: the player's own AAM fired without a lock (aam_lock.h kNoLock): no target of any other kind, it flies straight ("<name> - NO LOCK")
-struct Launch { double vehicle = 0, id = 0; Ent owner = 0, target = 0; bool ordered = false; mutable double targetId = 0; bool noLock = false; };
+struct Launch { double vehicle = 0, id = 0; Ent owner = 0, target = 0; bool ordered = false; mutable double targetId = 0; bool noLock = false; mutable double planeId = 0; };   // planeId: a SAM: the ID of the plane it is locked on
 
 constexpr int kTable = 5;                                                 // lua_type of a table
 constexpr int kFunction = 6;                                              // lua_type of a function
@@ -263,6 +273,7 @@ template <class A, class H> void planTargets(H& h, Ent owner, double vehicle, co
     const double minRange = globalNumber<A>(L, "SmartAuto", "minRange", 0);
     Ent locked = 0;
     if (h.CanAsk(owner)) h.AttackTarget(owner, locked);
+    const double ship = h.KeyNum(owner, "ID");
     forEachEnemy<A>(h, r.side, land, [&](Ent e, const std::string& kind) {
         Vec3 tp;
         if (h.Truthy(e, "Dead") || (tomahawk && !h.TomahawkAllowed(e)) || !h.Pos(e, tp)) return;
@@ -272,7 +283,9 @@ template <class A, class H> void planTargets(H& h, Ent owner, double vehicle, co
         if (locked && A::rawequal(L, e, locked)) score += 10;
         const double hp = healthOf<A>(h, e);
         const double id = h.KeyNum(e, "ID");
-        const int wanted = msl::salvo::wanted(kind.c_str(), hp);
+        const bool toGuns = msl::salvo::isSmall(kind.c_str()) && planEnv().gunReaches && planEnv().gunReaches(static_cast<int32_t>(ship), static_cast<int32_t>(id));
+        const int wanted = msl::salvo::wanted(kind.c_str(), hp, toGuns);
+        if (wanted == 0) return;                                           // a boat for the guns: not even for a missile without a target
         const int committed = planEnv().committedOn ? planEnv().committedOn(static_cast<int32_t>(id), static_cast<int32_t>(r.side)) : 0;
         if (wanted > committed) r.room += wanted - committed;
         if (score > r.anyScore) { r.anyScore = score; r.any = id; }
@@ -398,9 +411,9 @@ template <class A, class H> Ent pickShipTarget(H& h, Ent owner, double vehicle, 
 template <class A, class H> void launchTick(H& h, Ent unit, Ent spec, const Launch& launch) {
     const bool isAir = h.Truthy(spec, "air");
     const Vec3 p = h.body->place();
-    Ent target = launch.ordered || isAir ? launch.target : 0;              // the player's aim stays; a ship's AI missile takes the plan
+    Ent target = launch.ordered || isAir ? launch.target : 0;              // the player's aim stays, also when it is gone by now; a ship's AI missile takes the plan
     if (!target && isAir) target = carrierLockedTarget(h, launch.owner);
-    if (!target && !isAir) target = pickShipTarget<A>(h, launch.owner, launch.vehicle, p, launch.target);
+    if (!target && !isAir && !launch.ordered) target = pickShipTarget<A>(h, launch.owner, launch.vehicle, p, launch.target);
     if (target) launch.targetId = h.KeyNum(target, "ID");
     const double now = h.Now();
     h.SetNum(unit, "MslBorn", now);
@@ -437,6 +450,24 @@ template <class A, class H> void launchTick(H& h, Ent unit, Ent spec, const Laun
           " m, boost " + b + " (shot)");
 }
 
+// is this unit a ship, a submarine or something on land? (its class's Type, the words of luaGetType in commandhelpers.lua). A SAM never takes one
+// (target_rule.h): luaStandardGetPlane gives back whatever is not a squadron as if it were a plane, so the launch tick asks here first.
+constexpr const char* kSurfaceTypes[] = {"MotherShip", "BattleShip", "Cruiser", "Cargo", "Destroyer", "TorpedoBoat", "LandingShip", "Submarine",
+                                         "LandVehicle", "LandFort", "CommandBuilding", "AirField", "Shipyard"};
+template <class A, class H> bool isOnTheSurface(H& h, Ent e) {
+    if (!e) return false;
+    typename A::S* const L = h.L;
+    const int base = A::gettop(L);
+    bool surface = false;
+    A::getfield(L, e, "Class");
+    if (A::type(L, -1) == kTable) {
+        const std::string type = h.Str(A::gettop(L), "Type");
+        for (const char* t : kSurfaceTypes) surface = surface || type == t;
+    }
+    A::settop(L, base);
+    return surface;
+}
+
 // the launch tick of luaStandardStep (ship SAMs 973 Standard, 997 5V55R)
 template <class A, class H> bool samLaunchTick(H& h, Ent unit, double vehicle, const Launch& launch) {
     const msl::SamProfile pr = msl::ReadSamProfile(h, vehicle);
@@ -451,8 +482,9 @@ template <class A, class H> bool samLaunchTick(H& h, Ent unit, double vehicle, c
     h.SetNum(unit, "SmDistance", 0);
     h.SetNum(unit, "SmMisses", 0);
     h.SetEnt(unit, "SmShip", launch.owner);
-    Ent target = launch.target;
+    Ent target = isOnTheSurface<A>(h, launch.target) ? 0 : launch.target;
     if (!target) target = carrierLockedTarget(h, launch.owner);
+    if (isOnTheSurface<A>(h, target)) target = 0;                          // the ship's own target may be a boat: no lock, it bursts high
     Ent plane = 0, id = 0;
     if (target) resolveTargetPlane<A>(h, target, p, plane, id);
     h.SetEnt(unit, "SmTargetGroup", target);
@@ -477,6 +509,7 @@ template <class A, class H> bool samLaunchTick(H& h, Ent unit, double vehicle, c
         return msl::LostClimb(h, unit, p, "SmSpeed", launchSpeed, pr.name + " lost");
     }
     if (!h.Pos(plane, tp)) return false;
+    launch.planeId = h.KeyNum(plane, "ID");
     h.SetVec(unit, "SmTargetPrev", tp);
     h.SetNum(unit, "SmSpeed", launchSpeed);
     h.Speed(unit, launchSpeed);
@@ -553,7 +586,7 @@ template <class A, class H> bool aamLaunchTick(H& h, Ent unit, Ent spec, double 
     h.SetNum(shot, "clearAlt", msl::LuaMin(p.y, msl::LuaMax(5.0, p.y - drop)));
     h.Speed(unit, launchSpeed);
     if (!h.AamFlightLog(unit, spec, "released lock=" + h.Str(shot, "id") + " (shot)")) return false;
-    if (!plane && !h.Narrative(h.Str(spec, "name") + " - NO LOCK")) return false;
+    if (!plane && !h.Narrative(text::playerText("%1 - NO LOCK", {h.Str(spec, "name")}))) return false;
     return true;
 }
 

@@ -36,6 +36,11 @@ struct Circle { Point centre; float radius; };
 bool tangentPoints(const Circle* circle, const Point* from, Point* first, Point* second);                                  // false = the point lies inside: both stay
 struct Box { Point least, most; };                                           // a point on the upper edges is outside
 
+inline float exactDot(const Point& a, const Point& b) {                       // dot as the machine code has it, also when the x87 keeps 53 bits
+    const Arithmetic p;
+    return static_cast<float>(p(p(double(a.y) * b.y) + p(double(a.x) * b.x)));
+}
+
 // ---- the throttle: a price for every sixteenth from -2 to 2. Each thing on the way makes some of them dear; the nearest cheap one is taken
 constexpr s32 kPrices = 65, kMiddle = 32, kPerUnit = 16;
 struct ThrottlePrices { u8 price[kPrices]; u8 isEmpty; };
@@ -48,30 +53,33 @@ enum DriveSide : s32 { kSideAhead = 0, kSideAstern = 1 };
 struct Navigation {                                                          // 8 bytes into the ShipBrain
     u32 unknown000;
     ThrottlePrices prices;                                                   // filled anew by the neighbours each step
-    u8 unknown046[0x106];
+    u8 unknown046[0x102];
+    float untilDepthLook;                                                    // seconds to the next look at the water ahead (ship_layers.cpp)
     float shoreDistance;                                                     // ? to the deeper water that it should keep
     Point shoreDirection;
-    u8 unknown158[8];
+    Point depthLookedAt;                                                     // the place of the last look
     u8 isNearShore, unknown161[3];
-    s32 unknown164, zoneDepth;                                               // the depth for which the zones count
-    u8 unknown16C[8];
+    s32 layerHere, zoneDepth;                                                // the highest layer that is free here (see layer); the depth for which the zones count
+    s32 classLayer;                                                          // that a ship of its class needs
+    float untilLayerChoice;                                                  // seconds
     Point placeAhead, placeAstern;                                           // ? the two ends of the way that it runs on
     Point place;                                                             // of the ship
     Point turnCentres[2];                                                    // ? of the full circles to both sides
     Point right, left, ahead;                                                // directions of the ship; ? which side is which
-    float unknown1B4, unknown1B8, leastHeight, mostHeight;                   // the last two: of its own body
+    float unknown1B4, circleRadius;                                          // the second one: metres, of the circles round turnCentres
+    float mostHeight, leastHeight;                                           // of its own body in the world, metres
     Steering shellSteering, shellSavedSteering;                              // live in their owners: steeringOf, and the backup of ship_steering.cpp
     PathPlanShell shellPlans[2];                                             // live in their owners: planOfTwo, planChoiceOf
     Ref<PathPlanShell> shellPlan, shellWorked;
     u8 isReplanning, isAtGoal, isAtNode, unknown2FF;                         // isReplanning: a new way is worked out on the other plan
     float unknown300;                                                        // ? 1 while the goal is only a point on the way
     s32 turnSide;                                                            // 1 or 2: the way ahead turns to this side
-    s32 unknown308;
-    s32 layer;                                                               // of the forbidden zones: the depth that it needs
-    s32 unknown310;
-    float unknown314;
+    s32 groupLayer;                                                          // for the whole formation
+    s32 layer;                                                               // of the forbidden zones: the depth that it needs. The higher the layer, the deeper the water
+    s32 goalLayer;                                                           // the highest that is free at the goal
+    float untilGoalLook;                                                     // seconds to the next look at the water there
     float turnWidth;                                                         // ? metres, of its full circle
-    Point unknown31C;
+    Point goalLookedAt;
     float wantedHeading;                                                     // radians
     u8 unknown328[4];
     float distanceToPoint, distanceLeft;                                     // metres: to the next point and to the goal
@@ -106,7 +114,7 @@ struct Navigation {                                                          // 
     u8 avoidsShips, isSteeredByPlayer, unknown3F6[6];
     Ref<Ship> ship;
 };
-AT(Navigation, zoneDepth, 0x168); AT(Navigation, place, 0x184); AT(Navigation, turnCentres, 0x18C); AT(Navigation, ahead, 0x1AC); AT(Navigation, slowTurnRadius, 0x3CC); AT(Navigation, keepsAway, 0x3E4); AT(Navigation, shellSteering, 0x1C4); AT(Navigation, isNearShore, 0x160); AT(Navigation, placeAhead, 0x174); AT(Navigation, turnSide, 0x304); AT(Navigation, layer, 0x30C); AT(Navigation, turnWidth, 0x318); AT(Navigation, distanceToPoint, 0x32C); AT(Navigation, escape, 0x34C); AT(Navigation, slowTurnAngle, 0x3D0); AT(Navigation, shellPlans, 0x224); AT(Navigation, shellPlan, 0x2F4); AT(Navigation, isAtGoal, 0x2FD); AT(Navigation, gear, 0x35C);
+AT(Navigation, untilDepthLook, 0x148); AT(Navigation, layerHere, 0x164); AT(Navigation, untilLayerChoice, 0x170); AT(Navigation, zoneDepth, 0x168); AT(Navigation, place, 0x184); AT(Navigation, turnCentres, 0x18C); AT(Navigation, ahead, 0x1AC); AT(Navigation, mostHeight, 0x1BC); AT(Navigation, slowTurnRadius, 0x3CC); AT(Navigation, keepsAway, 0x3E4); AT(Navigation, shellSteering, 0x1C4); AT(Navigation, isNearShore, 0x160); AT(Navigation, placeAhead, 0x174); AT(Navigation, turnSide, 0x304); AT(Navigation, layer, 0x30C); AT(Navigation, turnWidth, 0x318); AT(Navigation, distanceToPoint, 0x32C); AT(Navigation, escape, 0x34C); AT(Navigation, slowTurnAngle, 0x3D0); AT(Navigation, shellPlans, 0x224); AT(Navigation, shellPlan, 0x2F4); AT(Navigation, isAtGoal, 0x2FD); AT(Navigation, gear, 0x35C);
 AT(Navigation, prices, 4); AT(Navigation, wantedHeading, 0x324); AT(Navigation, unknown33C, 0x33C); AT(Navigation, alertSeconds, 0x354); AT(Navigation, goesAhead, 0x364); AT(Navigation, plannedAhead, 0x36C);
 AT(Navigation, blockage, 0x384); AT(Navigation, shellStation, 0x38C); AT(Navigation, topSpeed, 0x3C4); AT(Navigation, isSteeredByPlayer, 0x3F5); AT(Navigation, avoidsTorpedoes, 0x3EC); AT(Navigation, ship, 0x3FC);
 

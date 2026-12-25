@@ -18,16 +18,17 @@ static_assert(offsetof(SunLight, direction) == 0x1E0 && offsetof(SunTable, wants
 struct Camera;
 struct Transform { u8 unknown00[4]; s32 users; u8 unknown08[0x54]; u8 flags; u8 unknown5D[0xC3]; Vec place; };
 static_assert(offsetof(Transform, users) == 4 && offsetof(Transform, flags) == 0x5C && offsetof(Transform, place) == 0x120);
-struct Renderer { u8 unknown00[0xC]; u8 shadows, shadowsReady; };
-static_assert(offsetof(Renderer, shadows) == 0xC && offsetof(Renderer, shadowsReady) == 0xD);
+struct Renderer { u8 unknown00[0xC]; u8 shadows, shadowsReady, unknown0E[0xA]; Ref<void> shadowDepths; };   // shadowDepths: its own picture of depths, for all cascades
+static_assert(offsetof(Renderer, shadows) == 0xC && offsetof(Renderer, shadowsReady) == 0xD && offsetof(Renderer, shadowDepths) == 0x18);
 constexpr int kCascades = 4, kMatrixFloats = 16;
 constexpr u32 kFirstCascade = 0x44, kCascadeBytes = 0x80, kMatrixBytes = 0x40;      // per cascade: the view matrix, then the projection matrix
 struct ShadowMap {
     u8 unknown00[0xC]; Ref<SunLight> light; s32 viewport[kCascades]; Ref<Camera> camera[kCascades]; Ref<Transform> transform;
     u8 unknown34[4]; Vec sun;                                               // sun: unit vector toward the sun
+    u8 unknown44[0x340]; Ref<void> depths;                                  // depths: the picture that is used without the water renderer's
 };
 static_assert(offsetof(ShadowMap, light) == 0xC && offsetof(ShadowMap, viewport) == 0x10 && offsetof(ShadowMap, camera) == 0x20);
-static_assert(offsetof(ShadowMap, transform) == 0x30 && offsetof(ShadowMap, sun) == 0x38);
+static_assert(offsetof(ShadowMap, transform) == 0x30 && offsetof(ShadowMap, sun) == 0x38 && offsetof(ShadowMap, depths) == 0x384);
 
 constexpr float kSunDistance = 100000.0f;                                  // how far the look-at target is put along the sun direction
 constexpr u32 kLowestSunAngle = 1054828276;                                // a float word: the tangent of it is the sun's least height share
@@ -44,6 +45,7 @@ struct Work {
 static_assert(offsetof(Work, sun) == 0x40 && offsetof(Work, lowestSun) == 0x4C && offsetof(Work, place) == 0x50 && offsetof(Work, target) == 0x5C);
 static_assert(offsetof(Work, normalised) == 0x68 && offsetof(Work, inverse) == 0x74 && sizeof(Work) == 0xB4);
 
+const Renderer* waterRenderer() { return x32::gp<Renderer>(owners::waterRenderer<u32>()); }
 u32 windows(u32 import) { return x32::m32(import); }                        // a function of Windows, through the game's import table
 void hold(Transform* t) { call(windows(exe::var::imports::interlockedIncrement), 0, {&t->users}); }
 void letGo(Transform* t, u32 decrement) { if (call<s32>(decrement, 0, {&t->users}) == 0) callVirtual(t, 0); }
@@ -89,7 +91,7 @@ void updateViewFromCamera(ShadowMap* self, Transform* transform) {
         identity(w.view);
         call(exe::fn::other::BSP_Matrix_Copy4x4X87, addressOf(self) + kFirstCascade + static_cast<u32>(i / 2) * kCascadeBytes + static_cast<u32>(i % 2) * kMatrixBytes, {w.view});
     }
-    const Renderer* renderer = x32::gp<Renderer>(owners::waterRenderer<u32>());
+    const Renderer* renderer = waterRenderer();
     if (renderer->shadows == 0 || renderer->shadowsReady == 0) return;
     for (int i = 0; i < kCascades; ++i) call(exe::fn::render::setViewport, self->camera[i], {self->viewport[i]});
 
@@ -130,8 +132,16 @@ void updateViewFromCamera(ShadowMap* self, Transform* transform) {
     }
 }
 
+// A8FCF0
+// the picture of depths that everything in the sun's light looks its shadow up in
+void* depthPicture(const ShadowMap* self) {
+    const Renderer* renderer = waterRenderer();
+    return (renderer->shadows && renderer->shadowsReady ? renderer->shadowDepths : self->depths).get();
+}
+
 x32::Rep rows[] = {
     {0xA8F3B0, "camera_shadow_map", "updateViewFromCamera", GAME_MEMBER(updateViewFromCamera)},
+    {EXE_ROW(fn::render::SystemShadowMap_GetDepthTexture), "camera_shadow_map", "depthPicture", GAME_MEMBER(depthPicture)},
 };
 const bool installed = install(rows);
 extern "C" const x32::Fn k3a_00A8F3B0 = GAME_MEMBER(updateViewFromCamera); extern "C" void k3_00A8F3B0(x32::Cpu& c) { k3a_00A8F3B0(c); }   // K3 direct target

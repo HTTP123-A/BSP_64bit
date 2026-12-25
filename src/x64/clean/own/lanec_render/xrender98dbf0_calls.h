@@ -14,7 +14,7 @@ inline s32 std_ios_base_clear(Word self, Word a1, Word a2) { return callVia<s32>
 inline s32 function_991150(Word self) { return callVia<s32>(k3_00991150, game::exe::fn::scene::fn_991150, self); }
 inline bool function_991610(Word self, Word a1) { return callVia<bool>(k3_00991610, game::exe::fn::scene::fn_991610, self, {a1}); }
 inline s32 ContentPackageRecord_Destruct(Word self) { return callVia<s32>(k3_009946D0, game::exe::fn::other::BSP_ContentPackageRecord_Destruct, self); }
-inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, self); }
+inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::users::hasSelectedUser, self); }
 inline s32 function_A4D3F8(Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00A4D3F8, game::exe::fn::mission::fn_A4D3F8, 0, {a1, a2, a3, a4, a5}); }
 inline s32 function_A4D4A6(Word a1) { return callVia<s32>(k3_00A4D4A6, game::exe::fn::network::fn_A4D4A6, 0, {a1}); }
 inline s32 function_A4D4AC(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00A4D4AC, game::exe::fn::save::fn_A4D4AC, 0, {a1, a2, a3, a4}); }

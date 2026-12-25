@@ -70,8 +70,10 @@ template <class E> void CameraPathSampleLocalCubic_7AFE80(E& e, u32 p, float t, 
     u32 i = 0, C;
     for (;;) {
         chk(i); C = key(i); chk(i);
-        const double end = double(e.rf(key(i) + 0x1C)) + double(e.rf(C + 0x18));
-        if (!(double(t) > end)) break;
+        // 24 bits, as the exe adds (cw 007F). The lap length of a path (+28h, 7AF150) is this same sum: a runner on its lap may ask for exactly that moment, and an
+        // exact sum can lie just below it. The search then ran past the last point (C000000D at 00BF671F; JM05 has four such paths).
+        const float end = float(double(e.rf(key(i) + 0x1C)) + double(e.rf(C + 0x18)));
+        if (!(t > end)) break;
         ++i;
     }
     chk(i); C = key(i);

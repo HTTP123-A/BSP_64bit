@@ -58,7 +58,6 @@ call_f|src/game/camera/include/guns_env.h|src/game/particles/include/guns_env.h	
 call_i|src/game/app_core_lift/include/ac_env.h|src/game/bot_ai_lift/include/ba_env.h|src/game/camera/include/guns_env.h|src/game/core/app_core/include/appc_env.h|src/game/core/audio_port/include/aup_env.h|src/game/core/platform_core/include/pcore_env.h|src/game/core/vfs_asset/include/vfsa_env.h|src/game/dyn_physics_lift/include/dp_env.h|src/game/effects/effect/include/fx_env.h|src/game/frontend_ui_lift/include/fu_env.h|src/game/lua_lift/include/ll_env.h|src/game/math/math_geom/include/mg_env.h|src/game/mission/mission_rules/include/mr_env.h|src/game/model_anim/lift/include/fx_env.h|src/game/net_lift/include/nl_env.h|src/game/particles/include/guns_env.h|src/game/physics/physics_port/include/phy_env.h|src/game/render/scene_lod/include/slod_env.h|src/game/render_rest/include/rr_env.h|src/game/units/unit_entity/include/ue_env.h|src/game/weapons/guns/include/guns_env.h|src/game/world/game_world/include/gw_env.h|src/game/world/scene_data/include/scd_env.h|src/game/world/world_geo/include/wgeo_env.h	24
 call_vd|src/game/camera/include/guns_env.h|src/game/particles/include/guns_env.h|src/game/weapons/guns/include/guns_env.h	3
 call_v|src/game/app_core_lift/include/ac_env.h|src/game/bot_ai_lift/include/ba_env.h|src/game/camera/include/guns_env.h|src/game/core/app_core/include/appc_env.h|src/game/core/audio_port/include/aup_env.h|src/game/core/platform_core/include/pcore_env.h|src/game/core/vfs_asset/include/vfsa_env.h|src/game/dyn_physics_lift/include/dp_env.h|src/game/effects/effect/include/fx_env.h|src/game/frontend_ui_lift/include/fu_env.h|src/game/lua_lift/include/ll_env.h|src/game/math/math_geom/include/mg_env.h|src/game/mission/mission_rules/include/mr_env.h|src/game/model_anim/lift/include/fx_env.h|src/game/net_lift/include/nl_env.h|src/game/particles/include/guns_env.h|src/game/physics/physics_port/include/phy_env.h|src/game/render/scene_lod/include/slod_env.h|src/game/render_rest/include/rr_env.h|src/game/units/unit_entity/include/ue_env.h|src/game/weapons/guns/include/guns_env.h|src/game/world/game_world/include/gw_env.h|src/game/world/scene_data/include/scd_env.h|src/game/world/world_geo/include/wgeo_env.h	24
-cas_|src/runtime/x32lift.h|src/x64/proto/x32lift.h|src/x64/runtime/x32lift.h	3
 checkstack|src/game/features/msl_step.cpp|src/game/script/lua/lua_exe_adapter.h|src/x64/clean/own/weapons/missiles/missile_flight.cpp	3
 check|src/x64/clean/tests/deck_crew/deck_crew_test.cpp|src/x64/clean/tests/torpedo_sight/torpedo_sight_test.cpp	2
 cls|src/x64/clean/tests/script_memory.cpp|src/x64/runtime/mem.cpp	2
@@ -110,7 +109,6 @@ fxam|src/runtime/x32lift.h|src/x64/proto/x32lift.h|src/x64/runtime/x32lift.h	3
 getfield|src/game/features/msl_step.cpp|src/game/script/lua/lua_exe_adapter.h	2
 getglobal|src/game/features/msl_step.cpp|src/game/script/lua/lua_exe_adapter.h	2
 gunOf|src/x64/clean/own/weapons/gun.h|src/x64/clean/own/weapons/turret.h	2
-head|src/x64/clean/tests/script_memory.cpp|src/x64/runtime/mem.cpp	2
 host_memory|src/x64/tests/shadow/linux/real.cpp|src/x64/tests/shadow/replay.cpp	2
 idiv32|src/game/app_core_lift/src/ac_lift.h|src/game/bot_ai_lift/src/ba_lift.h|src/game/dyn_physics_lift/src/dp_lift.h|src/game/effects/effect/src/fx_lift.h|src/game/frontend_ui_lift/src/fu_lift.h|src/game/lua_lift/src/ll_lift.h|src/game/model_anim/lift/src/fx_lift.h|src/game/net_lift/src/nl_lift.h|src/game/render_rest/src/rr_lift.h	9
 imp_v|src/game/core/app_core/include/appc_env.h|src/game/core/platform_core/include/pcore_env.h|src/game/world/scene_data/include/scd_env.h	3
@@ -141,7 +139,6 @@ pc_mode|src/game/core/app_core/include/appc_env.h|src/game/core/audio_port/inclu
 pcall|src/game/features/msl_step.cpp|src/x64/clean/own/weapons/missiles/missile_flight.cpp	2
 pctCol|src/shared/perf_overlay.h|src/x64/renderer/src/shared/perf_overlay.h	2
 place|src/x64/tests/shadow/linux/real.cpp|src/x64/tests/shadow/replay.cpp	2
-planted|src/x64/clean/tests/accel_power/accel_power_test.cpp|src/x64/clean/tests/damage_model/damage_model_test.cpp|src/x64/clean/tests/hud_readouts/hud_readouts_test.cpp|src/x64/clean/tests/msl_terrain/msl_terrain_test.cpp|src/x64/clean/tests/plane_flaps/plane_flaps_test.cpp|src/x64/clean/tests/realism/realism_test.cpp|src/x64/clean/tests/scale_fire/scale_fire_test.cpp|src/x64/clean/tests/sub_realism/sub_realism_test.cpp|src/x64/clean/tests/torpedo_sight/torpedo_sight_test.cpp|src/x64/clean/tests/under_keel/under_keel_test.cpp	10
 pool_put|src/x64/tests/shadow/linux/real.cpp|src/x64/tests/shadow/replay.cpp	2
 pool_release|src/game/core/platform_core/src/pcore_port.h|src/game/world/scene_data/src/scd_port.h	2
 pool_ret|src/game/core/vfs_asset/src/vfsa_r4_3_resolve.h|src/game/core/vfs_asset/src/vfsa_r4_6_sound.h	2
@@ -167,7 +164,6 @@ rotr|src/runtime/x32lift.h|src/x64/proto/x32lift.h|src/x64/runtime/x32lift.h	3
 round24|src/game/app_core_lift/include/ac_env.h|src/game/bot_ai_lift/include/ba_env.h|src/game/dyn_physics_lift/include/dp_env.h|src/game/effects/effect/include/fx_env.h|src/game/frontend_ui_lift/include/fu_env.h|src/game/lua_lift/include/ll_env.h|src/game/model_anim/lift/include/fx_env.h|src/game/net_lift/include/nl_env.h|src/game/render_rest/include/rr_env.h	9
 rpc|src/game/core/x32common/include/x32lift.h|src/runtime/x32lift.h|src/x64/proto/x32lift.h|src/x64/runtime/x32lift.h	4
 setfield|src/game/features/msl_step.cpp|src/game/script/lua/lua_exe_adapter.h	2
-settings|src/x64/clean/own/fx/flak_splash_ini.h|src/x64/clean/own/ships/deck_crew.h|src/x64/clean/own/weapons/shell_trails_ini.h	3
 shld|src/runtime/x32lift.h|src/x64/proto/x32lift.h|src/x64/runtime/x32lift.h	3
 shrd|src/runtime/x32lift.h|src/x64/proto/x32lift.h|src/x64/runtime/x32lift.h	3
 shut_|src/x64/boot/launcher.cpp|src/x64/package/probe.cpp	2
@@ -191,7 +187,6 @@ x87_add|src/game/core/vfs_asset/src/vfsa_r4_5_arch.h|src/game/core/vfs_asset/src
 x87_sub|src/game/core/vfs_asset/src/vfsa_r4_5_arch.h|src/game/core/vfs_asset/src/vfsa_r4_6_sound.h	2
 x87copy|src/game/core/app_core/include/appc_env.h|src/game/core/audio_port/include/aup_env.h|src/game/core/platform_core/include/pcore_env.h|src/game/core/vfs_asset/include/vfsa_env.h|src/game/hard_lift/include/hl_env.h|src/game/math/math_geom/include/mg_env.h|src/game/mission/mission_rules/include/mr_env.h|src/game/physics/physics_port/include/phy_env.h|src/game/render/scene_lod/include/slod_env.h|src/game/units/unit_entity/include/ue_env.h|src/game/world/game_world/include/gw_env.h|src/game/world/scene_data/include/scd_env.h|src/game/world/world_geo/include/wgeo_env.h	13
 x87op|src/game/effects/effect/include/fx_env.h|src/game/model_anim/lift/include/fx_env.h|src/game/render_rest/include/rr_env.h	3
-xadd_|src/runtime/x32lift.h|src/x64/proto/x32lift.h|src/x64/runtime/x32lift.h	3
 xadd|src/game/app_core_lift/include/ac_env.h|src/game/bot_ai_lift/include/ba_env.h|src/game/dyn_physics_lift/include/dp_env.h|src/game/effects/effect/include/fx_env.h|src/game/frontend_ui_lift/include/fu_env.h|src/game/lua_lift/include/ll_env.h|src/game/model_anim/lift/include/fx_env.h|src/game/net_lift/include/nl_env.h|src/game/render_rest/include/rr_env.h	9
 xadd|src/runtime/x32lift.h|src/x64/runtime/x32lift.h	2
 xcopy|src/game/hard_lift/include/hl_core.h|src/game/math/math_geom/include/mg_core.h	2

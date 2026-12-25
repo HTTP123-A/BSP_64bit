@@ -4,7 +4,15 @@
 // Memory keeps the Windows rules that runtime/mem.cpp relies on:
 //   MEM_RESERVE = mmap PROT_NONE with MAP_FIXED_NOREPLACE (an address already taken, e.g. by a GPU driver, is refused, never overwritten);
 //   MEM_COMMIT on reserved pages = mprotect; MEM_DECOMMIT = fresh PROT_NONE pages (the content is gone, a later commit reads zeros);
-//   VirtualQuery = /proc/self/maps (MEM_FREE / MEM_RESERVE / MEM_COMMIT and the region size).
+//   VirtualQuery = our own page table inside our reservations, /proc/self/maps anywhere else (MEM_FREE / MEM_RESERVE / MEM_COMMIT, region size).
+// Page table (mthread, 24.12): reading /proc/self/maps for every question was 6-14 % of the game thread (cave CE1C00 asks about locked vertex buffers,
+// which gmalloc takes from our reservations). Why it can be trusted: nobody else can put, move or remove pages inside a reservation of ours - the kernel
+// gives other callers (malloc, thread stacks, dlopen, drivers) only free addresses - and every change of our own goes through VirtualAlloc /
+// VirtualFree / VirtualProtect below, which change the pages and the table under one lock. tools/checks/vq_check.py keeps it so (a direct mprotect /
+// munmap / MAP_FIXED in the boot's sources is a fault). A system call that failed half way: that reservation is read from /proc/self/maps from then on.
+// Whole-map caching with a generation counter is NOT done: mappings outside our reservations change without passing any code of ours.
+// G64_VQ=maps: the table is not used; G64_VQ=check: every answer is compared with /proc/self/maps (differences on stderr, count at the end).
+// BOOT_RT_PLANT=vqcommit / vqdecommit / vqprotect (faults put in on purpose, for vq_test): that kind of change is left out of the table.
 // Driver hole (Linux only, runtime/mem.cpp reserve_pages): GPU drivers map memory with MAP_32BIT, which the kernel only places in
 // 0x40000000..0x80000000. The guest's reservation would take all of that, so a range is left out of it: G64_DRIVER_HOLE=<start hex>:<MB>
 // (default below, measured with vk_probe map on the A40; "0" = none). BOOT_RT_PLANT=nohole: none, whatever the setting.
@@ -19,6 +27,7 @@
 #include <ctime>
 #include <algorithm>
 #include <map>
+#include <atomic>
 #include <mutex>
 #include <pthread.h>
 #include <sched.h>
@@ -66,7 +75,14 @@ inline void ReleaseSRWLockShared(SRWLOCK* s) { pthread_rwlock_unlock(&s->l); }
 inline BOOL TryAcquireSRWLockExclusive(SRWLOCK* s) { return pthread_rwlock_trywrlock(&s->l) == 0; }
 
 // ---- threads and time
-inline DWORD GetCurrentThreadId() { return static_cast<DWORD>(syscall(SYS_gettid)); }
+// mthread (23.12): gettid was a system call on every call; gfx::Lock (each D3D9 facade call), packet tid() and cs_enter ask it all the time
+// (Linux profile, big: 25-38 % of the game thread). The answer is fixed for the life of a thread: kept per thread, read once. A fork child
+// keeps the parent's thread_local but is a new thread: pthread_atfork clears the cache of the forking thread (the only one in the child).
+inline DWORD& tidCache() { thread_local DWORD t = 0; return t; }
+inline DWORD GetCurrentThreadId() {
+    static const bool forkReset = (pthread_atfork(nullptr, nullptr, [] { tidCache() = 0; }), true); (void)forkReset;
+    DWORD& t = tidCache(); if (!t) t = static_cast<DWORD>(syscall(SYS_gettid)); return t;
+}
 inline DWORD GetCurrentProcessId() { return static_cast<DWORD>(getpid()); }
 inline void Sleep(DWORD ms) { if (!ms) { sched_yield(); return; } timespec t{static_cast<time_t>(ms / 1000), static_cast<decltype(timespec::tv_nsec)>(ms % 1000) * 1000000}; while (nanosleep(&t, &t) == -1 && errno == EINTR) {} }
 inline DWORD GetTickCount() { timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return static_cast<DWORD>(t.tv_sec * 1000ull + t.tv_nsec / 1000000); }
@@ -132,37 +148,66 @@ inline DWORD winProt(const char* perms) {                                // "rwx
 constexpr uintptr_t kPage = 4096;
 inline uintptr_t down(uintptr_t a) { return a & ~(kPage - 1); }
 inline uintptr_t up(uintptr_t a) { return (a + kPage - 1) & ~(kPage - 1); }
-// our reservations: start -> size (MEM_RELEASE with size 0 frees a whole reservation, as on Windows); and which pages are committed
+// our reservations: start -> size (MEM_RELEASE with size 0 frees a whole reservation, as on Windows) and the protection of every page in it:
+// runs = first address -> PROT_ bits, up to the next run or the end; neighbours differ
+struct Reservation { size_t size = 0; std::map<uintptr_t, int> runs; bool known = true; };
 inline std::mutex& mx() { static std::mutex m; return m; }
-inline std::map<uintptr_t, size_t>& reserved() { static std::map<uintptr_t, size_t> r; return r; }
-inline bool ours(uintptr_t a, uintptr_t& base, size_t& size) {
-    auto& r = reserved(); auto i = r.upper_bound(a); if (i == r.begin()) return false; --i;
-    if (a >= i->first + i->second) return false; base = i->first; size = i->second; return true;
+inline std::map<uintptr_t, Reservation>& reserved() { static std::map<uintptr_t, Reservation> r; return r; }
+inline Reservation* ours(uintptr_t a, uintptr_t& base) {
+    auto& r = reserved(); auto i = r.upper_bound(a);
+    if (i == r.begin()) return nullptr;
+    --i;
+    if (a >= i->first + i->second.size) return nullptr;
+    base = i->first; return &i->second;
+}
+inline bool plantVq(const char* what) { static const std::string on = [] { const char* p = std::getenv("BOOT_RT_PLANT"); return std::string(p ? p : ""); }(); return on == what; }
+// under the lock, after the system call: [a, e) of every reservation it touches has protection pr now (ok), or nobody knows (the call failed)
+inline void changed(uintptr_t a, uintptr_t e, int pr, bool ok, const char* plant) {
+    if (plantVq(plant)) return;
+    auto& all = reserved(); auto i = all.upper_bound(a); if (i != all.begin()) --i;
+    for (; i != all.end() && i->first < e; ++i) {
+        const uintptr_t base = i->first, end = base + i->second.size, from = std::max(a, base), to = std::min(e, end);
+        if (from >= to) continue;
+        if (!ok) { i->second.known = false; continue; }
+        auto& runs = i->second.runs;
+        const int after = std::prev(runs.upper_bound(to - 1))->second;   // what the pages behind the range keep
+        runs.erase(runs.lower_bound(from), runs.lower_bound(to));
+        if (to < end && !runs.count(to)) runs[to] = after;
+        runs[from] = pr;
+        if (auto k = runs.find(to); k != runs.end() && k->second == pr) runs.erase(k);
+        if (auto k = runs.find(from); k != runs.begin() && std::prev(k)->second == pr) runs.erase(k);
+    }
 }
 inline void* reserve(void* at, size_t n, int pr) {
+    std::lock_guard l(mx());                                             // before the call: the address must not be ours in the table and somebody else's in fact
     const int fixed = plantBlind() ? MAP_FIXED : MAP_FIXED_NOREPLACE;
     void* p = mmap(at, n, pr, MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE | (at ? fixed : 0), -1, 0);
     if (p == MAP_FAILED) { SetLastError(at ? ERROR_INVALID_ADDRESS : ERROR_NOT_ENOUGH_MEMORY); return nullptr; }
     if (at && p != at) { munmap(p, n); SetLastError(ERROR_INVALID_ADDRESS); return nullptr; }   // an old kernel took MAP_FIXED_NOREPLACE as a hint
-    std::lock_guard l(mx()); reserved()[reinterpret_cast<uintptr_t>(p)] = n; return p;
+    auto& r = reserved()[reinterpret_cast<uintptr_t>(p)]; r = {}; r.size = n; r.runs[reinterpret_cast<uintptr_t>(p)] = pr; return p;
 }
 }
 
+// names of their own (w32boot::...): the units built with clean/linux/native/inc have functions of the same names and arguments in the same program, and the
+// linker would keep one of the two
+inline namespace w32boot {
 inline LPVOID VirtualAlloc(LPVOID at, SIZE_T n, DWORD type, DWORD protect) {
     using namespace w32vm;
     if (!n) { SetLastError(ERROR_INVALID_PARAMETER); return nullptr; }
     const uintptr_t a = down(reinterpret_cast<uintptr_t>(at)), e = up(reinterpret_cast<uintptr_t>(at) + n);
     if (type & MEM_RESERVE) return reserve(at ? reinterpret_cast<void*>(a) : nullptr, e - a, (type & MEM_COMMIT) ? prot(protect) : PROT_NONE);
     if (!(type & MEM_COMMIT) || !at) { SetLastError(ERROR_INVALID_PARAMETER); return nullptr; }
-    uintptr_t base; size_t size;                                          // commit inside a reservation of ours
-    { std::lock_guard l(mx()); if (!ours(a, base, size) || e > base + size) { SetLastError(ERROR_INVALID_ADDRESS); return nullptr; } }
-    if (mprotect(reinterpret_cast<void*>(a), e - a, prot(protect)) != 0) { SetLastError(ERROR_NOT_ENOUGH_MEMORY); return nullptr; }
+    uintptr_t base; std::lock_guard l(mx()); const Reservation* r = ours(a, base);   // commit inside a reservation of ours
+    if (!r || e > base + r->size) { SetLastError(ERROR_INVALID_ADDRESS); return nullptr; }
+    const bool ok = mprotect(reinterpret_cast<void*>(a), e - a, prot(protect)) == 0; changed(a, e, prot(protect), ok, "vqcommit");
+    if (!ok) { SetLastError(ERROR_NOT_ENOUGH_MEMORY); return nullptr; }
     return at;
 }
 inline BOOL VirtualFree(LPVOID at, SIZE_T n, DWORD type) {
     using namespace w32vm;
-    const uintptr_t a = reinterpret_cast<uintptr_t>(at); uintptr_t base; size_t size;
-    std::lock_guard l(mx()); if (!ours(a, base, size)) { SetLastError(ERROR_INVALID_ADDRESS); return FALSE; }
+    const uintptr_t a = reinterpret_cast<uintptr_t>(at); uintptr_t base;
+    std::lock_guard l(mx()); const Reservation* r = ours(a, base); if (!r) { SetLastError(ERROR_INVALID_ADDRESS); return FALSE; }
+    const size_t size = r->size;
     if (type & MEM_RELEASE) {
         if (a != base || n) { SetLastError(ERROR_INVALID_PARAMETER); return FALSE; }
         munmap(at, size); reserved().erase(base); return TRUE;
@@ -171,7 +216,9 @@ inline BOOL VirtualFree(LPVOID at, SIZE_T n, DWORD type) {
     const uintptr_t s = down(a), e = n ? up(a + n) : base + size;
     if (e > base + size) { SetLastError(ERROR_INVALID_PARAMETER); return FALSE; }
     // new anonymous pages in place: the old ones go back to the system, the range stays ours (MAP_FIXED over our own reservation only)
-    return mmap(reinterpret_cast<void*>(s), e - s, PROT_NONE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE | MAP_FIXED, -1, 0) != MAP_FAILED;
+    const bool ok = mmap(reinterpret_cast<void*>(s), e - s, PROT_NONE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE | MAP_FIXED, -1, 0) != MAP_FAILED;
+    changed(s, e, PROT_NONE, ok, "vqdecommit"); return ok;
+}
 }
 namespace w32vm {
 // default driver hole. Measured 22.12 (vk_probe map, A40, NVIDIA 595, 4 runs): 5 regions, 2,760 KB, all in 0x40000000..0x42100000 (the start
@@ -194,10 +241,10 @@ inline void* holdDriverHole(uintptr_t& start, size_t& bytes) {
 }
 inline void releaseDriverHole(void* p, size_t bytes) { if (p) munmap(p, bytes); }
 }
-inline SIZE_T VirtualQuery(LPCVOID at, MEMORY_BASIC_INFORMATION* m, SIZE_T) {
-    using namespace w32vm;
-    const uintptr_t a = down(reinterpret_cast<uintptr_t>(at)); *m = {};
-    m->BaseAddress = reinterpret_cast<LPVOID>(a);
+namespace w32vm {
+// /proc/self/maps itself; base = start of our reservation around a, 0 = not ours
+inline void queryMaps(uintptr_t a, uintptr_t base, MEMORY_BASIC_INFORMATION* m) {
+    *m = {}; m->BaseAddress = reinterpret_cast<LPVOID>(a);
     uintptr_t next = uintptr_t(1) << 47;                                 // start of the first mapping above a
     if (!plantBlind()) if (FILE* f = std::fopen("/proc/self/maps", "r")) {
         char line[512];
@@ -207,22 +254,72 @@ inline SIZE_T VirtualQuery(LPCVOID at, MEMORY_BASIC_INFORMATION* m, SIZE_T) {
             if (hi <= a) continue;
             if (lo > a) { next = lo; break; }
             // a lies in this mapping: one region of the same kind (merging with neighbours is not needed by the callers)
-            uintptr_t base; size_t size; bool mine; { std::lock_guard l(mx()); mine = ours(a, base, size); }
             const DWORD p = winProt(perms);
             m->RegionSize = hi - a; m->Protect = p; m->AllocationProtect = p;
-            m->State = mine && p == PAGE_NOACCESS ? MEM_RESERVE : MEM_COMMIT;
-            m->AllocationBase = reinterpret_cast<LPVOID>(mine ? base : lo);
-            std::fclose(f); return sizeof *m;
+            m->State = base && p == PAGE_NOACCESS ? MEM_RESERVE : MEM_COMMIT;
+            m->AllocationBase = reinterpret_cast<LPVOID>(base ? base : lo);
+            std::fclose(f); return;
         }
         std::fclose(f);
     }
     m->State = MEM_FREE; m->Protect = PAGE_NOACCESS; m->RegionSize = next - a;
+}
+// our own table, under the lock: false = a is not in a reservation of ours (base 0), or its pages are not known
+inline bool queryTable(uintptr_t a, uintptr_t& base, MEMORY_BASIC_INFORMATION* m) {
+    base = 0; const Reservation* r = ours(a, base); if (!r || !r->known) return false;
+    const auto next = r->runs.upper_bound(a); const int pr = std::prev(next)->second;
+    const char perms[4] = {pr & PROT_READ ? 'r' : '-', pr & PROT_WRITE ? 'w' : '-', pr & PROT_EXEC ? 'x' : '-', 0};
+    *m = {}; m->BaseAddress = reinterpret_cast<LPVOID>(a); m->AllocationBase = reinterpret_cast<LPVOID>(base);
+    m->Protect = m->AllocationProtect = winProt(perms); m->State = pr == PROT_NONE ? MEM_RESERVE : MEM_COMMIT;
+    m->RegionSize = (next == r->runs.end() ? base + r->size : next->first) - a; return true;
+}
+// the table's answer against /proc/self/maps: same state, protection and owner at a, and the same protection on every page up to the region's end and
+// not on the page behind it (the kernel may show one region of ours in pieces, or joined with a neighbour that is not ours). The caller holds the lock
+inline bool sameAsMaps(uintptr_t a, const MEMORY_BASIC_INFORMATION& t) {
+    uintptr_t base = 0; const Reservation* r = ours(a, base); if (!r) return false;
+    const uintptr_t end = base + r->size; MEMORY_BASIC_INFORMATION m; uintptr_t at = a;
+    for (bool first = true; at < end; first = false) {
+        queryMaps(at, base, &m);
+        if (first && (m.State != t.State || m.Protect != t.Protect || m.AllocationBase != t.AllocationBase || m.AllocationProtect != t.AllocationProtect)) return false;
+        if (m.State != t.State || m.Protect != t.Protect) break;
+        at += m.RegionSize;
+    }
+    return std::min(at, end) == a + t.RegionSize;
+}
+inline bool protectPages(uintptr_t a, uintptr_t e, int pr) {
+    std::lock_guard l(mx()); const bool ok = mprotect(reinterpret_cast<void*>(a), e - a, pr) == 0; changed(a, e, pr, ok, "vqprotect"); return ok;
+}
+inline std::atomic<long long> vqAsked{0}, vqTable{0}, vqWrong{0};             // counted with G64_VQ=check only
+inline int vqMode() {                                                    // 0 the table, 1 maps, 2 check
+    static const int mode = [] {
+        const char* p = std::getenv("G64_VQ"); const int k = !p ? 0 : !std::strcmp(p, "maps") ? 1 : !std::strcmp(p, "check") ? 2 : 0;
+        if (k == 2) std::atexit([] { std::fprintf(stderr, "VQ CHECK: %lld questions, %lld from the table, %lld wrong\n", vqAsked.load(), vqTable.load(), vqWrong.load()); });
+        return k;
+    }();
+    return mode;
+}
+}
+inline namespace w32boot {
+inline SIZE_T VirtualQuery(LPCVOID at, MEMORY_BASIC_INFORMATION* m, SIZE_T) {
+    using namespace w32vm;
+    const uintptr_t a = down(reinterpret_cast<uintptr_t>(at)); const int mode = plantBlind() ? 1 : vqMode();
+    uintptr_t base; std::unique_lock l(mx()); const bool table = queryTable(a, base, m) && mode != 1;
+    if (mode != 2) l.unlock();                                           // the check compares under the lock: the pages must not change between the two answers
+    if (!table) queryMaps(a, base, m);
+    if (mode == 2) {
+        const long long n = ++vqAsked; if (table) ++vqTable;
+        if (table && !sameAsMaps(a, *m) && ++vqWrong <= 20) std::fprintf(stderr, "VQ CHECK: WRONG at %llx: the table says state %x protection %x, %zu KB\n", static_cast<unsigned long long>(a), m->State, m->Protect, m->RegionSize >> 10);
+        if (n % 100000 == 0) std::fprintf(stderr, "VQ CHECK: %lld questions, %lld from the table, %lld wrong\n", n, vqTable.load(), vqWrong.load());
+    }
     return sizeof *m;
 }
 inline BOOL VirtualProtect(LPVOID at, SIZE_T n, DWORD protect, DWORD* old) {
     using namespace w32vm;
     if (old) { MEMORY_BASIC_INFORMATION m; VirtualQuery(at, &m, sizeof m); *old = m.Protect; }
     const uintptr_t a = down(reinterpret_cast<uintptr_t>(at)), e = up(reinterpret_cast<uintptr_t>(at) + n);
-    if (mprotect(reinterpret_cast<void*>(a), e - a, prot(protect)) != 0) { SetLastError(ERROR_INVALID_ADDRESS); return FALSE; }
+    if (!w32vm::protectPages(a, e, prot(protect))) { SetLastError(ERROR_INVALID_ADDRESS); return FALSE; }
     return TRUE;
 }
+}
+// VirtualProtect of the units built with clean/linux/native/inc (x32::port_protect: the guard pages of the lifted modules' stacks) comes through here
+extern "C" __attribute__((used)) inline int bsp_vm_protect(uintptr_t from, uintptr_t end, int pr) { return w32vm::protectPages(from, end, pr); }

@@ -19,12 +19,18 @@
 //    [target+1E4h] vt[1], [obs+1E4h] vt[1]; then per entry that reaches the arc test observer vt[50h]() and CRT atan2
 //    0xBF701A (0x438B10 is pure arithmetic, done by the core).
 //  - write set = the exe's: *out (4 bytes, also when nothing was found) when out != 0, on the table path only.
+//  - our rules ([realism] sensor_env .. sonar_arc, [night]; own/ships/detection.h) change the entries that go into the core, never the core:
+//    a pair that no rule touches gets the game's own list. The exe knows none of them, so with one on there is no exe check (check_every).
 //  - exe fallback before any call (counted): an object or global pointer the exe dereferences is not readable (SEH), or the
 //    function was switched off after a checked difference.
 //
 // The 64-bit helper process (bsp_logic64.exe, replace64) is gone: the 64-bit player runs this C++ in place, one path.
 #include "ultra.h"
 #include "bsp_sensor.h"
+#include "own/mission/day_clock.h"
+#include "own/ships/detection.h"                      // our rules for who sees whom: night, weather, lookouts, radar size, sonar, lights
+#include "own/ships/radar_date.h"                     // the radar of that day
+#include "own/weapons/director/state/settings.h"
 #include <cstddef>
 #include <cstdio>
 #include <cstring>
@@ -36,14 +42,19 @@ static_assert(sizeof(void*) == 4, "32-bit DLL only");
 constexpr uintptr_t kEval = ::game::exe::fn::planes::Recon_EvaluateSensors;            // fastcall ECX obs, EDX tgt; mask, scale, float* out; RET 0Ch
 const uint8_t kOrig[8] = {0x83, 0xEC, 0x2C, 0x53, 0x56, 0x57, 0x8B, 0xF9};   // sub esp,2Ch ; push ebx/esi/edi ; mov edi,ecx
 constexpr uintptr_t kEnvFn = ::game::exe::fn::sea::modifierProduct, kFlag922 = ::game::exe::fn::entity::isSurfaceTargetThunk, kAtan2Crt = ::game::exe::fn::libcrt::atan2, kRefresh = ::game::exe::fn::entity::refreshWorld;
+constexpr uintptr_t kFireSeconds = ::game::exe::fn::shared::fn_939F70;
+constexpr size_t kRepairAt = 0xA20;                       // of a ship: exe_fields.h Ship repair
 
 using EvalFn = char(__fastcall*)(uint8_t*, uint8_t*, uint32_t, float, float*);
 using KindFn = bool(__thiscall*)(void*, int);
 using CatFn = int(__thiscall*)(void*);
 using HeadFn = float(__thiscall*)(void*);
+using NameFn = const char*(__thiscall*)(void*);          // the name in the scene file, as FindEntity compares it
 using EnvFn = float(__thiscall*)(void*, int, void*);
 using BoolFn = bool(__thiscall*)(void*);
 using RefreshFn = void(__thiscall*)(void*);
+using DirectorFn = uint32_t(__thiscall*)(void*);
+using FireFn = float(__thiscall*)(void*);                 // the seconds of fire of a ship's Repair
 EvalFn g_tramp;
 volatile long g_calls, g_diff, g_skip;
 LARGE_INTEGER g_freq, g_last;
@@ -178,7 +189,7 @@ bool SlotRead(const uint8_t* obs, const uint8_t* tgt, float& v) {
 }
 
 // the exe's reads and calls of 0x8048A0 up to the entry loop, in its order (table != 0, Pre passed)
-void Gather(uint8_t* obs, uint8_t* tgt, uint32_t mask, float scale, uint8_t* ocls, BsrIn& in, const BsrEntry*& ents, int& n, uint32_t& lstBegin) {
+void Gather(uint8_t* obs, uint8_t* tgt, uint32_t mask, float scale, uint8_t* ocls, BsrIn& in, const BsrEntry*& ents, int& n, uint32_t& lstBegin, uint32_t& catT) {
     in = BsrIn{};
     in.hasTable = 1;
     in.tgtKind5 = reinterpret_cast<KindFn>((*reinterpret_cast<void***>(tgt))[0x5C / 4])(tgt, 5) ? 1 : 0;   // 0x8048D5
@@ -203,7 +214,7 @@ void Gather(uint8_t* obs, uint8_t* tgt, uint32_t mask, float scale, uint8_t* ocl
     uint8_t* table = Field<uint8_t*>(ocls, 0xB4);                                                        // 0x804A0E (again)
     void* tc = tgt + 0x1E4;
     void* oc = obs + 0x1E4;
-    const uint32_t catT = static_cast<uint32_t>(reinterpret_cast<CatFn>((*reinterpret_cast<void***>(tc))[1])(tc));   // 0x804A67
+    catT = static_cast<uint32_t>(reinterpret_cast<CatFn>((*reinterpret_cast<void***>(tc))[1])(tc));   // 0x804A67
     const uint32_t catO = static_cast<uint32_t>(reinterpret_cast<CatFn>((*reinterpret_cast<void***>(oc))[1])(oc));   // 0x804A76
     const uint8_t* lst = table + 8 + (catO * 8 + catT) * 0xC;
     lstBegin = Field<uint32_t>(lst, 0);
@@ -218,11 +229,53 @@ void Gather(uint8_t* obs, uint8_t* tgt, uint32_t mask, float scale, uint8_t* ocl
     }
 }
 
-int Compute(int pc, const BsrIn& in, const BsrEntry* e, int n, uint8_t* obs, float* best) {
-    if (pc == 53) { InterlockedIncrement(&g_pc53); return bsr_evaluate_pc53(&in, e, n, Atan2Cb, HeadCb, obs, best); }
-    if (bsr_plain_exact(&in, e, n)) return bsr_evaluate_ex(&in, e, n, Atan2Cb, HeadCb, obs, best);
+int Compute(int pc, const BsrIn& in, const BsrEntry* e, int n, uint8_t* obs, float* best, uint32_t* held) {
+    if (pc == 53) { InterlockedIncrement(&g_pc53); return bsr_evaluate_pc53(&in, e, n, Atan2Cb, HeadCb, obs, best, held); }
+    if (bsr_plain_exact(&in, e, n)) return bsr_evaluate_ex(&in, e, n, Atan2Cb, HeadCb, obs, best, held);
     InterlockedIncrement(&g_x87);
-    return bsr_evaluate_x87(&in, e, n, Atan2Cb, HeadCb, obs, best, 24);
+    return bsr_evaluate_x87(&in, e, n, Atan2Cb, HeadCb, obs, best, 24, held);
+}
+
+// what our rules must know of this call (Gather has read most of it)
+detection::Pair PairOf(const BsrIn& in, uint8_t* obs, uint8_t* tgt, uint8_t* ocls, uint32_t catT) {
+    detection::Pair p;
+    p.observer = obs; p.target = tgt;
+    p.observerSide = Field<int>(obs, 0x54); p.targetSide = Field<int>(tgt, 0x54);
+    p.observerClass = Field<int>(ocls, 0x70);
+    if (in.tgtKind5) { p.targetClass = Field<int>(Field<uint8_t*>(tgt, 0x538), 0x70); p.signature = in.tgtSig; }
+    p.ox = in.ox; p.oy = Field<float>(obs, 0x100); p.oz = in.oz;
+    p.tx = in.tx; p.ty = Field<float>(tgt, 0x100); p.tz = in.tz;
+    const float env = in.envOn ? in.env : 1.0f;
+    p.factors = env * env * p.signature * (in.w74 * in.w74);                // as the core: 0x80494D..0x8049B5
+    if (in.tgtKind8 && !in.tgtFlag922) p.factors *= in.w78 * in.w78;
+    p.isBoat = in.tgtKind8 != 0;
+    p.targetState = static_cast<int>(catT);
+    day_clock::now(p.day);
+    p.now = At<float>(::game::exe::var::gameTime);
+    p.isShip = in.tgtKind5 && reinterpret_cast<KindFn>((*reinterpret_cast<void***>(tgt))[0x5C / 4])(tgt, 6);
+    if (detection::needsFlash(p)) {
+        const uint32_t director = reinterpret_cast<DirectorFn>((*reinterpret_cast<void***>(tgt))[0x114 / 4])(tgt);
+        if (director) p.lastMainShot = ::weapons::director::settingsOf(director).lastMainShot;
+    }
+    if (detection::needsFire(p)) p.fireSeconds = reinterpret_cast<FireFn>(kFireSeconds)(tgt + kRepairAt);
+    p.radarMost = radar_date::mostNow(p.observerClass, radar_date::asksName(p.observerClass) ? reinterpret_cast<NameFn>((*reinterpret_cast<void***>(obs))[0x10 / 4])(obs) : nullptr);
+    if (detection::needsHeading(p)) p.heading = HeadCb(obs);
+    return p;
+}
+static_assert(sizeof(detection::Entry) == sizeof(BsrEntry) && offsetof(detection::Entry, distSq) == offsetof(BsrEntry, rangeSq) &&
+              offsetof(detection::Entry, raw) == offsetof(BsrEntry, kindBit) && offsetof(detection::Entry, hasArc) == offsetof(BsrEntry, hasArc), "one entry of a recon table");
+
+// the game's rule on the entries that hold now. isPass: the recon pass asks (then the crew acts on what it sees), else somebody who only wants to know
+int Evaluate(int pc, const BsrIn& in, const BsrEntry* e, int n, uint8_t* obs, uint8_t* tgt, uint8_t* ocls, uint32_t catT, float* best, bool isPass) {
+    if (!detection::active()) return Compute(pc, in, e, n, obs, best, nullptr);
+    const detection::Pair pair = PairOf(in, obs, tgt, ocls, catT);
+    const detection::Factors factors = detection::factorsOf(pair);
+    const detection::Entries given{reinterpret_cast<const detection::Entry*>(e), n};
+    const detection::Entries now = detection::entriesNow(pair, factors, given.first, n, in.mask);
+    uint32_t held = 0;
+    const int found = Compute(pc, in, reinterpret_cast<const BsrEntry*>(now.first), now.count, obs, best, &held);
+    if (isPass) detection::seen(pair, factors, given, now, held);
+    return found;
 }
 
 struct SensCtx {          // on EvalThunk's stack
@@ -260,7 +313,7 @@ int __fastcall SensDecide(uint8_t* obs, uint8_t* tgt, uint32_t mask, float scale
     if (!pc) { InterlockedIncrement(&g_otherPc); return ToExe(); }
     c->pc = pc;
     if (!Pre(obs, tgt, c->ocls, c->table)) return ToExe();
-    if (g_checkEvery > 0 && InterlockedIncrement(&g_seq) % g_checkEvery == 0) return 2;
+    if (g_checkEvery > 0 && !detection::active() && InterlockedIncrement(&g_seq) % g_checkEvery == 0) return 2;
     InterlockedIncrement(&g_rep);
     if (!c->table) {                                             // 0x8048C1: AL = 0 (EAX 0), nothing called or written
         c->eax = 0;
@@ -272,10 +325,10 @@ int __fastcall SensDecide(uint8_t* obs, uint8_t* tgt, uint32_t mask, float scale
     BsrIn in;
     const BsrEntry* ents;
     int n;
-    uint32_t begin;
-    Gather(obs, tgt, mask, scale, c->ocls, in, ents, n, begin);
+    uint32_t begin, catT;
+    Gather(obs, tgt, mask, scale, c->ocls, in, ents, n, begin, catT);
     float best = 0.0f;
-    const int found = Compute(pc, in, ents, n, obs, &best);
+    const int found = Evaluate(pc, in, ents, n, obs, tgt, c->ocls, catT, &best, true);
     if (out) memcpy(out, &best, 4);                              // 0x804BC3
     c->eax = (static_cast<uint32_t>(reinterpret_cast<uintptr_t>(out)) & 0xFFFFFF00u) | (found ? 1u : 0u);   // 0x804BB4 / 0x804BC7
     c->ecx = static_cast<uint32_t>(n) * 7u;                      // 0x804B9D lea ; sub (count re-read: unchanged)
@@ -297,9 +350,9 @@ void __fastcall SensCheck(SensCtx* c, const uint32_t* regs) {   // regs: EDX, EC
         BsrIn in;
         const BsrEntry* ents;
         int n;
-        uint32_t begin;
-        Gather(c->obs, c->tgt, c->mask, c->scale, c->ocls, in, ents, n, begin);
-        const int found = Compute(c->pc, in, ents, n, c->obs, &best);
+        uint32_t begin, catT;
+        Gather(c->obs, c->tgt, c->mask, c->scale, c->ocls, in, ents, n, begin, catT);
+        const int found = Compute(c->pc, in, ents, n, c->obs, &best, nullptr);
         eax = (static_cast<uint32_t>(reinterpret_cast<uintptr_t>(c->out)) & 0xFFFFFF00u) | (found ? 1u : 0u);
         ecx = static_cast<uint32_t>(n) * 7u;
         edx = begin;
@@ -311,6 +364,38 @@ void __fastcall SensCheck(SensCtx* c, const uint32_t* regs) {   // regs: EDX, EC
             regs[0], c->out ? double(*c->out) : 0.0, eax, ecx, edx, double(best));
     CheckDone(differ);
     Summary();
+}
+
+// detection.h holds(): the same question outside the recon pass
+int Holds(uint8_t* obs, uint8_t* tgt, uint32_t senses) {
+    const int pc = CwPc();
+    uint8_t* ocls;
+    bool table;
+    if (!pc || !Pre(obs, tgt, ocls, table)) return -1;
+    if (!table) return 0;
+    BsrIn in;
+    const BsrEntry* ents;
+    int n;
+    uint32_t begin, catT;
+    Gather(obs, tgt, senses, 1.0f, ocls, in, ents, n, begin, catT);
+    float best;
+    return Evaluate(pc, in, ents, n, obs, tgt, ocls, catT, &best, false) ? 1 : 0;
+}
+// detection.h sightMetres(): how far the eyes of this observer reach against this target
+float SightMetres(uint8_t* obs, uint8_t* tgt, bool inTheDark) {
+    uint8_t* ocls;
+    bool table;
+    if (!CwPc() || !Pre(obs, tgt, ocls, table)) return -1.0f;
+    if (!table) return 0.0f;
+    BsrIn in;
+    const BsrEntry* ents;
+    int n;
+    uint32_t begin, catT;
+    Gather(obs, tgt, 1u << realism::kVision, 1.0f, ocls, in, ents, n, begin, catT);
+    detection::Pair pair = PairOf(in, obs, tgt, ocls, catT);
+    pair.inTheDark = inTheDark;
+    const detection::Entries now = detection::entriesNow(pair, detection::factorsOf(pair), reinterpret_cast<const detection::Entry*>(ents), n, in.mask);
+    return detection::reachOf(pair, now, realism::kVision);
 }
 
 void* g_decideFn = reinterpret_cast<void*>(&SensDecide);
@@ -416,3 +501,12 @@ void Install() {
     }
 }
 }  // namespace ultra::sensor
+
+namespace detection {
+int holds(const void* observer, const void* target, std::uint32_t senses) {
+    return ultra::sensor::Holds(static_cast<uint8_t*>(const_cast<void*>(observer)), static_cast<uint8_t*>(const_cast<void*>(target)), senses);
+}
+float sightMetres(const void* observer, const void* target, bool inTheDark) {
+    return ultra::sensor::SightMetres(static_cast<uint8_t*>(const_cast<void*>(observer)), static_cast<uint8_t*>(const_cast<void*>(target)), inTheDark);
+}
+}  // namespace detection

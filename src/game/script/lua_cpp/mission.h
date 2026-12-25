@@ -67,9 +67,10 @@ inline void __fastcall sendSnapshotToPeer(const void* self, Edx, const Peer* pee
 }
 
 // ---- scores
-inline void __fastcall setActionMedal(Scoring* self, Edx, uint32_t player, const NativeString* name, uint8_t value) { *medalByName(&self->players[player].actionMedals, name) = value; }
+inline void __fastcall setActionMedal(Scoring* self, Edx, uint32_t player, const NativeString* name, uint8_t value) { if (player < 8) *medalByName(&self->players[player].actionMedals, name) = value; }
 // the totals of one player anew; in a network game the script learns whose they are
 inline void __fastcall forceRefresh(Scoring* self, Edx, uint32_t player) {
+    if (player >= 8) return;                                                // memreview: the number comes from the script
     addUnitTotals(&self->players[player]);
     publishToScript(&self->players[player]);
     if (game()->sessionMode == 0) return;

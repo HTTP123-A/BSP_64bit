@@ -12,8 +12,6 @@ struct Object_4;
 struct Object_5;
 struct Object_6;
 struct UnitMessage;
-struct Object_9;
-struct UnitInstance;
 struct EffectGroup;
 struct CriticalSection;
 struct UnitPoseHistoryRing;
@@ -22,17 +20,7 @@ struct ShipExplosionFailureTask;
 struct TickSubnode;
 struct Object_16;
 struct EffectHandle;
-struct Object_19;
-struct Object_20;
-struct Object_21;
-struct ShipUnit;
 struct PointEffect;
-struct Object_23;
-struct Object_24;
-struct Object_25;
-struct Object_26;
-struct Object_27;
-struct Object_28;
 struct Object_29;
 struct EntityPose;
 struct Object_32;
@@ -104,37 +92,6 @@ struct UnitMessage {
     float field_28;
 };
 static_assert(sizeof(UnitMessage) == 0x2C);
-struct Object_9 {
-    Ref<EffectGroup> effectGroup_0;
-    u32 field_4;
-};
-static_assert(sizeof(Object_9) == 0x8);
-struct UnitInstance {
-    u8 unknown_0[0x2F0];
-    u8 unknown_2F0[0x8];                     // forced visibility and visibility: units::RoleState (own/ships/role_state.h)
-    u8 unknown_2F8[0x6D8];
-    float field_9D0;
-    u8 unknown_9D4[0x14];
-    Ref<EffectGroup> effectGroup_9E8;
-    Ref<EffectGroup> effectGroup_9EC;
-    Ref<EffectGroup> effectGroup_9F0;
-    Ref<EffectGroup> effectGroup_9F4;
-    u8 unknown_9F8[0x8];
-    Ref<EffectGroup> effectGroup_A00;
-    Ref<EffectGroup> effectGroup_A04;
-    Ref<EffectGroup> effectGroup_A08;
-    Ref<EffectGroup> effectGroup_A0C;
-    u8 unknown_A10[0x4];
-    Ref<s32> field_A14;
-    s32 partCount;
-    u8 unknown_A1C[0x128];
-    Ref<EffectGroup> effectGroup_B44;
-    Ref<EffectGroup> effectGroup_B48;
-    Ref<EffectGroup> effectGroup_B4C;
-    Ref<EffectGroup> effectGroup_B50;
-    Object_9 attachSlots;
-};
-static_assert(sizeof(UnitInstance) == 0xB5C);
 struct EffectGroup {
     u8 unknown_0[0x4];
 };
@@ -190,50 +147,6 @@ struct EffectHandle {
     s32 field_8;
 };
 static_assert(sizeof(EffectHandle) == 0xC);
-struct Object_19 {
-    Ref<PointEffect> pointEffect_0;
-    u32 field_4;
-};
-static_assert(sizeof(Object_19) == 0x8);
-struct Object_20 {
-    Ref<PointEffect> pointEffect_0;
-    u32 field_4;
-};
-static_assert(sizeof(Object_20) == 0x8);
-struct Object_21 {
-    Ref<PointEffect> pointEffect_0;
-    u32 field_4;
-};
-static_assert(sizeof(Object_21) == 0x8);
-struct ShipUnit {
-    u8 unknown_0[0x9E8];
-    Ref<PointEffect> pointEffect_9E8;
-    Ref<PointEffect> pointEffect_9EC;
-    Ref<PointEffect> pointEffect_9F0;
-    Ref<PointEffect> pointEffect_9F4;
-    u8 unknown_9F8[0x8];
-    Object_19 field_A00;
-    u8 unknown_A08[0xC];
-    Ref<Ref<PointEffect>> field_A14;
-    s32 field_A18;
-    u8 unknown_A1C[0x128];
-    Object_20 field_B44;
-    u8 unknown_B4C[0x8];
-    Object_21 field_B54;
-    u8 unknown_B5C[0x48];
-    Ref<PointEffect> pointEffect_BA4;
-    Ref<PointEffect> pointEffect_BA8;
-    Ref<PointEffect> pointEffect_BAC;
-    Ref<PointEffect> pointEffect_BB0;
-    Ref<Object_25> field_BB4;
-    Ref<Object_26> field_BB8;
-    Ref<Object_24> field_BBC;
-    Ref<Object_23> field_BC0;
-    u8 unknown_BC4[0x554];
-    Ref<Object_27> field_1118;
-    s32 field_111C;
-};
-static_assert(sizeof(ShipUnit) == 0x1120);
 struct PointEffect {
     u32 table;
     s32 field_4;
@@ -242,31 +155,6 @@ struct PointEffect {
     u8 unknown_A[0x2];
 };
 static_assert(sizeof(PointEffect) == 0xC);
-struct Object_23 {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Object_23) == 0x4);
-struct Object_24 {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Object_24) == 0x4);
-struct Object_25 {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Object_25) == 0x4);
-struct Object_26 {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Object_26) == 0x4);
-struct Object_27 {
-    u8 items_0[1];
-};
-static_assert(sizeof(Object_27) == 0x1);
-struct Object_28 {
-    u8 unknown_0[0x4];
-    s32 field_4;
-};
-static_assert(sizeof(Object_28) == 0x8);
 struct Object_29 {
     u32 table;
     Ref<Vec3> field_4;

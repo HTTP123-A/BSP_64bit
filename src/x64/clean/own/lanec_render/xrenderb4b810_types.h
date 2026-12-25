@@ -5,10 +5,8 @@
 
 namespace game::xrenderb4b810 {
 #pragma pack(push, 1)
-struct D3D9IndexBuffer;
 struct D3D9VertexBuffer;
 struct Object_3;
-struct Object_4;
 struct BSP;
 struct Object_6;
 struct Object_7;
@@ -18,11 +16,6 @@ struct Object_10;
 struct D3D9Renderer;
 struct RenderTextureSurfaceOwner;
 
-struct D3D9IndexBuffer {
-    u8 unknown_0[0x28];
-    s32 field_28;
-};
-static_assert(sizeof(D3D9IndexBuffer) == 0x2C);
 struct D3D9VertexBuffer {
     u8 unknown_0[0x14];
     u32 field_14;
@@ -37,14 +30,6 @@ struct Object_3 {
     u8 unknown_0[0x4];
 };
 static_assert(sizeof(Object_3) == 0x4);
-struct Object_4 {
-    s32 field_0;
-    s32 field_4;
-    Ref<s32> field_8;
-    u8 field_C;
-    u8 unknown_D[0x3];
-};
-static_assert(sizeof(Object_4) == 0x10);
 struct BSP {
     float model;
     float order;

@@ -10,7 +10,7 @@ constexpr u32 kImport_RegOpenKeyExA = game::exe::var::mission::importRegOpenKeyE
 constexpr u32 kImport_RegQueryValueExA = game::exe::var::mission::importRegQueryValueExA;   // import
 constexpr u32 kImport_SHGetSpecialFolderPathA = game::exe::var::imports::specialFolder;   // import
 constexpr u32 kTable_LuaObjectHolder = game::exe::vtable::ScriptHolder;   // table of functions
-constexpr u32 kTable_PlayerProfile = game::exe::var::rdata::rdata_CE3784;   // table of functions
+constexpr u32 kTable_PlayerProfile = game::exe::vtable::WriteArchive;   // table of functions
 constexpr u32 kTable_WatchList = game::exe::var::rdata::rdata_D18C24;   // table of functions
 constexpr u32 kText_A = game::exe::vtable::NoTable;   // "@$A"
 constexpr u32 kText_Battlestations_Pacific = game::exe::var::text::Battlestations_Pacific;   // "\Battlestations-Pacific"
@@ -53,10 +53,10 @@ inline s32 function_58D4B0(Word self, Word a1) { return callVia<s32>(k3_0058D4B0
 inline s32 STL_MissionNestedCounterTree_EraseRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00591A30, game::exe::fn::script::STL_MissionNestedCounterTree_EraseRange_00591a30, self, {a1, a2, a3, a4, a5}); }
 inline s32 function_591D90(Word self, Word a1) { return callVia<s32>(k3_00591D90, game::exe::fn::other::fn_591D90, self, {a1}); }
 inline MemoryStream* MemoryBacking_Construct(Word self, Word a1) { return callVia<MemoryStream*>(k3_008D43C0, game::exe::fn::other::BSP_MemoryBacking_Construct, self, {a1}); }
-inline s32 SceneTokenizer_ConsumeToken(Word self) { return callVia<s32>(k3_008D8960, game::exe::fn::other::BSP_SceneTokenizer_ConsumeToken, self); }
-inline CString* SceneTokenizer_PeekToken(Word self) { return callVia<CString*>(k3_008D8A70, game::exe::fn::other::BSP_SceneTokenizer_PeekToken, self); }
-inline s32 SceneTokenizer_ReadNonemptyString(Word self, Word a1) { return callVia<s32>(k3_008D99F0, game::exe::fn::other::BSP_SceneTokenizer_ReadNonemptyString, self, {a1}); }
-inline s32 SceneTokenizer_Destroy(Word self) { return callVia<s32>(k3_008D9C30, game::exe::fn::other::BSP_SceneTokenizer_Destroy, self); }
+inline s32 SceneTokenizer_ConsumeToken(Word self) { return callVia<s32>(k3_008D8960, game::exe::fn::text::takeWord, self); }
+inline CString* SceneTokenizer_PeekToken(Word self) { return callVia<CString*>(k3_008D8A70, game::exe::fn::text::peekWord, self); }
+inline s32 SceneTokenizer_ReadNonemptyString(Word self, Word a1) { return callVia<s32>(k3_008D99F0, game::exe::fn::text::readText, self, {a1}); }
+inline s32 SceneTokenizer_Destroy(Word self) { return callVia<s32>(k3_008D9C30, game::exe::fn::text::destroyTokenizer, self); }
 inline s32 SceneTokenizer_ConstructFromStream(Word self, Word a1, Word a2) { return callVia<s32>(k3_008D9F20, game::exe::fn::files::BSP_SceneTokenizer_ConstructFromStream, self, {a1, a2}); }
 inline Object_15* function_90DE80(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_15*>(k3_0090DE80, game::exe::fn::other::fn_90DE80, self, {a1, a2, a3, a4}); }
 inline Object_20* function_9114E0(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_20*>(k3_009114E0, game::exe::fn::other::fn_9114E0, self, {a1, a2, a3, a4}); }

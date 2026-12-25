@@ -3,6 +3,7 @@
 #include "ranges.h"
 #include "game_calls.h"
 #include "scale_fire.h"
+#include "gun_path.h"
 
 namespace weapon_cpp::aiming {
 // ---- meeting a target that moves in a straight line. The times t with |gap + velocity * t| = speed * t
@@ -68,7 +69,7 @@ inline Angles anglesFrom(const Vec3& gun, const Vec3& point, const Axes& toUnit)
 inline Angles anglesFromMuzzle(Gun* gun, const Vec3& point) { return anglesFrom(worldOf(gun->muzzleNode).place, point, inverseOf(gun->unit).axes()); }
 
 // The low arc of a shell that falls, without air. false = out of range: 45 degrees. unit = whose axes the angles are for, nullptr = the world
-inline bool __fastcall gravityArc(Entity* unit, const Vec3* target, const Vec3* gun, float speed, float* pitch, float* yaw) {
+inline bool layingArc(Entity* unit, const Vec3* target, const Vec3* gun, float speed, float* pitch, float* yaw, gun_path::Asker asker) {
     const Vec3 gap = *target - *gun;
     const float way2 = length2(flat(gap)), way = rootOf(way2), drop = way2 * kGravity / (2.0f * speed * speed);
     // The discriminant squares the rounded distance.
@@ -76,11 +77,18 @@ inline bool __fastcall gravityArc(Entity* unit, const Vec3* target, const Vec3* 
     const float distance2 = length2(gap);
     const float distance = distance2 > 1e-10 ? rootOf(distance2) : kNoLength;
     Angles a{arcTangent(gap.x / distance, gap.z / distance), kPi / 4};
-    const bool reaches = !(0.0f > inner);                                  // 9556F8: no number counts as reached
+    bool reaches = !(0.0f > inner);                                        // 9556F8: no number counts as reached
     if (reaches) a.pitch = arcTangent((way - rootOf(inner)) / (drop + drop), 1.0f);
+    if (::weapons::high_arc::Choice over; gun_path::decides(unit, target, gun, asker, &over)) {      // ours [scale_fire] high_arc: a place on land
+        if (over.way == gun_path::Way::kNone) reaches = false;             // as out of range: the turret follows, nobody fires into the slope
+        else if (over.way != gun_path::Way::kLow) a.pitch = static_cast<float>(over.pitch);
+    }
     if (unit != nullptr) a = anglesOf(turned(directionOf(a), inverseOf(unit).axes()));
     *pitch = wrapped(a.pitch);
     *yaw = wrapped(-a.yaw);
     return reaches;
+}
+inline bool __fastcall gravityArc(Entity* unit, const Vec3* target, const Vec3* gun, float speed, float* pitch, float* yaw) {
+    return layingArc(unit, target, gun, speed, pitch, yaw, gun_path::Asker::kSight);
 }
 }  // namespace weapon_cpp::aiming

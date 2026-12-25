@@ -191,10 +191,21 @@ inline void __fastcall hideGlyphWidgets(MainMenuCommandBar* self) {
     }
 }
 
+// 25.12: the briefing's list of objectives (menu state 0Ch) has a help line of its own, objective_helpline_Text of fe_helpline.lua: as wide as the
+// list and below its last row. In the narrow usual one a hint of four lines grew upwards over the rows. A layout without it: the usual line
+constexpr int32_t kObjectivePage = 0xC;
+inline GuiWidget* objectiveHelpLine(const MainMenuCommandBar* self) {
+    if (self->helpLines[0] == nullptr) return nullptr;
+    Ptr32<GuiWidget> line;
+    findChild(&line, self->helpLines[0]->parent, "objective_helpline_Text");
+    return line;
+}
+
 // empty help lines; command texts white with a shadow or (game flag 61Fh off) black without
 inline void __fastcall enterCommandBar(MainMenuCommandBar* self) {
     game::guiTextSetLocalisedCString(self->helpLines[0], "", 0);
     game::guiTextSetLocalisedCString(self->helpLines[1], "", 0);
+    if (GuiWidget* const line = objectiveHelpLine(self)) game::guiTextSetLocalisedCString(line, "", 0);
     for (int32_t k = 0; k < 5; ++k) {
         const float shade = theGame()->hudOff != 0 ? 1.0f : 0.0f;
         const Colour colour = {shade, shade, shade, 1.0f};
@@ -211,7 +222,13 @@ inline void __fastcall setHelpLine(MainMenuCommandBar* self, int /*edx*/, const 
     setText(self->helpLines[0], text);
     setText(self->helpLines[1], text);
     const uint8_t below = self->helpLineBelow;
-    setVisible(self->helpLines[0], below == 0);
+    GuiWidget* const line = objectiveHelpLine(self);
+    const bool onObjectives = line != nullptr && below == 0 && global<int32_t>(game::kMenuState) == kObjectivePage;
+    if (line != nullptr) {
+        setText(line, text);
+        setVisible(line, onObjectives);
+    }
+    setVisible(self->helpLines[0], below == 0 && !onObjectives);
     setVisible(self->helpLines[1], below);
     self->helpLineBelow = below;
 }

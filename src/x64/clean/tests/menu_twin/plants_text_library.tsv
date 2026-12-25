@@ -1,0 +1,27 @@
+allocate: no bound	own/text/library_string.cpp	count > 0xFFFFFFFFu / sizeof(C) ? 0xFFFFFFFFu : 	
+allocate: bytes for characters	own/text/library_string.cpp	count * static_cast<u32>(sizeof(C))	count
+grow: nothing is kept	own/text/library_string.cpp	this, {wanted, kept}	this, {wanted, 0}
+make room: one too late	own/text/library_string.cpp	if (room < count) grow	if (room + 1 < count) grow
+make room: grows for a text that just fits	own/text/library_string.cpp	if (room < count) grow	if (room <= count) grow
+erase: a place behind the end	own/text/library_string.cpp	if (at > length) return positionIsWrong();\n    count = std::min(count, length - at);	if (at >= length) return positionIsWrong();\n    count = std::min(count, length - at);
+erase: not cut at the end	own/text/library_string.cpp	count = std::min(count, length - at);\n    if (count == 0) return;	if (count > length - at) return;\n    if (count == 0) return;
+erase: bytes	own/text/library_string.cpp	(length - at - count) * sizeof(C)	(length - at - count)
+part: of itself, the start goes first	own/text/library_string.cpp	        erase(at + count, kAll);\n        erase(0, at);	        erase(0, at);\n        erase(at + count, kAll);
+part: from the start	own/text/library_string.cpp	from.text() + at, count * sizeof(C)	from.text(), count * sizeof(C)
+part: a place behind the end	own/text/library_string.cpp	if (at > from.length) return positionIsWrong();	if (at > from.length) return;
+assign: right behind the text is a part, too	own/text/library_string.cpp	place < start + length * sizeof(C)	place <= start + length * sizeof(C)
+assign: its own text is not seen	own/text/library_string.cpp	if (place >= start && place	if (place > start && place
+assign: the end is not set	own/text/library_string.cpp	    if (count > 0) std::memcpy(text(), from, count * sizeof(C));\n    setLength(count);	    if (count > 0) std::memcpy(text(), from, count * sizeof(C));\n    length = count;
+assign text: one short	own/text/library_string.cpp	static_cast<u32>(std::strlen(from))	static_cast<u32>(std::strlen(from + (*from ? 1 : 0)))
+assign wide text: one more	own/text/library_string.cpp	    while (from[count]) ++count;\n    s->assign(from, count);	    while (from[count]) ++count;\n    s->assign(from, count + 1);
+construct: old length	own/text/library_string.cpp	constructText(ByteString* s, const char* from) { s->construct(); 	constructText(ByteString* s, const char* from) { 
+copy: 15 at most	own/text/library_string.cpp	s->assign(*from, 0, ByteString::kAll)	s->assign(*from, 0, 15)
+destroy: the block stays	own/text/library_string.cpp	void destroy(ByteString* s) { s->destroy(); }	void destroy(ByteString* s) { s->construct(); }
+leave block: no bound	own/text/library_string.cpp	    kept = std::min(kept, ByteString::kInside - 1);	    kept = std::min(kept, ByteString::kInside);
+leave block: the flag is not asked	own/text/library_string.cpp	if (hasText && !s->isInside())	if (!s->isInside())
+iterator: no string is no fault	own/text/library_string.cpp	if (!owner || !lies(owner, at)) complain();	if (owner && !lies(owner, at)) complain();
+iterator: the end does not lie in it	own/text/library_string.cpp	at <= in->text() + in->length	at < in->text() + in->length
+range: any owner is good	own/text/library_string.cpp	(owner == 0 || owner != ownerOfStart)	owner == 0
+range: checked although it says not to	own/text/library_string.cpp	owner != kUnchecked && 	
+range: answers the start	own/text/library_string.cpp	return constructIterator(out, s->text() + at, s);	return constructIterator(out, s->text(), s);
+clear: the first stays	own/text/library_string.cpp	void clear(ByteString* s) { s->erase(0,	void clear(ByteString* s) { s->erase(1,

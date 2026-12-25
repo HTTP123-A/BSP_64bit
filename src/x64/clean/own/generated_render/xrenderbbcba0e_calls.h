@@ -24,7 +24,6 @@ constexpr u32 kText_sky_skybox_mmod = game::exe::var::text::sky_skybox_mmod;   /
 constexpr u32 kText_skyboxdummy_a = game::exe::var::text::skyboxdummy_a;   // "skyboxdummy_a"
 constexpr u32 kText_skyboxdummy_b = game::exe::var::text::skyboxdummy_b;   // "skyboxdummy_b"
 constexpr u32 kText_skyboxdummy_c = game::exe::var::text::skyboxdummy_c;   // "skyboxdummy_c"
-inline s32& g_0 = global<s32>(0x0);
 inline s32& g_E15118 = global<s32>(game::exe::var::data::data_E15118);
 inline Ref<Object_18>& g_F8D394 = global<Ref<Object_18>>(game::exe::var::mission::renderer);
 inline s32& g_109DB50 = global<s32>(game::exe::var::data::data_109DB50);
@@ -42,10 +41,8 @@ inline Object_23* MeshObject_GetElement(Word self, Word a1) { return callVia<Obj
 inline RenderableBounds* GeneratedModel_GetGeometry(Word self, Word a1) { return callVia<RenderableBounds*>(k3_00B74640, game::exe::fn::effects::geometry, self, {a1}); }
 inline u32 GeneratedModel_HasGeometry(Word self) { return callVia<u32>(k3_00B74650, game::exe::fn::menu::hasGeometry, self); }
 inline Object_16* NativeResourceManager_LoadDefaultFactory(Word self, Word a1) { return callVia<Object_16*>(k3_00B80D70, game::exe::fn::effects::loadDefaultResource, self, {a1}); }
-inline s32 RandomState_NextU32(Word self) { return callVia<s32>(k3_00BA2C20, game::exe::fn::ocean::random, self); }
 inline SkyBox* SkyBox_Construct(Word self, Word a1, Word a2, Word a3) { return callVia<SkyBox*>(k3_00BBF8A0, game::exe::fn::ocean::BSP_SkyBox_Construct, self, {a1, a2, a3}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline RandomState* RandomThreads_GetState(Word self) { return callVia<RandomState*>(k3_00BD2ED0, game::exe::fn::other::BSP_RandomThreads_GetState, self); }
 inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, game::exe::fn::counted::end, self); }
 inline s32* operator_new(Word a1) { return call<s32*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }

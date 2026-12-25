@@ -1,0 +1,30 @@
+MSLX flights: BSM03 as the Perry with the owner's orders. Copy all files but lane_missiles.sh, runs/, *_verdict.txt to tools/linuxfly/missiles/, MSLX.sh to tools/win4060/flights/.
+
+CHECK   python -B msl_judge.py --plants
+        python -B msl_judge.py D:/BSP_work/ops/owner_play_0436/guest64.log
+
+BUILD, Linux (25.12 done)   branch committed and clean; new lane folder ng2msl_l on the A40 (RAM); about the load of one train lane, 48 compilers at nice
+        bash lane_missiles.sh          last line "LANE BUILT .."
+        bash lane_missiles.sh pack     last lines "M7 package id .."
+FLY on the A40           nice 19, at most 3 at once (msl_run.sh counts them), xvfb-run -a -n 200, big only as jump host; one flight = 5-6 min, 6 GB of a GPU
+        bash msl_lx.sh sync                                       after every change of the judge
+        bash msl_lx.sh pkg pkg_old AGENTS/t4lx/pkg13e             AGENTS = /dev/shm/t2home/bsp_ci/agents; old = L20.13e 957d6833; then look at 'df -h /dev/shm': keep 40 GB free
+        bash msl_lx.sh pkg pkg_new AGENTS/<lane>/pkg              new = the branch
+        bash msl_lx.sh fly NEW1 pkg_new orders                    the player's presses; TARGET, HIT, HELD, SAM, ARM, GROUND
+        bash msl_lx.sh fly NEW_CREW pkg_new crew                  no missile group chosen: what the crew fires its SM-1 at (SAM, GROUND); 3 min
+        bash msl_lx.sh fly NEW_DECK pkg_new deck                  pictures of the fore deck from close by: four views in peace, four at battle stations; 2 min
+        bash msl_lx.sh fly NEW_ARM pkg_new arm                    SM-1 at aircraft on 5 bearings, pictures of the launcher; ARM, RATE
+        bash msl_lx.sh fly NEW_ARMH pkg_new armh                  Harpoons on 5 bearings, 40 s apart; ARM, RATE, TARGET, HIT
+        All runs lie in MSL_BASE (default /dev/shm/ng2msl, ONE folder of the job: remove it at the end). The Perry's arm needs its private data layer
+        (MSL_LAYER, default D:/BSP_work/ng2_missiles/launcher/layer: arm_data.py + models, never in git); each run lays it into its own save folder.
+        bash msl_lx.sh fetch NAME | clean NAME
+BUILD, Windows (NOT RUN) full build = heavy lock, only when  python -B C:/BSP/g2d_wt/tools/build/playing.py  exits 1
+        cd C:/BSP/w/missiles && python -B tools/build/player.py --experiment --jobs 2, then tools/build/pack_player.py -> PKG (BSP64\ + SHA256.txt) on D:
+FLY on Windows (NOT RUN) needs a kit version with these files (kit_select.py install <commit>, use <commit>: the coordinator's step), or MSLX_FILES=<this folder>
+        and MSLX_KIT=D:/BSP_work/kit; the package on the same disk as MSLX_VAR (hard links); the machine lock is taken by w4060_run.sh
+        MSLX_DRY=1 bash MSLX.sh PKG orders win4060                only makes the variant and prints the steps (run 25.12 with an old package on D:, orders and crew: OK)
+        MSLX_KIT=D:/BSP_work/kit MSLX_FILES=D:/BSP_work/ng2_missiles/flight bash MSLX.sh PKG orders win4060
+
+THE NEW PROGRAM HAS TO WRITE, for the rule ARM, at each launch from a turning launcher (without it ARM stays NOT MEASURED, never PASS):
+        MSL arm sID: yaw Y pitch P        degrees from the bow, clockwise, and above the deck, of the rail as it is drawn
+Refusals are read from "weapon groups: fire group G type V target X refused: NOT FIRED: .." (commit 55578f9d1). S2 wants "HITS ONLY", S3 too, S4 "LAND IN THE WAY".

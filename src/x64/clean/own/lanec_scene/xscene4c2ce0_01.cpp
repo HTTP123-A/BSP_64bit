@@ -669,30 +669,6 @@ void function_BCF490(Object_11* self, Object_12* object, u32 arg1, s32 arg2) {
     exe::copy_block(arg1, object, self, 1);
 }
 
-// BE5F00
-Object_40* FindNativeFileStorePendingName(BSP* self, Object_40* object, s32 arg2) {
-    const s32 result = exe::LowerBoundNativeFileStorePendingName(self, arg2);
-    Object_41 local{};
-    local.field_4 = result;
-    if (self == nullptr) call(::game::exe::fn::crt::invalidParameter, 0);
-    const s32 order = self->order;
-    local.bsp_0.address = addressOf(self);
-    Object_41 local2{};
-    Object_41* object2{};
-    if (result != order && !exe::NativeString_LessCaseInsensitive(arg2, result + 12)) {
-        object2 = &local;
-    }
-    else {
-        local2.field_4 = self->order;
-        local2.bsp_0.address = addressOf(self);
-        object2 = &local2;
-    }
-    const s32 value_4 = object2->field_4;
-    object->bsp_0.address = object2->bsp_0.address;
-    object->field_4 = value_4;
-    return object;
-}
-
 // BE8DF0
 // to polish: 4 places without a name
 void DebugFeatureRecordArray_Reserve_Provisional(DebugFeatureRecordArray* self, s32 capacity) {
@@ -795,7 +771,6 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::other::copy_block), "lanec_scene", "copy_block", enter_BCF040},
     {s32(game::exe::fn::shared::fn_BCF0D0), "lanec_scene", "sub_BCF0D0", enter_BCF0D0},
     {EXE_ROW(fn::script::fn_BCF490), "lanec_scene", "function_BCF490", GAME_REGISTERS(function_BCF490)},
-    {EXE_ROW(fn::files::BSP_FindNativeFileStorePendingName), "lanec_scene", "FindNativeFileStorePendingName", GAME_MEMBER(FindNativeFileStorePendingName)},
     {EXE_ROW(fn::other::BSP_DebugFeatureRecordArray_Reserve_Provisional), "lanec_scene", "DebugFeatureRecordArray_Reserve_Provisional", GAME_MEMBER(DebugFeatureRecordArray_Reserve_Provisional)},
     {EXE_ROW(fn::other::BSP_DebugFeatureRecordArray_Resize_Provisional), "lanec_scene", "DebugFeatureRecordArray_Resize_Provisional", GAME_MEMBER(DebugFeatureRecordArray_Resize_Provisional)},
     {EXE_ROW(fn::scene::DebugFeatureOwner_Destruct), "lanec_scene", "DebugFeatureOwner_Destruct", GAME_MEMBER(DebugFeatureOwner_Destruct)},
@@ -807,7 +782,6 @@ extern "C" const x32::Fn k3a_0078BA20 = GAME_MEMBER(function_78BA20); extern "C"
 extern "C" const x32::Fn k3a_00BCD720 = GAME_REGISTERS(adler32); extern "C" void k3_00BCD720(x32::Cpu& c) { k3a_00BCD720(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BCDDF0 = GAME_REGISTERS(function_BCDDF0); extern "C" void k3_00BCDDF0(x32::Cpu& c) { k3a_00BCDDF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BCF490 = GAME_REGISTERS(function_BCF490); extern "C" void k3_00BCF490(x32::Cpu& c) { k3a_00BCF490(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00BE5F00 = GAME_MEMBER(FindNativeFileStorePendingName); extern "C" void k3_00BE5F00(x32::Cpu& c) { k3a_00BE5F00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BE8DF0 = GAME_MEMBER(DebugFeatureRecordArray_Reserve_Provisional); extern "C" void k3_00BE8DF0(x32::Cpu& c) { k3a_00BE8DF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BE8F30 = GAME_MEMBER(DebugFeatureRecordArray_Resize_Provisional); extern "C" void k3_00BE8F30(x32::Cpu& c) { k3a_00BE8F30(c); }   // K3 direct target
 const bool installed = install(rows);

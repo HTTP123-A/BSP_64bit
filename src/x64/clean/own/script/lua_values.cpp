@@ -5,6 +5,7 @@
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "lua_object.h"
 #include "lua_handles.h"
+#include "../lua64/has_object.h"
 
 namespace script {
 namespace {
@@ -324,6 +325,8 @@ void* objectAt(LuaState* L, int32_t index) {
     if (reinterpret_cast<std::uintptr_t>(object) >> 32) game::ownerStop("script object above 4 GB: the exe would get it cut to 32 bits", object);
     return object;
 }
+// own/lua64/dead_units.h asks this for the units in the arguments of a script
+static const bool isAsked = (hasObject = [](unsigned word) { return objectOf(word) != nullptr; }, true);
 }  // namespace script
 // the last step of a destructor, before the memory goes back: ue_game32.cpp (units), point_effect.h (effects)
 extern "C" void x64_script_object_ended(const void* object) { script::endObject(object); }

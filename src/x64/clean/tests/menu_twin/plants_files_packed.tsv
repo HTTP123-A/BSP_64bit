@@ -1,0 +1,31 @@
+the size of the packed file	own/files/packed_stream.cpp	return s->file.size; }	return s->file.packedSize; }
+the place in the archive	own/files/packed_stream.cpp	return s->position; }	return s->file.start; }
+open is another byte	own/files/packed_stream.cpp	return s->isOpen; }	return s->unknown08; }
+start again without the start of the file	own/files/packed_stream.cpp	stream::kSeek, {s->file.start, 0,	stream::kSeek, {0, 0,
+the position stays	own/files/packed_stream.cpp	    s->position = 0;\n	
+packed bytes and bytes changed over	own/files/packed_stream.cpp	s->packedLeft = s->file.packedSize;\n    s->left = s->file.size;	s->packedLeft = s->file.size;\n    s->left = s->file.packedSize;
+zlib is not reset	own/files/packed_stream.cpp	    call(exe::fn::scene::inflateReset, s->unpacker);\n	
+from here is from the start	own/files/packed_stream.cpp	from == kFromHere ? s->position : s->file.size	from == kFromHere ? 0 : s->file.size
+from the end by the packed size	own/files/packed_stream.cpp	s->position : s->file.size);	s->position : s->file.packedSize);
+a place before the window is taken	own/files/packed_stream.cpp	if (place >= w.bytes.address && place <= w.filledTo)	if (place <= w.filledTo)
+the first byte of the window is refused	own/files/packed_stream.cpp	place >= w.bytes.address &&	place > w.bytes.address &&
+back in the window without the position	own/files/packed_stream.cpp	            s->position = wanted;\n	
+back always unpacks again	own/files/packed_stream.cpp	if (wanted < s->position) {	if (wanted < s->position && (rewind(s), true)) {
+seek goes behind the end	own/files/packed_stream.cpp	            if (s->left == 0) return;                                     // behind the end: it stands at the end\n	            if (s->left == 0) { s->position = wanted; return; }\n
+a step over the whole window	own/files/packed_stream.cpp	std::min(unread(w), wanted - s->position)	unread(w)
+the window does not move with it	own/files/packed_stream.cpp	        w.place += step;\n	
+read stops with the window	own/files/packed_stream.cpp	    while (copied != count) {\n        if (unread(*s->unpacked.get()) == 0) {\n            if (s->left == 0) break;	    while (copied != count) {\n        if (unread(*s->unpacked.get()) == 0) {\n            if (s->left == 0 || copied) break;
+read past what was asked for	own/files/packed_stream.cpp	std::min(unread(w), count - copied)	std::min(unread(w), count)
+read to the same place again	own/files/packed_stream.cpp	std::memcpy(to + copied,	std::memcpy(to,
+read leaves the position	own/files/packed_stream.cpp	        s->position += part;\n	
+done is asked for only when all came	own/files/packed_stream.cpp	if (done) *done = copied;	if (done) *done = count;
+the end of the window	own/files/packed_stream.cpp	    w->end = w->bytes.address + bytes;	    w->end = w->bytes.address + bytes - 1;
+the windows changed over	own/files/packed_stream.cpp	newWindow(kPackedWindow)	newWindow(kUnpackedWindow)
+zlib expects a header	own/files/packed_stream.cpp	kRawData = -15	kRawData = 15
+the archive is not held	own/files/packed_stream.cpp	    hold(archive);\n	
+the archive is not let go	own/files/packed_stream.cpp	        letGo(s->archive.get());\n	
+the archive stays noted	own/files/packed_stream.cpp	        s->archive.address = 0;\n	
+the state of zlib is lost	own/files/packed_stream.cpp	    release(s->unpacker.get());\n	
+a window is lost	own/files/packed_stream.cpp	    freeWindow(s->packed.get());\n	
+the bytes of a window are lost	own/files/packed_stream.cpp	    release(w->bytes.get());\n	
+the memory functions of zlib are not cleared	own/files/packed_stream.cpp	unpacker->allocate = unpacker->free = unpacker->opaque = 0;	unpacker->allocate = unpacker->free = 0;

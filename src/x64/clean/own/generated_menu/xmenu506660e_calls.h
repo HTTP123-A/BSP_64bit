@@ -56,10 +56,10 @@ inline s32 function_505FC0(Word self, Word a1, Word a2, Word a3, Word a4, Word a
 inline s32 TMPL_Rec2C_Assign(Word self, Word a1) { return callVia<s32>(k3_00506140, game::exe::fn::other::TMPL_Rec2C_Assign_00506140, self, {a1}); }
 inline s32 function_506ED0(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00506ED0, game::exe::fn::other::fn_506ED0, self, {a1, a2, a3}); }
 inline s32 TMPL_Copy_N2C(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00506F00, game::exe::fn::other::TMPL_Copy_N2C_00506f00, 0, {a1, a2, a3}); }
-inline s32* STL_CaseInsensitiveStringIntMap_Index(Word self, Word a1) { return callVia<s32*>(k3_005070C0, game::exe::fn::other::STL_CaseInsensitiveStringIntMap_Index, self, {a1}); }
+inline s32* STL_CaseInsensitiveStringIntMap_Index(Word self, Word a1) { return callVia<s32*>(k3_005070C0, game::exe::fn::awards::counterFor, self, {a1}); }
 inline Object_8* function_5071B0(Word self, Word a1) { return callVia<Object_8*>(k3_005071B0, game::exe::fn::menu::fn_5071B0, self, {a1}); }
 inline s32 TMPL_Rec6CVector_InsertN(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00509390, game::exe::fn::other::TMPL_Rec6CVector_InsertN_00509390, self, {a1, a2, a3, a4}); }
-inline AwardRecord* AwardRecord_CopyStringVectorPair(Word self, Word a1) { return callVia<AwardRecord*>(k3_00509830, game::exe::fn::other::BSP_AwardRecord_CopyStringVectorPair, self, {a1}); }
+inline AwardRecord* AwardRecord_CopyStringVectorPair(Word self, Word a1) { return callVia<AwardRecord*>(k3_00509830, game::exe::fn::awards::copyNameList, self, {a1}); }
 inline s32 GuiScroller_Construct(Word self) { return callVia<s32>(k3_00683610, game::exe::fn::menu::constructScroller, self); }
 inline s32 Simple3dScene_Construct(Word self) { return callVia<s32>(k3_0093CB10, game::exe::fn::other::BSP_Simple3dScene_Construct, self); }
 }

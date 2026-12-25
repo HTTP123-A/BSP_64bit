@@ -72,25 +72,6 @@ bool Unit_IsKind9Or45Or46(Unit* self) {
     return true;
 }
 
-// 5FF330
-StringMapCI* StringMapCI_NodeValue_Construct(StringMapCI* self, String* string, PooledStringList* pooledStringList) {
-    self->field_0 = 0;
-    self->field_4 = 0;
-    as<String>(self)->assign(*string);
-    exe::PooledStringList_CopyConstruct(&self->field_8, pooledStringList);
-    return self;
-}
-
-// 5FF4D0
-// to polish: 2 places without a name
-String* NativeStringRecord_CopyConstruct(String* self, String* string) {
-    self->length = 0;
-    self->characters.address = 0;
-    self->assign(*string);
-    exe::PooledStringList_CopyConstruct(advance(self, 8), advance(string, 8));
-    return self;
-}
-
 // 604A50
 bool Entity_IsKind17AndReady(Entity* self) {
     if (callVirtual<bool>(self, 23 /* IsKindOf */, {23}) && self->field_C24 == 0) return true;
@@ -100,20 +81,6 @@ bool Entity_IsKind17AndReady(Entity* self) {
 // 60C610
 void Entity_InheritRaceAndActivate(Entity* self) {
     exe::Entity_InheritRaceAndActivate(self);
-}
-
-// 622F90
-// to polish: 2 places without a name
-String* NativeStringPairInt_Construct(String* self, String* string, String* string2) {
-    self->length = 0;
-    self->characters.address = 0;
-    self->assign(*string);
-    auto* pooledStringList = as<PooledStringList>(advance(self, 8));
-    pooledStringList->field_0 = 0;
-    pooledStringList->field_4 = 0;
-    as<String>(pooledStringList)->assign(*string2);
-    pooledStringList->field_8 = at<s32>(string2, 8);
-    return self;
 }
 
 // 6646F0
@@ -269,11 +236,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_ChatOverlayLine_CopyConstruct), "auto_scene", "ChatOverlayLine_CopyConstruct", GAME_MEMBER(ChatOverlayLine_CopyConstruct)},
     {EXE_ROW(fn::other::BSP_ChatHistoryLine_CopyConstruct), "auto_scene", "ChatHistoryLine_CopyConstruct", GAME_MEMBER(ChatHistoryLine_CopyConstruct)},
     {EXE_ROW(fn::models::BSP_Unit_IsKind9Or45Or46), "auto_scene", "Unit_IsKind9Or45Or46", GAME_MEMBER(Unit_IsKind9Or45Or46)},
-    {EXE_ROW(fn::other::BSP_StringMapCI_NodeValue_Construct), "auto_scene", "StringMapCI_NodeValue_Construct", GAME_MEMBER(StringMapCI_NodeValue_Construct)},
-    {EXE_ROW(fn::scene::NativeStringRecord_CopyConstruct), "auto_scene", "NativeStringRecord_CopyConstruct", GAME_MEMBER(NativeStringRecord_CopyConstruct)},
     {EXE_ROW(fn::models::BSP_Entity_IsKind17AndReady), "auto_scene", "Entity_IsKind17AndReady", GAME_MEMBER(Entity_IsKind17AndReady)},
     {EXE_ROW(fn::scene::Entity_InheritRaceAndActivate), "auto_scene", "Entity_InheritRaceAndActivate", GAME_MEMBER(Entity_InheritRaceAndActivate)},
-    {EXE_ROW(fn::other::BSP_NativeStringPairInt_Construct_00622F90), "auto_scene", "NativeStringPairInt_Construct", GAME_MEMBER(NativeStringPairInt_Construct)},
     {EXE_ROW(fn::scene::fn_6646F0), "auto_scene", "function_6646F0", GAME_MEMBER(function_6646F0)},
     {EXE_ROW(fn::scene::function_6658D0), "auto_scene", "function_6658D0", GAME_MEMBER(function_6658D0)},
     {EXE_ROW(fn::other::BSP_IntMapRecord_Assign_00669350), "auto_scene", "IntMapRecord_Assign", GAME_MEMBER(IntMapRecord_Assign)},
@@ -281,8 +245,6 @@ x32::Rep rows[] = {
 extern "C" const x32::Fn k3a_005CF460 = GAME_MEMBER(ChatOverlayLine_CopyConstruct); extern "C" void k3_005CF460(x32::Cpu& c) { k3a_005CF460(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005CF4F0 = GAME_MEMBER(ChatHistoryLine_CopyConstruct); extern "C" void k3_005CF4F0(x32::Cpu& c) { k3a_005CF4F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005F9710 = GAME_MEMBER(Unit_IsKind9Or45Or46); extern "C" void k3_005F9710(x32::Cpu& c) { k3a_005F9710(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_005FF330 = GAME_MEMBER(StringMapCI_NodeValue_Construct); extern "C" void k3_005FF330(x32::Cpu& c) { k3a_005FF330(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00622F90 = GAME_MEMBER(NativeStringPairInt_Construct); extern "C" void k3_00622F90(x32::Cpu& c) { k3a_00622F90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006646F0 = GAME_MEMBER(function_6646F0); extern "C" void k3_006646F0(x32::Cpu& c) { k3a_006646F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00669350 = GAME_MEMBER(IntMapRecord_Assign); extern "C" void k3_00669350(x32::Cpu& c) { k3a_00669350(c); }   // K3 direct target
 const bool installed = install(rows);

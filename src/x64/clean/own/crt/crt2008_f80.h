@@ -1,7 +1,7 @@
 /* libm_crt2008 (09/12): x87 80-bit arithmetic in software, for the x87 instructions inside the CRT 2008 math code.
 **
 ** Only what the CRT paths need: load/store double, add/sub/mul/div rounded to the precision control of the control
-** word (PC24 / PC53 / PC64, round to nearest even), fscale, compare. The exponent is kept in an int (the x87 has 15
+** word (PC24 / PC53 / PC64, round to nearest even), fscale. The exponent is kept in an int (the x87 has 15
 ** bits; nothing here comes near it). A value is sign * m * 2^(e-63) with m normalised (bit 63 set) for k == F80_NUM.
 ** Portable C (x64 and x86): 64x64 -> 128 multiply and 128-bit shifts are done with two 64-bit halves.
 */
@@ -244,23 +244,5 @@ static F80 f80_scale(F80 a, F80 b) {
     return a;
 }
 
-/* compare: -1 a<b, 0 equal, 1 a>b, 2 unordered */
-static int f80_cmp(F80 a, F80 b) {
-    int sa, sb;
-    if (a.k == F80_NAN || b.k == F80_NAN) return 2;
-    if (a.k == F80_ZERO && b.k == F80_ZERO) return 0;
-    sa = a.k == F80_ZERO ? 0 : a.s ? -1 : 1;
-    sb = b.k == F80_ZERO ? 0 : b.s ? -1 : 1;
-    if (sa != sb) return sa < sb ? -1 : 1;
-    if (a.k == F80_INF || b.k == F80_INF) {
-        if (a.k == b.k) return 0;
-        return (a.k == F80_INF) == (sa > 0) ? 1 : -1;
-    }
-    if (a.e != b.e || a.m != b.m) {
-        int gt = a.e > b.e || (a.e == b.e && a.m > b.m);
-        return (gt == (sa > 0)) ? 1 : -1;
-    }
-    return 0;
-}
 
 #endif

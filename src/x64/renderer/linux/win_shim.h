@@ -129,9 +129,12 @@ inline BOOL FileTimeToSystemTime(const FILETIME* f, SYSTEMTIME* s) {
     const uint64_t t = (uint64_t(f->dwHighDateTime) << 32 | f->dwLowDateTime) / 10000000ull - 11644473600ull; time_t tt = (time_t)t; tm l; localtime_r(&tt, &l);
     *s = {WORD(l.tm_year + 1900), WORD(l.tm_mon + 1), WORD(l.tm_wday), WORD(l.tm_mday), WORD(l.tm_hour), WORD(l.tm_min), WORD(l.tm_sec), 0}; return TRUE;
 }
-inline BOOL GetSystemTimes(FILETIME*, FILETIME*, FILETIME*) { winshim::absent("GetSystemTimes"); return FALSE; }
+BOOL GetSystemTimes(FILETIME* idle, FILETIME* kernel, FILETIME* user);   // win_shim_impl.cpp: /proc/stat; the performance panel (kernel contains idle, as on Windows)
 inline BOOL QueryThreadCycleTime(HANDLE, ULONG64*) { winshim::absent("QueryThreadCycleTime"); return FALSE; }
-inline BOOL QueryProcessCycleTime(HANDLE, ULONG64*) { winshim::absent("QueryProcessCycleTime"); return FALSE; }
+// win_shim_impl.cpp: how busy the graphics card is, 0..100, -1 = its driver does not say (Intel). For the panel, in place of the PDH counters. name = the
+// adapter's name as DXGI gives it, device = its PCI device number; drm = where the kernel lists the cards (tests)
+namespace winshim { double gpuBusy(const WCHAR* name, unsigned device, const char* drm = "/sys/class/drm"); }
+BOOL QueryProcessCycleTime(HANDLE own, ULONG64* cycles);                 // win_shim_impl.cpp: this process only, in ticks of __rdtsc
 
 // ---- processes, threads, modules
 inline DWORD GetCurrentProcessId() { return (DWORD)getpid(); }
@@ -152,7 +155,7 @@ struct SYSTEM_INFO { DWORD dwNumberOfProcessors; DWORD dwPageSize; };
 inline void GetSystemInfo(SYSTEM_INFO* s) { s->dwNumberOfProcessors = (DWORD)sysconf(_SC_NPROCESSORS_ONLN); s->dwPageSize = 4096; }
 struct PROCESS_MEMORY_COUNTERS { DWORD cb; DWORD PageFaultCount; SIZE_T PeakWorkingSetSize, WorkingSetSize, QuotaPeakPagedPoolUsage, QuotaPagedPoolUsage, QuotaPeakNonPagedPoolUsage, QuotaNonPagedPoolUsage, PagefileUsage, PeakPagefileUsage; };
 struct PROCESS_MEMORY_COUNTERS_EX : PROCESS_MEMORY_COUNTERS { SIZE_T PrivateUsage; };
-inline BOOL GetProcessMemoryInfo(HANDLE, PROCESS_MEMORY_COUNTERS*, DWORD) { winshim::absent("GetProcessMemoryInfo"); return FALSE; }
+BOOL GetProcessMemoryInfo(HANDLE own, PROCESS_MEMORY_COUNTERS* c, DWORD size);   // win_shim_impl.cpp: this process only, /proc/self/statm
 struct MEMORY_BASIC_INFORMATION { PVOID BaseAddress, AllocationBase; DWORD AllocationProtect; SIZE_T RegionSize; DWORD State, Protect, Type; };
 inline SIZE_T VirtualQuery(LPCVOID, MEMORY_BASIC_INFORMATION*, SIZE_T) { winshim::absent("VirtualQuery"); return 0; }
 inline void* LocalFree(void* p) { free(p); return nullptr; }
@@ -163,8 +166,14 @@ inline UINT GetSystemDirectoryW(WCHAR* b, UINT n) { if (n) b[0] = 0; return 0; }
 // ---- events and locks
 namespace winshim {
 struct Event { uint32_t magic = 0x45764E74; std::mutex m; std::condition_variable cv; bool set = false, manual = false; };   // magic: CloseHandle deletes only events
+Event* namedEvent(const LPCWSTR name, BOOL manual, BOOL initial);   // win_shim_impl.cpp: one per name in the process, as Windows' Local\ names; never deleted (magic 0)
 }
-inline HANDLE CreateEventW(void*, BOOL manual, BOOL initial, LPCWSTR) { auto* e = new winshim::Event; e->manual = manual; e->set = initial; return (HANDLE)e; }
+// linuxopts 23.12: a named event is the one object of that name in the process (Options > Game > Performance Overlay and overlay_lib.inl share
+// Local\BSP_PERF_SHOW_<pid>: the game's own C++ reaches it through bsp_named_event, win_shim_impl.cpp); unnamed ones as before
+inline HANDLE CreateEventW(void*, BOOL manual, BOOL initial, LPCWSTR name) {
+    if (name && *name) return (HANDLE)winshim::namedEvent(name, manual, initial);
+    auto* e = new winshim::Event; e->manual = manual; e->set = initial; return (HANDLE)e;
+}
 inline HANDLE OpenEventA(DWORD, BOOL, const char*) { winshim::absent("OpenEventA (events of another process)"); return nullptr; }
 inline BOOL SetEvent(HANDLE h) { if (!h) return FALSE; auto* e = (winshim::Event*)h; { std::lock_guard<std::mutex> l(e->m); e->set = true; } e->cv.notify_all(); return TRUE; }
 inline BOOL ResetEvent(HANDLE h) { if (!h) return FALSE; auto* e = (winshim::Event*)h; std::lock_guard<std::mutex> l(e->m); e->set = false; return TRUE; }
@@ -256,7 +265,13 @@ namespace winshim { inline bool iniGet(const std::string& file, const std::strin
         line = trim(line); if (line.empty() || line[0] == ';' || line[0] == '#') continue;
         if (line[0] == '[') { cur = trim(line.substr(1, line.find(']') - 1)); in = !strcasecmp(cur.c_str(), sec.c_str()); continue; }
         const auto eq = line.find('='); if (!in || eq == std::string::npos) continue;
-        if (!strcasecmp(trim(line.substr(0, eq)).c_str(), key.c_str())) { out = trim(line.substr(eq + 1)); return true; }
+        if (!strcasecmp(trim(line.substr(0, eq)).c_str(), key.c_str())) {
+            out = trim(line.substr(eq + 1));
+            // Win32 profile reads remove one matching pair of enclosing quotes.
+            if (out.size() >= 2 && (out.front() == '"' || out.front() == '\'') && out.back() == out.front())
+                out = out.substr(1, out.size() - 2);
+            return true;
+        }
     }
     return false;
 } }
@@ -281,10 +296,11 @@ inline BOOL IsWindow(HWND w) { return w != nullptr; }
 inline BOOL ShowWindow(HWND, int) { return TRUE; }
 inline BOOL SetWindowPos(HWND, HWND, int, int, int, int, UINT) { winshim::absent("SetWindowPos"); return FALSE; }
 inline BOOL AdjustWindowRect(RECT*, DWORD, BOOL) { return TRUE; }
-BOOL GetClientRect(HWND w, RECT* r);   // window_sdl.cpp (SDL_GetWindowSizeInPixels through dlopen) or the off-screen size
-inline HWND GetForegroundWindow() { return nullptr; }
-inline DWORD GetWindowThreadProcessId(HWND, DWORD* p) { if (p) *p = 0; return 0; }
-inline SHORT GetAsyncKeyState(int) { return 0; }   // keys of the host's own debug panel; P2 gives input through SDL2
+BOOL GetClientRect(HWND w, RECT* r);   // win_shim_impl.cpp (SDL2 of this process) or the off-screen size
+// the performance panel's Scroll Lock (win_shim_impl.cpp, from the SDL2 of this process): the window of this program with the keyboard, or null; no other key
+HWND GetForegroundWindow();
+inline DWORD GetWindowThreadProcessId(HWND w, DWORD* p) { if (p) *p = w ? (DWORD)getpid() : 0; return w ? 1 : 0; }
+SHORT GetAsyncKeyState(int vk);
 inline BOOL PeekMessageW(MSG*, HWND, UINT, UINT, UINT) { return FALSE; }
 inline BOOL TranslateMessage(const MSG*) { return FALSE; }
 inline LRESULT DispatchMessageW(const MSG*) { return 0; }
@@ -316,7 +332,8 @@ inline PDH_STATUS PdhCloseQuery(PDH_HQUERY) { return 0; }
 inline PDH_STATUS PdhGetFormattedCounterArrayW(PDH_HCOUNTER, DWORD, DWORD* n, DWORD* c, PDH_FMT_COUNTERVALUE_ITEM_W*) { *n = 0; *c = 0; return (PDH_STATUS)0xC0000BB8L; }
 inline HRESULT CoInitializeEx(void*, DWORD) { return S_FALSE; }
 inline HRESULT CoCreateInstance(REFCLSID, void*, DWORD, REFIID, void** p) { *p = nullptr; winshim::absent("COM / WIC (the Linux build writes PNG itself)"); return E_NOTIMPL; }
-inline BOOL CreateCompressor(DWORD, void*, COMPRESSOR_HANDLE* h) { *h = nullptr; winshim::absent("XPRESS compression (trace recording)"); return FALSE; }
-inline BOOL Compress(COMPRESSOR_HANDLE, const void*, SIZE_T, void*, SIZE_T, SIZE_T*) { return FALSE; }
+// lxmsaa 23.12: no XPRESS here: 0 packed bytes = the trace writer stores the block as it is (.bsptrace allows it), so record= works on Linux too
+inline BOOL CreateCompressor(DWORD, void*, COMPRESSOR_HANDLE* h) { *h = (COMPRESSOR_HANDLE)1; return TRUE; }
+inline BOOL Compress(COMPRESSOR_HANDLE, const void*, SIZE_T, void*, SIZE_T, SIZE_T* n) { *n = 0; return TRUE; }
 inline BOOL CloseCompressor(COMPRESSOR_HANDLE) { return TRUE; }
 inline BOOL SetProcessDPIAware() { return TRUE; }

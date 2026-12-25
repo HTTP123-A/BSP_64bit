@@ -4,7 +4,7 @@
 
 namespace game::h90ea00 {
 constexpr u32 kTable_LuaObjectHolder = game::exe::vtable::ScriptHolder;   // table of functions
-constexpr u32 kTable_PlayerProfile = game::exe::var::rdata::rdata_CE3784;   // table of functions
+constexpr u32 kTable_PlayerProfile = game::exe::vtable::WriteArchive;   // table of functions
 constexpr u32 kText_scoring = game::exe::var::text::scoring;   // "scoring"
 inline s32& g_E188A8 = global<s32>(game::exe::var::theGame);
 namespace exe {

@@ -24,7 +24,6 @@ inline s32 GuiManager_Update(Word self, Word a1, Word a2) { return callVia<s32>(
 inline s32 TextureAtlas_Unload(Word self, Word a1) { return callVia<s32>(k3_00AEFA30, game::exe::fn::scene::unloadAtlas, self, {a1}); }
 inline s32 RenderCommandQueue_GetRetentionControl(Word self) { return callVia<s32>(k3_00B1BF90, game::exe::fn::render::BSP_RenderCommandQueue_GetRetentionControl, self); }
 inline s32 Scene_BuildQuadTreesForType(Word self) { return callVia<s32>(k3_00B72030, game::exe::fn::other::BSP_Scene_BuildQuadTreesForType, self); }
-inline char* SizedStoragePool_AllocateBlock(Word self, Word a1, Word a2) { return callVia<char*>(k3_00BD1120, game::exe::fn::other::BSP_SizedStoragePool_AllocateBlock, self, {a1, a2}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
@@ -38,7 +37,7 @@ inline s32 EngineMovie_ParseFile(Word self, Word a1) { return callVia<s32>(k3_00
 inline EngineMovie* EngineMovie_Construct(Word self) { return callVia<EngineMovie*>(k3_00460B80, game::exe::fn::planes::BSP_EngineMovie_Construct, self); }
 inline s32 NativeString_ReverseFindHeader(Word self, Word a1, Word a2) { return callVia<s32>(k3_00467CF0, game::exe::fn::other::BSP_NativeString_ReverseFindHeader, self, {a1, a2}); }
 inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return callVia<String*>(k3_00469840, game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
-template <class... A> s32 FormatString512(A... a) { return callVia<s32>(k3_004B7F70, game::exe::fn::other::BSP_FormatString512, 0, {Word(a)...}); }
+template <class... A> s32 FormatString512(A... a) { return callVia<s32>(k3_004B7F70, game::exe::fn::text::formatText, 0, {Word(a)...}); }
 inline InputManager* InputManager_GetSingleton(Word self) { return callVia<InputManager*>(k3_004BEC00, game::exe::fn::input::get, self); }
 inline s32 InterfaceRequest_Construct(Word self, Word a1) { return callVia<s32>(k3_004BEF00, game::exe::fn::other::BSP_InterfaceRequest_Construct, self, {a1}); }
 inline RenderCommandQueue* RenderCommandQueue_GetSingleton(Word self) { return callVia<RenderCommandQueue*>(k3_004C11F0, game::exe::fn::render::commandQueue, self); }

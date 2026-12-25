@@ -24,7 +24,7 @@ constexpr u32 kText_MshCategory = game::exe::var::text::MshCategory;   // "MshCa
 constexpr u32 kText_Name = game::exe::var::text::Name;   // "Name"
 constexpr u32 kText_Sections = game::exe::var::text::Sections;   // "Sections"
 constexpr u32 kText_Unique = game::exe::var::text::Unique;   // "Unique"
-constexpr u32 kText_d = game::exe::var::rdata::rdata_CE3A34;   // "%d"
+constexpr u32 kText_d = game::exe::var::text::formatOfInteger;   // "%d"
 namespace exe {
 inline s32 LuaObject_Construct(Word self) { return callVia<s32>(k3_00B65F50, game::exe::fn::luaObject::construct, self); }
 inline bool LuaObject_IsBoolean(Word self) { return callVia<bool>(k3_00B66000, game::exe::fn::luaObject::isBoolean, self); }
@@ -49,7 +49,7 @@ template <class... A> s32 sprintf(A... a) { return callVia<s32>(k3_00BF7A6A, gam
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline String* NativeString_Resize(Word self, Word a1, Word a2) { return callVia<String*>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
-inline String* NativeString_Duplicate(Word self) { return callVia<String*>(k3_00438E40, game::exe::fn::other::BSP_NativeString_Duplicate, self); }
+inline String* NativeString_Duplicate(Word self) { return callVia<String*>(k3_00438E40, game::exe::fn::text::duplicateOnHeap, self); }
 inline s32 SoldierClass_GetOrLoad(Word self) { return callVia<s32>(k3_004B1400, game::exe::fn::other::SoldierClass_GetOrLoad_004B1400, self); }
 inline s32 MeshCategory_FromName(Word self) { return callVia<s32>(k3_007149D0, game::exe::fn::models::BSP_MeshCategory_FromName, self); }
 inline Ref<Object_9>* EffectHandle_Acquire(Word self, Word edx_, Word a1) { return callRegistersVia<Ref<Object_9>*>(k3_00870CD0, game::exe::fn::units::effectByName, self, edx_, {a1}); }

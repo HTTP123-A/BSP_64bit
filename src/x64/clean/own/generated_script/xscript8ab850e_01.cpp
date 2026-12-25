@@ -1,6 +1,7 @@
 // xscript8ab850e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript8ab850e_calls.h"
+#include "own/script/dead_unit.h"
 
 namespace game::xscript8ab850e {
 namespace {
@@ -35,7 +36,8 @@ Session* LuaBinding_SetRoleAvailable(LuaBinding* self) {
     auto* integer2 = exe::LuaObject_GetInteger(exe::LuaObject_ArgumentAt(advance(&luaObject, 40), &luaObject, 2));
     exe::LuaObject_Destruct(&luaObject, integer2);
     auto* game2 = g_E188A8.get();
-    if (game2->sessionMode == 0) {
+    if (::script::gone(ptrField, "SetRoleAvailable")) {}
+    else if (game2->sessionMode == 0) {
         callVirtual(ptrField, 82, {integer, integer2});
     }
     else if (exe::Game_GetEffectiveGameMode(game2) > 3u) {
@@ -92,6 +94,12 @@ Session* LuaBinding_FailureRepairEnable(LuaBinding* self) {
     LuaObject luaObject2{};
     auto* fromLuaTable = exe::ObjectHandle_FromLuaTable(exe::LuaObject_ArgumentAt(&luaObject, &luaObject2, 0));
     exe::LuaObject_Destruct(&luaObject2, fromLuaTable);
+    if (::script::gone(fromLuaTable, "FailureRepairEnable")) {
+        auto* resultCount = exe::LuaObject_ResultCount(&luaObject);
+        exe::LuaObject_Destruct(&luaObject, resultCount);
+        exe::LuaStateOwner_Close(&luaStateOwner);
+        return resultCount;
+    }
     callVirtual(fromLuaTable, 23, {6});
     LuaObject luaObject3{};
     const bool boolean = exe::LuaObject_GetBoolean(exe::LuaObject_ArgumentAt(&luaObject, &luaObject3, 1));

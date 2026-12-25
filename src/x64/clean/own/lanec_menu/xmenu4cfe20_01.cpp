@@ -151,6 +151,7 @@ void NetworkPacketStatistics_AccumulatePacket(NetworkPacketStatistics* self, s32
     const bool yes = u8(arg4) == 0;
     while (value3 < value2) {
         auto* fromBitStream = exe::SessionMessage_CreateFromBitStream(&local.field_18);
+        if (!fromBitStream) break;                                         // memreview: no such message: the rest of the packet cannot be read
         const u32 value4 = (local.field_24 - local.field_1C.field_0) * 8 - value3 + local.field_28 + 7;
         const s32 value_0 = local.field_0;
         const s32 value5 = (yes + self->field_762960 * 2) * 3828;
@@ -158,7 +159,7 @@ void NetworkPacketStatistics_AccumulatePacket(NetworkPacketStatistics* self, s32
         const s32 value6 = u16(value_0);
         if (at<u16>(self, value5 + 3828) > u16(value_0)) object->field_EF0 = u16(value_0);
         if (object->field_EF2 < u16(value6)) object->field_EF2 = u16(value6);
-        if (fromBitStream) {
+        {
             const s32 value7 = fromBitStream->field_10 * 16;
             ++at<s32>(object, value7);
             at<s32>(object, value7 + 4) += s32(value4);

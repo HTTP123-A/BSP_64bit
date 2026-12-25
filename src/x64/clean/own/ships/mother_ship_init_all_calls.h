@@ -17,7 +17,7 @@ inline s32 AirOpsBlock_CreateHolder(Word self, Word a1, Word a2, Word a3) { retu
 inline s32 AirOps_LoadFromScene(Word self, Word a1) { return callVia<s32>(k3_006CADD0, game::exe::fn::other::BSP_AirOps_LoadFromScene, self, {a1}); }
 inline s32 MotherShipSite_Create(Word self) { return callVia<s32>(k3_006D0A10, game::exe::fn::ships::BSP_MotherShipSite_Create, self); }
 inline Node* Model_FindNoteNode(Word self, Word a1) { return callVia<Node*>(k3_0071AD50, game::exe::fn::node::find, self, {a1}); }
-inline s32 UnitInstance_SEntityInit(Word self) { return callVia<s32>(k3_00822C20, game::exe::fn::ship::init, self); }
+inline s32 UnitInstance_SEntityInit(Word self) { return call<s32>(game::exe::fn::ship::init, self); }
 inline s32 SEntity_GetSavedEntityLuaData(Word self, Word a1) { return callVia<s32>(k3_009238A0, game::exe::fn::saved::data, self, {a1}); }
 }
 }

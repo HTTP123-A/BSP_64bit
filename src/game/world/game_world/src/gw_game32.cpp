@@ -207,7 +207,16 @@ extern "C" void __fastcall gw32_game_begin_startup_4e5540(u32 s, u32) { GW_ENTER
 extern "C" void __fastcall gw32_netentity_read_repl_77fad0(u32 s, u32) { GW_ENTER(118); Game32Env e; netentity_read_repl_77fad0(e, s); }
 extern "C" u32 __fastcall gw32_netcreate_construct_766fc0(u32 m, u32, u32 a1, u32 cls, u32 ent, u32 named) { GW_ENTER(119); Game32Env e; return netcreate_construct_766fc0(e, m, a1, cls, ent, named); }
 extern "C" void __fastcall gw32_game_build_local_unit_lists_4c3cb0(u32 s, u32) { GW_ENTER(120); Game32Env e; game_build_local_unit_lists_4c3cb0(e, s); }
-extern "C" void __fastcall gw32_game_destroy_world_4d2bb0(u32 s, u32) { GW_ENTER(121); Game32Env e; game_destroy_world_4d2bb0(e, s); }
+extern "C" void x64_mission_ends(int worldIsGone);                          // own/shared/mission_end.cpp: our lists let go of the mission's objects
+extern "C" void __fastcall gw32_game_destroy_world_4d2bb0(u32 s, u32) {
+    GW_ENTER(121);
+    Game32Env e;
+    constexpr u32 kWorld = 0x19CC;
+    const bool hasWorld = e.r32(s + kWorld) != 0;
+    if (hasWorld) x64_mission_ends(0);
+    game_destroy_world_4d2bb0(e, s);
+    if (hasWorld) x64_mission_ends(1);
+}
 extern "C" u32 __fastcall gw32_game_build_scene_record_4e1d70(u32 g, u32, u32 name, u32 uniq, u32 a3, u32 a4) { GW_ENTER(122); Game32Env e; return game_build_scene_record_4e1d70(e, g, name, uniq, a3, a4); }
 extern "C" void __fastcall gw32_game_run_console_queue_4e2200(u32 g, u32) { GW_ENTER(123); Game32EnvLua e; game_run_console_queue_4e2200(e, g); }
 extern "C" void __fastcall gw32_game_destroy_storage_4dcf90(u32 s, u32) { GW_ENTER(124); Game32Env e; game_destroy_storage_4dcf90(e, s); }

@@ -2,6 +2,7 @@
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
 #include "xmenu674b80f_calls.h"
+#include "own/menu/set_symbol.h"
 
 namespace game::xmenu674b80f {
 namespace {
@@ -257,13 +258,9 @@ void HudSupportManagerScreen_Enter(HudSupportManagerScreen* self) {
                         exe::HudSupportManagerScreen_SelectWeaponValue(self);
                         if (!callVirtual<bool>(self->field_2A0.get(), 6, {15})) break;
                         auto* child_2A0 = self->field_2A0.get();
-                        auto* record = exe::class_loadout_record(child_2A0, child_2A0->field_134);
-                        auto* resolveAndActivate = exe::DeviceClass_ResolveAndActivate(record->field_4->field_8->deviceClass_4, 0);
-                        child_7C = resolveAndActivate->field_74->field_34->field_7C.get();
-                        auto* record2 = as<Object_31>(exe::class_loadout_record(child_2A0, child_2A0->field_134));
-                        auto* child_42 = record2->field_4.get();
-                        auto* resolveAndActivate2 = exe::DeviceClass_ResolveAndActivate(child_42->field_8->deviceClass_4, addressOf(child_42) & 0xFFFFFF00u);
-                        auto* child_34 = resolveAndActivate2->field_74->field_34.get();
+                        auto* child_34 = pointer<Object_14>(::menu::setSymbol(addressOf(child_2A0), child_2A0->field_134));
+                        if (!child_34) break;                             // memreview: DefaultEquipment 0 (a class without Equipments): no picture, as for a thing that is no plane
+                        child_7C = child_34->field_7C.get();
                         at<s32>(&string5, 24) = child_34->field_90;
                         at<s32>(&string5, 28) = child_34->field_94;
                         auto* gui_1582 = self->gui_158.get();
@@ -306,12 +303,8 @@ void HudSupportManagerScreen_Enter(HudSupportManagerScreen* self) {
                             value3 = result5;
                         }
                         else {
-                            auto* record3 = as<Object_36>(exe::class_loadout_record(p52, value_334));
-                            auto* resolveAndActivate3 = exe::DeviceClass_ResolveAndActivate(record3->field_4->field_8->deviceClass_4, 0);
-                            child_7C = resolveAndActivate3->field_74->field_34->field_7C.get();
-                            auto* record4 = as<Object_39>(exe::class_loadout_record(p52, self->field_334));
-                            auto* resolveAndActivate4 = exe::DeviceClass_ResolveAndActivate(record4->field_4->field_8->deviceClass_4, 0);
-                            auto* child_342 = resolveAndActivate4->field_74->field_34.get();
+                            auto* child_342 = pointer<Object_14>(::menu::setSymbol(addressOf(p52), value_334));
+                            child_7C = child_342->field_7C.get();
                             at<s32>(&string5, 24) = child_342->field_90;
                             at<s32>(&string5, 28) = child_342->field_94;
                             at<s32>(&string5, 32) = child_342->field_98;

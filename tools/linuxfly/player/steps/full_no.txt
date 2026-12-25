@@ -1,0 +1,12 @@
+# the same, "keep it?" NO: the old screen comes back
+row options 2
+key Return
+screen options 3
+row page 1
+key Right
+w 0.6
+mark ACCEPT, do not keep the new screen
+key Return
+prompt no
+w 4
+back main 1

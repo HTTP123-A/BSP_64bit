@@ -34,7 +34,9 @@ void setRace(Call& call) {
     else setSideAndNation(unit, unit->side, call.integer(1));
 }
 void changeSide(Unit* unit, int32_t side) {
+    constexpr int32_t kSides = 3;                                            // allied, japanese, neutral: tables of the AI and the guns are indexed by it
     if (unit == nullptr) return;
+    if (side < 0 || side >= kSides) return x32::glog("script: a unit is given the side %d, there are 0, 1 and 2: it keeps its own", side);
     if (unit->is(Kind::Networked)) send(unit, SideMessage(side), kToAll);
     else setSideAndNation(unit, side, unit->nation);
 }
@@ -56,7 +58,7 @@ void getCrewLevel(Call& call) {
     if (const Unit* const unit = call.object(0)) call.push(crewOfSkill(skill(unit)));
 }
 void setSkillLevel(Call& call) {
-    if (Unit* const unit = call.object(0)) setSkill(unit, call.integer(1));
+    if (Unit* const unit = call.object(0)) setSkill(unit, std::clamp(call.integer(1), 0, game::limits::kSkillLevels - 1));
 }
 void getSkillLevel(Call& call) {
     if (const Unit* const unit = call.object(0)) call.push(skill(unit));

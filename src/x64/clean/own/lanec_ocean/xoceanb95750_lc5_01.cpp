@@ -345,10 +345,9 @@ atBCD384:
     if (eax <= 0xFu) goto atBCD384;
     if (s32(esi) <= 0) goto atBCD3BD;
     if (edi == 0) goto atBCD3AD;
-    eax = part<u16>(word40, 0);
-    ecx = ebp;
-    ecx -= eax;
-    if (ecx == 1) goto atBCD3BD;
+    // memreview: zlib 1.2.1 let a set of one code pass whatever its length, and a length over the root bits then asks for a table far behind the block
+    // (CVE-2005-2096). As zlib since 1.2.3: only one code of one bit may stand alone
+    if (word78 == 1) goto atBCD3BD;
 atBCD3AD:
     esi = word90;
     ebx = word8C;
@@ -544,6 +543,7 @@ atBCD626:
     word68 += eax;
     word58 = eax;
     eax = 1;
+    if (word54 == 2u && (memory<u32>(arg2) - (arg2 + 0x4C4u)) / 4 + word68 > 1440u) goto atBCD708;   // memreview: the table of the distances stands behind the other one in a block of 1440 places, 4C4h behind the word that says where (BC9890); the exe asked for the first one only
     if (word54 != eax) goto atBCD64E;
     if (word68 >= 0x506u) goto atBCD708;
 atBCD64E:

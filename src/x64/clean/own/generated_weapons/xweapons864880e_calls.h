@@ -9,7 +9,7 @@ constexpr u32 kTable_DamageableClass = game::exe::var::rdata::rdata_D0E13C;   //
 constexpr u32 kTable_LogicalTextureBase = game::exe::vtable::EffectsCounted;   // table of functions
 namespace exe {
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline s32 NativeString_Duplicate(Word self) { return callVia<s32>(k3_00438E40, game::exe::fn::other::BSP_NativeString_Duplicate, self); }
+inline s32 NativeString_Duplicate(Word self) { return callVia<s32>(k3_00438E40, game::exe::fn::text::duplicateOnHeap, self); }
 inline Object_3* std_Tree_Buynode() { return callVia<Object_3*>(k3_00877FA0, game::exe::fn::other::std_Tree_Buynode, 0); }
 }
 }

@@ -11,8 +11,6 @@ struct PostEffect20h;
 struct RenderChild;
 struct Material;
 struct RenderTextureSurfaceOwner;
-struct SystemFogOwner;
-struct Object_9;
 struct FogOwner;
 
 struct Object_2 {
@@ -47,26 +45,6 @@ struct RenderTextureSurfaceOwner {
     u8 unknown_0[0x4];
 };
 static_assert(sizeof(RenderTextureSurfaceOwner) == 0x4);
-struct SystemFogOwner {
-    u8 unknown_0[0x8];
-    s32 field_8;
-    s32 field_C;
-    s32 field_10;
-    s32 field_14;
-    u8 unknown_18[0x50];
-    float field_68;
-    float field_6C;
-    float field_70;
-    float field_74;
-};
-static_assert(sizeof(SystemFogOwner) == 0x78);
-struct Object_9 {
-    s32 field_0;
-    s32 field_4;
-    s32 field_8;
-    s32 field_C;
-};
-static_assert(sizeof(Object_9) == 0x10);
 struct FogOwner {
     u8 unknown_0[0x68];
     float field_68;

@@ -20,14 +20,6 @@ float exactLength(const Point& way) {
     return square > 1e-10 ? crtSqrt(square) : 0.0f;
 }
 namespace {
-// what the search of a free bearing gets (BSP_ShipAiAvoidZoneSearcher_FreeBearing)
-struct BearingQuery {
-    Point from, direction;
-    float roomLeft, roomRight, reach;
-    float bearing;                                                           // the answer
-    s32 layer;
-};
-static_assert(sizeof(BearingQuery) == 0x24);
 struct ShipWidths { u8 unknown000[0x102C]; float shoreAlarm; };              // ? how strongly the shore pushes it
 AT(ShipWidths, shoreAlarm, 0x102C);
 
@@ -169,7 +161,6 @@ extern "C" const x32::Fn k3a_009DE5B0 = GAME_MEMBER(finishHeading);
 x32::Rep rows[] = {
     {0x9DE5B0, "ai_ships", "finishHeading", k3a_009DE5B0},
 };
-extern "C" void k3_009DE5B0(x32::Cpu& c) { k3a_009DE5B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::ai

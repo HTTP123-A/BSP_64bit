@@ -12,11 +12,7 @@ struct Model;
 struct Object_5;
 struct Material;
 struct MeshObject;
-struct SkinModel;
-struct Object_9;
-struct Object_10;
 struct Camera;
-struct Sphere;
 struct QuadTreeNode;
 struct Object_14;
 struct PlaneSet;
@@ -104,21 +100,6 @@ struct MeshObject {
     u8 unknown_0[0x4];
 };
 static_assert(sizeof(MeshObject) == 0x4);
-struct SkinModel {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(SkinModel) == 0x4);
-struct Object_9 {
-    u8 unknown_0[0xC];
-    Ref<Camera> camera_C;
-};
-static_assert(sizeof(Object_9) == 0x10);
-struct Object_10 {
-    u8 unknown_0[0x8];
-    float field_8;
-    float field_C;
-};
-static_assert(sizeof(Object_10) == 0x10);
 struct Camera {
     u8 unknown_0[0x4C];
     float screenScale;
@@ -126,10 +107,6 @@ struct Camera {
     u32 shows;
 };
 static_assert(sizeof(Camera) == 0x1A0);
-struct Sphere {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Sphere) == 0x4);
 struct QuadTreeNode {
     u8 unknown_0[0x48];
     u32 tag;

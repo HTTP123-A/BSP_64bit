@@ -1,6 +1,7 @@
 // live_effects.cpp - the list of all effects in the world, how an effect is made, and how its parts are found and stopped.
 #include "../shared/owners.h"
 #include "effect_parts.h"
+#include "own/shared/mission_end.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace effects {
@@ -199,6 +200,10 @@ void insertEffect(LiveEffects* all, Effect* effect) {
     if (!effect) return;
     Counted<Effect> one;
     setRef(one, effect);
+#if defined(BSP_LISTS_MOVE)                                                 // sanitizer build only (rows.mk): the list moves with every new effect, so whoever
+    all->effects.capacity = all->effects.count;                             // walks it by address reads a freed block at once, not once in a hundred battles
+    all->effects.reserve(all->effects.count + 1);
+#endif
     if (all->effects.count == all->effects.capacity) all->effects.reserve(2 * all->effects.capacity);
     all->effects.append(one);
     // then the game lets go of its own hold and takes it again (867500): the effect is deleted here if the list is its only user
@@ -209,7 +214,12 @@ void endEffects(LiveEffects* all, const Effect* which) {                  // nul
     for (Counted<Effect>& effect : all->effects)
         if (effect && (!which || effect.get() == which)) effect->end();
 }
-void clearEffects(LiveEffects* all) { all->clear(); }
+// 8674A0, at the end of a mission. memreview: an effect that somebody still holds (our fires, fire teams and splashes hold theirs into the next mission) lives on
+// without the list; its parts must not: the scene goes next and takes their models, and the job threads would step them in the next mission
+void clearEffects(LiveEffects* all) {
+    for (Counted<Effect>& effect : all->effects) if (effect && effect->users > 1) effect->end();
+    all->clear();
+}
 void destroyEffects(LiveEffects* all) {
     all->table = exe::vtable::AllEffects;
     all->clear();                                                         // 867C00: then the members' own ends, in the game's order
@@ -255,6 +265,22 @@ void removeJob(LiveEffects* all, const Part* part) {                      // the
         return;
     }
 }
+
+// The old world is gone: no effect of it may have work left, the job threads read those parts in the first frame of the next mission. One that has was kept
+// by a counted user of ours that is not in the register of mission_end.h (25.12: fire_fx, then the fire hoses of deck_crew). Said by name, crash or not.
+void whoOutlivedTheMission() {
+    auto* const all = owners::liveEffectsPlace<Ref<LiveEffects>>().get();
+    if (!all) return;
+    const Guard guard(jobLock());
+    const u32 count = static_cast<u32>(all->jobs.count);
+    for (u32 i = 0; i < count && i < 12; ++i) {
+        const Effect* const effect = jobAt(all, i)->effect.get();
+        const EffectKind* const kind = effect ? effect->kind.get() : nullptr;
+        x32::glog("BSPCHECK effects outlive the mission: %u of %u, %s (Effects[%d]), %d users", i + 1, count, kind && kind->name.characters ? kind->name.text() : "?", kind ? kind->number : -1,
+                  effect ? static_cast<int>(effect->users) : 0);
+    }
+}
+const mission_end::Registered kMissionEnd("live_effects", nullptr, &whoOutlivedTheMission);
 
 // ---- the objects that hold the two locks, and the one that updates parts in other threads
 template <u32 TABLE> GameLock* constructLock(GameLock* object) {

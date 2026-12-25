@@ -1,0 +1,29 @@
+# mslvis_input.txt - the player's hand in the MSLVIS flight (G64_INPUT, input_script_linux.cpp) next to G64_TEST mission=BSM03: twelve clicks at different moments of
+# the half second. Each makes smartweapons.lua start one more loop (luaSmartAddLoop), and the flight's tick hangs there: every ~0.07 s instead of 0.5 s.
+state 13 300
+unit 60
+clock 4 200
+click left 60
+w 0.57
+click left 60
+w 0.57
+click left 60
+w 0.57
+click left 60
+w 0.57
+click left 60
+w 0.57
+click left 60
+w 0.57
+click left 60
+w 0.57
+click left 60
+w 0.57
+click left 60
+w 0.57
+click left 60
+w 0.57
+click left 60
+w 0.57
+click left 60
+w 3000

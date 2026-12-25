@@ -4,6 +4,8 @@
 // Fixed-width fields only, no pointers (same rule as ship_wake_packet.h). The renderer sets kHostCapNightLight ([v] night_lights > 0);
 // without it nothing is sent. A record with count 0 clears the lights (sent once when the last one goes out).
 #pragma once
+#include <algorithm>
+#include <cmath>
 #include <cstdint>
 
 namespace nl {
@@ -25,5 +27,22 @@ struct Light {                                   // 64 bytes, world metres, y up
     float spare[2];
 };
 #pragma pack(pop)
+// How far the eye has closed because of the star shells: the pass adds their light to a finished picture of 0..1, eight shells over one fight made it a grey sheet with
+// white hulls (flights of 24.12, IJN37). An eye opened to N times the light sees it N^(1/3) times as bright (Stevens), so every flare counts x N^(-2/3); one factor
+// for the whole picture: a ship keeps its contrast to the sea. N = the shells over the place where they stand closest. One shell, or shells far apart: 1
+inline float flareExposure(const Light* lights, uint32_t count) {
+    float most = 1.0f;
+    for (uint32_t i = 0; i < count; ++i) {
+        if (lights[i].kind) continue;
+        float here = 0.0f;
+        for (uint32_t j = 0; j < count; ++j) {
+            if (lights[j].kind) continue;
+            const float dx = lights[i].x - lights[j].x, dz = lights[i].z - lights[j].z, reach = std::max(lights[j].radius, 1.0f);
+            here += std::clamp(lights[j].intensity, 0.0f, 2.0f) / (1.0f + (dx * dx + dz * dz) / (reach * reach));
+        }
+        most = std::max(most, here);
+    }
+    return std::pow(most, -2.0f / 3.0f);
+}
 static_assert(sizeof(Head) == 16 && sizeof(Light) == 64, "night light packet layout");
 }  // namespace nl

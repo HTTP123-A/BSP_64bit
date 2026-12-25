@@ -138,7 +138,7 @@ ijn05.obj_event7_name	Destroy the Allied patrol boats!	allied->Allied
 ijn10.obj_missionfailed	Mission failed - You have no more strike-capable midget submarines!	hyphen
 ijn13.obj_h1	Destroy the radio station and its defenses!	stray capital
 ijn13.obj_p2	Prevent the landing at all costs - sink the transport ships!	at all cost->costs
-ijn14.obj_h1	Send a recon plane to spot enemy submarines before the attack!	missing article
+ijn14.obj_h1	Catapult a recon plane before any enemy submarine is spotted!	a catapult launch counts, and only while no submarine has been detected, l.907-914 (the old text said the plane must spot the submarines)
 mp04.obj_siege_jap_p1_text	Help the kamikaze planes cause devastation among the anchored US fleet!	grammar Aid ... to cause
 mp08.obj_siege_jap_p1_text	Assist the battleships in overcoming the US fleet!	grammar assist ... to
 mp08.obj_siege_us_p1_text	Assist the battleships in overcoming the Japanese fleet!	grammar assist ... to
@@ -147,88 +147,87 @@ usn02.obj_h1	Eliminate the escaping southern convoy!	word order
 usn03.obj_p5_success	Targeting successful!	typo successfull
 usn03.obj_p6	Order an attack on the cruiser!	awkward; ! like siblings
 usn08.obj_p2	At least one of your carriers has to survive!	agreement have->has
-usn09.obj_h1	All fortresses have been bombed into the ground!	stray capital
+usn09.obj_h1	Destroy all 3 forts before Musashi sinks!	Mission objective clarity and Lua conditions
 usn10.obj_s1_compl	Loss of US ships has been prevented!	agreement have->has
 mp09.obj_comp_s1_comp	You have eliminated the cargoes and their escort!	cargos->cargoes
 mp09.obj_comp_s1_fail	You have failed to eliminate the cargoes and their escort!	cargos->cargoes
-mp09.obj_comp_s1_text	Eliminate the cargoes and their escort!	cargos->cargoes
 mp12.obj_escort_s2_fail	You have failed to destroy all the enemy repair ships before they reached the harbour!	stray word to the destroy
 L.4fa5d65a78df3a6c	Kongo must survive!	missing ! like siblings
 L.f280ce363a4d19dc	Eliminate every Allied wave!	missing ! like twin row
 L.f4cbda82a8aa0d07	Eliminate every Allied wave!	allied->Allied
 L.ba8b3a7f117b3679	RV with the reconnaissance plane!	typo reconaissance
-L.2aeb776df1cc7cf6	Locate the Allied carrier group near the island to the north before they escape!	allied->Allied
+L.2aeb776df1cc7cf6	Find the carriers near the north island within 56 minutes!	limit of the countdown: 3360 s = 56 min (319); same as the briefing line
 L.018aaea0e9541cf7	Protect the hangars!	missing ! like twin row
 L.4cc0db1a044aef2f	Protect the destroyers!	stray capital; missing !
 L.5405f59b386229cb	Protect the Jetty hangars!	missing ! like twin row
 L.69345eeeb806570f	Eliminate the landing fleet!	. -> ! like twin row
-L.f4ee373f8933bf23	Identify and report the two important cargo ships!	typo Indentify
+L.f4ee373f8933bf23	Identify and report the two crucial cargo ships!	same words as the briefing line (616-619)
 L.7252f7f650db0373	Destroy the convoy's warship escort!	awkward noun stack
 L.32c27e182dfaed8d	Destroy the other DDs!	missing !
 L.0a1bea026643e4ff	Wipe out all of Force Z!	. -> ! like siblings
-L.130ae84528bd59f3	Destroy the enemy aircraft carrier!	stray capitals
-L.f5efe7e9aea5d725	Destroy the radar station and its vessels!	stray capitals
+L.130ae84528bd59f3	Sink the enemy aircraft carrier before it escapes!	fails when she gets within 1600 m of her escape point (866)
+L.f5efe7e9aea5d725	Destroy the radar station and both its destroyers!	targets = the station and 2 destroyers (554-556, 786)
 L.e92c420533a72f26	Retrieve secret plans from the hidden radar station by capturing it!	stray capitals
 L.fbe6ec9a905d17e6	Escape and rendezvous with the Tirpitz!	stray capital
-L.2f1bb3f71fe4a5d9	Assist in the invasion of the American base!	american->American
-L.10ac0ecd62f9a5b4	Repel the American bomber ambush!	stray capitals
-L.2d8b84c81cf2e926	Reach the evac point to escape the area!	. -> ! like twin row
+L.2f1bb3f71fe4a5d9	Take the American base; save at least 1 of 6 transports!	done when the HQ is Japanese, fails when all 6 transports are lost, l.274-279, 1457-1475
+L.10ac0ecd62f9a5b4	Shoot down all bombers; lose none of your 4 marked ships!	all bombers dead; losing any one of Kaga, Kumano, Taiho, Oi = failure, l.346-349, 2103-2114
+L.2d8b84c81cf2e926	Get Nagato to the evac point!	only Nagato counts, within 500 of the point, l.594-603; briefing and hud now agree
 L.8ba023a3124881f6	Destroy all Allied forces!	allied->Allied
-L.a86ff771e303d8ca	Escape and rendezvous with the Siegfried!	stray capital
+L.a86ff771e303d8ca	Escape with I-52 and rendezvous with the Siegfried!	I-52 herself must reach the point
 L.c9c531dd9e1fd7e9	Don't lose more than 7 ships in the first phase!	typo loose->lose
 L.efe3e04e7013504d	Don't lose more than 4 carriers!	typo loose->lose; Don't
 L.4bd0b925d7aab8b5	Do not lose more than 2 of your capital ships!	typo loose->lose
-L.514829389fdbed56	Don't lose your battleships!	typo loose->lose; Don't
-L.21bf183a7702813b	Destroy the harbor attackers!	stray capital
+L.514829389fdbed56	Keep both of your battleships afloat!	two battleships, the loss of one fails the mission (486)
+L.21bf183a7702813b	Destroy boats and planes; lose no cruiser or carrier!	same as the briefing line, short (401-421, 607, 613, 915)
 L.035b74d6297e947d	Do not lose a single PT boat!	typo loose->lose
-L.b16089055f678e91	Protect Task Forces 58 and 54 from incoming enemy planes!	Task Force->Task Forces (two)
+L.b16089055f678e91	Down all attackers; keep 1 carrier and 1 ship of TF 54 alive!	all of OkhaGang dead (1139); fails when no carrier or no ship of TF 54 is left (1123)
 L.f9b95275bda70398	Destroy the Japanese submarine!	japanese->Japanese
-L.5417bbc1e2c2f925	Find and stop the IJN Carrier Strike Force!	stray capital
-L.ffcf290613499f5a	Destroy the IJN 2nd Assault Unit!	double !!
+L.5417bbc1e2c2f925	Cut Shokaku or Zuikaku below 40% hull before they escape!	test = one of the two below 40% hull; fails when they escape (1469, 1508)
+L.ffcf290613499f5a	Sink all 6 ships of the IJN 2nd Assault Unit!	number: 6 ships (870-875, 947); vi, ja, zh, th had two "!"
 L.482c17ad6d4e7927	The USS Trout must survive the battle!	double !!
 L.4ac870d2e414dd58	Reach the evac zone!	missing ! like siblings
-L.86ff240db783a0dc	Sink the remaining cargo ships!	Sinking->Sink (imperative)
-L.423aa401944aa219	Sink the IJN cruiser Tama!	stray capital
+L.86ff240db783a0dc	Sink the other 6 cargo ships without losing USS Nautilus!	6 ships; fails when the submarine is lost (857-862, 939, 948)
+L.423aa401944aa219	Sink the cruiser Tama before the last cargo ship!	broken English (958)
 L.e25199ea0f1baf97	Take out those damn PT boats!	PT Boats->PT boats
 L.9fc2b4a4e55eca1a	Destroy the highlighted installations!	highlight->highlighted
-L.ed7e8f7b93a2e513	Sink at least 5 of the Yamato's escorts!	double !!
-L.fadfd4c6c216414f	Destroy the Nagara before the IJN 8th Cruiser Force arrives!	double !!
+L.ed7e8f7b93a2e513	Sink at least 5 of the Yamato's 9 escorts!	same words as the briefing; "!!" removed
+L.fadfd4c6c216414f	Destroy the Nagara before the 8th Cruiser Force arrives!	same words as the briefing; "!!" removed
 L.b36f7a663973c8ff	Protect your carriers!	stray capital
 L.f4c727f3d250ca96	Destroy the port's storage facility!	stray capitals
 L.31a893f9f8bfb2a0	Destroy the train before IJN reinforcements arrive!	stray capital
 L.701f7d677115197c	Stop the kamikaze assault.	stray capitals
-L.640f945a1857e659	Sink the enemy vanguard units attacking your carriers!	typo vangaurd
-L.d09871a32fe0a976	Sink the spotted capital ships!	stray capitals
-L.477ccd5b056b24e2	Keep at least 6 of our capital ships operational!	missing ! like siblings
-L.867b0c6f8252a677	Sink the Japanese battleship fleet!	stray capitals
+L.640f945a1857e659	Sink the vanguard without losing USS Maine or a carrier!	fails when the Maine or one of the 3 carriers is lost (824)
+L.d09871a32fe0a976	Sink all 5 spotted capital ships!	5 ships (559-564, 706)
+L.477ccd5b056b24e2	Keep at least 7 of our capital ships afloat!	fails already with 6 left (801)
+L.867b0c6f8252a677	Sink the 5 battleships before the last carrier!	5 ships; the mission ends with the last carrier (909, 2077-2082)
 L.93a9532983e6002e	Repel the Japanese air raid!	stray capitals
-L.3196013f67a24a9c	At least 4 capital ships must survive!	typo surive; capitals
+L.3196013f67a24a9c	Keep at least 4 of your 10 battleships and carriers!	capital ships = 4 battleships + 6 carriers, fails below 4 (985)
 L.e62e8de9408d7933	Destroy the spotted Japanese task force!	stray capitals
-L.0629b0b913216a5c	Destroy the Japanese fleet!	stray capital
+L.0629b0b913216a5c	Sink the main Japanese fleet and its reinforcements!	JapWaveTwo and its reinforcements must all be sunk (1129-1135, 1472-1502)
 L.d5b59bb4ff7a4967	3 of our cruisers must survive!	typo surive; capital
 L.59b062c849c933e7	Destroy the airfield!	typo Destory; capital
 L.6927d4c26f4adc28	Sink all of the Japanese submarines!	stray capital
 L.81762a3d7bc7b574	Reach the other side of the sea	Reach to->Reach
-L.1f15616c3a3ad760	Strike the San Jose beachhead	stray capital
+L.1f15616c3a3ad760	Knock out the headquarters at San Jose!	the objective ends when the headquarters CB4 is knocked out (271, 586), not by shelling the beach; also the HP label 427
 L.6d888e73d1ba65b8	Don't lose a single transport!	typo loose->lose
 L.7fb3db4b06401f34	Don't lose the Baltimore!	typo loose->lose
 L.47429bc68b4cd1a0	Don't lose I-400!	typo loose->lose
 L.3578327dcb994b38	Don't lose the Yamato!	typo loose->lose
-L.dd3a9a3db75cc588	Destroy the enemy reinforcements!	typo they->the
+L.dd3a9a3db75cc588	Sink Iowa and both carriers; keep at least 1 transport afloat!	only Iowa, Inde1, Inde2 count, l.789; fails when the remaining transports are all lost, l.801; "lose not all" reads as "lose none"
 L.3c215b374b1fb462	Don't lose more than 10 ships!	typo loose->lose
 L.b8cc897dd8f6772c	Protect Yamamoto aboard the Hakuryu!	typo Yammamoto
 L.572a213af961380d	Reach the nav point!	missing word point
-L.c4aefeb4aaaa45ff	Wait 10 minutes or reach the escape point!	missing word point
-L.0ce05b6c262c67b6	Keep at least 2 land installations running!	typo isntallations
+L.c4aefeb4aaaa45ff	Hold out for 9 minutes or reach the escape point!	the countdown is 540 s = 9 minutes, not 10, l.792
+L.0ce05b6c262c67b6	Keep at least 2 of your 3 installations running!	fails when <= 1 of 3 is left, l.542
 L.945f98f6e40ecd47	Don't lose a single installation!	typo loose->lose
-L.a231626f43f707b3	Take out the B-17s!	B17->B-17
-L.c9a48eeb12690105	Don't lose more than 1 capital ship!	typo loose->lose
+L.a231626f43f707b3	Shoot down all B-17s!	slang
+L.c9a48eeb12690105	Lose at most 1 of Yamato, Musashi, Shimotsuke, Iwaki!	names the four that count, l.620
 L.cce4cd49eb053624	Don't lose more than 3 battleships total!	typo loose->lose
 L.018e2374f1c741e3	Do not lose Ise and Yamashiro!	typo loose->lose
-L.e43fc422802efdb9	Sink all enemy patrol boats!	stray capitals
-L.6d5dec8f97aeb649	Don't lose more than two fleet carriers!	typo loose->lose
+L.e43fc422802efdb9	Sink all 25 enemy PT boats!	RaidGroup = 25 boats, all must be sunk (539, 1092-1117)
+L.6d5dec8f97aeb649	Keep at least 3 of your 4 fleet carriers afloat!	WRONG NUMBER: the mission already fails at the second lost carrier (<= 2 of 4 left, 687)
 L.fa133f675e1fca55	Don't lose a single ship!	typo loose->lose
-L.d72764d2f3ec5221	Sink the enemy cargo ships!	stray capitals
+L.d72764d2f3ec5221	Sink all 6 fleeing cargo ships!	6 cargo ships, all must be sunk (295-301, 507)
 L.12cf59811c17fa2b	Don't lose more than 3 transports!	typo loose->lose
 L.221e8382ee0b042d	Sink the first ABDACOM wave!	missing article
 L.12444bef949a282d	Find and sink the USS Enterprise and its escorting carriers!	it's->its
@@ -249,20 +248,20 @@ L.33db95617b0e9fc2	Win the race!	stray capital
 L.3fec9410a9ec809b	Shoot down the parachutes!	Shot->Shoot; capital
 L.68bb48799ee7c307	Shoot down the targets!	typos Shot dowh
 L.a6dd77ddbfe6a207	Repel the air strike without losing a single plane.	typos Repell/ar/loosing/plain
-L.f4e95329c39384b6	One of your dreadnoughts must survive	typo dreadnaughts
+L.f4e95329c39384b6	At least one of your dreadnoughts must survive	same wording as in the briefing (575); also the HP label 649
 L.c5ac46336d0bf23c	Avoid losing one of the dreadnoughts	typo dreadnaughts
 L.2d80fc7017b63ffd	Sink the Vanguard Force's battleships	Vanguard Force as elsewhere
 L.1de11c60cfb13197	Defend the fleet against the kamikaze attack	stray capital
 L.cfd447c2aee77f9e	The HQ's integrity must not fall below 75%	stray capital; under->below
 L.3fdeb1c3c899ddf2	Don't lose more than one carrier!	typo loose->lose
-L.f679a8840957be7c	Destroy enemy land-based aircraft!	hyphen land-based
+L.f679a8840957be7c	Shoot down the land-based bombers, then the flying boats!	first the land bombers (806-812), then the flying boats (818-822)
 L.5ceae82e1ec7c9bc	Sink Shokaku with the USS Cavalla!	Kill->Sink (ship)
 L.169894a2eea50d5b	Sink the entire escaping convoy!	grammar all the convoy
 L.e60c9711b638e76e	Ensure the survival of both your carriers!	Assure->Ensure
 L.d8dd0ad0768078cc	Do not lose a single squadron!	typo loose->lose
 L.88e13542f3ab2448	Enterprise and Hornet must not be hit!	match USS Cabot phrasing
 L.e711e97090b62447	Destroy the enemy Nells!	nells->Nells
-L.d7a0dc8e5fb46763	Defend the USS Nevada!	U.S.S.->USS as elsewhere
+L.d7a0dc8e5fb46763	Keep USS Nevada afloat until she runs aground!	same as the briefing line (759, 779)
 ingame.shipnames_dashiell	USS Dashiell	typo: Dashiel -> Dashiell (the key)
 ingame.shipnames_missiouri	USS Missouri	typo: Missiouri
 ingame.shipnames_lousiana	USS Louisiana	typo: Lousiana
@@ -276,21 +275,21 @@ L.9f02277a3ca3fc5e	MISSION 27 - COMBINED OPERATION\n\nSecure a key island near H
 L.bb0d8de685e4eac6	After our victory at Kota Bharu, we are poised to take the Philippines, one of the biggest territories held by the United States. Because of our strike on Pearl Harbor, the Americans have no ability to counter our surface vessels with their own, allowing our heavy cruisers to do their work. Our carriers will be instrumental in countering American airstrikes, so we must keep them operational at all costs! Manila is dead in sight.	typo
 L.608587326b3f8929	Another resounding victory for our Navy. While the Army may deal with fierce resistance, our shore bombardment and airstrikes will be enough to ensure that Manila is taken with haste. We also found General MacArthur attempting to escape the battle via submarine, and quickly sent him to the bottom of the sea. There was a notable patrol boat protecting him, PT-109, that we destroyed as well. With their Pacific general dead, our Army will face uncoordinated American and Filipino defense. Now that the Philippines is under our control, we have gained an incredibly valuable base in the Pacific. Java is next.	typo
 L.7dc44334c38abb01	It has come to this. We are back in Hawaii to finish what was started here years ago. After our prelude was successful, we have amassed as much as we can afford to be the final assault wave. It is all or nothing, victory or utter defeat. Our carriers are stocked with ammunition for the coming ordeal, and our surface vessels, both old and new, are moving towards the mouth of Pearl at flank speed. Two additional battlecruisers of the new Adatara-class will be joining us, their modern rangefinders sure to help in taking out long range threats. They were designed to counter the new American battlecruisers, the Louisiana-class, and we are sure to see their presence today. With our assault coming from all sides, we can be sure that the Americans will be overwhelmed by our firepower. However, the airfields on Hawaii are still operational, and they will use every opportunity possible to burn us down. Any unit that has escaped us in the past will be here as well, and any units they have long placed in reserve. We must let nothing phase us as we progress into their home territories. Tora! Tora! Tora! The Emperor wills our victory over Hawaii once again!	typo (Adatara)
-L.c6fe99841ad822ea	The mission, while successful in luring the Americans away from the southern Pacific, could have gone better. Battlecruiser Yoshino took heavy damage, and will need to return home. Additionally, some of our ASW destroyers were sunk, and a few planes were lost from Kaga and Zuikaku's flight wings. We are currently in a position where these losses are not so great, but we must minimize them in the future.	apostrophe
+L.c6fe99841ad822ea	The mission, while successful in luring the Americans away from the southern Pacific, could have gone better. Battlecruiser Yoshino took heavy damage, and will need to return home. Additionally, some of our ASW destroyers were sunk, and a few planes were lost from Kaga and Shokaku's flight wings. We are currently in a position where these losses are not so great, but we must minimize them in the future.	the ship in the mission is Shokaku
 L.ccd4ec71040ad5e2	With the unfortunate loss of decoy Zuikaku and the two hundred and fifty six men on board, we have successfully sunk the Yorktown and its escorts. We may be able to count ourselves lucky, however. After Yamato left the area, recon planes launched by Takao spotted a mid-sized American fleet headed by a modern battleship steaming towards the aftermath of the battle. If they had arrived a few minutes earlier, there may have been trouble. With this resounding victory, we have neutralized any potential picket carrier threats for Operation MI.	grammar
-L.bf793b02c6e8493e	The defense was a failure. Kongo and Ishizuki were both sunk, as well as many of our old destroyers and light cruisers. Many of our other units sustained massive damage as well, but thanks to our airfields, they managed to escape just as the Americans sent their biggest ships into our harbors. The Fijis were a total loss, and we can only hope to stall out the Americans long enough to prepare our own counterattack. Our shipyards are working overtime, and we will be able to set sail anew in a matter of weeks.	agreement
+L.bf793b02c6e8493e	The defense was a failure. Kongo and Ishizuchi were both sunk, as well as many of our old destroyers and light cruisers. Many of our other units sustained massive damage as well, but thanks to our airfields, they managed to escape just as the Americans sent their biggest ships into our harbors. The Fijis were a total loss, and we can only hope to stall out the Americans long enough to prepare our own counterattack. Our shipyards are working overtime, and we will be able to set sail anew in a matter of weeks.	the ship is Ishizuchi
 L.8ac1f1b00b8d4c98	This was an arduous battle, perhaps even more than Midway. We have successfully captured all airfields and headquarters of Guadalcanal, and massively damaged the numbers of allied pilots, many of whom were stationed on Tulagi. We also sank two American fleet carriers, and damaged many of their surface ships, forcing them to retreat. Yamamoto has also been kept safe despite many attempts on his life. However, we have taken lots of damage to our main assault fleet. One of our Hakuryu-class carriers has been crippled by American torpedo attacks, and is limping home for repairs. Despite our consistent victories, we are witnessing the rise of American strength.	sunk -> sank
-L.0e452f04ff369f42	Despite many threats to our invasion, we have accomplished our goal nearly unharmed. The predictable waves of B-25s were easy to take down, and we even sank a convoy that was trying to reinforce Hawaii. Our transports were saved by quick air support from our carriers, halting an attempt on their lives by what looks like new American cruisers. We have noted them as Buffalo-class - a dangerous enemy to all forces thanks to its many guns, AA, and torpedoes. But their counterattack was what nearly took us all out. With quick thinking, Amagi and her escorts threw themselves at the sudden appearance of Alaska-class cruisers, sinking all with their superior firepower. That engagement gave our carriers time to launch strikes on the few American carriers that appeared with them, although neither of them were sunk and were able to flee after sustaining moderate damage from our bombs. Despite returning as Essex-class, it seems as though Enterprise and Hornet have been given a second chance at life - although only as a name. What struck as the biggest surprise was the appearance of the Tillman battleship. We knew of their existence, but did not know that the Americans had held onto them, let alone kept them in working condition. We had thought the Americans scrapped them for being too slow and too vulnerable to air attack, but it seems that they have upgraded their boilers and greatly boosted their AA. If it was not for our Kikkas and Funryus, we would have had no answer. Even the gargantuan Tillman could not take the intensity of the airstrike, and sank alongside its transports. However, this means that they are desperate. Despite the tremendous firepower of the Tillman, relying on such old units shows their weakness. We have finally outpaced their production, and we must pounce on this opportunity to finish the Americans once and for all.	sunk -> sank
+L.0e452f04ff369f42	Despite many threats to our invasion, we have accomplished our goal nearly unharmed. The predictable waves of B-25s were easy to take down, and we even sank a convoy that was trying to reinforce Hawaii. Our transports were saved by quick air support from our carriers, halting an attempt on their lives by what looks like new American cruisers. We have noted them as Buffalo-class - a dangerous enemy to all forces thanks to its many guns, AA, and torpedoes. But their counterattack was what nearly took us all out. With quick thinking, Amagi and her escorts threw themselves at the sudden appearance of Alaska-class cruisers, sinking all with their superior firepower. That engagement gave our carriers time to launch strikes on the few American carriers that appeared with them, and both of them went down under our bombs. Despite returning as Essex-class, it seems as though Enterprise and Hornet have been given a second chance at life - although only as a name. What struck as the biggest surprise was the appearance of the Tillman battleship. We knew of their existence, but did not know that the Americans had held onto them, let alone kept them in working condition. We had thought the Americans scrapped them for being too slow and too vulnerable to air attack, but it seems that they have upgraded their boilers and greatly boosted their AA. If it was not for our Kikkas and Funryus, we would have had no answer. Even the gargantuan Tillman could not take the intensity of the airstrike, and sank alongside its transports. However, this means that they are desperate. Despite the tremendous firepower of the Tillman, relying on such old units shows their weakness. We have finally outpaced their production, and we must pounce on this opportunity to finish the Americans once and for all.	both carriers must be sunk to win the mission
 L.66543a5446642097	Our forces are in the process of retreating from the Tarawa area. While Yamato and Musashi have made it safely into secured waters, Zuiryu has been incapacitated by submarine torpedoes, her elevators jammed and her flight deck ablaze. She will not be able to launch aircraft to defend herself for a while now, and with planes detected heading towards her, we can only hope her AA gunnery is enough. Zuiryu has sent out a distress signal to anyone nearby, but the only allied ships in the area are a convoy led by Kitakami and a few destroyers. Its goal is to reinforce bases close to Tarawa as a preventative action, but it is hopelessly vulnerable from air and underwater threats. We must mitigate any further damage, and get Zuiryu to safety.	agreement
 L.9bedbaa7b750cec8	It is time. This is the apex of Operation MI, our invasion of the Midway Atoll. Our force will be massive, and anything short of total victory will be treated as failure. Yamato and Musashi are here to lead the invasion fleet, and to the north, our brand new Hakuryu-class aircraft carriers will provide air cover. MI is a trial-by-fire for them, and we expect total domination over the inferior American carriers. Once Midway is ours, we can use the islands as a checkpoint for our distant operations. The Americans will defend Midway with everything they have, so we must decimate everything they throw at us. We will defeat Admiral Nimitz here and now.	missing period
 L.18704b6e954ddb4b	The Andaman Islands are our next step towards finally eliminating the British. Their final meaningful outpost is at Ceylon, and with the Andamans captured, we will be able to make an easy step into their waters. Our landings will be the best protected yet: battleship Yamato is here and ready to destroy anything in her path.	punctuation
 L.171be7da7dd466f7	Vengeance at Luzon	typo/grammar fix
 L.15877a0fb23291a0	After the Battle of the Philippine Sea, the Imperial Japanese Navy now relies on its battleships and cruisers to threaten any American landings in the Philippines. When the US 3rd Fleet began air raids across Leyte Gulf on October 12 and now with the U.S. 7th Fleet beginning land operations in the gulf shortly after, the Imperial Japanese Navy sends three naval task forces to stop the landing operations. On October 24, Vice Admiral Takeo Kurita leads his IJN Center Force through the Sibuyan Sea in order to reach the American landings at Leyte. Just a day before, the task force was spotted by submarines USS Darter and USS Dace, revealing their location to the U.S. 3rd Fleet. Despite their great strength, the 3rd Fleet was not well-placed to deal with this incoming threat. In a means to halt Kurita's Center Force,  U.S. Admiral William F. Halsey detached two of his carrier groups to deal with the incoming threat. With several air groups coming towards Kurita and his Center Force, it was now certain that advancing the force was going to be tough.	typo/grammar fix
-L.71699b68a1b4dfc4	With the sinking of the battleship Musashi, the loss of 2 heavy cruisers, and along several other ships damaged in the attack, the airstrike was a heavy blow to Kurita's Center Force. As a victory for the 3rd Fleet, Admiral Halsey believes it was safe to conclude the threat and begins to focus on Vice Admiral Jisaburo Ozawa's Northern Force which unknowingly, was acting as a decoy to distract the 3rd Fleet. Despite the losses in Sibuyan Sea, Kurita takes this opportunity to rendezvous his vessels and proceed through the San Bernardino Strait during the night on the 24th. On the following morning, Kurita's Center Force makes an unexpected and dramatic appearance off the coast of Samar...	typo/grammar fix
+L.71699b68a1b4dfc4	With the sinking of the battleship Musashi, the loss of 2 heavy cruisers, and along several other ships damaged in the attack, the airstrike was a heavy blow to Kurita's Center Force. As a victory for the 3rd Fleet, Admiral Halsey believes it was safe to conclude the threat and begins to focus on Vice Admiral Jisaburo Ozawa's Northern Force not knowing that it was a decoy to draw the 3rd Fleet away. Despite the losses in Sibuyan Sea, Kurita takes this opportunity to rendezvous his vessels and proceed through the San Bernardino Strait during the night on the 24th. On the following morning, Kurita's Center Force makes an unexpected and dramatic appearance off the coast of Samar...	Ozawa knew, Halsey did not
 L.05fca20dcd4cc376	Nishimura's Southern Force fought bravely, but they were heavily outnumbered and outgunned in this battle. Using the 'Crossing the T' strategy against this force proved efficient in this fight and Nishimura did not stand a chance against our ships. Without Rear Admiral Jesse Oldendorf's ragtag fleet, the IJN Southern Force could have swiftly made it through the Surigao Strait. Not only that, but it was a chance for our Pearl Harbor battleships to receive revenge for what they endured against this foe. Overall, this was a great tactical victory in the Battle of Leyte Gulf. 	typo/grammar fix
-L.6720e064e4434fd3	With the span of 4 days of constant bombings, 20 Japanese warships have been sunk or damaged in the heart of Kure. Here lies the death of the once mighty Imperial Japanese Navy. With their navy dismantled, we are at the blink of ending the war in the Pacific. Through our men's sweat, blood, and tears, we have stood against such a powerful foe for 4 years. We were once on the defensive, but we pushed back and took the enemy to their own homes. War is finally coming to an end. 	typo/grammar fix
+L.6720e064e4434fd3	With the span of 4 days of constant bombings, 20 Japanese warships have been sunk or damaged in the heart of Kure. Here lies the death of the once mighty Imperial Japanese Navy. With their navy dismantled, we are on the brink of ending the war in the Pacific. Through our men's sweat, blood, and tears, we have stood against such a powerful foe for 4 years. We were once on the defensive, but we pushed back and took the enemy to their own homes. War is finally coming to an end. 	brink
 L.8890b5837e598afe	Bonus Finale - STEALTH MISSION\n\nThe Dutch minelayer Abraham Crijnssen is stuck in East Java as Japan invades! Help her escape undetected!	typo/grammar fix
-L.9eb0a057a2536342	The Americans were always famous for their rather impressive intelligence and decoding abilities, and here it is of no exception. The Americans learned of a Japanese carrier force that would be transiting the Coral Sea in preparations of their Invasion of Guadalcanal. Eager to get revenge for their previous defeats and to inflict as much damage as possible on the Japanese, the Americans sent a carrier force to the Coral Sea in order to destroy the Japanese force. Unbeknownst to the Americans, their force had been spotted earlier in the day by a Japanese recon plane, and the Japanese sent the largest submarine the world had yet seen to intercept and sink the American carriers.	typo/grammar fix
+L.9eb0a057a2536342	The Americans were always famous for their rather impressive intelligence and decoding abilities, and here it is of no exception. The Americans learned of a Japanese carrier force that would be transiting the Coral Sea in preparations of their Invasion of Guadalcanal. Eager to get revenge for their previous defeats and to inflict as much damage as possible on the Japanese, the Americans sent a carrier force to the Coral Sea in order to destroy the Japanese force. Unbeknownst to the Americans, their force had been spotted earlier in the day by a Japanese recon plane, and the Japanese sent two submarines to intercept and sink the American carriers.	the two submarines are I-111 and I-58
 L.754527e14b7537aa	Following the destruction of Force Z, the United Kingdom permanently retreated all their remaining forces from their Southeast Asian ports, and recuperated all their available forces in the area to Ceylon (today's Sri Lanka). The British Raj (today's India), aptly named the ''Jewel in the Crown'', was perhaps the most important British colony, and the last thing the UK wanted was to lose that to the Japanese. However, despite the relative large distance of Ceylon compared to other Pacific islands relative to the Japanese mainland, the Japanese deemed it appropriate to launch an invasion of Ceylon, in order to destroy the last remnants of the British resistance in the greater region. Destruction of the British forces here would ensure the UK's absence during the rest of the Pacific war, and would surely make things easier for Japan later down the line.	typo/grammar fix
 L.0497ae89bea285d1	Having had their entire Ceylon fleet wiped out, the British could no longer offer meaningful naval resistance to the Imperial Japanese Navy. As a result, the British surrendered Ceylon to the Japanese, ensuring Japan's dominance of the northern Indian Ocean.	typo/grammar fix
 L.c91891e533f9fc77	PRCP - Defense of Guadalcanal	typo/grammar fix
@@ -302,7 +301,7 @@ L.b1643d0723b17f9b	The Allies tried one last offensive on Wake Island. Just like
 L.ca05675130fd65c0	Even after the loss of almost all their remaining fleet carriers, the US still did not show any signs of surrendering. There was now only a single American base left in the Pacific, where it all started, the island of Hawaii. Being the single largest American naval base in the Pacific, very heavy resistance is expected, so the Japanese have prepared the largest invasion fleet the world had ever seen before in order to break the last remnants of the American resistance, and take over the last American holding in the Pacific. The Americans have sent a huge force, and unlike their previous encounter at the harbor, have fortified their island to extreme measures and are prepared to face the oncoming Japanese juggernaut.	typo/grammar fix
 L.708e1a67a00a99b8	BONUS 1 - SURFACE OPERATION\n\nTake part in an alternate universe's Battle of the Sibuyan Sea.	spelling/grammar
 L.072e518eccebc6b7	Once again, it was an unmitigated disaster. From the moment the first carrier and battleship were lost, it was clear to the Americans that they had no chance at winning. However, while they were retreating, they got counter-attacked by the Japanese forces, and had lost all their fleet carriers. The US can now no longer effectively challenge the Japanese at the open sea, and instead resorted to the last option they had; desperate protection of their only remaining stronghold. Remarkably however, they have not shown any signs of surrender so far.	spelling/grammar
-L.20938404fee23856	Since the Battle of Leyte Gulf, the United States Navy has taken control of the Philippine Islands. As the Allies crawl their way to mainland Japan, the Imperial Japanese Navy has made desperate attempts to retake the islands, or at least critically damage them. With their heavier warships in drydock, it seemed unlikely of a threatening attack on the Philippines. But just only a day after Christmas, a large Japanese bombardment force begins their approach on targeting Philippine bases.	spelling/grammar
+L.20938404fee23856	Since the Battle of Leyte Gulf, the United States Navy has taken control of the Philippine Islands. As the Allies crawl their way to mainland Japan, the Imperial Japanese Navy has made desperate attempts to retake the islands, or at least critically damage them. With their heavier warships in drydock, a serious attack on the Philippines seemed unlikely. But only a day after Christmas, a large Japanese bombardment force begins their approach on targeting Philippine bases.	grammar
 L.7ef2c656b8b13ff0	The Japanese Intrusion Force managed to begin their attacks on the San Jose Beachhead. Despite failing to stop the incoming force, the damage to the beachheads from the attack was minor. When comparing the casualties, the Japanese suffered more damage than the actual beachhead. It was a marginal victory for the Allies but it was not over yet. Even though the US is conquering the Philippines, the Imperial Japanese Navy are not even close to offering the white flag.	spelling/grammar
 L.4d7dffb813873030	In a coordinated assault, over 350 Japanese aircraft, taking off from six of their main fleet carriers targeted our battleships, destroyers, and airfields, sinking or damaging a significant number of vessels and killing over 2,400 American sailors, including over 1,100 on the U.S.S Arizona alone.\n\nHowever, one critical mistake by the Japanese was their decision not to attack the oil storage and fuel depots at Pearl. These depots are vital for our Navy's operations, as they hold the fuel necessary to support any large-scale fleet movements in the Pacific. By leaving these facilities intact, The Japanese have allowed us to recover more quickly than anticipated. Had the oil and fuel reserves been destroyed, we would have been severely handicapped in our ability to project naval power across the Pacific, potentially delaying our inevitable retaliation and providing Japan with more time to consolidate its territorial gains.	spelling/grammar
 L.ca8f7ddd97eb2e34	After the devastating attack on the American base of Pearl Harbor, Japan continues to expand their empire far across the Pacific. During December of 1941, Japan launched its invasion on Singapore, a crucial territory for natural resources owned by the British and Australian Royal Navy. With threats of this invasion, the Royal Navy proposed a task force capable of repelling the invasion. This specific task force was the newly-redesigned Force Z in which included the modern battleship Prince of Wales and the World War 1 era battlecruiser Repulse. With the announcement of this task force on December 2 1941, Admiral Isoroku Yamamoto sends several G4M and G3M air groups to stop the opposing task force. With the lack of aircraft in the area of Force Z, it would be an easy attack against the slow moving warships ahead.	spelling/grammar
@@ -310,16 +309,16 @@ L.b9a8762ea24ead36	With the unpreparedness of Force Z and the lack of aircraft p
 L.2595bdebbed45a5d	The Japanese want to prevent Australia from getting involved at the start of the war so that they can dedicate their forces to the US Navy. The Japanese have assembled a force to raid Sydney Harbor to cripple Australia's will to fight as well as port services out of Sydney.	spelling/grammar
 L.40fd7b1d80ac6a2a	While carrying out operation MI, the Japanese navy staged an attack on the western Aleutian islands. The westernmost of the targeted islands installations has been knocked out and captured, with two more bases being disabled. The American cruisers stationed have taken serious losses while fighting, however a group of the newly completed Essex class carriers are heading east quickly to support. We must hold our final airfield in the North and take the islands back afterwards.	spelling/grammar
 L.1b0018d915c0c098	While the majority of the Japanese surface forces were at Midway, they put considerable carrier power towards the Aleutians which was a fatal mistake, after the Japanese invasion fleet was defeated and aerial landing efforts crippled, our carriers made quick work of the remaining portion of the Kido Butai, leading to a swift recapture of the western Aleutians.	spelling/grammar
-L.0fb151899605356f	We have successfully repelled Japans final effort to control the Marshall and Gilbert islands. The battle was close however our minimal forces held their own!	spelling/grammar
+L.0fb151899605356f	We have successfully repelled Japan's final effort to control the Marshall and Gilbert islands. The battle was close however our minimal forces held their own!	grammar
 L.70873908adc6967b	The invasion of Rabaul has been successful insofar however our troops need reinforcements. We have sent a supply convoy to reinforce our invasion. While we control the skies the Japanese seek to attack this convoy not from the air but from undersea, thankfully our new anti submarine warfare Fletcher variants will defend this convoy.	spelling/grammar
 L.153c46c2528e2f12	Our convoy has successfully reinforced our troops on Rabaul. We have also sent one more enemy carrier to lay at the bottom, however their usage of suicide attacks was surprising. Are the Japanese testing out a new kind of warfare?	spelling/grammar
 L.d5c1e05901d56a40	Admiral Yamamoto was the main architect of the attack on Pearl Harbor. We recently learned that he is in the Solomon Islands inspecting the Japanese garrisons. He will be flying from Rabaul to Balalae Airfield in a flight consisting of 2 Betty bombers escorted by 6 Zero fighters. We'll be sending P-38 Lightnings to intercept his flight as it is the only aircraft with the necessary range for this mission. Timing and surprise will be critical to this mission's success.	spelling/grammar
 L.e6efadbf3a8eab89	Bonus 07 - Retake the Fijis from Japan.	spelling/grammar
-L.ce2d7718f1060c4c	Not only was South Dakota retaken but the Japanese were caught completely off guard by the raid and we destroyed two unsuspecting Japanese aircraft carriers, eliminating aerial threats from the South Pacific!	spelling/grammar
+L.ce2d7718f1060c4c	Not only was USS Maine retaken but the Japanese were caught completely off guard by the raid and we destroyed two unsuspecting Japanese aircraft carriers, eliminating aerial threats from the South Pacific!	the captured ship in the mission is USS Maine
 L.d5c9b2f49c409666	The Japanese still barely hold onto Rabaul and the surrounding islands, but they use these locations as a forward staging grounds for their night raids. Come dawn however, we will clear the road to the invasion of the Philippines and eliminate the Japanese South Pacific threats entirely. The US Navy has assembled a task force of its modern fast heavy cruisers backed by two fleet carriers to secure various locations on and around Rabaul.	spelling/grammar
-L.470531da0ae46afd	We successfully hit back and finished off every carrier in the Kido Butai except for their last Hakuryu class carriers. Japan's Kantai Kessen doctrine has failed and we shall next prove the island hopping strategy by taking the Osumi Islands right on Japan's doorstep!	spelling/grammar
+L.470531da0ae46afd	We successfully hit back and finished off every carrier in the Kido Butai, their last Hakuryu class carriers included. Japan's Kantai Kessen doctrine has failed and we shall next prove the island hopping strategy by taking the Osumi Islands right on Japan's doorstep!	all 12 carriers must be sunk, the Hakuryu class among them
 L.2984fe8fbd2363b8	The Japanese navy put up surprisingly little resistance in the Philippines and Philippine Sea. Intelligence believes they are planning something big instead for Iwo Jima as the island hopping campaign nears its conclusion. There are reports of a new wing of the Kido Butai being ready to fight as well as the dedication of several battleships to serve as shore batteries. No matter the Japanese will receive the bloodbath they desire, but not against us!	spelling/grammar
-L.2d8cf539275f6b7b	Task Force 58 has successfully destroyed and damaged multiple of the Japanese carrier force, with USS Midway's armored flight deck proving highly useful. The battle in the air was a good old fashion turkey shoot with the Japanese paying for the damage they did inflict. However the modern Hakuryu class aircraft carriers were an incredibly formidable opponent, and all ships of the class escaped the battle to fight another day. Iwo Jima fell completely after the loss of air support as USS New Hampshires task force aided by aircraft, destroyed all ships and gunnery!	spelling/grammar
+L.2d8cf539275f6b7b	Task Force 58 has destroyed the Japanese carrier force, with USS Midway's armored flight deck proving highly useful. The battle in the air was a good old-fashioned turkey shoot with the Japanese paying for the damage they did inflict. However the modern Hakuryu class aircraft carriers were an incredibly formidable opponent, but in the end all of them were sunk. Iwo Jima fell completely after the loss of air support as USS New Hampshire's task force, aided by aircraft, destroyed all ships and gunnery!	all 9 Japanese carriers must be sunk, the Hakuryu class among them
 ijn04.dlg_8c_frag1	Perhaps it's not too early to think about a quick, overwhelming victory and an end to this war.	typo: to -> too
 ijn05.dlg_12b_frag1	Dive bomber squadron is now returning to land and re-equip.	typo: re equip
 ijn06.dlg_3_frag1	Enemy carrier sighted. Heading east. Destroyers for escort.	awkward ellipsis
@@ -401,10 +400,1025 @@ FE.unitlib_shimakaze_d3	The Shimakaze was one of the largest and most powerful d
 FE.unitlib_superfortress_d3	The B-29 was a four-engined, strategic bomber built as a direct successor to the B-17 Flying Fortress. As one of the largest airplanes of the war the Superfortress was able to carry almost four times more bombs than the average load of the B-17, making it a very deadly bomber. With its high speed and high service altitude, only a few aircraft could engage the Superfortress, and those who did engage would only go on to face the eight .50cal machine guns, controlled by a central fire control system. The B-29, with its excellent performance, poses a real threat to the Japanese homeland.	typo/spacing
 FE.unitlib_p80_d3	The P-80 was the first operational US jet fighter in the war; though it never saw use, a few were sent to Europe before the war ended. The P-80 was a revolutionary new turbojet design, flown first in 1944, the excellent characteristics and the very high speed were considered sensational by officials. Equipped with the standard fighter armament of six .50caliber machine guns, the Shooting Star was also able to carry non-guided rockets and bombs to the battlefield. This is the fastest plane in the Pacific period, beating out the Japanese Kikka.	typo/spacing
 FE.unitlib_zuiho_d3	Originally designed with the adaptability to be completed as a high-speed oiler, submarine tender or a smaller aircraft carrier. The Shoho, along with her sister ship, the Zuiho were both completed as aircraft carriers, and they immediately joined the Combined Fleet. Armed with only a few guns and minor anti-air armament, they rely on their air wings and escorts as defense. Not completely designed as frontline warships, they are vulnerable and could be easily taken out with air or naval power.	typo/spacing
-L.1b46c6222828f946	Destroy all enemy installations!	typo
-L.13dc84e86eb75932	Neutralize all ships and command bases in Pearl Harbor!	typo
+L.1b46c6222828f946	Destroy all 4 airfields and all 4 shipyards!	Installations = 4 airfields + 4 shipyards, nothing else (235-259, 587)
+L.13dc84e86eb75932	Sink every ship, neutralize all 4 HQs in Pearl Harbor and keep 1 troop transport alive!	test = 13 ships dead, 4 HQs taken, transports not 0 (725, 838, 862)
 L.13b6d7c6ca3aa363	Don't lose Yamato!	typo
 L.94daf25bf9fc90d8	Don't lose the Amagi!	typo
 L.3f24233da9eb66be	Do not lose any battleship!	typo
 L.49af6f717f558987	Repel the Japanese Air Raid!	wrong word
-L.bc08d97ba4ccc9bd	Reach the evac point to escape the area.	grammar
+L.bc08d97ba4ccc9bd	Get Nagato to the evac point!	only Nagato counts, within 500 of the point, l.594-603; briefing and hud now agree
+L.10f1ab90c6f3178e	Sink I-168!	Mission objective clarity and Lua conditions
+ijn03.obj_s2	Hit the damaged cruiser with a torpedo!	same wording as the briefing
+ijn06.obj_s2	Shoot down the enemy Catalina recon plane!	briefing and HUD the same; the vi HUD line meant "launch"; Catalina stays Latin
+L.67bcb8c1f4afe9e0	Down all Ohka carrier planes!	Mission objective clarity and Lua conditions
+L.897dedd30326e94c	Down all enemy scout planes!	Mission objective clarity and Lua conditions
+L.cf204861d872f152	Sink the entire destroyer flotilla!	Mission objective clarity and Lua conditions
+L.67ef836da522743e	Sink all enemy submarines!	Mission objective clarity and Lua conditions
+L.9f28fc721352c364	That island has a wake.	Mission objective clarity and Lua conditions
+L.37accf9f7ad76a4c	Level bombers inbound. Let none through.	Mission objective clarity and Lua conditions
+L.baa61d723d1ca080	Every freighter counts: leave a crucial one for last.	the mission ends when both crucial ships are sunk (519-523)
+L.19dc588d5d2ad478	Two cruisers first. Cargo last.	Mission objective clarity and Lua conditions
+L.a0a39c0c77292d02	Save the two prize freighters for last.	Mission objective clarity and Lua conditions
+L.0a28a568cc54f3a8	Cut Kirishima below 75% hull before Hiei is beaten!	fails when Hiei reaches 50% first (1388, 1400)
+L.d18e6d19a4ee2d14	Reduce USS Yorktown's hull to 45% or less!	Mission objective clarity and Lua conditions
+L.9d94706d8ebfb6e8	Four British flight decks. Leave none afloat.	Mission objective clarity and Lua conditions
+L.0cf9c23058eb5c01	Bring every flight deck home.	Mission objective clarity and Lua conditions
+L.b15fad89062764cb	Even Yamato needs a shield.	Mission objective clarity and Lua conditions
+usn14.obj_h1_hint	Stop the giant before she beaches.	Mission objective clarity and Lua conditions
+L.601d8e085aa65c01	A general may be fleeing underwater.	Mission objective clarity and Lua conditions
+L.90c9bf5cf280f5a3	Shoot down 50 planes yourself!	counts only your own kills, l.633-635; th lacked the planes
+L.69f53960218f7a3b	Personally shoot down 50 planes!	Mission objective clarity and Lua conditions
+L.0070c3847e28589a	Personally down 15 aircraft in the first wave!	Mission objective clarity and Lua conditions
+L.7947b218fdea3f99	Personally down 15 planes in wave one!	Mission objective clarity and Lua conditions
+L.c1d91ef36b4ddc79	Sink the cruiser Tama before the last cargo ship!	broken English (958)
+L.90d0fafcc29e5846	Group your attack planes into a single strike force. They are more efficient this way.	tip: clearer English, typos, jokes that say nothing
+L.c0bb92844fa3885f	Mission imported from Battlestations: Midway. Good luck!	tip: clearer English, typos, jokes that say nothing
+L.7cc6015adc84efd7	Watch out for destroyers. They are a great danger to your sub, whether you're underwater or on the surface.	tip: clearer English, typos, jokes that say nothing
+L.88f0a39baec6062c	Defend the other battleship to keep your advantage in firepower later on.	tip: clearer English, typos, jokes that say nothing
+L.deef60104c2b7c9f	Your cruiser has a narrow firing arc, so try to keep your broadside to the enemy.	tip: clearer English, typos, jokes that say nothing
+L.79faf067c4877e08	Keep all your fighters in the air: there is strength in numbers.	tip: clearer English, typos, jokes that say nothing
+L.3070f125d859d624	Choose carefully when to surface for air, so that enemy warships cannot catch you.	tip: clearer English, typos, jokes that say nothing
+L.c6218e93a07198c0	Stay hidden as long as you can. If you hear a sonar ping, you are detected: dive to level 4 to break contact.	tip: clearer English, typos, jokes that say nothing
+L.46718702dad45e62	Throttle back in a turning fight to gain the advantage.	tip: clearer English, typos, jokes that say nothing
+L.82c775db3bd8668e	Don't underestimate submarines.	tip: clearer English, typos, jokes that say nothing
+L.d873dfd6734198e6	Make use of the armor-piercing bombs of your Kates.	tip: clearer English, typos, jokes that say nothing
+L.ae6ab1b8ee6a3ac6	Don't meet a stronger enemy head-on: choose a more cunning approach.	tip: clearer English, typos, jokes that say nothing
+L.e08556995c365975	The islands are an ideal place for an ambush: choose your way across the map with care.	tip: clearer English, typos, jokes that say nothing
+L.c6e8af070b2aec6c	The islands have airfields and shipyards: it is wise to take out those targets first.	tip: clearer English, typos, jokes that say nothing
+L.bade6b169a2b8b12	Keep some carrier slots free for enemy air attacks.	tip: clearer English, typos, jokes that say nothing
+L.40d0de17a326ee86	That is a huge convoy.	tip: clearer English, typos, jokes that say nothing
+L.ec5e0908ce200e44	Keep some fighters in the air for combat air patrol (CAP).	tip: clearer English, typos, jokes that say nothing
+L.46cf39e2b3e23d58	You may be able to capture some extra air power.	tip: clearer English, typos, jokes that say nothing
+L.f69447b70501479c	Make use of your Zao: she is back in this mission.	tip: clearer English, typos, jokes that say nothing
+L.f383525483f714e2	Look out for radar stations.	tip: clearer English, typos, jokes that say nothing
+L.2420c308381929c3	Your submarines carry recon planes.	tip: clearer English, typos, jokes that say nothing
+L.90f35c088e5be479	You command another Zao-class cruiser in this mission.	tip: clearer English, typos, jokes that say nothing
+L.1fac69fae7a9823a	The Zuikaku in this mission might not be the real Zuikaku...	tip: clearer English, typos, jokes that say nothing
+L.35736331368cd8cd	This mission is fought only in the air.	tip: clearer English, typos, jokes that say nothing
+L.430f7a81d6278ed5	There are more radar stations.	tip: clearer English, typos, jokes that say nothing
+L.441f5cfa66d0e29b	Make use of the large air wings of your carriers.	tip: clearer English, typos, jokes that say nothing
+L.7251304b25d5db62	Get ready: either you crush them or they crush you.	tip: clearer English, typos, jokes that say nothing
+L.4773a7fc6ab985db	Escaping to the nav point brings you close enough to meet your reinforcements.	tip: clearer English, typos, jokes that say nothing
+L.70e5de612454dee7	Submarines are powerful weapons.	tip: clearer English, typos, jokes that say nothing
+L.cf7b617d82b389dc	You may have to play it again to perfect your strategy.	tip: clearer English, typos, jokes that say nothing
+L.064fa9c156db8237	Sometimes it is right to ignore something...	tip: clearer English, typos, jokes that say nothing
+L.e4558891fd61c53a	Do not worry about surprises: focus on the task at hand.	tip: clearer English, typos, jokes that say nothing
+L.c538fc28c489b204	The Judys at the airfield carry depth charges.	tip: clearer English, typos, jokes that say nothing
+L.c042f35e0e722be8	Make use of your destroyer's torpedoes.	tip: clearer English, typos, jokes that say nothing
+L.57d73a49ef125ee0	Now is the time for torpedoes.	tip: clearer English, typos, jokes that say nothing
+L.82fe61b1b7588f63	Someone has to blow that ship up!	tip: clearer English, typos, jokes that say nothing
+L.2b7854ef42a11760	Your Minekaze destroyers carry mines: lay minefields in the path of the enemy waves!	tip: clearer English, typos, jokes that say nothing
+L.5325d85ad5e10c5f	Remember that you have minelaying destroyers!	tip: clearer English, typos, jokes that say nothing
+L.a8f61149ad071678	It may be wise to launch some fighters first.	tip: clearer English, typos, jokes that say nothing
+L.a4569fa71f0152de	The G5N Liz can carry three armor-piercing bombs.	tip: clearer English, typos, jokes that say nothing
+L.0af7c268f93ff0c6	The Long Lance torpedo is a classic.	tip: clearer English, typos, jokes that say nothing
+L.a32adad62078b4fe	The second phase is fought only by ships.	tip: clearer English, typos, jokes that say nothing
+L.5b3f248e8a234999	Change your ship formations to get the most out of your AA guns.	tip: clearer English, typos, jokes that say nothing
+L.add01ba9ba563b63	Pay attention to all three dimensions of combat: air, sea and underwater.	tip: clearer English, typos, jokes that say nothing
+L.5fece65a6472e0da	It is advisable to engage enemy aircraft as far away from your fleet as possible.	tip: clearer English, typos, jokes that say nothing
+L.7938557b19df5cd9	Sanshiki shells burst among aircraft: use them.	tip: clearer English, typos, jokes that say nothing
+L.5cdc7e754e12fd2f	You can sail ships into the harbor if you steer them yourself.	tip: clearer English, typos, jokes that say nothing
+L.7e8a301befdab201	The radio towers have been hit: we can't get anything through...	tip: clearer English, typos, jokes that say nothing
+L.ced63ba07f13e3a6	Check your speed at the helm of the PT boat: these small boats are very fast! A collision is not a pretty sight.	tip: clearer English, typos, jokes that say nothing
+L.faed99045caa783b	Seek out and destroy the guns on the mainland: there are hardened emplacements everywhere!	tip: clearer English, typos, jokes that say nothing
+L.8fee97ea75f75d41	Donald's plane is an elite unit with better armour, guns and handling.	tip: clearer English, typos, jokes that say nothing
+L.6d20d5dfb62ec883	Enemy gunners can fire over the land, so watch out for their shells!	tip: clearer English, typos, jokes that say nothing
+L.4bb8a24279737a82	Destroy the cargo ships as soon as possible, before the Japanese main fleet notices you!	tip: clearer English, typos, jokes that say nothing
+L.7e4251f327b435ea	To stop an enemy air strike, shoot down the fighter escort first, then pick off the strike planes.	tip: clearer English, typos, jokes that say nothing
+L.108a6e434ffe691e	Don't chase enemy bombers after they have dropped their bombs. Your task is to protect the airfield, not to destroy everything!	tip: clearer English, typos, jokes that say nothing
+L.0e01c9ebe7a3dbd8	Transport ships (AK) and landing craft (LST or LCP) are vulnerable to a fighter's machine guns.	tip: clearer English, typos, jokes that say nothing
+L.859498b2ba24003a	Use the formation screen: put your ships in a column to face enemies coming from the sides.	tip: clearer English, typos, jokes that say nothing
+L.f5a35bc9739b75cb	Have your fighters patrol between the US and Japanese carriers: the earlier incoming bombers are attacked, the better.	tip: clearer English, typos, jokes that say nothing
+L.c30e5938cb8f9f9a	Submarines (SS) can do terrible damage to your ships if they are not destroyed quickly.	tip: clearer English, typos, jokes that say nothing
+L.5375a93cb8552b8e	Always launch your fighters first, so that they can clear the way.	tip: clearer English, typos, jokes that say nothing
+L.34473756f0bf4252	You have only a few TBF Avengers on your carriers: use them wisely!	tip: clearer English, typos, jokes that say nothing
+L.153c38b54dc1ed47	If you use the developer inputs, do not play at 4x speed.	tip: clearer English, typos, jokes that say nothing
+L.ad69008675f0016a	Attack the ships at the edge of the fleet first, then work your way in.	tip: clearer English, typos, jokes that say nothing
+L.7549938118edcaf2	Elco patrol boats are small and fast: use their speed to avoid enemy fire.	tip: clearer English, typos, jokes that say nothing
+L.01891add653eb71a	A destroyer's deadliest weapon is her torpedo launcher.	tip: clearer English, typos, jokes that say nothing
+L.da85c6f94b4ec238	Take out the smaller enemy units first: fewer guns will fire at your ships.	tip: clearer English, typos, jokes that say nothing
+L.77adf05c179519b7	You only need to hold out with your destroyers for a few minutes before you are given command of heavier warships.	tip: clearer English, typos, jokes that say nothing
+L.36123fc746093989	You have carriers only in the first phase.	tip: clearer English, typos, jokes that say nothing
+L.6139165c89cfe7a5	27VMB is on course for some islands nearby...	tip: clearer English, typos, jokes that say nothing
+L.2098a74bc7082cd3	Zuikaku took a few torpedoes in this battle...	tip: clearer English, typos, jokes that say nothing
+L.e7595f813a830684	ENEMY DESTROYER IN FRONT OF US!!!	tip: clearer English, typos, jokes that say nothing
+L.ebcfcbbbe4293c5d	Use the LSM's guns and rockets to hit enemy bases hard!	tip: clearer English, typos, jokes that say nothing
+L.6eb2282a5c427c3d	Yamato's beehive shells are deadly against aircraft. Stay out of her sight!	tip: clearer English, typos, jokes that say nothing
+L.1d7883146320bba5	You have 9 aircraft carriers. Do not let them go to waste.	tip: clearer English, typos, jokes that say nothing
+L.4d13cc48f26c5a4b	It's best to take out the enemy airfields so they can't launch aircraft against your carriers.	tip: clearer English, typos, jokes that say nothing
+L.3b7062e99ae4d6a3	When you attack enemy aircraft, always let your fighters go in first.	tip: clearer English, typos, jokes that say nothing
+L.cfa4611b081e0400	Keep enemy ships at least 1.3 km (0.7 nautical miles) away from your ship!	tip: clearer English, typos, jokes that say nothing
+L.1dd636d3666d3592	Your Kates can carry 800 kg armor-piercing bombs!	tip: clearer English, typos, jokes that say nothing
+L.f21af05a12b84508	Use both BOMBS and TORPEDOES to do more lasting damage to enemy ships!	tip: clearer English, typos, jokes that say nothing
+L.401657e133bebb03	Send your fighters well ahead of the ships they protect: you gain time to shoot down enemy planes!	tip: clearer English, typos, jokes that say nothing
+L.5425258815571159	Nagato is a heavily armed battleship. Use her guns to your advantage.	tip: clearer English, typos, jokes that say nothing
+L.a9a4cb0585062cf6	Try to avoid torpedoes as soon as you detect them. Reversing your engines might work, too.	tip: clearer English, typos, jokes that say nothing
+L.88a57c486e4eb278	Mutsu is coming to the aid of her sister ship. Let her help to protect you from enemy attacks!	tip: clearer English, typos, jokes that say nothing
+L.a69db5d3065c7db3	Although it is 1943, Wake Island does not have the latest aircraft.	tip: clearer English, typos, jokes that say nothing
+L.7dab7470f45694c5	You have the advantage in radar. Use it to strike first!	tip: clearer English, typos, jokes that say nothing
+L.f01ff9716cdda21e	Use every slot of your airfield and shipyard.	tip: clearer English, typos, jokes that say nothing
+L.9c254902d571e4e3	Shirakumo is docked at your island. Use her well to defend it.	tip: clearer English, typos, jokes that say nothing
+L.3bd19ec2dd251de4	Always watch both the sky and the sea!	tip: clearer English, typos, jokes that say nothing
+L.2e318d2c42e8750f	Haruna is a battlecruiser. She can take enemy fire, but she is easily overrun. 	tip: clearer English, typos, jokes that say nothing
+L.cae1ac27d884ef1a	Shoot down the aircraft with the heaviest loads first!	tip: clearer English, typos, jokes that say nothing
+L.2c16029066c9c5a4	Cause maximum destruction!	tip: clearer English, typos, jokes that say nothing
+L.2c4a93be4832dcdb	Leave some of your carriers' slots open so that you can launch fighters!	tip: clearer English, typos, jokes that say nothing
+L.8c0a44b3448a2302	Use your vanguard force wisely!	tip: clearer English, typos, jokes that say nothing
+L.0fe8a350a78393f3	Sometimes you have to retreat.	tip: clearer English, typos, jokes that say nothing
+L.2c85ac4facbbe864	Transports are always high-value targets: protect them.	tip: clearer English, typos, jokes that say nothing
+L.c9e03d6eb978ce5f	Your minesweepers are slow and easy prey for destroyers.	tip: clearer English, typos, jokes that say nothing
+L.f50c85c5cce3b2ef	You have a few B-17 squadrons at your airfield. Use them wisely!	tip: clearer English, typos, jokes that say nothing
+L.489852dabdfecb4e	Get the most out of your fighters!	tip: clearer English, typos, jokes that say nothing
+L.d696016bdd183438	A torpedo strike can even the odds!	tip: clearer English, typos, jokes that say nothing
+L.988ba050a9b2f56d	This is the hour of the patrol boats.	tip: clearer English, typos, jokes that say nothing
+L.cb5adbacebce6ad7	Air support works well against gun emplacements.	tip: clearer English, typos, jokes that say nothing
+L.a1ee28149afcebda	The F2G is extremely fast.	tip: clearer English, typos, jokes that say nothing
+L.479e28644a435bdc	The Buffalo-class heavy cruiser is a formidable warship.	tip: clearer English, typos, jokes that say nothing
+L.ab296f6012d562e7	Use reconnaissance to assess threats!	tip: clearer English, typos, jokes that say nothing
+L.a61339a74f5a0032	It is better not to use 4x speed in this mission, if you have it enabled.	tip: clearer English, typos, jokes that say nothing
+L.2cd01e30b7e97b47	33 knots is fast indeed.	tip: clearer English, typos, jokes that say nothing
+L.6a492b2dea226aed	The Bofors guns pack a real punch.	tip: clearer English, typos, jokes that say nothing
+L.02ac0d242ce0bfdc	Don't underestimate your Fletchers.	tip: clearer English, typos, jokes that say nothing
+L.9b893acb5cf24eae	When oxygen runs low, surface at a safe distance.	tip: clearer English, typos, jokes that say nothing
+L.dfa0f79e87649abe	Fast battleships are useful against ships that try to run.	tip: clearer English, typos, jokes that say nothing
+L.191c5d4e6d90cd54	The weapon of the atomic age is ready.	tip: clearer English, typos, jokes that say nothing
+L.62e8aa05f13036d8	This is a very large map: always keep watch over your carriers.	tip: clearer English, typos, jokes that say nothing
+L.ac6831aeb6db1a87	Both sides will receive reinforcements: protect yours once they arrive.	tip: clearer English, typos, jokes that say nothing
+L.2e625290bb8c4c51	This is a very large map: always keep watch over your carriers.	tip: clearer English, typos, jokes that say nothing
+L.3a410861f7eb0633	Both sides will receive reinforcements: use yours once they arrive.	tip: clearer English, typos, jokes that say nothing
+L.91d53c0513f1fae1	Make sure you have a powerful computer for this mission!	tip: clearer English, typos, jokes that say nothing
+L.40c128115b182883	Yamato's beehive shells wore out her own guns.	tip: clearer English, typos, jokes that say nothing
+L.6e1c206c46e3860e	The Tokyo Express fleet has been annihilated!	a natural sentence
+L.27a35d5da9b2e56d	Yamato has been sunk!	a natural sentence
+L.5b6e38bfbc35a338	The Japanese battleships have been destroyed!	a natural sentence
+L.a283ead4e51a2d83	Japanese cargo ships lost:	a natural sentence
+L.7218cfe81a3a34a8	Cargo ships lost:	a natural sentence
+L.0037c07652bf8079	6 Japanese cargo ships are sinking!	a natural sentence
+L.d875ec9fd68c5cc5	The match is starting!	a natural sentence
+L.7106a3f572d4276e	Team deathmatch: USN wins!	a natural sentence
+L.b7f32b59ee255659	Team deathmatch: IJN wins!	a natural sentence
+L.33f516d754e9bd9c	Reinforcements have arrived!	a natural sentence
+L.df5b88565f745cca	The enemy transports have escaped!	a natural sentence
+L.6a8b1e3378eccefb	(USN) Player 1, choose a unit: 	grammar
+L.0061fd6a5048efc2	(USN) Player 1, choose a unit - 10 seconds	grammar
+L.4840f1f0a1a3857a	Player 1 (AI) - spawning unit	grammar
+L.167385c23777259e	(USN) Player 2, choose a unit: 	grammar
+L.8b25257059040275	(USN) Player 2, choose a unit - 10 seconds	grammar
+L.ffe0e7cd320b4681	Player 2 (AI) - spawning unit	grammar
+L.3696c1ab7b73ef69	(USN) Player 3, choose a unit: 	grammar
+L.c633a5f54e42248c	(USN) Player 3, choose a unit - 10 seconds	grammar
+L.4217653b75c33574	Player 3 (AI) - spawning unit	grammar
+L.8ca2adc6b7086624	(USN) Player 4, choose a unit: 	grammar
+L.6c7e3e4859daddef	(USN) Player 4, choose a unit - 10 seconds	grammar
+L.6432850288399e23	Player 4 (AI) - spawning unit	grammar
+L.3f71a05cc54fd4ee	(IJN) Player 5, choose a unit: 	grammar
+L.8ca282fa84b91745	(IJN) Player 5, choose a unit - 10 seconds	grammar
+L.041e3eed413876be	Player 5 (AI) - spawning unit	grammar
+L.7883a1f403b75b4b	(IJN) Player 6, choose a unit: 	grammar
+L.b3354e8a423a7452	(IJN) Player 6, choose a unit - 10 seconds	grammar
+L.46cb06c98a373ea5	Player 6 (AI) - spawning unit	grammar
+L.7dc381eee53b1918	(IJN) Player 7, choose a unit: 	grammar
+L.b5f437409732bcc3	(IJN) Player 7, choose a unit - 10 seconds	grammar
+L.e0947e372f475f48	Player 7 (AI) - spawning unit	grammar
+L.b5c4cc43c6d36a7d	(IJN) Player 8, choose a unit: 	grammar
+L.1a0f829472e98bf0	(IJN) Player 8, choose a unit - 10 seconds	grammar
+L.3d6ae19fb93dfda7	Player 8 (AI) - spawning unit	grammar
+L.f099b03d7baf17b3	Next naval supply:	sentence case
+L.da57b08c6fd37c85	The spawn points are closed	grammar
+L.43a84d5878a52d95	Position of a crucial cargo ship reported!	grammar
+L.942eb8d7402d145e	The Nachi has been sunk!	the plain word
+L.5a35ce9b50f3aef6	Sink the Nachi!	the plain word
+L.9ce602994ad67343	Sink Prince of Wales and Repulse before they escape!	also fails when the fleet leaves the area (187-191, 248-250, 303)
+L.54ec9ec6db61eddb	The British fleet has escaped!	shown when a ship of the fleet leaves the area (248-249)
+L.d53fb49966b97367	Sink both crucial cargo ships before they escape!	says the order and the limit: both sunk (664), failed when one leaves the area (586-606)
+L.82ea345d97fa946c	Your submarine has been sunk!	the unit is the submarine (578-582)
+L.6b0d764552805728	Your submarine has been sunk.	shown when the submarine is lost (602-603)
+L.065da578c5bb8641	You have run out of torpedoes.	spelling; shown 60 s after the last torpedo (568-580)
+L.8c4e52609bfc42be	You have sunk the whole retreating fleet!	typo "succesfully"; it is the retreating fleet, not a convoy (88-93)
+L.2d8b8fc81cf2fbd7	Reach the evac point and sink all enemies within 9 km!	the point counts only within 500 m AND with the last battleship sunk and no enemy ship within 9000 m (446-452, 473)
+L.c7c73f62d6231589	The Fuso left the battle area without breaking through!	shown when the Fuso leaves the area (412-421)
+L.d69879e45d4bced3	The Fuso has broken through!	also shown when all waves are dead before the point is reached (937-972)
+L.81bfc8ed49d12959	Somewhere in the Java Sea, a lone battleship races to escape an ambush	"long" -> "lone"
+L.0b9e0379b1f3981f	Americans to the east-southeast!	"east-southwest" does not exist; the wave comes in at 110-145 degrees (spawn call in luaSCMonstreSpawnWave)
+L.e9abbb3c7926d7e9	Clemson-class destroyers incoming!	hyphen
+L.a72ca3da1634c2f8	American reinforcements! Fletcher-class destroyers!	hyphen
+L.4c12f4aca48b7397	Another enemy battleship incoming!	abbreviation BB written out
+L.9d39d0f39d9633fd	This map is for co-op only!	broken English
+L.f2c3916c79ecffa2	Protect the airfield hangar!	one building only: the airfield hangar (281-283, 765-766)
+L.b150064ae533962a	At least one of the 2 destroyers must survive!	fails only when both destroyers are lost (366-368; two ships in DDsTmpl)
+L.284a40c0cecd389e	At least one of the 4 jetty hangars must survive!	fails only when all 4 jetty buildings are lost (156-160, 444-448)
+L.693463eeb8065f8e	Destroy the landing fleet! No more than 5 boats may land!	hidden limit: fails when more than 5 boats have landed (80, 671-674)
+L.3cf8beb7afddee28	Both destroyers have been sunk!	both are lost (366)
+L.161083fa7c7bba2c	You lost all the jetty hangars!	untranslated
+L.7e1061ed532b13b9	Landing ships and boats left: #Mission.InvLeft#	counts transports and landing boats (506)
+L.5b0385633db364b1	Sink the USS Enterprise before she escapes!	fails when she reaches the exit point (luaCheckCarrierExitzoneDistance, 514-518)
+L.648889ce5b63766d	Both your submarines have been sunk!	both submarines are lost (44-45, 496)
+L.6c3fdac4a400b825	You have run out of torpedoes!	both submarines are out of torpedoes (503)
+L.5ef6b04b411a867e	Find the carriers near the north island within 56 minutes!	limit of the countdown: 3360 s = 56 min (319)
+L.96024bf954aef869	Locate the Allied carrier group before they escape!	capital A
+L.b16ecc38ede7ef44	The Allied carriers have escaped!	shown when a carrier has left the area (418-424)
+L.5e1b43669eb730ba	You failed to locate the Allied carrier group in time!	capital A
+L.9703e9c05ae57637	Strafe and sink all 25 marked ships!	all 25 ships of StrafeShips must be sunk (458-483, 808)
+L.aef5819e7c1366a3	Sink all 6 marked battleships with AP bombs!	all 6 battleships of PearlObjOne must be sunk, not crippled; the unit "Lexington" is the battleship USS Utah in the scene (491-497, 838)
+L.6e1a78134c3101c5	Sink all 6 marked battleships with AP bombs!	all 6 battleships of PearlObjOne must be sunk (491-497, 838)
+L.738b3e262bec8a78	Sink the remaining capital ships with torpedoes!	the group is the capital ships of PearlObjTwo, not the last ships (499-505, 874); same as the briefing
+L.ae517f2f44c29baf	Mission Failed!	end line of many missions: says what the glossary uses
+L.48b6fd441dc94cea	Enemy capital ships left: #Mission.CapitalNum#	untranslated
+L.778974044c985512	Sink 3 battleships and 2 destroyers of Force H!	ForceHOne = 3 battleships (Queen Elizabeth, Malaya, and "Leander6", which is HMS Prince of Wales, class KingGeorge, in the scene) and 2 destroyers; all 5 must be sunk (1089-1094, 683)
+L.67c9e56d0820deb2	December 10th, 1941 - Near Kota Bharu	one spelling: Kota Bharu
+L.54f1649761a82ef1	Too many transports have been sunk!	"Skill Issue": the only cause is that 5 or fewer transports are left (570-572)
+L.46840f5744c5902b	Escort the dive bombers until they destroy the airfield!	completed when the airfield is destroyed (523-527)
+L.a052da47dc627649	Escort the dive bombers until they destroy the airfield!	completed when the airfield is destroyed (523-527)
+L.5472000d3d6baf43	Sink all 25 enemy PT boats!	RaidGroup = 25 boats, all must be sunk; the player has ships here, no strafing (539, 1092-1117)
+L.c34b57474c23659b	Destroy all coastal guns, AA guns and fortresses!	LandInstallations = Heavy AA, Light AA, Coastal Gun, Fortress; shipyards are secondary 2 (1057-1063, 598)
+L.9be1ccb4b12690f7	Sink the reinforcements: 3 cruisers and 8 destroyers!	Cruza = North1-3 and Somers1-8, all must be sunk (955-966, 626)
+L.fc69ebf07f5a1bcf	Sink the reinforcements: 3 cruisers and 8 destroyers!	Cruza = North1-3 and Somers1-8, all must be sunk (955-966, 626)
+L.2dd339431ae9706e	Sink both of General MacArthur's submarines!	two submarines, Gato and Albacore (1075-1077, 579); same as the map line and the hint
+L.6ce0a42b47cfc7cb	Sink both of General MacArthur's submarines!	two submarines, Gato and Albacore (1075-1077, 579)
+L.2365275149c1d895	Bomb and sink all 6 ships at anchor!	PhaseOneTrgs = 3 cruisers + 3 destroyers, all must be sunk (274-280, 483)
+L.8ac29b31937da8ef	Bomb and sink all 6 ships at anchor!	not only the cruisers: PhaseOneTrgs = 3 cruisers + 3 destroyers (274-280, 483)
+L.48361ad7574a580f	Sink the whole ABDACOM fleet and keep at least one transport afloat!	both waves must be sunk with their destroyers (WaveOneShips, then WaveTwoShips 559); the mission fails when all 8 transports are lost (509) and no other briefing line says so
+L.573585199af47023	Shoot down all escaping Skytrains!	"Kill"; all of them count (724, 1213-1215)
+L.0a6cab9af0afa420	Shoot down all escaping Skytrains!	same as the briefing; ja/zh had the aircraft name translated (724, 1213-1215)
+L.f8183bb124289f84	Keep at least 3 of your 4 fleet carriers afloat!	fails when 2 or fewer of Kaga, Shokaku, Tosa, Soryu are left (464-468, 687)
+L.5538e3de5fc8fc0c	Sink the reinforcements and keep both Siegfried and Azuma afloat!	all 8 ships of ReinGroup (923-931, 638); primary 4 (Siegfried and Azuma, 531) is in no briefing line
+L.2391cc21653680ec	March 3rd, 1942 - Near the rendezvous point...	capital R
+L.57214dd960bd22f6	Reinforcement ship(s) left: #Mission.CapitalNum#	grammar
+L.ac81a93048192eba	At least one of your 2 troop transports must survive!	fails only when both transports are lost (577, 1206-1208)
+L.bc8f3ad2104968d2	Three US cargo ships and two troop transports wait in two small groups, far apart: sink all 5.	HiddenTable = 3 cargo ships and 2 troop transports in the scene (330-335, 625)
+L.03b9c06005d3fed0	Bring your transports to the nav point!	measured from the first living transport, not from the player (757-775)
+L.72fbc7b124a57c35	Our troop transports have been spotted!	one exclamation mark
+L.b440436d694bdb5b	Do not lose more than 3 transports!	spelling "loose"; fails when 2 or fewer of 6 are left (747)
+L.5d4bab00004bfb97	Reach the nav point!	untranslated
+L.0ee432dc7ad9e5c5	Transports left: #Mission.TransNum#	untranslated
+L.f34325061da4f9f9	Shoot down all enemy planes before they reach Port Moresby!	all of USPlanes, fighters too (1069, 1722); lost when they get within 1800 m of the end point (1089-1093)
+L.2b14aa41a97afcca	Protect the supply ship!	one name for one ship: it is called Supply Ship on the map (scene) and in primary 2 (291, 664)
+L.12e3b6a5307f2d66	The supply ship must reach the escape point!	broken English
+L.b2139979d036825f	Enemy installations may be guiding forces in the area!	shorter: counter line
+L.23cfa5569f7a5e02	Do not sink the anchored cruiser and supply ship!	"cargo" = the supply ship
+L.8d21583f0af7c02a	Keep the I-400 surfaced for 7 minutes to send the message!	420 s on the surface without a dive; a dive starts the count again (789, 799-803)
+L.a878f127e9eea4f6	Keep the I-400 surfaced for 7 minutes to send the message!	420 s on the surface without a dive; a dive starts the count again (789, 799-803)
+L.01fca941a9adb2b2	Sink merchant ships until the enemy carrier is found!	the script never counts the merchant ships: completed when the Essex is sighted (911-915)
+L.80bf13647d64cfa9	Sink both cruisers escorting the enemy carrier!	two cruisers, North1 and North2 (366-368, 584)
+L.d9b504b816961533	Defend the Zuikaku for as long as she stays afloat!	cannot be failed: it is COMPLETED when the decoy Zuikaku sinks, l.524-528
+L.542e73ed15b7077a	Defend the Zuikaku for as long as she stays afloat!	cannot be failed: it is COMPLETED when the decoy Zuikaku sinks, l.524-528
+L.f5329cd016ac0cb6	Sink the Yorktown, the Washington and all their escorts!	wrong ship: no Hornet here; USGrp = Yorktown group + Washington group (20 ships), l.576, 1127-1219
+L.a764527c99c6cbe4	Sink the Yorktown, the Washington and all their escorts!	names the two groups of USGrp, agrees with the brief, l.576, 1219
+L.ef17744a6fec1d69	Sink both American submarines!	same as the brief: Nar2 + Nar3, l.602-610, 1102
+L.4dbe09d7803966d4	The Yamato sails with you: she must still be afloat when the Yorktown group is sunk.	wrong ship: the group is the Yorktown's, l.576-584
+L.e536a399872eef95	But this was not the real Zuikaku, only bait for the US carriers!	untranslated; English repaired
+L.9c6d2ae33cf88932	Enemy ships left: #Mission.ShipNum#	untranslated
+L.3cb8c08669b46c78	Get at least 1 of the 8 bomber squadrons to the island!	done when the first living squadron is within 1.8 km of the target, fails when all 8 are dead, l.599-619
+L.36b7871fe46ee8d3	Get at least 1 of the 8 bomber squadrons to the island!	done when the first living squadron is within 1.8 km of the target, fails when all 8 are dead, l.599-619
+L.0aa5922a333b27de	Destroy all guns, destroyers and PT boats; keep at least 1 of 4 transports afloat!	LandInstall = 22 guns, 6 destroyers, 8 PT boats; fails when all 4 transports are dead, l.697-715
+L.f910c691ae7d2c00	Strafe the last island, then sink the Iowa and both light carriers!	hud 4 + 5: last island, then Iowa and two light carriers, l.749-795, 1233
+L.4ecc8ae08897ec0d	Destroy at least 11 targets on the last island!	done at <= 9 of 20 targets left, l.751 (or when all own fighters are dead, l.767)
+L.39b75f7da2ab75ff	Shoot down the Skytrains and Donald's fighters!	broken list; ja/zh: Skytrain and Donald stay in Latin letters, l.735
+L.b4e4afedf2e07ca4	Destroy all 3 enemy airfields!	PhaseOneTrgs = 3 airfields, l.503-506, 737
+L.c4a6045319319183	Destroy all 3 enemy airfields!	the shipyard is NOT tested: PhaseOneTrgs = 3 airfields, l.503-506, 737
+L.7161323710c85e31	Sink all 5 American carriers!	USCV = Wasp + Essex1-4, l.823, 1382-1466
+L.377881e1482d31b5	Capture both bases: headquarters and control tower!	slang; the two are the headquarters and the control tower, l.466-480, 781
+L.31b93e5860da0c80	Sink all 5 carriers before you take the second base: Nimitz then flees on a destroyer. Sink it!	the mission ends at once when both bases are held and the carriers sunk, l.723: the carriers must go first, l.829-835
+L.9f5301a67498304f	May 15th, 1942 - At Midway Atoll...	untranslated
+L.6c25c371149abe8b	Escort both fleet oilers to the escape point!	two oilers, both must live and reach the escape point, l.588-598; same as the hud
+L.bb287aee54cdc2d4	Sink all 24 ships of the US reinforcements!	ReinShips = 3 groups of 7 + 10 + 7 ships, l.749, 1328
+L.4efabedd5818a9be	Scout the 2 nav points until you find our light cruiser!	phase 1 ends when one of the two groups (Kuma + Yugumo class, they join you) is sighted, l.1660-1703, 1966-2014
+L.c972deb842178f70	Destroy Tulagi's airfield, shipyard and 5 cargo ships!	TulagiStuff = airfield, shipyard, Cargo1-5, l.318-325, 553
+L.3a13dfd32b9852f2	Destroy Tulagi's airfield, shipyard and 5 cargo ships!	not only installations: 5 cargo ships too, l.318-325, 553; zh: usual name of Tulagi
+L.4994618c90722709	Bring Hakuryu and Yamamoto safely to the nav point!	too long for the hud box (63 letters); vi: term for nav point; zh: name left in Latin letters
+L.ab717c0f117dc6c9	Guadalcanal is ours! - Mission Complete!	untranslated; typo Gaudalcanal
+L.39402e3ae947b0f3	Sink the Montana group and all other US ships left!	USNShips = MontyGang (15) + what is left of the first two groups, l.650, 838
+L.55a1c3607f574fee	Sink the North Carolina group before help arrives!	same meaning, too long for the hud box (64 letters)
+L.bd27595fe496c074	June 22nd, 1942 - Somewhere in the Solomons...	untranslated; typo Somwhere
+L.af9d373c50bd9832	The Americans have been repelled! - Mission Complete!	untranslated; typo reppelled
+L.90be11e89fdfb3b9	Keep at least 2 of your 3 installations running!	fails when <= 1 of 3 is left, l.542
+L.a169f65aec950aac	Bring Kongo and Haruna to the nav point, then sink the whole US fleet!	the brief did not name the two battlecruisers that must live, l.578-588; then USFleet, l.695
+L.edfbd5baadd76d2b	Escort Kongo and Haruna to the nav point: lose neither!	both must live AND reach the nav point, l.578-590
+L.57b5eeb350b4cd67	Capture all 4 bases, sink 3 US carriers; keep at least 1 of 6 transports afloat!	4 command buildings, l.947; 3 Essex, l.995; fails when all 6 transports are lost, l.836
+L.f04536af7498a60f	Sink all 4 submarines or bring at least 1 of 8 transports to the nav point!	either way ends the phase, l.671; fails when all 8 are lost, l.665
+L.7586663a9d4f34be	Save the transports: sink 4 subs or reach the nav point!	either way ends the phase, l.671
+L.52af030a52101519	Sink all 22 US ships; hold the HQ, Yamato and Musashi!	the phase ends when both Iowa groups are sunk, l.731; HQ, Yamato and Musashi must hold, l.717, 725
+L.25f67b8f290a72a7	Take Yamato or Musashi out of the area: lose neither!	one of the two leaving is enough, l.789; losing either one fails, l.775
+L.a0b04bc4255b31bd	Sink all 22 US ships; hold the HQ, Yamato and Musashi!	the phase ends when both Iowa groups are sunk, l.731; HQ, Yamato and Musashi must hold, l.717, 725
+L.5ef6d35aa66a473b	Take Yamato or Musashi out of the area: lose neither!	one of the two leaving is enough, l.789; losing either one fails, l.775
+L.48eda912318db310	Keep at least 6 of the 8 fleeing transports alive!	CargoTrgs = 2 troop ships and 6 cargo ships, l.673
+L.29ff81697f401a2b	Keep at least 6 of the 8 fleeing transports alive!	CargoTrgs = 2 troop ships and 6 cargo ships, l.673
+L.6bcde9470c038422	January 16th, 1943 - At Tarawa Atoll...	untranslated; Betio is an island of the Tarawa atoll
+L.f8fe4d22e1a99ba4	Tarawa has fallen, but Yamato and Musashi got away - Mission Complete!	shown when the mission is WON: "Mission Failed..." is wrong here; new text
+L.e9660ac6166e2124	Tarawa is lost - Mission Failed!	joke text next to the changed line above; new text
+L.b06e3c7ab8718b74	Reach the nav point or sink all 4 submarines!	untranslated
+L.50f72d6743e572ca	Protect the convoy, then get the Zuiryu to the nav point or sink the blockade!	three stages: convoy l.572-590, Zuiryu to the point l.738, or the blockade dead l.768
+L.9cebf4a64dcab633	Keep at least 1 cargo ship afloat until air wave 3!	done when the third air wave has come, l.572; fails when all cargo ships are lost, l.586
+L.a018cf4d3bc983e0	Bring the Zuiryu safely to the nav point!	goal is the nav point, l.738; zh: kanji name
+L.e3fde2171358dd9f	Sink all 8 incoming enemy ships!	SecObjTrg = 3 + 3 + Northampton + Colorado class, l.1105-1107
+L.30eba3bf21e3102b	Sink all 8 incoming enemy ships!	SecObjTrg = 3 + 3 + Northampton + Colorado class, l.1105-1107
+L.bed9c89fe29c4f2a	Sink all 4 ships of the American convoy!	same as the hud: 4 ships, l.540
+L.674cc2bd9a1c12aa	Blow up the ammo ship at the island to cripple the US BBs!	untranslated; longer than a counter line can hold
+L.c9b7804399c07349	Hold both headquarters, sink all 4 enemy waves, then attack the troop transports!	three stages: both headquarters l.635-651, 4 waves l.683, planes against the troop transports l.699-723
+L.578838891d2948af	Hold both headquarters; don't lose your whole fleet!	two headquarters, l.639; also fails when the whole fleet is lost, l.629
+L.4c7337682c5f4210	Sink all 4 incoming enemy waves!	4 waves, l.657, 683
+L.e2c0670cfcc6b607	Lose none of your 3 airfields before the first wave!	only tested in phase 1, before the ship waves, l.603-621, 739-743
+L.2e4d8997c3e79590	Lose none of your 3 airfields before the first wave!	only tested in phase 1, before the ship waves, l.603-621, 739-743
+L.a640fc068a1ae621	In the final phase, sink all 8 troop transports before you lose all your planes.	wrong: EndPlanes are the player's own planes, the mission ends when they are all lost, l.715-719
+L.f5012fadc14a491a	September 11th, 1943 - In the Fijis, as America gains momentum...	untranslated; English repaired
+L.3d27efeba0363d8c	Regroup your defenses, the next wave arrives in:	untranslated; "spawn" is not a word for players
+L.b27a3e4c116fbb03	Sink all 9 attackers; keep at least 2 of 4 cruisers!	done when the 9 InitAttackers are dead, l.614; fails when fewer than 2 cruisers are left, l.578
+L.05769b4d1dcf1435	Get your cruisers (at least 2 of 4) to the nav point!	every surviving cruiser must arrive, fewer than 2 fails, l.578, 653-668; zh: Tulagi no longer named
+L.344f9175decb2e1b	Sink at least 8 of the 12 enemy troop transports!	done when fewer than 5 of 12 are left, l.733
+L.971de69ba92c2aa6	Sink all 9 attackers; keep at least 2 of 4 cruisers!	done when the 9 InitAttackers are dead, l.614; fails when fewer than 2 cruisers are left, l.578
+L.e7aaa02dac1944b1	Get your cruisers (at least 2 of 4) to the nav point!	every surviving cruiser must arrive, fewer than 2 fails, l.578, 653-668; zh: Tulagi no longer named
+L.e26c651cd5c5bca4	Sink at least 8 of the 12 enemy troop transports!	done when fewer than 5 of 12 are left, l.733
+L.30c4b43df4dbc6de	Sink at least 8 of the 12 transports!	done when fewer than 5 of 12 are left, l.733
+L.452f7851a4050ae9	Save your transports off Savo Island: sink 3 destroyers!	the line goes away only when the 3 destroyers are dead, l.684-686
+L.1bc921b993f968a7	Sink 4 carriers, then beat 3 attack waves; lose at most 1 of your 4 capital ships!	three stages: 4 carriers l.604, 3 attack waves l.640-684; fails when fewer than 3 of 4 capital ships are left l.620
+L.22fb4dd85a74aaf4	In the third wave, sink the destroyers first: all is over when its last battleship or cruiser sinks.	of the third wave everything must be dead at the moment the last capital ship sinks, l.676-684
+L.befbe93f48d25615	Do not lose more than 1 capital ship!	untranslated; typo loose
+L.0ae58dfb17fec700	Secondary: Do not lose more than 3 battleships!	untranslated; typo loose
+L.caae4ec1f4a98a6b	Sink all 17 American carriers; keep at least 8 of your 11 afloat!	3 older carriers l.711, then 11 + 3 of the main fleet l.776, 1445; fails when 7 or fewer of 11 own carriers are left, l.758
+L.dae67cbe3144869c	Sink the Hornet and the other 2 US carriers!	IntroCv = Hornet, Wasp, Inde1; the escorts are not needed, l.711
+L.7c8dcd1a00bca43d	Keep at least 8 of your 11 carriers afloat!	7 left already fails, l.758: at least 8
+L.987dbb23c395b5ac	Sink all 14 carriers of the main American fleet!	11 carriers, then 3 more when 6 or fewer are left, l.776, 820, 1326, 1445; only carriers count
+L.9809cd2359c267d2	Sink all 5 American fast battleships!	UsFastBB = 5 ships, l.836
+L.1b3d8cde38b26cf3	Sink all 5 American fast battleships!	UsFastBB = 5 ships, l.836
+L.623bc8914225a3da	April 20th, 1944 - In the sea between Vanuatu and the Fijis...	untranslated; typo Vanatau
+L.6c1c086442d1805b	Sink the convoy's 6 transports, then destroy all 19 installations on the island!	hud 1 + 3: first the 6 transports l.741, then the 19 AlphaGuns (scenefix: one more) l.757
+L.a0b7e9a45f727a9a	Capture the headquarters; keep at least 1 of your 4 transports afloat!	one headquarters l.795; fails when all 4 transports are lost, l.703
+L.4aafcd87de05a732	Sink all 6 transports of the escaping convoy!	Cargos = 6 transports, the escorts are not needed, l.741
+L.dbda18e14de810e3	Destroy all 19 installations on the island!	all 19 must be destroyed, not only strafed, l.757
+L.ab2c8a69b2368b79	Sink all 6 transports of the enemy landing group!	all 6 transports of the landing group must sink, l.935
+L.ecc8337db8df5547	Sink all 4 Midway-class carriers!	USCV = Midway1-4, l.904
+L.e52189c87f496443	Shoot down all 9 squadrons of the US bomber strike!	AirStrike = 9 squadrons spawned at 540 s, l.973, 1129, 1522-1596
+L.6f9f1193e6b8dcf6	Sink all 4 Midway-class carriers!	USCV = Midway1-4, l.904
+L.09cd5435430e9953	Shoot down all 9 squadrons of the US bomber strike!	AirStrike = 9 squadrons spawned at 540 s, l.973, 1129, 1522-1596
+L.51a3d4773b178d6a	Go to Mamala Bay and sink all US ships that attack!	untranslated; shortened to the counter line
+L.4afe9854f6c9381d	Destroy the Iowa and Alaska groups!	untranslated
+L.44e3aa8b4b1e1ac2	Enemy moves may vary: keep watch with spotter planes!	untranslated; shortened to the counter line
+L.f89c2e3a7d0262a9	Try to keep your carriers from being spotted!	untranslated
+L.59d80ff2e8555ab7	Destroy all coastal forts, coastal guns and AA guns!	test = all land forts: Fortress, Coastal Gun, heavy and light AA (501-515, 785)
+L.aac80cedbc6121cb	Neutralize all 4 headquarters in Pearl Harbor!	test = 4 HQs no longer American (852-862)
+L.81c52cf25993409f	Destroy all coastal forts, guns and AA guns!	untranslated; counts all land forts, not only fortresses
+L.4c406741b848ac93	Neutralize all 4 HQs and sink every ship in the harbor!	untranslated; over 60 characters
+L.6bc79cdfb9494913	The Tillman has an AA blind spot at the bow: use it!	the name of the design is Tillman
+L.81cd33df695aff9c	Shoot down all B-29s, keep 1 airfield, then hit the U.S. fleet!	says nothing; test = 2 waves of B-29s, airfields not 0 (544-556), then the fleet
+L.9dc84029fab19b5d	Fly your fighters to the nav point!	it is no escort; only one squadron is checked at the point (407, 597-625)
+L.2fd49c940e26a69e	We have assembled all fully operational units to sail back to Pearl Harbor together. The fighting has ceased!	untranslated; English grammar
+L.b5d86d62a12d5b07	Fly your fighters to the nav point past the combined fleet!	untranslated; only one squadron is checked; over 60 characters
+L.f9117413fb8656ce	Take revenge: shoot down 10 Japanese planes!	test = 10 planes shot down (865)
+L.2eae566425b72857	#Mission.DonaldShotDown# shot down!	untranslated; counts planes, not dead men
+L.0a4308744c700998	Donald is heading home - Mission Complete!	untranslated
+L.0f354b2f203c7e86	Stop the Japanese landings: no more than 4 boats may land!	fails when the 5th boat lands (539); agrees now with the HUD
+L.adb157000781b860	Let no more than 4 Japanese boats land!	fails when the 5th boat lands (539): at most 4
+L.9fa3a368f201dfe1	Sink all 3 Japanese transport ships!	test = all 3 transports (737)
+L.c10fc6e0ba07b551	Sink all 3 Japanese transport ships!	test = all 3 transports (737)
+L.d80cfc6ba33f8b1b	Sink all Japanese landing craft and landing ships!	the group also holds 2 landing ships (766, 822-836)
+L.ac87db4b1d32a662	Enemy forces have been destroyed - Mission Complete!	untranslated
+L.2a213d667c0bbc85	No more than 4 Japanese boats may land!	untranslated; fails at the 5th boat, so 4 is the limit (539)
+L.02e600989b44a9a0	Sail through the strait to its far end!	the point is the far end of the passage, not the opposite shore (648)
+L.947914b09509ac5a	Your destroyer must survive!	the unit is one destroyer (467)
+L.8e731dd065002147	Destroy the Japanese torpedo boat base!	PT is the American type; brief and HUD agree now
+L.c57954012e1d2007	Destroy the Japanese torpedo boat base!	PT is the American type; brief and HUD agree now
+L.2b5c2714136f4c0f	Sink the destroyer, meet the sub within 17 minutes!	completes only at the end of the mission, after the destroyer is sunk (1200, 1248)
+L.2b5c2c14136f548e	Sink the destroyer, meet the sub within 17 minutes!	completes only at the end of the mission, after the destroyer is sunk (1200, 1248)
+L.2e416ed13bb4f5ac	All enemy units destroyed - Mission Complete!	untranslated
+L.2284921472a81106	The Japanese torpedo boat base has been destroyed!	untranslated; PT is the American type
+L.70a75c5a8a785980	BSM MISSION 04 - AIR COMBAT\n\nLead a bombing raid against an enemy warship anchored near Luzon.	the anchored ship is the heavy cruiser Tone, no battleship
+L.0f4841a9815b7cab	Sink the heavy cruiser Tone anchored in the harbor!	the target is the heavy cruiser Tone, no battleship (424, 726)
+L.4ebf8b80a7c63c53	Sink 2 harbor destroyers and 2 battleship escorts!	2 + 2 destroyers (670, 862)
+L.b579ac62d1b85b1c	The enemy battleship is sinking! - Mission Complete!	untranslated
+L.4163c39a736836de	Cargo ships left: #Mission.CargosLeft#	untranslated
+L.0c81656d15d87934	Save both cruisers, then sink all 6 ships of the convoy!	fails when 1 of 2 cruisers is lost (490); 6 convoy ships (540)
+L.a7f4023d53d5c67c	Save both cruisers! Shoot down all 5 Mavis squadrons!	test = 5 Mavis squadrons shot down, no cruiser lost (490, 496)
+L.50ddde37a12b5670	Protect both cruisers!	untranslated; one lost cruiser fails the mission (490)
+L.565529cef37e09f6	We have spotted an enemy warship, sending more planes its way!	untranslated; English "it's"
+L.7802c90619c53300	Sink the 8 key invasion ships before all 11 bunkers fall!	test = 8 key ships sunk; fails when all 11 bunkers are taken (481, 519)
+L.169fec1140e0c514	Enemy forces have been repelled - Mission Complete!	untranslated
+L.b4ecf9c65ae14d84	Key enemy ships left to sink: #Mission.JapNum#	untranslated
+L.05abbff43666065f	Meet the Royal Navy at the marked point!	no time limit in the script, "ASAP" is slang; th: English words (500)
+L.a3ed5f5cf040e0fa	Sink the battleship Haruna!	names the target now (550)
+L.93dd3bae0ffa503c	The Haruna is sinking - Mission Complete!	untranslated
+L.2e8f059d680747c7	Shoot down all Japanese planes within 3 minutes!	a 180 s countdown fails the mission (743)
+L.5f1f59e5602370a3	Get 1 of 6 transports to the marker or sink all 5 subs!	1 transport at the marker or all 5 submarines dead; fails with 0 transports (1281-1298)
+L.fbac1dec595ca650	Defend HMS Hermes!	English grammar: no "the" before HMS; end mark like the others
+L.b4ea768162e01ae8	Keep 11 of Force B's 14 ships afloat for 8 minutes!	fails with 10 or less of 14 ships; done after 8 minutes (1192, 1356)
+L.02e32bcb96bb7bc2	Find and sink all 5 Japanese carriers!	test = 5 carriers (1501)
+L.25dde0386dfb7e48	Keep the airfield, Indomitable or Formidable operational!	the 3 "air facilities" are 1 airfield and 2 carriers (416, 1224, 1391)
+L.91b36e66f6deecbe	Sink all 5 Japanese subs before the convoy arrives!	all 5; only possible until the convoy arrives (1288-1301)
+L.4e41e8acfaed3ca1	Five Japanese submarines stalk the convoy. Hunt them all down before it arrives.	adds the time limit of the objective (1288-1301)
+L.d4fa4ec05b8a3863	Tulagi has been captured - Mission Complete!	untranslated
+L.e3a34a37c6cc04e6	Destroy the airfield and seaplane hangars!	untranslated; the "shipyard" is the seaplane hangar (660)
+L.a7d23a4f38ae77e2	 Seaplane hangar status: #Mission.ShipyardHP#%	untranslated; the "shipyard" is the seaplane hangar (660)
+L.69b5e7623fb00c90	Cut Shokaku or Zuikaku to 10% hull before they escape!	test = one of the two carriers at 10% hull or less; fails when they leave the zone (438-441, 531-556)
+L.d39a53c6bd722ecd	Enemy carriers are retreating - Mission Complete!	untranslated
+L.cd23f0088e2296db	Sink all 4 transports! No more than 6 boats may land!	4 transports (631); fails when the 7th boat lands (689)
+L.2277bf71870a951a	Find and sink both carriers: Akagi and Kaga!	the 2 carriers are Akagi and Kaga (733)
+L.623d0e876882736d	Enemy carriers are sinking - Mission Complete!	untranslated
+L.62f6b83c4194be8f	Transport ships left to sink: #Mission.TransNum#	untranslated
+L.1ab6157f0bedaad5	Carriers left to sink: #Mission.CVNum#	untranslated
+L.5145004cbbfd1742	All enemy carriers are sinking - Mission Complete!	untranslated
+L.29c8dad3c02c7c6c	Carriers left to sink: #Mission.JapCVNum#	untranslated
+L.723c9b9e004f6be2	Destroy the airfield, shipyard and all 10 torpedo boats!	test = airfield, shipyard and 10 torpedo boats, not only land targets (522)
+L.970ce1a540fdea92	Destroy the airfield, shipyard and all 10 torpedo boats!	test = airfield, shipyard and 10 torpedo boats, not only land targets (522)
+L.031f77564925a995	Escort at least 1 of your 6 transports to the shore!	1 transport at the shore is enough; fails with 0 of 6 (546, 574)
+L.0333499be21fbb4e	Escort at least 1 of your 6 transports to the shore!	1 transport at the shore is enough; fails with 0 of 6 (546, 574)
+L.18845f15fc0509fc	Sink all 4 incoming Japanese transports!	test = 4 transports (596)
+L.a4ee79d12adaf0ca	Sink all 4 incoming Japanese transports!	test = 4 transports (596); ja said transport planes
+L.91fe59fb9d3b6501	Sink all 4 Japanese transports!	untranslated; number added (596)
+L.99f3d4560d58a493	Find the Ryujo force within 28 minutes! Save the Catalina!	countdown 1680 s fails the mission, as does losing the Catalina (746, 758)
+L.c5d77a47e145ebef	Sink the carrier Ryujo before she escapes; save Saratoga!	Ryujo is a light carrier, no escort carrier; fails when she leaves or Saratoga sinks (917-943)
+L.bc27c3e316c76f24	Shoot down all 16 attack squadrons! Save Enterprise!	test = 16 squadrons shot down, Enterprise alive (1243, 1261)
+L.cab46aebcf29da37	Task Force 11 plans to intercept the IJN Mobile Force while Task Force 16 deals with the main body.	untranslated; "main body force"
+L.3090cfb778d4f2ff	The IJN Mobile Force plans to bomb Henderson Field to soften up our troops on the island.	untranslated; "their troops" were ours
+L.d99814ee9f0eacf4	Mission Failed - You have run out of planes!	untranslated; "have ran"
+L.b7bc9aa62e587416	The IJN Carrier Task Force is turning around! They're retreating!	untranslated; "Force are"
+L.d1241abc8a728162	Mission Complete - IJN forces are withdrawing from the battle!	untranslated; same heading as the other missions
+L.958b8aa906358724	Mission Failed - IJN forces have escaped and are heading for Henderson Field!	untranslated
+L.067c2e7a2b28ebdd	Sink the Aoba group: 3 cruisers and 2 destroyers!	AobaGrp = Aoba, Furutaka, Kinugasa + 2 destroyers (258-263, 490)
+L.53f7b137f515d118	Sink all 4 tankers and their 2 destroyers!	Convoy = 4 oilers and the destroyers Shirayuki, Murakumo; all must sink (510, 725-731)
+L.b4094bcaec2ad13d	Sink all 4 tankers and their 2 destroyers!	Convoy = 4 oilers and the destroyers Shirayuki, Murakumo; all must sink (510, 725-731)
+L.057ba7e38a09cbef	Bring USS San Francisco within 6 km of the enemy force!	tests San Francisco within 6000 of Aoba, not the Duncan (460-470)
+L.8eda8adf176cb013	Close in on the enemy force with USS San Francisco!	the counter is the distance San Francisco - Aoba (448-458)
+L.d2a813aa0e54f11f	Find Zuiho within 20 minutes and bomb her, then cut Shokaku to 50%!	20 min to find Zuiho or the mission fails (874), then the bombs; Shokaku to 50% (primary 3, 788) was missing in the briefing
+L.1522b7fdfe318a11	Every Japanese group counts. The battle ends once Enterprise is away and Shokaku at 50%.	hidden 1 only counts before the mission ends: Enterprise away and Shokaku at 50% (668-682)
+L.822eff72345174f4	Damage Shokaku to 50% hull!	untranslated; "hull" as in the glossary
+usn05.obj_p1	Sink the flagship Nagara before she escapes!	the mission fails when the flagship leaves the map (1521-1526, 1124)
+L.d8f6b6ddd80c232c	Sink 7 of the 10 ships of Mikawa's 8th Cruiser Force!	done when fewer than 4 of the 10 ships of Mikawa are left (854-876, 910)
+L.5a125f62d8b7b938	Sink 7 of the 10 ships of Mikawa's 8th Cruiser Force!	done when fewer than 4 of the 10 ships of Mikawa are left (854-876, 910)
+L.9c30e2da0e6314e4	Cut Hiei to 50% within 12, 10 or 8 minutes (by difficulty) of finding her!	limit is 12 / 10 / 8 min by difficulty, not a window of 8-12 min (650-659, 1011, 1028); long because of the three limits
+L.0a5d132e2e7d99ba	You have defended Guadalcanal against the IJN bombardment force!	untranslated
+L.abf186ebb7a6e5e6	Hiei and Kirishima are withdrawing from the battlefield!	untranslated
+L.2e1a5807bec40efa	The Cruiser Force has suffered heavy losses. They are retreating!	untranslated
+L.c3f3eaa37980c8e8	Kirishima's guns have lost their accuracy!	untranslated
+L.460b30546f0bf6a1	You sank the Nagara before the 8th Cruiser Force arrived!	untranslated
+L.649d29713d602c8a	You did not sink the Nagara in time!	untranslated
+usn06.obj_p1	Sink all 12 Japanese transports before one can unload!	12 transports; fails as soon as one docks (153, 3851, 3861)
+usn06.obj_s1	Dive your submarine below 70 m to escape!	the only test is a depth of more than 70 (138, 1943-1949)
+L.8415065a0e2643ab	Sink the cruiser Kinugasa: she flees once Hiei sinks!	she runs as soon as Hiei is dead; fails at once if the transports are gone too (2444-2477)
+L.ddb2093e7a9cab55	Hiei has been spotted! She is heading for Enterprise!	broken English
+L.6169b5ae4bf40eab	Kinugasa is withdrawing from the fight! Sink her before she escapes!	broken English
+L.c62ae57cecdbf020	Kinugasa has left the battlefield! We did not sink her in time!	broken English
+L.75ae41fa35e571fd	Our last aircraft carrier in the Pacific has been lost!	Pacific with a capital
+L.c6ebb25060d995c7	USS Trout reports for duty and joins your attack on the bombardment force!	broken English
+L.42a7e8cc5176c342	Sink the 4 cruisers and their 3 destroyers!	IJNGrp has 3 destroyers too (566-573, 424)
+L.aadd75d0b951e56d	We have beaten off the enemy counterattack! - Mission Complete!	untranslated; English
+L.a6ec6feef55ffae4	Keep at least 8 of your carriers afloat!	USN13 and USN14 both fail at 7 carriers or fewer (USN13 792: 9 at the start; USN14 790: 12)
+L.f3ddef8d56616387	Down all enemy fighters; save 1 bomber and 1 fighter squadron!	also fails when all own bombers or all own fighters are lost (820-828); longer than 58 for that reason
+L.dfd261ceff7aad8f	Destroy all marked installations and ships at Truk!	TotalTrgs also has cruisers, destroyers, AA and coastal guns (511-642, 902)
+L.b811eb2f796019bc	Sink Katori, 2 destroyers and 2 merchant ships before Truk falls!	fails when the last target of primary 3 dies first (914); "maru" was not translated
+L.9146d0368e384922	Do not lose more than one carrier!	"loose" -> "lose"
+L.a83e8022ae396fe1	Cut the Center Force to 60% average hull or less!	the script tests 60, not 65; the average of the whole Center Force (558, 566)
+L.afef05e5c5ecd8d6	Cut the Center Force to 60% average hull or less!	the average of the whole Center Force, 60 or less (558, 566); same words as the briefing
+L.28bfaa85db397f82	The Center Force is retreating! - Mission Complete!	untranslated
+L.2d68563da90de8cd	Cut the Center Force to 60% hull or less!	60 itself is enough (566)
+L.b8952499e2d31f25	Center Force hull: #Mission.HPPercent#%	untranslated
+L.08b70698e7454e6a	Sink Fuso, Yamashiro, Nachi, Ashigara; let no ship through!	wrong ships: Mogami is not a key target, the 4 are Fuso, Yamashiro, Nachi, Ashigara (394-398, 868); fails when a ship gets within 3000 of the exit (854-858)
+L.6a573bf3678c1782	Sink Fuso, Yamashiro, Nachi, Ashigara; let no ship through!	names the 4 key ships (394-398, 868) and the way to lose (854-858); vi/th a little longer than a menu line because of the 4 names
+L.269b877105dc6ae6	The Japanese have been repelled! - Mission Complete!	punctuation
+L.cb805cf54b816791	One of your shipyards has been destroyed!	the fail line comes when one shipyard is lost (792)
+L.533a11ecfe03bff7	Launch 6 squadrons, lose no carrier, cut the Japanese fleet to 50% and stop the kamikazes	vague; the script wants 6 squadrons (864), no carrier lost (1124), fleet at 50% (923), kamikazes dead (975)
+L.961095dcbbcbe4bd	Launch 6 squadrons for the morning patrol	6 squadrons must be in the air (864)
+L.8748d076e5a9705e	Cut the Japanese force to 50% strength	completes at 50% average hull of the Center Force (918-925)
+L.b7345a06a16ef8bd	#Mission.SqLaunched# / 6 squadrons launched	untranslated
+L.d6783de5b47d6798	Escape the kamikazes: reach the marked point!	completes within 1000 of the escape point (979-983)
+L.575547ef1dd63172	Hit Zuikaku with 3 torpedoes before she sinks!	fails when Zuikaku sinks before the third hit (889, 1349)
+L.89304391eb1b47b3	Sink the 4 fleeing troop transports before you leave the area!	fails when YOUR fleet reaches the escape point (985); it was not clear who escapes
+L.69bb6f8daad17ccb	Do not lose a single carrier!	"loose" -> "lose"
+L.7b3d32a774d7cf06	At least 1 of the 3 Allen M. Sumner destroyers must escape!	fails only when all 3 are lost; completes when the first one left is within 1800 of the point (762, 768-784)
+L.32722aaa97661069	At least 1 of the 3 Allen M. Sumner destroyers must escape!	fails only when all 3 are lost; completes when the first one left is within 1800 of the point (762, 768-784)
+L.d5a4c72741fa98bc	Sink the last 5 convoy ships with aircraft and PT boats!	FinConvoy = 5 ships (1257-1262, 806); the Avenger is no fighter (1288)
+L.90dc6fcc6b575a1f	Sink the last 5 convoy ships with aircraft and PT boats!	FinConvoy = 5 ships (1257-1262, 806); the Avenger is no fighter (1288)
+L.c064b4d7f31c67ad	Sink I-46 before the land installations are gone!	only checked in phase 2, which ends with the last land installation (661-690); ja kanji name
+L.f783a790b8b3da0a	Sink I-46 before the land installations are gone!	only checked in phase 2, which ends with the last land installation (661-690); ja kanji name
+L.ad08fa322bd5f030	Keep both USS Ward and USS Mahan afloat until you escape!	fails when one of the two is lost before the destroyers escape (748, 778-788)
+L.ac728f79621d3a12	Keep both USS Ward and USS Mahan afloat until you escape!	fails when one of the two is lost before the destroyers escape (748, 778-788)
+L.bed60a14f20c11e9	Protect your Allen M. Sumner destroyers: they must escape!	untranslated
+L.c0c0cb4cccf160f8	Sink the enemy convoy with your planes and PT boats!	PT boats, not patrol boats
+L.f2d24e7df4b0757d	Destroyers left: #Mission.AllenNum#, distance left: #Mission.Distance# #Mission.Measure#	shorter; the distance is to the escape point, not the shore (768)
+L.6fb9bf0663357d30	Keep at least 1 of the 3 Allen M. Sumner destroyers afloat!	the mission fails only when all 3 are lost (720 can never be true, 762)
+usn13.obj_p1	At least 1 of the 12 B-29 squadrons must reach the target!	completes when the first one left reaches the nav point; fails when all 12 are lost (528-540, 1089-1101)
+L.fae309d6ae2edafe	Shoot down all enemy flying boats!	the "patrol forces" are flying boats (1151-1165, 2325-2400)
+L.ece390a5baf09f35	Destroy all marked coastal guns and heavy AA guns!	Guns = coastal guns and heavy AA only (795-840, 1177)
+L.0052e25030e21534	Keep 1 transport afloat and capture the command station!	fails when no transport is left (1039); completes with the capture of the command station (1218)
+L.445caf2832868f7c	Lose no more than 4 of the landing ships!	"half" was wrong: secondary 1 fails with fewer than 12 of 16 (1047)
+L.f88cb35a713d186c	Destroy all marked gun positions on land!	English
+L.25179749baa83ced	Landing ships left: #Mission.TroopNum# / 16	the 16 are transports and LSTs (773-789)
+L.ed218e3a21a705d8	TF 58 carriers: #Mission.CVNum# / 4   TF 54 ships: #Mission.BBNum# / 8	over 60 letters; the 4 are the carriers only (1121)
+L.b2748a9f942ce6f6	I-15 has been sunk!	"has been sank"
+L.c0a863115dcabb34	Repel the first attack wave and keep 1 transport afloat!	all bombers and PT boats dead (1411); the mission fails when all 8 transports are lost (966)
+L.02c25f3ae484bc88	Capture all 3 bases of Okinawa and keep 1 transport afloat!	3 bases (833-836, 1812); fails when all transports are lost (966)
+L.071b15c16f499c77	Escort USS Andromeda out of the area!	completes at the point on the map edge (2815)
+L.2ad04a4d45d53f83	Okinawa is now in American hands!	capital H
+L.1f74d443ac131425	Watch out! Enemy Ohka carrier planes are heading for you!	untranslated
+L.5d7215f3f612102a	Sonar has detected submarines near Okinawa. Be on the lookout!	English
+L.5a8062c11af66318	Cargo bombers spotted near Okinawa. They are trying to resupply the Japanese troops!	Japanese with a capital
+L.66d37d9c11a5c048	Okinawa is conquered! - Mission Complete!	the usual form of the end line
+L.b9c4e7dbed223fb5	All of our transports have been destroyed! - Mission Failed!	the usual form of the end line
+L.4f3f7d1c8ea32333	The IJN Combined Fleet has ruined the operation! - Mission Failed!	the usual form of the end line
+L.55c54409b3476b02	You have shot down all Ohka carrier planes!	untranslated
+L.2c3847e01a7b6e8c	USS Andromeda has left the battlefield safely!	English
+L.6bdae0f1986d2215	The IJN Combined Fleet is weakened! Well done!	"weakend"
+L.6b23de22b37449db	In what could have been a disaster, the intel was correct. Our scouts nearly ran right into the Americans, and found that they were trying to sneak an even larger fleet than predicted. Many modern battleships were present, including their newest Montana-class battleship. If we did not have our torpedoes we may not have come out on top in this engagement. While we inflicted heavy losses on them, even sinking three of their battleships, we also suffered major damage to all ships involved. We lost multiple destroyers and a Kitakami-class, and Yoshino took massive torpedo damage and is heading home for repairs. 	Tosa is not in the mission, Yoshino is
+L.503dfa026cce8b50	Today is the pinnacle of our battle doctrine. Kantai Kessen - Decisive Battle. The Americans have definitely heard about their crushing defeat in the Bismarck Sea, and will be scrambling to save face. We know they will be sending yet another majority of their forces to fight, this time their remaining modern carriers. They long for a rematch of Midway, but their determination to win will be our greatest strength. Admiral Halsey on USS Enterprise will be their leader no doubt, utilizing his brazenness to strike hard and fast on our forces. This is where our plan falls into place. Halsey has taken bait before, and he will do it again. We have sent Tosa, Soryu, Shoho, and Zuiho to chase down some American forces in the area, with very little cover from supporting vessels. We know Halsey will take the opportunity to send everything he has against what seems to be our only carrier group in the area. Once the carriers show themselves, we will spring our trap, and destroy the American carrier fleet in one Decisive Battle.	the bait carriers are Tosa, Soryu, Shoho, Zuiho
+L.e1657557309f290c	Halsey was just as predictable as we thought, and it cost him his honor, his fleet, and his life. While Tosa and Zuiho were sunk in his attack, we struck back and destroyed nearly every single carrier they brought to fight us, including Enterprise, which survived so long. Our mightiest ships and planes were more than a match for the Americans, and when they sent their vanguard force led by Admiral Spruance, our own battleships sunk them too. Unfortunately, he managed to escape the area with minimal damage, taking three Midway-classes with him. We lost Shokaku to fire damage, her crew and pilots recovered safely onboard Taiho, and Yashima was wrecked by the American battleships. While these losses may seem major, the damage we inflicted today has outweighed any attack we have participated in since Pearl Harbor, even overshadowing the Bismarck Sea. Kantai Kessen has not failed us, nor will it fail us when we descend upon Hawaii for the finishing blow. 	the bait carriers are Tosa, Soryu, Shoho, Zuiho
+L.5a445b5ebcc94927	Just as we thought, the Americans have not given up yet. Radar has picked up a huge wave of B-29s on their way to sink our ships and make Pearl unusable for us. We have CAP fighters in the air and en route to intercept. We have also detected a sizable wave of ships, probably coming from the Panama Canal. These will be the final ships they can muster, and we have likewise sent out our own heavy units. Yamato and Adatara will be ready to defend our landings with their lives. We must not lose out now, victory is just within our grasp.	Musashi is not in the mission
+L.27a0368d45c441f5	January 20th 1942.####As Henry rests in Java after his exertions, his friend Major Donald Locklear, now Executive Officer of a fighter squadron onboard the carrier USS Lexington, is heading back into trouble.####A crippled Japanese heavy cruiser is harbored near the Philippines island of Luzon, and a daring strike has been planned to sink her.####First, B-17 bombers will attempt to neutralise the Japanese airfield, giving an opportunity for Lexington's strike planes to attack the cruiser at anchor, and send her to the bottom.####Donald's role is to provide fighter escort to the attack, and his experience in fighting the Japanese Zero pilots will be essential to the success of the mission.	the anchored ship is the heavy cruiser Tone
+L.45bc3dc3d3062c08	January 24th 1942.####As the Lexington retreats after its success, Henry has received new orders - and new responsibility. A Japanese transport convoy has been located at Balikpapan in Borneo, and Henry has been ordered to attack it.####Now in command of a Clemson-class destroyer, and accompanied by the USS Parrott, Henry leads his division towards the target, knowing that he will have only a short amount of time to wreak destruction among the Japanese cargo ships before enemy reinforcements arrive on the scene.	the destroyers are of the old Clemson class
+L.933f718bdfaf2503	The Japanese sortie demonstrated their superiority in carrier operations, and revealed that the RAF had not had time to fully prepare its Ceylon-based defences, but it did not destroy British naval power in the Indian Ocean. Through the use of signal intercepts, decryption, reconnaissance and superior radar, Somerville was able to save the bulk of his fleet, including the carriers HMS Indomitable and Formidable to fight another day. However, it might equally be said that the errors made by the Royal Navy meant that the main fleet from Addu was not able to make contact with Nagumo's force as it intended. It must also be stated that the Japanese fleet under Admiral Nagumo never located Admiral Somerville's main fleet while the Japanese carriers were subjected to their first ever bombing attack on 9 April 1942.	capital letter
+L.3712c542536aee72	Destroy the Tillman battleship!	the name of the design is Tillman
+L.5b5a40637e2210ab	Sink the enemy Tillman battleship!	the name of the design is Tillman
+L.a698b65c3daff1f5	Original by Mr. Bullseye II Re-Scripted by Breeze\n\nMission 20 - Soften up the defenses with air support until the marines land!	the campaign number: USN22 is mission 19 and stands before it
+L.09467a6753ac49ab	Original by Mr. Bullseye II (Some changes made by the KK Team in current version)\n\nMission 21 - Conclude the Pacific campaign by defeating the Japanese forces at Okinawa!	the campaign number: USN22 is mission 19 and stands before it
+L.07a2b8172d59195d	Original by Mr. Bullseye II (Some changes made by the KK Team in current version)\n\nMission 22 - Defeat the Japanese navy once and for all!	the campaign number: USN22 is mission 19 and stands before it
+L.885b8705271c995d	October 25th, 1944 - Somewhere off Cape Engano...	the battle off Cape Engano was on 25 October 1944
+L.2a6fb1ead5ac6bed	Fly your Kingfisher over Kure and escape alive!	recon points 1, 2, then the escape point; the Kingfisher must live (810, 838, 893, 911)
+L.c0075e65b76c21e5	Destroy both command buildings and the radar in Kure!	en, vi: one line in the pause menu; th: long and unclear, place name in Thai
+L.5c3d5083051fca47	Cripple or sink all Japanese warships in Kure!	test = every ship of Mission.Targets out: big ships at 15% hull, others at 30% (1055-1370, 1415)
+L.4d885cb22239d833	July 24, 1945\n Kure, Japan	Kure is a port in Japan, not an atoll
+L.d8725267103fbe92	Mission Failed - The reconnaissance plane has been lost!	untranslated; the Kingfisher is lost (911)
+L.f77b3a2081923f39	#Mission.ShipsPortted# enemy ship(s) still operational!	untranslated; counter of the enemy ships that still fight
+L.30a703985ef56773	Reach the missing Nells' last position within 4 minutes!	a Betty must get within 1200 m of the last position in 240 s (960, 965); also the countdown line
+L.cf1a12f5afbb95b7	Shoot down all enemy fighters with your bombers' guns!	test = all enemy fighter squadrons dead (1148); the player only mans the guns of the bombers
+L.bee8d8b699fa24c1	Locate Force Z within 6 minutes!	Prince of Wales must be identified within 360 s (1268)
+L.613c5063e7445c5f	Sink Prince of Wales and Repulse before they escape!	fails when one of them reaches the escape point (1423); also the hull bar line
+L.62d546afb8263686	Enemy fighters shot down too many of our bombers! - Mission Failed	untranslated; English repaired
+L.ff2f1dc046483bb4	We lost all of our bombers to Force Z! - Mission Failed	untranslated; the bombers were lost to Force Z, not from it
+L.c4fcd65526f3814a	Mission Completed - Force Z has been destroyed!	untranslated
+L.e5dba20b5740f356	You have located the missing bombers!	untranslated; "Have" with a capital
+L.3fd27edcc0790ae8	Force Z is in a dire state! The battleships are now an easy target!	untranslated; "dreadnaughts", "a easy"
+L.a8d44b110665a7e5	Hit the damaged cruiser with a torpedo!	the ship "Cleveland-class 01" has the class Brooklyn in the scene; same wording as the HUD (1054, 1898)
+ijn03.obj_h1	Sink the raiding destroyer before it hits a transport!	only the one raiding destroyer counts; it must die before it hits a transport (831, 1068, 1448-1470); 2 letters too long for the sake of the truth
+L.acd3bf0acf4d7d79	An enemy destroyer will try to sneak in and hit your transports. Sink it before it lands a hit...	the class in the scene is not American; ja: …
+L.6b9dbd0d70ad2149	HINT: You can launch your seaplane.	Hungarian word left in the English
+L.3099dab51a79c74a	HINT: Use up and down on #ICON_STICK_LEFT# to set your speed and left and right to set your heading. Move the #ICON_STICK_RIGHT# to look around. Press #ICON_TRIGGER_LEFT# to cycle through your weapons. When the target under your crosshair is in range the #ICON_RELOAD_AND_RANGE# icon will turn yellow as the guns move into position then green. Press #ICON_TRIGGER_RIGHT# to fire your weapon when the #ICON_RELOAD_AND_RANGE# icon is green. A flashing #ICON_RELOAD_AND_RANGE# icon indicates the weapon is reloading.	untranslated; missing space after "heading."; the icon words stay
+L.2acf0b79e873896c	Stay at least 1.3 km away from all enemies!	no detection test: any Japanese unit nearer than 1300 m = mission failed (267, 420)
+L.66842c6464fc38bc	Escape without any enemy ever coming within 1.3 km!	no detection test: the whole way to the nav point with no enemy nearer than 1300 m (267, 420, 428)
+L.8c60eabec8f6639f	Watch the distance readout: stay clear of the cruisers, destroyers and torpedo boats on patrol.	the patrols are Japanese cruisers, destroyers and torpedo boats, not PT boats
+L.7b662b8646768e15	A Dutch minelayer has been caught out of position during the Japanese invasion of Java. Help her escape!	untranslated
+L.6b4d810dd143e22a	Abraham Crijnssen has escaped! - Mission Complete!	untranslated; the ship is Abraham Crijnssen
+L.5260a57d71fffce5	Nearest enemy unit: #Mission.Distance# meters	untranslated
+L.9b8d2d1c1e84a1d3	Stay at least 1.3 km (0.7 nm) away from all enemies!	too long for the counter; same words as the objective
+L.7094804f0aedc561	Find Yorktown and bring her hull below 40%!	test = Yorktown below 40% hull (701); briefing and HUD the same
+L.b719fb151f7d7051	Find Yorktown and bring her hull below 40%!	test = Yorktown below 40% hull (701); briefing and HUD the same
+L.1751eaaba256ccb2	Capture both Ceylon bases! Keep 1 of 4 transports afloat!	capture 2 command buildings (694); the mission fails when all 4 transports are dead (627)
+L.f1cd9fefcf691dd2	Capture both Ceylon bases! Keep 1 of 4 transports afloat!	capture 2 command buildings (694); the mission fails when all 4 transports are dead (627)
+L.2338c5ca2ba8878b	Sink all 6 British battleships and battlecruisers!	6 ships: Warspite, Queen Elizabeth and 4 battlecruisers (746, 901-907)
+L.4c56d01cdeacf726	Sink all 6 British battleships and battlecruisers!	6 ships: Warspite, Queen Elizabeth and 4 battlecruisers (746, 901-907)
+L.6d84122cf6e5b394	Sink all 4 Illustrious-class British carriers!	only the 4 Illustrious-class carriers count, not Hermes (762, 889-892)
+L.5ec38f0c3898a1e5	Reinforcements will arrive in: 	untranslated; "arrivein"
+L.ab0c8c7a310d6e1a	Sink the British battleships and battlecruisers!	untranslated; same target as primary 3
+L.a94569ee40f477a3	Bases captured: #Mission.CapCount# / 2	untranslated
+L.0b7327090305a3c9	Locate and destroy the US carrier within 12 minutes	12-minute limit (684); also the countdown line
+L.bfa8f1ef3df8f086	At least 1 of our carriers must survive	fails when none is left (ESMP01 826, ESMP02 1427); vi and zh read as "exactly one"
+L.a8b2bc6b7efa1b63	Secondary: Sink 5 escorts of the US carrier fleet	untranslated
+L.74f29b9f4b381b8a	Cripple USS Lexington to 50% hull before Shoho escapes!	test = Lexington at 50% hull while Shoho is not yet away (548, 844); 3 letters too long for the sake of the truth
+L.fd669149c4f31f0d	Zuikaku and Shokaku must both survive!	the loss of one of them ends the mission (2700)
+ijn05.obj_s1	Destroy all 5 strongpoints on the shore!	5 bunkers (603-607, 3066); same as the briefing
+ijn05.obj_h1	Never lose the captured radar station or airfield!	fails when a captured radar station or airfield is lost (2804-2815)
+L.edce863c13a96cca	The Shoho is here to assist you in the invasion!	untranslated
+L.ed6c32a33f0f066d	We have lost one of our carriers!	insult replaced by what happened
+L.51ac4e62a8b6a146	The USS Yorktown is withdrawing! Sink her before she escapes!	untranslated
+L.b7a3af29222635e5	The USS Yorktown is heading for the bottom! Great work!	untranslated
+ijn06.obj_s3	Stay surfaced for 24 seconds to send the radio message!	24 s on the surface; diving starts it again (1951-1965, 2123)
+ijn06.obj_p3	Sink USS Hornet and all 5 of her escorts!	Hornet and her 5 escorts, not every US ship (111-116, 927)
+L.8429ecace4015bc6	HINT: Submarines control much like ships, but pressing up and down on the d-pad moves the submarine between depth levels. Just under the surface you can fire torpedoes and press the binocular button to use your periscope; any deeper and you can do neither.	untranslated; "torpedos"; the maker's icon words are named
+L.73188e8f7274782b	HINT: At the deepest depth level submarines are invisible to radar and cannot be seen from the depth charge camera, but staying at this level damages the submarine.	untranslated
+L.5c7958ca4b4669e4	HINT: The indicator in the bottom right of the screen shows your remaining oxygen. When it runs out, the submarine rises to the surface automatically. On the surface oxygen is replenished automatically.	untranslated; run-on sentence
+ijn07.obj_p1	Destroy all 3 airfields on Midway!	all 3 airfields must be destroyed (409-411, 655)
+L.9c610719a67aa00a	Destroy all 3 airfields on Midway!	same as the briefing (655)
+L.a9929e94042b84c0	Capture both bases! Keep 1 of 4 transports afloat!	2 command buildings (623); the mission fails when all 4 troop transports are dead (617)
+L.e1e804dfecd7f954	Sink all 4 American carriers!	4 carriers (1049-1052)
+L.4d90140d364099c9	Sink the Atlanta-class cruiser!	same as the briefing; ja: Allied class name stays Latin
+L.b24509c7963a7699	Destroy all the airfields!	untranslated; the airfields must be destroyed (655)
+L.7d8132aec8dd9ca0	Protect your transports!	untranslated; second line under "Capture both bases!"
+L.4042eceb0b4e63c8	Destroy Midway's 3 airfields, AA and coastal guns in time	3 airfields, 21 AA guns and 11 coastal guns (277-315, 651); time limit 6, 5 or 4 minutes by difficulty (608-614), the clock is on the screen
+L.825f69321f1b752f	Find the US carriers, cripple both and scuttle USS Hornet with a torpedo	covers the HUD primaries 1, 4, 5 and 6, which the briefing does not list (1108, 1117, 1156, 1420)
+L.f1767714a68d2545	Do not lose more than 1 aircraft carrier	same wording as the briefing
+L.4c0c9aa955d55e91	Bring USS Hornet's hull below 20%	done below 20% hull (1108); also the hull bar line
+L.ccb3414330590e02	Bring USS Enterprise's hull below 20%	done below 20% hull (1117); also the hull bar line
+L.47920a7720cf0ae3	As the US destroyers attempt to scuttle the Hornet, the Japanese fleet gives chase...	untranslated
+ijn08.obj_p1	Sink all 11 transports and landing ships!	11 ships of LandShips must sink (6 transports, 3 LST, 2 LSM), l.521-532, 729
+ijn08.obj_p2	Sink all 11 transports and landing ships!	same condition as the briefing line, l.521-532, 729
+ijn08.obj_p3	Protect the HQ from three waves of bombers!	3 bomber waves (l.1081, 1184) must be beaten before the HQ falls, l.1301-1323
+L.9742045679bb9202	Guadalcanal HQ	untranslated; typo Guadalacanal
+L.ac4a951c00c51c8e	The Hosho has arrived at Guadalcanal!	untranslated; typo, grammar
+L.512315a571747730	Mission Completed - Guadalcanal is safe from invasion!	untranslated; typo
+L.c178367e41a5a402	Transports and landing ships left: #Mission.LSTs#	untranslated; the counter counts 6 transports too, l.666
+L.787e5af6e4894a02	All transports and landing ships have been sunk!	untranslated; same ships as the objective
+L.199faf6193d1374c	The US flagship has been sunk!	untranslated
+ijn09.obj_p1	Find the enemy fleet, keep Takao afloat until help arrives, then destroy it!	only briefing line; the 4 primaries are: find the fleet, keep Takao afloat, sink capital ships, sink the rest, l.552-660
+L.5c7cf684e8eaf1b9	Spot the enemy battleship and take Takao to the nav point!	Takao within 2550 of the nav point AND North Carolina seen, l.576-590
+L.eb3fa07614b82148	Keep Takao afloat for 5 minutes until reinforcements arrive!	Takao must live through the 300 s countdown, l.552-564, 839
+L.d6d9c92c81e4ac3a	Destroy all marked enemy warships!	tests the marked group USShips, North Carolina is not in it, l.648-660
+ijn09.obj_s1	Down the recon plane before the nav point!	counts only in phase 1, before the nav point is reached, l.572, 600-604
+L.5df3c72f4b115cce	Down the recon plane before the nav point!	counts only in phase 1, before the nav point is reached, l.572, 600-604
+L.e17b59afca411385	Sink the lone Clemson destroyer before the nav point!	only the lone Clemson1 counts (5 others exist), only before the nav point, l.334, 572, 610-614; a little long
+L.71dcd4ee396c464a	Sink the lone Clemson destroyer before the nav point!	only the lone Clemson1 counts (5 others exist), only before the nav point, l.334, 572, 610-614; a little long
+ijn09.obj_h1	Both Japanese battleships must survive!	Izumo and Nagato must both be alive at the end, l.1015-1016, 1154
+L.c5b7525d0ffc5c83	Both Japanese battleships must survive!	Izumo and Nagato must both be alive at the end, l.1015-1016, 1154
+L.71741bd42e619463	Protect Takao! Reinforcements will arrive in: 	untranslated; typo arive
+L.ecb90e79f973258a	Sink 2 of the enemy capital ships with your Kikkas!	untranslated
+L.a229bc4e9e2f581c	Distance to nav point: #Mission.Distance# #Mission.Measure#	untranslated; shorter
+L.da68a4f4e7ea0cef	Sink the 4 destroyers and defeat both battleships!	4 destroyers dead, South Dakota below 50% (she retreats), Washington dead, l.269-273, 624-650
+L.1abdc46e100ad9ff	Blow up the ammunition ship near the coastal guns!	the target is an ammunition SHIP by the coastal guns, not a dump ashore; one hit is enough, l.439-449, 695-700
+L.d6eeb54c650f2817	An Allied ammunition ship lies near the coastal guns. One good hit could set it off...	the target is an ammunition ship, l.439-449
+L.d7e6f4e547c97434	Fletcher-class destroyers incoming!	untranslated
+L.5310fd9c8e250dbb	American reinforcements! Allen M. Sumner-class destroyers!	untranslated
+L.6f85635fb27f60de	Mission Completed - You have reached the evac point!	untranslated; grammar
+L.bf05c08cb32201cc	Mission Completed - The Allied forces have been destroyed.	untranslated; capital letter
+ijn11.obj_p1	Take all four island bases; keep at least 1 of your 4 transports afloat!	added the transport condition, l.1048, 1212
+L.92d2f937ff5293c7	Sink all 15 ABDACOM warships!	15 ships in FleetTmpl, l.854-868, 1170
+L.e22d33ccd6339c49	Sink the damaged battleship before all 4 bases fall!	the end condition was missing: fails when the 4th base falls, l.1224-1226
+L.e29431ed362c09c9	The Fijis are ours! - Mission Complete!	untranslated; apostrophe
+L.777843f2cd2ead5c	Bases captured: #Mission.BruhNum#/4	untranslated; the counter counts CAPTURED bases, not those left, l.1136-1152
+L.8185ae902054d670	Shoot down all bombers of the 4 air raids!	all bombers of 4 waves, l.456, 577, 661, 749-757
+L.202662dbdbed061e	Sink both enemy escort carriers!	Eagle and Independence, l.168-169, 868
+L.13055e7c21c064bf	Sink all 6 Allied transports and landing ships!	6 ships: 2 LST and 4 transports, l.929-934, 1029
+L.0319ed2f3df02b40	Sink the US oiler before the landing ships are sunk or within 3 km of Wake!	ends when the 6 ships are sunk or an Allied ship is within 3000 of Wake, l.981-985, 1044; over the hud length: truth preferred
+L.0f208a28712f800a	Sink all 6 landing ships before the fleet gets within 3 km of Wake!	no Allied ship within 3000 of the island before all 6 are sunk, l.981-986, 1029-1033; ja, th: name of Wake; over the hud length
+L.eb5c5ef128ec7fb1	Ships remaining: 	untranslated; 4 of the 6 are transports
+L.054cc6d3e79b8eea	Mission Completed - The Allied invasion has been repelled!	untranslated; capital letter
+ijn12.obj_p2	Land on the water within 200 m of the German submarine!	distance < 200, height < 10, speed < 30, l.722
+L.67a8dad885595e6d	Bring I-52 to your submarines within 20 minutes!	I-52 within 500 of the group point in 1200 s, l.1100-1110
+L.7e9ccbf7fb66eafb	Sink at least 7 of the 12 convoy ships!	12 convoy targets, done when 5 or fewer are left, l.953-989, 1255
+L.76e0ae3fa2fd4358	Sink the whole anti-submarine fleet; keep Siegfried afloat!	Siegfried sunk = failure, l.1777-1782; all RemainingShips dead, l.1816
+L.24482a9b17d5961c	Sink the carrier MV Rapana before 7 convoy ships are down!	decided when primary 4 is won, i.e. 7 convoy ships down, l.1255
+L.dfef1ed330c17abc	Sink all 4 convoy escorts before 7 convoy ships are down!	4 ships in Mission.Escorts (Solar, Slater, Westcott, Wrestler; l.991-994); counts only until primary 4 is won, i.e. 7 convoy ships down, l.1207, 1255
+L.4412182c34fe2683	We lost our only means of contacting the Germans! - Mission Failed	untranslated; no swearing
+L.c2167132cc89597f	Time is up: the enemy has spotted your submarine! - Mission Failed	untranslated; says what happened, l.1100
+L.ae80548fc988f32c	You now command all submarines! Strike the Allied convoy!	untranslated; English
+L.11224a2bcb7afd28	Make sure I-52 and U-530 survive the assault!	untranslated; grammar
+L.77882740c16ad1f1	One of our key submarines is sinking! - Mission Failed	untranslated; "keyed"
+L.82e38789bd75dd17	The Siegfried is now under your command! Avenge the lives we lost!	untranslated; English
+L.8c30a9a81cdcdec0	U-530 has been avenged! A great victory for the Axis Powers!	untranslated; capitals
+L.0a8decb9fb5ef2d6	The cruiser division has been sunk!	untranslated; capitals
+L.f27a84355db01299	Sink 7 cargo ships, take the base with at least 1 of 6 transports, then hold it 12 minutes!	the briefing has 1 primary, the map 5; the steps with their limits, l.1187, 1457-1473, 2442
+L.365ee4ea5652052b	Hold out for 12 minutes until reinforcements arrive!	countdown of 720 s, l.2442
+L.fface07c48529f0b	The American squadron leader has arrived on the battlefield!	untranslated; English
+L.b5440430ad5e8ffe	Stand your ground until reinforcements arrive!	untranslated; "!!"
+L.6c28bf2aaf63bcd5	Mission Completed - We are at the doorstep of Hawaii!	untranslated; English
+L.6f288fedfb111e71	Mission Failed - We lost all our fighters!	untranslated; there is no time limit: it is shown when the own fighter squadrons are dead, l.1087-1090
+L.f488910848b720af	Mission Failed - A fleeing cargo ship has escaped the area!	untranslated; one ship is enough, l.1197
+L.7e956f8a88779eb2	Mission Failed - We lost another ship to the ambush!	untranslated; one lost ship is enough, l.2113
+L.38f26fe16548f47d	The American base is in Japanese hands!	untranslated; capitals
+L.2af1e9a671533137	Knock out all 4 headquarters in the harbor!	needs all 4 headquarters neutral at the same time, l.980-992
+L.2c68c889834b54a4	Sink the last 4 US battleships and 8 carriers!	Finale = 4 battleships and 8 Essex carriers, l.1172, 2194-2206
+L.878eaeb33cf59a30	Escort carriers and large cruisers are on the loose!	untranslated; the line was 71 letters, box 60
+ijn14.obj_p2	Destroy all 27 ships of the blockade!	running past is not enough: all 27 ships must sink, l.393-420, 930
+L.3fcc77ab0ba8de08	Sink the last 3 US battleships!	USS Ohio, Winsconsin, Tennessee, l.969, 981-987
+L.c368af817da7a271	Destroy the blockade within 20 minutes of sighting it!	1200 s from the moment the blockade is sighted, l.115, 926-950; both lines now agree
+ijn14.obj_s1	Destroy the blockade within 20 minutes of sighting it!	1200 s from the moment the blockade is sighted, l.115, 926-950; both lines now agree
+L.5e08ba513cf14f42	Sink the 3 marked US carriers	the map says it exactly: 3 marked carriers, picked at random, l.626-633, 555-560
+L.a7539719f6034820	Sink the 3 marked US carriers	number added, same text as the briefing, l.626-633
+L.27f07bfdfe639592	Sink all 26 warships escorting the US carriers!	26 ships of USLeft and USRight (6 battleships, 8 cruisers, 12 destroyers) must sink, the carriers need not, l.1243-1321, 724
+L.284f1715c9386e39	Sink all 26 warships escorting the US carriers!	26 ships of USLeft and USRight (6 battleships, 8 cruisers, 12 destroyers) must sink, the carriers need not, l.1243-1321, 724
+L.d9ec006b4e7a2769	Do not lose more than 2 of your 4 capital ships!	4 capital ships (Amagi, Hizen, Yoshino, Mitsumine), lost at 1 left, l.275-279, 658
+L.019061978c863014	Sink the enemy battle line: 6 battleships and 8 cruisers!	WarshipRow has 14 ships: 6 battleships AND 8 cruisers (one is HMAS Shropshire), all must sink, l.469-483, 630
+L.613cfff3849f81ef	Sink every enemy warship in the strait (not the PT boats)!	all ships of USN; the PT boats are not in it, l.487, 640, 855-868
+L.352638422097fdce	Get one battleship to the far end; both must stay afloat!	won as soon as ONE battleship is within 500 of the point; lost when either one sinks, l.615-626, 700-707
+L.358f5f387933cde8	Sink the enemy's 3 battleships and 2 carriers!	5 targets: 2 Iowa, 1 Colorado, 2 Midway, l.534-539, 766
+L.0031b4f0b855a079	Sink the enemy's 3 battleships and 2 carriers!	5 targets: 2 Iowa, 1 Colorado, 2 Midway, l.534-539, 766
+L.603281f95a5c822b	Sink all 8 enemy carriers!	8 carriers (6 Essex, 2 Yorktown), l.1108-1226, 844
+L.bd553d8dce47f91c	Somewhere near an island chain in the Pacific...	untranslated; capital letter
+L.b7993d10299ce2b3	Do not lose more than 4 carriers!	untranslated; typo loose
+L.89cd141aba2ea700	Own carrier(s) left: #Mission.TransNum#	untranslated; two carrier counters are on the screen, this is the own side, l.700
+L.a56ca52dad4c6ff9	Enemy carrier(s) left: #Mission.CVNum#	untranslated; the enemy side, l.836
+L.87107bbc0d5a16de	Lure out and destroy all 15 ships of the US force	all 15 ships of USNFleet (3 battleships, 4 cruisers, 8 destroyers), l.333-349, 607
+L.b9a41d8e4d8a2b19	At least 2 of your 4 carriers must stay afloat	fewer than 2 of 4 carriers left = failure, l.259-263, 604
+L.b8e913362ef5664b	Sink the 3 US battleships before they come within 10.5 km!	fails when one of them is within 10500 of any own ship, l.614-625; over the hud length: truth preferred
+L.cc10531ee704312c	For almost 4 years at war with the Japanese Empire, we finally reach near the end of our island hopping campaign. Thanks to the marines who conquered Okinawa, we are now able to send our fleet carriers to the heart of mainland Japan. The remaining warships for the Imperial Japanese Navy now rest at port in Kure. We are sending Task Force 38 to finish off what remains the Imperial Japanese Navy. This attack will be Japan's Pearl Harbor. It is now July 1945, and the tables have finally turned.	the fleet lies at Kure in Japan (Kure Atoll is near Midway)
+ijn08.debriefing	They were brave, but the Americans have been foiled again. We are much better able to fight this war than they are, so it's no surprise that we turned them back. However Guadalcanal will only be ours if we find and eliminate the enemy fleet in the area.	surprise
+L.ef41f307ec58b5ad	The American attack was a total disaster, having lost their carriers to our submarines, the Americans could not effectively protect the rest of their warships, and they were easy pickings for the Japanese carrier.	the two submarines are I-111 and I-58
+L.622ed923470faf19	Sink all 6 US escort carriers before they escape!	"cripple" hid the condition: all 6 escort carriers must sink before their leader is < 1000 from Retreat (304-310, 527-533, 599-602); also the HP label 685
+L.3ece6ccdc81bcc5a	Sink all 4 US carriers within 60 minutes!	the number and the time were missing: 4 carriers of the second group (631, 847-852) within 60*60 s (728); also the countdown label
+L.acd397d25a78f6c1	Sink all 7 US escorts before the last carrier sinks!	fails as soon as all 6 carriers are sunk (623-624); 7 ships (321-327)
+L.b50d62516609ba78	The beachhead is destroyed	"Beachhead" in small letters
+L.88c447e5b6789c75	Protect the Haruna: sink all 10 enemy destroyers!	the way to protect her was not said: ends when all 10 destroyers are sunk (or she falls below 60%); she cannot sink (660-676)
+L.c81a599dbc4ce1b9	Neutralize or capture all 3 enemy bases!	the test is the 3 command buildings: none of them Allied any more (361-364, 726-736)
+L.0c936a696161d800	Final battle: sink every other ship, PT boats and sub too, before the last capital ship!	the mission ends with the last capital ship, so all others must be sunk before (752-800); PT boat as in the glossary
+L.cb35edcd1c56027f	In the last battle, leave one capital ship for last: the escorts and a lurking sub count too.	"do not stop at the capital ships" misled: after the last capital ship the mission is over (792-800)
+L.d38eb2265b2aadb9	Neutralize or capture all 3 enemy bases!	counter line of primary 2, same words (726-736)
+L.582d8b80edc2a41e	Get Yamato to the nav point and keep her afloat!	the first phase asks to bring Yamato to the nav point (< 1000, 670); her loss fails the mission at any time; th: spaces
+L.41a557180bef781c	Keep both Yamato class reinforcements afloat!	the test is the two ships that join in phase 2 (971-973): fails when fewer than 2 are left (622)
+L.e5255a79ed3c4c23	Destroy all land installations on the coast!	"bombard" hid the end: every land installation must be destroyed (612-623); also the counter line 619
+L.0a2faed74576abed	April 7, 1945\nApproaching Okinawa	translation
+L.2d9e55c61cd1ebdf	Man the guns of USS West Virginia until she goes down	she cannot be saved: the phase ends only when she sinks (719-723)
+L.bc4404748ad34e9a	Defend Battleship Row until West Virginia sinks!	when it ends: West Virginia sinks (719-723); also the HP label 1073 (shows her hull)
+L.a38532c901fc4bb0	Keep USS Nevada afloat until she runs aground	the end was missing: she must come within 800 of the beach alive (759, 779)
+L.f80cdf8637e22d9d	Shoot down all 3 squadrons of Zeros	the test is only the last 3 Zero squadrons (1348, 1669-1672)
+L.779920fd5d35c884	Shoot down all 3 squadrons of Zeros!	same as the briefing line (1348, 1669-1672)
+L.28e60c444dce7cf8	Next, a squadron of Japanese bombers targeted the USS Arizona...	translation; "USS" as in the other texts
+L.924f79a69e0b8724	TIME: 8:54 AM - Second wave of the attack commencing	translation
+L.0a36c19dc365648c	The USS Nevada has been hit!	translation
+L.d90f2f34b6beeae9	This day will live in infamy...	translation; the words of Roosevelt
+L.9b27ca870f7a9cf1	At least one of our two dreadnoughts must survive	"at least" (575); vi, ja, zh, th: Repulse is a battlecruiser and the words differed from the map line
+L.c8c9e92f4f55e20d	We lost one of our dreadnoughts!	spelling "dreadnaughts"
+L.81b830c3e53580eb	Destroy the 20 raiding boats and their planes; lose none of your 2 cruisers and 2 carriers!	the test: 7 torpedo boats + 13 landing craft (401-421) and the 7 plane squadrons that come after 15 s (758, 915) gone (613); losing one of Shropshire, Hobart, Hermes, Eagle fails the mission (278-281, 607)
+L.3ca934e081da5fac	Bring the King George V safely into the harbor!	the end was missing: she must reach the harbor entrance (629-653)
+L.18c6e35e1d907875	Bring King George V safely into the harbor!	same as the briefing line (629-653)
+L.1a911648126c0b1f	Sink the enemy fleet; lose at most 4 merchant ships!	the limit was only on a counter: fails when more than 4 of the merchant ships are lost (712, 1096-1098)
+L.58c42a6ebe3c5c2c	January 12, 1942 - At Sydney harbor...	translation
+L.b7ea29880fc9e3c3	Do not lose more than 4 merchant ships in the harbor!	spelling "loose"; shorter than 60 letters
+L.b73b959a6e824f87	Sink the 8 attacking destroyers! Do not lose USS Houston or HMS Exeter!	8 destroyers (338-345, 540); the loss of Houston or Exeter fails the mission at any time (526)
+L.b55f416548af1212	Sink the 8 destroyers; keep Houston and Exeter afloat!	same as the briefing line, short (338-345, 526, 540)
+L.5862bbd997a8c18e	Sink Nachi and Naka before you escape!	the time limit was missing: the mission ends when Houston has escaped (556-600); th: spaces
+L.e1d28e431529994e	Sink Nachi and Naka before you escape!	same as the briefing line (556-600)
+L.f07954218fedf148	Sink the attacking destroyers!	small letters as in the other lines
+L.65cc2856ae79230b	Well, we did what we could... - Mission Complete!	translation; comma and "!" as in the other end lines
+L.9f21d2c79b2bfc3b	Escort Houston to the escape point!	translation; the point is called escape point in the objective
+L.bc96cef0ce24f249	Sink the Shoho, then cripple the carriers Shokaku and Zuikaku!	which carriers and what to do: sink the Shoho (600), then damage the other two (677, 726, 775)
+L.e9ee444d4dae368c	Sink all of Shoho's escorts before the Shoho herself goes down!	the limit was missing: it fails when the Shoho sinks first (617-621, 1701-1703)
+L.d87d8a0e099fd966	Sink all of Shoho's escorts before she goes down!	same as the briefing line (617-621, 1701-1703)
+L.c1ae195c3118f7a2	Sink all transports before you cripple the carriers!	the limit was missing (637-810); 4 ships, 6 on the hardest level (1815-1818, 1868-1869)
+L.feb798ab56287bf2	Damage the enemy carriers to the level shown!	how much depends on the difficulty: easy one carrier 50%, normal both 50%, hard both 20% (677, 726, 775); the counter shows it
+L.3a97cb39d92b3af6	Finish off the abandoned USS Lexington!	your own ship has to sink her; vi, ja, zh said that she sinks herself (853-890, 829); also the counter line 886
+L.2eaba9f1732b26ea	The Japanese are retreating - Mission Complete!	"!" as in the other end lines
+L.2540c63461c151b0	Do not skip this cutscene!	clearer order
+L.f8eaf88bea450834	Damage both enemy carriers to 50%!	grammar
+L.031782a626c89fb3	Damage both enemy carriers to 20%!	grammar
+L.b9aed3643c9e53df	May 4, 1942 - Coral Sea	translation
+L.c52b9f974d783d92	Defend Midway: beat off 3 air raids without losing any of the 3 airfields!	3 raids (519-543); fails when one of the 3 airfields is lost (513)
+L.493b9bdbcebe0921	Sink Akagi, Kaga and Soryu without losing any of your 3 carriers; then sink the Hiryu!	which carriers (715-717, 581); fails when one of the 3 own carriers is lost in this phase (557)
+L.b509a16254a44bbd	Sink Akagi, Kaga, Soryu; lose none of your 3 carriers!	names (715-717) and the limit: fails when one of the 3 own carriers is lost (557)
+L.e7093b3b42b72076	A carrier of Task Force 16 has been hit!	grammar
+L.5ea33e65fd1390ad	Keep at least one of Midway's 4 facilities (3 airfields, 1 shipyard) operational	fails only when all 4 facilities are gone (340-344, 999); ja, th: place name
+L.93a4314c482aab49	Keep at least 1 of Midway's 4 facilities operational	same as the briefing line (340-344, 999); the counter shows n / 4
+L.3037b2df6f7c8e7f	Repel the air raid, sink the bombardment force, then sink the 4 Japanese carriers	primaries 3 and 4 had no line in the briefing (1026, 987-993)
+L.8fdea913913f1a28	Sink the bombardment force and hold the headquarters	all its ships must sink (1026); fails when Midway's headquarters is no longer Allied (333, 1023)
+L.54638046629da035	Sink all 4 Japanese carriers	number: Akagi, Kaga, Hiryu, Soryu (385-388, 859)
+L.8cc41b0b3f8b60b0	At least one of our aircraft carriers must survive	"at least" (1036)
+L.e49c031627226265	A US submarine fired at the battleship Kirishima in this battle and missed. Do better with a torpedo.	the fact was wrong: USS Nautilus fired at her and missed; now it also says what to do (870-881, 1052-1059)
+L.f3a4b910f076eb66	USS Yorktown is here to help	"US Yorktown"
+L.62ec2eaf9801bf7f	You now have control of the shipyard	translation
+L.12651efb6b1acdd9	Facilities operational: #Mission.FacilitiesAlive# / 4	translation; small letters
+L.a6a681ae7f903baa	Aircraft carriers operational: #Mission.USCarriersAlive# / #Mission.USCarriersSpawned#	translation; small letters
+L.e2f3934d083e9de4	Hold Midway: keep at least one of its 3 airfields!	fails only when all 3 airfields are lost (326-328, 652)
+L.6b334faa70a5e9ba	Bring in both battleships, then sink all carriers, transports and Yamato class ships!	wrong text: primary 2 is the way of the two battleships (331-332, 700-712); then come carriers, transports, Yamato class (749-805)
+L.a771d3e0aadcdfe6	Bring both battleships safely to the marked point!	the end was missing: one of them < 2800 from the marked point, none lost (700-712)
+L.ade08f95c4b73ce1	Sink both Yamato class battleships!	the script renames both ships at random (1369-1371), "Yamato" may be shown as "Musashi"
+L.29c17fd7031f28c8	June 4, 1942 - At Midway Atoll...	translation
+L.a0fa0f886a327a9e	Some enemy battlecruisers have been spotted just north of the atoll sandbar...	translation
+L.b9069579d869f67d	The Japanese carriers have been sunk! - Mission Complete!	translation
+L.ac0578ca477d5b2e	Bring both battleships into position; do not lose one!	shorter than 60 letters; same meaning (692-702)
+L.b54553ff80b9ef31	Sink all enemy attackers!	small letter; all ships of the attack group must sink (506, 790); same words as the map line
+L.72baad053d32eb61	Neutralize the last Japanese HQ; protect the transports!	the danger was missing: the loss of the transport fails the mission (878, 886); also the counter line 1339
+L.c1ef05daabe2a9cf	Neutralize the last Japanese HQ; protect the transports!	one line in the pause menu, same words as the briefing line; zh: 中立化 is a political word
+L.0b23cf1e2dc5e046	Sink one of the 3 big ships of the Hizen class group before reinforcements arrive!	3 ships: two Hizen class and the Ibuki (397-399, 770); ja, zh: ship name in kanji; th: space
+L.fa781af9e93f833c	Sink a big Hizen group ship before help comes!	the Ibuki of this group counts too (397-399, 770)
+L.d0eeaa9697c2a675	June 8, 1942 - At the Aleutian Islands...	date form
+L.71743d41e40e6771	Protect USS Alaska and the base until help arrives!	shorter than 60 letters (752-766)
+L.4135ca8f76d660ad	Sink all Japanese ships!	translation
+L.0983bce32b85bb6b	All 3 of your destroyers must survive	number: 3 destroyers (178-180); any loss fails it (490-492)
+L.590c7bfc3b98b7f6	We have lost a destroyer!	translation
+usn03.obj_p1	Launch 2 fighter squadrons within 5 minutes!	number and time were missing: 2 squadrons in the air (658) within 300 s (622); if missed, only the first raid is stronger (640-655)
+usn03.obj_s1	Sink the crippled Hornet before the Japanese come!	the limit was missing: fails when a ship of the Vanguard is < 800 from her (832)
+L.5c5d0507dc0a5b7e	Find the Japanese carrier fleet and sink 2 of its carriers	"intercept" hid the task: find them (1015), then sink 2 (1164); fits the two map lines
+L.e9194687af8658cd	The Vanguard Force is approaching!	says what comes
+L.5666aa9cd4ad421e	South Dakota is going down!	translation
+L.416d5b6a3ca72a2a	Hiei and Kirishima have been sunk!	jokey; the two are Hiei and Kirishima (716-717, 1097)
+L.08cce943b2498265	The Enterprise is going down!	rude line; what happened
+L.a5614fae5d841054	The Japanese are fleeing!	mocking line; what happened
+L.f71aed939a9315d4	Hold Henderson Field against the bombers for 4 minutes!	the time was missing: she must still be Allied after 240 s (524, 528-532); zh, th: name of the airfield as in the glossary; also the HP label 522
+L.496440dd33deb639	Sink the 3 destroyers; keep a minesweeper afloat!	how: 3 destroyers must sink (314-316, 752); fails when both minesweepers are lost (790)
+L.feabd0c03a485569	Cripple the carrier Hiyo or Junyo (below 20% hull)!	what is enough: one of the two carriers below 20% hull (1233); both are invincible at 10% (1199-1200)
+L.268110d5443d7078	Sink 2 escorts before you cripple a carrier!	the limit was missing: 5 s after a carrier is crippled the mission is over (1223-1238, 1245)
+L.393f14c02baff122	You now have command of the shipyards!	translation
+L.f5c2f8bdaacf3e97	Protect USS Trever and USS Zane!	translation
+L.c642248409dbd5d9	One of the minesweepers is going down!	grammar
+L.78dba125b0345c99	An enemy carrier is in critical condition! The Japanese fleet is retreating!	shorter
+L.0950881458ae408e	Mission Complete - Henderson Field lives another day!	"Mission Complete" as in the other end lines
+L.9560160ed2488ae5	The minesweepers have been sunk! We lost the aviation fuel we needed!	"sunked"
+L.9609f02ab1a2784e	You have repelled the air raid!	grammar
+L.e88c53ca1aaf96c9	Identify and sink the 2 crucial cargo ships before they escape!	2 random crucial ships; fails when one leaves the zone (442-459, 519-523)
+L.4fcaf297993f655c	Sink both crucial cargo ships before they escape!	no order, no limit; fails when one leaves the zone (442-459)
+L.663bbf6c31d9fd5a	Sink the escorting cruisers Mikuma and Kitakami!	only the two cruisers count, not the destroyers and PT boats (119-121, 500)
+L.59fd68c775a0fba9	Sink all 12 cargo ships of the convoy!	all 12 cargo ships incl. the 2 crucial ones; the mission ends with the second crucial one (143-159, 519)
+L.e446befdc4f335dc	Identify the 2 crucial cargo ships by periscope!	untranslated; says how (703-733)
+L.f43f5ede7315aba0	Bring USS Midway safely to the marked escape point!	Midway has to reach the marked point; fails when she sinks (555, 591)
+L.4fd2e848640d26d3	Bring USS Midway to the marked escape point!	same as the briefing (555, 591)
+L.712465a321ef9d56	Sink both Japanese carriers, Hiryu and Zuiho!	both have to sink, by any weapon (373-375, 621)
+L.6ecbe9024c8b873b	Sink both Japanese carriers, Hiryu and Zuiho!	same as the briefing (621)
+L.477607b2d7a08f7b	Sink all enemy warships before they destroy your airfield!	all warships of the convoy; fails when the airfield is destroyed (639-649, 1015-1023)
+L.feea207a66ba44bc	Sink all enemy warships before your airfield is lost!	same as the briefing (639-649)
+L.6e83a63f5be0a0ac	Sink all 5 transports before the last enemy warship!	they do not escape; the mission ends with the last warship (667, 1108)
+L.f528a61e89593fac	Launch fighters to defend Midway!	untranslated
+L.e5a80616912ff3f3	Bring at least 1 of your 6 transports to the shore!	lead transport within 1500 m of the shore; fails when none of the 6 is left (286-288, 525, 541)
+L.6ae2bf3642c543bd	Hold off kamikazes about 4 min; keep 1 transport alive!	ends by itself after 225/255/285 s; fails when no transport is left (363-381, 603, 881)
+L.014c845e71d5a717	Sink the carrier Shinano without losing your submarine!	any weapon; fails when the own submarine is lost (664-670)
+L.0c11f0e5c5343793	Sink Shinano's 5 escorts before you sink her!	5 ships count, before Shinano sinks (634, 947, 1091)
+L.f0ab18751273b6f6	Sink the 2 fleeing Japanese transports!	tested in every phase, not only the first (505-509)
+L.9cc36d9e4b9e7e37	The hospital ship has been torpedoed!	untranslated
+L.5333442ecbddf406	At least 1 transport must reach the shore!	untranslated; fails only when none is left (525)
+L.aaa4aa50c0c66866	Shoot down the kamikazes, keep 1 transport afloat!	untranslated; fails only when none is left (603)
+L.f23a50ae9ed91d60	Sink the Shinano!	untranslated
+L.35c7bc3bffcddd14	Sink both supply ships before one reaches the bay!	both ships; fails when one comes within 300 m of the bay (475-477, 532)
+L.d4870fc8f29b3bdd	March 27th, 1943\nNear the Komandorski Islands	untranslated
+L.40029e5e9df0d41c	The lone cargo ship is going down!	rude and unclear joke; shown when the lone cargo ship is sunk (657)
+L.ccac5dfd8718d592	The Nachi is going down!	untranslated
+L.9b0570f38f5e5cb4	Shoot down both Betty bombers (Yamamoto is in one of them), then sink the 3 cargo ships!	2 bombers, both have to fall; the cargo ships are a primary too and not in the briefing (344-347, 711, 791)
+L.375b7d3436a7de2d	Shoot down both Betty bombers before they land!	two bombers; fails when one lands on Balalae (711, 736)
+L.15c384d87e5242b9	Sink all 3 cargo ships with your 3 B-25 squadrons!	3 ships, only 3 squadrons to do it (344-347, 395, 791, 808)
+L.8113370c04a0f28c	Stay below 100 m until the navigation point to avoid detection!	50 m of the script = 100 m on the altimeter ([scale_fire] shown_metres_per_km)
+L.d9a100fe834ac86c	Stay below 100 m until the navigation point!	until when was not told (670-685); 50 m of the script = 100 m on the altimeter ([scale_fire] shown_metres_per_km)
+L.5d749ab48a8d6c73	Yamamoto does not fly alone: hunt down his escort fighters before the last bomber falls.	has to be done before the last bomber falls (746-752); zh name
+L.95a7bc8fce61683f	April 18th, 1943\nThe Solomon Islands	untranslated
+L.c67142614e37c0f8	Your flight has been detected!	untranslated
+L.428a8a1a88390fa8	Squadrons left:	untranslated
+L.9c8140045f5397f6	Sink all 12 ships of the Japanese blockade!	all 12 ships of the three groups have to sink (342-429, 651)
+L.3eeaa73ae272e1d3	Sink all 35 transports of the convoy!	only the 35 transports count, not their escorts (439-484, 709)
+L.f1264961486d910d	Sink all 35 transports of the convoy!	only the 35 transports count, not their escorts (439-484, 709)
+L.409a028a41020675	Destroy both airfields and sink both carriers!	2 airfields and 2 carriers (432-433, 1124-1165, 817)
+L.ade1f0ac5fb9d8c7	Destroy both airfields and sink both carriers!	the capital ships do not count; 2 airfields and 2 carriers (1124-1165, 817)
+L.be5d398e90951c70	Sink the blockade ships!	untranslated
+L.292caf66d3ea718e	The Japanese supplies for Leyte have been sunk! - Mission Complete!	untranslated
+L.ae55ad802e6e4a6e	Sink all transports of the convoy!	untranslated; escorts do not count (709)
+usn07.obj_p1	Get at least 1 escort carrier, 1 battleship and 1 destroyer into position!	old text of USN07; three groups, one ship of each has to arrive (793-847, 1002-1122, 1302-1333); longer than the limit
+usn07.obj_p2	Destroy all guns and the HQ; keep 4 of 7 transports afloat until they take it!	old text of USN07; all guns, the HQ, and 4 of 7 transports (462-520, 1576, 1700, 1718)
+L.11c66da8358674d1	Get at least 1 of your 2 escort carriers into position!	fails only when both are lost (847); done near the marked point (793)
+L.46a211a97d4ec61c	Get at least 1 of your 2 battleships into position!	fails only when both are lost (1002); done near the marked point (1122)
+L.83249102ca17e4f2	Get at least 1 of your 2 destroyers into position!	fails only when both are lost (1333); done near the marked point (1303)
+L.21cf52af1abea457	The US has advanced far across the Pacific since the last naval battle of Guadalcanal.	untranslated
+L.be7e6a5469e77c1a	The island hopping campaign has forced the Japanese onto the defensive.	untranslated
+L.2669ba1fd0e0abaf	American Task Force 53 is tasked with capturing this crucial territory in the Gilbert Islands.	untranslated
+L.1c0294dce4206a9f	Tarawa Atoll is heavily defended by many gun installations and buildings.	untranslated
+L.3408f6a58c131c7a	The escort carriers USS Sangamon and USS Suwannee are heading into position for the invasion.	untranslated
+L.7fd1ba7dddb100cc	Radar has picked up numerous blips approaching these carriers.	untranslated
+L.e15c09a1c299cf93	You are given command of the flight decks of both carriers.	untranslated
+L.fbb4e430df226cf7	Launch fighter squadrons for combat air patrol!	untranslated
+L.cba5deba3aef4411	Mission Failed! - You have no planes left in the air!	rude; tested: no plane in the air (856-883)
+L.02657ded4969fada	Mission Failed! - We lost both of our carriers!	rude word, broken English
+L.033c1942781708ce	Now escort the fire support group into position!	untranslated
+L.550ea3d28a187a14	Mission Failed! - We lost both of our battleships!	untranslated; fails only when both are lost (1002-1012)
+L.8981987fc1658697	Now protect our destroyers on their way to the bombardment point!	untranslated
+L.6b760e803693950c	Mission Failed! - We lost both of our destroyers!	untranslated
+L.e4b83a4c7c68e6e9	You have protected the destroyers!	untranslated
+L.83898e83148f783d	Mission Complete! - Tarawa Atoll is now in American hands!	untranslated
+L.d22753367745fbe5	Mission Failed! - Too many transports lost!	untranslated
+L.aafea0c2eb2410db	Destroy all gun installations on Tarawa Atoll!	untranslated
+L.5e15c6f65eba0771	#Mission.Liveguns# gun installations left	untranslated
+L.469dac3cbc98ed7f	Both carriers are safe!	untranslated
+L.8ea9fa646c88ea83	Well done! Both battleships are still operational!	untranslated
+L.8002fd1a0fd8cfee	One of our battleships is going down!	untranslated
+L.bf317e6b9a5f3732	Great work! We didn't lose a destroyer!	untranslated
+L.2662b674ae4a0fb8	Retake USS Maine: bring your LST within 200 m of her!	LST within 200 m; the loss of the LST fails the mission (846, 878)
+L.15365e166db5dd2b	Bring your LST within 200 m of USS Maine!	within 200 m; the loss of the LST fails the mission (846, 878)
+L.457e8b166bcee302	Sink the vanguard without losing USS Maine or any of your 3 carriers!	fails when the Maine or one of the 3 carriers is lost (824)
+L.e892dd0f6a02c804	Destroy all 41 guns on the northwest island!	41 guns, every one has to go (398-439, 1001)
+L.0b08ab43fc4bcc9b	January 1st, 1944 - In the Fiji Islands...	untranslated
+L.caabfb48e3bd6e61	The Fijis are ours! - Mission Complete!	untranslated
+L.fdf41be4631bf8bc	Bring your LST within 200 m of USS Maine!	untranslated; the distance was not told (878)
+L.c0edf35422df9964	Protect USS Maine and your carriers from the vanguard!	untranslated; shorter
+L.01283e9c98bcdcbf	Distance to USS Maine: #Mission.Distance# #Mission.Measure#	untranslated
+L.dbec23dc2954f390	Keep at least 2 of your 4 transports afloat!	fails with fewer than 2 of 4 (1013)
+L.f82633537250fe7f	Secure all 6 locations: sink the enemy ships there!	6 places; all ships there have to be found and sunk (926-952); vi said "protect"
+L.d236d60d47b1ffc6	Secure all 6 locations: sink the enemy ships there!	6 places; all ships there have to be found and sunk (926-952)
+L.594dd6209d236a32	Sink both Japanese strike forces: all 17 ships!	two groups, 9 + 8 ships, destroyers count too (435-509, 874)
+L.e96e1fced0f6a8ca	Capture I-400: bring a ship or plane within 200 m!	ship or plane within 200 m (1067-1077)
+L.857ef1a8b99cebff	The northern Solomons are clear! - Mission Complete!	untranslated
+L.d1a60688d8b7e57b	Secure all locations: sink all enemy ships there!	untranslated
+L.21d3d86ffc5c9694	Keep at least 2 transports afloat!	untranslated
+L.7c65daabea30eb93	Shoot down both waves of enemy planes!	two waves (732-734, 1230)
+L.aac27ac48222138d	Sink all 12 Japanese carriers!	12 carriers (811, 1837-1962)
+L.a4464dad6e9c9437	Sink the 5 battleships before the last carrier!	5 ships; the mission ends with the last carrier (909, 2077-2082)
+L.c44ccf08c41227af	When few carriers are left, a battleship fleet will show up: sink it before the last carrier.	misleading: the mission ends when the last carrier sinks; the fleet comes with 5 or fewer left (865)
+L.b69c0c547e134b75	A couple of months after the Battle of the Bismarck Sea, the Japanese aim to retake the Fiji Islands from the Americans.	untranslated
+L.6bbf2a29ba6d85d4	Task Force 58 arrives in:	untranslated
+L.01ed79b247727cab	The Japanese carriers are heading for the bottom! - Mission Complete!	untranslated
+L.e435b4aa350f7759	Keep at least 7 of our capital ships afloat!	untranslated; fails already with 6 left (801)
+L.23f33a5c1211bc2b	Enemy carriers left: #Mission.CapitalNum#	untranslated
+L.9ea7a46c927b9c34	Original by Mr. Bullseye II (Some changes made by the KK Team in current version)\n\nMISSION 04 - Take part in the Marianas Turkey Shoot!	typo marianas
+L.431329765ffbc96f	Sink all 6 enemy carriers!	6 carriers, not 3 (1338-1343, 1580)
+L.1189ecdf7d393128	Reinforcements have arrived! Task Force 58.7 is now under your command!	untranslated
+L.2ebdae33a7a601c5	Mission Complete! - The Japanese forces have been destroyed!	untranslated
+L.9de9f93a2f7740ec	#Mission.Alive# carriers left!	untranslated
+L.f64f976e94c1c122	Sink all 20 ships of Kurita's Center Force!	20 ships (289-309, 517)
+L.934ef6045e070844	Dash south: bring USS Iowa to the marked escape point!	USS Iowa has to reach the marked point (556, 582)
+L.6ec9b1ae62f3de68	Center Force has been destroyed! - Mission Complete!	untranslated
+L.d88ad71d775528f8	Reach the escape point - Distance left: #Mission.Distance# #Mission.Measure#	untranslated
+L.288be2ce46072ed3	Sink Center Force!	untranslated
+L.aa2b2631b8c18ed4	Secondary: Shoot down 30 planes yourself - Shot down: #Mission.ShotDown#	untranslated; only own kills count (566)
+usn09.obj_p1_briefing	Keep 3 of 6 escort carriers afloat, then sink the Musashi and both waves of Center Force!	3 of 6 are enough (108-114, 1275); Musashi and Center Force are primaries too but not in the briefing (1323, 1650)
+usn09.obj_p1	Keep 3 of 6 escort carriers and USS Raymond afloat!	fails with fewer than 3 of 6 carriers or when your destroyer USS Raymond is lost (1275, 1437)
+L.db894e3bdddf41b5	Sink all 8 ships of Center Force's 1st wave!	8 ships (1804-1820, 1651)
+L.758e6736af1678b5	Sink all 8 ships of Center Force's 2nd wave!	8 ships (1836-1851, 1324)
+usn09.obj_s1	Destroy all 42 gun installations!	42 guns (216-257, 302, 1731)
+L.ccf7da8c23df7793	Test	Hungarian test text of the maker; its function is never called (2544-2546)
+L.c58d995ed8131c6a	The 1st wave of Center Force is destroyed!	untranslated
+L.9a7d58d80309389d	The 2nd wave of Center Force is destroyed!	untranslated
+L.fa70b28ed880de40	The Japanese are running out of options! - Mission Complete!	untranslated
+L.8f62c8e2aa5b46a6	Sink the remaining enemy carriers!	untranslated
+L.c6a994e671311a20	Keep USS Iowa afloat!	untranslated
+L.5c7cdf0651238e27	Carriers left: #Mission.CVNum#	untranslated
+L.56ba68a67f36c7e4	Secondary: Lose no ship of the Enterprise group!	untranslated; only the Enterprise group counts (680)
+L.b9036c8e79fa14a1	Sink the 4 cargo ships without losing a Black Cat!	4 ships; fails when one of the 2 Black Cats is lost (80-81, 783, 793)
+L.39590030388db560	Keep your Corsairs alive 5 minutes until Nautilus comes!	300 s; fails when your Corsair flight is shot down (1515, 1687); nothing else has to be held
+L.9df1feebf7f5ebe7	Rescue the survivors at all 10 marked points!	10 marked points, all of them (214-224, 1787)
+L.f8efa9f9112cab50	Sink all 6 PT boats before the 4th cargo ship sinks!	the time ends with the last of the 4 cargo ships, not with the first (783, 803)
+L.9ebb630d372e4145	One of our Black Cats was shot down!	maker's test word "Trash"; shown when a Black Cat is lost (793-795)
+L.4858dd47af61b545	Sink the enemy carrier!	untranslated
+L.da7c33aa85b9aca1	The enemy carrier is going down! - Mission Complete!	untranslated
+L.5ca2f87c455051bd	Mission Complete! - You have saved your comrades!	untranslated
+L.3f11e9f81672107a	Mission Failed! - We lost a fellow Black Cat!	untranslated
+L.bf48b86f0ab71b35	Mission Failed! - USS Nautilus is lost!	untranslated
+L.bcb9e05c0d8e2645	Mission Failed! - We did not give USS Nautilus enough time!	untranslated
+L.9df1f3ebf7f5d936	Come within 100 m of the marked points to save survivors!	untranslated; the distance was not told (2198, 2309)
+L.14b1a6f470a76922	Points left: #Mission.PointsLeft#	untranslated
+L.dab8e829b300dd4e	You failed to sink the cargo ships!	untranslated; line of the cargo ship objective, spoke of buildings (629)
+L.dd06f1b85de5efd8	The enemy base is out of action.	untranslated
+L.408ac748189aca72	You rescued the stranded survivors!	untranslated
+L.e1af7af247148664	Bonus 09 - Clear Rabaul and the northern Solomons for the US invasion.	Solomons with a capital
+L.d108565dc5c5c537	Keep at least 4 of your 10 battleships and carriers!	briefing named the third objective here; primary 2 fails when fewer than 4 of the 10 capital ships are left (985)
+L.59b3248ccd835223	Sink both Japanese fleets and all their reinforcements!	two fleets: JapWaveOne (1337, 1079) and JapWaveTwo + 28 reinforcement ships (1129-1135, 1472-1502)
+L.23b13ffba9f898f3	Capture the Zao at Pearl Harbor: bring a ship within 200 m of her!	the ship must come within 200 m (955); longer than the hud box, the distance is needed
+L.41162f01f7837221	We have captured a Japanese heavy cruiser!	untranslated; "taken over", capitals
+L.577f68852410b3d6	We have defeated the Japanese fleet that was stationed at Pearl Harbor! - Mission Complete!	untranslated; "was station"
+L.d06feabff0695b10	Keep at least 4 of our battleships and carriers afloat!	untranslated; same words as the objective (985)
+L.822e23fc7ab8d0e4	Keep at least 3 of our cruisers afloat!	untranslated; same words as the objective (1005)
+L.5bed0bc9de89017d	Battleships and carriers left: #Mission.USCapNum#	untranslated
+L.60c7231f2c85defb	Japanese ships left: #Mission.FinNum#	untranslated
+L.4181087963e770ac	Sink at least 5 of the 8 Japanese ships off San Jose!	done when 3 or fewer of the 8 ships are left (559)
+L.6683fa588e0f3e85	Sink at least 5 of the 8 Japanese ships off San Jose!	done when 3 or fewer of the 8 ships are left (559); also the head of the counter
+L.3d669faf6fbeaa9f	Keep the cargo ship USS James H. Breasted afloat!	no place of safety is tested: she must live until primary 1 is done (567, 589); CJK over the box only because of the Latin ship name
+L.158039384fb48544	Keep the cargo ship USS James H. Breasted afloat!	no place of safety is tested: she must live until primary 1 is done (567, 589); CJK over the box only because of the Latin ship name
+L.c570fbfe73c97775	Keep the enemy guns off your HQ: heavy damage to it will cost you this objective.	the mission is not lost, only this objective (538); the four translations said it was
+L.7d6a9cff6b7759ad	Ships left: #Mission.SCount#	untranslated; "ship(s)"
+usn12.obj_p1	Destroy all 14 marked AA guns and ships within 6 minutes!	14 marked AA guns, patrol boats and destroyers (228-242) in 6 minutes (318, 855, 1730); "defenses" says neither
+usn12.obj_p2	Protect the B-29 bombers: lose at most 8 of 15!	5 squadrons of 3 B-29s (1177); lost at 9 planes (322, 892)
+usn12.obj_p3	Destroy the train before it reaches the tunnel!	lost when the train reaches the tunnel (1301, 1316)
+usn12.obj_h1	Sink all 6 convoy ships before any of them escapes!	all 6 ships (210-216, 962); one that leaves fails it (1023-1030); vi one letter over the box
+L.d984bc7444004bd5	The bridge is still standing!	untranslated
+L.08ee3a5c412b8cb4	The B-25 squadron is down!	untranslated; "B25"
+L.048bdb8763425575	Sink the 4 damaged battleships and their 12 escorts!	4 battleships (744); the mission goes on only when the 12 escorts are sunk too (756)
+L.8707810ffa372956	Sink the 4 damaged battleships and their 12 escorts!	4 battleships (744); the mission goes on only when the 12 escorts are sunk too (756)
+L.cba25dabd6b969ca	Destroy all 34 coastal and anti-aircraft guns!	16 coastal guns and 18 heavy AA guns (475-521, 776)
+L.d34594a3a21b1d32	Destroy all 34 coastal and anti-aircraft guns!	16 coastal guns and 18 heavy AA guns (475-521, 776)
+L.4c34d095c832bb7a	Don't lose any of your 8 carriers!	fails when 7 or fewer of the 8 are left (666)
+L.ab90f5e7193c1669	This is an opportunity to destroy them!	untranslated; "oppurtunity"
+L.8330ebee5c8e3e73	USS Laffey must survive for about 21 minutes!	untold ship and time: 2+4+6+4+5 minutes until the kamikazes retreat (734, 860, 571, 864, 762)
+L.37276ef91832b5a0	USS Laffey must survive for about 21 minutes!	untold ship and time: 2+4+6+4+5 minutes until the kamikazes retreat (734, 860, 571, 864, 762)
+L.c1eb2ee913640c4c	Don't lose either of your two LCS support ships!	fails when one of the two LCS sinks (244-246, 679-682)
+L.d500f1a380713cc0	Keep Enterprise and at least 1 of 6 transports afloat!	fails when all 6 transports or Enterprise are lost (990)
+L.94799d7e7f2b579f	Keep Enterprise and at least 1 of 6 transports afloat!	untranslated; same words as the objective (990)
+L.25e91ed4043584af	Sink all 14 blockade ships within 60 minutes!	14 ships (556), 3600 s after the sighting (2064)
+L.bbc9030ccdef05eb	Destroy Yamato, Musashi, 4 carriers and 6 Ohka squadrons!	the 6 squadrons of Ohka bombers count too (1703-1709, 1804-1818, 1186)
+L.1d2b0ba20bb8c06e	Destroy Yamato, Musashi, 4 carriers and 6 Ohka squadrons!	the 6 squadrons of Ohka bombers count too (1703-1709, 1804-1818, 1186)
+L.237a4995f62f66cb	Destroy all 9 ships of the escaping convoy!	9 ships (631-640)
+L.9f8367071ba89c88	Destroy all 11 enemy fortifications!	11 different units, no "neutralize" by capture (798-810)
+L.4f43c0151dd1ea40	Destroy all 11 enemy fortifications!	11 different units, no "neutralize" by capture (798-810)
+L.29474beb610a6d94	Destroy the blockade before Yamato gets here!	untranslated; "the Yamato"
+L.59a066b4f8fd963a	Crush Japan's last stand!	untranslated; apostrophe
+L.79e100276e6c2bfa	Refine your skills: sink 3 waves of enemy ships!	says nothing to do; the event is 3 waves of enemy ships (DDAttackPhase, 1032)
+trn.nar_pri1	Refine your skills: sink 3 waves of enemy ships!	says nothing to do; the event is 3 waves of enemy ships (DDAttackPhase, 1032)
+L.248c0d7aab0f0009	The year is 1944, and the tide of war has turned against the United States. After a series of devastating losses in the Pacific, the unthinkable happened: the Japanese Empire successfully invaded and took control of Hawaii. Pearl Harbor, once the heart of American naval power in the Pacific, now lies in enemy hands, its iconic shores turned into a fortress of Japanese dominance. In the months following the loss of Hawaii, American forces have been battered on all fronts. Every attempt to push back the Imperial Japanese Navy has failed, with the U.S. suffering crushing defeats at sea, in the air, and on land. Morale is at an all-time low. The war effort appears doomed as Japan tightens its grip on the Pacific, pushing its influence further east toward the American mainland. But all hope is not lost. In a final, desperate attempt to reclaim Hawaii, the U.S. Navy has assembled its last remaining fleet, a task force of unprecedented strength and firepower. At its heart are the legendary USS Enterprise with the last of the great carriers, and the mighty USS Missouri, the flagship of the U.S. battleship fleet. These giants, alongside a flotilla of warships, destroyers, and support vessels, represent the final hope for American dominance in the Pacific. The mission: retake Hawaii from Japanese control by any means necessary. But for the brave sailors and pilots aboard the fleet, they know the truth: the odds are against them. The Japanese forces are entrenched, their defenses impenetrable, and their resolve unshakable. With each passing day, the enemy grows stronger, digging deeper into the heart of Hawaii, turning its beaches and jungles into a fortress bristling with anti-aircraft guns, fighter planes, and warships. As the fleet steams toward Hawaii, a sense of inevitability grips the crew. They know this battle may very well be their last. Yet, they fight not for themselves, but for the millions of Americans back home, for the hope that, against all odds, the Stars and Stripes will once again fly over the islands. With courage in their hearts and steel in their veins, the men of the fleet prepare for what may be the most decisive battle of the war. They know the fight ahead will be grueling, and many may not return. But for the United States Navy, there is no choice: Hawaii must be retaken, or the Pacific will be lost forever. This is their final stand. The fate of the Pacific hangs in the balance. Will the fleet's sacrifice turn the tide of the war, or will the United States fall further into the darkness of defeat? The Battle for Hawaii is about to begin...	no Iowa and six US carriers in the mission; Missouri is there
+L.b5d379592f9a1768	Facing odds that no single ship ever endured, the USS Laffey survived the encounter, though terribly damaged. She suffered 32 killed and 71 wounded, and survived thanks in no small part to the fighter aircraft that rushed in to assist. When Captain Becton was asked if he wanted to abandon ship, he famously replied: 'No! I'll never abandon ship as long as a single gun will fire.' The war was over for the USS Laffey.	"in no part" said the opposite
+L.11e7fc0eef4a161d	The Japanese have been resoundingly defeated. They caused minor damage to ships in port but lost several battleships and carriers, as well as pilots, achieving the opposite effect of the Japanese goals. With multiple ships also severely damaged, the Japanese are even further down on resources and will certainly not come near Australia again!	the ships lost: battleships and carriers (one battlecruiser)
+L.8156a0d9af3a7478	Despite the unpreparedness of the island, the United States has managed to stop a great threat to the Philippine Islands. This wasn't the first time the US was in this situation. Like Samar, the US were against all odds from the Japanese but managed to emerge victorious in the end. With the last of their ships withdrawing, the Philippines are safe from any other incoming attacks from the Japanese. The Philippines are safely in US hands, but the US are far from seeing a white flag from Japanese Empire.	grammar
+L.885d2b4932a3ee35	American island hopping efforts can no longer overlook Japanese airfields in the remote Fijian islands. Furthermore the Japanese have captured a South Dakota(1920) class battleship. It is now time to retake these islands. A night raid from USS Reprisal's task force is allocated to take care of USS Maine, while USS Montana will lead the invasion. A swift victory is key!	the captured ship in the mission is USS Maine
+L.1cbfa3d258b63150	As the US Navy begins to retake the Marshall and Gilbert islands, the Japanese have sent a convoy including two carriers to reinforce their bases. American assets are stretched thin so we must defend these bases with all we have!	two carriers: Hiryu and Zuiho
+L.c9d430a3a3187cdc	Rear Admiral Sprague's carriers were ambushed by a goliath Japanese force that was valiantly pushed back. Now, after Kinkaid's desperate call for help, it's your job to intercept them at the San Bernardino strait and take revenge for the sailors of Taffy 3. Give 'em hell! 	grammar
+L.21e92419527d840e	With Center Force destroyed, the Japanese navy is but a shadow of its former self and the path to the Volcano and Ryukyu islands is clear, all Japanese forces left in the theater are either routed or sunk, you truly gave them hell!	capital letter
+FE.weaponlib_aarocket_d3	The Japanese Navy's 12 cm 28-barrel AA rocket launcher, mounted on ships. It fires salvos of rockets that throw up a barrage in front of attacking aircraft.	maker's placeholder
+L.40bc942d61a61d81	Keep at least one of the subs Gato and Skate afloat!	"lose not both" reads as "lose none"; fails only when both are lost, l.874; same words as the briefing
+FE.opt_japanese	Japanese	the game shows broken letters (UTF-8 of the Japanese name read as another code)
+FE.unitlib_kumatorpedo_d3	In the second half of 1941, the Japanese Navy decided to convert a few existing old Kuma Class light cruisers to a so-called "torpedo cruiser", intended to be used in the newly formed "Night Battle Force" as torpedo carriers. After removing the seaplane catapult and some of the guns they completely reworked the mid section of the ship, and equipped five quadruple torpedo mounts on each side of the ship. With 40 tubes in total, these torpedo cruisers are capable of firing 20 Long-Lance torpedoes from each side, making them the deadliest torpedo-carrying ships afloat. Following the battle of Midway, some of the torpedo tubes were removed and these ships were converted to fast transports, however they never saw real combat in their planned role. As they are only lightly armored like the other Kuma Class cruisers, and have only a few AA guns for air defense, they are extremely vulnerable to air attacks, and a smart commander should only use them with sufficient air and or sea cover.	40 tubes in all, 20 a side
+L.f355f0ff5a8f6d18	In October 1944, the Imperial Japanese Navy now relied on their battleships and heavy cruisers to threaten any incoming allied attacks. On the 23rd of October, 2 large naval task forces threaten the US 7th Fleet's beach landings on Leyte Gulf. The IJN Center Force, led by Vice Admiral Takeo Kurita, sails to reach the north side of the gulf while the IJN Southern Force makes their attack from the south. Leading the IJN Southern Force was Vice Admiral Shoji Nishimura. On the night of the 25th, Nishimura's Southern Force plans to sail through the Surigao Strait in order to reach Leyte Gulf. With the US 3rd Fleet busy fighting the IJN Northern Decoy Force at Cape Engano, it almost seemed like the Southern Force was safe from  enemy attacks. Luckily for the US Navy, tonight will spring the trap against this force.	his rank, as in L.15877a0fb23291a0
+hints.gameplay_hint_orderspermanent_pc	#Control.NarrativeParam# #Control.NarrativeParam2# #Control.NarrativeParam3# #Control.NarrativeParam4# : Hold to Select Order #### #Control.NarrativeParam5# : Release to Activate Order	keys are not tilted
+FE.tutoriallib_44_pc	The map screen can be accessed from the main game screen by pressing #Control.NarrativeParam#.  It shows you the entire mission environment, as well as all friendly and detected enemy units. Your currently selected unit is highlighted in yellow.##You can move the cursor around with the mouse and zoom in on the map with #Control.NarrativeParam2#. To zoom back out, use #Control.NarrativeParam3#.##When the map is zoomed in all the way, extra detail is revealed, such as land fortifications and individual squadron members.##At the intermediate level, you can still see individual ships, but plane squadron members and land units become hidden.##At the highest level of zoom, all that is shown is the flagship or squadron leader for each unit formation.##Apart from keeping the main game screen's information panels the map shows you the status of your various objectives. A grey number means the objective is still active. A green number means an objective has been completed, while a red one means it has been failed.##To review a mission's objectives, press #Control.NarrativeParam4# to enter Objective mode. When you are in Objective mode, you can cycle through your objectives by using #Control.NarrativeParam5# and #Control.NarrativeParam6#. To exit objective mode, press either #Control.NarrativeParam4# or #Control.NarrativeParam7#. When not in Objective mode you can cycle through various map filters with #Control.NarrativeParam8#.	nothing to pull on a PC
+ijn05.hint_1_desc	To capture an island, move your ships close enough to cause the capture bar to appear. The more ships you have in range the faster the bar moves in your favor. LST's and landing boats cause the bar to move even faster. When the capture bar appears press #ICON_BUMPER_RIGHT#  to launch landing craft.	transports launch landing craft
+ijn05.hint_1_desc_pc	To capture an island, move your ships close enough to cause the capture bar to appear. The more ships you have in range the faster the bar moves in your favor. LST's and landing boats cause the bar to move even faster. When the capture bar appears press #Control.NarrativeParam#  to launch landing craft.	transports launch landing craft
+ijn05.hint_loadinghint_1	To capture a base move your troop transports close to the shore and launch landing craft.	transports launch landing craft
+hints.gameplay_hint_landing1stget	Landing Range#### You are now in landing range. Troop Transports and LST's can launch landing craft from this range. Press #ICON_BUMPER_RIGHT# to launch landing craft.	transports launch landing craft
+hints.gameplay_hint_landing1stget_pc	Landing Range#### You are now in landing range. Troop Transports and LST's can launch landing craft from this range. Press #Control.NarrativeParam# to launch landing craft.	transports launch landing craft
+L.022b2d963eed400c	Sir, we have further bogeys inbound. They look like Kate torpedo bombers.	an aircraft type is no class
+L.ddc7bf28c2167954	As our carriers deal with the Americans, we have sent our older battleships to protect our landings at Kota Bharu, the beginning of our invasion of British Malaya. If we are able to take the bases stationed this close to the other British territories, we will be in a prime position to kick them out of the Pacific for good. The troop transports we sent have made it to their destination, but we have spotted a large British surface fleet sailing at flank speed towards us. We have multiple waves of land-based bombers heading to intercept, and the British are seemingly without much air cover. Their overconfidence will be their downfall. Show them what the Imperial Japanese Navy's air arm can do! If they weasel their way out of total destruction by air, we can ensure victory through our battleships and torpedo boats. The landings must be protected at all costs!	Japan had no air force of its own, the bombers are the navy's
+FE.achievement_trainkiller_desc	Use the exploding refinery to destroy the train in Air Raid Against Indochina.	the blast destroys the train, usn_12_indochina.lua
+ingame.shipnames_ikachuki	Ikazuchi	misspelt
+usn04.obj_h1	Eliminate the destroyers Ikazuchi and Inazuma!	misspelt
+mp12.hint_escort_desc_ijn	Six enemy repair ships are rushing to the aid of a crippled battleship at the harbour entrance. Prevent the repairs taking place and destroy the battleship! Do not lose your carriers.	mp12.obj_escort_s1: 6 repair ships
+FE.weaponlib_13mmaa_d1	Type: AA##Range: 0.54 NM / 1000 M##Damage: 16##Rate of Fire: 100 RPM	decimal point
+FE.weaponlib_25mmaa_d1	Type: AA##Range: 0.86 NM / 1600 M##Damage: 16##Rate of Fire: 100 RPM	decimal point
+FE.weaponlib_bofors_d1	Type: AA##Range: 0.86 NM / 1600 M##Damage: 20##Rate of Fire: 120 RPM	decimal point
+FE.weaponlib_browning_d1	Type: AA##Range: 0.43 NM / 800 M##Damage: 18##Rate of Fire: 600 RPM	decimal point
+FE.weaponlib_casemate_turret_d1	Type: Artillery##Range: 0.81 NM / 1500 M##Damage: 120##Blast Damage: 30##Rate of Fire: 11 RPM	decimal point
+FE.weaponlib_clemson_turret_d1	Type: Artillery##Range: 0.81 NM / 1500 M##Damage: 120##Blast Damage: 30##Rate of Fire: 11 RPM	decimal point
+FE.weaponlib_cleveland_turret_d1	Type: Artillery##Range: 1.02 NM / 1900 M##Damage: 150##Blast Damage: 40##Rate of Fire: 9 RPM	decimal point
+FE.weaponlib_deruyter_turret_d1	Type: Artillery##Range: 1.02 NM / 1900 M##Damage: 150##Blast Damage: 40##Rate of Fire: 9 RPM	decimal point
+FE.weaponlib_dualflak_d1	Type: AA##Range: 1.08 NM / 2000 M##Blast Damage: 40##Rate of Fire: 11 RPM	decimal point
+FE.weaponlib_fletcher_turret_d1	Type: Dual Purpose##Range: 0.81 NM / 1500 M##Damage: 120##Blast Damage: 30##Rate of Fire: 11 RPM	decimal point
+FE.weaponlib_fubuki_turret_d1	Type: Dual Purpose##Range: 0.81 NM / 1500 M##Damage: 120##Blast Damage: 30##Rate of Fire: 11 RPM	decimal point
+FE.weaponlib_iowa_turret_d1	Type: Artillery##Range: 1.62 NM / 3000 M##Damage: 280##Blast Damage: 100##Rate of Fire: 5 RPM	decimal point
+FE.weaponlib_japaircraft_gun_d1	Type: AA##Range: 0.43 NM / 800 M##Damage: 20##Rate of Fire: 600 RPM	decimal point
+FE.weaponlib_japflak_gun_d1	Type: Dual Purpose##Range: 0.81 NM / 1500 M##Damage: 120##Blast Damage: 30##Rate of Fire: 11 RPM	decimal point
+FE.weaponlib_japsub_gun_d1	Type: Artillery##Range: 0.81 NM / 1500 M##Damage: 120##Blast Damage: 30##Rate of Fire: 11 RPM	decimal point
+FE.weaponlib_japtorp_d1	Type: Torpedo##Range: 1.35 NM / 2500 M##Damage: 250##Blast Damage: 50##	decimal point
+FE.weaponlib_japtype97mg_d1	Type: AA##Range: 0.43 NM / 800 M##Damage: 14##Rate of Fire: 600 RPM	decimal point
+FE.weaponlib_kgv_sec_turret_d1	Type: Dual Purpose##Range: 0.81 NM / 1500 M##Damage: 120##Blast Damage: 30##Rate of Fire: 11 RPM	decimal point
+FE.weaponlib_kgv_turret_d1	Type: Artillery##Range: 1.62 NM / 3000 M##Damage: 250##Blast Damage: 100##Rate of Fire: 5 RPM	decimal point
+FE.weaponlib_northampton_turret_d1	Type: Artillery##Range: 1.18 NM / 2200 M##Damage: 200##Blast Damage: 55##Rate of Fire: 7 RPM	decimal point
+FE.weaponlib_oerlikon_d1	Type: AA##Range: 0.54 NM / 1000 M##Damage: 16##Rate of Fire: 200 RPM	decimal point
+FE.weaponlib_quadaa_d1	Type: AA##Range: 0.86 NM / 1600 M##Damage: 16##Rate of Fire: 120 RPM	decimal point
+FE.weaponlib_repulse_sec_turret_d1	Type: Dual Purpose##Range: 0.81 NM / 1500 M##Damage: 120##Blast Damage: 30##Rate of Fire: 11 RPM	decimal point
+FE.weaponlib_repulse_turret_d1	Type: Artillery##Range: 1.62 NM / 3000 M##Damage: 250##Blast Damage: 100##Rate of Fire: 5 RPM	decimal point
+FE.weaponlib_tone_turret_d1	Type: Artillery##Range: 1.18 NM / 2200 M##Damage: 200##Blast Damage: 55##Rate of Fire: 7 RPM	decimal point
+FE.weaponlib_usaircraft_gun_d1	Type: AA##Range: 0.43 NM / 800 M##Damage: 14##Rate of Fire: 600 RPM	decimal point
+FE.weaponlib_ustorp_d1	Type: Torpedo##Range: 1.35 NM / 2500 M##Damage: 250##Blast Damage: 50##	decimal point
+FE.weaponlib_yamato_sec_turret_d1	Type: Artillery##Range: 0.97 NM / 1800 M##Damage: 150##Blast Damage: 40##Rate of Fire: 8 RPM	decimal point
+FE.weaponlib_yamato_turret_d1	Type: Artillery##Range: 1.78 NM / 3300 M##Damage: 300##Blast Damage: 125##Rate of Fire: 5 RPM	decimal point

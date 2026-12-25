@@ -1,0 +1,145 @@
+mission	slot	old	new	reason
+BSM10	brief primary 1	Repel the air raid!	Repel 3 air raid waves! Save an airfield or the shipyard!	test = 3 waves; fails when airfields and shipyard are all dead (519, 562)
+BSM10	hud primary 1	Repel the air raid!	Repel 3 air raid waves! Save an airfield or the shipyard!	test = 3 waves; fails when airfields and shipyard are all dead (519, 562)
+BSM10	run	Repel the air raid!	Repel 3 air raid waves! Save an airfield or the shipyard!	test = 3 waves; fails when airfields and shipyard are all dead (519, 562)
+ESMP03	hud primary 6	Scuttle the USS Hornet	Finish off USS Hornet with a torpedo	one torpedo hit by the player on the wreck (1420-1432); vi, ja, zh say that the crew sinks its own ship
+ESMP03	run	Scuttle the USS Hornet	Finish off USS Hornet with a torpedo	one torpedo hit by the player on the wreck (1420-1432); vi, ja, zh say that the crew sinks its own ship
+ESMP07	brief primary 2	Do not lose more than 5 ships	Losing either battleship ends the mission!	the 5-ship limit is only the secondary objective in the script, it stood twice in the briefing; l.647-651, 700-707
+ESMP09	brief primary 1	Cripple the US forces around Leyte	Sink all 6 US escort carriers before they escape, then the 4 that follow within 60 minutes!	the second carrier group (primary 3, 60 min) had no line in the briefing (599-602, 632, 728)
+ESMP11	brief primary 1	Reach Okinawa with the Yamato	Reach Okinawa with the Yamato, then destroy every land installation on the coast!	primary 3 (all land installations, 623) had no line in the briefing
+HRV	hud hidden 1	Sink all enemy ships in the area!	Sink all other ships before the last capital ship!	only for HRV: the others must sink before the last capital ship ends the mission (752-800)
+IJN02	brief primary 1	Protect your transports!	Keep at least 6 of your 9 transports afloat!	fails when 5 or fewer of the 9 transports are left (340-349, 570)
+IJN02	hud primary 1	Protect your transports!	Keep at least 6 of your 9 transports afloat!	fails when 5 or fewer of the 9 transports are left (340-349, 570)
+IJN03	hud primary 3	Destroy all land installations!	Destroy all coastal guns, AA guns and fortresses!	LandInstallations = Heavy AA, Light AA, Coastal Gun, Fortress; shipyards are secondary 2 (1057-1063, 598)
+IJN04	hud primary 3	Reach the nav point!	Sink the whole ABDACOM fleet!	no nav point is tested: completed when every ship of both ABDACOM waves is sunk (559-567)
+IJN05	brief primary 1	Protect your transports!	At least one of your 2 transports must survive!	fails only when both transports are lost (371-373, 752)
+IJN05	brief primary 2	Capture all enemy bases!	Capture both enemy bases!	two bases, HQ2 and CB1 (543-545, 824)
+IJN05	hud primary 1	Protect your transports!	At least one of your 2 transports must survive!	fails only when both transports are lost (371-373, 752)
+IJN05	hud primary 2	Capture all bases!	Capture both enemy bases!	two bases, HQ2 and CB1 (543-545, 824)
+IJN06	brief primary 2	Destroy all enemy capital ships!	Sink the Hermes, beat off the air raid, then sink all 11 Force A capital ships!	covers primaries 4, 5, 2 and 3: Hermes (701), air raid (717), the 11 capital ships of Force A (772, 1385-1396)
+IJN07	brief primary 2	Sink the convoy!	Sink the whole convoy, warship escorts included!	ConvoyGang holds the 34 cargo ships and their 11 warships, all must be sunk (970-1062, 616)
+IJN07	hud primary 2	Sink all enemy transports!	Sink the whole convoy, warship escorts included!	not only the transports: ConvoyGang holds the 11 escorting warships too (970-1062, 616)
+IJN08	brief primary 1	Sink the enemy convoy!	Sink all 6 fleeing cargo ships!	only the 6 cargo ships count; the destroyers are secondary 1 (295-301, 507)
+IJN08	brief primary 2	Protect your transports!	At least one of your 2 troop transports must survive!	fails only when both transports are lost (577, 1206-1208)
+IJN08	hud primary 3	Destroy all enemy installations!	Destroy all 4 airfields and all 4 shipyards!	Installations = 4 airfields + 4 shipyards, nothing else (235-259, 587)
+IJN09	brief primary 2	Reach the nav point!	Bring your transports to the nav point!	measured from the first living transport, not from the player (757-775)
+IJN10	brief primary 1	Protect your transports!	At least one of your 6 transports must survive!	fails only when all 6 transports are lost (550-556, 906)
+IJN10	brief primary 2	Capture all bases!	Capture all 3 bases!	three bases: Port Moresby, the airfield headquarters, the radar station (574-577, 944)
+IJN10	brief primary 3	Destroy enemy reinforcements!	Shoot down all enemy planes before they reach Port Moresby!	the reinforcements are planes: USPlanes = Skytrains, B-25s, Warhawks (1069, 1722); lost when they get within 1800 m (1089-1093)
+IJN10	hud primary 1	Protect your transports!	At least one of your 6 transports must survive!	fails only when all 6 transports are lost (550-556, 906)
+IJN10	hud primary 2	Capture all bases!	Capture all 3 bases!	three bases: Port Moresby, the airfield headquarters, the radar station (574-577, 944)
+IJN11	brief primary 2	Reach the nav point!	The supply ship must reach the nav point!	the supply ship must get there, not the player (610-626); same as the map line
+IJN11	brief primary 4	Destroy the blockade!	Sink all 8 ships of the blockade!	all of HenryGang must be sunk (1177-1185, 750); vi said "break through"
+IJN11	hud primary 4	Sink the blockade!	Sink all 8 ships of the blockade!	all of HenryGang must be sunk (1177-1185, 750)
+IJN12	brief primary 1	Reach the nav point!	Keep the I-400 afloat, reach the nav point and sink the enemy carrier!	primaries 1, 2 and 4: I-400 lost = failed (548); find and sink the Essex (572, 911-917)
+IJN12	brief primary 3	Crush the Americans!	Sink all American ships with your surface fleet!	all ships of FreedumbGang must be sunk; the player has the Izumo fleet here (646, 658, 1043)
+IJN12	hud primary 2	Reach the nav point!	Head for the nav point and find the enemy carrier!	completed by the sighting of the carrier (unit Essex, shown as USS Bonne Homme Richard), not by a position (911-913)
+IJN12	hud secondary 1	Destroy the enemy cruisers!	Sink both cruisers escorting the enemy carrier!	two cruisers, North1 and North2 (366-368, 584)
+IJN13	brief primary 1	Sink the convoy!	Sink all 10 ships of the convoy; keep at least 1 of your 2 submarines!	all 10 of ConvoyGang (6 merchants + 4 destroyers) must sink, l.490; fails when both own submarines are lost, l.502
+IJN13	hud primary 1	Sink the enemy convoy!	Sink all 10 ships of the convoy!	10 ships incl. 4 destroyers, l.295-305, 490
+IJN13	run	Sink the enemy convoy!	Sink all 10 ships of the convoy!	10 ships incl. 4 destroyers, l.295-305, 490
+IJN14	hud primary 2	Protect your transports!	Keep at least 1 of your 4 transports afloat!	fails only when all 4 are lost, l.697-701, 1468
+IJN14	hud primary 3	Destroy all enemy installations!	Destroy all 22 guns, 6 destroyers and 8 PT boats!	not only installations: LandInstall also holds Clem1-6 and 8 PT boats, l.356-392, 709
+IJN15	brief primary 2	Capture the bases!	Capture both bases; keep at least 1 of 4 carriers and 1 of 6 transports afloat!	CapCount == 2, l.781; fails when all 4 carriers, l.705, or all 6 transports, l.715, are lost
+IJN15	brief primary 3	Destroy all enemy carriers!	Sink all 5 American carriers!	USCV = Wasp + Essex1-4, l.823, 1382-1466
+IJN15	hud primary 2	Protect your carriers!	Keep at least 1 of your 4 carriers afloat!	fails only when all 4 are lost, l.705, 450
+IJN15	hud primary 3	Protect your transports!	Keep at least 1 of your 6 transports afloat!	fails only when all 6 are lost, l.715, 456
+IJN16	brief primary 2	Protect your transports!	Keep at least 1 of your 6 transports afloat!	fails only when all 6 are lost, l.626, 1178
+IJN16	brief primary 3	Capture all bases!	Capture all 4 bases!	CapCount == 4, l.671, 337
+IJN16	hud primary 2	Protect your transports!	Keep at least 1 of your 6 transports afloat!	fails only when all 6 are lost, l.626, 1178
+IJN16	hud primary 3	Capture all bases!	Capture all 4 bases!	CapCount == 4, l.671, 337
+IJN16	hud primary 4	Sink all enemy capital ships!	Sink all 24 ships of the US reinforcements!	not only capital ships: ReinShips also holds the destroyers and 3 troop transports, l.749, 1254-1328
+IJN17	brief primary 3	Protect your transports!	Keep at least 1 of your 4 transports afloat!	fails only when all 4 are lost, l.577, 1223
+IJN17	brief primary 4	Capture all bases!	Capture all 4 bases!	CapCount == 4, l.609, 285
+IJN17	brief secondary 1	Sink all enemy carriers!	Sink all 6 enemy carriers!	USCV = Essex1-6, l.686-690, 948-1032
+IJN17	hud primary 1	Recon the area!	Scout the 2 nav points until you find our light cruiser!	phase 1 ends when one of the two friendly cruiser groups at the nav points is sighted, l.1660-1703
+IJN17	hud primary 3	Capture all bases!	Capture all 4 bases; keep 1 of 4 transports afloat!	CapCount == 4, l.609; the transports have no line of their own on the hud, fail when all 4 are lost, l.577
+IJN17	hud secondary 1	Destroy all enemy carriers!	Sink all 6 enemy carriers!	USCV = Essex1-6, l.686-690, 948-1032
+IJN17	run	Sink all enemy carriers!	Sink all 6 enemy carriers!	USCV = Essex1-6, l.686-690, 948-1032
+IJN18	brief primary 2	Hold out until reinforcements arrive!	Hold out for 9 minutes or reach the escape point!	countdown 540 s or the nav point, l.591, 792
+IJN18	brief primary 3	Crush the Americans!	Sink the Montana group and all other US ships left!	USNShips = MontyGang (15) + what is left of the first two groups, l.650, 838
+IJN19	hud secondary 1	Don't lose any carriers!	Don't lose any of your 4 carriers!	same as the brief: 4 carriers, l.685-689, 941
+IJN19	run	Hold out until reinforcements arrive!	Hold out: sink the North Carolina and Iowa groups!	phase 3 ends when both US groups are dead, not after a time, l.620-628, 895
+IJN22	hud primary 3	Sink the blockade!	Or sink all 5 ships of the blockade!	5 ships; either this or primary 2 wins the mission, l.738-752, 768-772
+IJN25	hud primary 1	Sink the enemy carriers!	Sink all 4 enemy carriers!	4 carriers, l.604
+IJN25	hud primary 3	Sink all enemy capital ships!	Sink waves 1 and 2 and wave 3's battleships and cruisers!	waves 1 and 2 must sink whole, of wave 3 only battleships and cruisers count, l.640-684, 1350-1354
+IJN25	run	Sink the enemy carriers!	Sink all 4 enemy carriers!	4 carriers, l.604
+IJN27	brief primary 3	Destroy enemy reinforcements!	Sink the 5 capital ships and 6 transports of the enemy reinforcements!	5 capital ships l.919, then the landing group's 6 transports l.935
+IJN27	hud primary 4	Sink the enemy reinforcements!	Sink all 5 capital ships of the enemy reinforcements!	Targets = Enterprise, Hornet, Alaska, South Dakota, Alabama; the escorts are not needed, l.919
+IJN27	hud primary 5	Protect your transports!	Keep at least 1 of your 4 transports afloat!	fails only when all 4 are lost, l.703
+IJN28	brief primary 1	Sink all enemy ships!	Sink the first attackers, then the Iowa and Alaska groups; lose at most 4 of 9 capital ships!	3 waves: InitAttackers l.961, then the Backline of 20 ships l.926; fails when fewer than 5 of 9 capital ships are left, l.914
+IJN28	hud primary 2	Sink all enemy ships!	Sink the first attackers, then the Iowa and Alaska groups!	InitAttackers l.961, then the Backline l.926; other US ships are not needed
+IJN30	hud primary 1	Repel the air raid!	Shoot down the B-29s! Hold at least 1 airfield!	test = all B-29 squadrons dead; fails when no airfield is left (544-556)
+IJN30	hud primary 2	Sink all enemy attackers!	Hit USS Michigan or the carrier Enterprise!	completes with the first hit on USS Michigan or Enterprise (1160-1216)
+IJN31	hud primary 1	Protect your transports!	Keep at least 1 of your 4 transports afloat!	fails only when all 4 transports are lost, l.938
+IJN31	run	Protect your transports!	Keep at least 1 of your 4 transports afloat!	fails only when all 4 transports are lost, l.938
+IJN36	brief primary 1	Reach the escape point!	Reach the escape point; Yamato and Yashima must both survive!	primary 4 (both flagships must live, l.396-398, 581) was missing in the briefing
+IJN37	hud hidden 1	Sink all enemy ships in the area!	Sink every enemy warship in the strait (not the PT boats)!	all ships of USN; the PT boats are not in it, l.487, 640, 855-868
+IJN38	brief primary 3	Destroy the enemy carriers!	Sink all 8 enemy carriers; lose no more than 4 of your own 7!	8 carriers, l.1108-1226; added primary 4, which was missing in the briefing, l.708
+IJN38	run	Destroy the enemy carriers!	Sink all 8 enemy carriers!	8 carriers, l.1108-1226, 844
+JM06	hud hidden 1	ijn06.obj_h1	Sink both destroyers escorting the supply convoy!	2 destroyers (183, 186, 1176); the key itself stands in englishauthentic.lan1, where no polish reaches it
+JM12	hud primary 1	Protect your transports!	Keep at least 1 of your 4 transports afloat!	fails only when all 4 transports are lost, l.1048
+JM12	hud primary 2	Capture all bases!	Capture all 4 bases!	all 4 command buildings, l.1212
+JM13	brief primary 1	Repel the American air raids!	Defend Wake: shoot down 4 waves of bombers, sink both carriers and all 6 landing ships!	the briefing has 1 primary, the map 3: air raids, carriers, landing ships, l.749-757, 868-877, 1029
+JM14	brief primary 1	ijn12.obj_p1	Fly to the German submarine and land within 200 m of it!	briefing: 2 lines for 7 primaries; 1 = the flight and the landing, l.693, 722
+JM14	brief primary 2	ijn12.obj_p2	Then sink at least 7 of 12 convoy ships without losing I-52 or U-530, and escape!	2 = the convoy attack and the escape, l.1255, 1100
+JM15	hud primary 2	Sink the escaping cargo ships!	Sink all 7 escaping cargo ships!	7 ConvoyTargets; fails when one reaches the exit, l.319-325, 1187-1199
+JM15	run	Sink the escaping cargo ships!	Sink all 7 escaping cargo ships!	7 ConvoyTargets; fails when one reaches the exit, l.319-325, 1187-1199
+JM16	brief primary 1	ijn14.obj_p1	Lead your fleet to Mamala Bay, break the blockade and sink the last 3 battleships!	the briefing has 1 primary, the map 3; victory needs the blockade and the 3 battleships, l.930, 981-987
+LOMP05	hud primary 4	Scuttle the USS Hornet	Torpedo the abandoned USS Hornet within 2 minutes	one torpedo HIT of the player on the abandoned Hornet within 120 s, else the mission fails (1222-1231, 1141-1152)
+LOMP05	run	Scuttle the USS Hornet	Torpedo the abandoned USS Hornet within 2 minutes	one torpedo HIT of the player on the abandoned Hornet within 120 s, else the mission fails (1222-1231, 1141-1152)
+LOMP08	hud primary 1	Reach the navigation point	Reach the navigation point within 15 minutes!	time limit of 900 s was not told (685, 1035)
+PRCP02	brief primary 2	Protect the minesweepers!	Sink 3 destroyers, keep a minesweeper afloat, then beat off the assault ships and the carriers!	primaries 3 to 5 (assault unit, dive bombers, carriers) had no line in the briefing (937, 991, 1197)
+PRCP03	hud primary 6	Protect your transports!	Keep 4 of 7 transports afloat until they take the HQ!	fails when fewer than 4 of 7 are left (1718), done when the HQ is taken (1700)
+PRCP05	run	usn09.obj_p1_failed_atlanta	Mission failed - You lost your ship, the USS Raymond!	the ship in the scene is USS Raymond
+PRCP05	run	usn09.obj_p1_failed_cv	Mission failed - You have lost more than 3 of your 6 escort carriers!	fails when fewer than 3 of the 6 escort carriers are left (1275)
+PRCP06	hud primary 3	Protect your carriers!	Keep at least 1 of your 3 carriers afloat!	fails only when all 3 are lost (690, 896-898)
+PRCP06	run	Protect your carriers!	Keep at least 1 of your 3 carriers afloat!	fails only when all 3 are lost (690, 896-898)
+PRCP08	brief primary 2	usn12.obj_p2	Protect the B-29 bombers (lose at most 8 of 15), then destroy the train!	primary 3 (the train, 1301, 1947) has no line of its own in the briefing
+TRN1	brief primary 1	Refine your skills at the Training Grounds!	Refine your skills: sink 3 marked target ships!	air training: a marked ship must be sunk 3 times (DeadEventCargo, 1201)
+TRN1	hud primary 1	trn.nar_pri1	Refine your skills: sink 3 marked target ships!	air training: a marked ship must be sunk 3 times (DeadEventCargo, 1201)
+TRN3	brief primary 1	Refine your skills at the Training Grounds!	Refine your skills: sink 3 marked target ships!	air training: a marked ship must be sunk 3 times (DeadEventCargo, 1185)
+TRN3	hud primary 1	trn.nar_pri1	Refine your skills: sink 3 marked target ships!	air training: a marked ship must be sunk 3 times (DeadEventCargo, 1185)
+TRN7	menu helpline 1	FE.mtree_trn02_helpline	Take command of Italian and German warships.	the ships are Italian and German
+TRN8	menu helpline 1	FE.mtree_trn04_helpline	Take command of French and Soviet warships.	the ships are French and Soviet
+TRN9	menu helpline 1	FE.mtree_trn04_helpline	Take command of Allied ships from several navies.	US, British, Dutch, Australian and French ships
+USDA	brief primary 1	Hold out until reinforcements arrive!	Protect the base and the USS Alaska until reinforcements arrive!	what must be held: the base CB1 and the USS Alaska (752); over when the enemy is < 10500 from the base (760-766)
+USN01	brief primary 2	Defend Enterprise!	Save Enterprise! Shoot down all 6 Nell squadrons!	test = 6 Nell squadrons shot down, Enterprise alive (578, 584)
+USN01	hud primary 2	Sink all enemy transports!	Sink all 6 ships of the convoy!	test = the whole convoy of 6, warships too (540)
+USN01	hud primary 3	Repel the air raid!	Save Enterprise! Shoot down all 6 Nell squadrons!	test = 6 Nell squadrons shot down, Enterprise alive (578, 584)
+USN02	brief primary 2	Escape the area!	Get USS Houston to the escape point; do not lose HMS Exeter!	Houston <500 from the escape point (566-586); the loss of Houston or Exeter fails the mission (526)
+USN02	hud primary 2	Reach the escape point!	Get Houston to the escape point; do not lose Exeter!	only here two named ships must live: Houston <500 from the escape point (566-586), 526
+USN04	brief hidden 1	Sink all enemy transports!	Find and sink all enemy transports before the two carriers are crippled!	tested only until the carriers are crippled, then the phase is over (637-810)
+USN04	brief primary 1	Protect your carriers!	Keep both your carriers afloat, USS Lexington and USS Yorktown!	both carriers must live: fails when one of the 2 is lost (210-211, 526, 590)
+USN05	hud primary 1	Protect the airfields!	Beat off 3 air raids; lose none of the 3 airfields!	3 raids (519-543); fails when one of the 3 airfields is lost (513); USNMD has another rule
+USN09	brief primary 2	Defend Enterprise!	Keep Enterprise afloat until she escapes!	completes when Enterprise reaches the escape point; fails when she sinks (741-763)
+USN09	hud primary 2	Protect the Enterprise!	Keep Enterprise afloat until she escapes!	completes when Enterprise reaches the escape point; fails when she sinks (741-763)
+USN11	brief primary 1	usn06.obj_p1	Sink all 12 transports before one unloads, keep Enterprise afloat, then sink the enemy fleet!	the briefing has 1 of 5 primaries: also Enterprise (2486) and the whole fleet, Hiei first (2444, 3786)
+USN12	brief primary 1	Destroy the enemy cruisers!	Sink the 3 bombarding destroyers, then 4 cruisers and 3 destroyers, and escape!	covers primaries 1-3: DDrow 3 destroyers, IJNGrp 4 cruisers + 3 destroyers, escape point (238-241, 566-573, 466)
+USN12	hud primary 3	Repel the air raid!	Escape the air raid: get your fleet to the marked point!	the planes are not counted: the fleet must come within 1000 of the marked point (450-470)
+USN13	brief primary 2	Destroy all enemy installations!	Shoot down the fighters, then destroy all marked installations and ships!	covers primaries 2 and 3: fighters (832), then all of TotalTrgs, ships included (586-642, 902)
+USN17	brief primary 1	Destroy the enemy carriers!	Sink all enemy carriers without losing one of yours!	all JapCV dead; the mission fails when 6 or fewer of the 7 own carriers are left (836, 901)
+USN17	hud primary 1	Sink all enemy carriers!	Sink all enemy carriers without losing one of yours!	all JapCV dead; the mission fails when 6 or fewer of the 7 own carriers are left (836, 901)
+USN17	hud primary 3	Escape the area!	Escape the kamikazes: reach the marked point!	same as the briefing; completes within 1000 of the escape point (979-983)
+USN18	brief primary 2	Protect Task Force 58 and 54 from incoming enemy planes!	Protect TF 58 and TF 54, destroy all marked guns and capture the command station!	the briefing has 2 of 5 primaries: guns (1177) and the command station (1218) added
+USN19	brief primary 1	Capture the bases of Okinawa!	Keep 1 transport afloat, capture all 3 bases of Okinawa and sink the Yamato!	the briefing has 1 of 3 primaries: transports to the end (966-975), 3 bases (1812), Yamato (2015)
+USN20	run	ijn14.obj_missioncompleted	Mission accomplished - The Japanese fleet at Kure is no more!	the text of another mission: "Hawaii has surrendered!" after the battle of Kure (line 1563)
+USNBR	hud primary 3	Escape the area!	Bring USS Iowa to the marked escape point!	USS Iowa has to reach the marked point (556, 582)
+USNCH	brief primary 1	Destroy the blockade!	Sink all 12 ships of the Japanese blockade!	all 12 ships of the three groups have to sink (342-429, 651)
+USNCV	brief primary 1	Repel the enemy air raid!	Sink the 5 spotted capital ships, then beat off both enemy air waves!	5 capital ships and two waves (559-564, 706, 732-734, 1230)
+USNCV	brief primary 2	Destroy all enemy carriers!	Sink all 12 enemy carriers and keep at least 7 of our capital ships afloat!	12 carriers; fails with 6 or fewer own capital ships (801, 1837-1962)
+USNFJ	brief primary 3	Capture the bases!	Capture all 4 bases: bring transports within 1.5 km; keep at least 1 of 4 afloat!	a troop transport within 1500 m takes a base; fails when all 4 are lost (900-936); longer than the limit
+USNFJ	hud primary 3	Capture all bases!	Capture all 4 bases: bring a transport within 1.5 km!	a troop transport within 1500 m takes a base (912-936)
+USNFJ	run	Capture all bases!	Capture all 4 bases: bring a transport within 1.5 km!	a troop transport within 1500 m takes a base (912-936)
+USNIJ	brief primary 1	Destroy the carriers!	Sink all 9 enemy carriers; keep 4 of your 8 afloat!	untold defeat: 3 or fewer own carriers left in phase 1 (692)
+USNIJ	hud primary 1	Sink the enemy carriers!	Sink all 9 enemy carriers; keep 4 of your 8 afloat!	untold defeat: 3 or fewer own carriers left in phase 1 (692); ja and th longer than the box, the truth needs it
+USNIJ	hud secondary 1	Don't lose any carriers!	Don't lose any of your 8 carriers!	fails when 7 or fewer of the 8 are left (666)
+USNIJ	run	Sink the enemy carriers!	Sink all 9 enemy carriers!	9 carriers in three groups of the scene (875)
+USNIJ	run	Destroy all land installations!	Destroy all coastal and anti-aircraft guns!	only guns count; the number stands in the counter line below (770-776)
+USNMD	hud primary 1	Protect the airfields!	Keep at least one of the 3 airfields!	fails only when all 3 airfields are lost (326-328, 652); USN05 has another rule
+USNOS	brief primary 1	Protect your transports!	Keep Enterprise and at least 1 of 6 transports afloat!	fails when all 6 transports or Enterprise are lost (990)
+USNOS	brief primary 2	Capture all enemy bases!	Capture all 3 enemy bases!	3 headquarters (670-673, 1133)
+USNOS	brief primary 4	Sink the enemy blockade!	Sink all 14 blockade ships within 60 minutes!	14 ships (556), 3600 s after the sighting (2064)
+USNOS	hud primary 2	Capture all enemy bases!	Capture all 3 enemy bases!	3 headquarters (670-673, 1133)
+USNOS	run	Capture all bases!	Capture all 3 bases!	3 headquarters (1133)
+YAMA	brief primary 2	Protect all Yamato class warships!	Sink the US battle fleet; keep both Yamato class reinforcements afloat!	phase 2 also asks to sink all US ships of the two attack waves (716, 728), no objective line says so

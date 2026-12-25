@@ -39,7 +39,16 @@ inline Angles turnToMake(const Sectors& sectors, const Angles& from, const Angle
         end = sectors.next(end, up);
         if (end == start) return turn;                                       // no sector holds the target
     }
-    if ((sectors.first[end].allows & kMayTurn) == 0) { turn.yaw = -turn.yaw; up = !up; }
+    if ((sectors.first[end].allows & kMayTurn) == 0) {                       // the short way is closed: the long one
+        turn.yaw = -turn.yaw;
+        up = !up;
+        // Gun arcs 25.12: `end` is the target's sector on this way, too. The game kept the closed one (pitch 0..0): the loop below ran past the target
+        // into it and drove the pitch to 0, and a turret in a sector with a higher least pitch (over its own ship) stood still for good.
+        for (end = start; !holdsYaw(sectors.first[end], toYaw) && (sectors.first[end].allows & kMayTurn) != 0;) {
+            end = sectors.next(end, up);
+            if (end == start) return turn;
+        }
+    }
 
     const float wanted = turn.pitch + from.pitch;
     for (int32_t i = start; i != end; i = sectors.next(i, up)) {

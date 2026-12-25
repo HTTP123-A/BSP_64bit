@@ -8,7 +8,7 @@ namespace game::xmenu52fd80e {
 constexpr u32 kTable_CreditsScreen = game::exe::var::rdata::rdata_CED200;   // table of functions
 constexpr u32 kTable_CreditsScreen_ = game::exe::var::rdata::rdata_CED1E0;   // table of functions
 constexpr u32 kTable_LuaReader = game::exe::vtable::LuaReader;   // table of functions
-constexpr u32 kTable_LuaReader_ = game::exe::var::rdata::rdata_CE374C;   // table of functions
+constexpr u32 kTable_LuaReader_ = game::exe::vtable::ReadArchive;   // table of functions
 constexpr u32 kTable_bad_alloc_std = game::exe::var::rdata::rdata_D6923C;   // table of functions
 constexpr u32 kText_Accept_Text = game::exe::var::text::Accept_Text;   // "Accept_Text"
 constexpr u32 kText_Checkpoint_Text = game::exe::var::text::Checkpoint_Text;   // "Checkpoint_Text"
@@ -79,7 +79,7 @@ inline s32 CreditsScreen_ReadItemStyle(Word self, Word a1) { return callVia<s32>
 inline s32 function_52EB00(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_0052EB00, game::exe::fn::menu::fn_52EB00, self, edx_, {a1, a2}); }
 inline s32 function_52FF10(Word self, Word a1) { return callVia<s32>(k3_0052FF10, game::exe::fn::other::fn_52FF10, self, {a1}); }
 inline s32 MenuPromptRecord_Destroy(Word self) { return callVia<s32>(k3_00530F90, game::exe::fn::hud::BSP_MenuPromptRecord_Destroy, self); }
-inline String* NativeString_ConstructByte(Word self, Word a1) { return callVia<String*>(k3_00531030, game::exe::fn::other::BSP_NativeString_ConstructByte, self, {a1}); }
+inline String* NativeString_ConstructByte(Word self, Word a1) { return callVia<String*>(k3_00531030, game::exe::fn::text::constructCharacter, self, {a1}); }
 inline s32 TextContext_SetGlyphReference(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00531130, game::exe::fn::hud::BSP_TextContext_SetGlyphReference, self, {a1, a2, a3}); }
 inline s32 MenuPromptScreen_Refresh(Word self) { return callVia<s32>(k3_00532360, game::exe::fn::hud::BSP_MenuPromptScreen_Refresh, self); }
 inline s32 MenuPromptScreen_DismissSlot(Word self, Word a1) { return callVia<s32>(k3_00532A20, game::exe::fn::menu::dismissPrompt, self, {a1}); }

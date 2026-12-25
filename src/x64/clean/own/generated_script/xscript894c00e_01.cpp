@@ -1,6 +1,7 @@
 // xscript894c00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript894c00e_calls.h"
+#include "own/script/dead_unit.h"
 
 namespace game::xscript894c00e {
 namespace {
@@ -106,7 +107,10 @@ AirOps* LuaBinding_RemoveAllAirBasePlanes(LuaBinding* self) {
     LuaObject& luaObject2 = luaObject2_.part;
     auto* fromLuaTable = exe::ObjectHandle_FromLuaTable(exe::LuaObject_ArgumentAt(&luaObject, &luaObject2, 0));
     exe::LuaObject_Destruct(&luaObject2, fromLuaTable);
-    exe::AirOps_RemoveAllStock(exe::AirOps_GetBlock(fromLuaTable, 0));
+    if (!::script::gone(fromLuaTable, "RemoveAllAirBasePlanes")) {
+        auto* block = exe::AirOps_GetBlock(fromLuaTable, 0);
+        if (!::script::gone(pointer<void>(addressOf(block)), "RemoveAllAirBasePlanes", "the unit has no planes")) exe::AirOps_RemoveAllStock(block);
+    }
     auto* resultCount = exe::LuaObject_ResultCount(&luaObject);
     exe::LuaObject_Destruct(&luaObject, resultCount);
     exe::LuaStateOwner_Close(&luaStateOwner);

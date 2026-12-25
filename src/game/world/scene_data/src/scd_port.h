@@ -244,7 +244,7 @@ u32 bag_add_int_8f3710(E& e, u32 bag, u32 key, u32 val) {
     const u32 p = prop_new(e);
     if (p) {
         e.w32(p + 4, 0);
-        e.w32(p, ::game::exe::var::text::n0gN);
+        e.w32(p, ::game::exe::var::text::scenePropertyTable);
         e.w32(p + 0xC, val);
         e.w32(p + 0x18, 0);
         e.w32(p + 0x1C, 0);
@@ -262,14 +262,14 @@ template <class E>
 u32 bag_add_string_8f38a0(E& e, u32 bag, u32 key, u32 str) {
     u32 p = prop_new(e);
     if (p) {
-        e.w32(p, ::game::exe::var::text::n0gN);
+        e.w32(p, ::game::exe::var::text::scenePropertyTable);
         e.w32(p + 4, 2);
         e.w32(p + 0x18, 0);
         e.w32(p + 0x1C, 0);
         e.w32(p + 0x20, 0);
         e.w32(p + 0x24, 0);
         e.w32(p + 0x30, 0);
-        e.w32(p + 0xC, call_i(e, ::game::exe::fn::other::BSP_NativeString_Duplicate, str, {}));   // NativeString_Duplicate
+        e.w32(p + 0xC, call_i(e, ::game::exe::fn::text::duplicateOnHeap, str, {}));   // NativeString_Duplicate
         e.w32(p + 0x34, 0);
         e.w8(p + 0x2C, 1);
     }
@@ -280,7 +280,7 @@ u32 bag_add_string_8f38a0(E& e, u32 bag, u32 key, u32 str) {
 template <class E>
 u32 prop_construct_type11_8ef460(E& e, u32 s, u32 count, u32 src, u32 copy) {
     const u32 n = count * 12;
-    e.w32(s, ::game::exe::var::text::n0gN);
+    e.w32(s, ::game::exe::var::text::scenePropertyTable);
     e.w32(s + 4, 0xB);
     e.w32(s + 0x18, 0);
     e.w32(s + 0x1C, 0);
@@ -361,17 +361,17 @@ u32 tokenizer_read_quoted_8efb00(E& e, u32 tok) {
     e.w32(O + 0x18, 0);
     e.w32(O + 0x14, 0);
     e.w32(O + 0x1C, 0);
-    call_v(e, ::game::exe::fn::menu::SceneTextChunkList_AppendChunk, O, {});
-    call_v(e, ::game::exe::fn::other::BSP_SceneTokenizer_PeekToken, tok, {});
+    call_v(e, ::game::exe::fn::text::beginChunks, O, {});
+    call_v(e, ::game::exe::fn::text::peekWord, tok, {});
     while (e.r8(tok + 4) != 0) {
-        const u32 t = call_i(e, ::game::exe::fn::other::BSP_SceneTokenizer_ReadToken, tok, {});
-        const u32 f = call_i(e, ::game::exe::fn::scene::SceneTokenizer_DecodeQuotedStringFragment, t, {});
+        const u32 t = call_i(e, ::game::exe::fn::text::readWord, tok, {});
+        const u32 f = call_i(e, ::game::exe::fn::text::decodeEscapes, t, {});
         call_v(e, ::game::exe::fn::menu::scene_text_writer_write_string, O, {f});
-        call_v(e, ::game::exe::fn::other::BSP_SceneTokenizer_PeekToken, tok, {});
+        call_v(e, ::game::exe::fn::text::peekWord, tok, {});
     }
-    const u32 r = call_i(e, ::game::exe::fn::menu::SceneTextChunkList_Join, O, {});
+    const u32 r = call_i(e, ::game::exe::fn::text::joinChunks, O, {});
     e.w32(O, ::game::exe::var::rdata::rdata_D162CC);
-    call_v(e, ::game::exe::fn::models::BSP_SceneTextChunkList_Clear, O, {});
+    call_v(e, ::game::exe::fn::text::clearChunks, O, {});
     return r;
 }
 
@@ -508,10 +508,17 @@ void unit_set_name(E& e, u32 u, u32 name) {
     const u32 d = e.r32(str + 4);
     if (d) call_v(e, kMemcpy, 0, {d, name, e.r32(str)});
 }
+// memreview: the class behind the key "Type" of a unit of a scene; 0 = the scene goes on without the unit
+template <class E>
+u32 unit_class_of(E& e, u32 type) {
+    if (!type) { x32::glog("scene: a unit without its \"Type\", it is left out"); return 0; }
+    return call_edx(e, ::game::exe::fn::unitClass::byNumber, e.r32(type + 0xC), 1, {});
+}
 template <class E>
 u32 unit_create_gen_4f0520(E& e, u32 name, u32 a0, u32 a1, u32 bag) {
     const u32 p = call_i(e, ::game::exe::fn::scenePropertyBag::find, bag, {::game::exe::var::planes::nameType});                 // PropertyBag_Find("class")
-    const u32 cls = call_edx(e, ::game::exe::fn::unitClass::byNumber, e.r32(p + 0xC), 1, {});       // VehicleClass_GetOrCreate (DL = 1)
+    const u32 cls = unit_class_of(e, p);       // VehicleClass_GetOrCreate (DL = 1)
+    if (!cls) return 0;                                                     // memreview: no such class (its row said why): the scene goes on without the unit
     const u32 u = call_i(e, vfn(e, cls, 0x28), cls, {0});
     unit_finish(e, u, bag, a0, a1);
     unit_set_name(e, u, name);
@@ -525,7 +532,8 @@ u32 unit_create_landfort_4f0fb0(E& e, u32 name, u32 a0, u32 a1, u32 bag) {
     if ((u8)call_i(e, ::game::exe::fn::other::BSP_ScenePropertyBag_Contains, bag, {::game::exe::var::text::Stationary}) != 0 &&
         e.r8(call_i(e, ::game::exe::fn::scenePropertyBag::find, bag, {::game::exe::var::text::Stationary}) + 0xC) != 0) {
         const u32 p = call_i(e, ::game::exe::fn::scenePropertyBag::find, bag, {::game::exe::var::planes::nameType});
-        const u32 cls = call_edx(e, ::game::exe::fn::unitClass::byNumber, e.r32(p + 0xC), 1, {});
+        const u32 cls = unit_class_of(e, p);
+        if (!cls) return 0;                                                 // memreview: as in 4F0520
         u = call_i(e, ::game::exe::fn::other::BSP_LandFort_AllocateStationaryProp, cls, {});                               // LandFort_AllocateStationaryProp
         // FIX of a fault in the original game (USN05 crash, 13/12): 84F7F0 copies class+13Ch to fort+184h as the explosion effect,
         // whatever the class is. In a land vehicle class +13Ch is a WreckClass, whose bytes +0Dh..+0Fh are never set, so 86A650 read
@@ -537,7 +545,8 @@ u32 unit_create_landfort_4f0fb0(E& e, u32 name, u32 a0, u32 a1, u32 bag) {
         }
     } else {
         const u32 p = call_i(e, ::game::exe::fn::scenePropertyBag::find, bag, {::game::exe::var::planes::nameType});
-        const u32 cls = call_edx(e, ::game::exe::fn::unitClass::byNumber, e.r32(p + 0xC), 1, {});
+        const u32 cls = unit_class_of(e, p);
+        if (!cls) return 0;
         u = call_i(e, vfn(e, cls, 0x28), cls, {0});
     }
     unit_finish(e, u, bag, a0, a1);
@@ -592,12 +601,9 @@ void elevator_write_state_6fbfd0(E& e, u32 s, u32 a0, u32 a1, u32 a2) {
     e.w32(ref, a0);
     e.w32(ref + 4, a1);
     e.w32(ref + 8, a2);
-    const u32 obj = e.local(24);
-    call_v(e, ::game::exe::fn::other::BSP_FollowObserverMember_CopyConstruct, obj, {s + 0x20});        // FollowObserverMember_CopyConstruct
-    e.w32(obj, ::game::exe::vtable::Watcher);
-    u32 args[8] = {0, ::game::exe::var::text::cargoEntity};
-    for (u32 i = 0; i < 6; ++i) args[2 + i] = e.r32(obj + 4 * i);
-    e.call(::game::exe::fn::other::BSP_SaveWriter_WriteObserverRef, ref, args, 8, RET_VOID);    // SaveWriter_WriteObserverRef(by value)
+    // the plane on the lift keeps the address of its watcher, and the one who writes it also ends it: it is built where that one takes it
+    e.call_object(::game::exe::fn::other::BSP_FollowObserverMember_CopyConstruct, s + 0x20, 24, ::game::exe::vtable::Watcher,
+                  0, ::game::exe::var::text::cargoEntity, ::game::exe::fn::other::BSP_SaveWriter_WriteObserverRef, ref);
     u32 inner = e.r32(ref + 8);
     call_v(e, vfn(e, inner, 0xC), inner, {0, ::game::exe::var::text::cargoRelPos, 5, s + 0x38});
     inner = e.r32(ref + 8);
@@ -851,15 +857,15 @@ void traffic_write_class_names_48efd0(E& e, u32 s) {
             if (!edi) invalid_param(e);
             if (esi == e.r32(edi + 4)) invalid_param(e);
             const u32 val = e.r32(esi + 0xC);
-            const u32 tb = call_i(e, ::game::exe::fn::other::BSP_EnumTable_ReadWord, e.r32(::game::exe::var::data::data_E1867C), {::game::exe::var::text::LandVehicleclasses});   // EnumTable_ReadWord
-            if (call_i(e, ::game::exe::fn::other::BSP_SceneEnumDecl_FindNameByValue, tb, {val}) != 0) {                       // SceneEnumDecl_FindNameByValue
+            const u32 tb = call_i(e, ::game::exe::fn::namedTable::valueOf, e.r32(::game::exe::var::data::data_E1867C), {::game::exe::var::text::LandVehicleclasses});   // EnumTable_ReadWord
+            if (call_i(e, ::game::exe::fn::sceneEnumeration::nameOf, tb, {val}) != 0) {                       // SceneEnumDecl_FindNameByValue
                 if (esi == e.r32(edi + 4)) invalid_param(e);
                 e.call(::game::exe::fn::unitClass::byNumber, e.r32(esi + 0xC), nullptr, 0, RET_EAX, 1);    // VehicleClass_GetOrCreate(ecx, dl = 1)
             } else {
                 if (esi == e.r32(edi + 4)) invalid_param(e);
                 const u32 v2 = e.r32(esi + 0xC);
-                const u32 tb2 = call_i(e, ::game::exe::fn::other::BSP_EnumTable_ReadWord, e.r32(::game::exe::var::data::data_E1867C), {::game::exe::var::text::SoldierTypes});
-                const u32 name = call_i(e, ::game::exe::fn::other::BSP_SceneEnumDecl_FindNameByValue, tb2, {v2});
+                const u32 tb2 = call_i(e, ::game::exe::fn::namedTable::valueOf, e.r32(::game::exe::var::data::data_E1867C), {::game::exe::var::text::SoldierTypes});
+                const u32 name = call_i(e, ::game::exe::fn::sceneEnumeration::nameOf, tb2, {v2});
                 e.w32(T, 0);
                 e.w32(T + 4, 0);
                 call_v(e, kStringResize, T, {strlen_(e, name), 1});
@@ -1386,7 +1392,7 @@ void tokenizer_recover_ws_8d8f70(E& e, u32 t) {
     if (e.r8(t + 0x809) == 0) {
         do {
             if (e.r8(t + 0x808) == 0) read();
-            if (call_i(e, ::game::exe::fn::other::strchr, 0, {e.r32(::game::exe::var::data::data_E0C940), cur()}) == 0) break;   // strchr(skip set, c)
+            if (call_i(e, ::game::exe::fn::other::strchr, 0, {e.r32(::game::exe::var::text::blanksOfFiles), cur()}) == 0) break;   // strchr(skip set, c)
             if (e.r8(t + 0x808) == 0) read();
             if (call_i(e, ::game::exe::fn::other::strchr, 0, {::game::exe::var::rdata::rdata_D15F34, cur()}) != 0) break;
             e.w8(t + 0x806, e.r8(t + 0x807));

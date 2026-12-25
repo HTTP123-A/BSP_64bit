@@ -145,13 +145,6 @@ MpakDirectoryVector* MpakDirectoryVector_FindMember(MpakDirectoryVector* self, M
     return self;
 }
 
-// BB5380
-void FileProviderBase_Destroy(FileProviderBase* self) {
-    self->field_0 = kTable_FileProviderBase;
-    self->field_8.destroy();
-    exe::RefCounted_DestroyBase(self);
-}
-
 // BB5430
 void MpakFileRecord_Destroy(MpakFileRecord* self) {
     const s32 value_18 = self->field_18;
@@ -168,19 +161,6 @@ String* PackageFile_CopyName(String* string, String* string2) {
     string->characters.address = 0;
     string->assign(*string2);
     return string;
-}
-
-// BB5590
-FileProviderBase* FileProviderBase_Construct(FileProviderBase* self, String* string) {
-    self->field_0 = kTable_LogicalTextureBase;
-    self->field_4 = 1;
-    auto* string2 = &self->field_8;
-    self->field_0 = kTable_FileProviderBase;
-    string2->length = 0;
-    string2->characters.address = 0;
-    string2->assign(*string);
-    self->field_10 = -1;
-    return self;
 }
 
 // BB5630
@@ -203,10 +183,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::files::BSP_MpakProvider_FindFileIndex), "auto_scene", "MpakProvider_FindFileIndex", GAME_MEMBER(MpakProvider_FindFileIndex)},
     {EXE_ROW(fn::scene::MpakProvider_ContainsFile), "auto_scene", "MpakProvider_ContainsFile", GAME_MEMBER(MpakProvider_ContainsFile)},
     {EXE_ROW(fn::files::BSP_MpakDirectoryVector_FindMember), "auto_scene", "MpakDirectoryVector_FindMember", GAME_REGISTERS(MpakDirectoryVector_FindMember)},
-    {EXE_ROW(fn::other::BSP_FileProviderBase_Destroy), "auto_scene", "FileProviderBase_Destroy", GAME_MEMBER(FileProviderBase_Destroy)},
     {EXE_ROW(fn::scene::MpakFileRecord_Destroy), "auto_scene", "MpakFileRecord_Destroy", GAME_MEMBER(MpakFileRecord_Destroy)},
     {EXE_ROW(fn::scene::PackageFile_CopyName), "auto_scene", "PackageFile_CopyName", GAME_STDCALL(PackageFile_CopyName)},
-    {EXE_ROW(fn::other::BSP_FileProviderBase_Construct), "auto_scene", "FileProviderBase_Construct", GAME_MEMBER(FileProviderBase_Construct)},
     {EXE_ROW(fn::files::BSP_MpakCursor_ReadString), "auto_scene", "MpakCursor_ReadString", GAME_MEMBER(MpakCursor_ReadString)},
 };
 extern "C" const x32::Fn k3a_00B98770 = GAME_MEMBER(Vector20_PushBack); extern "C" void k3_00B98770(x32::Cpu& c) { k3a_00B98770(c); }   // K3 direct target
@@ -214,8 +192,6 @@ extern "C" const x32::Fn k3a_00B98830 = GAME_MEMBER(Vector20_Assign); extern "C"
 extern "C" const x32::Fn k3a_00B988F0 = GAME_MEMBER(Vector0C_Reserve); extern "C" void k3_00B988F0(x32::Cpu& c) { k3a_00B988F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B989F0 = GAME_MEMBER(Vector0C_Resize); extern "C" void k3_00B989F0(x32::Cpu& c) { k3a_00B989F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BB4A60 = GAME_MEMBER(MpakProvider_FindFileIndex); extern "C" void k3_00BB4A60(x32::Cpu& c) { k3a_00BB4A60(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00BB5380 = GAME_MEMBER(FileProviderBase_Destroy); extern "C" void k3_00BB5380(x32::Cpu& c) { k3a_00BB5380(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00BB5590 = GAME_MEMBER(FileProviderBase_Construct); extern "C" void k3_00BB5590(x32::Cpu& c) { k3a_00BB5590(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BB5630 = GAME_MEMBER(MpakCursor_ReadString); extern "C" void k3_00BB5630(x32::Cpu& c) { k3a_00BB5630(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

@@ -186,7 +186,7 @@ u32 wr_map_find_count(E& e, u32 mp, u32 key) {   // map<NativeString, int>::find
         if (c < 0) it = e.r32(mp + 4);
     }
     if (it == h0) return 0;
-    return e.r32(call_i(e, ::game::exe::fn::other::STL_CaseInsensitiveStringIntMap_Index, mp, {key}));                          // operator[]
+    return e.r32(call_i(e, ::game::exe::fn::awards::counterFor, mp, {key}));                          // operator[]
 }
 template <class E>
 inline void wr_check_index(E& e, u32 v, u32 i) {
@@ -262,7 +262,7 @@ u32 wr_pick_variant_979b50(E& e, u32 t, u32 v) {
     }
 done:
     {
-        const u32 pc = call_i(e, ::game::exe::fn::other::STL_CaseInsensitiveStringIntMap_Index, t + 0x144, {sel});
+        const u32 pc = call_i(e, ::game::exe::fn::awards::counterFor, t + 0x144, {sel});
         e.w32(pc, e.r32(pc) + 1);
         const u32 now = e.r32(G_TIME);
         const u32 pt = call_i(e, ::game::exe::fn::ocean::BSP_WeatherFloatMap_LookupOrInsert, t + 0x150, {sel});

@@ -4,10 +4,15 @@
 import ctypes, os, subprocess, sys
 if hasattr(ctypes, 'windll'): ctypes.windll.kernel32.SetErrorMode(3)       # a crashing test program shows no dialog
 HERE = os.path.dirname(os.path.abspath(__file__)); C = os.path.dirname(os.path.dirname(HERE)); REPO = os.path.dirname(os.path.dirname(os.path.dirname(C)))
-sys.path.insert(0, os.path.join(REPO, 'tools', 'build')); import toolchain
+WIN = os.name == 'nt'                                                     # Linux: g++ or $CXX
+if WIN: sys.path.insert(0, os.path.join(REPO, 'tools', 'build')); import toolchain
 PLANTS = {1: 'every hull the bare slope', 2: 'bow spray without the heading term', 3: 'every plunge as hard as the sine'}
 def build_and_run(plant):
     out = os.path.join(C, 'obj', 't', 'sea_motion_%d' % plant); os.makedirs(out, exist_ok=True); exe = os.path.join(out, 'sea_motion_test.exe')
+    if not WIN:
+        r = subprocess.run([os.environ.get('CXX', 'g++'), '-std=c++20', '-O2', '-DSEA_PLANT=%d' % plant, os.path.join(HERE, 'sea_motion_test.cpp'), '-o', exe], capture_output=True, text=True)
+        if r.returncode: print(r.stderr[-2500:]); return None, ''
+        r = subprocess.run([exe], capture_output=True, text=True); return r.returncode, r.stdout
     r = subprocess.run([toolchain.tool('cl.exe'), '/nologo', '/O2', '/std:c++20', '/EHsc', '/fp:precise', '/W3', '/DSEA_PLANT=%d' % plant, '/Fo' + out + '\\', '/Fe' + exe,
                         os.path.join(HERE, 'sea_motion_test.cpp')], env=toolchain.env(), capture_output=True, cwd=out)
     if r.returncode: print(r.stdout.decode('mbcs', 'replace')[-2500:]); return None, ''

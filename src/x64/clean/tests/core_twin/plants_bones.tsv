@@ -1,0 +1,9 @@
+a bone is asked for the wrong number	own/scene/resources.cpp	if (place == kNotAsked) place = ask(number);	if (place == kNotAsked) place = ask(number / 2);
+a box is not written back	own/scene/resources.cpp	for (GrowingBox& g : boxes_) boxOf(g.bone) = g.box;	for (size_t i = 1; i < boxes_.size(); ++i) boxOf(boxes_[i].bone) = boxes_[i].box;
+two numbers of one node get a box each	own/scene/resources.cpp	if (boxes_[i].bone == bone) return	if (false) return
+the last vertex is lost	own/scene/resources.cpp	for (s32 i = 0; i < count; ++i, vertex += stride) {	for (s32 i = 0; i + 1 < count; ++i, vertex += stride) {
+the position of the wrong vertex	own/scene/resources.cpp	points[static_cast<size_t>(place)]	points[static_cast<size_t>(place ? place - 1 : 0)]
+a number of 256 and more has no bone	own/scene/resources.cpp	return boxAt(ask(number));	return nullptr;
+the range is forgotten	own/render/vertices.cpp	if (!s.ranges) return	if (true) return
+the second batch starts at the first vertex again	own/scene/resources.cpp	positionsOf(stream, static_cast<u32>(i),	positionsOf(stream, 0,
+the rounding of the other precision	own/render/vertices.cpp	if (rounds) return	if (!rounds) return

@@ -268,7 +268,7 @@ atBECADB:
     wordC = eax;
     enter(c, entry - 0xC, game::exe::fn::input::get, game::exe::fn::camera_and_input::Platform_ResetMouseFocus_Provisional + 0xA3);  // InputManager_GetSingleton
     ecx = eax;
-    enter(c, entry - 0xC, game::exe::fn::ai::BSP_InputActions_RetargetMouseBindings_Provision, game::exe::fn::camera_and_input::Platform_ResetMouseFocus_Provisional + 0xAA);  // InputActions_RetargetMouseBindings_Provisional
+    enter(c, entry - 0xC, game::exe::fn::input::bindToMouse, game::exe::fn::camera_and_input::Platform_ResetMouseFocus_Provisional + 0xAA);  // InputActions_RetargetMouseBindings_Provisional
     esi = word8;
     ecx = word4;
     c.esp = entry + 4; return;
@@ -286,7 +286,7 @@ atBECB00:
     wordC = eax;
     enter(c, entry - 0xC, game::exe::fn::input::get, game::exe::fn::camera_and_input::Platform_ResetMouseFocus_Provisional + 0xCB);  // InputManager_GetSingleton
     ecx = eax;
-    enter(c, entry - 0xC, game::exe::fn::ai::BSP_InputActions_RetargetMouseBindings_Provision, game::exe::fn::camera_and_input::Platform_ResetMouseFocus_Provisional + 0xD2);  // InputActions_RetargetMouseBindings_Provisional
+    enter(c, entry - 0xC, game::exe::fn::input::bindToMouse, game::exe::fn::camera_and_input::Platform_ResetMouseFocus_Provisional + 0xD2);  // InputActions_RetargetMouseBindings_Provisional
     esi = word8;
 atBECB13:
     ecx = word4;

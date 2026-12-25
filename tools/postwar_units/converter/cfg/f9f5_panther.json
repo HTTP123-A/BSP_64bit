@@ -1,0 +1,7 @@
+{"unit": "f9f5_panther", "template": "planes/us/F86F2.MMOD", "out": "models/planes/us/f9f5_panther.mmod",
+ "still": ["FlapL", "FlapR"], "fus_w": 0.75, "tail_z": -3.6, "merge_wide": {"stores_hvar_l": 0.6, "stores_hvar_r": 0.6},
+ "items": {"AileronL": ["ctrl:aileron_l"], "AileronR": ["ctrl:aileron_r"], "ElevatorL": ["ctrl:elevator:L"], "ElevatorR": ["ctrl:elevator:R"],
+  "Rudder": ["ctrl:rudder"], "FlapL": ["anim:Flap_L"], "FlapR": ["anim:Flap_R"], "FrontGear": ["anim:gear_nose"], "FrontGearDoor": ["drop"],
+  "Fuselage:Fuselage": ["glass"], "Fuselage:CockpitIn": ["keep_shift"], "Fuselage:CockpitOut": ["crew"], "GearDoorL": ["drop"], "GearDoorR": ["drop"],
+  "GearL": ["anim:gear_l"], "GearR": ["anim:gear_r"], "Tail": ["body:fus", "body:tail"], "WingL": ["body:wing_l"], "WingR": ["body:wing_r"]},
+ "append": [{"from": "planes/us/AD2.MMOD", "item": "Hook", "spec": ["anim:tailhook"]}]}

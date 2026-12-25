@@ -27,20 +27,6 @@ s32 GunBot_WritePropertiesBallisticClass(GunBot* self, Object_3* object) {
     return callVirtual<s32>(object, 3, {0, kText_distError, 2, self->field_60});
 }
 
-// 8FF200
-// to polish: 2 places without a name
-void GunBot_SetFireTargetBallisticClass(GunBot* self, s32 arg1) {
-    exe::GunBot_SetFireTarget(self, arg1);
-    if (arg1 != 0) {
-        const s32 value = at<s32>(pointer<u8>(self->field_50), 428);
-        if (value == 8 || exe::PartySlot_IsAiHeld(value)) {
-            const s32 value_68 = self->field_68;
-            if (pointer<Gun>(value_68)->gunClass->field_80 == 6) exe::Gun_SelectFireMode(value_68, 1, 0);
-            exe::AAFlakBot_RollError(self);
-        }
-    }
-}
-
 // 8FF260
 GunBot* GunBot_ConstructTorpedoClass(GunBot* self) {
     exe::GunBot_ConstructBase(self, g_E1998C);
@@ -135,7 +121,6 @@ s32 GunBot_WritePropertiesDepthChargeClass(GunBot* self, Object_3* object) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::ai::GunBot_ReadPropertiesBallisticClass), "auto_ai", "GunBot_ReadPropertiesBallisticClass", GAME_MEMBER(GunBot_ReadPropertiesBallisticClass)},
     {EXE_ROW(fn::ai::GunBot_WritePropertiesBallisticClass), "auto_ai", "GunBot_WritePropertiesBallisticClass", GAME_MEMBER(GunBot_WritePropertiesBallisticClass)},
-    {EXE_ROW(fn::ai::GunBot_SetFireTargetBallisticClass), "auto_ai", "GunBot_SetFireTargetBallisticClass", GAME_MEMBER(GunBot_SetFireTargetBallisticClass)},
     {EXE_ROW(fn::weapons::BSP_GunBot_ConstructTorpedoClass), "auto_ai", "GunBot_ConstructTorpedoClass", GAME_MEMBER(GunBot_ConstructTorpedoClass)},
     {EXE_ROW(fn::ai::GunBot_ClearFireTargetTorpedoClass), "auto_ai", "GunBot_ClearFireTargetTorpedoClass", GAME_MEMBER(GunBot_ClearFireTargetTorpedoClass)},
     {EXE_ROW(fn::ai::GunBot_AttachTorpedoClass), "auto_ai", "GunBot_AttachTorpedoClass", GAME_MEMBER(GunBot_AttachTorpedoClass)},

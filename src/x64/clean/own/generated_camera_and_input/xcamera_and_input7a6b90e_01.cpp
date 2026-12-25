@@ -381,6 +381,18 @@ at7A74BE:
 }
 
 
+constexpr s32 kMostPathPoints = 1000;
+// memreview: {[1] = ..., [3] = ...}: the walk goes over every place, so the empty ones are taken out; before the script's points stand `first` places that the walk fills itself. false: no point at all
+bool closePathGaps(MovCam* self, u32 first) {
+    const u32 begin = addressOf(self->field_478.field_4.get()), end = u32(self->field_478.field_8);
+    u32 to = begin + first * 4;
+    if (begin == 0 || end <= to) return false;
+    for (u32 from = to; from < end; from += 4) if (x32::m32(from) != 0) { x32::m32(to) = x32::m32(from); to += 4; }
+    if (to != end) x32::glog("camera: a path with gaps between its points");
+    self->field_478.field_8 = to;
+    return to != begin + first * 4;
+}
+
 // 7A74F0
 // to polish: 35 places without a name
 void MovCam_SetPathWalkPointProperty(MovCam* self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10) {
@@ -396,6 +408,13 @@ void MovCam_SetPathWalkPointProperty(MovCam* self, s32 arg1, s32 arg2, s32 arg3,
         bool isUnbound{};
         do {
             s32 value = exe::LuaObject_GetInteger(advance(&luaObject, 76)) - 1;
+            if (value < 0 || value >= kMostPathPoints) {
+                x32::glog("camera: a path has points 1 to %d, no %d", kMostPathPoints, value + 1);
+                exe::LuaObject_IterateNext(&luaObject2, advance(&luaObject, 76), advance(&luaObject, 52));
+                isUnbound = exe::LuaObject_IsUnbound(advance(&luaObject, 76));
+                self = luaObject.accuracy10percentRange.get();
+                continue;
+            }
             if (part<u8>(luaObject2.accuracy50percentRange, 0) == 0) value += 2;
             auto* child_4 = self->field_478.field_4.get();
             auto* object = &self->field_478;
@@ -507,6 +526,12 @@ void MovCam_SetPathWalkPointProperty(MovCam* self, s32 arg1, s32 arg2, s32 arg3,
             isUnbound = exe::LuaObject_IsUnbound(advance(&luaObject, 76));
             self = luaObject.accuracy10percentRange.get();
         } while (!isUnbound);
+    }
+    if (!closePathGaps(self, part<u8>(luaObject2.accuracy50percentRange, 0) == 0 ? 2 : 0)) {
+        x32::glog("camera: a path without a point, the camera is free");
+        self->field_384 = 0;
+        exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_Destruct(advance(&luaObject, 76), exe::LuaObject_Destruct(advance(&luaObject, 52), 0)));
+        return;
     }
     exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_Destruct(advance(&luaObject, 76), exe::LuaObject_Destruct(advance(&luaObject, 52), exe::MovCam_BeginPathWalk(self, luaObject2.owned, luaObject2.accuracy50percentRange, luaObject2.accuracy60percentRange, luaObject2.accuracy70percentRange, luaObject2.accuracy80percentRange))));
 }

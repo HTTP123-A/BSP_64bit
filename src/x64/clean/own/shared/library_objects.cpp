@@ -1,6 +1,6 @@
 // library_objects.cpp - the table of replaced functions for library_objects.h (rows made by fn_tools/lib/mklib.py)
 #include "../shared/owners.h"
-#include "library_objects.h"
+#include "own/shared/library_objects.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "library_rows.h"
 
@@ -28,7 +28,7 @@ extern "C" const x32::Fn k3a_00585FF0 = (game::entryOf<x32::CC_THISCALL, &destro
 extern "C" const x32::Fn k3a_00694280 = (game::entryOf<x32::CC_STDCALL, &getSingleton<owners::observerLockPlace(), 8, ::game::exe::fn::scene::ObserverLockOwner_Construct>>()); extern "C" void k3_00694280(x32::Cpu& c) { k3a_00694280(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00717250 = (game::entryOf<x32::CC_STDCALL, &getStateless<owners::zoneParserPlace(), 8, ::game::exe::var::text::dq, ::game::exe::var::rdata::rdata_CFD82C>>()); extern "C" void k3_00717250(x32::Cpu& c) { k3a_00717250(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007175D0 = (game::entryOf<x32::CC_STDCALL, &getStateless<owners::resourceFactoryPlace(), 8, ::game::exe::var::text::eq, ::game::exe::var::text::eq_CFD84C>>()); extern "C" void k3_007175D0(x32::Cpu& c) { k3a_007175D0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_007371D0 = (game::entryOf<x32::CC_STDCALL, &getSingleton<owners::fontsPlace(), 0x10, ::game::exe::fn::menu::FontRegistry_Construct>>()); extern "C" void k3_007371D0(x32::Cpu& c) { k3a_007371D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007371D0 = (game::entryOf<x32::CC_STDCALL, &getSingleton<owners::fontsPlace(), 0x10, ::game::exe::fn::fonts::construct>>()); extern "C" void k3_007371D0(x32::Cpu& c) { k3a_007371D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009FB010 = (game::entryOf<x32::CC_STDCALL, &getSingleton<owners::botPathLockPlace(), 8, ::game::exe::fn::ai::BotPathLegLock_Construct>>()); extern "C" void k3_009FB010(x32::Cpu& c) { k3a_009FB010(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A9AFD0 = (game::entryOf<x32::CC_THISCALL, &destroyPool<::game::exe::var::rdata::guiWidgetD5BBF8PoolVtable>>()); extern "C" void k3_00A9AFD0(x32::Cpu& c) { k3a_00A9AFD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AB1FD0 = (game::entryOf<x32::CC_THISCALL, &destroyPool<::game::exe::var::rdata::iconPoolVtable>>()); extern "C" void k3_00AB1FD0(x32::Cpu& c) { k3a_00AB1FD0(c); }   // K3 direct target
@@ -201,6 +201,7 @@ extern "C" const x32::Fn k3a_00AF5FF0 = &x32::FnT<decltype(&::game::library::des
 extern "C" const x32::Fn k3a_00AF6860 = &x32::FnT<decltype(&::game::library::constructPool<14015032,32>)>::adapt<x32::CC_THISCALL, &::game::library::constructPool<14015032,32>>; extern "C" void k3_00AF6860(x32::Cpu& c) { k3a_00AF6860(c); }   // K3 direct target (batch 6: adapter of this module)
 extern "C" const x32::Fn k3a_00B0F020 = &x32::FnT<decltype(&::game::library::constructSingleton<14016856,owners::renderServicePlace()>)>::adapt<x32::CC_THISCALL, &::game::library::constructSingleton<14016856,owners::renderServicePlace()>>; extern "C" void k3_00B0F020(x32::Cpu& c) { k3a_00B0F020(c); }   // K3 direct target (batch 6: adapter of this module)
 extern "C" const x32::Fn k3a_00B0F0C0 = &x32::FnT<decltype(&::game::library::destroySingleton<14016856,owners::renderServicePlace()>)>::adapt<x32::CC_THISCALL, &::game::library::destroySingleton<14016856,owners::renderServicePlace()>>; extern "C" void k3_00B0F0C0(x32::Cpu& c) { k3a_00B0F0C0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00AF0990 = GAME_STDCALL((::game::library::getStateless<owners::particleClientPlace(), 8, ::game::exe::var::rdata::rdata_D5D7F4, ::game::exe::var::rdata::rdata_D5D7F0>)); extern "C" void k3_00AF0990(x32::Cpu& c) { k3a_00AF0990(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B0FFB0 = &x32::FnT<decltype(&::game::library::getStateless<owners::batchPreparationPlace(),8,14016864,14016860>)>::adapt<x32::CC_STDCALL, &::game::library::getStateless<owners::batchPreparationPlace(),8,14016864,14016860>>; extern "C" void k3_00B0FFB0(x32::Cpu& c) { k3a_00B0FFB0(c); }   // K3 direct target (batch 6: adapter of this module)
 extern "C" const x32::Fn k3a_00B17FA0 = &x32::FnT<decltype(&::game::library::constructPool<14017816,32>)>::adapt<x32::CC_THISCALL, &::game::library::constructPool<14017816,32>>; extern "C" void k3_00B17FA0(x32::Cpu& c) { k3a_00B17FA0(c); }   // K3 direct target (batch 6: adapter of this module)
 extern "C" const x32::Fn k3a_00B180D0 = &x32::FnT<decltype(&::game::library::destroyPool<14017816>)>::adapt<x32::CC_THISCALL, &::game::library::destroyPool<14017816>>; extern "C" void k3_00B180D0(x32::Cpu& c) { k3a_00B180D0(c); }   // K3 direct target (batch 6: adapter of this module)

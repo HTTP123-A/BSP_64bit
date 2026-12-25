@@ -5,6 +5,8 @@
 #include "units.h"
 #include "own/shared/exe_frame.h"
 #include "own/shared/x87_copy.h"
+#include "own/planes/pilot_turn.h"
+#include <algorithm>
 
 namespace ai_bot_attack_run_ticks {
 namespace {
@@ -29,13 +31,13 @@ static_assert(offsetof(Pilot, cruise38) == 0x38 && offsetof(Pilot, cruise40) == 
 static_assert(offsetof(Pilot, speed) == 0xD8 && offsetof(Pilot, unknownDC) == 0xDC && offsetof(Pilot, unknownE0) == 0xE0);
 struct AttackRun { u32 table; Ref<Pilot> pilot; u8 unknown08[0x10]; float probePeriod; float probeTimer; float bank; };
 static_assert(offsetof(AttackRun, probePeriod) == 0x18 && offsetof(AttackRun, probeTimer) == 0x1C && offsetof(AttackRun, bank) == 0x20);
-struct Tuning { u8 unknown000[0x210]; float strafeHeight; u8 unknown214[0x444]; float strafeSpeed; u8 unknown65C[0x14]; float controlGain; };
-static_assert(offsetof(Tuning, strafeHeight) == 0x210 && offsetof(Tuning, strafeSpeed) == 0x658 && offsetof(Tuning, controlGain) == 0x670);
+struct Tuning { u8 unknown000[0x210]; float ceiling; u8 unknown214[0x444]; float strafeSpeed; u8 unknown65C[0x14]; float controlGain; };
+static_assert(offsetof(Tuning, ceiling) == 0x210 && offsetof(Tuning, strafeSpeed) == 0x658 && offsetof(Tuning, controlGain) == 0x670);
 
 constexpr int kAimPoint = 0;                                    // table slot of the pilot: the aim point, written to the place given
 // the exe's double constants (floats widened where it keeps them so)
 constexpr double kQuarterTurn = 1.5707963705062866, kFullTurn = 6.2831854820251465, kFullBankTurn = 0.5235987901687622;
-constexpr double kSpeedCap = 2000.0, kCeiling = 1400.0, kLowestDrop = 50.0;
+constexpr double kSpeedCap = 2000.0, kUnderCeiling = 100.0, kLowestDrop = 50.0;
 constexpr double kStrafeHeightShare = 0.8999999761581421, kHighestDrop = 400.0;
 constexpr u32 kFrameBytes = 72;                                 // sub esp,38h + ebx, ebp, esi, edi
 
@@ -119,7 +121,8 @@ void finishControls(AttackRun* self) {
 }
 
 // 9A71E0
-// dogfight: the pitch from the height below 1400 m (at least 50) over the speed (at most 2000)
+// dogfight: the pitch from the height below the pilot's ceiling less 100 m (at least 50) over the speed (at most 2000). The exe had 1400 here, 100 under
+// the one ceiling of its settings (1500); the settings hold the ceiling of this fight now (planes/ceilings.cpp), so a fighter climbs to a high bomber
 void dogfightTick(AttackRun* self, float dt) {
     Frame f(cpu().esp);
     ExeFrame frame(kFrameBytes);
@@ -128,18 +131,19 @@ void dogfightTick(AttackRun* self, float dt) {
     f.work = pilot->speed;
     const float speed = f.work > kSpeedCap ? 2000.0f : f.work;
     const float height = positionOf(pilot->plane.get()).y;
-    f.work = static_cast<float>(kCeiling - height);
+    const Tuning* tuning = call<const Tuning*>(::game::exe::fn::settings::tuning, 0);
+    f.work = static_cast<float>(double(tuning->ceiling) - kUnderCeiling - height);
     if (kLowestDrop > f.work) f.work = 50.0f;
     f.work = f.work / speed;
     const float pitch = callFloat(::game::exe::fn::math::rampThroughTwo, 0, {0.1f, 0.35f, 0.4f, 1.0f, f.work});
-    call(::game::exe::fn::planes::BSP_PilotBot_CommandPitchFromAltitude, &self->pilot, {pilot->flight.get()->pitchLimit, pitch});
+    call(::game::exe::fn::planes::BSP_PilotBot_CommandPitchFromAltitude, &self->pilot, {std::max(pilot->flight.get()->pitchLimit, ceilings::turn.fightHeight), pitch});
     finishControls(self);
     self->pilot.get()->unknownDC = 1.0f;
     self->pilot.get()->unknownE0 = 0.1f;
 }
 
 // 9CADB0
-// strafing: the cruise height from the drop below 90 % of the strafing height (0 .. 400) over the distance to the aim
+// strafing: the cruise height from the drop below 90 % of the ceiling of the settings (0 .. 400) over the distance to the aim
 // (at most the strafing speed of the settings)
 void strafeTick(AttackRun* self, float dt) {
     Frame f(cpu().esp);
@@ -149,7 +153,7 @@ void strafeTick(AttackRun* self, float dt) {
     const Tuning* tuning = call<const Tuning*>(::game::exe::fn::settings::tuning, 0);
     Unit* plane = self->pilot.get()->plane.get();
     const float height = positionOf(plane).y;
-    f.work = static_cast<float>(double(tuning->strafeHeight) * kStrafeHeightShare - height);
+    f.work = static_cast<float>(double(tuning->ceiling) * kStrafeHeightShare - height);
     if (0.0f > f.work) f.work = 0.0f;
     else if (f.work > kHighestDrop) f.work = 400.0f;
     const float most = call<const Tuning*>(::game::exe::fn::settings::tuning, 0)->strafeSpeed;

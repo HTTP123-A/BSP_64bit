@@ -8,14 +8,14 @@ namespace game::xmenu57c090e {
 constexpr u32 kImport_EnterCriticalSection = game::exe::var::imports::enterCriticalSection;   // import
 constexpr u32 kImport_LeaveCriticalSection = game::exe::var::imports::leaveCriticalSection;   // import
 constexpr u32 kTable_LoadingScreen = game::exe::var::rdata::loadingSingletonVtable;   // table of functions
-constexpr u32 kTable_LoadingScreen_ = game::exe::var::rdata::rdata_CEF28C;   // table of functions
-constexpr u32 kTable_LoadingScreen__ = game::exe::var::rdata::rdata_CEF264;   // table of functions
+constexpr u32 kTable_LoadingScreen_ = game::exe::vtable::LoadingScreenLifetime;   // table of functions
+constexpr u32 kTable_LoadingScreen__ = game::exe::vtable::LoadingScreen;   // table of functions
 constexpr u32 kText_A = game::exe::vtable::NoTable;   // "@$A"
 constexpr u32 kText_mp_loading_05 = game::exe::var::text::mp_loading_05;   // "mp.loading_05"
 constexpr u32 kText_mp_loading_12 = game::exe::var::text::mp_loading_12;   // "mp.loading_12"
 constexpr u32 kText_mp_loading_24 = game::exe::var::text::mp_loading_24;   // "mp.loading_24"
 constexpr u32 kText_wave_Icon = game::exe::var::text::wave_Icon;   // "wave_Icon"
-inline s32& g_E0877C = global<s32>(game::exe::var::data::data_E0877C);
+inline s32& g_E0877C = global<s32>(game::exe::var::menu::loadingHint);
 inline s32& g_E08784 = global<s32>(game::exe::var::data::data_E08784);
 inline s32& g_E08788 = global<s32>(game::exe::var::data::data_E08788);
 inline u8& g_E08798 = global<u8>(game::exe::var::data::sideFrameFlag);

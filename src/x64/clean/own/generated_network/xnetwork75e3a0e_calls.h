@@ -5,7 +5,7 @@
 #include "xnetwork75e3a0e_types.h"
 
 namespace game::xnetwork75e3a0e {
-constexpr u32 kTable_HudMovieScreen = game::exe::var::rdata::rdata_CF17F8;   // table of functions
+constexpr u32 kTable_HudMovieScreen = game::exe::vtable::BlackBarsMessage;   // table of functions
 constexpr u32 kTable_Session = game::exe::var::rdata::rdata_D03124;   // table of functions
 constexpr u32 kTable_SessionMessage = game::exe::var::rdata::rdata_D02C68;   // table of functions
 constexpr u32 kTable_SessionMessage10 = game::exe::var::rdata::rdata_D03138;   // table of functions

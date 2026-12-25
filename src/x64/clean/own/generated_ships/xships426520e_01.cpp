@@ -5,30 +5,6 @@
 
 namespace game::xships426520e {
 namespace {
-// 426520
-void NativeStringVector_Reserve(Object_11* self, s32 arg1) {
-    if (arg1 < 1) arg1 = 1;
-    if (self->field_8 >= arg1) return;
-    const s32 new_ = addressOf(exe::operator_new(arg1 * 8));
-    for (s32 i = 0; i < self->field_4; ++i) {
-        const s32 value = i * 8;
-        String* string = pointer<String>(value + new_);
-        if (string) {
-            String* string2 = pointer<String>(self->field_0 + value);
-            string->length = 0;
-            string->characters.address = 0;
-            string->assign(*string2);
-        }
-    }
-    for (s32 j = 0; j < self->field_4; ++j) {
-        String* string3 = pointer<String>(self->field_0 + j * 8);
-        string3->destroy();
-    }
-    exe::free(self->field_0);
-    self->field_0 = new_;
-    self->field_8 = arg1;
-}
-
 // 4C87D0
 StreamedDialogRecord* StreamedDialogRecord_Construct(StreamedDialogRecord* self) {
     self->field_0 = 0;
@@ -322,7 +298,6 @@ void DYN_ConvexHull_Replace(DYN* self, s32 arg1, s32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::stringArray::reserve), "auto_ships", "NativeStringVector_Reserve", GAME_MEMBER(NativeStringVector_Reserve)},
     {EXE_ROW(fn::files::BSP_StreamedDialogRecord_Construct), "auto_ships", "StreamedDialogRecord_Construct", GAME_MEMBER(StreamedDialogRecord_Construct)},
     {EXE_ROW(fn::ships::DYN_ConvexHull_SelectSimplex_00C58920), "auto_ships", "DYN_ConvexHull_SelectSimplex", GAME_STDCALL(DYN_ConvexHull_SelectSimplex)},
     {EXE_ROW(fn::ships::DYN_ConvexHull_CollectTriangles_00C5D900), "auto_ships", "DYN_ConvexHull_CollectTriangles", GAME_REGISTERS(DYN_ConvexHull_CollectTriangles)},
@@ -331,7 +306,6 @@ x32::Rep rows[] = {
 };
 extern "C" const x32::Fn k3a_00C5D900 = GAME_REGISTERS(DYN_ConvexHull_CollectTriangles); extern "C" void k3_00C5D900(x32::Cpu& c) { k3a_00C5D900(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00C5DDD0 = GAME_STDCALL(DYN_ConvexHull_BuildInternal); extern "C" void k3_00C5DDD0(x32::Cpu& c) { k3a_00C5DDD0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00426520 = GAME_MEMBER(NativeStringVector_Reserve); extern "C" void k3_00426520(x32::Cpu& c) { k3a_00426520(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00C5DEB0 = GAME_MEMBER(DYN_ConvexHull_Replace); extern "C" void k3_00C5DEB0(x32::Cpu& c) { k3a_00C5DEB0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

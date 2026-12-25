@@ -7,7 +7,6 @@
 namespace game::xrenderb18b60e {
 constexpr u32 kImport_InterlockedDecrement = game::exe::var::imports::interlockedDecrement;   // import
 constexpr u32 kTable_LogicalTextureBase = game::exe::vtable::EffectsCounted;   // table of functions
-constexpr u32 kTable_Material = game::exe::var::rdata::rdata_D5E520;   // table of functions
 constexpr u32 kTable_TextureResourceBase = game::exe::vtable::TextureAnimationBase;   // table of functions
 constexpr u32 kText_A = game::exe::vtable::NoTable;   // "@$A"
 constexpr u32 kText_Default = game::exe::var::text::Default;   // "Default"
@@ -18,7 +17,6 @@ inline s32& g_F8D440 = global<s32>(game::exe::var::data::data_F8D440);
 inline TypeInfo& g_109DB84 = global<TypeInfo>(game::exe::var::scene::rootTypeId);
 inline s32& g_109DBBC = global<s32>(game::exe::var::data::data_109DBBC);
 namespace exe {
-inline s32 LightingRecord_Initialize(Word self) { return callVia<s32>(k3_00B17840, game::exe::fn::scene::beginLight, self); }
 inline s32 ReturnNative88BytePoolSlot(Word self, Word a1) { return callVia<s32>(k3_00B17AF0, game::exe::fn::other::BSP_ReturnNative88BytePoolSlot, self, {a1}); }
 inline s32 load_native_sampler_cache(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00B1A4F0, game::exe::fn::other::load_native_sampler_cache_00b1a4f0, self, {a1, a2, a3, a4}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }

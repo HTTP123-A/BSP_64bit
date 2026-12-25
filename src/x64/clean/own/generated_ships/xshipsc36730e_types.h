@@ -5,7 +5,6 @@
 
 namespace game::xshipsc36730e {
 #pragma pack(push, 1)
-struct Object_1;
 struct DYN;
 struct Object_3;
 struct Object_4;
@@ -13,13 +12,6 @@ struct Object_5;
 struct Object_6;
 struct Object_7;
 
-struct Object_1 {
-    s32 items_0[1];
-    u32 field_4;
-    u8 unknown_8[0x4];
-    u32 items_C[1];
-};
-static_assert(sizeof(Object_1) == 0x10);
 struct DYN {
     Ref<Object_3> field_0;
     s32 field_4;

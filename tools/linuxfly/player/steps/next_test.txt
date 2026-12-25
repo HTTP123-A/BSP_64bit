@@ -1,0 +1,17 @@
+# a flight started by the test with a list (mission=A,B): QUIT MISSION > YES, and the test starts the next one from the menu
+hints off
+w 1
+key Escape
+w 2
+row pause 5 60
+key Return
+prompt yes
+state 5 90
+mark the mission is left, the next one of the list
+state 13 300
+unit 200
+w 3
+mark in the next mission
+hints on
+w 8
+meter

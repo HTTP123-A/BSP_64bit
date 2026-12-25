@@ -32,18 +32,6 @@ void NamedBuffer_Clear(NamedBuffer* self) {
     self->field_10 = 0;
 }
 
-// 48E960
-s32 EnumTable_ReadWord(EnumTable* self, s32 arg1) {
-    s32 local{};
-    local = arg1;
-    String string{};
-    exe::NativeString_Assign(&string, local);
-    auto* node = exe::EnumTable_FindNode(advance(self, 4), &string, &local);
-    const s32 value_8 = node->field_8;
-    string.destroy();
-    return value_8;
-}
-
 // 48F930
 Object_9* function_48F930(Object_8* self, Object_9* object, s32 arg2) {
     const s32 value_8 = self->field_8;
@@ -326,7 +314,6 @@ void SoldierType_Destruct(SoldierType* self) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::mixed::Unknown_VtCE66E0_Destruct), "auto_mixed", "Unknown_VtCE66E0_Destruct", GAME_MEMBER(Unknown_VtCE66E0_Destruct)},
     {EXE_ROW(fn::other::BSP_NamedBuffer_Clear), "auto_mixed", "NamedBuffer_Clear", GAME_MEMBER(NamedBuffer_Clear)},
-    {EXE_ROW(fn::other::BSP_EnumTable_ReadWord), "auto_mixed", "EnumTable_ReadWord", GAME_MEMBER(EnumTable_ReadWord)},
     {EXE_ROW(fn::shared::fn_48F930), "auto_mixed", "function_48F930", GAME_MEMBER(function_48F930)},
     {EXE_ROW(fn::shared::fn_4946E0), "auto_mixed", "function_4946E0", GAME_CDECL(function_4946E0)},
     {EXE_ROW(fn::shared::fn_494770), "auto_mixed", "function_494770", GAME_CDECL(function_494770)},

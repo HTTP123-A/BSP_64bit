@@ -13,7 +13,7 @@
 // that point is inside margin x range. tools/msl_groups/flight_sim.cpp checks the table against smartweapons.lua and the estimate against
 // the real flight (stepShot on the game's Lua).
 // Users: gun.h crewAcceptsTarget (the gunnery AI of every launcher, the player's ship included), missile_flight.cpp (the player's own
-// shot out of reach: "OUT OF RANGE"). No game headers here so the offline test runs the exact same code.
+// shot: a SAM out of reach is not fired, an anti-ship missile is, with "OUT OF RANGE": target_rule.h playersTarget). No game headers here so the offline test runs the exact same code.
 #pragma once
 #include <cmath>
 #include <cstdint>

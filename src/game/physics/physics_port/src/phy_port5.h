@@ -263,7 +263,11 @@ template <class E> void dummy_sub_class_read_lua(E& e, u32 s, u32 t) {
     e.w32(s + 0xDC, cls);
     call_v(e, ::game::exe::fn::lua::end, o, {});
     e.local_release(mk);
-    const u32 src = e.r32(s + 0xDC) + 0x38, dst = s + 0xA0;
+    if (cls == 0) {                                                       // memreview: a number that no class has, or one whose Type is none
+        x32::glog("device classes: SubmarineClass %d is no class", (i32)id);
+        return;
+    }
+    const u32 src = cls + 0x38, dst = s + 0xA0;
     if (dst == src) return;
     call_v(e, ::game::exe::fn::other::BSP_NativeString_Resize, dst, {e.r32(src), 1});
     if (e.r32(src) == 0) return;
@@ -305,7 +309,7 @@ template <class E> u32 lua_get_ship_speed(E& e, u32 L) {
     const u32 a = call_i(e, ::game::exe::fn::scriptArgs::argument, R, {A, 0});
     const u32 h = call_i(e, ::game::exe::fn::script::BSP_ObjectHandle_FromLuaTable, a, {});
     call_v(e, ::game::exe::fn::lua::end, A, {});
-    const float v = (float)call_d(e, vfn(e, h, 0x38), h, {});
+    const float v = h ? (float)call_d(e, vfn(e, h, 0x38), h, {}) : 0.0f;   // memreview: a unit that has died has no speed: the exe read address 0
     call_v(e, ::game::exe::fn::script::BSP_LuaObject_PushFloat, R, {fu(v)});
     const u32 n = call_i(e, ::game::exe::fn::script::BSP_LuaObject_ResultCount, R, {});
     call_v(e, ::game::exe::fn::lua::end, R, {});

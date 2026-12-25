@@ -5702,7 +5702,7 @@
 007FFD60	proven	auto_scene	scene	32	5/6	1044	known	RaceRecords_DeleteAll	8da694dfa68a	e87b34d58a79
 008003B0	proven	auto_effects	effects	3	0/0	350	known	Rain_SetDropNumPercent	d7a77d41f48b	c070aa99988a
 00800B10	proven	auto_effects	effects	4	0/0	150	passed	Mit_PoolAllocator_532_2_FreeThunk	746c324542a2	7c84e85d2e56
-00800B20	proven	auto_effects	effects	82	8/8	1225	known	RainModel_SubmitDrawSections	2d02b25cfc5f	e3808aea0281
+00800B20	proven	auto_effects	effects	82	8/8	1225	by hand	RainModel_SubmitDrawSections	2d02b25cfc5f	e3808aea0281
 008010F0	proven	auto_effects	effects	19	4/4	350	passed	LIBINST_fill_five_floats	556564e02188	a9f99f59d15c
 00801160	proven	auto_effects	effects	39	0/0	197	known	function_801160	d462fa281ba4	d51902287e99
 008012A0	proven	auto_effects	effects	35	0/0	198	known	function_8012A0	5dda7cab848a	5182402e7830
@@ -6155,7 +6155,6 @@
 00872690	proven	auto_sound	sound	10	2/2	350	known	EffectSoundInstance_SetPitch	2597e0ff5cfe	9c3d4e5f76c6
 00872790	proven	auto_weapons	effects	315	0/-1	350	known	RegisteredType4Effect_Update_Provisional	32198789abb5	847cc9e734a8
 00872F40	proven	auto_sound	sound	40	0/-1	350	known	EffectSoundInstance_Update	68b86a69aff7	bd5d85eb7fd9
-00873C80	weak	auto_effects	effects	94	11/14	1414	known	EffectThunderStormInstance_Update	5c863c4bf755	a2f2ad98eb70
 00874640	proven	auto_mission	mission	18	0/0	350	known	MissionClock_ResetState	318088f7072b	639445366504
 008746A0	proven	auto_mixed	shared	30	4/4	350	by hand	SimObject_RunFixedSteps_Provisional	645518abfcdf	4011e37ad8c7
 00874740	proven	auto_mixed	shared	3	0/0	350	known	FixedStepCallbackRegistry_ClearSingleton_Unwind	b98d64b5cff5	f72a01f3116d
@@ -6435,9 +6434,9 @@
 008CA7B0	proven	auto_script	script	32	6/6	1791	known	function_8CA7B0	29df5d78f2c5	280a449c5946
 008CB920	proven	auto_script	script	117	4/4	150	known	LuaBinding_ScoringGrantUnlock	dcb61959a729	64a8eb1a03e4
 008CC850	proven	auto_script	script	127	4/4	952	known	LuaBinding_Loading_Start	77a0028f4f3d	08cb2b82b8e6
-008CD440	proven	auto_script	script	621	67/76	349	known	LuaObjectives_Add	c075b154a6d1	00258a1fb291
-008CDD60	proven	auto_script	script	517	61/68	874	known	LuaObjectives_AddUnit	a6443d4ac647	4d21a42f4a7b
-008CE510	weak	auto_script	script	517	52/68	966	known	LuaObjectives_RemoveUnit	cb7ec12d8955	37e42dd7b831
+008CD440	proven	auto_script	script	621	67/76	349	by hand	LuaObjectives_Add	c075b154a6d1	00258a1fb291
+008CDD60	proven	auto_script	script	517	61/68	874	by hand	LuaObjectives_AddUnit	a6443d4ac647	4d21a42f4a7b
+008CE510	weak	auto_script	script	517	52/68	966	by hand	LuaObjectives_RemoveUnit	cb7ec12d8955	37e42dd7b831
 008CFC10	proven	auto_camera_and_input	camera and input	93	12/14	1449	known	function_8CFC10	b7567fa210f3	1113c579774c
 008D0060	proven	auto_camera_and_input	camera and input	43	2/2	673	known	HackInput_QueuePress	e7699364fa8b	13258cc19189
 008D08B0	proven	auto_script	script	395	37/38	1065	known	LuaBinding_DisplayMessage	d33c4243843b	5943e33636eb

@@ -3,6 +3,7 @@
 #include "languages.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "settings.h"
+#include "settings_choices.h"
 #include <string>
 
 namespace mission {
@@ -160,6 +161,7 @@ void Settings::load() {
         if (const char* name = languageOfInstaller()) choose(name);
         call(exe::fn::mission::writeOptionsText, this);
     }
+    keepChoices(x32::u32(game::addressOf(this)));
     if (shaderModel < 1) shaderModel = highestModel();
     shaderModel = std::min(shaderModel, highestModel());
     leaveOutWhatTheCardCannot();

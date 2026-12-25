@@ -1,0 +1,36 @@
+defaults: subtitles on	own/settings/settings_values.cpp	    s->hasSubtitles = 0;	    s->hasSubtitles = 1;
+defaults: a flag is forgotten	own/settings/settings_values.cpp	s->unknown08 = s->unknown10 = s->unknown4A = s->unknownB2 = s->unknown7C = 1;	s->unknown08 = s->unknown10 = s->unknown4A = s->unknownB2 = 1;
+defaults: the number	own/settings/settings_values.cpp	s->unknown0C = 2;	s->unknown0C = 1;
+defaults: the float stays	own/settings/settings_values.cpp	    s->unknown80 = 0;\n	
+controls: the sticks are not swapped	own/settings/settings_values.cpp	s->swapsSticks = s->swapsMapSticks = 1;	s->swapsMapSticks = 1; s->swapsSticks = 0;
+controls: no rumble	own/settings/settings_values.cpp	s->invertsCamera = s->invertsPlane = s->hasNoRumble = 0;	s->invertsCamera = s->invertsPlane = 0; s->hasNoRumble = 1;
+controls: of any user	own/settings/settings_values.cpp	call<s32>(exe::fn::users::kindOf, users) == kFirstPlayer	call<s32>(exe::fn::users::kindOf, users) != 0
+controls: nobody is asked	own/settings/settings_values.cpp	 && call<bool>(exe::fn::users::hasSelectedUser, object<void>(exe::var::users))	
+controls: the whole word is the answer	own/settings/settings_values.cpp	call<bool>(exe::fn::users::hasSelectedUser	call<u32>(exe::fn::users::hasSelectedUser
+controls: first the user, then the defaults	own/settings/settings_values.cpp	    s->swapsSticks = s->swapsMapSticks = 1;\n    void* const users = object<void>(exe::var::users);\n	    void* const users = object<void>(exe::var::users);\n    struct Late { Settings* s; ~Late() { s->swapsSticks = s->swapsMapSticks = 1; } } late{s};\n
+xbox: the settings do not know	own/settings/settings_values.cpp	s->isXboxCompatible = global<u8>(exe::var::mission::isXboxCompatible) = isOn;	global<u8>(exe::var::mission::isXboxCompatible) = isOn;
+xbox: the game does not know	own/settings/settings_values.cpp	s->isXboxCompatible = global<u8>(exe::var::mission::isXboxCompatible) = isOn;	s->isXboxCompatible = isOn;
+xbox: made 0 or 1	own/settings/settings_values.cpp	isXboxCompatible) = isOn;	isXboxCompatible) = isOn != 0;
+xbox: the scripts hear the opposite	own/settings/settings_values.cpp	{isOn ? exe::var::script	{!isOn ? exe::var::script
+xbox: another way to run	own/settings/settings_values.cpp	xboxCompatibleFalse, 0, 0, 2}	xboxCompatibleFalse, 0, 0, 1}
+xbox: scripts without a machine	own/settings/settings_values.cpp	if (!scripts || !scripts->machine) return;	if (!scripts) return;
+language: the first one always	own/settings/settings_values.cpp	&list.items.get()[s->language]	&list.items.get()[0]
+language: the empty name is nothing	own/settings/settings_values.cpp	s.characters ? s.characters.address : exe::var::mission::emptyLanguageText	s.characters.address
+fonts: the name	own/settings/settings_values.cpp	textOf(language->fonts)	textOf(language->name)
+fonts: none is another empty text	own/settings/settings_values.cpp	!language || language->fonts.isEmpty() ?	!language ?
+select: an unknown one keeps the old	own/settings/settings_values.cpp	    s->language = 0;\n	
+select: the last of two	own/settings/settings_values.cpp	            s->language = i;\n            return;\n	            s->language = i;\n
+select: only one letter for letter	own/settings/settings_values.cpp	if (sameName(wanted, list.items.get()[i].name))	if (wanted.view() == list.items.get()[i].name.view())
+publish: only three numbers	own/settings/settings_values.cpp	row, sizeof *row)	row, 12)
+publish: one row on	own/settings/settings_values.cpp	publishedParameters + 16 *	publishedParameters + 16 + 16 *
+set: not published	own/settings/settings_values.cpp	    row = to;\n    publish(index, &row);\n	    row = to;\n
+first: not in thousands	own/settings/settings_values.cpp	set(0, p->first, {{x / 1000, y, z, w}});	set(0, p->first, {{x, y, z, w}});
+first: times a thousandth	own/settings/settings_values.cpp	set(0, p->first, {{x / 1000, y, z, w}});	set(0, p->first, {{x * 0.001f, y, z, w}});
+second: the last number is 0	own/settings/settings_values.cpp	{{x / 1000, y, 0, 1}}	{{x / 1000, y, 0, 0}}
+second: the third row	own/settings/settings_values.cpp	set(1, p->second	set(2, p->second
+third: y and z	own/settings/settings_values.cpp	set(2, p->third, {{x, y, z, 1}});	set(2, p->third, {{x, z, y, 1}});
+third: the fourth row	own/settings/settings_values.cpp	set(2, p->third	set(2, p->fourth
+fourth: no inverse	own/settings/settings_values.cpp	    p->inverse = 1 / x;\n	
+fourth: the inverse of y	own/settings/settings_values.cpp	p->inverse = 1 / x;	p->inverse = 1 / y;
+language: a number below 0	own/settings/settings_values.cpp	s->language >= 0 && s->language < list.count	s->language < list.count
+language: one behind the last	own/settings/settings_values.cpp	s->language >= 0 && s->language < list.count	s->language >= 0 && s->language <= list.count

@@ -1,0 +1,71 @@
+resize: the same length is done again	own/shared/strings.cpp	if (newLength == length) return;	
+resize: no block of one byte more	own/shared/strings.cpp	(static_cast<u32>(length) + 1) *	(static_cast<u32>(length) + 0) *
+resize: length -1 empties	own/shared/strings.cpp	newLength < -1	newLength < 0
+resize: an empty text keeps its block	own/shared/strings.cpp	characters.address = 0;	
+resize: length 0 does not give the block back	own/shared/strings.cpp	if (characters) poolRelease(characters.get(), textBytes<Character>(length));	
+resize: the text is always kept	own/shared/strings.cpp	if (keepText) std::memcpy	std::memcpy
+resize: the text is never kept	own/shared/strings.cpp	if (keepText) std::memcpy	if (false) std::memcpy
+resize: the smaller length with a sign	own/shared/strings.cpp	std::min(static_cast<u32>(length), static_cast<u32>(newLength)) * sizeof(Character)	static_cast<u32>(std::max(0, std::min(length, newLength))) * sizeof(Character)
+resize: the old block goes back before the new one is taken	own/shared/strings.cpp	auto* const block = static_cast<Character*>(poolAllocate(textBytes<Character>(newLength)));	if (characters && !keepText) { poolRelease(characters.get(), textBytes<Character>(length)); characters.address = 0; } auto* const block = static_cast<Character*>(poolAllocate(textBytes<Character>(newLength)));
+resize: the old block goes back by the new size	own/shared/strings.cpp	    if (characters) {	    if (characters) { const s32 length = newLength;
+resize: no end	own/shared/strings.cpp	block[newLength] = 0;	
+resize: the whole flag word counts	own/shared/strings.cpp	void resize(String* s, s32 length, bool keepText) {	void resize(String* s, s32 length, s32 keepText) {
+resizeWide: the flag is not handed on	own/shared/strings.cpp	void resizeWide(WideString* text, s32 length, bool keepText) { text->resize(length, keepText); }	void resizeWide(WideString* text, s32 length, bool keepText) { text->resize(length, true); }
+resizeWide: half the bytes	own/shared/strings.cpp	static_cast<u32>(sizeof(Character)); }	1; }
+resizeWide: half the text is kept	own/shared/strings.cpp	static_cast<u32>(newLength)) * sizeof(Character)	static_cast<u32>(newLength))
+concat: out keeps what it had	own/shared/strings.cpp	out->construct(*s);	out->assign(*s);
+concat: out may not be the second text	own/shared/strings.cpp	added = more->length;	added = out == more ? 0 : more->length;
+concat: the first text is not kept	own/shared/strings.cpp	out->resize(before + added, true);	out->resize(before + added, false);
+concat: one byte less	own/shared/strings.cpp	more->characters.get(), static_cast<u32>(added));	more->characters.get(), static_cast<u32>(added - 1));
+concat: written to the start	own/shared/strings.cpp	out->characters.get() + before, more	out->characters.get(), more
+concatPrefix: the other way round	own/shared/strings.cpp	return concat(&left, out, more);	return concat(more, out, &left);
+concatPrefix: without the prefix	own/shared/strings.cpp	return concat(&left, out, more);	out->construct(*more); return out;
+concatPrefix: the prefix is never given back	own/shared/strings.cpp	const OwnedString left(viewOf(prefix));	String left; left.construct(viewOf(prefix));
+substring: a place in front does not cost	own/shared/strings.cpp	(at < 0 ? static_cast<u32>(at) : 0)	0
+substring: the end with a sign	own/shared/strings.cpp	first + taken > size) taken	static_cast<s32>(first + taken) > s->length) taken
+substring: one character too few at the end	own/shared/strings.cpp	taken = size - first;	taken = size - first - 1;
+substring: a 0 inside does not end the part	own/shared/strings.cpp	std::strncpy(part.characters.get(), s->characters.get() + first, taken);	std::memcpy(part.characters.get(), s->characters.get() + first, taken);
+substring: without the part in between	own/shared/strings.cpp	out->construct(part);	out->length = 0; out->characters.address = 0; out->resize(part.length, true); std::memcpy(out->characters.get(), part.characters.get(), 1);
+widen: one character more	own/text/widen_text.cpp	widenText(from, nullptr))	widenText(from, nullptr)) + 1
+widen: the text is not emptied first	own/text/widen_text.cpp	self->length = 0;	
+widen: the characters are not written	own/text/widen_text.cpp	if (to) ::text::widenText(from, to);	
+strings: one more	own/shared/string_array.cpp	strings->resize(count);	strings->resize(count + 1);
+strings: never fewer	own/shared/string_array.cpp	strings->resize(count);	if (count > strings->count) strings->resize(count);
+strings: the ones behind the end keep their text	own/shared/containers.h>own/shared/string_array.cpp	while (count > wanted) Element<T>::end(items[--count]);	
+strings: new ones are not emptied	own/shared/containers.h>own/shared/string_array.cpp	for (s32 i = count; i < wanted; ++i) if (T* to = place(i)) Element<T>::begin(*to);	
+strings: room for one more	own/shared/containers.h>own/shared/string_array.cpp	if (wanted > capacity) reserve(wanted);	if (wanted > capacity) reserve(wanted + 1);
+font: a place without the map	own/text/font_glyphs.cpp	setRef(place->tree, map);	
+font: the place is not answered	own/text/font_glyphs.cpp	setRef(place->node, node);	
+font: characters with a sign	own/text/font_glyphs.cpp	return a.character < b;	return static_cast<s16>(a.character) < static_cast<s16>(b);
+font: the character behind it, too	own/text/font_glyphs.cpp	return a < b.character;	return a + 1 < b.character;
+font: a place without a map is not reported	own/text/font_glyphs.cpp	if (!place->tree) complain();	
+font: the end is not reported	own/text/font_glyphs.cpp	if (place->node.address == place->tree->head.address) complain();	
+font: the node for its value	own/text/font_glyphs.cpp	return &place->node->value;	return reinterpret_cast<CharacterGlyph*>(place->node.get());
+stream word: 0 when nothing was read	own/scene/stream_words.cpp	u16 number = static_cast<u16>(addressOf(bytesRead));	u16 number = 0;
+stream word: nobody hears how much was read	own/scene/stream_words.cpp	static_cast<s32>(sizeof number), bytesRead}	static_cast<s32>(sizeof number), 0}
+stream word: one byte	own/scene/stream_words.cpp	static_cast<s32>(sizeof number)	1
+stream word: the wrong slot	own/scene/stream_words.cpp	stream::kRead	stream::kRead + 1
+peekByte: reads on	own/scene/scene_tokenizer.cpp	if (self->hasNext) return self->next;	
+peekByte: one byte behind the end	own/scene/scene_tokenizer.cpp	self->position >= self->length	self->position > self->length
+peekByte: the byte at the end is the last one	own/scene/scene_tokenizer.cpp	self->next = 0;	
+peekByte: lines are not counted	own/scene/scene_tokenizer.cpp	if (self->next == '\n') ++self->line;	
+takeByte: the taken byte is lost	own/scene/scene_tokenizer.cpp	self->current = self->next;	
+takeByte: answers the taken byte	own/scene/scene_tokenizer.cpp	self->hasNext = 0;	self->hasNext = 0; peekByte(self); return self->current;
+peekToken: reads on	own/scene/scene_tokenizer.cpp	if (self->isTokenReady) return self->token;	
+peekToken: once quoted, always quoted	own/scene/scene_tokenizer.cpp	self->isQuoted = 0;	
+peekToken: the end before it is not kept	own/scene/scene_tokenizer.cpp	self->wasAtEnd = self->isAtEnd;	
+peekToken: the old token stays	own/scene/scene_tokenizer.cpp	self->token[0] = 0;	
+peekToken: not marked as ready	own/scene/scene_tokenizer.cpp	self->isTokenReady = 1;	
+token: the 0 is no blank	own/scene/scene_tokenizer.cpp	std::strchr(set, c) != nullptr	c && std::strchr(set, c) != nullptr
+token: a comment takes the next line, too	own/scene/scene_tokenizer.cpp	while (!self->isAtEnd && self->next != '\n') takeByte(self);	while (!self->isAtEnd && self->current != '\n') takeByte(self);
+token: any / ends a comment	own/scene/scene_tokenizer.cpp	while (!self->isAtEnd && !(self->current == '*' && self->next == '/')) takeByte(self);	while (!self->isAtEnd && self->next != '/') takeByte(self);
+token: a comment at the end of the file is a token	own/scene/scene_tokenizer.cpp	if (self->isAtEnd) return false;	
+token: a quote that is a delimiter opens a text	own/scene/scene_tokenizer.cpp	self->current == '"' && !isOneOf('"', self->delimiters.get())	self->current == '"'
+token: the closing quote stays	own/scene/scene_tokenizer.cpp	if (peekByte(self) == '"') {	if (peekByte(self) == '"') { return;
+token: delimiters stick together	own/scene/scene_tokenizer.cpp	if (isOneOf(self->current, self->delimiters.get())) return;	
+token: a delimiter does not end a word	own/scene/scene_tokenizer.cpp	isOneOf(c, blanks()) || isOneOf(c, self->delimiters.get())	isOneOf(c, blanks())
+token: a 0 ends the text	own/scene/scene_tokenizer.cpp	if (c == 0 || 	if (
+token: a word that just fits is cut	own/scene/scene_tokenizer.cpp	length_ >= kTokenLetters) return;	length_ >= kTokenLetters - 1) return;
+consumeToken: still ready	own/scene/scene_tokenizer.cpp	self->isTokenReady = 0;	
+consumeToken: without its end	own/scene/scene_tokenizer.cpp	while ((*to++ = *from++) != 0) {}	while (*from != 0) *to++ = *from++;
+consumeToken: the last one is not kept	own/scene/scene_tokenizer.cpp	while ((*to++ = *from++) != 0) {}	

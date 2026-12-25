@@ -16,13 +16,18 @@ public:
         Key(s32 index) : kind(kWhole), value(static_cast<u32>(index)) {}
         Key(u32 kind, u32 value) : kind(kind), value(value) {}
     };
-    // the names in the part that is open; the game gives at most 250
+    // the names in the part that is open; the game gives at most 250. An entry without a name has its number in the place of the name (address 1, 2, ...):
+    // it is left out, unless the reader asks for all
     class Names {
     public:
-        explicit Names(const Archive& archive) {
+        explicit Names(const Archive& archive, bool all = false) {
             for (Entry& entry : entries_) entry.kind = ~0u;
             count_ = 0;
             callVirtual(&archive, kListSlot, {this});
+            if (all) return;
+            const s32 found = count_;
+            count_ = static_cast<s32>(std::remove_if(entries_, entries_ + found, [](const Entry& entry) { return entry.kind != kName || !entry.name; }) - entries_);
+            if (count_ != found) x32::glog("saved game: %d entries without a name are left out", found - count_);
         }
         struct Entry {
             u32 kind;

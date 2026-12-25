@@ -140,17 +140,6 @@ void UnitDebugInspector_PrintUnitPanel(UnitDebugInspector* self, Object_10* unit
     self->field_4 -= 2e+01f;
 }
 
-// 733030
-void MissionNarrative_Reset(MissionNarrative* self) {
-    self->field_3C = 0;
-    self->field_14 = 0;
-}
-
-// 733260
-s32 MissionNarrative_Size(MissionNarrative* self) {
-    return (self->field_14 != 0) + self->field_C;
-}
-
 x32::Rep rows[] = {
     {EXE_ROW(fn::menu::Unit_GetDefaultExtentZero), "auto_menu", "Unit_GetDefaultExtentZero", GAME_STDCALL(Unit_GetDefaultExtentZero)},
     {EXE_ROW(fn::menu::function_6D1F70), "auto_menu", "function_6D1F70", GAME_STDCALL(function_6D1F70)},
@@ -161,8 +150,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::function_6FB880), "auto_menu", "function_6FB880", GAME_MEMBER(function_6FB880)},
     {EXE_ROW(fn::other::BSP_UnitDebugInspector_Construct), "auto_menu", "UnitDebugInspector_Construct", GAME_MEMBER(UnitDebugInspector_Construct)},
     {EXE_ROW(fn::other::BSP_UnitDebugInspector_PrintUnitPanel), "auto_menu", "UnitDebugInspector_PrintUnitPanel", GAME_MEMBER(UnitDebugInspector_PrintUnitPanel)},
-    {EXE_ROW(fn::menu::MissionNarrative_Reset), "auto_menu", "MissionNarrative_Reset", GAME_MEMBER(MissionNarrative_Reset)},
-    {EXE_ROW(fn::missionNarrative::size), "auto_menu", "MissionNarrative_Size", GAME_MEMBER(MissionNarrative_Size)},
 };
 extern "C" const x32::Fn k3a_006DC5A0 = GAME_MEMBER(MarkerManager_RemoveGuiHighlight); extern "C" void k3_006DC5A0(x32::Cpu& c) { k3a_006DC5A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006FB750 = GAME_MEMBER(UnitDebugInspector_PrintFlooded); extern "C" void k3_006FB750(x32::Cpu& c) { k3a_006FB750(c); }   // K3 direct target

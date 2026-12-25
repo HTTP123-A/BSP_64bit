@@ -48,6 +48,22 @@ template <class KIND, size_t N> bool takeCurve(KIND* kind, const CurveName<KIND>
     }
     return false;
 }
+// memreview: a block of a file that leaves a curve out (or spells it wrong). Every user looks at the curves of its kind without a test (AFFA70); the game read
+// address 0Ah in the first step of the effect. A kind that is not told lives 1 s, is white and not transparent; everything else is 0.
+Curve* curveOf(float value);
+void tellMissing(const String& kind, const char* curve);
+inline float missingValue(const char* curve) {
+    for (const char* one : {"Lifetime", "Alpha", "Color_R", "Color_G", "Color_B", "TileLength"}) if (compareNames(one, curve) == 0) return 1.0f;
+    return 0.0f;
+}
+template <class KIND> void giveMissing(KIND* kind, Ref<Curve>& place, const char* name) {
+    if (place) return;
+    tellMissing(kind->name, name);
+    setRef(place, curveOf(missingValue(name)));
+}
+template <class KIND, class BASE, size_t N> void giveMissing(KIND* kind, const CurveName<BASE> (&names)[N]) {
+    for (const CurveName<BASE>& n : names) giveMissing(kind, kind->*n.place, n.name);
+}
 template <class KIND, size_t N> void endCurves(KIND* kind, const CurveName<KIND> (&names)[N]) {
     for (const CurveName<KIND>& n : names) endCurve(kind->*n.place);
 }
@@ -202,7 +218,8 @@ struct SystemKind : CountedObject {
     float innerDistance, outerDistance;                                   // ?
     u8 isUnderWater, unknown71[3];
     float colourBurn;
-    u8 lightsPixels, isSoft, isReflected, unknown7B;
+    u8 lightsPixels, isSoft, isReflected;
+    u8 takesSceneLight;                                                   // ours (25.12), in a byte the game leaves free: "Param SceneLight 1"
     Vec3 centre;
     float radius, extraRadius;
 
@@ -229,5 +246,6 @@ struct PictureSeries {
     int count() const;                                                    // as many as the atlas holds in a row
 };
 void* findPicture(const char* name);                                      // in the atlas of all small textures
+Picture pictureFrom(const void* found);                                   // its corners, as the sprites have them
 inline const Picture::Corner* cornersOf(const void* picture) { return reinterpret_cast<const Picture::Corner*>(static_cast<const u8*>(picture) + 0x14); }        // two
 }  // namespace effects

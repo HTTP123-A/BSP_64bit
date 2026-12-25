@@ -50,6 +50,7 @@ inline u32& bullet() { return variable<u32>(0xE19998); }   // SkillTable<BulletS
 inline u32& depthCharge() { return variable<u32>(0xE19988); }   // SkillTable<DepthChargeSkill> (pointer)
 inline u32& torpedo() { return variable<u32>(0xE1998C); }   // SkillTable<TorpedoSkill> (pointer)
 inline u32& spot() { return variable<u32>(0xE199A0); }   // SkillTable<SpotSkill> (pointer)
+inline u32& artillery() { return variable<u32>(0xE19990); }   // SkillTable<ArtillerySkill> (pointer)
 inline u32& aimErrors() { return variable<u32>(0xE19994); }   // (pointer)
 }  // namespace skills
 namespace strings {

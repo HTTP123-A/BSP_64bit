@@ -1,0 +1,6 @@
+# NAME<TAB>FILE<TAB>OLD TEXT<TAB>NEW TEXT: a wrong change that cases_cruise.cpp must catch ("* ": also with --quick, in the check pool)
+an order is a share of the surface speed (the exe)	own/ai/captain_moves.cpp	::ships::throttleForSpeed(ship, ship->speedOrder->speed, callFloatVia(k3_0080FC30, ::game::exe::fn::hullBody::referenceSpeed, ship))	ship->speedOrder->speed / callFloatVia(k3_0080FC30, ::game::exe::fn::hullBody::referenceSpeed, ship)
+more than full speed	own/ships/depth_speed.cpp	return std::clamp(asked / share, -most, most);	return asked / share;
+an order above full speed cut on the surface, too	own/ships/depth_speed.cpp	std::max(1.0f, std::fabs(asked))	1.0f
+* the follower tells its surface speed (the exe)	own/ai/captain_moves.cpp	{ship, ::ships::speedAtDepth(ship, callFloatVia(k3_0080FC30, ::game::exe::fn::hullBody::referenceSpeed, ship)) * 1.25f	{ship, callFloatVia(k3_0080FC30, ::game::exe::fn::hullBody::referenceSpeed, ship) * 1.25f
+the key is not asked	own/ships/depth_speed.cpp	!realism::settings().subSpeed || ship == nullptr	ship == nullptr

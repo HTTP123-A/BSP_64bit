@@ -23,7 +23,6 @@ consteval u32 maxItems(u32 bytes) { return 0xFFFFFFFFu / bytes; }      // max_si
 inline float floatOf(u32 bits) { return std::bit_cast<float>(bits); }
 inline u32 lowWord(double d) { return static_cast<u32>(std::bit_cast<u64>(d)); }
 inline u32 highWord(double d) { return static_cast<u32>(std::bit_cast<u64>(d) >> 32); }
-inline s32 highProduct(s32 a, s32 b) { return static_cast<s32>((static_cast<int64_t>(a) * b) >> 32); }
 inline u32 highProductUnsigned(u32 a, u32 b) { return static_cast<u32>((static_cast<u64>(a) * b) >> 32); }
 
 inline u64 wide(u32 low, u32 high) { return static_cast<u64>(high) << 32 | low; }

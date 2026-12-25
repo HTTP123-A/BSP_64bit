@@ -1,0 +1,34 @@
+all places are asked for the file	own/files/file_questions.cpp	if (mount->unknown0C) q->found	q->found
+another question goes to the place	own/files/file_questions.cpp	mount->place.get(), kContainsFile, {name}	mount->place.get(), kContainsName, {name}
+is it there: the raw name	own/files/file_questions.cpp	IsThere question{exe::var::rdata::rdata_D683A4, false};\n    askAll(files, &name,	IsThere question{exe::var::rdata::rdata_D683A4, false};\n    askAll(files, rawName,
+is it there: chance before the first answer	own/files/file_questions.cpp	rdata_D683A4, false}	rdata_D683A4, true}
+the clean name is lost	own/files/file_questions.cpp	    ~CleanName() { destroy(); }\n	
+the date is not taken from where the place says	own/files/file_questions.cpp	    q->date = *callVirtual<FileDate*>(mount->place.get(), kDateOf, {&date, name});	    callVirtual<FileDate*>(mount->place.get(), kDateOf, {&date, name});\n    q->date = date;
+the date goes nowhere	own/files/file_questions.cpp	    *to = question.date;\n	
+an ended name question keeps its table	own/files/file_questions.cpp	void endNameInside(NameInside* q) { q->name.destroy(); q->table = exe::vtable::EndedQuestion; }	void endNameInside(NameInside* q) { q->name.destroy(); }
+the name of an ended question is lost	own/files/file_questions.cpp	void endNameInside(NameInside* q) { q->name.destroy();	void endNameInside(NameInside* q) {
+the name inside is always taken	own/files/file_questions.cpp	    if (found) name->assign	    name->assign
+the name is not cleaned first	own/files/file_questions.cpp	    call(exe::fn::effects::normalizePath, name);\n	
+name question: the wrong table	own/files/file_questions.cpp	NameInside question{exe::var::rdata::rdata_D683E8	NameInside question{exe::var::rdata::rdata_D683F4
+an ended device question loses its name	own/files/file_questions.cpp	void endWhichDevice(WhichDevice* q) { q->name.destroy();	void endWhichDevice(WhichDevice* q) {
+an ended device question keeps its table	own/files/file_questions.cpp	void endWhichDevice(WhichDevice* q) { q->name.destroy(); q->table = exe::vtable::EndedQuestion; }	void endWhichDevice(WhichDevice* q) { q->name.destroy(); }
+the device of a missing file	own/files/file_questions.cpp	question.found ? question.device : -1	question.device
+the device question starts with 0	own/files/file_questions.cpp	rdata_D683F4, false, {}, -1}	rdata_D683F4, false, {}, 0}
+the device question ends before the name	own/files/file_questions.cpp	    {\n        const CleanName name(rawName);\n        askAll(files, &name, &question);\n    }\n	    const CleanName name(rawName);\n    askAll(files, &name, &question);\n
+names: the ending is shared	own/files/file_questions.cpp	    q->ending.construct(*ending);\n	    q->ending = *ending;\n
+names: the flag is lost	own/files/file_questions.cpp	    q->below = below;\n	    q->below = 0;\n
+names: the list is lost	own/files/file_questions.cpp	    setRef(q->names, names);\n	
+an ended question for names loses the ending	own/files/file_questions.cpp	{ q->ending.destroy(); q->table	{ q->table
+names: the copies are missing	own/files/file_questions.cpp	        copy.construct(found[i]);\n	        copy = found[i];\n
+names: the last one is left out	own/files/file_questions.cpp	for (s32 i = 0; i < found.count; ++i) {	for (s32 i = 0; i + 1 < found.count; ++i) {
+names: they are not ended	own/files/file_questions.cpp	    call(exe::fn::stringArray::resize, &found, {0});\n	
+names: their block is lost	own/files/file_questions.cpp	    release(found.items.get());\n	
+names: beginning and ending changed over	own/files/file_questions.cpp	{beginning, &q->ending, q->below, &found}	{&q->ending, beginning, q->below, &found}
+the first place with names is enough	own/files/file_questions.cpp	allNamesAreFound(const WhichNames*) { return false; }	allNamesAreFound(const WhichNames*) { return true; }
+list: the walk goes by the ending	own/files/file_questions.cpp	askAll(files, beginning, &question);	askAll(files, ending, &question);
+later: the last two are changed over	own/files/file_questions.cpp	    q->how = how;	    q->how = whenReady;
+later: started from the beginning	own/files/file_questions.cpp	    q->started = false;	    q->started = true;
+later: the names are ended in another order	own/files/file_questions.cpp	q->askedAs.destroy(); q->file.destroy();	q->file.destroy(); q->askedAs.destroy();
+later: the answer is lost	own/files/file_questions.cpp	q->started = callVirtual<bool>	callVirtual<bool>
+later: the place gets the name below the mount	own/files/file_questions.cpp	const String* /*name below the mount*/) { q->started = callVirtual<bool>(mount->place.get(), kOpenLater, {&q->file, &q->askedAs,	const String* name) { q->started = callVirtual<bool>(mount->place.get(), kOpenLater, {&q->file, name,
+later: the walk goes by the other name	own/files/file_questions.cpp	    askAll(files, askedAs, &question);\n    const bool started	    askAll(files, file, &question);\n    const bool started

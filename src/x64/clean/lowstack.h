@@ -17,7 +17,7 @@ inline bool low_stack(void* mem, unsigned long long size) {
 // Linux boot (clean/linux/boot/lowstack_linux.S): no TEB stack bounds; the guard page is a PROT_NONE page 64 KB above the bottom, the same place
 // as on Windows; eh/ on Linux turns a fault there into EXCEPTION_STACK_OVERFLOW (handled on the signal stack).
 inline bool low_stack(void* mem, unsigned long long size) {
-    char* p = (char*)mem;
-    return size >= 0x40000 && mprotect(p, 0x10000, PROT_READ | PROT_WRITE) == 0 && mprotect(p + 0x10000, 0x1000, PROT_NONE) == 0;
+    char* p = (char*)mem; DWORD o;                                       // VirtualProtect, not mprotect: the page table of windows.h must see it
+    return size >= 0x40000 && VirtualProtect(p, 0x10000, PAGE_READWRITE, &o) && VirtualProtect(p + 0x10000, 0x1000, PAGE_NOACCESS, &o);
 }
 #endif

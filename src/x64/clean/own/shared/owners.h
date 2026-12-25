@@ -575,4 +575,7 @@ inline constexpr std::uint32_t reportingClientPlace() { return slots::data::data
 // Current archive output file (data::data_109CEE0).
 template<class T> inline T& archiveFile() { return slot<T>(slots::data::data_109CEE0); }
 template<class T> inline T& archiveFilePlace() { return archiveFile<T>(); }
+
+// The renderer works in linear light: the scene reader raises colours to 2.2 (data::sceneOption1).
+inline bool linearLight() { return slot<std::uint8_t>(slots::data::sceneOption1) != 0; }
 } // namespace owners

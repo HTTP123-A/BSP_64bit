@@ -1,0 +1,58 @@
+{
+ "unit": "pc461",
+ "template": "ships/rn/Vampire.MMOD",
+ "out": "models/ships/us/pc461.mmod",
+ "items": {
+  "Vampire:Bow": "section",
+  "Vampire:Mid": "section",
+  "Vampire:Mid2": "section",
+  "Vampire:Stern": "section",
+  "Vampire:Det1": "det",
+  "Vampire:Det2": "det",
+  "Vampire:Det3": "det",
+  "Vampire:Det4": "det",
+  "Vampire:Det5": "det",
+  "Vampire:LOD4": "far",
+  "Vampire:bridge-ep_fizika_00": "ep",
+  "Vampire:bridge-roncs_fizika_00": "roncs",
+  "Vampire:bridge-fizika_00": "fizika"
+ },
+ "parts": {
+  "bridge": {
+   "z": [
+    4.2,
+    11.7
+   ],
+   "y": [
+    3.08,
+    3.65
+   ],
+   "extra": [
+    [
+     [
+      -5,
+      7.6,
+      1.0
+     ],
+     [
+      5,
+      30,
+      4.2
+     ]
+    ]
+   ]
+  },
+  "fizika_box": [
+   [
+    -1.2,
+    6.8,
+    7.5
+   ],
+   [
+    1.2,
+    8.6,
+    11.0
+   ]
+  ]
+ }
+}

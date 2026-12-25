@@ -1,6 +1,7 @@
 // engine_log.cpp - the game's own log calls (0x4254B0 is a bare `ret` in the retail exe, 358 call sites; Lua prints through fputs 0xBFE2B6) -> engine.log,
 // same text as bsp_debug.log of the 32-bit game, so the two runs can be compared line by line (tests/boot/cmp_log.py)
 #include "../runtime/guest.h"
+#include "../runtime/async_log.h"
 #include <cstdio>
 #ifdef _WIN32
 #define NOMINMAX
@@ -14,7 +15,7 @@
 #endif
 namespace x32 {
 #ifdef _WIN32
-static FILE* g_f; static SRWLOCK g_l = SRWLOCK_INIT;
+static uint32_t g_f;                                                        // engine.log in async_log.h
 static bool ok(u32 p) { MEMORY_BASIC_INFORMATION m; return p >= 0x10000 && VirtualQuery(gp(p), &m, sizeof m) && m.State == MEM_COMMIT && !(m.Protect & (PAGE_NOACCESS | PAGE_GUARD)); }
 #else
 // a text the log may read: every byte up to its end is mapped (a bad pointer in a log call must not stop the frame)
@@ -48,19 +49,16 @@ static void format(std::string& o, const char* f, u32 ap) {                  // 
 static void line(const char* tag, std::string s) {
     while (!s.empty() && (u8)s.back() < ' ') s.pop_back();
 #ifdef _WIN32
-    SYSTEMTIME t; GetLocalTime(&t); AcquireSRWLockExclusive(&g_l);
-    if (g_f) { fprintf(g_f, "%04d-%02d-%02d %02d:%02d:%02d,%03d INFO [%s] %s\n", t.wYear, t.wMonth, t.wDay, t.wHour, t.wMinute, t.wSecond, t.wMilliseconds, tag, s.c_str()); fflush(g_f); } ReleaseSRWLockExclusive(&g_l);
+    SYSTEMTIME t; GetLocalTime(&t);
+    alog::print(g_f, "%04d-%02d-%02d %02d:%02d:%02d,%03d INFO [%s] %s", t.wYear, t.wMonth, t.wDay, t.wHour, t.wMinute, t.wSecond, t.wMilliseconds, tag, s.c_str());
 #else
-    static FILE* file = std::fopen("engine.log", "w");
+    static const uint32_t file = alog::add_file(std::fopen("engine.log", "w"), "engine.log", alog::Lf);   // opened by the first line (the start of the game)
     timespec now{};
     clock_gettime(CLOCK_REALTIME, &now);
     std::tm t{};
     localtime_r(&now.tv_sec, &t);
-    if (file) {
-        std::fprintf(file, "%04d-%02d-%02d %02d:%02d:%02d,%03ld INFO [%s] %s\n", t.tm_year + 1900, t.tm_mon + 1, t.tm_mday,
+        alog::print(file, "%04d-%02d-%02d %02d:%02d:%02d,%03ld INFO [%s] %s", t.tm_year + 1900, t.tm_mon + 1, t.tm_mday,
                      t.tm_hour, t.tm_min, t.tm_sec, now.tv_nsec / 1000000, tag, s.c_str());
-        std::fflush(file);
-    }
 #endif
 }
 // 23/12 (B20.8: a profile saved in bsp_ja crashed at start with "code C0000005 at 00000000"): the game's file open (cFileSystem, BDF310) treats a
@@ -81,11 +79,13 @@ static void log_(Cpu& c) {   // keeps every register, like the bare ret
     if (f == kFailedToOpen) failed_open(c, m32(c.esp + 8));
     c.esp += 4;
 }
-#ifdef _WIN32
 static void puts_(Cpu& c) { const u32 p = m32(c.esp + 4); if (ok(p) && *gp<char>(p) != '\n' && *gp<char>(p) != '\t') line("lua", gp<char>(p)); core_fn(0xBFE2B6)(c); }
-void engine_log() { g_f = _fsopen("engine.log", "w", _SH_DENYNO); set_fn(0x4254B0, log_, "engine log"); if (core_fn(0xBFE2B6)) set_fn(0xBFE2B6, puts_, "lua log"); }
+#ifdef _WIN32
+void engine_log() { g_f = alog::add_file(_fsopen("engine.log", "w", _SH_DENYNO), "engine.log", alog::CrLf); set_fn(0x4254B0, log_, "engine log"); if (core_fn(0xBFE2B6)) set_fn(0xBFE2B6, puts_, "lua log"); }
 #else
 // The Linux player installs rows from the snapshot host, without Windows boot.
 static Rep engineLog(0x4254B0, "engine_log", "engine log", log_);
+// Lua's print (fputs) as on Windows. Called by the player's boot only (main_linux.cpp); the row above carries the game's own log calls
+void engine_log() { if (core_fn(0xBFE2B6)) set_fn(0xBFE2B6, puts_, "lua log"); }
 #endif
 }

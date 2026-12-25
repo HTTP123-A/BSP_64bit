@@ -31,7 +31,7 @@
 {::game::exe::fn::app::BSP_FrameJobPool_Enqueue, "app_core_lift", 1}, // FrameJobPool_Enqueue
 {::game::exe::fn::app::BSP_FrameJobScope_Enter, "app_core_lift", 1}, // FrameJobScope_Enter
 {::game::exe::fn::app::BSP_FrameJobScope_Leave, "app_core_lift", 1}, // FrameJobScope_Leave
-{::game::exe::fn::app::BSP_Crt_StoreEncodedCriticalSectionInitializer, "app_core_lift", 1}, // BSP_Crt_StoreEncodedCriticalSectionInitializer
+{::game::exe::fn::crt::setSpinInitializer, "app_core_lift", 1}, // BSP_Crt_StoreEncodedCriticalSectionInitializer
 {::game::exe::fn::ai::BotStatePairs_Fill, "bot_ai_lift", 1}, // BotStatePairs_Fill
 {::game::exe::fn::other::BSP_BotApproachMoveTo_Construct, "bot_ai_lift", 1}, // BotApproachMoveTo_Construct
 {::game::exe::fn::ai::BotStateRetreatMoveTo_Tick, "bot_ai_lift", 1}, // BotStateRetreatMoveTo_Tick

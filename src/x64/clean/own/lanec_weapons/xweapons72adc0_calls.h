@@ -5,7 +5,7 @@
 #include "xweapons72adc0_types.h"
 
 namespace game::xweapons72adc0 {
-constexpr u32 kTable_NarrativeList = game::exe::var::rdata::rdata_CFE960;   // table of functions
+constexpr u32 kTable_NarrativeList = game::exe::vtable::MissionText;   // table of functions
 constexpr u32 kTable_ShotCommandBase = game::exe::var::rdata::rdata_CFE2B8;   // table of functions
 constexpr u32 kText_DT = game::exe::var::text::DT;   // "DT"
 constexpr u32 kText_barrelDelayTime = game::exe::var::text::barrelDelayTime;   // "barrelDelayTime"

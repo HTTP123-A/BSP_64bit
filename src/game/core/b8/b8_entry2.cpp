@@ -71,7 +71,7 @@ u32 __cdecl InitializeTail(u32 frame, u32 xlive, u32 app) {
     NewAndConstruct(0x4040, ::game::exe::fn::other::BSP_LocaleTableManager_Construct);                                // LocaleTableManager
     {
         Str s;
-        This<void>(::game::exe::fn::other::BSP_NativeString_Assign, A(&s), This<u32>(::game::exe::fn::other::BSP_GameSettings_GetLanguageName, ::game::exe::var::settingsObject));   // language name
+        This<void>(::game::exe::fn::other::BSP_NativeString_Assign, A(&s), This<u32>(::game::exe::fn::settings::languageName, ::game::exe::var::settingsObject));   // language name
         This<void>(::game::exe::fn::other::BSP_Localization_SetLanguage, M(::game::exe::var::mission::translator), A(&s));                    // Localization_SetLanguage
     }
     { Str s(::game::exe::var::text::globals); This<void>(::game::exe::fn::localization::registerTableName, M(::game::exe::var::mission::translator), A(&s)); }   // RegisterTableName("globals")
@@ -201,7 +201,7 @@ void __fastcall f753570(u32 self, u32, u32 list) {
     B8_IN(f753570);
     if (!B(self + 0x238)) return;                                     // metrics off
     const u32 users = M(::game::exe::var::users);
-    if (!This<u8>(::game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, users)) return;                          // no selected user
+    if (!This<u8>(::game::exe::fn::users::hasSelectedUser, users)) return;                          // no selected user
     if (This<u32>(::game::exe::fn::other::BSP_XenonSystemManager_GetSelectedSignInState, users) != 2 && This<u32>(::game::exe::fn::other::BSP_XenonSystemManager_GetSelectedSignInState, users) != 1) return;   // not signed in
     if (!This<u8>(::game::exe::fn::other::BSP_XenonSystemManager_IsLiveEnabledAccount, users)) return;
     This<void>(0xA4EFE0u, M(self + 0x230), 1u);

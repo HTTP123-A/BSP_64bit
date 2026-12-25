@@ -9,20 +9,23 @@
 //   D2 the list: an enemy torpedo far away is unknown, known once a ship of the side is near, still known after it ran away (tracked); own
 //      torpedoes are known; a shot not in the list is not tracked; a torpedo not reported for 1 s is gone; without judging all are known;
 //      the map list of a side holds its own and the known enemy ones
+//   W2 the strips of a wake that leaves none (24.12, IJN06: the frame's job pool ran over): 75 oxygen torpedoes for 60 s at 56 frames/s, then 10 s with
+//      the clock standing: never more than 4 strips each (its first two that fade, the two that wait), no strip drawn after the launch seconds, and a
+//      torpedo allowed its trail again draws again
 #define _CRT_SECURE_NO_WARNINGS
 #include "../../own/weapons/torpedo_sight.h"
 #include <cmath>
 #include <cstdio>
 #include <cstring>
 #include <string>
+#include <vector>
 
 namespace ultra {
 int IniInt(const char* section, const char*, int fallback) { return std::strcmp(section, "realism") == 0 ? 1 : fallback; }
 float IniFloat(const char*, const char*, float fallback) { return fallback; }
 }  // namespace ultra
 
-static const char* g_plant = "";
-static bool planted(const char* name) { return std::strcmp(g_plant, name) == 0; }
+#include "../test_plant.h"
 static int g_fail = 0;
 static void check(bool ok, const char* what, double a = 0, double b = 0) { if (!ok && g_fail++ < 30) std::printf("FAIL %s (%.1f, %.1f)\n", what, a, b); }
 
@@ -30,9 +33,55 @@ using namespace torpedo_sight;
 constexpr float kKnot = 0.514444f;
 static Drive drive(int bullet) { return planted("one_drive") ? Drive::kSteam : driveOfBullet(bullet); }
 static Light day() { return Light{1.0f, 1.0f, 100.0f}; }
-static Light night() { return Light{planted("no_night") ? 1.0f : 0.3f, 1.0f, 100.0f}; }
+static Light night() { return Light{planted("no_night") ? 1.0f : 0.3f, 1.0f, 100.0f, true}; }
 static Observer ship(int classId, int side, float x = 0, float z = 0, float y = 0) { return Observer{x, y, z, side, classId}; }
 static float sight(const Observer& o, Drive d, const Light& l) { return sightRange(o, d, l); }
+
+// an effect with two Autostart strips as the game runs it: updateAllParts (src/game effects point_effect.h) and updateFoam (own/effects/foam_trail.cpp)
+// with the numbers of MuzzleTorpedoTravelUnderwater: starts after 0.15 s, a stopped one is a part for 1.5 s more, or 12 s when it has drawn
+struct Strip { bool isWaiting = true, isRunning = true, hasTrail = false; float startTime = 0, idleTime = 0, fades = 0; };
+struct Wake {
+    Strip* place[2] = {};
+    std::vector<Strip*> fading;
+    void stop(int i) { Strip* s = place[i]; s->isRunning = s->isWaiting = false; fading.push_back(s); place[i] = nullptr; }
+    void update(float dt) {
+        for (auto& p : place) if (!p) p = new Strip;
+        for (size_t i = 0; i < fading.size();) if (fading[i]->hasTrail ? fading[i]->fades > 12.0f : fading[i]->idleTime > 1.5f) { delete fading[i]; fading[i] = fading.back(); fading.pop_back(); } else ++i;
+        for (Strip* s : place) if (s->isWaiting && (s->startTime += dt) > 0.15f) s->isWaiting = false, s->hasTrail = true;
+        for (Strip* s : fading) (s->hasTrail ? s->fades : s->idleTime) += dt;
+    }
+    int strips() const { return 2 + static_cast<int>(fading.size()); }
+    bool draws() const { return place[0]->hasTrail || place[1]->hasTrail; }
+    ~Wake() { for (Strip* s : place) delete s; for (Strip* s : fading) delete s; }
+};
+static void takeTrail(Wake& w) {
+    if (planted("stop_every_frame")) { for (int i = 0; i < 2; ++i) if (w.place[i]) w.stop(i); return; }     // as it was up to 24.12
+    if (planted("never_stop")) return;
+    const auto place = [&w](int32_t i) { return w.place[i]; };
+    leaveNoTrail(place, 2, [&w](Strip* s) { w.stop(w.place[0] == s ? 0 : 1); });
+}
+static void testStrips() {
+    constexpr int kTorpedoes = 75, kPool = 10000;
+    static Wake wakes[kTorpedoes], electric;
+    const float dt = 1.0f / 56.0f;
+    int most = 0; bool drawsLate = false, electricDraws = false;
+    for (int frame = 0; frame < 70 * 56; ++frame) {
+        const float step = frame < 60 * 56 ? dt : 0.0f, run = static_cast<float>(frame) * dt;
+        int all = 0;
+        for (Wake& w : wakes) {
+            if (!keepsTrail(Drive::kFaint, run)) takeTrail(w);
+            w.update(step); all += w.strips();
+            drawsLate |= run > kFaintTrailSeconds + 1.0f && w.draws();
+        }
+        if (!keepsTrail(Drive::kElectric, run)) takeTrail(electric);
+        electric.update(step); electricDraws |= electric.draws();
+        most = all > most ? all : most;
+    }
+    check(most <= 4 * kTorpedoes, "W2 at most 4 strips for each torpedo; all together, the pool", most, kPool);
+    check(!drawsLate && !electricDraws, "W2 no strip draws after the launch seconds, none of an electric torpedo");
+    for (int frame = 0; frame < 20; ++frame) electric.update(dt);
+    check(electric.draws(), "W2 a wake that is let go draws again");
+}
 
 int main(int argc, char** argv) {
     if (argc > 1) g_plant = argv[1];
@@ -43,6 +92,8 @@ int main(int argc, char** argv) {
     check(drive(1167) == Drive::kFaint && drive(1165) == Drive::kSteam, "W1 long clones as their fast bullet");
     check(drive(555) == Drive::kSteam, "W1 an unknown bullet is steam");
     check(keepsTrail(Drive::kSteam, 100.0f) && keepsTrail(Drive::kFaint, 1.0f) && !keepsTrail(Drive::kFaint, 10.0f) && !keepsTrail(Drive::kElectric, 0.0f), "W1 trails");
+
+    testStrips();
 
     // D1
     const Observer dd = ship(kDestroyer, 0), bb = ship(kBattleShip, 0), pt = ship(kTorpedoBoat, 0), ddIjn = ship(kDestroyer, 1);
@@ -62,6 +113,16 @@ int main(int argc, char** argv) {
     check(!detects(bb, 300.0f, 0.0f, Drive::kElectric, day()), "D1 BB has no sonar");
     check(sight(dd, Drive::kSteam, Light{1.0f, 1.0f, 500.0f}) < steam, "D1 a rough sea hides wakes");
     check(sight(dd, Drive::kSteam, Light{1.0f, 0.5f, 100.0f}) < steam, "D1 weather hides wakes");
+
+    // the light of the mission's clock: rain and storm are the script's cut (0.85 / 0.65), the engine's weather stays 1; the stronger of dark and cut counts
+    struct Now { float hour, cut, share; };
+    for (const Now& w : {Now{12, 1.0f, 1.0f}, {12, 0.85f, 0.85f}, {12, 0.65f, 0.65f}, {0, 1.0f, 0.3f}, {0, 0.65f, 0.3f}, {0, 0.15f, 0.15f}}) {
+        Light l = lightOf(realism::DayClock{w.hour, 4, 8, 18, 22, 0.3f, 1.0f, planted("no_storm") ? 1.0f : w.cut});
+        l.waveHeight = 0.0f;
+        const float seen = sight(dd, Drive::kSteam, l), most = sight(dd, Drive::kSteam, Light{});
+        check(std::fabs(seen - most * w.share) < 0.1f, "D1 lookouts in rain and storm", seen, most * w.share);
+        check(l.night == (w.hour == 0), "D1 the light knows the night", w.hour);
+    }
 
     // D2
     store().tracks.clear(); store().judged = -1.0f;

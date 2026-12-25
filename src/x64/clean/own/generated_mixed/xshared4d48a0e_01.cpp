@@ -6,16 +6,6 @@
 
 namespace game::xshared4d48a0e {
 namespace {
-// 4D48A0
-PooledStringList* PooledStringList_CopyConstruct(PooledStringList* self, Object_2* source) {
-    auto* allocateSentinel = exe::PooledStringList_AllocateSentinel();
-    self->field_4.address = addressOf(allocateSentinel);
-    self->field_8 = 0;
-    auto* child_4 = source->field_4.get();
-    exe::RenderAliasList_InsertRange(self, self, *allocateSentinel, source, *child_4, source, child_4, source);
-    return self;
-}
-
 // 4D4AB0
 void GameRecord_00ce78fc_Destruct(GameRecord* self) {
     const s32 value_78 = self->field_78;
@@ -210,7 +200,6 @@ s32 function_4E63F0() {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::other::BSP_PooledStringList_CopyConstruct), "auto_mixed", "PooledStringList_CopyConstruct", GAME_MEMBER(PooledStringList_CopyConstruct)},
     {EXE_ROW(fn::mixed::GameRecord_00ce78fc_Destruct), "auto_mixed", "GameRecord_00ce78fc_Destruct", GAME_MEMBER(GameRecord_00ce78fc_Destruct)},
     {EXE_ROW(fn::shared::fn_4D6900), "auto_mixed", "function_4D6900", GAME_MEMBER(function_4D6900)},
     {EXE_ROW(fn::mixed::ParticipantRecord_Construct), "auto_mixed", "ParticipantRecord_Construct", GAME_MEMBER(ParticipantRecord_Construct)},
@@ -223,7 +212,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mixed::function_4E5A80), "auto_mixed", "function_4E5A80", GAME_STDCALL(function_4E5A80)},
     {EXE_ROW(fn::mixed::function_4E63F0), "auto_mixed", "function_4E63F0", GAME_STDCALL(function_4E63F0)},
 };
-extern "C" const x32::Fn k3a_004D48A0 = GAME_MEMBER(PooledStringList_CopyConstruct); extern "C" void k3_004D48A0(x32::Cpu& c) { k3a_004D48A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004D6900 = GAME_MEMBER(function_4D6900); extern "C" void k3_004D6900(x32::Cpu& c) { k3a_004D6900(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

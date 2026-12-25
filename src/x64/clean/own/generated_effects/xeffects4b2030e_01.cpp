@@ -3,6 +3,7 @@
 #include "own/auto/checked_iterators.h"
 #include "xeffects4b2030e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include "own/scene/property_or_zero.h"
 
 namespace game::xeffects4b2030e {
 namespace {
@@ -149,15 +150,15 @@ s32 Wreck_SEntityInit(Wreck* self) {
         const s32 value_4 = child_C0->field_4;
         const s32 value = value_4 - 1;
         if (value_4 == 1) {
-            auto* find = exe::ScenePropertyBag_Find(child_C0->scenePropertyBag_8, kText_Fire);
+            auto* find = ::scene::orZero(exe::ScenePropertyBag_Find(child_C0->scenePropertyBag_8, kText_Fire), "Fire");
             if (part<u8>(find->field_C, 0) == 0) {
-                auto* find2 = exe::ScenePropertyBag_Find(self->field_C0->scenePropertyBag_8, kText_Smoke);
+                auto* find2 = ::scene::orZero(exe::ScenePropertyBag_Find(self->field_C0->scenePropertyBag_8, kText_Smoke), "Smoke");
                 self->field_194 = floatOf(part<u8>(find2->field_C, 0) != 0);
             }
             else {
                 self->field_194 = 3e-45f;
             }
-            auto* find3 = exe::ScenePropertyBag_Find(self->field_C0->scenePropertyBag_8, kText_Duration);
+            auto* find3 = ::scene::orZero(exe::ScenePropertyBag_Find(self->field_C0->scenePropertyBag_8, kText_Duration), "Duration");
             const float x = find3->field_4 != 0 ? find3->field_C : float(s32(bitsOf(find3->field_C)));
             self->field_198 = x;
             if (0.0f >= x) self->field_198 = 1e+10f;

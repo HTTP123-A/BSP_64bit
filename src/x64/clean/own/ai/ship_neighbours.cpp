@@ -160,8 +160,6 @@ float speedPast(const Neighbour& neighbour, const Point& from, s32 side) {
     const bool isBeside = dot(neighbour.soon.across, from - neighbour.soon.centre) > 0.0f;                                  // ? on its right
     return side == (isBeside ? kPassLeft : kPassRight) ? -speed : speed;
 }
-bool sideCounts(const void* navigation, s32 side) { return callVia<bool>(k3_009EC770, ::game::exe::fn::ships::BSP_ShipAi_ObstacleSideAccepted, navigation, {side}); }
-
 namespace {
 // ---- 0x9F0100: the side is agreed anew with each neighbour whose agreement has run out
 float minus(float a, float b) { return callFloatVia(k3_00438B10, ::game::exe::fn::math::turnBetween, 0, {a, b}); }          // angles, -pi .. pi

@@ -5,7 +5,7 @@
 #include "xscenebdb680e_types.h"
 
 namespace game::xscenebdb680e {
-constexpr u32 kTable_VFS = game::exe::var::rdata::rdata_D68380;   // table of functions
+constexpr u32 kTable_VFS = game::exe::vtable::EndedQuestion;   // table of functions
 constexpr u32 kTable_VFS_ = game::exe::var::rdata::rdata_D68478;   // table of functions
 constexpr u32 kTable_VfsEnumerationVisitor = game::exe::var::rdata::rdata_D6846C;   // table of functions
 namespace exe {
@@ -21,6 +21,6 @@ inline String* NativeString_Resize(Word self, Word a1, Word a2) { return callVia
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline bool NativeString_EqualsInsensitive(Word self, Word a1) { return callVia<bool>(k3_00435C40, game::exe::fn::menu::equalNames, self, {a1}); }
 inline String* String_LowercaseAscii(Word self, Word eax_) { return callWith<String*>(game::exe::fn::other::BSP_String_LowercaseAscii, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline s32 NativeString_AppendByte(Word self, Word a1) { return callVia<s32>(k3_0054AA70, game::exe::fn::other::BSP_NativeString_AppendByte, self, {a1}); }
+inline s32 NativeString_AppendByte(Word self, Word a1) { return callVia<s32>(k3_0054AA70, game::exe::fn::text::appendCharacter, self, {a1}); }
 }
 }

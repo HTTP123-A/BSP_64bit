@@ -16,6 +16,7 @@
 #include <cstddef>
 #include <mutex>
 #include "../game_calls.h"
+#include "../../shared/exe_fields.h"
 #include "vls_lid.h"
 #include "vls_lid_script.h"
 
@@ -43,7 +44,6 @@ struct ShipLids {
 };
 struct Registry {
     std::mutex lock;
-    float lastNow = 0.0f;
     std::atomic<int32_t> moving{0};                                         // lids with an owner, all ships
     ShipLids ships[::game::limits::kShipsWithVlsLids];
 };
@@ -90,6 +90,12 @@ inline void forgetAll(Registry& r) {
     r.moving.store(0);
     lid::cellWaits().clear();
 }
+// lids of the finished mission (shared/mission_end.h). The clock does not tell: it runs on over RESTART MISSION
+inline const ::game::mission_end::Registered kMissionEnd("missile lids", +[] {
+    Registry& r = registry();
+    const std::lock_guard<std::mutex> guard(r.lock);
+    forgetAll(r);
+});
 // the ship's entry, bound on its first cell launch and checked at every one (the memory of a sunk ship may hold a new one of the same
 // class: then its model, or at least its first lid, is another node). The caller holds the lock
 inline bool stillBound(const ShipLids& s, Gun* gun) {
@@ -125,7 +131,7 @@ inline void turnTo(Lid& l, float share01) {
 // a lid on a device shown as a wreck (gun.h show: the whole model's holder gets visibility factor 0, the drawing of its subtree inherits it,
 // so the lid is hidden with it) is not there: no launch opens it. Visibility factor = node +ACh (B6DA70 SceneNode_SetVisibilityFactor);
 // walked from the lid up to the ship's model node (not the model itself: a far ship fades as a whole)
-constexpr uint32_t kNodeVisibility = 0xAC;
+constexpr uint32_t kNodeVisibility = offsetof(exe_fields::Node, visibility);
 static_assert(offsetof(Node, local) == 0xB0, "Node layout: the visibility factor sits just before the local matrix");
 inline float visibilityOf(const Node* n) { return *reinterpret_cast<const float*>(reinterpret_cast<const uint8_t*>(n) + kNodeVisibility); }
 inline bool isGone(const Node* lidNode, const Node* model) {
@@ -156,11 +162,6 @@ inline int openChosen(Registry& r, ShipLids& s, Gun* gun, const Vec3& from, int3
     l.owner = gun;
     return chosen;
 }
-inline ShipLids& shipNow(Registry& r, Gun* gun, float now) {
-    if (now < r.lastNow) forgetAll(r);
-    r.lastNow = now;
-    return shipOf(r, gun, now);
-}
 
 // gun_fire.h fire: a Missile shot of a ship's launcher from `cell` (the place the shot is made at) along `direction`. With a lid for it,
 // `cell` moves over the lid's middle: a steep (cell) launch across the deck, never below the lid; an inclined one (a tagged lid: a tube
@@ -170,7 +171,7 @@ inline void openFor(Gun* gun, Vec3& cell, Vec3& direction, int32_t vehicle, bool
     Registry& r = registry();
     const float now = gameTime();
     const std::lock_guard<std::mutex> guard(r.lock);
-    ShipLids& s = shipNow(r, gun, now);
+    ShipLids& s = shipOf(r, gun, now);
     if (s.count == 0) return;
     Vec3 middle;
     const int chosen = openChosen(r, s, gun, cell, vehicle, steep, false, &middle, now);
@@ -193,7 +194,7 @@ inline bool openNear(Gun* gun, float x, float z, Vec3* middle, float* openSecond
     Registry& r = registry();
     const float now = gameTime();
     const std::lock_guard<std::mutex> guard(r.lock);
-    ShipLids& s = shipNow(r, gun, now);
+    ShipLids& s = shipOf(r, gun, now);
     if (s.count == 0) return false;
     const int chosen = openChosen(r, s, gun, Vec3{x, 0.0f, z}, 0, true, true, middle, now);
     if (chosen < 0) return false;
@@ -210,7 +211,6 @@ inline void showFor(Gun* gun) {
     const Gun* const me = gun;
     const uint32_t unit = gun->unit.address;
     const std::lock_guard<std::mutex> guard(r.lock);
-    if (now < r.lastNow) { forgetAll(r); return; }
     for (ShipLids& s : r.ships) {
         if (s.unit != unit) continue;
         for (int i = 0; i < s.count; ++i) {

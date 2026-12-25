@@ -141,6 +141,6 @@ inline void setClass(Slot* s, PlaneClass* cls, s32 planes) {
         setRef(s->cls, cls);
         s->ordnance = cls ? at<s32>(cls, 0x134) : 0;                         // ? what planes of this class usually carry
     }
-    s->planes = planes;
+    s->planes = std::min(planes, kMostInFormation);                          // memreview: LaunchSquadron, SetAirBaseSlot or a hangar with SquadLimit 6
 }
 }  // namespace game::planes

@@ -1,0 +1,25 @@
+hide: list is kept	own/menu/screens/film_screens.cpp	    ::game::release(screens.first.get());\n	
+hide: one screen less	own/menu/screens/film_screens.cpp	85, 71, 90})	85, 71})
+bars: not only the host	own/menu/screens/film_screens.cpp	    if (sessionMode() != kHost) return;\n	
+bars: others see the opposite	own/menu/screens/film_screens.cpp	message.comeIn = comeIn;	message.comeIn = !comeIn;
+bars: other table	own/menu/screens/film_screens.cpp	    message.table = ::game::exe::vtable::BlackBarsMessage;\n	
+show: still going out	own/menu/screens/film_screens.cpp	    s->barsGoOut = 0;\n    s->barsComeIn = 1;	    s->barsComeIn = 1;
+show: below 0	own/menu/screens/film_screens.cpp	    if (s->barHeight < 0) s->barHeight = 0;\n	
+hide: jumps	own/menu/screens/film_screens.cpp	if (s->barHeight > s->fullBarHeight) s->barHeight	s->barHeight
+hide: still coming in	own/menu/screens/film_screens.cpp	    s->barsComeIn = 0;\n    s->barsGoOut = 1;	    s->barsGoOut = 1;
+engage: one kind of chance	own/menu/screens/film_screens.cpp	    callRegisters(exe::fn::other::BSP_RandomThreads_Seed, 0, 54321);\n	
+engage: input also alone	own/menu/screens/film_screens.cpp	&& sessionMode() != 0) {	) {
+engage: role always given back	own/menu/screens/film_screens.cpp	if (steered && call<bool>(exe::fn::unit::isLocalPlayersRole, steered.get(), {0})) call	if (steered) call
+engage: again and again	own/menu/screens/film_screens.cpp	    s->isEngaged = 1;\n	
+enter: engages twice	own/menu/screens/film_screens.cpp	if (!s->isEngaged) call	call
+enter: HUD stays	own/menu/screens/film_screens.cpp	    hideHud(true);	    hideHud(false);
+exit: still plays	own/menu/screens/film_screens.cpp	    filmPlays() = 0;\n	
+exit: pause stays	own/menu/screens/film_screens.cpp	    setInputContext(kPauseContext, 0);\n	
+film: page of another	own/menu/screens/film_screens.cpp	collectPage<FilmScreen>	collectPage<CameraToolScreen>
+register: narrow for wide	own/menu/screens/film_screens.cpp	? 0.14f : 0.18f	? 0.18f : 0.14f
+register: upper for lower	own/menu/screens/film_screens.cpp	setRef(s->lowerBar, Child(s->page, "down_Icon").widget);	setRef(s->upperBar, Child(s->page, "down_Icon").widget);
+exit bars: film that plays	own/menu/screens/film_screens.cpp	if (film && film->state == kEnded) {	if (film) {
+exit bars: film is kept	own/menu/screens/film_screens.cpp	        film.address = 0;\n	
+tool: arrow is seen	own/menu/screens/film_screens.cpp	{s->targetNames, s->deckPlace, s->cursor, s->arrow}) show	{s->targetNames, s->deckPlace, s->cursor}) show
+tool: no camera	own/menu/screens/film_screens.cpp	    call(exe::fn::hud::BSP_HudMovieScreen_EnsureMovCam, s);\n	
+tool: page of another	own/menu/screens/film_screens.cpp	collectPage<CameraToolScreen>	collectPage<FilmScreen>

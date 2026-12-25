@@ -1000,7 +1000,7 @@ at5E96E3:
     edx = esp + 0x28;
     push(c, edx);
     ecx = edi;
-    enter(c, esp, game::exe::fn::other::STL_CaseInsensitiveStringIntMap_Index, game::exe::fn::hud::BSP_MultiMainMenuScreen_Enter + 0xBD5);  // STL_CaseInsensitiveStringIntMap_Index
+    enter(c, esp, game::exe::fn::awards::counterFor, game::exe::fn::hud::BSP_MultiMainMenuScreen_Enter + 0xBD5);  // STL_CaseInsensitiveStringIntMap_Index
     eax = memory<u32>(eax);
     goto at5E96FB;
 at5E96F9:

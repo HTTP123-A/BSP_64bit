@@ -2,6 +2,8 @@
 #include "own/auto/checked_iterators.h"
 #include "h5162b0_calls.h"
 
+namespace menu::order_of_battle { void beforeArrows(std::uint32_t screen); void afterArrows(std::uint32_t screen); }   // own/menu/order_of_battle.cpp (unitsel 23.12)
+
 namespace game::h5162b0 {
 namespace {
 // 5162B0
@@ -40,6 +42,7 @@ void TacticalLibraryScreen_Update(TacticalLibraryScreen* self, s32 extra, float 
             exe::FrontEnd_ShowDifficultySelect(self);
             return;
         }
+        ::menu::order_of_battle::beforeArrows(addressOf(self));   // unitsel: rows to their places (scroll), titles above them
         string.length = 0;
         auto* object2 = &self->battleSides;
         s32 length3 = 0;
@@ -164,6 +167,7 @@ void TacticalLibraryScreen_Update(TacticalLibraryScreen* self, s32 extra, float 
             ++string.length;
             length3 = string.length;
         }
+        ::menu::order_of_battle::afterArrows(addressOf(self));   // unitsel: the arrows of rows outside the band hidden
     }
     if (self->view == 6) {
         string.length = 0;

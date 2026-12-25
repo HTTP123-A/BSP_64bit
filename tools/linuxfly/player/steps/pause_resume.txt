@@ -1,0 +1,10 @@
+# back from the Options into the pause menu, RESUME
+screen options 0
+key Escape
+w 3
+row pause 0
+key Return
+w 5
+mark resumed
+hints on
+meter

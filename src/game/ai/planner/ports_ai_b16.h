@@ -476,7 +476,7 @@ template <class M> uint32_t robot_navcfg_9dbfe0(M& m, uint32_t, const uint32_t*)
     uint32_t p = m.call(::game::exe::fn::crt::newMemory, 0, {0xE4});
     if (!p) { m.w32(::game::exe::var::data::data_F8A688, 0); return 0; }
     m.w32(p, ::game::exe::var::rdata::rdata_D17DC0);
-    m.w32(p + 8, m.call(::game::exe::fn::other::BSP_NativeString_Duplicate, ::game::exe::var::text::NavigatorBot));
+    m.w32(p + 8, m.call(::game::exe::fn::text::duplicateOnHeap, ::game::exe::var::text::NavigatorBot));
     m.w32(p, ::game::exe::var::rdata::rdata_D217DC);
     m.w32(::game::exe::var::data::data_F8A688, p);
     return p;
@@ -579,7 +579,7 @@ template <class M> uint32_t robot_load_901610(M& m, uint32_t, const uint32_t*) {
         uint32_t p = m.call(::game::exe::fn::crt::newMemory, 0, {c[0]});
         if (p) {
             m.w32(p, ::game::exe::var::rdata::rdata_D17DC0);
-            m.w32(p + 8, m.call(::game::exe::fn::other::BSP_NativeString_Duplicate, c[1]));
+            m.w32(p + 8, m.call(::game::exe::fn::text::duplicateOnHeap, c[1]));
             m.w32(p, c[2]);
         }
         m.callr(::game::exe::fn::ai::register_robot_config_009013d0, p, G, {});
@@ -587,7 +587,7 @@ template <class M> uint32_t robot_load_901610(M& m, uint32_t, const uint32_t*) {
     uint32_t nv = m.call(::game::exe::fn::ai::create_navigator_robot_config_009dbfe0, 0);
     m.callr(::game::exe::fn::ai::register_robot_config_009013d0, nv, G, {});
     static constexpr uint32_t FN[8][2] = {{::game::exe::var::text::PilotBot, ::game::exe::var::data::data_F8A30C}, {::game::exe::var::text::TailGunnerBot, ::game::exe::var::skills::spot}, {::game::exe::var::text::AAFlakBot, ::game::exe::var::data::data_E1999C}, {::game::exe::var::text::AAGunnerBot, ::game::exe::var::skills::bullet},
-                                      {::game::exe::var::text::ArtillerySubDirectorBot, ::game::exe::var::skills::aimErrors}, {::game::exe::var::text::ArtilleryGunnerBot, ::game::exe::var::data::data_E19990}, {::game::exe::var::text::TorpedoBot, ::game::exe::var::skills::torpedo}, {::game::exe::var::text::DepthChargeBot, ::game::exe::var::skills::depthCharge}};
+                                      {::game::exe::var::text::ArtillerySubDirectorBot, ::game::exe::var::skills::aimErrors}, {::game::exe::var::text::ArtilleryGunnerBot, ::game::exe::var::skills::artillery}, {::game::exe::var::text::TorpedoBot, ::game::exe::var::skills::torpedo}, {::game::exe::var::text::DepthChargeBot, ::game::exe::var::skills::depthCharge}};
     for (auto& f : FN) m.w32(f[1], m.call(::game::exe::fn::ai::find_robot_config_00900af0, f[0]));
     m.call(::game::exe::fn::lua::end, G);
     m.call(::game::exe::fn::lua::end, G0);

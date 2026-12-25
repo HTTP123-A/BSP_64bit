@@ -1,4 +1,4 @@
-// gunnery_candidates_test.cpp - the whole row 864FE0 UnitGunneryAi_Tick (generated_ai/xmixed864fe0r_01.cpp) with a unit that sees 0 to 300 targets
+// gunnery_candidates_test.cpp - the whole row 864FE0, the step of the gunnery (ai/gunnery_step.cpp), with a unit that sees 0 to 300 targets
 // (+ the [aa] spread case: 6 machine guns, 3 planes, 2 guns each):
 // its gun must be offered every target once, the lowest rank number first and inside a rank the nearest. The exe has 80 places: with 81 targets and more
 // a number of the order lies on the pointer of candidate 0, and the row reads address number + C4 (USN05 20/12: 000000F2).
@@ -6,7 +6,7 @@
 #define K3_VIA_DISPATCHER                                                  // every call of the row arrives in x32::call below
 #include <windows.h>
 #include <algorithm>
-#include "../../own/generated_ai/xmixed864fe0r_01.cpp"
+#include "../../own/ai/gunnery_step.cpp"
 #include <cstdarg>
 #include <cstdio>
 namespace weapons::director {                                             // B20 (W2): 864FE0 asks the director owner; the test unit has no director order
@@ -15,8 +15,8 @@ const OrderTarget& newestAttackTarget(const void*) { static OrderTarget none{}; 
 
 extern "C" {
 #define DIRECT(A) void k3_##A(x32::Cpu&) {}
-DIRECT(00403560) DIRECT(00427EB0) DIRECT(0042B2F0) DIRECT(0042EDD0) DIRECT(0042EE00) DIRECT(00432650) DIRECT(00521EA0) DIRECT(005459E0) DIRECT(0063BCD0)
-DIRECT(00727F10) DIRECT(00728000) DIRECT(00729B90) DIRECT(00729BC0) DIRECT(008053C0) DIRECT(00862110) DIRECT(00862440) DIRECT(008624C0) DIRECT(00862C30) DIRECT(00862CD0)
+DIRECT(0042B2F0) DIRECT(00432650) DIRECT(005459E0) DIRECT(0063BCD0)
+DIRECT(00727F10) DIRECT(00728000) DIRECT(00729B90) DIRECT(00729BC0) DIRECT(008053C0) DIRECT(00862440) DIRECT(008624C0) DIRECT(00862C30) DIRECT(00862CD0)
 DIRECT(00863990) DIRECT(00863BF0) DIRECT(00864CA0) DIRECT(00864D90)
 }
 namespace {
@@ -45,7 +45,7 @@ void call(Cpu& c, u32 address) {
     const auto word = [&c](int i) { return game::global<u32>(c.esp + 4 + 4 * i); };
     c.eax = 0;
     switch (address) {
-    case kNothing: case fn::shared::vector_constructor_iterator: case fn::weapons::BSP_Entity_UnitAiSuppressesGunnery: case fn::weapons::BSP_UnitGunneryVisibility_Age:
+    case kNothing: case fn::weapons::BSP_Entity_UnitAiSuppressesGunnery: case fn::weapons::BSP_UnitGunneryVisibility_Age:
     case fn::weapons::BSP_Gun_IsTorpedoClassLauncher: return;
     case kYes: case fn::weapons::BSP_UnitGunneryVisibility_Test: c.eax = 1; return;
     case fn::score::settings: c.eax = settingsObject; return;
@@ -64,7 +64,8 @@ void call(Cpu& c, u32 address) {
 int main() {
     SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
     SetUnhandledExceptionFilter(onFault);
-    using namespace game; using namespace game::xmixed864fe0r;
+    using namespace game;
+    s32* const ranks = &global<s32>(exe::var::targetRanks);
     u8* low = static_cast<u8*>(VirtualAlloc(reinterpret_cast<void*>(0x30000000), 1 << 20, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE));
     if (!low || !VirtualAlloc(reinterpret_cast<void*>(0xE10000), 0x10000, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE)) { printf("no memory at the game's places\n"); return 2; }
     const u32 room = addressOf(low);
@@ -77,7 +78,7 @@ int main() {
     place(unit) = table; place(unit + 0x394) = 1; place(unit + 0x398) = gunNode; place(gunNode + 8) = gun;
     place(tick + 0x50) = unit; place(tick + 0x58) = 1; place(tick + 0x5C) = director; place(tick + 0x60) = filter; place(tick + 0x70) = 1; place(tick + 0x80) = 1;
     place(tick + 0xB0 + 4) = head; place(head) = head;
-    for (s32 kind = 0; kind < 97; ++kind) table_E19BF8[kind] = kind * 7 % 5;
+    for (s32 kind = 0; kind < 97; ++kind) ranks[kind] = kind * 7 % 5;
     for (const int n : {0, 1, 4, 5, 79, 80, 81, 82, 85, 120, 300}) {
         targets.clear(); offered.clear(); cleared = 0;
         u32 last = knowledgeObject + 0xDE8; place(last) = 0;
@@ -86,9 +87,9 @@ int main() {
             const s32 kind = i * 31 % 97;
             place(node + 8) = sighting; place(sighting + 4) = target; place(target + 0xC4) = u32(kind); place(node + 4) = 0;
             place(last) = node; last = node + 4;
-            targets.push_back({target, table_E19BF8[kind], float(i * 37 % 50)});
+            targets.push_back({target, ranks[kind], float(i * 37 % 50)});
         }
-        UnitGunneryAi_Tick(pointer<UnitGunneryAi>(tick), 1.0f);
+        ai_gunnery_step::step(reinterpret_cast<ai::GunneryAi*>(uintptr_t(tick)), 1.0f);
         std::vector<Target> wanted = targets;                              // the list of the row, last = first choice; equals keep the order in which they were seen
         std::stable_sort(wanted.begin(), wanted.end(), [](const Target& a, const Target& b) { return a.rank != b.rank ? a.rank > b.rank : a.distance > b.distance; });
         bool same = offered.size() == wanted.size();
@@ -112,9 +113,9 @@ int main() {
             const u32 node = room + 0x10000 + i * 0x200, sighting = node + 0x10, target = node + 0x20;
             place(node + 8) = sighting; place(sighting + 4) = target; place(target + 0xC4) = 0; place(node + 4) = 0;
             place(last) = node; last = node + 4;
-            targets.push_back({target, table_E19BF8[0], float(100 + i * 50)});
+            targets.push_back({target, ranks[0], float(100 + i * 50)});
         }
-        UnitGunneryAi_Tick(pointer<UnitGunneryAi>(tick), 1.0f);
+        ai_gunnery_step::step(reinterpret_cast<ai::GunneryAi*>(uintptr_t(tick)), 1.0f);
         std::vector<int> per(3, 0);
         for (const auto& [g, t] : given) for (int i = 0; i < 3; ++i) per[i] += targets[i].address == t;
         expect(given.size() == 6, "aa spread: every gun gets a target", int(given.size()));

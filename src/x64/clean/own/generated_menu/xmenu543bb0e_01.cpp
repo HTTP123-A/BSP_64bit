@@ -59,14 +59,6 @@ void DebugTextList_DestroyRows(DebugTextList* self) {
     exe::NativeStringVector_Resize(&self->lines, 0);
 }
 
-// 543E50
-s32 NativeStringVector_CopyContents(s32 value, Object_9* object) {
-    exe::NativeStringVector_Resize(value, 0);
-    exe::NativeStringVector_Reserve(value, object->field_4);
-    for (s32 i = 0; i < object->field_4; ++i) exe::NativeStringVector_Append(value, object->field_0 + i * 8);
-    return value;
-}
-
 // 543E90
 u32 TMPL_IntBoolPairVector_InsertN_543E90(Object_10* self, u32, u32 arg2, u32 arg3, Object_11* object) {
     const s32 value_4 = object->field_4;
@@ -607,7 +599,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::TMPL_ByteSboPair_DestroyRange_00543c20), "auto_menu", "TMPL_ByteSboPair_DestroyRange", GAME_REGISTERS(TMPL_ByteSboPair_DestroyRange)},
     {EXE_ROW(fn::other::TMPL_ByteSboPair_Copy_00543ca0), "auto_menu", "TMPL_ByteSboPair_Copy", GAME_CDECL(TMPL_ByteSboPair_Copy)},
     {EXE_ROW(fn::hud::BSP_DebugTextList_DestroyRows), "auto_menu", "DebugTextList_DestroyRows", GAME_MEMBER(DebugTextList_DestroyRows)},
-    {EXE_ROW(fn::other::BSP_NativeStringVector_CopyContents), "auto_menu", "NativeStringVector_CopyContents", GAME_MEMBER(NativeStringVector_CopyContents)},
     {EXE_ROW(fn::menu::TMPL_IntBoolPairVector_InsertN_543E90), "auto_menu", "TMPL_IntBoolPairVector_InsertN_543E90", GAME_MEMBER(TMPL_IntBoolPairVector_InsertN_543E90)},
     {EXE_ROW(fn::menu::TMPL_IntBoolPairVector_InsertN_5440E0), "auto_menu", "TMPL_IntBoolPairVector_InsertN_5440E0", enter_5440E0},
     {EXE_ROW(fn::hud::BSP_DebugTextList_Clear), "auto_menu", "DebugTextList_Clear", GAME_MEMBER(DebugTextList_Clear)},
@@ -619,7 +610,6 @@ x32::Rep rows[] = {
 extern "C" const x32::Fn k3a_00543BB0 = GAME_STDCALL(function_543BB0); extern "C" void k3_00543BB0(x32::Cpu& c) { k3a_00543BB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00543C20 = GAME_REGISTERS(TMPL_ByteSboPair_DestroyRange); extern "C" void k3_00543C20(x32::Cpu& c) { k3a_00543C20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00543CA0 = GAME_CDECL(TMPL_ByteSboPair_Copy); extern "C" void k3_00543CA0(x32::Cpu& c) { k3a_00543CA0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00543E50 = GAME_MEMBER(NativeStringVector_CopyContents); extern "C" void k3_00543E50(x32::Cpu& c) { k3a_00543E50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00544A70 = GAME_MEMBER(DebugTextList_Clear); extern "C" void k3_00544A70(x32::Cpu& c) { k3a_00544A70(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

@@ -1,0 +1,41 @@
+mission	kind	step (Mission.MissionPhase and objectives, * allowed)	reason
+JM04	dead	- primary1+ secondary1+	the few seconds of black picture between the phases: nothing of the enemy is near the Shoho then
+USN21	spent	1 primary1? secondary1?	two submarines with 40 and more torpedoes each and a deck gun without limit
+IJN14	dead	1 primary1?	each bomber has its own orders, the stand-in world does not fly the others on
+IJN26	dead	2 primary1+	all carriers lost within the few seconds of one dialogue
+MP929_IC2v2	spent	*	submarines with 40 and more torpedoes each and a deck gun, hunted by eight destroyers: one side wins
+BSM01	one	1 hidden1[?] primary1[?]	Sacramento: no enemy exists before phase 2
+BSM04	spent	2 hidden1[?] primary1[?] primary2+ secondary1[?]	an empty squadron is ordered to the navigation point and that leads on; the stub does not fly it there
+CHG07	spent	*primary1[?]	the Narwhal has a deck gun with 9999 rounds and 48 torpedoes
+LOMP04	none	-	only the extra waves need a marked unit; the mission is won without them
+LOMP04	dead	-	only the extra waves need a marked unit; the mission is won without them
+LOMP06	spent	1 primary1[?]	the Narwhal has a deck gun with 9999 rounds and 48 torpedoes
+PRCP07	spent	- hidden1[?] primary1[?]	the racks refill in the air (SetDeviceReloadEnabled)
+PRCP07	spent	- hidden1+ primary1[?]	the racks refill in the air (SetDeviceReloadEnabled)
+PRCP07	spent	- hidden1+ primary1+ primary2[?] secondary1+	the Nautilus has a deck gun and 48 torpedoes
+PRCP07	spent	- hidden1+ primary1+ primary2+ primary3[?] secondary1+	part 3 is a clock, part 4 only needs to reach the places
+PRCP08	dead	3 primary1+ primary2[?]	the bridge film comes by timer; 12 lost planes end the mission as lost
+BSM08	blow	1 secondary1[?]	only the health display stops for the seconds of the dialog that marks the hangar as destroyed
+PRCP01	blow	1 hidden1[?]	the Junyo appears 23 km away and her kill listener comes 20 s later, at the end of the film
+CHG05	dead	1 primary1?	the airfield launches the next Zeros; none left = the script ends it ("You ran out of Zeroes!")
+CHG06	dead	1 hidden1? primary1?	two airfields launch the next planes; Force Z at the exit = lost
+CHG08	spent	1 primary1?	a submarine with 28 and more torpedoes and a deck gun
+CHG09	spent	1 hidden1? primary1? secondary1?	two submarines with many torpedoes and deck guns
+ESMP01	dead	- hidden1[?+] primary1[?+]	nothing of the enemy goes for the Shokaku and the Zuikaku before primary 2 is given; from then on their loss ends the mission
+ESMP03	guns	- hidden1- hidden2[?] primary1+ primary2+ primary3+ primary4+ primary5+ primary6[?] secondary1+	two destroyers with 28 torpedoes each against a Hornet that lies still; both sunk = lost
+ESMP04	blow	-	the Kirishima comes after 240 s; the fleets start 29 km apart, nobody can sink the South Dakota before
+ESMP06	one	0	Musashi sunk at one blow from above 45 %: only a dialogue hangs on that look
+ESMP07	one	0	the intro film (36 s): the nearest enemy is 18 km away; after it the loss of either battleship is heard and ends the mission
+ESMP07	dead	0	the intro film (36 s): the nearest enemy is 18 km away; after it the loss of either battleship is heard and ends the mission
+ESMP11	one	0	the intro film (34 s): the only enemy within 20 km is the Catalina of the film; after it the loss of the Yamato is heard and ends the mission
+IJN01	spent	[123] hidden1[?] primary*	armed reserve squadrons come whenever no plane of the player has bombs or torpedoes left
+IJN12	spent	1 hidden1[?] primary1[?] primary2+ primary3+ primary4[?] secondary1[?]	three I-400 with 64 torpedoes each
+USN16	blow	-	the whole Center Force sunk within one look of 3 s: one error, the next look goes on (the retreat is noted before the line that stops)
+USN20	one	-	the Essex or the Ticonderoga lost before the second phase: nothing of the enemy flies or sails against the carriers till then (one flight of Zeros, after the Kingfisher)
+JM02	spent	1 primary1+ primary2[?]	only a dialogue (ThisLooksBad) hangs on the trigger on Buffalo 06; the bombers fight on with their turret guns, four or fewer left = lost
+JM11	none	-	the Nagato is marked two lines before the line asks for the marked unit
+JM15	one	-	Haruna: the escape convoy holds fire until phase 2, she can not be hunted in phase 1; only a film's camera needs her
+IJN29	hands	1 *	the Tilman sails to the fleet of the Yamato and the Musashi, which the computer leads: it fights her out
+IJN03	hands	1 *	the three Val squadrons the computer leads drop their bombs; then the script goes on, or ends it as lost a minute after the last armed one
+JM15	hands	*primary4[?]	the American bombers drop, fly off and count as gone, the flak of the ships takes the others; not flown
+USN18	hands	0	the opening film, nothing of the enemy is in the air; afterwards the script asks for the B-29s itself

@@ -518,6 +518,10 @@ const char* strerror(int e) {   // 0xBFFA8A: per-thread copy of the exe's _sys_e
 }
 
 // ------------------------------------------------------------------ wide ctype 0xBFD51A iswdigit / 0xBFD562 iswspace
+[[maybe_unused]] static constexpr bool BlankAbove255(unsigned short c) {   // C1_SPACE of GetStringTypeW above U+00FF
+    return c == 0x1680 || c == 0x180E || (c >= 0x2000 && c <= 0x200A) || c == 0x2028 || c == 0x2029 || c == 0x202F || c == 0x205F || c == 0x3000;
+}
+static_assert(BlankAbove255(0x3000) && BlankAbove255(0x2009) && !BlankAbove255(0x200B) && !BlankAbove255(0x4E00) && !BlankAbove255(0x0416));
 static int WideType(unsigned short c, unsigned short mask) {
     if (c == 0xFFFF) return 0;
     if (c < 256) return kWctypeC[c] & mask;
@@ -526,7 +530,7 @@ static int WideType(unsigned short c, unsigned short mask) {
     WORD t = 0;
     return GetStringTypeW(CT_CTYPE1, &w, 1, &t) ? (t & mask) : 0;   // the exe asks the OS too
 #else
-    return 0;
+    return BlankAbove255(c) ? (mask & 0x08) : 0;   // Linux has no such table to ask: the blanks of Windows' own (the only class the game asks up there)
 #endif
 }
 int iswdigit(wchar_t c) { return WideType(static_cast<unsigned short>(c), 0x04); }

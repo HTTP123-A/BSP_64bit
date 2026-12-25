@@ -111,66 +111,6 @@ Object_21* STL_LeaderboardRowVector_EraseRange(Object_20* self, Object_21* objec
     return object;
 }
 
-// 56A9B0
-// to polish: 5 places without a name
-Object_5* STL_WString_Erase(Object_5* self, Object_7* object, u32 arg1, u32 arg2) {
-    if (self->field_14 < arg1) exe::function_BF56D4(object);
-    const u32 value = self->field_14 - arg1;
-    const u32 value2 = value < arg2 ? value : arg2;
-    if (value2 == 0u) return self;
-    const u32 value_18 = self->field_18;
-    auto* object2 = &self->field_4;
-    auto* object3 = value_18 < 8u ? object2 : pointer<Object_6>(at<s32>(object2, 0));
-    auto* object4 = value_18 < 8u ? object2 : pointer<Object_6>(at<s32>(object2, 0));
-    const s32 value3 = (value_18 - arg1) * 2;
-    void* p = as<void>(object4 + s32(arg1));
-    exe::memmove_s(p, value3, object3 + s32(arg1 + value2), (value - value2) * 2);
-    const u32 value4 = self->field_14 - value2;
-    self->field_14 = value4;
-    if (self->field_18 >= 8u) object2 = pointer<Object_6>(at<s32>(object2, 0));
-    at<u16>(object2, s32(value4) * 2) = 0;
-    return self;
-}
-
-// 56F160
-// to polish: 5 places without a name
-Object_7* STL_WString_AssignSubstr(Object_7* self, Object_7* source, u32 pos, u32 count) {
-    if (source->field_14 < pos) exe::function_BF56D4(source);
-    const u32 value = source->field_14 - pos;
-    const u32 value2 = count < value ? count : value;
-    if (self == source) {
-        exe::STL_WString_Erase(self, value2 + pos, -1);
-        exe::STL_WString_Erase(self, 0, pos);
-        return self;
-    }
-    if (value2 > 0x7FFFFFFEu) exe::function_BF5695(source);
-    const u32 value_18 = self->field_18;
-    if (value_18 >= value2) {
-        if (value2 == 0u) {
-            self->field_14 = value2;
-            if (value_18 < 8u) {
-                part<u16>(self->field_4, 0) = 0;
-                return self;
-            }
-            part<u16>(self->field_4->items_0, 0) = u16(value2);
-            return self;
-        }
-    }
-    else {
-        exe::function_56B0F0(self, value2, self->field_14);
-    }
-    if (value2 == 0u) return self;
-    auto* object = source->field_18 < 8u ? as<Object_7>(&source->field_4) : source->field_4.get();
-    auto* object2 = as<Object_7>(&self->field_4);
-    auto* object3 = self->field_18 < 8u ? object2 : pointer<Object_7>(at<s32>(object2, 0));
-    const s32 value3 = value2 * 2;
-    exe::function_BF672C(object3, self->field_18 * 2, advance(object, s32(pos) * 2), value3);
-    self->field_14 = value2;
-    if (self->field_18 >= 8u) object2 = pointer<Object_7>(at<s32>(object2, 0));
-    at<u16>(object2, value3) = 0;
-    return self;
-}
-
 // 6226F0
 Object_34* function_6226F0(Object_33* self, Object_34* object, s32 arg2, s32* to, s32 arg4, s32* to2) {
     if (!arg2 || arg2 != arg4) call(::game::exe::fn::crt::invalidParameter, 0);
@@ -193,43 +133,6 @@ void function_6243C0(s32 value, s32 extra, u32, u32) {
         as<String>(pointer<void>(value2 - 4))->destroy();
         value2 += 16;
     }
-}
-
-// 67D5A0
-// to polish: 11 places without a name
-Object_7* STL_WString_AssignN(Object_7* self, u32 arg1, u32 arg2) {
-    const u32 value_18 = self->field_18;
-    auto* object = as<Object_7>(&self->field_4);
-    auto* object2 = value_18 < 8u ? object : pointer<Object_7>(at<s32>(object, 0));
-    if (arg1 >= addressOf(object2)) {
-        auto* object3 = value_18 < 8u ? object : pointer<Object_7>(at<s32>(object, 0));
-        if (addressOf(advance(object3, s32(self->field_14) * 2)) > arg1) {
-            if (value_18 >= 8u) object = pointer<Object_7>(at<s32>(object, 0));
-            return exe::STL_WString_AssignSubstr(self, self, s32(arg1) - s32(addressOf(object)) >> 1, arg2);
-        }
-    }
-    if (arg2 > 0x7FFFFFFEu) exe::function_BF5695(object);
-    const u32 value_182 = self->field_18;
-    if (value_182 >= arg2) {
-        if (arg2 == 0u) {
-            self->field_14 = arg2;
-            if (value_182 >= 8u) object = pointer<Object_7>(at<s32>(object, 0));
-            part<u16>(object->items_0, 0) = 0;
-            return self;
-        }
-    }
-    else {
-        exe::function_56B0F0(self, arg2, self->field_14);
-    }
-    if (arg2 == 0u) return self;
-    const u32 value_183 = self->field_18;
-    auto* object4 = value_183 < 8u ? object : pointer<Object_7>(at<s32>(object, 0));
-    const s32 value = arg2 * 2;
-    exe::function_BF672C(object4, value_183 * 2, arg1, value);
-    self->field_14 = arg2;
-    if (self->field_18 >= 8u) object = pointer<Object_7>(at<s32>(object, 0));
-    at<u16>(object, value) = 0;
-    return self;
 }
 
 // 688780
@@ -356,8 +259,6 @@ s32 function_A4D56C(s32 arg1, s32 arg2) {
     return call<s32>(imported(kImport_xlive_5261), 0, {arg1, arg2});
 }
 
-// ---- functions whose arguments come in registers
-void enter_56A9B0(Cpu& c) { enterPrivate(c, 2, [&] { return STL_WString_Erase(incoming<Object_5*>(c.ecx), incoming<Object_7*>(c.ebp), incomingArgument<u32>(c, 0), incomingArgument<u32>(c, 1)); }); }
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::other::STL_List_BuyNode_0041c1f0), "lanec_scene", "STL_List_BuyNode", GAME_STDCALL(STL_List_BuyNode)},
@@ -368,11 +269,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::TMPL_Pod8_CopyBackward), "lanec_scene", "TMPL_Pod8_CopyBackward", GAME_CDECL(TMPL_Pod8_CopyBackward)},
     {EXE_ROW(fn::AI::fn_5357E0), "lanec_scene", "function_5357E0", GAME_STDCALL(function_5357E0)},
     {EXE_ROW(fn::other::STL_LeaderboardRowVector_EraseRange_00562f80), "lanec_scene", "STL_LeaderboardRowVector_EraseRange", GAME_MEMBER(STL_LeaderboardRowVector_EraseRange)},
-    {s32(game::exe::fn::other::STL_WString_Erase_0056a9b0), "lanec_scene", "STL_WString_Erase", enter_56A9B0},
-    {EXE_ROW(fn::other::STL_WString_AssignSubstr_0056f160), "lanec_scene", "STL_WString_AssignSubstr", GAME_MEMBER(STL_WString_AssignSubstr)},
     {EXE_ROW(fn::mission::fn_6226F0), "lanec_scene", "function_6226F0", GAME_MEMBER(function_6226F0)},
     {EXE_ROW(fn::menu::fn_6243C0), "lanec_scene", "function_6243C0", GAME_REGISTERS(function_6243C0)},
-    {EXE_ROW(fn::other::STL_WString_AssignN_0067d5a0), "lanec_scene", "STL_WString_AssignN", GAME_MEMBER(STL_WString_AssignN)},
     {EXE_ROW(fn::other::STL_List_ClearStrings_00688780), "lanec_scene", "STL_List_ClearStrings", GAME_MEMBER(STL_List_ClearStrings)},
     {EXE_ROW(fn::mission::fn_6AD180), "lanec_scene", "function_6AD180", GAME_STDCALL(function_6AD180)},
     {EXE_ROW(fn::other::STL_List_Begin_006b8cc0), "lanec_scene", "STL_List_Begin", GAME_MEMBER(STL_List_Begin)},
@@ -390,10 +288,8 @@ extern "C" const x32::Fn k3a_0041C1F0 = GAME_STDCALL(STL_List_BuyNode); extern "
 extern "C" const x32::Fn k3a_004CE5C0 = GAME_REGISTERS(TMPL_RefPtrRange_Release_4CE5C0); extern "C" void k3_004CE5C0(x32::Cpu& c) { k3a_004CE5C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004CE600 = GAME_REGISTERS(TMPL_RefPtrRange_Release_4CE600); extern "C" void k3_004CE600(x32::Cpu& c) { k3a_004CE600(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005357E0 = GAME_STDCALL(function_5357E0); extern "C" void k3_005357E0(x32::Cpu& c) { k3a_005357E0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0056F160 = GAME_MEMBER(STL_WString_AssignSubstr); extern "C" void k3_0056F160(x32::Cpu& c) { k3a_0056F160(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006226F0 = GAME_MEMBER(function_6226F0); extern "C" void k3_006226F0(x32::Cpu& c) { k3a_006226F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006243C0 = GAME_REGISTERS(function_6243C0); extern "C" void k3_006243C0(x32::Cpu& c) { k3a_006243C0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0067D5A0 = GAME_MEMBER(STL_WString_AssignN); extern "C" void k3_0067D5A0(x32::Cpu& c) { k3a_0067D5A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00688780 = GAME_MEMBER(STL_List_ClearStrings); extern "C" void k3_00688780(x32::Cpu& c) { k3a_00688780(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006AD180 = GAME_STDCALL(function_6AD180); extern "C" void k3_006AD180(x32::Cpu& c) { k3a_006AD180(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006B8CC0 = GAME_MEMBER(STL_List_Begin); extern "C" void k3_006B8CC0(x32::Cpu& c) { k3a_006B8CC0(c); }   // K3 direct target
@@ -404,4 +300,3 @@ extern "C" const x32::Fn k3a_008D88E0 = GAME_STDCALL(function_8D88E0); extern "C
 const bool installed = install(rows);
 }  // namespace
 }
-extern "C" const x32::Fn k3a_0056A9B0 = &::game::xscene41c1f0::enter_56A9B0; extern "C" void k3_0056A9B0(x32::Cpu& c) { k3a_0056A9B0(c); }   // K3 direct target (batch 6: adapter of this module)

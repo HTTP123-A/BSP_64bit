@@ -143,12 +143,6 @@ void* Atmosphere_GetWindDirection(Atmosphere* self) {
     return &self->windSpeed38;
 }
 
-// BBDDD0
-void Atmosphere_UpdateClouds(Atmosphere* self, s32 arg1, float x2) {
-    auto* cloudManager_3C = self->cloudManager_3C.get();
-    if (cloudManager_3C) exe::CloudManager_UpdateFrameAndInstances(cloudManager_3C, arg1, x2);
-}
-
 // BBDF20
 void FogReceiver_SetSystemFogOwner(FogReceiver* self, Object_10* newOwner) {
     auto* child_10 = self->field_10.get();
@@ -192,7 +186,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::effects::CloudManager_Construct), "auto_effects", "CloudManager_Construct", GAME_MEMBER(CloudManager_Construct)},
     {EXE_ROW(fn::other::BSP_Atmosphere_GetTimeOfDay), "auto_effects", "Atmosphere_GetTimeOfDay", GAME_MEMBER(Atmosphere_GetTimeOfDay)},
     {EXE_ROW(fn::effects::Atmosphere_GetWindDirection), "auto_effects", "Atmosphere_GetWindDirection", GAME_MEMBER(Atmosphere_GetWindDirection)},
-    {EXE_ROW(fn::effects::Atmosphere_UpdateClouds), "auto_effects", "Atmosphere_UpdateClouds", GAME_MEMBER(Atmosphere_UpdateClouds)},
     {EXE_ROW(fn::effects::FogReceiver_SetSystemFogOwner), "auto_effects", "FogReceiver_SetSystemFogOwner", GAME_MEMBER(FogReceiver_SetSystemFogOwner)},
     {EXE_ROW(fn::effects::CloudInstance_GetRuntimeTypeNameAddress), "auto_effects", "CloudInstance_GetRuntimeTypeNameAddress", GAME_STDCALL(CloudInstance_GetRuntimeTypeNameAddress)},
     {EXE_ROW(fn::effects::fn_BBE2D0), "auto_effects", "function_BBE2D0", GAME_MEMBER(function_BBE2D0)},

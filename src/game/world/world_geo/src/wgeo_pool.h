@@ -468,7 +468,7 @@ template <class E> u32 atlas_assign_prefix_aee340(E& e, u32 self, u32 s) {
     }
     if (n == 0) return 0;
     const u32 old = e.r32(self);
-    if (old) call_v(e, ::game::exe::fn::menu::NativePooledText_ReleaseBytes, self, {old});
+    if (old) call_v(e, ::game::exe::fn::text::releasePooledText, self, {old});
     const u32 pool = call_i(e, kPoolSingleton, 0, {});
     const u32 blk = call_i(e, kPoolAlloc, pool, {(u32)n + 1, 1});
     e.w32(self, blk);

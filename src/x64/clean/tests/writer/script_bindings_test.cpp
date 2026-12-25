@@ -1,6 +1,8 @@
 // script_bindings_test.cpp - every function that scripts call, our version against the exe's: the same made-up objects, the same Lua arguments; compared are the answer to the script,
 // the calls of other functions with their arguments, the objects and the globals. Whole numbers and pointers have to be the same, only values that look like floats get room.
 //   ONLY=name or address ROUNDS=60 SEED=1 EACH=1 ./t bindings
+//   DEAD=1 ./t bindings: no comparison; every unit argument in turn is a unit that is gone (its table with Dead = true and a null Ptr, as the game leaves
+//   it), and the exe's function runs. One line for each argument: what the exe does with it. own/lua64/dead_units.inc is made from it (tests/dead_units/make.py)
 // Stand-ins answer for the functions of the game (script_data.inc). What a stand-in hides is not tested: that 0x68A670 writes 64 bytes was not seen here.
 #include "harness.h"
 #include "mission_world.h"
@@ -9,7 +11,11 @@
 #include <cstring>
 #include <map>
 #include <memory>
+#ifdef _WIN32
+#include <windows.h>
+#else
 #include <sys/mman.h>
+#endif
 namespace x32 { extern Rep* g_rep; bool set_fn(u32 va, Fn fn, const char* name); u32 host_fn(const char* name, Fn fn); u32 gpages(u32 bytes, u32 at, bool commit, u32 protect); }
 namespace ori { int enter(x32::Fn function, x32::Cpu& cpu, int budget); [[noreturn]] void stop(int status); extern x32::u32 g_fault; extern std::string g_note; }
 namespace bindings {
@@ -200,7 +206,8 @@ static void record(Cpu& c, const char* name, u32 id, const char* kinds, char res
     c.ecx = 0x0C0C0C0C; c.edx = 0x0D0D0D0D;
     c.esp = esp + 4 + 4 * n;
 }
-template <u32 N> static void stubBody(Cpu& c) { const Stub& s = kStubs[N]; if (hasMap && s.address == 0x4BC120) return core_fn(0x4BC120)(c); record(c, s.name, s.address, s.kinds + 2, s.answer, s.isQuestion, c.ecx, c.edx, true); }
+static u32 realCallee = 0;                                                  // DEAD: this one is not a stub now, the exe's own runs
+template <u32 N> static void stubBody(Cpu& c) { const Stub& s = kStubs[N]; if (realCallee && s.address == realCallee) return core_fn(s.address)(c); if (hasMap && s.address == 0x4BC120) return core_fn(0x4BC120)(c); record(c, s.name, s.address, s.kinds + 2, s.answer, s.isQuestion, c.ecx, c.edx, true); }
 static const char* plainKinds(u32 n) { static const char dots[] = "................................"; return dots + 32 - n; }
 static void slotBody(Cpu& c, u32 slot) {
     u32 n;
@@ -267,20 +274,30 @@ static void newLua() {
         fast(0xA67E40, lua, static_cast<u32>(-10002), {toGuest("pointer")});
         char s[200]; snprintf(s, sizeof s, "thisTable['%u'] = {ID = %u, Ptr = pointer, IsUnit = %u}", kFirstNumber + i, kFirstNumber + i, i); script(s);
     }
+    fast(0xA67BC0, lua, 1); m32(m32(lua + 8) - 16) = 0; m32(m32(lua + 8) - 8) = 2; fast(0xA67E40, lua, static_cast<u32>(-10002), {toGuest("pointer")});       // a null Ptr is a pointer, too
+    script("gone = {ID = 250, Ptr = pointer, Dead = true, Name = 'EngineJam', Party = 1, Class = {ID = 5, Name = 'x', HP = 900}, IsUnit = 99}");
 }
+static int goneAt = -1;                                                       // DEAD: this argument is a unit that is gone, and all arguments are given
+static std::string livingCall, goneCall;                                    // the same arguments, with a living unit and with the one that is gone
 static std::string makeArguments(const Function& f) {
     std::vector<std::string> kinds(1);
     for (const char* p = f.arguments; *p; ++p) if (*p == ',') kinds.emplace_back(); else kinds.back() += *p;
     if (!*f.arguments) kinds.clear();
-    if (chance(45)) kinds.push_back(chance(50) ? "n" : "bi");
-    if (kinds.size() > 1 && chance(25)) kinds.resize(1 + static_cast<size_t>(below(static_cast<int>(kinds.size()))));
-    std::string s;
+    if (goneAt < 0 && chance(45)) kinds.push_back(chance(50) ? "n" : "bi");
+    if (goneAt < 0 && kinds.size() > 1 && chance(25)) kinds.resize(1 + static_cast<size_t>(below(static_cast<int>(kinds.size()))));
+    std::string s; int number_ = -1; livingCall = goneCall = "";
     for (const std::string& k : kinds) {
+        if (++number_ == goneAt) {                                           // a list: the one that is gone comes first, a living one behind it
+            const bool isList = k.find_first_of("LU") != std::string::npos;
+            const std::string one = "thisTable['" + std::to_string(kFirstNumber + 2 + static_cast<u32>(below(7))) + "']", two = "thisTable['" + std::to_string(kFirstNumber + 2 + static_cast<u32>(below(7))) + "']";
+            livingCall = s + (s.empty() ? "" : ", ") + (isList ? "{" + one + ", " + two + "}" : one); goneCall = s + (s.empty() ? "" : ", ") + (isList ? "{gone, " + two + "}" : "gone");
+            s = livingCall; continue;
+        }
         char b[400] = "nil";
         const auto unit = [&] { snprintf(b, sizeof b, "thisTable['%d']", static_cast<int>(kFirstNumber) + 2 + below(7)); };
         const auto place = [&] { snprintf(b, sizeof b, "{x = %.3f, y = %.3f, z = %.3f}", number(-900, 900), number(-20, 90), number(-900, 900)); };
         switch (k.empty() ? 'i' : k[static_cast<size_t>(below(static_cast<int>(k.size())))]) {
-            case 'u': if (!chance(8)) unit(); break;                         // now and then nil: the unit is gone
+            case 'u': if (goneAt >= 0 || !chance(8)) unit(); break;                         // now and then nil: the unit is gone
             case 'v': place(); break;
             case 't': chance(50) ? unit() : place(); break;
             case 'L': { std::string list = "{"; for (int i = below(4); i > 0; --i) { chance(50) ? unit() : place(); list += std::string(b) + ", "; } strcpy(b, (list + "}").c_str()); break; }      // a table of units and places
@@ -300,6 +317,7 @@ static std::string makeArguments(const Function& f) {
             default: break;
         }
         s += (s.empty() ? "" : ", ") + std::string(b);
+        if (goneAt >= 0 && number_ > goneAt) { livingCall += ", " + std::string(b); goneCall += ", " + std::string(b); }
     }
     return s;
 }
@@ -494,6 +512,89 @@ static void testFunction(const Function& f, int rounds, const char* filter) {
     for (const auto& [reason, n] : whyLeft) if (getenv("EACH")) printf(" [%s %d]", reason.c_str(), n);
     puts("");
 }
+// ---- DEAD: what the exe does with a unit that is gone. FAULT = it reads through address 0 (or works on no object), PASSES = it hands the null to another
+// function that got the living unit there, ok = neither; then the answers to the script with the living unit and without it
+// script functions that take a unit and are not among kFunctions (no C++ version compared here), as the mission scripts call them
+static const Function kGoneOnly[] = {
+    {0x88E1B0, "ExplodeToParts", "u"},
+    {0x88EDC0, "GetControlFactor", "u"},
+    {0x8A7B00, "GetPosition", "uv"},
+    {0x8A4150, "PilotMoveTo", "u,t"},
+    {0x8A4C90, "PilotSetTarget", "u,t"},
+    {0x89F550, "SquadronSetTravelAlt", "u,n,b"},
+    {0x8A2710, "TorpedoSetSwimDepth", "u,n"},
+    {0x8A1A00, "SquadronRestoreTravelSpeed", "u"},
+    {0x89F780, "SquadronSetSpeed", "u,n"},
+    {0x8A13D0, "SetVisibility", "u,b"},
+    {0x8A6640, "UnitGetFireStance", "u"},
+    {0x8A6AC0, "UnitHoldFire", "u"},
+    {0x88FFD0, "SetFormationShape", "u,i"},
+    {0x890A10, "SetShipMaxSpeed", "u,n"},
+    {0x890EF0, "GetShipSpeed", "u"},
+    {0x8911E0, "EnableEngineSound", "u,b"},
+    {0x894100, "GetSubmarineDepthLevel", "u"},
+    {0x8AA8F0, "SetForcedReconLevel", "u,i,i"},
+    {0x8AAB90, "ClearForcedReconLevel", "u,i"},
+    {0x8AC140, "AddUntouchableUnit", "u"},
+    {0x8AE760, "GetAirbaseOrders", "u"},
+    {0x8AE900, "SetAirbaseOrders", "u,i"},
+    {0x8B2FE0, "MovCam_HandMode_Deck", "u"},
+    {0x8B3270, "MovCam_HandMode_Overview", "u"},
+    {0x8B3740, "MovCam_RefPos", "t,v"},
+    {0x8B3C70, "MovCam_RefPos_Polar", "t,n,n,n,b,n"},
+    {0x8B47E0, "MovCam_PathWalk", "t,t"},
+    {0x8B52F0, "MovCam_ViktorMode", "u,v,u,v"},
+    {0x8B5870, "MovCam_TompiModeWeak", "u,v,u,v"},
+    {0x8B5DF0, "MovCam_TompiMode", "u,v,u,v"},
+    {0x8BE2F0, "GetPlayerActWeapon", "u"},
+    {0x8BE7E0, "HasFired", "u,s,n"},
+    {0x8BED80, "GetShipTorpedoes", "u"},
+    {0x8CC330, "Scoring_IgnoreEntityKill", "u"},
+    {0x8A9730, "Effect", "s,v,u"},
+    {0x8C9460, "AddLineOfSightTrigger", "u,0,s,u,n"},
+    {0x8C9A10, "AddSquadOrdnanceDroppedTrigger", "u,0,s"},
+};
+static void goneScan(const Function& f, int rounds, const char* filter) {
+    char address[12]; snprintf(address, sizeof address, "%X", f.address);
+    if (filter && strcmp(filter, f.name) && strcmp(filter, address)) return;
+    if (parts && f.address / 16 % static_cast<u32>(parts) != static_cast<u32>(part)) return;
+    void (*ours)(Cpu&) = nullptr; for (Rep* r = x32::g_rep; r && !ours; r = r->next) if (r->va == f.address) ours = r->fn;
+    void (*theirs)(Cpu&) = core_fn(f.address); if (!theirs) return;
+    std::vector<std::string> kinds(1); for (const char* p = f.arguments; *p; ++p) if (*p == ',') kinds.emplace_back(); else kinds.back() += *p;
+    for (size_t k = 0; k < kinds.size(); ++k) {
+        if (kinds[k].find_first_of("utUL") == std::string::npos) continue;
+        goneAt = static_cast<int>(k); int usable = 0, faults = 0, odd = 0, alone = 0, aloneFaults = 0; std::map<u32, int> given; std::map<std::string, int> why, passes, living, gone, own;
+        for (int i = 0; i < rounds; ++i) {
+            const u64 random = mix(seed * 1000003 + static_cast<u64>(f.address) * 4099 + static_cast<u64>(i)); state = random;
+            fillObjects(); setGlobals(); hasMap = f.address > 0x944000 && f.address < 0x94D000; if (hasMap) fillMap(i);
+            before.assign(gp<u8>(arena), gp<u8>(arena) + kAll); makeArguments(f); const u64 later = state; slotArguments.clear();
+            if (ours) run(0, ours, "go(" + livingCall + ")", later);           // how many arguments the virtual functions take
+            const Outcome a = run(1, theirs, "go(" + livingCall + ")", later);
+            if (a.left) {                                                    // the made-up objects do not carry the living call to its end; a read just above address 0 without the unit still tells
+                const Outcome b = run(1, theirs, "go(" + goneCall + ")", later); ++alone;
+                if (b.left && b.left != 3 && ori::g_fault < 0x3000) { ++aloneFaults; ++why["alone at " + say(ori::g_fault)]; } continue;
+            }
+            const std::vector<Record> with = seen[1]; ++usable; ++living[a.answer.substr(0, 60)];
+            if (ours) { const Outcome o = run(0, ours, "go(" + goneCall + ")", later); ++own[o.left ? "FAULT" : o.answer.substr(0, 60)]; }
+            const Outcome b = run(1, theirs, "go(" + goneCall + ")", later);
+            if (b.left == 3) { ++odd; ++why["asks virtual " + say(faultAt)]; continue; }
+            if (b.left) { ++faults; ++why[ori::g_note.empty() ? "at " + say(faultAt) : ori::g_note]; continue; }
+            ++gone[b.answer.substr(0, 60)];
+            for (const Record& e : seen[1]) for (size_t w = 0; w < e.words.size(); ++w) if (e.words[w] == 0)
+                for (const Record& l : with) if (l.id == e.id && w < l.words.size() && l.words[w] - arena < kAll && l.words[w] == objectAt(static_cast<u32>(atoi(livingCall.c_str() + livingCall.find("thisTable['") + 11)) - kFirstNumber)) { char s[80]; snprintf(s, sizeof s, "%s %X word %d", e.name, e.id, static_cast<int>(w)); ++passes[s]; given[e.id] = i; }
+        }
+        for (const auto& [id, i] : given) {                                  // the function that got the null: does the exe's own take it?
+            const u64 random = mix(seed * 1000003 + static_cast<u64>(f.address) * 4099 + static_cast<u64>(i)); state = random;
+            fillObjects(); setGlobals(); before.assign(gp<u8>(arena), gp<u8>(arena) + kAll); makeArguments(f); const u64 later = state;
+            realCallee = id; const Outcome a = run(1, theirs, "go(" + livingCall + ")", later); const u32 at = ori::g_fault; const Outcome b = run(1, theirs, "go(" + goneCall + ")", later); realCallee = 0;
+            ++why["callee " + say(id) + " living " + (a.left ? "left at " + say(at) : "ends") + ", gone " + (b.left ? "left at " + say(ori::g_fault) : "ends")];
+        }
+        printf("GONE\t%s\t%s\t%d\t%s\t%s\tusable %d fault %d odd %d alone %d/%d\t", address, f.name, static_cast<int>(k) + 1, kinds[k].c_str(), faults ? "FAULT" : !passes.empty() ? "PASSES" : usable ? "ok" : aloneFaults ? "ALONE" : "NOCASE", usable, faults, odd, aloneFaults, alone);
+        const auto list = [](const std::map<std::string, int>& m) { int n = 0; for (const auto& [s, c] : m) if (++n <= 4) printf("[%s x%d] ", s.c_str(), c); printf("\t"); };
+        list(why); list(passes); list(living); list(gone); list(own); puts(""); fflush(stdout);
+    }
+    goneAt = -1;
+}
 static void freeArray(Cpu& c) {                                              // memory of the made-up objects is not given back
     const u32 p = m32(c.esp + 4);
     if (active && p - arena < kAll) seen[side].push_back({"free", 0xBF6989, {p}, {}});
@@ -509,7 +610,11 @@ static void prepare() {
     for (u32 f : {0xBF6989u, 0xBF65ACu, 0xBF9DC8u}) set_fn(f, freeArray, "test");
     test::openImports();                                                     // a counted object is let go of
     m32(0xCE2220) = host_fn("countDown", countDown);
+#ifdef _WIN32
+    DWORD before; VirtualProtect(gp(0xD11000), 0x1000, PAGE_READWRITE, &before);   // constants of the exe, this process only
+#else
     mprotect(gp(0xD11000), 0x1000, PROT_READ | PROT_WRITE);                  // constants of the exe, this process only
+#endif
     for (u32 at = 0; at < 0x180; at += 4) m32(0xD11138 + at) = m32(table + at);       // a new script entity gets this table
     dataBefore.assign((kDataEnd - kData) / 4, 0);
     state = 1; fillObjects(); setGlobals(); fillMap(0); toGuest("");      // whatever they allocate once has to lie below the start of the heap
@@ -520,6 +625,7 @@ static void all() {
     const int rounds = getenv("ROUNDS") ? atoi(getenv("ROUNDS")) : 60;
     seed = getenv("SEED") ? strtoull(getenv("SEED"), nullptr, 10) : 1;
     if (const char* p = getenv("PART")) sscanf(p, "%d/%d", &part, &parts);          // PART=0/3, 1/3, 2/3: three runs side by side
+    if (getenv("DEAD")) { for (const Function& f : kFunctions) goneScan(f, rounds, getenv("ONLY")); for (const Function& f : kGoneOnly) goneScan(f, rounds, getenv("ONLY")); return; }
     for (const Function& f : kFunctions) testFunction(f, rounds, getenv("ONLY"));
     printf("%d functions: %d equal, %d different, %d with an explained difference, %d without a usable case\n", total, equal, different, known, unused);
 }

@@ -213,18 +213,6 @@ FileStoreFactory* Vt00CFE9F4_ScalarDeletingDestruct(FileStoreFactory* self, u32 
     return self;
 }
 
-// 737CE0
-// to polish: 4 places without a name
-void StringMapNode_DestroyPayloads(StringMapNode* self) {
-    const s32 value_C = self->field_C;
-    if (value_C != 0) {
-        SizedStoragePool* sizedStoragePool = pointer<SizedStoragePool>(at<s32>(self, 8) * 2 + 2);
-        auto* singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool);
-        exe::SizedStoragePool_ReturnBlock(singleton, singleton, value_C, sizedStoragePool, 1);
-    }
-    as<String>(self)->destroy();
-}
-
 // 73C330
 void StringMap_DestroyBuckets(StringMap* self) {
     exe::StringMap_Clear(self);
@@ -241,7 +229,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::node::clearFlags), "auto_scene", "SceneNode_ClearFlagsRecursive", GAME_MEMBER(SceneNode_ClearFlagsRecursive)},
     {EXE_ROW(fn::scene::Entity_GetDestroyedProperty), "auto_scene", "Entity_GetDestroyedProperty", GAME_MEMBER(Entity_GetDestroyedProperty)},
     {EXE_ROW(fn::scene::Vt00CFE9F4_ScalarDeletingDestruct), "auto_scene", "Vt00CFE9F4_ScalarDeletingDestruct", GAME_MEMBER(Vt00CFE9F4_ScalarDeletingDestruct)},
-    {EXE_ROW(fn::weapons::BSP_StringMapNode_DestroyPayloads), "auto_scene", "StringMapNode_DestroyPayloads", GAME_MEMBER(StringMapNode_DestroyPayloads)},
     {EXE_ROW(fn::scene::StringMap_DestroyBuckets), "auto_scene", "StringMap_DestroyBuckets", GAME_MEMBER(StringMap_DestroyBuckets)},
 };
 extern "C" const x32::Fn k3a_007262A0 = GAME_MEMBER(function_7262A0); extern "C" void k3_007262A0(x32::Cpu& c) { k3a_007262A0(c); }   // K3 direct target
@@ -250,7 +237,6 @@ extern "C" const x32::Fn k3a_00726670 = GAME_MEMBER(function_726670); extern "C"
 extern "C" const x32::Fn k3a_00726C80 = GAME_MEMBER(function_726C80); extern "C" void k3_00726C80(x32::Cpu& c) { k3a_00726C80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00726D80 = GAME_MEMBER(GeomMeshElementVector_Reserve); extern "C" void k3_00726D80(x32::Cpu& c) { k3a_00726D80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00728340 = GAME_MEMBER(SceneNode_ClearFlagsRecursive); extern "C" void k3_00728340(x32::Cpu& c) { k3a_00728340(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00737CE0 = GAME_MEMBER(StringMapNode_DestroyPayloads); extern "C" void k3_00737CE0(x32::Cpu& c) { k3a_00737CE0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

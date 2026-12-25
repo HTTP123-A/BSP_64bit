@@ -1,0 +1,191 @@
+# made by dates.py --make; see there
+# id	scene	date in the tree	name
+CHG06	missions/chg/chg_6_forcez	19411210	Attack on Force Z
+CHG07	missions/chg/chg_7_cargo	19420112	Crucial Cargo
+CHG08	missions/chg/chg_8_persicope	19420217	Periscopes Threatening
+CHG01	missions/chg/chg_1_monster	19420228	Strike on the Monster
+CHG02	missions/chg/chg_2_java	19420301	Battle of the Java Sea
+CHG05	missions/chg/chg_5_tulagi	19420504	Saving Tulagi
+CHG09	missions/chg/chg_9_coup	19420527	Coup de Grace
+CHG04	missions/chg/chg_4_might	19420719	Might of Yamato
+IJN01	missions/ijn/ijn_1_pearl	19411208	Attack on Pearl Harbor
+IJN02	missions/ijn/ijn_2_force	19411210	Attack on Force Z
+IJN03	missions/ijn/ijn_3_philippines	19411215	Invasion of the Philippines
+IJN04	missions/ijn/ijn_4_java	19420210	Battle of the Java Sea
+IJN05	missions/ijn/ijn_5_adamans	19420215	Invasion of the Andaman Islands
+IJN06	missions/ijn/ijn_6_indian	19420217	Battle of the Indian Ocean
+IJN07	missions/ijn/ijn_7_germans	19420307	Meet the Germans
+IJN08	missions/ijn/ijn_8_north_sol	19420315	Invasion of the North Solomons
+IJN09	missions/ijn/ijn_9_coral	19420317	Battle of the Coral Sea
+IJN10	missions/ijn/ijn_10_port	19420321	Invasion of Port Moresby
+IJN11	missions/ijn/ijn_11_operation_to	19420407	Operation TO
+IJN12	missions/ijn/ijn_12_panama	19420419	Attack on the Panama Canal
+IJN13	missions/ijn/ijn_13_yorktown	19420508	Hunt for the Yorktown
+IJN14	missions/ijn/real_prelude	19420511	Prelude to Midway
+IJN15	missions/ijn/ijn_15_midway	19420515	Battle of Midway
+IJN16	missions/ijn/ijn_16_aleutians	19420515	Taking the Aleutians
+IJN17	missions/ijn/ijn_17_gaud	19420606	Invasion of Guadalcanal
+IJN18	missions/ijn/ijn_18_solomons	19420622	Attack on the Solomons
+IJN19	missions/ijn/ijn_19_coral_two	19420627	Second Battle of Coral Sea
+IJN20	missions/ijn/ijn_20_fiji	19420812	Seizing the Fijis
+IJN21	missions/ijn/ijn_21_tarawa	19430116	Battle of Tarawa
+IJN22	missions/ijn/ijn_22_zuiryu	19430705	Saving the Zuiryu
+IJN23	missions/ijn/ijn_23_def_fiji	19430911	Defense of the Fijis
+IJN24	missions/ijn/ijn_24_def_gaud	19431012	Defense of Guadalcanal
+IJN25	missions/ijn/ijn_26_phil_sea	19431229	Battle of the Bismarck Sea
+IJN26	missions/ijn/ijn_27_kantai	19440420	Kantai Kessen
+IJN27	missions/cotp-ijn/prelude	19440601	Prelude to Hawaii
+IJN28	missions/ijn/ijn_28_prelude	19440702	The End Part I - Battle of Mamala Bay
+IJN29	missions/ijn/ijn_29_hawaii	19440703	The End Part II - Invasion of Hawaii
+IJN30	missions/ijn/ijn_30_finale	19440704	The End Part III - Resolution at Pearl Harbor
+BSM01	missions/bsm/bsm_01_stationed_at_pearl	19411207	Stationed at Pearl
+BSM02	missions/bsm/bsm_02_defense_of_the_philippines	19411213	Defence of the Philippines
+BSM03	missions/bsm/bsm_03_running_the_palawan_passage	19411220	Running the Palawan Passage
+BSM04	missions/bsm/bsm_04_vengance_at_luzon	19420120	Vengance at Luzon
+BSM05	missions/bsm/bsm_05_raid_on_balikpapan	19420124	Raid on Balikpapan
+USN01	missions/usn/usn_1_marshall	19420201	New - Marshall Islands Raid
+BSM06	missions/bsm/bsm_06_holding_lombok	19420220	Holding the Lombok Strait
+BSM07	missions/bsm/bsm_07_rand_java_sea	19420324	Rendezvous at the Java Sea
+USN03	missions/usn/lomp/02_holding_ceylon	19420405	LOMP - Holding out at Ceylon
+BSM08	missions/bsm/bsm_08_strike_on_tulagi	19420503	Strike on Tulagi
+BSM09	missions/bsm/bsm_09_battle_of_the_coral_sea	19420508	Battle of the Coral Sea
+BSM10	missions/bsm/bsm_10_turning_point_at_midway	19420531	Turning Point at Midway
+BSM11	missions/bsm/bsm_11_endgame_at_midway	19420604	Endgame at Midway
+USN06	missions/usn/usn_6_guad	19420807	New - Attack on Guadalcanal
+USN07	missions/cotp-usn/prcpus/prcp_01_eastern	19420823	PRCP - Battle of the Eastern Solomons
+USN08	missions/usn/usn_8_cape	19421011	New - Battle of Cape Esperance
+USN09	missions/usn/usn_9_santa	19421026	New - Battle of Santa Cruz
+USN10	missions/cotp-usn/prcpus/usn_05_guadalcanal_1st_battle	19421113	PRCP - 1st Naval battle of Guadalcanal
+USN11	missions/cotp-usn/prcpus/usn_06_guadalcanal_2nd_battle	19421114	PRCP - 2nd Battle of Guadalcanal
+USN12	missions/usn/usn_12_augusta	19431102	New - Battle of Empress Augusta Bay
+USN13	missions/usn/usn_13_truk	19440217	New - Raid on Truk
+USN14	missions/usn/usn_14_phil_sea	19440619	New - Battle of the Philippine Sea
+USN21	missions/usn/usn_sibuyan	19441024	New - Battle of the Sibuyan Sea
+USN15	missions/cotp-usn/prcpus/usn_15_battle_of_surigao_strait	19441025	CCP - Battle of Surigao Strait
+USN16	missions/usn/lomp/09_samar	19441025	LOMP - Taffy 3's Stand
+USN17	missions/usn/usn_17_engano	19441025	New - Battle off Cape Engano
+USN22	missions/usn/usn_ormoc	19441111	New - Battle of Ormoc Bay
+USN18	missions/cotp-usn/prcpus/prcp_13_iwojima	19450219	PRCP - Invading Iwo Jima
+USN19	missions/cotp-usn/prcpus/prcp_14_okinawa	19450401	PRCP - Battle of Okinawa
+USN20	missions/cotp-usn/prcpus/usn_16_endgame_at_kure	19450724	PRCP - Endgame at Kure
+WW2DMST	missions/newmis/ww2_denmark_strait	19410524	FE.mtree_ww2dmst_name
+JM02	missions/cotp-ijn/prcpijn/prcpijn_02_force_z	19411210	PRCP - Attack on Force Z
+JM03	missions/cotp-ijn/prcpijn/ijn_03_battle_of_the_java_sea	19420227	Vanilla - Battle of the Java Sea
+CRIJNE	missions/chg/ac_escape	19420312	Surabaya Escape
+ALT01	missions/ijn/alt_coral	19420317	Non-Canon Coral Sea
+EMPFL	missions/cotp-ijn/empires_fall	19420401	New - Empires Fall
+ESMP01	missions/ijn/esmp/01_coral_sea	19420507	ESMP - Battle of the Coral Sea
+JM04	missions/cotp-ijn/prcpijn/prcpijn_04_coral_sea	19420508	PRCP - Saving the Shoho
+JM05	missions/cotp-ijn/prcpijn/ijn_05_invasion_of_port_moresby	19420508	PRCP - Invasion of Port Moresby
+JM06	missions/cotp-ijn/prcpijn/ijn_06_prelude_to_midway	19420528	PRCP - Hunt for the Hornet
+JM07	missions/cotp-ijn/prcpijn/prcpijn_midway	19420604	PRCP - Invasion of Midway
+ESMP02	missions/ijn/esmp/02_mi	19420604	ESMP - Operation MI
+WW2SAVO	missions/newmis/ww2_savo_island	19420809	FE.mtree_ww2savo_name
+ESMP03	missions/ijn/esmp/03_south_pacific	19421026	ESMP - Battle of the South Pacific
+JM08	missions/cotp-ijn/prcpijn/prcpijn_08_defend_guadalcanal	19421112	PRCP - Defense of Gaudalcanal
+JM09	missions/cotp-ijn/prcpijn/prcpijn_solomons	19421113	PRCP - Solomons Skirmish
+ESMP04	missions/ijn/esmp/04_solomon_sea	19421114	ESMP - Battle of the Solomon Sea
+WW2TASS	missions/newmis/ww2_tassafaronga	19421130	FE.mtree_ww2tass_name
+JM11	missions/cotp-ijn/prcpijn/ijn_15_strike_on_the_monster	19430306	PRCP - Strike on the Monster
+JM12	missions/cotp-ijn/prcpijn/ijn_11_invasion_of_fiji	19430307	PRCP - Seizing the Fijis
+JM13	missions/cotp-ijn/ijn_16_ambushed_at_wake_island	19430321	PRCP - Ambushed at Wake Island
+JM14	missions/cotp-ijn/prcpijn/prcpijn_12_havaii_2	19430426	PRCP - Meet ze Germans
+JM15	missions/cotp-ijn/prcpijn/prcpijn_13	19431102	PRCP - Road to Hawaii
+IJN31	missions/cotp-ijn/hawaii	19431220	Breeze YT Invasion of Hawaii
+JM16	missions/cotp-ijn/prcpijn/ijn_14_invasion_of_havaii	19440101	PRCP - Invasion of Hawaii
+ESMP05	missions/ijn/esmp/05_philippine_sea	19440619	ESMP - Operation A-Go
+IJN36	missions/cotp-ijn/shogo_one	19441024	Sibuyan Sea Storm
+IJN37	missions/cotp-ijn/shogo_two	19441024	Surigao Strait Charge
+ESMP06	missions/ijn/esmp/06_sibuyan_dash	19441024	ESMP - Sibuyan Sea Dash
+ESMP07	missions/ijn/esmp/07_surigao	19441024	ESMP - Battleships in Surigao Strait
+IJN38	missions/cotp-ijn/shogo_three	19441025	Carrier Counterstrike
+ESMP08	missions/ijn/esmp/08_engano	19441025	ESMP - Battle off Cape Engano
+ESMP09	missions/ijn/esmp/09_samar	19441025	ESMP - Battle off Samar
+ESMP10	missions/ijn/esmp/10_san_jose	19441226	ESMP - Operation REI
+HRV	missions/chg/hrv_mission	19450407	Midway's Cut - HRVSoldier's Mission
+YAMA	missions/chg/yamato	19450407	Yamato Anniversary Mission
+ESMP11	missions/ijn/esmp/11_tengo	19450407	ESMP - Operation Ten-Go
+WW2RPLT	missions/newmis/ww2_river_plate	19391213	FE.mtree_ww2rplt_name
+USNRM01	missions/usn/usnrm/usn_1_pearl	19411207	New - ''Sunday the Seventh''
+LOMP01	missions/usn/lomp/01_saving_force_z	19411210	LOMP - Saving Force Z
+USNSY	missions/cotp-usn/def_sydney	19420112	New - Defense of Sydney
+USN02	missions/usn/usn_2_java	19420227	New - Battle of the Java Sea
+USN04	missions/usn/usn_19_coralus	19420504	CCP - Battle of the Coral Sea
+USN05	missions/usn/usn_5_midway	19420604	New - Battle of Midway
+LOMP03	missions/usn/lomp/03_defending_midway	19420604	LOMP - Defending Midway
+USNMD	missions/cotp-usn/midway	19420604	New - Midway Anniversary Mission
+USDA	missions/cotp-usn/def_aleutians	19420608	New - Defense of the Aleutians
+LOMP04	missions/usn/lomp/04_hunt_for_cruiser	19420611	LOMP - Hunt for the Cruiser
+PRCP01	missions/cotp-usn/prcpus/usn_03_battle_of_santa_cruz	19421026	Vanilla - Battle of Santa Cruz
+LOMP05	missions/usn/lomp/05_santa_cruz	19421026	LOMP - Battle of Santa Cruz
+PRCP02	missions/cotp-usn/prcpus/prcp_04_defend	19420212	PRCP - Defense of Henderson Field
+LOMP06	missions/usn/lomp/06_crucial_cargo	19430109	LOMP - Crucial Cargo
+USNC2	missions/cotp-usn/convoychase_two	19430228	New - Convoy Chase
+USNAS	missions/cotp-usn/us_asw	19430317	New - Silent Strike
+LOMP07	missions/usn/lomp/07_komandorski	19430327	LOMP - Battle of the Komandorski Islands
+LOMP08	missions/usn/lomp/08_lightning_strike	19430418	LOMP - Lightning Strike
+USNCH	missions/cotp-usn/convoy_chase	19430912	New - Cruiser Hunters
+PRCP03	missions/cotp-usn/prcpus/prcp_07_tarawa	19431120	PRCP - Invasion of Tarawa
+USNFJ	missions/cotp-usn/us_fiji	19440103	New - Retaking the Fijis
+USNSS	missions/cotp-usn/sol_strike	19440327	New - Solomons Strike
+USNCV	missions/cotp-usn/us_southpac	19440420	New - Battle of the South Pacific
+PRCP04	missions/cotp-usn/prcpus/prcp_08_philsea	19440619	PRCP - Battle of the Philippine Sea
+USNBR	missions/cotp-usn/bulls_run	19441025	Bonus - Bull's Run
+PRCP05	missions/cotp-usn/prcpus/usn_09_leyte	19441025	PRCP - Divine Winds of Leyte
+PRCP06	missions/cotp-usn/prcpus/prcpus_engano	19441025	PRCP - Battle of Cape Engano
+PRCP07	missions/cotp-usn/prcpus/prcp_11_patrol	19441129	PRCP - Black Cats
+FINAL	missions/cotp-usn/usn_final_battle	19441207	New - The Final Battle
+LOMP10	missions/usn/lomp/10_san_jose	19441226	LOMP - San Jose Skirmish
+PRCP08	missions/cotp-usn/usn_12_indochina	19450111	Vanilla - Air raid on Indochina
+USNIJ	missions/cotp-usn/iwojima	19450203	New - Battle of Iwo Jima
+LOMP11	missions/usn/lomp/11_onslaught	19450416	LOMP - Onslaught
+USNOS	missions/cotp-usn/us_osumi	19450501	New - Battle of the Osumi Islands
+TRN1	traininggrounds/ijn_airtraining	19400908	FE.mtree_trn01_name
+TRN2	traininggrounds/ijn_seatraining	19400908	IJN Sea Training - Real Ships
+TRN5	traininggrounds/ijn_seatraining3	19400908	IJN Sea Training - Paper/Late War Ships (1/2)
+TRN5_2	traininggrounds/ijn_seatraining3_2	19400908	IJN Sea Training - Paper/Late War Ships (2/2)
+TRN5F	traininggrounds/ijn_seatraining3_all	19400908	IJN Sea Training - Paper/Late War Ships (all)
+TRN3	traininggrounds/usn_airtraining	19400908	FE.mtree_trn03_name
+TRN4	traininggrounds/usn_seatraining	19400908	USN Sea Training - Real Ships (1/2)
+TRN4_2	traininggrounds/usn_seatraining_2	19400908	USN Sea Training - Real Ships (2/2)
+TRN4F	traininggrounds/usn_seatraining_all	19400908	USN Sea Training - Real Ships (all)
+TRN6	traininggrounds/usn_seatraining2	19400908	USN Sea Training - Paper/Late War Ships
+TRN7	traininggrounds/shipmods_axis	19400908	Ship Mods - Axis (Italy/Germany)
+TRN8	traininggrounds/shipmods_allied	19400908	Ship Mods - Allied (France)
+TRN9	traininggrounds/community_allied	19400908	Community Ships - Allied (Carol & Random)
+TRN10	traininggrounds/community_japan	19400908	Community Ships - Japan (Carol & Random)
+PW02	missions/newmis/pw_p02_chumonchin_chan	19500702	FE.mtree_pw02_name
+29	missions/multi/scene1	19420604	mp01.name
+30	missions/multi/scene2	19420604	mp02.name
+31	missions/multi/scene3	19420604	mp03.name
+32	missions/multi/scene4	19420604	mp04.name
+33	missions/multi/scene5	19420604	mp05.name
+34	missions/multi/scene6	19420604	mp06.name
+35	missions/multi/scene7	19420604	mp07.name
+36	missions/multi/scene8	19420604	mp08.name
+38	missions/multi/scene9	19420604	Volcano
+39	missions/multi/scene10	20070210	Choke Point
+43	missions/multi/scene11	19420604	Operation MI
+44	missions/multi/scene12	20070210	Philippine Sea
+45	missions/multi/scene13	20070210	Leyte
+46	missions/multi/scene14	20070210	Aleutian Islands
+501	missions/multi/scene501	19420415	Clash of Carriers
+921	missions/multi/scene921	19420504	Steel Monsters
+923	missions/multi/scene923	19420504	Battle of The Philippines
+925	missions/multi/scene925	19420504	Battle off Samar
+926	missions/multi/scene926	19420504	Battle of the Surigao Strait
+927	missions/multi/scene927	19420504	Battle of the Coral Sea
+922	missions/multi/scene922	19420504	Tokyo Express
+929	missions/multi/scene929	19420504	Wolfpack
+930	missions/chg/chg_2_java	19420504	Steel Monsters
+931	missions/chg/chg_3_hunt	19420504	Steel Monsters
+160	missions/multi/scene160	19420614	Steel Monsters 2016
+175	missions/multi/scene175	19450407	Port Moresby 2016
+901	missions/multi/scene901	19450407	Operation Ten-Go 2016
+902	missions/multi/scene902	19450407	Battle of the Sibuyan Sea 2016
+903	missions/multi/scene903	19450902	Air battle over Japan 2016
+904	missions/multi/scene904	19450902	Battle of the Java Sea 2016
+905	missions/multi/scene905	19420227	Iwo Jima 2016
+906	missions/multi/scene906	19420227	Endgame
+907	missions/multi/scene907	19420227	Operation Midway 2016
+908	missions/multi/scene908	19450407	Z 2017

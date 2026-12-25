@@ -100,23 +100,24 @@ inline void step(Oscillator& o, float forcing, float natural, float zeta, float 
 
 // ---- bow spray ([heel] spray=1 with sea=1, F2 step 4 of docs/proposals/sea_state_f2.md): the bow plunges into a head or bow sea fast enough to throw water.
 //   v_b = -pitch rate x L/2          the pitch angle is positive bow up (heel.cpp): a bow that falls into the water has a negative rate
-//   spray when r x v_b > 1.5 m/s, forward speed > 8 m/s, cos(mu) < -0.3 (head or bow sea) and 2 s of game time since the last spray of this ship.
+//   spray when r x v_b > 1.2 m/s, forward speed > 8 m/s, cos(mu) < -0.3 (head or bow sea) and 2 s of game time since the last spray of this ship.
 //   r: how hard this one plunge is. The sea of F1 is one sine, so without r a ship sprays on every wave it meets (a Fletcher at 30 kn into
 //   Hs 3 m every 4 s, one encounter period). A real sea is irregular: the plunges of a narrow-band sea have Rayleigh amplitudes (Longuet-Higgins
 //   1952; Ochi 1964 used the same law for the chance of slamming and deck wetness per encounter: P = exp(-threshold^2 / mean square)). F1's sine
 //   is a typical wave, not the significant one (its slope is 0.6 of the steepest, near the rms 0.71 of a sine), so r is drawn per plunge from
-//   a Rayleigh law of mean square 1: P(r > x) = exp(-x^2), r = sqrt(-ln u). A Fletcher (bow 1.85 m/s) then sprays on about half its plunges.
+//   a Rayleigh law of mean square 1: P(r > x) = exp(-x^2), r = sqrt(-ln u). A Fletcher (bow 1.85 m/s in Hs 3 m) then
+//   sprays on two of three plunges (1.2; it was 1.5 = half of them: next to nothing at Hs 2 .. 2.8 m), in a calm sea (0.1 m/s) never.
 //   r is drawn when the bow starts down (v_b crosses 0) from a hash of the ship and the count of its plunges: for the picture only, no gameplay.
-// The effect (heel.cpp startBowSprays, on the main step): at front x 0.45 L on the deck, only within 3 km of the camera, at most 16 alive at once.
+// The effect (heel.cpp startBowSprays, on the main step): at front x bowShare L on the water, only within 3 km of the camera, at most 16 alive at once.
 struct SpraySettings {
     bool isOn = false;                                                       // [heel] spray=1 (needs sea=1)
-    float leastBowSpeed = 1.5f;                                              // m/s down into the water
+    float leastBowSpeed = 1.2f;                                              // m/s down into the water
     float leastForward = 8.0f;                                               // m/s ahead
     float mostHeadingCos = -0.3f;                                            // a head or bow sea
     float leastGap = 2.0f;                                                   // s of game time between two sprays of one ship
-    float bowShare = 0.45f;                                                  // the spray starts at front x this x L
+    float bowShare = 0.48f;                                                  // the spray starts at front x this x L
     float reach = 3000.0f;                                                   // m from the camera
-    float life = 2.5f;                                                       // s a started spray is counted alive (splash_flat_*.pes: drops 1.4 s + 35 %)
+    float life = 2.5f;                                                       // s a started spray is counted alive (tools/sea/green_water_layer.py checks it)
 };
 constexpr int kMostSprays = 16;                                              // alive at once, all ships together
 inline float bowSpeedOf(const Oscillator& pitch, float length) { return -pitch.rate * 0.5f * length; }
@@ -125,9 +126,10 @@ inline bool spraysNow(const Oscillator& pitch, float length, float forwardSpeed,
     return s.isOn && plunge * bowSpeedOf(pitch, length) > s.leastBowSpeed && forwardSpeed > s.leastForward && headingCos < s.mostHeadingCos &&
            sinceLast >= s.leastGap;
 }
+constexpr unsigned kSeedFactor = 2654435769u, kCountFactor = 2246822507u, kMixStart = 1779033703u;   // 2^32 / the golden ratio; murmur3's mixer; sqrt(2)
 // a number in (0, 1] from a ship's seed and the count of its plunges (splitmix32-like mixing; the same on every machine)
 inline float unitOf(unsigned seed, unsigned count) {
-    unsigned x = seed * 0x9E3779B9u + count * 0x85EBCA6Bu + 0x6A09E667u;
+    unsigned x = seed * kSeedFactor + count * kCountFactor + kMixStart;
     x ^= x >> 16; x *= 0x7FEB352Du; x ^= x >> 15; x *= 0x846CA68Bu; x ^= x >> 16;
     return (static_cast<float>(x >> 8) + 1.0f) * (1.0f / 16777216.0f);
 }

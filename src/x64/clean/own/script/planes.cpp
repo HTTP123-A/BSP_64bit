@@ -119,7 +119,7 @@ void planeReloadBombPlatforms(Call& call) {
 }
 // PlaneChangeAmmoType(kind): of the squadron that the player has selected
 void planeChangeAmmoType(Call& call) {
-    if (Unit* const squadron = owners::playerObject<Ref<Unit>>().get()) changeOrdnance(squadron, call.integer(0));
+    if (Unit* const squadron = owners::playerObject<Ref<Unit>>().get(); squadron && squadron->is(Kind::Squadron)) changeOrdnance(squadron, call.integer(0));
 }
 void planeBombFallingTime(Call& call) {
     Plane* const plane = call.object<Plane>(0);

@@ -117,6 +117,9 @@ inline void freeSlot(Slot& s, Released& out) {
     if (s.handle != 0 && out.count < kMostSlots) out.handles[out.count++] = s.handle;
     s = Slot{s.start, 0.0f, 0u, s.gen, false};
 }
+inline void freeAll(PoolState& p, Released& out) {
+    for (Slot& s : p.slots) if (s.end != 0.0f || s.handle != 0) { freeSlot(s, out); ++out.restart; }
+}
 // lets go of what is over (and of everything after a clock jump back) and finds a free slot, the oldest, the newest and the oldest far live one
 struct Scan { int freeAt = -1, oldest = -1, oldestFar = -1, newest = -1, liveFar = 0; };
 inline int capOf(int cap) {
@@ -129,9 +132,7 @@ inline int capOf(int cap) {
 }
 inline Scan sweep(PoolState& p, int cap, float now, Released& out) {
 #if FLAK_SPLASH_PLANT != 3
-    if (p.lastNow >= 0.0f && now + kClockBack < p.lastNow) {            // a new mission: nothing of the old one is live
-        for (Slot& s : p.slots) if (s.end != 0.0f || s.handle != 0) { freeSlot(s, out); ++out.restart; }
-    }
+    if (p.lastNow >= 0.0f && now + kClockBack < p.lastNow) freeAll(p, out);   // the clock went back without a mission's end (forgetPool has done it then)
 #endif
     p.lastNow = now;
     Scan c;
@@ -211,6 +212,7 @@ struct State {
 };
 inline State& state() { static State s; return s; }
 inline void remember(Kind kind, uint32_t cls, const Entry& e) { std::lock_guard g(state().lock); state().classes[kind][cls] = e; }
+inline void forgetClasses() { std::lock_guard g(state().lock); for (auto& table : state().classes) table.clear(); }
 inline bool entryOf(Kind kind, uint32_t cls, Entry* out) {
     std::lock_guard g(state().lock);
     const auto& table = state().classes[kind];
@@ -246,6 +248,14 @@ inline Decision take(const Settings& s, Kind kind, const Entry& e, float cameraM
     st.n[kind].released += static_cast<uint64_t>(out.count - out.restart);
     st.n[kind].restartFreed += static_cast<uint64_t>(out.restart);
     return d;
+}
+// the mission is over (shared/mission_end.h): no user of ours stays on an effect of it. The class tables stay: they are the exe's bullet classes
+inline void forgetPool(Kind kind, Released& out) {
+    State& st = state();
+    std::lock_guard g(st.lock);
+    freeAll(st.pools[kind], out);
+    st.pools[kind].lastNow = -1.0f;
+    st.n[kind].restartFreed += static_cast<uint64_t>(out.restart);
 }
 inline void attachTo(Kind kind, const Decision& d, uint32_t handle, bool* kept) {
     std::lock_guard g(state().lock);

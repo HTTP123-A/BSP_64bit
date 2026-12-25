@@ -584,7 +584,7 @@ at511380:
     enter(c, esp, game::exe::fn::other::BSP_NativeString_CopyConstruct, game::exe::fn::other::BSP_TacticalLibraryScreen_RefreshEntryDetail + 0x77A);  // NativeString_CopyConstruct
     ecx = esp + 0x18;
     memory<u32>(esp + 0xC4) = ebp;
-    enter(c, esp, game::exe::fn::other::BSP_NativeString_ToUpperAscii, game::exe::fn::other::BSP_TacticalLibraryScreen_RefreshEntryDetail + 0x78A);  // NativeString_ToUpperAscii
+    enter(c, esp, game::exe::fn::text::upperCase, game::exe::fn::other::BSP_TacticalLibraryScreen_RefreshEntryDetail + 0x78A);  // NativeString_ToUpperAscii
     push(c, game::exe::var::rdata::rdata_CEBDBC);  // "|. |####|"
     ecx = esp + 0x14;
     enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::other::BSP_TacticalLibraryScreen_RefreshEntryDetail + 0x798);  // NativeString_Assign
@@ -635,7 +635,7 @@ at511444:
     enter(c, esp, game::exe::fn::other::BSP_NativeString_CopyConstruct, game::exe::fn::other::BSP_TacticalLibraryScreen_RefreshEntryDetail + 0x84D);  // NativeString_CopyConstruct
     ecx = esp + 0x18;
     memory<u32>(esp + 0xC4) = 4;
-    enter(c, esp, game::exe::fn::other::BSP_NativeString_ToUpperAscii, game::exe::fn::other::BSP_TacticalLibraryScreen_RefreshEntryDetail + 0x861);  // NativeString_ToUpperAscii
+    enter(c, esp, game::exe::fn::text::upperCase, game::exe::fn::other::BSP_TacticalLibraryScreen_RefreshEntryDetail + 0x861);  // NativeString_ToUpperAscii
     ecx = edi;
     enter(c, esp, game::exe::fn::menu::fn_4FA9C0, game::exe::fn::other::BSP_TacticalLibraryScreen_RefreshEntryDetail + 0x868);
     { const u8 left = memory<u8>(eax + 0x45), right = 0, result = u8(left - right); zero = result == 0; }
@@ -708,7 +708,7 @@ at51156C:
     enter(c, esp, game::exe::fn::other::BSP_NativeString_CopyConstruct, game::exe::fn::other::BSP_TacticalLibraryScreen_RefreshEntryDetail + 0x98C);  // NativeString_CopyConstruct
     ecx = esp + 0x10;
     memory<u8>(esp + 0xC4) = u8(9);
-    enter(c, esp, game::exe::fn::other::BSP_NativeString_ToUpperAscii, game::exe::fn::other::BSP_TacticalLibraryScreen_RefreshEntryDetail + 0x99D);  // NativeString_ToUpperAscii
+    enter(c, esp, game::exe::fn::text::upperCase, game::exe::fn::other::BSP_TacticalLibraryScreen_RefreshEntryDetail + 0x99D);  // NativeString_ToUpperAscii
     ecx = edi;
     enter(c, esp, game::exe::fn::menu::fn_4FA9C0, game::exe::fn::other::BSP_TacticalLibraryScreen_RefreshEntryDetail + 0x9A4);
     eax += 0x38u;
@@ -727,7 +727,7 @@ at5115E1:
     push(c, ebp);
     push(c, ebp);
     push(c, eax);
-    enter(c, esp, game::exe::fn::script::BSP_LuaMachine_RunString, game::exe::fn::other::BSP_TacticalLibraryScreen_RefreshEntryDetail + 0x9D9);  // LuaMachine_RunString
+    enter(c, esp, game::exe::fn::script::runString, game::exe::fn::other::BSP_TacticalLibraryScreen_RefreshEntryDetail + 0x9D9);  // LuaMachine_RunString
     { const u32 result = u32(eax); zero = result == 0; }
     ecx = edi;
     if (zero) goto at51161B;
@@ -860,7 +860,7 @@ at5117E5:
     enter(c, esp, game::exe::fn::other::BSP_NativeString_CopyConstruct, game::exe::fn::other::BSP_TacticalLibraryScreen_RefreshEntryDetail + 0xBDF);  // NativeString_CopyConstruct
     ecx = esp + 0x10;
     memory<u32>(esp + 0xC4) = 0x12u;
-    enter(c, esp, game::exe::fn::other::BSP_NativeString_ToUpperAscii, game::exe::fn::other::BSP_TacticalLibraryScreen_RefreshEntryDetail + 0xBF3);  // NativeString_ToUpperAscii
+    enter(c, esp, game::exe::fn::text::upperCase, game::exe::fn::other::BSP_TacticalLibraryScreen_RefreshEntryDetail + 0xBF3);  // NativeString_ToUpperAscii
     push(c, game::exe::var::rdata::rdata_CEBDBC);  // "|. |####|"
     ecx = esp + 0x24;
     enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::other::BSP_TacticalLibraryScreen_RefreshEntryDetail + 0xC01);  // NativeString_Assign
@@ -907,7 +907,7 @@ at5118AB:
     enter(c, esp, game::exe::fn::other::BSP_NativeString_CopyConstruct, game::exe::fn::other::BSP_TacticalLibraryScreen_RefreshEntryDetail + 0xCA5);  // NativeString_CopyConstruct
     ecx = esp + 0x10;
     memory<u32>(esp + 0xC4) = 0x16u;
-    enter(c, esp, game::exe::fn::other::BSP_NativeString_ToUpperAscii, game::exe::fn::other::BSP_TacticalLibraryScreen_RefreshEntryDetail + 0xCB9);  // NativeString_ToUpperAscii
+    enter(c, esp, game::exe::fn::text::upperCase, game::exe::fn::other::BSP_TacticalLibraryScreen_RefreshEntryDetail + 0xCB9);  // NativeString_ToUpperAscii
     push(c, game::exe::var::rdata::rdata_CEBDBC);  // "|. |####|"
     ecx = esp + 0x24;
     enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::other::BSP_TacticalLibraryScreen_RefreshEntryDetail + 0xCC7);  // NativeString_Assign
@@ -954,7 +954,7 @@ at511971:
     enter(c, esp, game::exe::fn::other::BSP_NativeString_CopyConstruct, game::exe::fn::other::BSP_TacticalLibraryScreen_RefreshEntryDetail + 0xD6B);  // NativeString_CopyConstruct
     ecx = esp + 0x10;
     memory<u32>(esp + 0xC4) = 0x1Au;
-    enter(c, esp, game::exe::fn::other::BSP_NativeString_ToUpperAscii, game::exe::fn::other::BSP_TacticalLibraryScreen_RefreshEntryDetail + 0xD7F);  // NativeString_ToUpperAscii
+    enter(c, esp, game::exe::fn::text::upperCase, game::exe::fn::other::BSP_TacticalLibraryScreen_RefreshEntryDetail + 0xD7F);  // NativeString_ToUpperAscii
     ecx = edi;
     enter(c, esp, game::exe::fn::menu::fn_4FA890, game::exe::fn::other::BSP_TacticalLibraryScreen_RefreshEntryDetail + 0xD86);
     edx = memory<u32>(eax);

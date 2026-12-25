@@ -23,7 +23,7 @@ inline s32 TrafficWeights_Normalize(Word self) { return callVia<s32>(k3_004809F0
 inline u32 WeightedIndex_PickBySeed(Word self, Word edx_) { return callRegistersVia<u32>(k3_00480A90, game::exe::fn::other::BSP_WeightedIndex_PickBySeed, self, edx_); }
 inline WeightedIndex* function_484660(Word self) { return callVia<WeightedIndex*>(k3_00484660, game::exe::fn::scene::fn_484660, self); }
 inline s32 STL_BitIterator_Advance(Word self, Word a1) { return callVia<s32>(k3_0048D3B0, game::exe::fn::other::STL_BitIterator_Advance_0048D3B0, self, {a1}); }
-inline SceneEnumDecl* EnumTable_ReadWord(Word self, Word ebx_, Word a1) { return callWith<SceneEnumDecl*>(game::exe::fn::other::BSP_EnumTable_ReadWord, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
+inline SceneEnumDecl* EnumTable_ReadWord(Word self, Word ebx_, Word a1) { return callWith<SceneEnumDecl*>(game::exe::fn::namedTable::valueOf, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
 inline s32 function_495770(Word self, Word a1, Word a2) { return callVia<s32>(k3_00495770, game::exe::fn::other::fn_495770, self, {a1, a2}); }
 inline s32 function_495830(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00495830, game::exe::fn::other::fn_495830, self, {a1, a2, a3, a4}); }
 inline s32 function_4958C0(Word self, Word a1, Word a2) { return callVia<s32>(k3_004958C0, game::exe::fn::other::fn_4958C0, self, {a1, a2}); }
@@ -34,7 +34,7 @@ inline s32 STL_CheckedBitVector_Resize(Word self, Word a1, Word a2) { return cal
 inline s32 STL_CheckedNativeStringVector_Resize(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0049E050, game::exe::fn::other::STL_CheckedNativeStringVector_Resize_0049E050, self, {a1, a2, a3}); }
 inline s32 function_49E150(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_0049E150, game::exe::fn::shared::fn_49E150, self, {a1, a2, a3, a4, a5}); }
 inline u32 SoldierClass_GetOrLoad(Word self) { return callVia<u32>(k3_004B1400, game::exe::fn::other::SoldierClass_GetOrLoad_004B1400, self); }
-inline s32 SceneEnumDecl_FindNameByValue(Word self, Word a1) { return callVia<s32>(k3_008F0D80, game::exe::fn::other::BSP_SceneEnumDecl_FindNameByValue, self, {a1}); }
+inline s32 SceneEnumDecl_FindNameByValue(Word self, Word a1) { return callVia<s32>(k3_008F0D80, game::exe::fn::sceneEnumeration::nameOf, self, {a1}); }
 inline VehicleVisualClass* VehicleClass_GetOrCreate(Word self, Word edx_, Word ebx_) { return callWith<VehicleVisualClass*>(game::exe::fn::unitClass::byNumber, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::ebx, ebx_}}, {}); }
 }
 }

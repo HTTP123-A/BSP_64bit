@@ -1,0 +1,7 @@
+# the pause menu of a skirmish is a list of its own, which `row pause` does not know: Up from RESUME = EXIT PROGRAM (picture of 25.12)
+key Up
+w 1
+mark EXIT GAME out of the battle
+key Return
+prompt yes
+quit 90

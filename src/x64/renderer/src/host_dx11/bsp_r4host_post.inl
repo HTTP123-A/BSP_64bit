@@ -182,11 +182,13 @@ void summary() {
 }  // namespace r7post
 
 namespace sunpost {
+// Every pass shader takes SV_Position first: the shared vertex shader (kBlit) writes it to register 0 and TEXCOORD0 to register 1. Without it the compiler puts uv in
+// register 0 and the pass reads pixel positions: no glare at all until 24.12, on both platforms (tools/checks/sun_post.py: signature + picture test with that plant).
 static const char* source = R"(
 cbuffer cb : register(b0) { float4 rect; float4 params; float4 z; };
 Texture2D T : register(t0);
 SamplerState S : register(s0);
-float4 mask(float2 uv : TEXCOORD0) : SV_Target {
+float4 mask(float4 sv : SV_Position, float2 uv : TEXCOORD0) : SV_Target {
     float3 c = T.SampleLevel(S, uv, 0).rgb;
     if (params.x > 0) {
         float3 a = c / 23;
@@ -194,7 +196,7 @@ float4 mask(float2 uv : TEXCOORD0) : SV_Target {
     }
     return smoothstep(0.18, 0.95, dot(c, float3(0.3,0.6,0.1)));
 }
-float4 shafts(float2 uv : TEXCOORD0) : SV_Target {
+float4 shafts(float4 sv : SV_Position, float2 uv : TEXCOORD0) : SV_Target {
     float2 d = uv - params.xy;
     float2 r = d * float2(params.z, 1);
     float radius = dot(r,r);
@@ -234,8 +236,8 @@ static bool compile(const char* entry, ComPtr<ID3D11PixelShader>& shader) {
     return SUCCEEDED(dev->CreatePixelShader(code->GetBufferPointer(), code->GetBufferSize(), nullptr, &shader));
 }
 static bool ready(UINT w, UINT h) {
-    if (!maskPS && !compile("mask", maskPS)) return false;
-    if (!shaftsPS && !compile("shafts", shaftsPS)) return false;
+    static bool failed; if (failed) return false;   // lxcache: said once (L20.11: 23400 lines, one a frame)
+    if ((!maskPS && !compile("mask", maskPS)) || (!shaftsPS && !compile("shafts", shaftsPS))) { failed = true; return false; }
     if (!add) {
         D3D11_BLEND_DESC desc{};
         desc.RenderTarget[0] = {TRUE, D3D11_BLEND_ONE, D3D11_BLEND_ONE, D3D11_BLEND_OP_ADD,
@@ -254,7 +256,9 @@ static void draw() {
     pending = false;
     auto* scene = g_b.srv[0];
     auto* dst = rtvOf(RT[0], g_tm.srgb != 0);
-    const UINT w = g_tm.w, h = g_tm.h;
+    // The size in D3D11 pixels: g_tm has the game's own, larger under a render scale (FSR 2, DLSS, scale=). With that the light was drawn 1 / scale too large and too
+    // far out, and cut at the wrong place (24.12, RTX 3080: 1280 inside 1920). Judge: tools/visuals/sun_judge.py (place, straight step).
+    const UINT w = (UINT)lroundf(g_tm.w * g_vsx), h = (UINT)lroundf(g_tm.h * g_vsy);
     if (!scene || !dst || !w || !h) return;
     if (!ready((w+3)/4, (h+3)/4)) { WARN_ONCE("sunpost", "Sun post resources unavailable"); return; }
     const float uv[] = {0,0,1,1};

@@ -3,7 +3,8 @@
 # 3 machine: MOVE the old versions to <root>\sync_backup_<stamp>\ (never deleted)  4 tar the listed files, copy, unpack  5 re-manifest, all must match
 # Files only the machine has are left alone. Writes <root>\game\_sync_manifest.txt (md5 of the main manifest), which w4060_run.sh compares. Usage: [W4060_MACHINE=lg] bash w4060_sync.sh [--check]
 # 20/12: machine = data (machines/NAME.env, machine.sh); default win4060 unchanged.
-set -e; HERE=$(cd "$(dirname "$0")" && pwd); G=${G:-C:/BSP/g2d_wt}; . "$HERE/machine.sh"; mload
+set -e; HERE=$(cd "$(dirname "$0")" && pwd); G=${G:-C:/BSP/g2d_wt}; . "$HERE/machine.sh"; kit_reexec "$0" "$@"; mload   # lockfix 24.12: kit only
+[ "$M_SHARE" = "$M_ROOT" ] || { echo "SYNC: $M_NAME reads the game data of $M_SHARE (slots 24.12): sync the machine that owns it (W4060_MACHINE=win4060), while neither slot flies"; exit 2; }
 main() {   # whole script in one function (see w4060_run.sh)
 L=$G/out/${M_NAME}_sync; mkdir -p $L; cd $L; ST=$(date +%Y%m%d_%H%M%S); MF=$G/out/lenovo_sync/manifest.py
 R=$M_ROOT; RF=$M_RF
@@ -16,6 +17,7 @@ remanifest() {
   if [ "${M_PY:-1}" = 1 ]; then PUT $MF $RF/manifest.py; Wr "cmd /c start /low /b /wait python -B $R\\manifest.py $R\\game $R\\game_manifest.tsv" >/dev/null
   else PUT "$HERE/lg_manifest.ps1" $RF/lg_manifest.ps1; PUT main_manifest.tsv $RF/main_manifest.tsv; Wr "powershell -NoProfile -ExecutionPolicy Bypass -File $R\\lg_manifest.ps1 -Root $R\\game -Out $R\\game_manifest.tsv -Main $R\\main_manifest.tsv" | tail -1; fi
   GET $RF/game_manifest.tsv ./game_manifest.tsv; }
+trap free_share_locks EXIT; share_locks "sync:$M_NAME" || { echo "SYNC: not started, a slot flies on this data"; exit 3; }   # review4: before any file is moved
 remanifest
 python -B - <<'PY'
 m = {l.split('\t')[0].lower(): l.split('\t')[2].strip() for l in open('main_manifest.tsv', encoding='utf-8') if l.strip()}

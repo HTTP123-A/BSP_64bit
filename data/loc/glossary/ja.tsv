@@ -1,0 +1,84 @@
+en	use	avoid
+aircraft carrier	空母	
+escort carrier	護衛空母	
+light carrier	軽空母	
+battleship	戦艦	
+battlecruiser	巡洋戦艦	
+heavy cruiser	重巡洋艦	
+light cruiser	軽巡洋艦	
+cruiser	巡洋艦	
+destroyer	駆逐艦	
+submarine	潜水艦	
+warship	軍艦 / 艦艇	
+transport (ship)	輸送船	
+troop transport	兵員輸送船	
+cargo ship	貨物船	
+tanker / oiler	油槽船 / 給油艦	
+landing ship	揚陸艦	
+landing craft / boat	上陸用舟艇	
+PT boat	PTボート	
+torpedo boat	魚雷艇	
+convoy	船団	
+fleet	艦隊	
+task force	任務部隊	
+fighter	戦闘機	
+dive bomber	急降下爆撃機	
+torpedo bomber	雷撃機	
+bomber	爆撃機	
+level bomber	水平爆撃機	
+reconnaissance plane	偵察機	
+kamikaze	特攻機	カミカゼ
+air cover / air support	航空掩護 / 航空支援	
+airfield	飛行場	
+headquarters (HQ)	司令部	
+shipyard	造船所	
+fortress / fort	要塞	
+coastal gun / shore battery	沿岸砲	
+gun (naval)	砲	
+depth charge	爆雷	
+torpedo	魚雷	
+sink	撃沈する	
+destroy	撃滅する / 破壊する	
+survive / stay afloat	沈めるな / 生き残る	
+escort	護衛	
+invasion / landing	上陸	
+Allied / the Allies	連合軍	
+American / U.S. Navy	米軍 / 米海軍	
+Japanese / IJN	日本軍 / 帝国海軍	
+British / Royal Navy	英軍 / 英海軍	
+primary / secondary / hidden objective	主目標 / 副目標 / 隠し目標	
+Mission Complete! / Mission Failed!	任務成功！ / 任務失敗！	
+hull (points left)	耐久	
+command points	指揮ポイント	コマンドポイント
+reinforcements	増援	
+Force Z / Force H	Z部隊 / H部隊	
+km	km	
+Pearl Harbor	真珠湾	
+Midway	ミッドウェー	
+Guadalcanal	ガダルカナル	
+Henderson Field	ヘンダーソン飛行場	
+Solomon Islands	ソロモン諸島	
+Rabaul	ラバウル	
+Truk	トラック	
+Leyte Gulf	レイテ湾	
+Surigao Strait	スリガオ海峡	
+Philippine Sea / the Philippines	フィリピン海 / フィリピン	
+Luzon	ルソン島	
+Okinawa	沖縄	
+Iwo Jima	硫黄島	
+Marianas / Saipan	マリアナ諸島 / サイパン	
+Marshall / Gilbert Islands	マーシャル諸島 / ギルバート諸島	
+Tarawa	タラワ	
+Coral Sea	珊瑚海	
+Java / Java Sea	ジャワ / ジャワ海	
+Ceylon	セイロン島	
+Port Moresby	ポートモレスビー	
+New Guinea	ニューギニア	
+Wake Island	ウェーク島	
+Hawaii / Oahu	ハワイ / オアフ島	
+Aleutian Islands	アリューシャン列島	
+Panama Canal	パナマ運河	
+Tokyo Express	東京急行	
+ship names, Allied and German	Latin letters	
+ship names, Japanese	kanji of data/loc/shipnames.tsv	
+aircraft names	as in English	

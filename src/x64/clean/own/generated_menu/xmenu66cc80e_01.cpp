@@ -383,19 +383,6 @@ void HudScreenSlot24_Enter(HudScreenSlot24* self) {
     self->field_54 = g_F876A4;
 }
 
-// 67C430
-void HudBinocularsOverlayScreen_Register(HudBinocularsOverlayScreen* self) {
-    exe::FrontEndScreen_Register(self);
-    String string{};
-    string.construct(pointer<char>(kText_GUI_binoculars));
-    callVirtual(exe::GuiManager_LoadPage(exe::GuiManager_GetOrCreate(0), 0, &string, 1, 0), 13 /* SetVisible */, {0});
-    string.destroy();
-    self->field_2C = 0;
-    self->field_28 = 0;
-    self->secondTarget = 0;
-    self->field_20 = 0;
-}
-
 // 67C4F0
 // to polish: block left with break
 void HudUnitOrder_UpdateDirectTurnControls(HudUnitOrder* self, s32 arg1) {
@@ -528,7 +515,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::HudScreenSlot24_Exit), "auto_menu", "HudScreenSlot24_Exit", GAME_MEMBER(HudScreenSlot24_Exit)},
     {s32(game::exe::fn::hud::BSP_HudScreenSlot24_Update), "auto_menu", "HudScreenSlot24_Update", enter_67B7E0},
     {EXE_ROW(fn::menu::HudScreenSlot24_Enter), "auto_menu", "HudScreenSlot24_Enter", GAME_MEMBER(HudScreenSlot24_Enter)},
-    {EXE_ROW(fn::menu::HudBinocularsOverlayScreen_Register), "auto_menu", "HudBinocularsOverlayScreen_Register", GAME_MEMBER(HudBinocularsOverlayScreen_Register)},
     {EXE_ROW(fn::menu::HudUnitOrder_UpdateDirectTurnControls), "auto_menu", "HudUnitOrder_UpdateDirectTurnControls", GAME_MEMBER(HudUnitOrder_UpdateDirectTurnControls)},
     {s32(game::exe::fn::other::BSP_PressStartScreen_LoadLayout), "auto_menu", "PressStartScreen_LoadLayout", enter_67CA80},
 };

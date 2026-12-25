@@ -102,13 +102,6 @@ void SceneRecord_ScatterClouds(SceneRecord* self) {
     }
 }
 
-// 4BCA50
-s32 Game_GetEffectiveGameMode(Game* self) {
-    const s32 gameMode = self->gameMode;
-    if (self->oneSlotAlways == 0 && self->sessionMode == 0 && gameMode != 9 && gameMode != 8) return 8;
-    return gameMode;
-}
-
 // 4C9550
 void LiveEffectReferences_Resize(LiveEffectReferences* self, s32 size) {
     if (size > self->field_8) exe::LiveEffectReferences_Reserve(self, size);
@@ -473,7 +466,6 @@ void SceneRecord_ApplyPostEffectProperties(SceneRecord* self, s32 extra) {
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::ocean::BSP_SceneRecord_ScatterClouds), "auto_effects", "SceneRecord_ScatterClouds", GAME_MEMBER(SceneRecord_ScatterClouds)},
-    {EXE_ROW(fn::session::gameMode), "auto_effects", "Game_GetEffectiveGameMode", GAME_MEMBER(Game_GetEffectiveGameMode)},
     {EXE_ROW(fn::other::BSP_LiveEffectReferences_Resize), "auto_effects", "LiveEffectReferences_Resize", GAME_MEMBER(LiveEffectReferences_Resize)},
     {EXE_ROW(fn::other::BSP_EffectHandleVector_PushBack), "auto_effects", "EffectHandleVector_PushBack", GAME_MEMBER(EffectHandleVector_PushBack)},
     {EXE_ROW(fn::other::BSP_EffectHandleVector_Resize), "auto_effects", "EffectHandleVector_Resize", GAME_MEMBER(EffectHandleVector_Resize)},
@@ -493,7 +485,6 @@ extern "C" const x32::Fn k3a_004CAF50 = GAME_MEMBER(EffectHandleVector_PushBack)
 extern "C" const x32::Fn k3a_004CB160 = GAME_MEMBER(EffectHandleVector_Resize); extern "C" void k3_004CB160(x32::Cpu& c) { k3a_004CB160(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004DC410 = GAME_MEMBER(ParticleRecordArray_Resize); extern "C" void k3_004DC410(x32::Cpu& c) { k3a_004DC410(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004DDA40 = GAME_MEMBER(ParticleRecordContainer_ReleaseAll); extern "C" void k3_004DDA40(x32::Cpu& c) { k3a_004DDA40(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_004BCA50 = GAME_MEMBER(Game_GetEffectiveGameMode); extern "C" void k3_004BCA50(x32::Cpu& c) { k3a_004BCA50(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

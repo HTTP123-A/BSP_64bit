@@ -1,6 +1,6 @@
 // night_light.cpp - night searchlights and star shells, the game side of night_light.h ([night] of bsp_ultra.ini, off by default until its
 // flight). Module "night_light" (clean\modules.json). Three ways in:
-//   reconVision / reconSeen   asked by the recon rule (lanec_planes/xplanes4011d0_01.cpp Recon_EvaluateSensors 8048A0) for every observer /
+//   reconVision / reconSeen   asked by the recon rule (ships/detection.cpp, row "sensor" of 8048A0) for every observer /
 //                             target pair it weighs: the vision range bonus of a lit target or a searchlight user, and what the observing
 //                             ship's crew does about a target (star shell when radar / sonar have it and the lookouts do not; IJN searchlight
 //                             when the lookouts see it close). Any thread (the rule may run in jobs): one lock around the state.
@@ -13,13 +13,17 @@
 // through the game's own oriented start (84B6F0, as flak_splash.cpp) and left to the game (released at once: they end themselves).
 // Nothing of the game is written; no allocation per shell (fixed arrays; the per-ship cooldown map grows once per ship).
 #include "../shared/owners.h"
+#include "../shared/exe_fields.h"
 #include "../shared/game.h"
 #include "../shared/containers.h"
 #include "../shared/memory.h"
 #include "../exe/addresses.h"
 #include "../weapons/clock.h"
 #include "../weapons/realism.h"
+#include "../mission/day_clock.h"
+#include "own/weapons/director/state/settings.h"
 #include "night_light.h"
+#include "own/shared/mission_end.h"
 #include "../../../renderer/src/host_dx11/night_light_packet.h"
 #include <atomic>
 #include <cmath>
@@ -49,9 +53,12 @@ namespace night_light {
 namespace {
 using namespace ::game;
 namespace exe = ::game::exe;
-constexpr u32 kCameraAt = 0x19FC;                                         // Game: the scene camera node (flak_splash.cpp)
-constexpr u32 kNodeWorld = 0xF0;                                          // Node::world: right, up, forward rows (4 floats each), then the place
-constexpr u32 kDayClock = 0x21C4;                                         // Game: WeatherConfig (realism.h DayClock)
+constexpr u32 kCameraAt = offsetof(exe_fields::Game, sceneCamera);
+constexpr u32 kNodeForward = offsetof(exe_fields::Node, world.forward), kNodePlace = offsetof(exe_fields::Node, world.place);
+constexpr u32 kSideAt = offsetof(exe_fields::Entity, side), kDeadAt = offsetof(exe_fields::Entity, dead), kPlaceAt = offsetof(exe_fields::Entity, world.place);
+constexpr u32 kPlaceY = kPlaceAt + 4, kPlaceZ = kPlaceAt + 8;
+constexpr u32 kPickScreenAt = offsetof(exe_fields::View, pickScreen), kPickedUnit = offsetof(exe_fields::PickScreen, unit);
+constexpr int kPlaneKind = 15, kDirectorSlot = 69, kHasTargetSlot = 18, kTargetSlot = 11;      // functions of a unit and of its WeaponDirector
 constexpr u32 kStarShellAction = 269;   // IC_STAR_SHELL of tools/msl_groups/inputs_patch.lua (a key once Inputs.lua of the assets has the row)
 constexpr u32 kSearchlightAction = 270; // IC_SEARCHLIGHT of the same file
 constexpr float kPuffEvery = 1.5f, kNearPuffM = 2500.0f, kCullPuffM = 12000.0f, kLampUp = 22.0f;
@@ -109,6 +116,14 @@ std::atomic<uintptr_t> g_player{0};                                       // the
 std::atomic<bool> g_night{false};
 std::atomic<float> g_now{0.0f};
 PlayerLamp g_lamp;                                                        // the player's searchlight (game thread only)
+// the clock runs on over RESTART MISSION: "the clock went back" does not see it, beams and watches would go to the ships at the old ships' addresses
+const ::game::mission_end::Registered kMissionEnd("night_light", nullptr, +[] {
+    State& st = state();
+    std::lock_guard g(st.lock);
+    for (Flare& f : st.sky.flares) f.live = false;
+    for (Beam& b : st.sky.beams) b.live = false;
+    st.inFlight = 0; st.watch.clear(); g_lamp = PlayerLamp{};
+});
 int g_lastSent = 0;
 #if defined(_WIN32) || defined(BSP_LINUX_BOOT)   /* the Linux boot has the ring (d3d9/ring.cpp) and wrap_fn: same path as Windows */
 x32::Fn g_next = nullptr;                                                 // what ran at 0x4C40A0 before this wrap
@@ -116,23 +131,20 @@ x32::Fn g_next = nullptr;                                                 // wha
 
 template <class T> T rd(const void* base, u32 offset) { T v; memcpy(&v, static_cast<const unsigned char*>(base) + offset, sizeof v); return v; }
 template <class T> T rdg(u32 address) { T v; memcpy(&v, x32::gp<void>(address), sizeof v); return v; }
-bool plausible(u32 address) { return address >= 0x10000u && address < 0xFFFF0000u; }
+using exe_fields::plausible;
+u32 directorOf(const void* unit) { return callVirtual<u32>(unit, kDirectorSlot); }
 bool isKind(const void* unit, int kind) { return (callVirtual<u32>(unit, 23, {kind}) & 0xFF) != 0; }   // Unit::is (vtable +5Ch)
 
 bool nightNow() {
-    const u32 g = owners::game<u32>();
-    const u32 clock = plausible(g) ? rdg<u32>(g + kDayClock) : 0u;
-    if (!plausible(clock)) return false;
-    ::realism::DayClock c{rdg<float>(clock + 4), rdg<float>(clock + 8), rdg<float>(clock + 0xC), rdg<float>(clock + 0x10), rdg<float>(clock + 0x14),
-                          rdg<float>(clock + 0x18), rdg<float>(clock + 0x34)};
-    return ::realism::atNight(c);
+    ::realism::DayClock clock;
+    return day_clock::now(clock) && ::realism::atNight(clock);
 }
 bool camera(float* eye, float* forward) {
     const u32 g = owners::game<u32>();
     const u32 node = plausible(g) ? rdg<u32>(g + kCameraAt) : 0u;
     if (!plausible(node)) return false;
-    memcpy(forward, x32::gp<void>(node + kNodeWorld + 0x20), 12);
-    memcpy(eye, x32::gp<void>(node + kNodeWorld + 0x30), 12);
+    memcpy(forward, x32::gp<void>(node + kNodeForward), 12);
+    memcpy(eye, x32::gp<void>(node + kNodePlace), 12);
     return std::isfinite(eye[0]) && std::isfinite(eye[2]) && std::isfinite(forward[0]);
 }
 
@@ -161,12 +173,19 @@ Watch& watchOf(State& st, const void* observer) {
     Watch& w = st.watch[reinterpret_cast<uintptr_t>(observer)];
     if (!w.known) {
         w.known = true;
-        w.side = rd<int32_t>(observer, 0x54);
+        w.side = rd<int32_t>(observer, kSideAt);
         w.surface = isKind(observer, 6) && !isKind(observer, 8);          // a ship above water (not a boat)
         w.lamp = w.surface && (isKind(observer, ::realism::kDestroyerKind) || isKind(observer, ::realism::kCruiserKind) ||
                                isKind(observer, ::realism::kBattleShipKind));   // warships of the period carried searchlights
     }
     return w;
+}
+
+// a crew that was told to hold its fire (the script's UnitHoldFire, the player's stance) does not light the sea either: at Savo the Allied ships that "know nothing"
+// fired star shells at the Japanese
+bool holdsFire(const void* observer) {
+    const u32 director = directorOf(observer);
+    return director != 0 && mayNotLight(::weapons::director::settingsOf(director).mayFire != 0);
 }
 
 void summaryLine(char* text, size_t size, State& st) {
@@ -221,17 +240,17 @@ bool pressed(u32 action) {
 // else the unit under the crosshair (the pick screen, view +CCh, +4Ch: ships, planes, squadron members); its place, false = none
 bool selectedPlace(const void* playerUnit, float* out) {
     u32 target = 0;
-    const u32 director = callVirtual<u32>(playerUnit, 0x114 / 4);
-    if (plausible(director) && (callVirtual<u32>(x32::gp<void>(director), 0x48 / 4, {2}) & 0xFF) != 0) target = callVirtual<u32>(x32::gp<void>(director), 0x2C / 4);
+    const u32 director = directorOf(playerUnit);
+    if (plausible(director) && (callVirtual<u32>(x32::gp<void>(director), kHasTargetSlot, {2}) & 0xFF) != 0) target = callVirtual<u32>(x32::gp<void>(director), kTargetSlot);
     if (!plausible(target)) {
         const u32 view = owners::view<u32>();
-        const u32 pick = plausible(view) ? rdg<u32>(view + 0xCC) : 0u;
-        target = plausible(pick) ? rdg<u32>(pick + 0x4C) : 0u;
+        const u32 pick = plausible(view) ? rdg<u32>(view + kPickScreenAt) : 0u;
+        target = plausible(pick) ? rdg<u32>(pick + kPickedUnit) : 0u;
     }
     if (!plausible(target)) return false;
     const void* unit = x32::gp<void>(target);
-    if (unit == playerUnit || rd<u8>(unit, 0x5D)) return false;
-    out[0] = rd<float>(unit, 0xFC); out[1] = rd<float>(unit, 0x100); out[2] = rd<float>(unit, 0x104);
+    if (unit == playerUnit || rd<u8>(unit, kDeadAt)) return false;
+    out[0] = rd<float>(unit, kPlaceAt); out[1] = rd<float>(unit, kPlaceY); out[2] = rd<float>(unit, kPlaceZ);
     return std::isfinite(out[0]) && std::isfinite(out[1]) && std::isfinite(out[2]);
 }
 
@@ -253,7 +272,7 @@ void tick() {
 
     // the player's keys (rows without a key in Inputs.lua never fire)
     bool wantShell = false, toggleBeam = false;
-    if (playerUnit && !rd<u8>(playerUnit, 0x5D)) {
+    if (playerUnit && !rd<u8>(playerUnit, kDeadAt)) {
         wantShell = s.starShells && pressed(kStarShellAction);
         toggleBeam = s.searchlights && pressed(kSearchlightAction);
     }
@@ -267,9 +286,9 @@ void tick() {
         if (k.lastNow >= 0.0f && now + kClockBack < k.lastNow) { st.inFlight = 0; st.watch.clear(); g_lamp = PlayerLamp{}; }   // a new mission
         sweep(s, k, now);
         if (playerUnit && haveCamera) {
-            const float px = rd<float>(playerUnit, 0xFC), py = rd<float>(playerUnit, 0x100), pz = rd<float>(playerUnit, 0x104);
+            const float px = rd<float>(playerUnit, kPlaceAt), py = rd<float>(playerUnit, kPlaceY), pz = rd<float>(playerUnit, kPlaceZ);
             const float hl = std::sqrt(forward[0] * forward[0] + forward[2] * forward[2]);
-            const int side = rd<int32_t>(playerUnit, 0x54);
+            const int side = rd<int32_t>(playerUnit, kSideAt);
             if (wantShell) {
                 ++st.requests;
                 if (!mayFire(s, night, side, now, -1e9f)) ++st.dayRefused;
@@ -344,17 +363,18 @@ float reconVision(const Pair& p, float nowFactor) {
 void reconSeen(const Pair& p, unsigned passed, float metres) {
     const Settings& s = settings();
     if (!s.any() || !g_night.load(std::memory_order_relaxed) || !p.observer || !p.target) return;
-    if (rd<int32_t>(p.observer, 0x54) == rd<int32_t>(p.target, 0x54)) return;       // own side
+    if (rd<int32_t>(p.observer, kSideAt) == rd<int32_t>(p.target, kSideAt)) return;       // own side
     const bool player = reinterpret_cast<uintptr_t>(p.observer) == g_player.load(std::memory_order_relaxed);
     if (player && !s.playerAuto) return;
     const bool seen = (passed & (1u << ::realism::kVision)) != 0;
     const bool tracked = (passed & ((1u << ::realism::kRadar) | (1u << ::realism::kSonar))) != 0;
     const bool wantsShell = s.starShells && !seen && tracked && metres <= s.starShellM;
-    const bool plane = isKind(p.target, 0xF);
+    const bool plane = isKind(p.target, kPlaneKind);
     // a ship by sight inside beam_m; a plane (night air attack) seen or on radar inside beam_air_m: the beam rises to it
     const bool wantsBeam = s.searchlights && !player && (plane ? (seen || tracked) && metres <= s.beamAirM : seen && metres <= s.beamM);
     if (!wantsShell && !wantsBeam) return;
     if (!plane && !isKind(p.target, 6)) return;                           // ships and planes only (no forts)
+    if (holdsFire(p.observer)) return;
     const bool shell = wantsShell && !plane;                              // star shells at ships only
     const float now = g_now.load(std::memory_order_relaxed);
     State& st = state();
@@ -378,7 +398,7 @@ void reconSeen(const Pair& p, unsigned passed, float metres) {
 float aaScatter(const void* target) {
     const Settings& s = settings();
     if (!s.searchlights || !target || !g_night.load(std::memory_order_relaxed)) return 1.0f;
-    const float x = rd<float>(target, 0xFC), y = rd<float>(target, 0x100), z = rd<float>(target, 0x104);
+    const float x = rd<float>(target, kPlaceAt), y = rd<float>(target, kPlaceY), z = rd<float>(target, kPlaceZ);
     State& st = state();
     std::lock_guard g(st.lock);
     return aaScatterAt(s, st.sky, x, y, z, g_now.load(std::memory_order_relaxed));

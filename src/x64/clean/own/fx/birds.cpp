@@ -20,6 +20,7 @@
 //   bursts: every effect the game starts on a node (0x8687C0 Effect_StartOnNode: muzzle flashes, hits on units, fires) or at a place
 //     (0x84B6F0 Weapon_EndEffect: shell / bomb splashes and impacts on the ground) within 3 km of the camera.
 #include "../shared/owners.h"
+#include "../shared/exe_fields.h"
 #include "../shared/game.h"
 #include "../exe/addresses.h"
 #include "../scene/foliage.h"
@@ -39,12 +40,12 @@ namespace x32::gfx { struct Lock { Lock(); ~Lock(); }; }   // d3d9/facade.h: eve
 namespace fx::birds {
 namespace {
 using x32::u32;
-constexpr u32 kStartOnNode = ::game::exe::fn::effect::startOnNode;    // 8687C0 Effect_StartOnNode (fastcall out, parent node; description, turn, 1, 0, 0), weapons/parts/devices.cpp
-constexpr u32 kEndEffect = ::game::exe::fn::shot::endEffect;      // 84B6F0 Weapon_EndEffect (fastcall effect kind, const Vec3* place; const Vec3* along), fx/water_rounds.cpp
+namespace fn = ::game::exe::fn;           // effect::startOnNode 8687C0 (fastcall out, parent node; description, turn, 1, 0, 0), weapons/parts/devices.cpp
+                                          // shot::endEffect 84B6F0 (fastcall effect kind, const Vec3* place; const Vec3* along), fx/water_rounds.cpp
 constexpr float kBurstReach = 3000.0f;    // bursts farther from the camera are not kept
 constexpr float kRegather = 10.0f;        // s between two looks at the foliage (a new scene)
 
-bool plausible(u32 a) { return a >= 0x10000u && a < 0xFFFF0000u; }
+using exe_fields::plausible;
 bool sane(float x, float y, float z) { return std::isfinite(x) && std::isfinite(y) && std::isfinite(z) && std::fabs(x) < 1e6f && std::fabs(z) < 1e6f && std::fabs(y) < 1e5f; }
 
 struct Settings { bool wind = true, colour = true, birds = true; int most = 96; };
@@ -235,12 +236,12 @@ void island_life_install() {
     const Settings& s = settings();
     glog("island_life: foliage wind %d, colour %d, birds %d (at most %d)", s.wind, s.colour, s.birds, s.most);
     if (!s.birds || s.most <= 0) return;
-    const Fn a = wrap_fn(kStartOnNode, &startWrapped);
+    const Fn a = wrap_fn(fn::effect::startOnNode, &startWrapped);
     if (a && a != &startWrapped) g_startNext = a;
-    const Fn b = wrap_fn(kEndEffect, &endWrapped);
+    const Fn b = wrap_fn(fn::shot::endEffect, &endWrapped);
     if (b && b != &endWrapped) g_endNext = b;
-    if (!g_startNext && a == nullptr) glog("island_life: no function at %08X: muzzle flashes do not scatter the birds", kStartOnNode);
-    if (!g_endNext && b == nullptr) glog("island_life: no function at %08X: splashes do not scatter the birds", kEndEffect);
+    if (!g_startNext && a == nullptr) glog("island_life: no function at %08X: muzzle flashes do not scatter the birds", fn::effect::startOnNode);
+    if (!g_endNext && b == nullptr) glog("island_life: no function at %08X: splashes do not scatter the birds", fn::shot::endEffect);
     if (a == &startWrapped || b == &endWrapped) glog("island_life: already on");
 }
 }  // namespace x32

@@ -9,6 +9,14 @@ namespace ultra { void Log(const char*, ...); }
 #define WIN32_LEAN_AND_MEAN
 #endif
 #include <windows.h>   // after the game's headers: its macros reach only the code below
+#if !defined(_WIN32)
+#include <cstdio>
+// The native Linux player (linuxopts 23.12): the renderer's events are those of renderer/linux/win_shim_impl.cpp, where a named event is one object per
+// name in the process (as Windows' Local\ names); these two are its plain-C door. Weak: a program without the renderer (the logic host, a rows-only
+// boot) has neither, and the state is then kept here alone.
+extern "C" __attribute__((weak)) void* bsp_named_event(const char* name, int manualReset, int initialState);
+extern "C" __attribute__((weak)) int bsp_named_event_op(void* event, int op);   // op 0: 1 if set; 1: set; 2: reset
+#endif
 
 namespace game::perf_option {
 namespace {
@@ -50,9 +58,35 @@ Page* page() {
 std::string d3d9Ini() {             // the file the renderer reads at its start (overlay_lib.inl): G64_D3D9_INI, else <home>\boot\d3d9.ini
     char own[MAX_PATH] = {};
     const DWORD n = GetEnvironmentVariableA("G64_D3D9_INI", own, MAX_PATH);
+#if defined(_WIN32)
     return n && n < MAX_PATH ? std::string(own) : x32::home() + "boot\\d3d9.ini";
+#else
+    return n && n < MAX_PATH ? std::string(own) : x32::home() + "boot/d3d9.ini";   // home() ends in '/' on Linux; bsp.sh sets G64_D3D9_INI
+#endif
 }
 
+// boot.ini with the line perf_overlay=0/1: replaced where it is, else added at the end; every other byte stays (BOM, the Vietnamese comments)
+std::string withBootLine(std::string text, bool on) {
+    const std::string line = std::string(kBootKey) + (on ? "1" : "0");
+    size_t at = std::string::npos;
+    for (size_t start = text.compare(0, 3, kUtf8Mark) == 0 ? 3 : 0; start < text.size();) {   // a line that starts with perf_overlay=
+        if (text.compare(start, sizeof kBootKey - 1, kBootKey) == 0) { at = start; break; }
+        const size_t next = text.find('\n', start);
+        if (next == std::string::npos) break;
+        start = next + 1;
+    }
+    if (at != std::string::npos) {
+        size_t end = text.find_first_of("\r\n", at);
+        if (end == std::string::npos) end = text.size();
+        text.replace(at, end - at, line);
+    } else {
+        if (!text.empty() && text.back() != '\n') text += "\r\n";
+        text += line + "\r\n";
+    }
+    return text;
+}
+
+#if defined(_WIN32)
 HANDLE showEvent() {                // the same name as overlay_lib.inl; whoever comes first makes it, with the state of the ini
     static const HANDLE event = [] {
         wchar_t name[64];
@@ -80,22 +114,7 @@ bool writeBootIni(bool on) {
         ok = text.empty() || (ReadFile(file, text.data(), static_cast<DWORD>(text.size()), &got, nullptr) && got == text.size());
     }
     if (ok) {
-        const std::string line = std::string(kBootKey) + (on ? "1" : "0");
-        size_t at = std::string::npos;
-        for (size_t start = text.compare(0, 3, kUtf8Mark) == 0 ? 3 : 0; start < text.size();) {   // a line that starts with perf_overlay=
-            if (text.compare(start, sizeof kBootKey - 1, kBootKey) == 0) { at = start; break; }
-            const size_t next = text.find('\n', start);
-            if (next == std::string::npos) break;
-            start = next + 1;
-        }
-        if (at != std::string::npos) {
-            size_t end = text.find_first_of("\r\n", at);
-            if (end == std::string::npos) end = text.size();
-            text.replace(at, end - at, line);
-        } else {
-            if (!text.empty() && text.back() != '\n') text += "\r\n";
-            text += line + "\r\n";
-        }
+        text = withBootLine(std::move(text), on);
         DWORD put = 0;
         ok = SetFilePointer(file, 0, nullptr, FILE_BEGIN) == 0 && WriteFile(file, text.data(), static_cast<DWORD>(text.size()), &put, nullptr) && put == text.size() &&
              SetEndOfFile(file);
@@ -103,6 +122,37 @@ bool writeBootIni(bool on) {
     CloseHandle(file);
     return ok;
 }
+#else
+// Linux: one object per process, shared with the renderer through bsp_named_event (same name as overlay_lib.inl); without it, a flag of our own
+struct ShowState { void* event = nullptr; bool local = false; };
+ShowState& showState() {
+    static ShowState s = [] {
+        ShowState t;
+        t.local = GetPrivateProfileIntA("d3d9", "overlay", 0, d3d9Ini().c_str()) != 0;
+        char name[64];
+        std::snprintf(name, sizeof name, "Local\\BSP_PERF_SHOW_%u", static_cast<unsigned>(GetCurrentProcessId()));
+        if (bsp_named_event) t.event = bsp_named_event(name, 1, t.local ? 1 : 0);
+        return t;
+    }();
+    return s;
+}
+// the player's boot.ini on Linux: <home>boot.ini, home = bsp.sh's run folder (~/.local/share/bsp/run/); bsp.sh writes overlay=1 into the d3d9.ini of
+// the next start when it says perf_overlay=1 (the launcher's job on Windows). Written in place (fopen "wb" keeps the file and its hard links).
+bool writeBootIni(bool on) {
+    const std::string path = x32::home() + "boot.ini";
+    std::string text;
+    if (FILE* f = std::fopen(path.c_str(), "rb")) {
+        char b[4096];
+        for (size_t n; (n = std::fread(b, 1, sizeof b, f)) > 0 && text.size() < (1u << 20);) text.append(b, n);
+        std::fclose(f);
+    }
+    text = withBootLine(std::move(text), on);
+    FILE* f = std::fopen(path.c_str(), "wb");
+    if (!f) return false;
+    const bool ok = std::fwrite(text.data(), 1, text.size(), f) == text.size();
+    return std::fclose(f) == 0 && ok;
+}
+#endif
 
 // 5F58F0 (by hand 17/12, was generated): the game page, with the row of the performance overlay after the nine of the game
 void OptionsScreen_BuildGamePage(xmenu5f4ad0e::OptionsScreen* self, s32 extra) {
@@ -128,6 +178,7 @@ const bool installed = install(rows);
 }  // namespace
 
 bool rowBuilt() { return g_built; }
+#if defined(_WIN32)
 bool shown() { const HANDLE e = showEvent(); return e && WaitForSingleObject(e, 0) == WAIT_OBJECT_0; }
 
 void flip() {
@@ -139,4 +190,17 @@ void flip() {
     ultra::Log("perf_option: Options > Game > Performance Overlay -> %s (event %s, %s %s, boot.ini %s)", on ? "on" : "off", showEvent() ? "set" : "MISSING",
                ini.c_str(), d3d9 ? "written" : "NOT written", boot ? "written" : "not written (no launcher root or no file)");
 }
+#else
+bool shown() { ShowState& s = showState(); return s.event && bsp_named_event_op ? bsp_named_event_op(s.event, 0) != 0 : s.local; }
+
+void flip() {                       // d3d9.ini is not written here: bsp.sh makes it anew at every start (from boot.ini, below)
+    const bool on = !shown();
+    ShowState& s = showState();
+    s.local = on;
+    if (s.event && bsp_named_event_op) bsp_named_event_op(s.event, on ? 1 : 2);
+    const bool boot = writeBootIni(on);
+    ultra::Log("perf_option: Options > Game > Performance Overlay -> %s (event %s, %sboot.ini %s)", on ? "on" : "off", s.event ? "shared with the renderer" : "local (no renderer here)",
+               x32::home().c_str(), boot ? "written" : "NOT written");
+}
+#endif
 }  // namespace game::perf_option

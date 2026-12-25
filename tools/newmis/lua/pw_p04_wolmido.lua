@@ -3,7 +3,8 @@
 -- Two days before the Inchon landing six US destroyers steam up Flying Fish Channel and anchor close off Wolmi-do as bait: the North Korean
 -- guns must give themselves away so that the destroyers and the cruisers further out (Toledo, Rochester, HMS Jamaica, HMS Kenya) can
 -- knock them out. History: the batteries held fire until the destroyers opened fire, then hit Collett (nine times), Gurke and
--- Lyman K. Swenson; no ship was lost. Here: the batteries hold fire until a destroyer comes within 3 km of the anchorage off Wolmi-do or a gun is hit.
+-- Lyman K. Swenson; no ship was lost. Here: the batteries hold fire until a destroyer comes within 2 km of the water off Wolmi-do or a gun is hit;
+-- the cruisers fire from stations in sight of the guns (B20.11 PW04, tools/newmis/missions.py).
 -- Every visible text is in NMT (the layer translates exactly these strings, tools/newmis/loc.tsv).
 
 NMT = {
@@ -54,7 +55,7 @@ function luaP04Init(this)
 	this.Anchorage = FindEntity("Anchorage")
 	this.Silenced = 0
 	this.Lost = 0
-	this.RevealRange = 3000
+	this.RevealRange = 2000			-- a destroyer within 2 km of the water off Wolmi-do (B20.11 PW04, the new anchorage)
 	this.TimeLimit = 35 * 60
 
 	DoFile("scripts/datatables/Scoring.lua")
@@ -104,8 +105,9 @@ function luaP04Setup(this)
 		UnitFreeFire(u)			-- fire at will, keep the ordered course (free attack steered R2 ships at the guns and aground)
 		pcall(ArtilleryEnable, u, true)
 	end
-	NavigatorMoveToPos(this.CA[1], FindEntity("CruiserLine"))
-	for i = 2, 4 do JoinFormation(this.CA[i], this.CA[1]) end
+	-- B20.11 PW04: each cruiser to its own firing station in sight of the guns (flights D1-D4, batteries still under the ground: only the cruisers' main guns engaged a
+	-- shore battery, and only one they can see; from the old cruiser line they saw two of eight)
+	for i, u in ipairs(this.CA) do NavigatorMoveToPos(u, FindEntity("CruiserStation" .. i)) end
 	this.BatHp = {}
 	for i, b in ipairs(this.Bat) do
 		pcall(UnitHoldFire, b)
@@ -178,7 +180,22 @@ function luaP04_think(this, msg)
 	if not this.Anchored and not this.Lead.Dead and luaGetDistance(this.Lead, this.Anchorage) < 400 then
 		this.Anchored = true
 		NavigatorStop(this.Lead)
+		-- the others leave the line for their own berths in the basin (flight R2: the column trailed back into the narrows and blocked the cruisers)
+		for i = 2, 6 do
+			local u = this.DD[i]
+			if not u.Dead then
+				pcall(LeaveFormation, u)
+				NavigatorMoveToPos(u, FindEntity("DDStation" .. i))
+			end
+		end
 		print(string.format("NEWMIS PW04 anchored t %.0f", t))
+	end
+	for i, u in ipairs(this.CA) do			-- stop on station
+		if not u.Dead and not u.OnStation and luaGetDistance(u, FindEntity("CruiserStation" .. i)) < 300 then
+			u.OnStation = true
+			NavigatorStop(u)
+			print(string.format("NEWMIS PW04 %s on station t %.0f", u.Name, t))
+		end
 	end
 	if t >= (this.NextLog or 60) then
 		this.NextLog = t + 60

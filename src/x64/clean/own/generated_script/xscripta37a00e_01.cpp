@@ -1,6 +1,7 @@
 // xscripta37a00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscripta37a00e_calls.h"
+#include "own/script/dead_unit.h"
 
 namespace game::xscripta37a00e {
 namespace {
@@ -29,7 +30,8 @@ s32 LuaBinding_AISetCommand(LuaBinding* self) {
     exe::LuaObject_ArgumentAt(&luaObject, &local, 0);
     auto* fromLuaEntityArgument = exe::AiGroup_FromLuaEntityArgument_placed(&local);
     exe::LuaObject_ArgumentAt(&luaObject, &local, 1);
-    exe::AiGroup_SetCommand(fromLuaEntityArgument, exe::AiCommand_CreateFromLua_placed(fromLuaEntityArgument, &local));
+    if (::script::gone(fromLuaEntityArgument, "AISetCommand", "the unit has no group")) exe::LuaObject_Destruct(&local, 0);
+    else exe::AiGroup_SetCommand(fromLuaEntityArgument, exe::AiCommand_CreateFromLua_placed(fromLuaEntityArgument, &local));
     const s32 resultCount = exe::LuaObject_ResultCount(&luaObject);
     exe::LuaObject_Destruct(&luaObject, resultCount);
     exe::LuaStateOwner_Close(&luaStateOwner);

@@ -1,0 +1,5 @@
+# Escape once more before the pause menu: in a base the first one puts the support panel away, in a film of the mission it ends the film
+hints off
+w 1
+key Escape
+w 6

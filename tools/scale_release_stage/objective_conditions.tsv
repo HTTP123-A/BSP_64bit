@@ -1,0 +1,56 @@
+mission	slot	condition
+IJN03	h1	No live submarines left in Subs before mission end.
+IJN05	s2	SkytrainsHere and Skytrains empty after removing dead aircraft.
+IJN09	s2	LexClass has no survivors.
+IJN10	s3	MavisListener recon callback fires for the downed aircraft.
+IJN11	s1	No carriers remain in USCV.
+IJN12	s1	No cruisers remain in CruzaTable.
+IJN16	s2	No surviving damaged battleship in DamBBTable.
+IJN17	s1	USCV count reaches zero.
+IJN21	s1	Scoring_GetPlayerShotDown at least 50. Personal score, not fleet total.
+IJN22	s1	No live ships in SecObjTrg.
+IJN24	s1	During MidTime fewer than three Midways remain. Count depends on starting group.
+IJN27	s1	Amagi group empty fails. Award if still active at victory.
+IJN29	s1	Fewer than three live BBs fails. Award at victory.
+BSM03	s1	ReconBaseHangar dead. The hangar is the target.
+BSM03	s2	PTBaseHangar dead. The hangar is the target.
+BSM04	s1	Tanker dead.
+BSM05	s1	Fortress dead.
+USN01	s1	Dunlap exists and is alive at check.
+BSM07	s2	Exeter alive when Haruna dies.
+USN10	s1	LostUSShipsLimit is seven. Reach victory without triggering it.
+USN10	s3	Flagship killed before MikawaTimer fails the objective.
+USN12	s1	Scoring_GetPlayerShotDown at least 30.
+USN17	s1	ZuiHitCount reaches three before Zuikaku dies.
+USN22	s1	I46 dead during phase two.
+USN22	s2	Keep both SecDDs alive until NavDist falls below 1800.
+USN18	s2	Sub dead.
+ALT01	s1	NeoshoTable has no survivors.
+JM09	s1	ReconPlane dead.
+JM09	h1	Two Japanese battleships remain in JapBB.
+JM11	s1	Mutsu exists and survives until the US ships are gone or the escape distance is under 500.
+ESMP05	h1	Carrier kill callback fails the objective. Award if active at mission completion.
+IJN36	s1	Scoring_GetPlayerShotDown at least 150.
+ESMP07	s1	More than five IJNFleet losses fails. Award at the endpoint.
+ESMP10	s1	MonitorAP sees AP dead.
+USNRM01	s1	Player score exceeds 14 in first wave. Phase two fails unresolved objective. Victory also awards if active.
+USN02	s1	Perth exists and is alive at check.
+USN04	h1	No live IJNTransports.
+USN05	s1	Scoring_GetPlayerShotDown at least 50.
+LOMP03	s1	All four MidwayTargets must survive until mission completion.
+LOMP03	h1	Kirishima torpedo hit callback. A sinking is unnecessary.
+USDA	s1	At least three DMTable ships left when IJNAttackGrp is empty.
+LOMP04	s1	USDDLost fails the objective. Award if active at victory.
+LOMP05	s1	SouthDakotaSunk failure path. Award if active at mission completion.
+LOMP05	h1	ShotDown exceeds 49 for squadron fighters, dive bombers and torpedo bombers.
+USNAS	s2	ShinanoEscorts count reaches zero.
+USNAS	h1	No survivors in HiddenGrp before phase cutoff.
+LOMP07	h1	Sanko death callback.
+USNCV	s1	Loss of CV6 after EnterpriseHere fails. Award at victory.
+USNBR	s1	ShotDown from player scoring reaches 30.
+PRCP05	s1	Turret tally reaches MaxTurretNum.
+PRCP07	s1	Tama dead before primary 2 succeeds (AP empty). Original wording omitted the deadline.
+LOMP10	s1	AP alive at the SanJoseForce check. AP death fails.
+USNIJ	s1	FreedomGang at seven or fewer fails. Award at victory.
+USNOS	s1	Convoy has no survivors.
+USNOS	s2	Forts has no survivors.

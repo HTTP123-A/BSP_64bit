@@ -86,112 +86,6 @@ void STL_sort_loop_AA4E00(s32 value, s32 extra, s32 arg1, s32 arg2) {
     exe::STL_insertion_sort(value, extra, arg2);
 }
 
-// AA5390
-void GuiManager_ShowOnlyWidgets(GuiManager* self, Object_8* object) {
-    Object_9 local{};
-    local.guiManager_0.address = addressOf(self);
-    local.field_20.address = 0;
-    local.field_24 = 0;
-    local.field_28 = 0;
-    auto* child_4 = object->field_4.get();
-    const s32 value = child_4 ? object->field_8 - s32(addressOf(child_4)) >> 2 : 0;
-    exe::STL_CheckedDwordVector_Resize(&local.field_1C, value, 0);
-    for (u32 i = 0u; i < exe::function_519D50(object); ++i) {
-        Object_11* object2 = pointer<Object_11>(i * 4);
-        checked::checkIndex<4>(object, i);
-        const float x = at<float>(pointer<u8>(at<s32>(pointer<u8>(at<s32>(object->field_4, s32(addressOf(object2)))), 76)), 172);
-        auto* child_20 = local.field_20.get();
-        checked::checkIterator(child_20 && i < u32(s32(u32(local.field_24) - addressOf(child_20)) >> 2));
-        at<s32>(object2, s32(addressOf(child_20))) = s32(x);
-    }
-    local.field_10.address = 0;
-    local.field_14.address = 0;
-    local.field_18 = 0;
-    auto* guiManager_0 = local.guiManager_0.get();
-    auto* child_42 = guiManager_0->pages.field_4.get();
-    auto* object3 = &guiManager_0->pages;
-    Ref<Object_13>* child_10{};
-    Object_14* child_14{};
-    checked::checkIteratorRange(addressOf(child_42), object3->field_8.address);
-    for (;;) {
-        auto* child_8 = object3->field_8.get();
-        checked::checkIteratorRange(object3->field_4.address, addressOf(child_8));
-        checked::checkIterator(object3 == object3);
-        if (child_42 == child_8) break;
-        checked::checkIterator(addressOf(child_42) < object3->field_8.address);
-        auto* guiManager_02 = child_42->guiManager_0.get();
-        local.guiManager_0.address = addressOf(guiManager_02);
-        if (child_10 && u32(s32(addressOf(child_14) - addressOf(child_10)) >> 2) < u32(local.field_18 - s32(addressOf(child_10)) >> 2)) {
-            child_14->guiManager_0.address = addressOf(guiManager_02);
-            child_14 = advance(child_14, 4);
-            local.field_14.address = addressOf(child_14);
-        }
-        else {
-            checked::checkIteratorRange(addressOf(child_10), addressOf(child_14));
-            exe::function_52EB90(&local.field_C, &local.field_4, &local.field_C, child_14, &local);
-            child_14 = local.field_14.get();
-        }
-        checked::checkIterator(addressOf(child_42) < object3->field_8.address);
-        child_42 = advance(child_42, 4);
-        child_10 = local.field_10.get();
-    }
-    Object_9* object4{};
-    Object_15* child_43{};
-    Ref<Object_13>* child_102{};
-    for (u32 j = 0u; child_10 && j < u32(s32(addressOf(child_14) - addressOf(child_10)) >> 2); ++j) {
-        auto* child_103 = advance(child_10, s32(j * 4))->get();
-        exe::SceneNode_SetVisibilityFactor(child_103->sceneNode_4C, 0, 0);
-        auto* child_0 = child_103->field_64.field_4->field_0.get();
-        child_14 = local.field_14.get();
-        auto* guiManager_03 = &child_103->field_64;
-        local.guiManager_0.address = addressOf(guiManager_03);
-        for (;;) {
-            child_43 = guiManager_03->field_4.get();
-            checked::checkIterator(guiManager_03 == guiManager_03);
-            if (child_0 == child_43) break;
-            checked::checkIterator(child_0 != guiManager_03->field_4.get());
-            child_102 = local.field_10.get();
-            object4 = as<Object_9>(advance(child_0, 8));
-            if (child_102 && u32(s32(addressOf(child_14) - addressOf(child_102)) >> 2) < u32(local.field_18 - s32(addressOf(child_102)) >> 2)) {
-                child_14->guiManager_0.address = object4->guiManager_0.address;
-                child_14 = advance(child_14, 4);
-                local.field_14.address = addressOf(child_14);
-            }
-            else {
-                checked::checkIteratorRange(addressOf(child_102), addressOf(child_14));
-                exe::function_52EB90(&local.field_C, &local.field_4, &local.field_C, child_14, object4);
-                child_14 = local.field_14.get();
-                guiManager_03 = local.guiManager_0.get();
-            }
-            checked::checkIterator(child_0 != guiManager_03->field_4.get());
-            child_0 = child_0->field_0.get();
-        }
-        child_10 = local.field_10.get();
-    }
-    if (exe::function_519D50(object) != 0u) {
-        u32 value2 = 0u;
-        s32* child_202{};
-        do {
-            checked::checkIndex<4>(object, value2);
-            auto* child_02 = advance(object->field_4, s32(value2 * 4))->items_0[0].get();
-            while (child_02) {
-                child_202 = local.field_20.get();
-                checked::checkIterator(child_202 && value2 < u32(s32(u32(local.field_24) - addressOf(child_202)) >> 2));
-                exe::SceneNode_SetVisibilityFactor(child_02->sceneNode_4C, float(*advance(child_202, s32(value2 * 4))), 0);
-                child_02 = child_02->field_70.get();
-            }
-            ++value2;
-        } while (value2 < exe::function_519D50(object));
-        child_10 = local.field_10.get();
-    }
-    if (child_10) exe::free(child_10);
-    auto* child_203 = local.field_20.get();
-    local.field_10.address = 0;
-    local.field_14.address = 0;
-    local.field_18 = 0;
-    if (child_203) exe::free(child_203);
-}
-
 // AA57C0
 Object_17* STL_WidgetList_CopyConstruct(Object_17* self, Object_18* object) {
     auto* allocateSentinel = exe::GuiList_AllocateSentinel();
@@ -200,15 +94,6 @@ Object_17* STL_WidgetList_CopyConstruct(Object_17* self, Object_18* object) {
     auto* child_4 = object->field_4.get();
     exe::STL_List_InsertRange(self, self, *allocateSentinel, object, *child_4, object, child_4, object);
     return self;
-}
-
-// AA7810
-bool GuiWidget_NameLess(Ref<Object_19>* to, Ref<Object_19>* to2) {
-    auto* result = callVirtual<Object_20*>((*to2).get(), 10);
-    auto* result2 = callVirtual<Object_21*>((*to).get(), 10);
-    if (result2->field_0 == 0) return (result->field_0 != 0 ? -1 : 0) < 0;
-    if (result->field_0 != 0) return exe::stricmp(result2->field_4, result->field_4) < 0;
-    return false;
 }
 
 // AA7BF0
@@ -1052,9 +937,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::hud::STL_SortHeap_WidgetByName_00aa4550), "lanec_menu", "STL_SortHeap_WidgetByName_AA4550", GAME_REGISTERS(STL_SortHeap_WidgetByName_AA4550)},
     {EXE_ROW(fn::other::STL_PointerVector_CopyConstruct_00aa4c50), "lanec_menu", "STL_PointerVector_CopyConstruct", GAME_MEMBER(STL_PointerVector_CopyConstruct)},
     {EXE_ROW(fn::other::STL_sort_loop_00aa4e00), "lanec_menu", "STL_sort_loop_AA4E00", GAME_REGISTERS(STL_sort_loop_AA4E00)},
-    {EXE_ROW(fn::menu::GuiManager_ShowOnlyWidgets), "lanec_menu", "GuiManager_ShowOnlyWidgets", GAME_MEMBER(GuiManager_ShowOnlyWidgets)},
     {EXE_ROW(fn::hud::STL_WidgetList_CopyConstruct_00aa57c0), "lanec_menu", "STL_WidgetList_CopyConstruct", GAME_MEMBER(STL_WidgetList_CopyConstruct)},
-    {EXE_ROW(fn::hud::BSP_GuiWidget_NameLess_00aa7810), "lanec_menu", "GuiWidget_NameLess", GAME_STDCALL(GuiWidget_NameLess)},
     {EXE_ROW(fn::hud::STL_Med3_WidgetByName_00aa7bf0), "lanec_menu", "STL_Med3_WidgetByName", GAME_REGISTERS(STL_Med3_WidgetByName)},
     {EXE_ROW(fn::other::STL_insertion_sort_00aa7f70), "lanec_menu", "STL_insertion_sort", GAME_REGISTERS(STL_insertion_sort)},
     {EXE_ROW(fn::hud::STL_Median_WidgetByName_00aa8080), "lanec_menu", "STL_Median_WidgetByName", GAME_REGISTERS(STL_Median_WidgetByName)},
@@ -1079,7 +962,6 @@ extern "C" const x32::Fn k3a_00AA4550 = GAME_REGISTERS(STL_SortHeap_WidgetByName
 extern "C" const x32::Fn k3a_00AA4C50 = GAME_MEMBER(STL_PointerVector_CopyConstruct); extern "C" void k3_00AA4C50(x32::Cpu& c) { k3a_00AA4C50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AA4E00 = GAME_REGISTERS(STL_sort_loop_AA4E00); extern "C" void k3_00AA4E00(x32::Cpu& c) { k3a_00AA4E00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AA57C0 = GAME_MEMBER(STL_WidgetList_CopyConstruct); extern "C" void k3_00AA57C0(x32::Cpu& c) { k3a_00AA57C0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00AA7810 = GAME_STDCALL(GuiWidget_NameLess); extern "C" void k3_00AA7810(x32::Cpu& c) { k3a_00AA7810(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AA7BF0 = GAME_REGISTERS(STL_Med3_WidgetByName); extern "C" void k3_00AA7BF0(x32::Cpu& c) { k3a_00AA7BF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AA8080 = GAME_REGISTERS(STL_Median_WidgetByName); extern "C" void k3_00AA8080(x32::Cpu& c) { k3a_00AA8080(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AA8120 = GAME_REGISTERS(STL_AdjustHeap_WidgetByName); extern "C" void k3_00AA8120(x32::Cpu& c) { k3a_00AA8120(c); }   // K3 direct target

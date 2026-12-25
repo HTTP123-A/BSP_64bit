@@ -1,0 +1,54 @@
+state 13 300
+unit 120
+w 45
+mark MARX SEL6
+key 6
+w 30
+mark MARX PRESS1
+click left
+w 1
+mark MARX PRESS2
+click left
+w 1
+click left
+w 25
+mark MARX PRESS3
+click left
+w 15
+mark MARX BACK1
+key 1
+w 45
+mark MARX SEL6B
+key 6
+w 6
+click left
+w 1
+click left
+w 20
+mark MARX SEA
+key 5
+w 3
+key t
+w 2
+click left
+w 4
+click left
+w 6
+key 6
+w 3
+key t
+w 2
+click left
+w 6
+mark MARX SEAEND
+w 12
+mark MARX FAR1
+click left
+w 12
+mark MARX FAR2
+click left
+w 2
+click left
+w 10
+mark MARX FAREND
+w 30

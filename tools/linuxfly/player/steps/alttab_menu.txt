@@ -1,0 +1,8 @@
+# alt+tab in the main menu
+focus lost
+w 5
+focus gained
+w 3
+row main 1
+row main 0
+mark the menu answers after alt+tab

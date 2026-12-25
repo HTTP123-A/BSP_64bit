@@ -10,16 +10,15 @@
 //   gun_most           posts per class at most (and the posts of the class may not pass 128 in all)
 //   peace_men          men per mount in peace (watch on deck); at battle stations the whole crew
 //   turret_loaders     loaders beside each open / light gun mount (Function light, medium artillery, flak, dual purpose); heavy turrets: 0
-//   aa_radius, bofors_radius, turret_radius   m from the mount where the men stand
 // Who: Function AAMACHINEGUN (category 1) by its barrels: 1 barrel (Oerlikon, 25 mm single, MG) 2 men, 2-3 barrels 3 (25 mm triple),
 // 4 and more (Bofors quad) 4, the fourth an officer with binoculars (the mount captain / pointer). History: a 20 mm Oerlikon had a gunner,
 // a loader and often a trunnion man; a quad Bofors 9-11 (the game shows the ones on the open tub only). The game's sailor meshes
 // (matroz_anims) have no kneeling or loading pose: the men stand (stand_idle_matroz / _2), the pointer uses his binoculars.
-// Where: around the mount on its inboard side (the deck, not over the side), facing the mount; loaders to the side of a turret.
+// Where: ships/crew_places.h: places on the open deck round the mount, from the ship's own model; behind the gun, going round with it. A mount
+// without a free place has nobody.
 // A mount that is destroyed (gun +3B8h, a wreck +358h, dead or gone) has no crew: its posts get the skip bit, their figures end.
 #pragma once
 #include <algorithm>
-#include <cmath>
 #include <cstdint>
 
 namespace ultra { int IniInt(const char*, const char*, int); float IniFloat(const char*, const char*, float); }
@@ -33,7 +32,6 @@ struct Settings {
     int most = 48;
     int peaceMen = 1;
     int turretLoaders = 1;
-    float aaRadius = 1.4f, boforsRadius = 2.3f, turretRadius = 4.2f;
     float loadS = 2.0f;                                  // a ship set up later than this (game s) with the game running = not at load
 };
 inline Settings readSettings() {
@@ -42,9 +40,6 @@ inline Settings readSettings() {
     s.most = std::clamp(ultra::IniInt("crew", "gun_most", s.most), 0, kMostPostsInClass);
     s.peaceMen = std::clamp(ultra::IniInt("crew", "peace_men", s.peaceMen), 0, 4);
     s.turretLoaders = std::clamp(ultra::IniInt("crew", "turret_loaders", s.turretLoaders), 0, 3);
-    s.aaRadius = std::clamp(ultra::IniFloat("crew", "aa_radius", s.aaRadius), 0.6f, 4.0f);
-    s.boforsRadius = std::clamp(ultra::IniFloat("crew", "bofors_radius", s.boforsRadius), 0.8f, 5.0f);
-    s.turretRadius = std::clamp(ultra::IniFloat("crew", "turret_radius", s.turretRadius), 1.5f, 10.0f);
     return s;
 }
 inline const Settings& settings() { static const Settings s = readSettings(); return s; }
@@ -52,7 +47,6 @@ inline const Settings& settings() { static const Settings s = readSettings(); re
 struct Tuning {                                          // one switch per rule, for the offline plants
     bool capMen = true;                                  // AA crews 1..4
     bool trim = true;                                    // gun_most per class
-    bool inboard = true;                                 // the men stand on the deck side of the mount
     bool deadHides = true;                               // no crew at a destroyed mount
     bool loadOnly = true;                                // posts only at mission load
     bool peaceFew = true;                                // peace: peace_men per mount
@@ -101,33 +95,7 @@ inline int trim(int* men, int n, int most) {
     return sum;
 }
 
-// ---- 3. where a man stands. Coordinates in the plane of the deck: lat across the ship, len along it (model units = m)
-struct Spot { float lat, len, faceLat, faceLen; };
-inline float signOf(float v) { return v < 0.0f ? -1.0f : 1.0f; }
-inline Spot spotOf(int category, int barrels, int k, int men, float mountLat, float mountLen, float centerLat, float centerLen, int mountIndex,
-                   const Settings& s) {
-    (void)men;
-    float dLat, dLen, r;
-    if (category == 1) {
-        r = barrels >= 4 ? s.boforsRadius : s.aaRadius + (barrels >= 2 ? 0.3f : 0.0f);
-        if (std::fabs(mountLat - centerLat) > 0.75f) { dLat = signOf(centerLat - mountLat); dLen = 0.0f; }   // a side mount: inboard
-        else { dLat = 0.0f; dLen = mountLen == centerLen ? -1.0f : signOf(centerLen - mountLen); }           // on the centre line
-        if (!tuning().inboard) dLat = -dLat, dLen = -dLen;
-        static const float kAngle[4] = {0.0f, 0.96f, -0.96f, 1.92f};                                          // 0, +55, -55, +110 degrees
-        const float a = kAngle[k & 3] * (mountIndex & 1 ? -1.0f : 1.0f), c = std::cos(a), sn = std::sin(a);
-        const float rl = dLat * c - dLen * sn, rn = dLat * sn + dLen * c;
-        dLat = rl; dLen = rn;
-    } else {                                             // a loader beside the turret, one side then the other, a step towards the middle
-        r = s.turretRadius;
-        const float side = ((k + mountIndex) & 1) ? -1.0f : 1.0f;
-        const float back = mountLen == centerLen ? -1.0f : signOf(centerLen - mountLen);
-        dLat = side; dLen = 0.35f * back * static_cast<float>(1 + k / 2);
-        const float l = std::sqrt(dLat * dLat + dLen * dLen);
-        dLat /= l; dLen /= l;
-    }
-    return Spot{mountLat + r * dLat, mountLen + r * dLen, -dLat, -dLen};
-}
-
+// ---- 3. where a man stands: crew_places.h (the free places round the mount, from the model of the ship)
 // ---- 4. shown now: the mount is there (not destroyed), peace = the first peace_men, battle stations = all
 inline bool postShown(const Settings& s, bool mountAlive, bool alert, int k) {
     if (!s.on) return false;

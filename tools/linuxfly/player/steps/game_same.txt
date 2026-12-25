@@ -1,0 +1,19 @@
+# Options > Game once more: ACCEPT with nothing changed, then a change thrown away (YES: discard)
+row options 0
+key Return
+screen options 1
+mark ACCEPT without a change
+key Return
+screen options 0 30
+w 1
+row options 0
+key Return
+screen options 1
+row page 3
+key Right
+w 0.6
+mark a change thrown away
+key Escape
+prompt yes
+screen options 0 30
+w 1

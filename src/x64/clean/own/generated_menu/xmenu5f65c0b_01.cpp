@@ -86,7 +86,7 @@ at5F664D:
     ecx = memory<u32>(game::exe::var::users);
     setLow(ebx, 4);
     memory<u8>(esp + 0x4D10) = u8(u8(ebx));
-    enter(c, esp, game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, game::exe::fn::optionsScreen::commitSettings + 0x142);  // XenonSystemManager_HasSelectedUser
+    enter(c, esp, game::exe::fn::users::hasSelectedUser, game::exe::fn::optionsScreen::commitSettings + 0x142);  // XenonSystemManager_HasSelectedUser
     if (u8(eax) == 0) goto at5F679D;
     ecx = memory<u32>(game::exe::var::users);
     memory<u8>(esp + 0x68) = u8(0);
@@ -315,7 +315,7 @@ at5F67E4:
     ecx = esp;
     memory<u32>(esp + 0x1C) = esp;
     push(c, eax);
-    enter(c, esp, game::exe::fn::other::BSP_NativeString_FromUnsigned_005f1750, game::exe::fn::optionsScreen::commitSettings + 0x4EB);  // NativeString_FromUnsigned_005f1750
+    enter(c, esp, game::exe::fn::text::constructUnsigned, game::exe::fn::optionsScreen::commitSettings + 0x4EB);  // NativeString_FromUnsigned_005f1750
     esp -= 8;
     ecx = esp;
     memory<u32>(esp + 0x20) = esp;
@@ -338,7 +338,7 @@ at5F67E4:
     ecx = esp;
     memory<u32>(esp + 0x1C) = esp;
     push(c, eax);
-    enter(c, esp, game::exe::fn::other::BSP_NativeString_FromUnsigned_005f1750, game::exe::fn::optionsScreen::commitSettings + 0x553);  // NativeString_FromUnsigned_005f1750
+    enter(c, esp, game::exe::fn::text::constructUnsigned, game::exe::fn::optionsScreen::commitSettings + 0x553);  // NativeString_FromUnsigned_005f1750
     esp -= 8;
     ecx = esp;
     memory<u32>(esp + 0x20) = esp;
@@ -406,7 +406,7 @@ at5F67E4:
     push(c, eax);
     ecx = esp + 0x24;
     memory<u8>(esp + 0x4D14) = u8(0x1Cu);
-    enter(c, esp, game::exe::fn::other::BSP_NativeString_ConstructSignedDecimal, game::exe::fn::optionsScreen::commitSettings + 0x68B);  // NativeString_ConstructSignedDecimal
+    enter(c, esp, game::exe::fn::text::constructSigned, game::exe::fn::optionsScreen::commitSettings + 0x68B);  // NativeString_ConstructSignedDecimal
     ecx = esp + 0x14;
     push(c, ecx);
     edx = esp + 0x54;

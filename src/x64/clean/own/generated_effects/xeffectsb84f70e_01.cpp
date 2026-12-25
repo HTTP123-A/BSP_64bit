@@ -16,61 +16,9 @@ SystemFogOwner* SystemFogOwner_ScalarDeletingDestructor(SystemFogOwner* self, u3
     return self;
 }
 
-// B84FA0
-void SystemFogOwner_SetDirectionalColor28(SystemFogOwner* self, Object_3* rgba, s32 index) {
-    auto* object = &self->items_28[index];
-    object->field_0 = rgba->field_0;
-    object->field_4 = rgba->field_4;
-    object->field_8 = rgba->field_8;
-    object->field_C = rgba->field_C;
-}
-
 // B84FD0
 void* FogOwner_GetDirectionalColor(FogOwner* self, s32 index) {
     return as<void>(advance(self, index * 16 + 40));
-}
-
-// B85200
-void Model_GetDiffuseColorByEffect_Provisional(Model* self, Object_6* object, Object_7* object2) {
-    s32* p = pointer<s32>(self->client + 12);
-    const s32 currentType = exe::GeneratedModel_GetCurrentType();
-    if (call<bool>(u32(*p), self, {currentType}) && exe::GeneratedModel_HasGeometry(self) != 0u) {
-        u32 value = 0u;
-        Object_8* diffuseColor{};
-        Object_9* element{};
-        s32 value_4{};
-        Material* material_20{};
-        s32 value_42{};
-        Object_11* name{};
-        u32 i{};
-        s32 strstr{};
-        do {
-            auto* geometry = exe::GeneratedModel_GetGeometry(self, value);
-            for (i = 0u; i < exe::MeshObject_GetCount58(geometry); ++i) {
-                element = exe::MeshObject_GetElement(geometry, i);
-                material_20 = element->material_20.get();
-                name = exe::Effect_GetName(material_20->shader);
-                value_4 = object->field_4;
-                value_42 = name->field_4;
-                if (value_42 != 0 && value_4 != 0) {
-                    strstr = exe::strstr(value_42, value_4);
-                    if (strstr != 0 && strstr - name->field_4 != -1) {
-                        diffuseColor = exe::Material_GetDiffuseColor(material_20, 0);
-                        diffuseColor->field_0 = object2->field_0;
-                        diffuseColor->field_4 = object2->field_4;
-                        diffuseColor->field_8 = object2->field_8;
-                        diffuseColor->field_C = object2->field_C;
-                    }
-                }
-            }
-            ++value;
-        } while (value < exe::GeneratedModel_HasGeometry(self));
-    }
-    auto* model_34 = self->model_34.get();
-    while (model_34) {
-        exe::Model_GetDiffuseColorByEffect_Provisional(model_34, object, object2);
-        model_34 = model_34->model_3C.get();
-    }
 }
 
 // B85310
@@ -497,9 +445,7 @@ atB8C960:
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::effects::SystemFogOwner_ScalarDeletingDestructor), "auto_effects", "SystemFogOwner_ScalarDeletingDestructor", GAME_MEMBER(SystemFogOwner_ScalarDeletingDestructor)},
-    {EXE_ROW(fn::ocean::fogDirection), "auto_effects", "SystemFogOwner_SetDirectionalColor28", GAME_MEMBER(SystemFogOwner_SetDirectionalColor28)},
     {EXE_ROW(fn::render::BSP_FogOwner_GetDirectionalColor), "auto_effects", "FogOwner_GetDirectionalColor", GAME_MEMBER(FogOwner_GetDirectionalColor)},
-    {EXE_ROW(fn::models::BSP_Model_GetDiffuseColorByEffect_Provisional), "auto_effects", "Model_GetDiffuseColorByEffect_Provisional", GAME_REGISTERS(Model_GetDiffuseColorByEffect_Provisional)},
     {EXE_ROW(fn::render::BSP_Model_SetTextureSlotByEffect_Provisional), "auto_effects", "Model_SetTextureSlotByEffect_Provisional", GAME_REGISTERS(Model_SetTextureSlotByEffect_Provisional)},
     {EXE_ROW(fn::other::BSP_RefChain_UnlinkAndRelease), "auto_effects", "RefChain_UnlinkAndRelease", GAME_MEMBER(RefChain_UnlinkAndRelease)},
     {EXE_ROW(fn::other::BSP_Flare_CentreWeight), "auto_effects", "Flare_CentreWeight", GAME_MEMBER(Flare_CentreWeight)},
@@ -509,10 +455,8 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::other::BSP_Flare_WriteQuadProjected), "auto_effects", "Flare_WriteQuadProjected", enter_B8C8A0},
 };
 extern "C" const x32::Fn k3a_00B84FD0 = GAME_MEMBER(FogOwner_GetDirectionalColor); extern "C" void k3_00B84FD0(x32::Cpu& c) { k3a_00B84FD0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00B85200 = GAME_REGISTERS(Model_GetDiffuseColorByEffect_Provisional); extern "C" void k3_00B85200(x32::Cpu& c) { k3a_00B85200(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B85310 = GAME_REGISTERS(Model_SetTextureSlotByEffect_Provisional); extern "C" void k3_00B85310(x32::Cpu& c) { k3a_00B85310(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B85B30 = GAME_MEMBER(RefChain_UnlinkAndRelease); extern "C" void k3_00B85B30(x32::Cpu& c) { k3a_00B85B30(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00B84FA0 = GAME_MEMBER(SystemFogOwner_SetDirectionalColor28); extern "C" void k3_00B84FA0(x32::Cpu& c) { k3a_00B84FA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B8C520 = GAME_MEMBER(Color32_Scale); extern "C" void k3_00B8C520(x32::Cpu& c) { k3a_00B8C520(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

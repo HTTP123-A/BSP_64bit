@@ -221,7 +221,7 @@ atC17DB8:
 
 x32::Rep rows[] = {
     {s32(game::exe::fn::shared::fn_BFD09C), "lanec_shared", "sub_BFD09C", enter_BFD09C},
-    {EXE_ROW(fn::shared::function_C0680F), "lanec_shared", "function_C0680F", GAME_STDCALL(function_C0680F)},
+    {EXE_ROW(fn::crt::startFloatFormats), "lanec_shared", "function_C0680F", GAME_STDCALL(function_C0680F)},
     {s32(game::exe::fn::shared::fn_C16D02), "lanec_shared", "sub_C16D02", enter_C16D02},
     {s32(game::exe::fn::shared::fn_C17C96), "lanec_shared", "sub_C17C96", enter_C17C96},
     {s32(game::exe::fn::shared::fn_C17CF3), "lanec_shared", "sub_C17CF3", enter_C17CF3},

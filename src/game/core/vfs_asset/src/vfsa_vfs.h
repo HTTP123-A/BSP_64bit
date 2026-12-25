@@ -170,7 +170,7 @@ u32 vfs_exists_bdd440(E& e, u32 s, u32 name) {
     e.w8(V + 4, 0);
     call_v(e, kVisitMounts, s, {C, V});
     const u32 bl = e.r8(V + 4);
-    e.w32(V, ::game::exe::var::rdata::rdata_D68380);
+    e.w32(V, ::game::exe::vtable::EndedQuestion);
     str_free(e, C);
     return bl;
 }
@@ -230,7 +230,7 @@ u32 vfs_open_bdf310(E& e, u32 s, u32 name, u32 mode) {
         const u32 sz = call_i(e, vfn(e, res, 0x2C), res, {0});
         e.w32(s + 0x2C, e.r32(s + 0x2C) + sz);
     }
-    e.w32(V, ::game::exe::var::rdata::rdata_D68380);
+    e.w32(V, ::game::exe::vtable::EndedQuestion);
     str_free(e, C);
     return res;
 }

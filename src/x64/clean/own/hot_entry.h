@@ -45,7 +45,7 @@ AT(Material, shader, 0x7C); AT(Material, parameterCount, 0x100);
 struct StreamRecord { float scale[4], shift[4]; };
 struct VertexStream { u32 table; u8 unknown04[0x4C]; Ref<StreamRecord> records; };
 AT(VertexStream, records, 0x50);
-struct InstanceKind { u8 unknown00[8]; s32 number; };
+struct InstanceKind { u8 unknown00[8]; s32 number; u32 generator; };                // generator: ? the game's object that makes the model of a group
 struct Surface {
     u8 unknown00[0x18];
     u32 triangles;

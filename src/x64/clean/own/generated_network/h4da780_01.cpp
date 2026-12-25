@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: weak
 #include "h4da780_calls.h"
+#include "own/mission/mission_end.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h4da780 {
@@ -175,6 +176,7 @@ void Game_TeardownSessionState(Game* self) {
             g_E198C4.address = 0;
         }
         exe::Game_DestroyWorld(self);
+        ::mission_end::forgetUnits();                                     // ours: the tables by unit address go with the units
         exe::ParentList_ClearRawHeaderStorage(&self->field_1964);
         exe::ParentList_ClearRawHeaderStorage(&self->field_1970);
         exe::ParentList_ClearRawHeaderStorage(&self->field_197C);

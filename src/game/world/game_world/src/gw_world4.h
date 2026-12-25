@@ -511,7 +511,7 @@ void game_construct_globals_4dc6a0(E& e, u32 s) {
     call_v(e, ::game::exe::fn::ships::ReconTables_Install, 0, {});
     call_v(e, ::game::exe::fn::other::BSP_MarkerClasses_LoadGlobals, 0, {});
     const u32 lm = e.r32(e.r32(s + 0x1A08) + 4);
-    if (lm) call_v(e, ::game::exe::fn::script::BSP_LuaMachine_RunString, lm, {::game::exe::var::text::collectgarbage_collect, 0u, 0u, 2u});
+    if (lm) call_v(e, ::game::exe::fn::script::runString, lm, {::game::exe::var::text::collectgarbage_collect, 0u, 0u, 2u});
     const u32 one[1] = {1u};
     for (u32 i = 0;; ++i) {
         const u32 g = call_i(e, ::game::exe::fn::score::settings, 0, {});
@@ -817,7 +817,7 @@ u32 netcreate_construct_766fc0(E& e, u32 m, u32 a1, u32 cls, u32 ent, u32 named)
     e.w32(m + 0xC0, 0);
     if (nm) {
         const u32 n = call_i(e, vfn(e, ent, 0x10), ent, {});
-        e.w32(m + 0xC0, call_i(e, ::game::exe::fn::other::BSP_NativeString_Duplicate, n, {}));
+        e.w32(m + 0xC0, call_i(e, ::game::exe::fn::text::duplicateOnHeap, n, {}));
     }
     e.w8(m + 0xC4, e.r8(ent + 0x58));
     e.w8(m + 0xC5, 0);
@@ -1655,7 +1655,7 @@ void game_load_scene_contents_4d4df0(E& e, u32 s) {
     }
     {
         const u32 lm = e.r32(e.r32(s + 0x1A08) + 4);
-        if (lm) call_v(e, ::game::exe::fn::script::BSP_LuaMachine_RunString, lm, {::game::exe::var::text::collectgarbage_collect, 0u, 0u, 2u});
+        if (lm) call_v(e, ::game::exe::fn::script::runString, lm, {::game::exe::var::text::collectgarbage_collect, 0u, 0u, 2u});
     }
     const u32 T = e.local(8), SN = e.local(8), R = e.local(8), FB = e.local(0x20), H = e.local(4);
     const u32 X = e.local(8), U = e.local(8), V = e.local(8), W = e.local(8), Y = e.local(8), Z = e.local(8);
@@ -1796,6 +1796,17 @@ void game_load_scene_contents_4d4df0(E& e, u32 s) {
 // prefix (9) -> command-line text; "<x>CE7888" suffix (quotes stripped) -> scene path (as 0x4E2200) + record build
 // + state requests 0Eh/0Ah; game-mode and engine-level flags; the rest are no-ops. At the end the source string
 // +7164/+7168 is emptied (CE3A0C) and the vector freed (0x4CE520 with the exe's stale [esp+40h] slot).
+// "replace a b" of the command line. memreview: ClassList has 800h places (own/shared/limits.h kUnitClasses), the words may be any number
+template <class E>
+void replace_class(E& e, u32 a, u32 b) {
+    if (a >= 0x800 || b >= 0x800) {
+        x32::glog("command line: replace %d %d: there is no such class", (i32)a, (i32)b);
+        return;
+    }
+    const u32 R = call_i(e, ::game::exe::fn::mission::unitClasses, 0, {});
+    e.w32(R + a * 4 + 0x10, b);
+    e.w32(R + b * 4 + 0x2010, a);
+}
 template <class E>
 void game_apply_cmdline_4e27e0(E& e, u32 g) {
     // [esp+40h] (request value / tolower result / the vector's by-value allocator at the end) sits right before
@@ -1875,9 +1886,7 @@ void game_apply_cmdline_4e27e0(E& e, u32 g) {
                 if (x >= e.r32(c2 + 8)) invalid_param(e);
                 call_v(e, ::game::exe::fn::other::BSP_LegacySboString_AssignSubstring, L1, {x, 0u, 0xFFFFFFFFu});
                 const u32 b = call_i(e, ::game::exe::fn::other::fn_BF8417, 0, {sbo_cstr(e, L1)});
-                const u32 R = call_i(e, ::game::exe::fn::mission::unitClasses, 0, {});
-                e.w32(R + a * 4 + 0x10, b);
-                e.w32(R + b * 4 + 0x2010, a);
+                replace_class(e, a, b);
                 return;
             }
             {

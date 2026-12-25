@@ -27,11 +27,6 @@ s32 STL_Vector12_MoveForward(Object_36* object, Object_36* object2, s32 arg3) {
     return value2;
 }
 
-// 456D10
-void NativeStringAt4_DestroyStorage(s32 value) {
-    as<String>(pointer<void>(value + 4))->destroy();
-}
-
 // 468DB0
 Object_4* STL_inst(Object_3* self, Object_4* object, s32* to) {
     auto* child_4 = self->field_4.get();
@@ -441,7 +436,6 @@ void TextureVector12_Reserve(TextureVector12* self, s32 requested) {
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::other::STL_Vector12_MoveForward_00419330), "lanec_scene", "STL_Vector12_MoveForward", GAME_CDECL(STL_Vector12_MoveForward)},
-    {EXE_ROW(fn::scene::NativeStringAt4_DestroyStorage), "lanec_scene", "NativeStringAt4_DestroyStorage", GAME_MEMBER(NativeStringAt4_DestroyStorage)},
     {EXE_ROW(fn::other::STL_inst_00468db0), "lanec_scene", "STL_inst", GAME_MEMBER(STL_inst)},
     {EXE_ROW(fn::scene::STL_PairNativeStringPtr_CopyConstruct), "lanec_scene", "STL_PairNativeStringPtr_CopyConstruct", GAME_MEMBER(STL_PairNativeStringPtr_CopyConstruct)},
     {EXE_ROW(fn::scene::STL_PairNativeStringPtr_Construct), "lanec_scene", "STL_PairNativeStringPtr_Construct", GAME_REGISTERS(STL_PairNativeStringPtr_Construct)},

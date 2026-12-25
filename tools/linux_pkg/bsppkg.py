@@ -4,11 +4,18 @@ One file, no libraries, runs on the machine that packs (Windows or Linux) and on
   python3 bsppkg.py verify  <folder>   layout + manifest hashes + every ELF file (glibc, libstdc++, needed libraries)
   python3 bsppkg.py selftest <folder>  verify + what this machine must have (SDL2, Vulkan loader and driver, Pulse/ALSA, glibc)
   python3 bsppkg.py elf <file>         what the reader sees in one ELF file
+  python3 bsppkg.py files <folder> [--id HEX] [--list FILE]   every file = its manifest, read from the disk, nothing else: a second or so. After EVERY copy to
+                                       another machine (pctest has bad RAM: 6 of 38,289 files of its game data were written with flipped bits). --id: the start of the
+                                       manifest's sha256 as the build host gave it (a damaged manifest proves nothing). --list: a manifest kept outside
+                                       (game data, a shader cache). A file that differs is read twice more: DAMAGED = the same wrong bytes each time,
+                                       READS DIFFER = this machine's memory lies, ask another one. Last line FILES PASS n files id X | FILES FAIL (n)
+  python3 bsppkg.py list <folder>      such a manifest of any folder, on stdout (on the machine that holds the source, never on pctest)
+  python3 bsppkg.py plant <folder>     one flipped bit in the program (biggest file), one in a data file, one in the manifest: each must be caught (works on copies)
 Exit 0 = pass, 1 = a problem was found, 2 = bad usage. Lines: OK / WARN / FAIL, then one verdict line.
 
 The ELF reader reads the dynamic section from the program headers only (no objdump, no readelf), so the same check runs
 where there are no binutils. It lists the library versions the file asks for (the same data as `objdump -T`'s GLIBC_x.y)."""
-import hashlib, glob, os, re, struct, subprocess, sys
+import concurrent.futures, hashlib, glob, os, re, shutil, struct, subprocess, sys, tempfile
 
 GLIBC_MAX = (2, 35)        # Ubuntu 22.04: a package that needs more does not start there
 GLIBCXX_MAX = (3, 4, 30)   # libstdc++ of Ubuntu 22.04 (gcc 12)
@@ -25,8 +32,15 @@ NOTICES_CHECK = 'check/notices_check.py'       # tools/build/notices_check.py: c
 # lib/libbink64.so is FFmpeg code (LGPL 2.1): the package carries the licence text, bink64's README and its whole source (L20.1)
 BINK_LGPL = 'licenses/bink64/COPYING.LGPLv2.1'
 BINK_FILES = [BINK_LGPL, 'licenses/bink64/README.txt', 'licenses/bink64/bink64_source.tar.gz']
+# NVIDIA DLSS (only a bsp_native linked with the DLSS SDK, m2_build.sh LB_DLSS): its runtime lib/libnvidia-ngx-dlss.so.<version> (NGX
+# looks for that versioned name in its feature path, bsp.sh BSP_DLSS_PATH=lib/), as nvngx_dlss.dll beside the exe on Windows. OPTIONAL at start:
+# listed in the manifest and missing = one WARN line, the renderer falls back to FSR 2 / TAA (the game still starts); every other file still FAILs.
+DLSS_RT = re.compile(r'lib/libnvidia-ngx-dlss\.so\.\d+(\.\d+)*$')
+DLSS_WARN = 'DLSS runtime missing (%s): DLSS falls back to FSR 2 / TAA'
+# strings only NVIDIA's libnvsdk_ngx.a leaves in a program (not the renderer's own code, which names the runtime file in every build)
+NGX_MARKERS = (b'Loaded NGXCore from global search paths', b'__NGX_LOG_PATH_OVERRIDE')
 STAMP = 'BUILD.txt'   # optional: the tree commit and the core / rows the program was linked from (release.py build --linux checks it)
-REQUIRED = ['bsp.sh', NATIVE, 'lib/libbink64.so', CHECK, 'shader_cache/index.tsv', NOTICES, NOTICES_CHECK] + BINK_FILES
+REQUIRED = ['bsp.sh', NATIVE, 'lib/libbink64.so', CHECK, 'shader_cache/index.tsv', 'shader_cache/need.tsv', NOTICES, NOTICES_CHECK] + BINK_FILES
 REQUIRED_GLOBS = ['lib/libdxvk_d3d11.so*', 'lib/libdxvk_dxgi.so*', 'shader_cache/*.dxbc']
 # the real package (linux_m1 M7) has game/: the boot's own files. Nothing else may be in it - above all no game data (models, terrain, ...:
 # private models never leave the owner's game folder; bsp.sh reads that folder from BSP_GAME_DIR)
@@ -162,6 +176,25 @@ def sha256(path):
     return h.hexdigest()
 
 
+def read_disk(path):
+    """sha256 of the file read from the disk (the file cache dropped first, where the system can)"""
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        if hasattr(os, 'posix_fadvise'):
+            os.posix_fadvise(f.fileno(), 0, 0, os.POSIX_FADV_DONTNEED)
+        for b in iter(lambda: f.read(1 << 20), b''):
+            h.update(b)
+    return h.hexdigest()
+
+
+def why_differs(path, first, want):
+    """a file whose hash is not the manifest's, read twice more: is the file wrong, or this machine's memory?"""
+    r = [first, read_disk(path), read_disk(path)]
+    if len(set(r)) == 1:
+        return 'DAMAGED: content differs from the manifest (sha256), the same in 3 reads'
+    return 'READS DIFFER (%s; the manifest says %s): this machine\'s memory or disk is bad, ask another machine' % (' '.join(x[:8] for x in r), want[:8])
+
+
 def package_files(root):
     out = []
     for dp, _dn, fn in os.walk(root):
@@ -180,6 +213,79 @@ def write_manifest(root):
             f.write('%s\t%d\t%s\n' % (rel, os.path.getsize(p), sha256(p)))
 
 
+def read_manifest(path):
+    """({file: (bytes, sha256)}, problems)"""
+    listed, p = {}, []
+    with open(path, encoding='utf-8', errors='replace') as f:
+        for ln in f:
+            if ln.startswith('#') or not ln.strip():
+                continue
+            c = ln.rstrip('\n').split('\t')
+            if len(c) != 3:
+                p.append('%s: bad line %r' % (MANIFEST, ln[:60]))
+                continue
+            listed[c[0]] = (c[1], c[2])
+    return listed, p
+
+
+def file_problems(root, listed, read=sha256, may_miss=None):
+    """every file of the folder against the manifest: missing (but a name that may_miss matches), other size, other content, not listed"""
+    p, there = [], [r for r in sorted(listed) if os.path.isfile(os.path.join(root, r))]
+    with concurrent.futures.ThreadPoolExecutor(8) as ex:   # thousands of small files: most of the time is waiting for the disk
+        have = dict(zip(there, ex.map(lambda r: read(os.path.join(root, r)), there)))
+    for rel, (size, h) in sorted(listed.items()):
+        fp = os.path.join(root, rel)
+        if not os.path.isfile(fp):
+            if not (may_miss and may_miss.match(rel)):
+                p.append('%s: listed in the manifest but missing' % rel)
+        elif str(os.path.getsize(fp)) != size:
+            p.append('%s: size %d, manifest says %s' % (rel, os.path.getsize(fp), size))
+        elif have[rel] != h:
+            p.append('%s: %s' % (rel, why_differs(fp, have[rel], h)))
+    for rel in package_files(root):
+        if rel not in listed:
+            p.append('%s: in the folder but not in the manifest' % rel)
+    return p
+
+
+def check_files(root, want_id=None, mf=None):
+    """(problems, number of files, sha256 of the manifest): `files`"""
+    mf = mf or os.path.join(root, MANIFEST)
+    if not os.path.isfile(mf):
+        return ['%s: missing' % mf], 0, ''
+    mid = read_disk(mf); listed, p = read_manifest(mf)
+    if want_id is not None and not (len(want_id) >= 12 and mid.startswith(want_id.lower())):
+        p.append('%s: id %s, the build host gave %s' % (MANIFEST, mid[:12], want_id[:12] or 'none'))
+    if not listed:
+        p.append('%s: names no file' % MANIFEST)
+    return p + file_problems(root, listed, read_disk), len(listed), mid
+
+
+def plant_files(root):
+    """one flipped bit in the program, in a data file, in the manifest: [(what, caught)]. The folder itself is not written: a shadow of links in a temp folder"""
+    listed = read_manifest(os.path.join(root, MANIFEST))[0]; mid = sha256(os.path.join(root, MANIFEST)); out = []
+    size = lambda r: int(listed[r][0])
+    prog = NATIVE if NATIVE in listed else max(listed, key=size)
+    data = max((r for r in listed if r != prog and not r.startswith(('bin/', 'lib/', 'check/')) and size(r)), key=lambda r: (r.endswith('.dxbc'), size(r)))
+    for rel in (prog, data, MANIFEST):
+        t = tempfile.mkdtemp(prefix='bsp_plant_')
+        try:
+            for r in list(listed) + [MANIFEST]:
+                d = os.path.join(t, r); os.makedirs(os.path.dirname(d), exist_ok=True); s = os.path.abspath(os.path.join(root, r))
+                if r == rel or os.name != 'posix':
+                    shutil.copyfile(s, d)
+                else:
+                    os.symlink(s, d)
+            clean = check_files(t, mid)[0]
+            with open(os.path.join(t, rel), 'r+b') as f:
+                n = os.path.getsize(os.path.join(t, rel)) // 2; f.seek(n); b = f.read(1); f.seek(n); f.write(bytes([b[0] ^ 0x02]))
+            got = check_files(t, mid)[0]
+            out.append((rel, not clean and any(x.startswith(rel + ':') for x in got) and (rel == MANIFEST or len(got) == 1)))
+        finally:
+            shutil.rmtree(t, ignore_errors=True)
+    return out
+
+
 def layout_problems(root):
     p = []
     for rel in REQUIRED:
@@ -191,27 +297,8 @@ def layout_problems(root):
     mf = os.path.join(root, MANIFEST)
     if not os.path.isfile(mf):
         return p + ['%s: missing' % MANIFEST]
-    listed = {}
-    with open(mf, encoding='utf-8') as f:
-        for ln in f:
-            if ln.startswith('#') or not ln.strip():
-                continue
-            c = ln.rstrip('\n').split('\t')
-            if len(c) != 3:
-                p.append('%s: bad line %r' % (MANIFEST, ln[:60]))
-                continue
-            listed[c[0]] = (c[1], c[2])
-    for rel, (size, h) in sorted(listed.items()):
-        fp = os.path.join(root, rel)
-        if not os.path.isfile(fp):
-            p.append('%s: listed in the manifest but missing' % rel)
-        elif str(os.path.getsize(fp)) != size:
-            p.append('%s: size %d, manifest says %s' % (rel, os.path.getsize(fp), size))
-        elif sha256(fp) != h:
-            p.append('%s: content differs from the manifest (sha256)' % rel)
-    for rel in package_files(root):
-        if rel not in listed:
-            p.append('%s: in the folder but not in the manifest' % rel)
+    listed, q = read_manifest(mf)
+    p += q + file_problems(root, listed, may_miss=DLSS_RT)   # the DLSS runtime may be missing here (optional_missing: a WARN, the renderer falls back); a copy (check_files) must have it
     files = package_files(root)
     for rel in files:
         if not TOP_ALLOWED.match(rel) or (rel.startswith('game/') and not GAME_ALLOWED.match(rel)):
@@ -219,18 +306,104 @@ def layout_problems(root):
     if any(r.startswith('game/') for r in files):
         p += ['%s: missing' % r for r in GAME_REQUIRED if r not in files]
     p += bink_problems(root)
-    sc = os.path.join(root, 'shader_cache', 'index.tsv')
-    if os.path.isfile(sc):
-        with open(sc, encoding='utf-8', errors='replace') as f:
-            for ln in f:
-                k = ln.split('\t')[0].strip()
-                if k and not k.startswith('#') and not os.path.isfile(os.path.join(root, 'shader_cache', k + '.dxbc')):
-                    p.append('shader_cache/%s.dxbc: listed in index.tsv but missing' % k)
+    p += dlss_problems(root, listed)
+    if os.path.isfile(os.path.join(root, 'shader_cache', 'index.tsv')):
+        p += ['shader_cache: ' + x for x in cache_problems(os.path.join(root, 'shader_cache'), native=os.path.join(root, NATIVE), exact=True)]
     if os.name == 'posix':
         for rel in ('bsp.sh', NATIVE):
             fp = os.path.join(root, rel)
             if os.path.isfile(fp) and not os.access(fp, os.X_OK):
                 p.append('%s: not executable' % rel)
+    return p
+
+
+# ---- the shader cache (lxcache 23.12). Linux has no HLSL compiler: a shader that is not in the cache is an effect that is not drawn.
+# index.tsv: key, name, entry, target, flags, bytes, blob, src, defs (renderer/src/host_dx11/shader_cache.inl; bytes 0 = Windows' compiler refuses it too)
+# need.tsv:  the same columns + answer: every shader THIS package's program can ask for, written by the program itself (shader_sweep.inl, pack.py),
+#            first line "# native <sha256 of bin/bsp_native>": a list of another program proves nothing about this one.
+_FNV = {}   # sha256 -> FNV: the plain loop takes about a second for 10 MB, and the plants check one cache many times
+
+
+def fnv64(b):
+    d = hashlib.sha256(b).digest()
+    if d not in _FNV:
+        h = 1469598103934665603
+        for c in b:
+            h = ((h ^ c) * 1099511628211) & 0xFFFFFFFFFFFFFFFF
+        _FNV[d] = '%016x' % h
+    return _FNV[d]
+
+
+def cache_rows(path):
+    """({key: [name, entry, target, flags, bytes, blob, src, defs, answer]}, comment lines); a later row of a key wins"""
+    rows, head = {}, []
+    with open(path, encoding='utf-8', errors='replace') as f:
+        for ln in f:
+            ln = ln.rstrip('\r\n')
+            if ln.startswith('#'):
+                head.append(ln)
+            elif ln.strip():
+                c = ln.split('\t')
+                rows[c[0]] = (c[1:] + [''] * 9)[:9]
+    return rows, head
+
+
+def shader_label(r):
+    return '%s (entry %s, %s%s)' % (r[0], r[1], r[2], ', ' + r[7] if r[7] else '')
+
+
+def cache_problems(d, need=None, native=None, exact=False):
+    """problems of a shader cache folder against need.tsv (default: the one in the folder); native: the program the list must come from;
+    exact: nothing else may be in the folder"""
+    idx = cache_rows(os.path.join(d, 'index.tsv'))[0]
+    need = need or os.path.join(d, 'need.tsv')
+    p, looked = [], set()
+
+    def entry(k, r):   # the entry of key k is whole
+        looked.add(k)
+        f = os.path.join(d, k + '.dxbc')
+        if r[4] == '0':
+            return None
+        if not os.path.isfile(f):
+            return 'MISSING %s: listed in index.tsv but there is no %s.dxbc' % (shader_label(r), k)
+        if not r[5]:
+            return 'OLD INDEX %s: %s has no content hash (index of before 23.12)' % (shader_label(r), k)
+        b = open(f, 'rb').read()
+        if len(b) != int(r[4] or 0) or fnv64(b) != r[5]:
+            return 'CORRUPT %s: %s.dxbc is not the bytes index.tsv names' % (shader_label(r), k)
+        return None
+    if not os.path.isfile(need):
+        p.append('no need.tsv: nobody asked the program which shaders it wants')
+        want = {}
+    else:
+        want, head = cache_rows(need)
+        if not want:
+            p.append('need.tsv is empty')
+        if native:
+            h = next((x.split()[-1] for x in head if x.startswith('# native ')), None)
+            if h != sha256(native):
+                p.append('need.tsv is the list of another program (%s), not of %s' % ((h or 'no "# native" line')[:16], NATIVE))
+    same = {}
+    for k, r in idx.items():
+        same.setdefault((r[0], r[1], r[2], r[3], r[7]), []).append(k)
+    for k, r in sorted(want.items(), key=lambda x: x[1]):
+        if k in idx:
+            e = entry(k, idx[k])
+            if e:
+                p.append(e)
+            continue
+        old = [x for x in same.get((r[0], r[1], r[2], r[3], r[7]), []) if idx[x][6] and idx[x][6] != r[6]]
+        p.append('%s %s: key %s is not in the cache%s' % ('STALE' if old else 'MISSING', shader_label(r), k, ' (it has %s, made from another source)' % old[0] if old else ''))
+    for k, r in sorted(idx.items()):
+        if k not in looked:
+            e = entry(k, r)
+            if e:
+                p.append(e)
+            elif exact and want:
+                p.append('UNASKED %s: key %s is in the cache but this program never asks for it' % (shader_label(r), k))
+    for f in sorted(os.listdir(d)):
+        if f.endswith('.dxbc') and f[:-5] not in idx:
+            p.append('CORRUPT %s: a file without a row in index.tsv' % f)
     return p
 
 
@@ -258,6 +431,46 @@ def bink_problems(root):
         t = open(nt, encoding='utf-8', errors='replace').read()
         if not re.search(r'^.*lib/libbink64\.so.*LGPL.*$|^.*LGPL.*lib/libbink64\.so.*$', t, re.M) or BINK_LGPL not in t:
             p.append('%s: no section for lib/libbink64.so (LGPL 2.1, %s)' % (NOTICES, BINK_LGPL))
+    return p
+
+
+def manifest_files(root):
+    try:
+        with open(os.path.join(root, MANIFEST), encoding='utf-8') as f:
+            return [ln.split('\t')[0] for ln in f if not ln.startswith('#') and ln.count('\t') == 2]
+    except OSError:
+        return []
+
+
+def optional_missing(root):
+    """the optional files (DLSS runtime) the manifest lists that are not in the folder"""
+    return [r for r in manifest_files(root) if DLSS_RT.match(r) and not os.path.isfile(os.path.join(root, r))]
+
+
+def has_ngx(path):
+    try:
+        with open(path, 'rb') as f:
+            b = f.read()
+    except OSError:
+        return False
+    return any(m in b for m in NGX_MARKERS)
+
+
+def dlss_problems(root, listed):
+    """bsp_native with NGX code ships its runtime (in the manifest; the file itself is optional at start), a runtime has the code that uses it,
+    and the notice names the Linux runtime file (NVIDIA RTX SDK licence: notices kept, terms passed on; THIRD_PARTY_NOTICES.txt NVIDIA DLSS)"""
+    p, rt = [], sorted(r for r in listed if DLSS_RT.match(r))
+    ngx = has_ngx(os.path.join(root, NATIVE))
+    if ngx and not rt:
+        p.append('%s carries NGX (DLSS) code but the package has no lib/libnvidia-ngx-dlss.so.<version> (pack.py --dlss)' % NATIVE)
+    if rt and not ngx and os.path.isfile(os.path.join(root, NATIVE)):
+        p.append('%s: in the package, but %s has no NGX (DLSS) code to use it' % (rt[0], NATIVE))
+    nt = os.path.join(root, NOTICES)
+    if rt and os.path.isfile(nt):
+        t = open(nt, encoding='utf-8', errors='replace').read()
+        miss = [w for w in ('NVIDIA DLSS', 'NVIDIA Corporation', 'libnvidia-ngx-dlss.so') if w not in t]
+        if miss:
+            p.append('%s: no NVIDIA DLSS section for %s (needs: %s)' % (NOTICES, rt[0], ' / '.join(miss)))
     return p
 
 
@@ -296,7 +509,7 @@ def verify(root, has_lib=None):
 
 # ---- this machine
 def syslib_dirs(env):
-    d = [x for x in env.get('BSP_SYSLIB_DIRS', '').split(':') if x]
+    d = [x for x in env.get('BSP_SYSLIB_DIRS', '').split(os.pathsep) if x]
     if d:
         return d   # the caller names the folders (test or an unusual distribution)
     d = ['/lib', '/lib64', '/usr/lib', '/usr/lib64', '/usr/local/lib', '/lib/x86_64-linux-gnu', '/usr/lib/x86_64-linux-gnu']
@@ -374,6 +587,10 @@ def selftest(root, env=None, out=print, glibc=None):
         say('FAIL', x)
     if not probs:
         say('OK', 'package: %d files, manifest hashes equal, ELF files fit glibc %s' % (len(package_files(root)), '.'.join(map(str, GLIBC_MAX))))
+    for r in optional_missing(root):
+        say('WARN', DLSS_WARN % r)
+    if any(DLSS_RT.match(r) for r in manifest_files(root)):   # NGX itself is part of the NVIDIA driver: without it DLSS is off, nothing fails
+        say('OK' if has('libnvidia-ngx.so.1') else 'WARN', 'NVIDIA NGX of the driver (libnvidia-ngx.so.1): %s' % ('found' if has('libnvidia-ngx.so.1') else 'MISSING: no DLSS on this machine, FSR 2 / TAA instead'))
     hg = glibc if glibc is not None else host_glibc()
     if hg is None:
         say('WARN', 'cannot read this machine\'s glibc version')
@@ -410,6 +627,21 @@ def main(av):
         for k, v in sorted(i['versions'].items()):
             print('version %s: %s' % (k, ' '.join(v)))
         return 0
+    if len(av) == 3 and av[1] == 'list' and os.path.isdir(av[2]):
+        print('# path\tbytes\tsha256 (bsppkg.py list)')
+        for rel in package_files(av[2]):
+            fp = os.path.join(av[2], rel); print('%s\t%d\t%s' % (rel, os.path.getsize(fp), read_disk(fp)))
+        return 0
+    if len(av) in (3, 5, 7) and av[1] == 'files' and os.path.isdir(av[2]) and set(av[3::2]) <= {'--id', '--list'}:
+        o = dict(zip(av[3::2], av[4::2])); p, n, mid = check_files(av[2], o.get('--id'), o.get('--list'))
+        for x in p[:40]:
+            print('FAIL ' + x)
+        print('FILES %s %d files id %s' % ('PASS' if not p else 'FAIL (%d)' % len(p), n, mid))
+        return 1 if p else 0
+    if len(av) == 3 and av[1] == 'plant' and os.path.isfile(os.path.join(av[2], MANIFEST)):
+        r = plant_files(av[2])
+        print('FILES PLANT %s: one flipped bit in %s' % ('CAUGHT' if all(c for _, c in r) else 'MISSED', ', '.join('%s (%s)' % (w, 'caught' if c else 'MISSED') for w, c in r)))
+        return 0 if all(c for _, c in r) else 1
     if len(av) == 3 and av[1] in ('verify', 'selftest') and os.path.isdir(av[2]):
         root = av[2]
         if av[1] == 'selftest':
@@ -417,10 +649,12 @@ def main(av):
         probs, sysneed, need = verify(root)
         for x in probs:
             print('FAIL ' + x)
+        for r in optional_missing(root):
+            print('WARN ' + DLSS_WARN % r)
         print('system libraries the package needs (checked by --selftest): ' + (' '.join(sysneed) or 'none'))
         print('PKG %s (%d files, highest GLIBC %s)' % ('PASS' if not probs else 'FAIL (%d)' % len(probs), len(package_files(root)), '.'.join(map(str, need)) if need else 'none'))
         return 1 if probs else 0
-    print(__doc__.split('\n\n')[0] + '\nusage: bsppkg.py verify|selftest <folder> | elf <file>')
+    print(__doc__.split('\n\n')[0] + '\nusage: bsppkg.py verify|selftest|list|plant <folder> | files <folder> [--id HEX] [--list FILE] | elf <file>')
     return 2
 
 

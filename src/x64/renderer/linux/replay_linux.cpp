@@ -3,7 +3,7 @@
 // .bsptrace) and saves the back buffer of chosen frames as PNG. The same record stream and the same frame numbers as Windows
 // replay.exe (renderer=2, shots=...), so the pictures can be compared with its goldens.
 //   replay_linux file=<.rec> analysis=<folder with shaders_sm5, shaders_bin, shader_cache> [frames=N] [shots=40,90] [shots_to=<prefix>]
-//                [options=<[v] keys>] [msaa=1] [log=<file>]
+//                [options=<[v] keys>] [msaa=1] [log=<file>] [loops=N loop_from=F loop_to=T]   frames F..T played N times (a long steady load: aa_replay.py)
 // Result lines: "frame N: ...", "SHOT <png> ...", and "SUMMARY frames=... records=... seconds=... misses=..." ; exit 0 = every asked
 // shot written and no shader cache miss. Needs a display for DXVK-native's WSI (run under Xvfb); DXVK_FILTER_DEVICE_NAME picks the GPU.
 #include "lib/bsp_r4lib.h"
@@ -41,11 +41,12 @@ int main(int argc, char** argv) {
         if (init(0x20) != 0) { setenv("SDL_VIDEODRIVER", "offscreen", 1); if (init(0x20) != 0) { printf("SUMMARY no SDL video\n"); return 3; } }
         printf("replay_linux: SDL video driver %s\n", drv() ? drv() : "none");
     } else { printf("SUMMARY no libSDL2-2.0.so.0 (%s)\n", dlerror()); return 3; }
-    bsp_r4::InitDesc d; d.analysisDir = an.c_str(); d.logPath = lg.c_str(); d.offscreen = true; d.msaa = (uint32_t)atoi(arg("msaa", "1").c_str()); d.vOptions = opts.c_str();
+    bsp_r4::InitDesc d; d.analysisDir = an.c_str(); d.logPath = lg.c_str(); d.offscreen = d.replay = true; d.msaa = (uint32_t)atoi(arg("msaa", "1").c_str()); d.vOptions = opts.c_str();
     if (!bsp_r4::Init(d)) { printf("SUMMARY renderer did not start (see %s)\n", log.c_str()); return 3; }
     const auto t0 = std::chrono::steady_clock::now();
     uint32_t frame = 0; unsigned long long records = 0, bytes = 0; int written = 0; std::vector<uint64_t> buf;
-    bool stop = false;
+    bool stop = false; int loops = atoi(arg("loops", "0").c_str()); const uint32_t from = (uint32_t)atoi(arg("loop_from", "0").c_str()), upTo = (uint32_t)atoi(arg("loop_to", "0").c_str());
+    long long back = -1; uint32_t inFile = 0; auto tl = t0; uint32_t looped = 0;
     while (!stop) {
         Rec h; if (fread(&h, sizeof h, 1, f) != 1) break;
         if (h.size < sizeof h || (h.size & 7)) { printf("bad record at %llu: op %u size %u\n", bytes, h.op, h.size); break; }
@@ -59,8 +60,13 @@ int main(int argc, char** argv) {
         if (h.op == OP_WRAP) continue;
         bsp_r4::Submit(buf.data(), h.size);
         if (h.op == OP_FRAME_END) {
-            frame++;
-            if (frame % 50 == 0) { printf("frame %u: %llu records\n", frame, records); fflush(stdout); }
+            frame++; inFile++; if (back >= 0) looped++;
+            if (loops > 0 && inFile == from && back < 0) { back = ftello(f); tl = std::chrono::steady_clock::now(); }
+            if (back >= 0 && inFile == upTo) {
+                if (--loops > 0) { fseeko(f, back, SEEK_SET); inFile = from; }
+                else { const double ls = std::chrono::duration<double>(std::chrono::steady_clock::now() - tl).count(); printf("LOOP frames=%u seconds=%.3f ms=%.3f\n", looped, ls, 1000 * ls / looped); fflush(stdout); back = -1; }
+            }
+            if (frame % (loops > 0 ? 1000 : 50) == 0) { printf("frame %u: %llu records\n", frame, records); fflush(stdout); }
             if (limit && frame >= limit) stop = true;
         }
     }

@@ -1,12 +1,15 @@
 // xplanes4f0ad0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xplanes4f0ad0e_calls.h"
+#include "own/script/dead_unit.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xplanes4f0ad0e {
 namespace {
 // 4F0AD0
 SceneUnit* SceneUnit_CreatePlaneSquadronGen(s32 extra, s32 arg1, s32 arg2, ScenePropertyBag* scenePropertyBag, u32) {
+    auto* find = exe::ScenePropertyBag_Find(scenePropertyBag, kText_Type);
+    if (::script::gone(pointer<void>(find ? exe::VehicleClass_GetOrCreate(find->vehicleClass_C, 1, extra) : 0), "squadron", "its Type is no class")) return nullptr;   // memreview: the squadron reads its class at once (7F4580, 7F1FE0)
     auto* new_ = exe::operator_new(1044);
     std::memset(new_, 0, 1044u);
     SceneUnit* construct{};
@@ -16,8 +19,6 @@ SceneUnit* SceneUnit_CreatePlaneSquadronGen(s32 extra, s32 arg1, s32 arg2, Scene
     else {
         construct = exe::PlaneSquadronTickableEntity_Construct(new_, 0);
     }
-    auto* find = exe::ScenePropertyBag_Find(scenePropertyBag, kText_Type);
-    exe::VehicleClass_GetOrCreate(find->vehicleClass_C, 1, extra);
     if (!callVirtual<bool>(pointer<void>(exe::FrameJobPool_GetSingleton(0) + 4), 4)) {
         callVirtual(construct, 38, {arg1, g_E188A8->world, arg2});
     }

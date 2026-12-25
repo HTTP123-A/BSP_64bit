@@ -5,7 +5,7 @@
 #include "xscene943ec0e_types.h"
 
 namespace game::xscene943ec0e {
-constexpr u32 kTable_SceneTextChunkList = game::exe::var::rdata::rdata_D19B74;   // table of functions
+constexpr u32 kTable_SceneTextChunkList = game::exe::var::text::textChunkTable;   // table of functions
 constexpr u32 kTable_ZMemoryPooledObject_iostdnet = game::exe::var::rdata::rdata_D24F84;   // table of functions
 constexpr u32 kTable___TRedBlackTree_V__TOrderedMapElement_PBDVZString_iostdnet = game::exe::var::rdata::rdata_D2505C;   // table of functions
 constexpr u32 kTable_length_error_std = game::exe::var::rdata::rdata_D69260;   // table of functions
@@ -28,9 +28,9 @@ inline bool ScenePropertyBag_Contains(Word self, Word ebx_, Word a1) { return ca
 inline s32 TrafficRecord_ApplyProperties(Word self, Word a1) { return callVia<s32>(k3_0049CF80, game::exe::fn::other::BSP_TrafficRecord_ApplyProperties, self, {a1}); }
 inline s32 TrafficRecord_Construct(Word self) { return callVia<s32>(k3_0049F9B0, game::exe::fn::other::BSP_TrafficRecord_Construct, self); }
 inline TrafficRecord* Entity_PathInterfaceForKind(Word self) { return callVia<TrafficRecord*>(k3_007AC9D0, game::exe::fn::entity::pathOf, self); }
-inline CString* SceneTokenizer_PeekToken(Word self) { return callVia<CString*>(k3_008D8A70, game::exe::fn::other::BSP_SceneTokenizer_PeekToken, self); }
-inline bool SceneTokenizer_ExpectToken(Word self, Word a1) { return callVia<bool>(k3_008D9930, game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, self, {a1}); }
-inline u8* SceneTokenizer_ReadToken(Word self) { return callVia<u8*>(k3_008D9980, game::exe::fn::other::BSP_SceneTokenizer_ReadToken, self); }
+inline CString* SceneTokenizer_PeekToken(Word self) { return callVia<CString*>(k3_008D8A70, game::exe::fn::text::peekWord, self); }
+inline bool SceneTokenizer_ExpectToken(Word self, Word a1) { return callVia<bool>(k3_008D9930, game::exe::fn::text::expectWord, self, {a1}); }
+inline u8* SceneTokenizer_ReadToken(Word self) { return callVia<u8*>(k3_008D9980, game::exe::fn::text::readWord, self); }
 inline Object_10* ScenePropertyBag_Find(Word self, Word a1) { return callVia<Object_10*>(k3_008F2260, game::exe::fn::scenePropertyBag::find, self, {a1}); }
 inline s32 ScenePropertyBag_Construct(Word self, Word a1) { return callVia<s32>(k3_008F41A0, game::exe::fn::bag::make, self, {a1}); }
 inline s32 ScenePropertyBag_DestroyOwnedRecords(Word self) { return callVia<s32>(k3_008F5410, game::exe::fn::bag::end, self); }

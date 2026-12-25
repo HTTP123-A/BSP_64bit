@@ -3,6 +3,7 @@
 #include "../shared/owners.h"
 #include "air_base.h"
 #include "airframe.h"
+#include "loadout_number.h"
 #include "plane_archive.h"
 #include "own/generated_effects/xeffects74d780e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -104,7 +105,8 @@ void publishQueue(void* plane) {
     p->aiBayDoorState = q.doorMode;
 }
 void setLoadout(void* plane, u32 loadout) {
-    bayOf(plane).loadout = static_cast<Plane*>(plane)->loadout = loadout;
+    auto* p = static_cast<Plane*>(plane);
+    bayOf(plane).loadout = p->loadout = planes_loadout::held(p->cls.get(), loadout);   // memreview: Equipment of a scene or SpawnNew, PlaneChangeAmmoType
 }
 int addRack(void* plane, void* rack) {
     auto& bay = bayOf(plane);

@@ -1,6 +1,7 @@
 // xscript945a20e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
+#include "own/script/dead_unit.h"
 #include "xscript945a20e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -153,6 +154,7 @@ s32 SpawnManager_LuaSpawnNew(SpawnManager* self, s32 extra, LuaBinding* luaBindi
     exe::LuaObject_Construct(&local2.field_9C);
     exe::LuaObject_Construct(&local2.field_D8.field_68);
     exe::LuaObject_IterateFirst(&local2.field_B0, &local2.field_9C, &local2.field_D8.field_68);
+    bool isWhole = true;                                                  // memreview
     while (!exe::LuaObject_IsUnbound(&local2.field_9C)) {
         exe::function_949610(&local2, exe::SpawnMember_Construct(&local2.field_6C, integerOrDefault, &local2.field_D8.field_68));
         as<String>(&local2.field_6C.kind)->destroy();
@@ -163,6 +165,7 @@ s32 SpawnManager_LuaSpawnNew(SpawnManager* self, s32 extra, LuaBinding* luaBindi
         auto* object = as<Object_16>(advance(sizedStoragePool_8, -16));
         checked::checkIterator(addressOf(sizedStoragePool_8) - 16u < at<u32>(&local2, 8));
         exe::ScenePropertyBag_AddIntProperty(object->scenePropertyBag_C, kText_CamoColor, 1);
+        isWhole = isWhole && !::script::gone(pointer<void>(at<u32>(object, 0)), "SpawnNew", "a member of the group has no Type that is a class");
         exe::LuaObject_IterateNext(&local2.field_B0, &local2.field_9C, &local2.field_D8.field_68);
     }
     exe::LuaObject_GetByName(&local2.field_58, &local2.field_C4, kText_area);
@@ -246,7 +249,7 @@ s32 SpawnManager_LuaSpawnNew(SpawnManager* self, s32 extra, LuaBinding* luaBindi
     const s32 value_40 = bitsOf(local2.field_40);
     const s32 length2 = local2.field_14.length;
     auto* spawnManager_1C = local2.spawnManager_1C.get();
-    exe::SpawnManager_EnqueueRequest(spawnManager_1C, &local2, global_E0CF74, &matrix.field_68, length2, value_40, local3, value_20, integerOrDefault, local2.field_44, &local2.field_50, &local2.field_80, &local2.field_38, 0, 0);
+    if (isWhole) exe::SpawnManager_EnqueueRequest(spawnManager_1C, &local2, global_E0CF74, &matrix.field_68, length2, value_40, local3, value_20, integerOrDefault, local2.field_44, &local2.field_50, &local2.field_80, &local2.field_38, 0, 0);
     const s32 resultCount = exe::LuaObject_ResultCount(advance(&local2.field_D8, 164));
     exe::LuaObject_Destruct(advance(&local2.field_D8, 144), exe::LuaObject_Destruct(&local2.field_D8.field_54, exe::LuaObject_Destruct(advance(&local2.field_D8, 124), resultCount)));
     s32 destruct = exe::LuaObject_Destruct(&local2.field_9C, exe::LuaObject_Destruct(&local2.field_D8.field_68, exe::LuaObject_Destruct(&local2.field_C4, exe::LuaObject_Destruct(&local2.field_D8.field_40, exe::CallbackOwner_Destroy(&matrix.field_68)))));

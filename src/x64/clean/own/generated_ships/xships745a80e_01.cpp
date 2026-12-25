@@ -114,6 +114,7 @@ at7463B4:
     edi -= ecx;
     edi = u32(s32(edi) >> 2);
 at7463BF:
+    if (edi == 0) goto at7465CD;                                             // by hand: no effect to choose from, no fire (the exe divided by 0)
     ecx = 0;
     enter(c, entry - 0x50, game::exe::fn::random::bits, game::exe::fn::ships::LandFort_StartFire + 0xA6);  // RandomThreads_NextU32
     edx = 0;
@@ -136,7 +137,9 @@ at7463BF:
     eax += edx;
     if (eax != 0) goto at7463FC;
 at7463F7:
-    enter(c, entry - 0x5C, game::exe::fn::crt::invalidParameter, game::exe::fn::ships::LandFort_StartFire + 0xDC);  // LIBCRT_unmatched_00bf6713
+    // by hand: the fire burns at an entry of the list at +1C of the building's class. A class without any (a parked B-25, BSM02): no place, no fire.
+    // The exe's range check of the list ended the game here (STOP C000000D at 00BF671F)
+    goto at7465CD;
 at7463FC:
     ecx = memory<u32>(edi + 0x1C);
     edi = memory<u32>(esi + 0x538);

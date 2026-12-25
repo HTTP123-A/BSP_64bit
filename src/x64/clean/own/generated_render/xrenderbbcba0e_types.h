@@ -29,8 +29,6 @@ struct RenderableBounds;
 struct Object_23;
 struct Material;
 struct LogicalTextureBase;
-struct RandomThreads;
-struct RandomState;
 struct Profiler;
 struct ProfilerBase;
 struct MemoryStream;
@@ -208,17 +206,6 @@ struct LogicalTextureBase {
     u8 unknown_0[0x4];
 };
 static_assert(sizeof(LogicalTextureBase) == 0x4);
-struct RandomThreads {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(RandomThreads) == 0x4);
-struct RandomState {
-    u8 unknown_0[0x9C4];
-    u8 guardAllowed;
-    u8 guardEnabled;
-    u8 unknown_9C6[0x2];
-};
-static_assert(sizeof(RandomState) == 0x9C8);
 struct Profiler {
     s32 field_0;
     u8 unknown_4[0x10];

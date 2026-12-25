@@ -23,7 +23,7 @@ inline bool isBeforeByDistance(const Entry* a, const Entry* b) {                
 inline void setOrder(Entry& entry) {                                             // effect, then texture, then group: fewest changes of state; then near to far
     constexpr u32 kNumberAt = 0x20;
     const Material& material = *entry.section->material.get();
-    const u32 texture = material.textureCount > 0 && material.firstTexture ? global<u32>(material.firstTexture.address + kNumberAt) : 0;
+    const u32 texture = material.textureCount > 0 && material.textures[0] ? global<u32>(material.textures[0].address + kNumberAt) : 0;
     const EffectOrder& effect = effectOf(entry);
     const u64 order = ((static_cast<u64>(effect.order & 0x3F) << 12 | (texture & 0xFFF)) << 8) + effect.group;
     entry.orderLow = static_cast<u32>(static_cast<long long>(entry.distance));

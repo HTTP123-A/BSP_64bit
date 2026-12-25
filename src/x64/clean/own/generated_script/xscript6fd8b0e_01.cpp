@@ -1,6 +1,7 @@
 // xscript6fd8b0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript6fd8b0e_calls.h"
+#include "own/script/dead_unit.h"
 
 namespace game::xscript6fd8b0e {
 namespace {
@@ -50,6 +51,7 @@ void DummyKamikazePlaneClass_ReadLuaFields(DummyKamikazePlaneClass* self, LuaObj
     const s32 orCreate = exe::VehicleClass_GetOrCreate(exe::LuaObject_GetInteger(exe::LuaObject_GetByName(luaObject, &luaObject3, kText_KamikazePlaneClass)), 1, p);
     self->field_DC = orCreate;
     exe::LuaObject_Destruct(&luaObject3, orCreate);
+    if (::script::gone(pointer<void>(orCreate), "device classes", "KamikazePlaneClass is no class")) return;
     String* string = pointer<String>(self->field_DC + 56);
     auto* string2 = &self->field_A0;
     string2->assign(*string);

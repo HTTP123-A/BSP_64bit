@@ -1,0 +1,29 @@
+arguments: not emptied	own/menu/hud/mission_texts.cpp	    call(exe::fn::script::BSP_LuaVariantVector_Resize, arguments, {0});\n	
+arguments: the block stays	own/menu/hud/mission_texts.cpp	    ::game::release(arguments->values.get());\n	
+construct: arguments left	own/menu/hud/mission_texts.cpp	    m->arguments.address = 0;\n    m->unknown38Table	    m->unknown38Table
+construct: last word left	own/menu/hud/mission_texts.cpp	    m->unknown54 = 0;\n	
+clear: does nothing	own/menu/hud/mission_texts.cpp	{ waiting->clear(); }	{ }
+destruct: parts the other way round	own/menu/hud/mission_texts.cpp	    call(exe::fn::other::BSP_NarrativeCallbackHolder_Destruct, &m->unknown38Table);\n    call(exe::fn::other::BSP_CountdownCallbackHolder_Destruct, &m->lengthsTable);	    call(exe::fn::other::BSP_CountdownCallbackHolder_Destruct, &m->lengthsTable);\n    call(exe::fn::other::BSP_NarrativeCallbackHolder_Destruct, &m->unknown38Table);
+destruct: the list stays	own/menu/hud/mission_texts.cpp	    m->waiting.destroy();\n	
+reset: only what is shown	own/menu/hud/mission_texts.cpp	m->unknown3C = m->isShown = 0;	m->isShown = 0;
+count: without the shown one	own/menu/hud/mission_texts.cpp	m->waiting.count + 1 :	m->waiting.count :
+node: neighbours changed about	own/menu/hud/mission_texts.cpp	    setRef(node->next, next);\n    setRef(node->previous, previous);	    setRef(node->next, previous);\n    setRef(node->previous, next);
+node: no text in it	own/menu/hud/mission_texts.cpp	    call(exe::fn::other::BSP_NarrativeEntry_CopyConstruct, &node->value, {text});\n	
+insert: function from the text	own/menu/hud/mission_texts.cpp	added.function.assign(*function)	added.function.assign(*text)
+insert: arguments lost	own/menu/hud/mission_texts.cpp	    setRef(added.arguments, arguments);\n	
+add: at the front	own/menu/hud/mission_texts.cpp	{ insert(m, m->waiting.head.get(), text	{ insert(m, m->waiting.head->next.get(), text
+next: the function is not compared	own/menu/hud/mission_texts.cpp	 && ::game::sameName(first->value.function, *function)) return;	) return;
+next: always	own/menu/hud/mission_texts.cpp	    if (!m->waiting.isEmpty() && ::game::sameName(first	    if (false && ::game::sameName(first
+next: at the end	own/menu/hud/mission_texts.cpp	    insert(m, m->waiting.head->next.get(), text, function, arguments);\n}\nvoid replaceAll	    insert(m, m->waiting.head.get(), text, function, arguments);\n}\nvoid replaceAll
+replace: the others stay	own/menu/hud/mission_texts.cpp	    m->waiting.clear();\n    add(	    add(
+start: not marked	own/menu/hud/mission_texts.cpp	    m->isShown = 1;\n	
+start: lengths changed about	own/menu/hud/mission_texts.cpp	{text, &m->appears, &m->stays, &m->goes}	{text, &m->stays, &m->appears, &m->goes}
+start: the time goes on	own/menu/hud/mission_texts.cpp	    m->seconds = 0;\n	
+start: rounded in between	own/menu/hud/mission_texts.cpp	kept(static_cast<double>(m->appears) + m->stays)	static_cast<float>(kept(static_cast<double>(m->appears) + m->stays))
+end: always calls the script	own/menu/hud/mission_texts.cpp	    if (!m->function.isEmpty()) {	    if (true) {
+end: the arguments stay	own/menu/hud/mission_texts.cpp	        m->arguments.address = 0;\n	
+end: still marked	own/menu/hud/mission_texts.cpp	    m->isShown = 0;\n}\n\n// ---- in a network	}\n\n// ---- in a network
+tell: a computer hears it, too	own/menu/hud/mission_texts.cpp	if (!to->isComputer && to->peer)	if (to->peer)
+tell: everybody adds it	own/menu/hud/mission_texts.cpp	    if (ofGame<s32>(offsetof(GameFields, localPlayer)) != player) return;\n	
+tell: nobody ends the message	own/menu/hud/mission_texts.cpp	        call(exe::fn::network::BSP_SessionMessage53_Destroy, &message);\n	
+receive: another text	own/menu/hud/mission_texts.cpp	add(texts, &message->text, &noFunction, nullptr)	add(texts, &noFunction, &message->text, nullptr)

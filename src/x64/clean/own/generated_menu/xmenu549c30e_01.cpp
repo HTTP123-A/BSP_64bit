@@ -357,15 +357,6 @@ Object_20* function_54AB90(Object_20* object, Object_20* object2, Object_20* obj
     return object4;
 }
 
-// 54AC10
-String* NativeString_ConcatChar(String* self, String* string, s32 arg2) {
-    string->length = 0;
-    string->characters.address = 0;
-    string->assign(*self);
-    exe::NativeString_AppendByte(string, arg2);
-    return string;
-}
-
 // 54ACA0
 Object_20* function_54ACA0(Object_20* object, u32 arg2, Object_21* object2) {
     auto* object3 = object;
@@ -449,7 +440,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::hud::BSP_MainMenuCommandOwner_Construct), "auto_menu", "MainMenuCommandOwner_Construct", GAME_MEMBER(MainMenuCommandOwner_Construct)},
     {EXE_ROW(fn::hud::BSP_MainMenuCommandOwner_Destruct_0054a990), "auto_menu", "MainMenuCommandOwner_Destruct", GAME_MEMBER(MainMenuCommandOwner_Destruct)},
     {EXE_ROW(fn::menu::fn_54AB90), "auto_menu", "function_54AB90", GAME_STDCALL(function_54AB90)},
-    {EXE_ROW(fn::other::BSP_NativeString_ConcatChar_0054ac10), "auto_menu", "NativeString_ConcatChar", GAME_MEMBER(NativeString_ConcatChar)},
     {EXE_ROW(fn::menu::fn_54ACA0), "auto_menu", "function_54ACA0", GAME_STDCALL(function_54ACA0)},
     {EXE_ROW(fn::menu::fn_54ADD0), "auto_menu", "function_54ADD0", GAME_STDCALL(function_54ADD0)},
     {EXE_ROW(fn::menu::TMPL_DwordVector_InsertN), "auto_menu", "TMPL_DwordVector_InsertN", GAME_MEMBER(TMPL_DwordVector_InsertN)},
@@ -457,7 +447,6 @@ x32::Rep rows[] = {
 extern "C" const x32::Fn k3a_0054A590 = GAME_CDECL(function_54A590); extern "C" void k3_0054A590(x32::Cpu& c) { k3a_0054A590(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0054A8D0 = GAME_MEMBER(MainMenuCommandOwner_Construct); extern "C" void k3_0054A8D0(x32::Cpu& c) { k3a_0054A8D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0054AB90 = GAME_STDCALL(function_54AB90); extern "C" void k3_0054AB90(x32::Cpu& c) { k3a_0054AB90(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0054AC10 = GAME_MEMBER(NativeString_ConcatChar); extern "C" void k3_0054AC10(x32::Cpu& c) { k3a_0054AC10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0054ADD0 = GAME_STDCALL(function_54ADD0); extern "C" void k3_0054ADD0(x32::Cpu& c) { k3a_0054ADD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0054A570 = GAME_CDECL(function_54A570); extern "C" void k3_0054A570(x32::Cpu& c) { k3a_0054A570(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0054ACA0 = GAME_STDCALL(function_54ACA0); extern "C" void k3_0054ACA0(x32::Cpu& c) { k3a_0054ACA0(c); }   // K3 direct target

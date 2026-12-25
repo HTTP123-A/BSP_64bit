@@ -1114,6 +1114,7 @@ u32 collision_trace_segment_98ac20(E& e, u32 s, u32 a0, u32 a1, u32 a2, u32 a3, 
 // x1, z1 <= 95h), every node of every cell list (+84h + 4*(150x + z), node +4 next, +8 collision node) then the large
 // object list (+8 array, +80h count) is tested: mask > 0 needs node+4Ch ->vt[5Ch](mask), not `exclude`, box overlap,
 // 0x85CAD0, 0x98AC20(start, &end_copy, exclude, hit, mask) -> end_copy = hit+8 (the segment shrinks).
+extern "C" unsigned x64_more_large_bodies(unsigned grid, unsigned k);     // own/generated_scene/xscene98a500e_01.cpp: number k behind the 30 places of the grid, 0 = no more
 template <class E>
 u32 spatial_query_segment_98add0(E& e, u32 s, u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     const u32 mk = e.local_mark();
@@ -1156,6 +1157,7 @@ u32 spatial_query_segment_98add0(E& e, u32 s, u32 a0, u32 a1, u32 a2, u32 a3, u3
         }
     }
     for (i32 k = 0; k < (i32)e.r32(s + 0x80); ++k) visit(e.r32(s + 8 + (u32)k * 4u));
+    for (u32 k = 0, n; (n = x64_more_large_bodies(s, k)) != 0; ++k) visit(n);   // memreview: the bodies that found no place among the 30
     e.local_release(mk);
     return hit;
 }

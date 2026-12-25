@@ -3,6 +3,7 @@
 #include "xmenu451c90e_calls.h"
 #include "own/auto/checked_iterators.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include "own/menu/dialog_kills.h"
 
 namespace game::xmenu451c90e {
 namespace {
@@ -114,9 +115,11 @@ void PanelSequence_ConsumeCommands(PanelSequence* self, u32 extra) {
             }
         }
         else if (callVirtual<s32>(object, 1) == 4) {
+            const u32 killed = ::menu::runningDialogsKilled;
             g_E17BFA = 1;
             exe::MissionLuaHost_CallNamedThreadSafe(g_E188A8->missionLuaHost_1A08, 0, &object->field_8, 0, 0, -1);
             g_E17BFA = 0;
+            if (killed != ::menu::runningDialogsKilled) return;              // memreview: the script ended this dialog, its record is freed
         }
         ++orInsert->field_24;
         auto* child_18 = orInsert->field_18.get();
@@ -171,7 +174,9 @@ PanelOwner* PanelOwner_Construct(PanelOwner* self) {
 // 452740
 void PanelSequence_Step(PanelSequence* self) {
     auto* orInsert = exe::PanelSequenceMap_LookupOrInsert(&self->field_1C, &self->states);
+    const u32 killed = ::menu::runningDialogsKilled;
     exe::PanelSequence_ConsumeCommands(self);
+    if (killed != ::menu::runningDialogsKilled) return;                      // memreview: as in 452360
     auto* child_18 = orInsert->field_18.get();
     const u32 value = child_18 ? u32(orInsert->field_1C - s32(addressOf(child_18)) >> 2) : 0u;
     const u32 value_24 = orInsert->field_24;
@@ -206,53 +211,6 @@ Object_23* function_455680(s32 arg1, s32 arg2, s32* to) {
     auto* p2 = &allocate2->field_8;
     if (p2) *p2 = *to;
     return allocate2;
-}
-
-// 4560E0
-void MovieTrack_RunDueActions(MovieTrack* self, float x1) {
-    auto* object = &self->actions;
-    for (;;) {
-        auto* child_4 = object->field_4.get();
-        checked::checkIteratorOwner(at<u32>(self, 320), addressOf(object));
-        if (self->field_144.get() == child_4) return;
-        checked::checkIteratorNode(at<u32>(self, 320), self->field_144.address);
-        if (!(x1 > self->field_144->field_8->field_4)) return;
-        auto* entity = self->entity.get();
-        if (entity && entity->field_5E == 0 && entity->field_5D == 0) {
-            checked::checkIteratorNode(at<u32>(self, 320), self->field_144.address);
-            callVirtual(self->field_144->field_8.get(), 0, {self->entity});
-        }
-        checked::checkIteratorNode(at<u32>(self, 320), self->field_144.address);
-        self->field_144.address = self->field_144->field_0.address;
-    }
-}
-
-// 4561E0
-Object_30* MovieTrack_StopActions(MovieEntityTrack* self) {
-    auto* child_0 = self->field_108.field_4->field_0.get();
-    auto* object = &self->field_108;
-    self->field_114.address = addressOf(object);
-    self->field_118.address = addressOf(child_0);
-    for (;;) {
-        auto* child_114 = self->field_114.get();
-        auto* child_4 = object->field_4.get();
-        checked::checkIteratorOwner(self->field_114.address, addressOf(object));
-        if (self->field_118.get() == child_4) return child_114;
-        checked::checkIteratorNode(self->field_114.address, self->field_118.address);
-        callVirtual(self->field_118->field_8.get(), 1);
-        checked::checkIteratorNode(self->field_114.address, self->field_118.address);
-        self->field_118.address = self->field_118->field_0.address;
-    }
-}
-
-// 456290
-s32 MovieTrack_Rewind(MovieEntityTrack* self) {
-    auto* child_0 = self->field_108.field_4->field_0.get();
-    self->field_140.address = addressOf(&self->field_108);
-    self->field_144.address = addressOf(child_0);
-    const s32 result = callVirtual<s32>(self, 1 /* BindEntities */);
-    self->field_14C = 0;
-    return result;
 }
 
 // 456420
@@ -334,9 +292,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::PanelSequence_Step), "auto_menu", "PanelSequence_Step", GAME_MEMBER(PanelSequence_Step)},
     {EXE_ROW(fn::menu::function_454310), "auto_menu", "function_454310", GAME_MEMBER(function_454310)},
     {EXE_ROW(fn::menu::fn_455680), "auto_menu", "function_455680", GAME_STDCALL(function_455680)},
-    {EXE_ROW(fn::menu::MovieTrack_RunDueActions), "auto_menu", "MovieTrack_RunDueActions", GAME_MEMBER(MovieTrack_RunDueActions)},
-    {EXE_ROW(fn::menu::MovieTrack_StopActions), "auto_menu", "MovieTrack_StopActions", GAME_MEMBER(MovieTrack_StopActions)},
-    {EXE_ROW(fn::menu::MovieTrack_Rewind), "auto_menu", "MovieTrack_Rewind", GAME_MEMBER(MovieTrack_Rewind)},
     {EXE_ROW(fn::other::BSP_ShakeChannel_Construct), "auto_menu", "ShakeChannel_Construct", GAME_MEMBER(ShakeChannel_Construct)},
     {EXE_ROW(fn::menu::MovieList_Destroy), "auto_menu", "MovieList_Destroy", GAME_MEMBER(MovieList_Destroy)},
     {EXE_ROW(fn::menu::fn_457F30), "auto_menu", "function_457F30", GAME_STDCALL(function_457F30)},

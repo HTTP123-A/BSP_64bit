@@ -2,8 +2,9 @@
 #include "../shared/owners.h"
 #include "site_types.h"
 #include "beach.h"
+#include "settlements.h"
+#include "own/shared/mission_end.h"
 #include "../physics/physics_types.h"
-#include <unordered_map>
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace ships { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
@@ -63,7 +64,8 @@ struct Settlement {
     int type;
     bool finished;
 };
-std::unordered_map<LandingShip*, Settlement> settling;
+Settlements<LandingShip, Settlement> settling;
+const ::game::mission_end::Registered kMissionEnd("landing_ship", nullptr, +[] { settling.clear(); });
 
 const beach::Hull* hullOf(int type) {
     return type == 40 ? &beach::higgins : type == 90 ? &beach::daihatsu : nullptr;
@@ -76,12 +78,12 @@ bool intact(LandingShip* ship) {
 }
 void settle(LandingShip* ship) {
     if (!ship->rampIsDown || !intact(ship)) return;
-    auto it = settling.find(ship);
-    if (it != settling.end()) {                                              // another craft stood at this address: a loaded game comes with its ramp down, without lowerRamp
-        const Vec3 &now = ship->standPose.place, &then = it->second.start.place;
-        if (gameTime() < it->second.since || std::fabs(now.x - then.x) + std::fabs(now.z - then.z) > 1.0f) settling.erase(it), it = settling.end();
+    Settlement* known = settling.find(ship);
+    if (known) {                                                             // another craft stood at this address: a loaded game comes with its ramp down, without lowerRamp
+        const Vec3 &now = ship->standPose.place, &then = known->start.place;
+        if (gameTime() < known->since || std::fabs(now.x - then.x) + std::fabs(now.z - then.z) > 1.0f) settling.forget(ship), known = nullptr;
     }
-    if (it == settling.end()) {
+    if (!known) {
         const int type = craftType(ship);
         const auto* hull = hullOf(type);
         if (!hull) return;
@@ -94,10 +96,10 @@ void settle(LandingShip* ship) {
                 - *reinterpret_cast<const float*>(land + 0xA8);
         };
         const Matrix end = beach::rest(start, *hull, ground);
-        it = settling.emplace(ship, Settlement{start, end, gameTime(), beach::gap(start,*hull,ground),
-                              beach::gap(end,*hull,ground), type, false}).first;
+        known = settling.remember(ship, Settlement{start, end, gameTime(), beach::gap(start,*hull,ground),
+                                  beach::gap(end,*hull,ground), type, false});
     }
-    auto& state = it->second;
+    auto& state = *known;
     const float elapsed = gameTime() - state.since;
     if (!state.finished) {
         ship->standPose = beach::interpolate(state.start, state.end, elapsed);
@@ -126,7 +128,7 @@ void lowerRamp(LandingShip* ship) {
     if (!(node->freshness & 2)) thiscall<void, ::game::exe::fn::node::refreshWorld>(node);
     ship->rampPlace = node->worldPlace;
     ship->standPose = ship->placeInParent;
-    settling.erase(ship);
+    settling.forget(ship);
 }
 void showPlace(u8* vehiclePart, float seconds) {
     auto* const ship = reinterpret_cast<LandingShip*>(vehiclePart - kVehiclePart);

@@ -29,6 +29,7 @@ def env():
         if vs.lower() in path.lower() and any(os.path.exists(os.path.join(d, 'cl.exe')) for d in path.split(';') if d): return e
     t = subprocess.run('"%s" >nul 2>&1 && set' % vcvars(64), shell=True, capture_output=True).stdout.decode('mbcs')
     e = {a: b for a, b in (l.split('=', 1) for l in t.splitlines() if '=' in l) if a.upper() in ('PATH', 'INCLUDE', 'LIB', 'LIBPATH', 'SYSTEMROOT', 'TEMP', 'TMP', 'COMSPEC', 'PROGRAMFILES(X86)', 'WINDOWSSDKVERSION')}
+    if not any(k.upper() == 'INCLUDE' for k in e): sys.exit('%s gave no compiler environment (nothing kept): run it by hand to see why' % vcvars(64))   # 24.12: an empty answer was cached in out/env64.json and broke every later step
     e['VSLANG'] = '1033'; os.makedirs(ROOT + '/out', exist_ok=True); json.dump(e, open(keep, 'w'), indent=1); return e
 @functools.lru_cache(None)
 def tool(name):

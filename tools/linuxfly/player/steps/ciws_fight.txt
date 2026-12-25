@@ -1,0 +1,73 @@
+# ciws_fight.txt - the player's ship has close-in guns (ciws_tail.lua): its AA group chosen (key 1), the mouse goes round while the raids of 70 and 110 s come.
+# Waits, not 'clock N': the mission clock goes on counting in the second mission of a start.
+w 22
+key 1
+mark the AA group
+move 240 0
+move 170 -60
+move 0 -90
+move -170 -60
+move -240 0
+move -170 60
+move 0 90
+move 170 60
+w 2
+move 240 0
+move 170 -60
+move 0 -90
+move -170 -60
+move -240 0
+move -170 60
+move 0 90
+move 170 60
+w 2
+move 240 0
+move 170 -60
+move 0 -90
+move -170 -60
+move -240 0
+move -170 60
+move 0 90
+move 170 60
+w 2
+move 240 0
+move 170 -60
+move 0 -90
+move -170 -60
+move -240 0
+move -170 60
+move 0 90
+move 170 60
+w 2
+w 50
+key 1
+move 240 0
+move 170 -60
+move 0 -90
+move -170 -60
+move -240 0
+move -170 60
+move 0 90
+move 170 60
+w 2
+move 240 0
+move 170 -60
+move 0 -90
+move -170 -60
+move -240 0
+move -170 60
+move 0 90
+move 170 60
+w 2
+move 240 0
+move 170 -60
+move 0 -90
+move -170 -60
+move -240 0
+move -170 60
+move 0 90
+move 170 60
+w 2
+w 70
+mark the raids are over
+meter

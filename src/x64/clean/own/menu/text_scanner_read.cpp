@@ -57,9 +57,9 @@ void takeWord(TextScanner* self) {
 s32 readInteger(TextScanner* self, u8* ok) {
     s32 value;
     const u32 text = call(::game::exe::fn::mission::peekWord, self);
-    *ok = call(::game::exe::fn::other::FID_conflict_sscanf, 0, {text, ::game::exe::var::rdata::rdata_CE3A34, &value}) == 1;
+    *ok = call(::game::exe::fn::other::FID_conflict_sscanf, 0, {text, ::game::exe::var::text::formatOfInteger, &value}) == 1;
     if (!*ok) {
-        call(::game::exe::fn::hud::BSP_TextScanner_SkipWhitespace, self);
+        call(::game::exe::fn::text::skipScannedBlanks, self);
         *ok = 0;
         return 0;
     }
@@ -72,9 +72,9 @@ s32 readInteger(TextScanner* self, u8* ok) {
 float readFloat(TextScanner* self, u8* ok) {
     float value;
     const u32 text = call(::game::exe::fn::mission::peekWord, self);
-    *ok = call(::game::exe::fn::other::FID_conflict_sscanf, 0, {text, ::game::exe::var::rdata::rdata_CE4334, &value}) == 1;
+    *ok = call(::game::exe::fn::other::FID_conflict_sscanf, 0, {text, ::game::exe::var::text::formatOfFloat, &value}) == 1;
     if (!*ok) {
-        call(::game::exe::fn::hud::BSP_TextScanner_SkipWhitespace, self);
+        call(::game::exe::fn::text::skipScannedBlanks, self);
         *ok = 0;
         return 0.0f;
     }

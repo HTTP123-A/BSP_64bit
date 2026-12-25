@@ -131,11 +131,6 @@ void ShaderBinaryCacheRecord_Destroy(ShaderBinaryCacheRecord* self) {
     as<String>(self)->destroy();
 }
 
-// B34CC0
-void PooledStringAt14_ReleaseStorage(PooledStringAt14* self) {
-    self->field_14.destroy();
-}
-
 // B34E20
 ShaderField* ShaderField_ConstructNamed(ShaderField* self, String* string, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     self->name = 0;
@@ -342,7 +337,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::ShaderInterpolatorWordArray_Resize), "auto_render", "ShaderInterpolatorWordArray_Resize", GAME_MEMBER(ShaderInterpolatorWordArray_Resize)},
     {s32(game::exe::fn::render::BSP_ShaderBuilder_AppendInterpolatorMapping), "auto_render", "ShaderBuilder_AppendInterpolatorMapping", enter_B34AA0},
     {EXE_ROW(fn::render::BSP_ShaderBinaryCacheRecord_Destroy), "auto_render", "ShaderBinaryCacheRecord_Destroy", GAME_MEMBER(ShaderBinaryCacheRecord_Destroy)},
-    {EXE_ROW(fn::render::PooledStringAt14_ReleaseStorage), "auto_render", "PooledStringAt14_ReleaseStorage", GAME_MEMBER(PooledStringAt14_ReleaseStorage)},
     {EXE_ROW(fn::render::BSP_ShaderField_ConstructNamed), "auto_render", "ShaderField_ConstructNamed", GAME_MEMBER(ShaderField_ConstructNamed)},
     {EXE_ROW(fn::render::BSP_ShaderField_ConstructComponentSwizzle), "auto_render", "ShaderField_ConstructComponentSwizzle", GAME_MEMBER(ShaderField_ConstructComponentSwizzle)},
     {EXE_ROW(fn::render::BSP_ShaderSource_AppendCStringLine), "auto_render", "ShaderSource_AppendCStringLine", GAME_MEMBER(ShaderSource_AppendCStringLine)},

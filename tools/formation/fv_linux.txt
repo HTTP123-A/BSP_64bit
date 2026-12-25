@@ -1,0 +1,54 @@
+# fv_linux.txt - G64_INPUT script of the formation screen flight on Linux (fly_formation_linux.sh; the same steps as fly_formation.sh on Windows).
+# The test driver (G64_TEST ...;formation=30, test/formation_test.cpp) starts the mission and opens the screen 30 s after the player steers a ship;
+# '=' x3 zoom in, '-' x8 zoom out to the limit, '=' x6 about 2x; the driver then puts the cursor on a member ship; a left press, two moves, release.
+state 13 900
+unit 300
+w 45
+mark FV zoom in
+key Equals
+w 1
+key Equals
+w 1
+key Equals
+w 1
+w 4
+mark FV zoom out
+key Minus
+w 1
+key Minus
+w 1
+key Minus
+w 1
+key Minus
+w 1
+key Minus
+w 1
+key Minus
+w 1
+key Minus
+w 1
+key Minus
+w 1
+w 4
+mark FV zoom in again
+key Equals
+w 1
+key Equals
+w 1
+key Equals
+w 1
+key Equals
+w 1
+key Equals
+w 1
+key Equals
+w 1
+w 8
+mark FV drag
+click left 3000
+w 0.5
+move 30 -20 6
+w 0.5
+move 30 -20 6
+w 5
+mark FV done

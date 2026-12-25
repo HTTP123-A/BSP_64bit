@@ -1,0 +1,13 @@
+# Options > Audio: master volume two steps down, ACCEPT
+row options 1
+key Return
+screen options 2
+row page 0
+key Left
+w 0.6
+key Left
+w 0.6
+mark ACCEPT on Audio
+key Return
+screen options 0 30
+w 1

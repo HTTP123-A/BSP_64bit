@@ -102,7 +102,7 @@ inline void getEffectPlace(const PointEffect* effect, Vec3* out) { thiscall<void
 inline void dropParent(Ptr32<Node>* parent) { thiscall<void, ::game::exe::fn::effects::PointEffect_ConsumeParentReference>(parent, nullptr); }
 inline void appendInstance(InstanceList* list, Ptr32<EffectInstance>* instance) { thiscall<void, ::game::exe::fn::other::BSP_PointEffectReferenceArray_Append>(list, instance); }
 inline void eraseInstanceAt(InstanceList* list, Ptr32<Ptr32<EffectInstance>>* cursor) { thiscall<void, ::game::exe::fn::other::BSP_PointEffectReferenceArray_EraseUnordered>(list, cursor); }
-inline void eraseEffectAt(Array<Ptr32<PointEffect>>* list, Ptr32<Ptr32<PointEffect>>* cursor) { thiscall<void, ::game::exe::fn::other::BSP_LiveEffectReferenceArray_EraseUnordered>(list, cursor); }
+inline void eraseEffectAt(Array<Ptr32<PointEffect>>* list, const Ptr32<Ptr32<PointEffect>>* cursor) { thiscall<void, ::game::exe::fn::other::BSP_LiveEffectReferenceArray_EraseUnordered>(list, cursor); }
 inline void resizeInstanceList(InstanceList* list, int32_t count) { thiscall<void, ::game::exe::fn::other::BSP_PointEffectReferenceArray_Resize_Provisional>(list, count); }
 inline void assignInstance(Ptr32<EffectInstance>* to, const Ptr32<EffectInstance>* from) { thiscall<void, ::game::exe::fn::other::BSP_RetainedReference_AssignFromSlot>(to, from); }
 constexpr uint32_t kReserveInstances = ::game::exe::fn::other::BSP_PointEffectReferenceArray_Reserve_Provisiona, kReserveSamples = ::game::exe::fn::sound::BSP_EffectSoundSamples_Reserve;                      // the functions a resize calls for more room

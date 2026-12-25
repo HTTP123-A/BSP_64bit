@@ -36,11 +36,11 @@ inline s32 BitCursor_ReadBoolean(Word self, Word a1) { return callVia<s32>(k3_00
 inline s32 BitCursor_ReadWordBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428E30, game::exe::fn::reader::bits, self, {a1, a2}); }
 inline s32 BitCursor_ReadNumericFloat(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_004293F0, game::exe::fn::reader::float32, self, {a1, a2, a3, a4, a5}); }
 inline s32 BitCursor_ReadNumericFloatArray(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<s32>(k3_004294F0, game::exe::fn::other::BSP_BitCursor_ReadNumericFloatArray, self, {a1, a2, a3, a4, a5, a6}); }
-inline Object_31* function_4C8B80(Word self, Word a1, Word a2) { return callVia<Object_31*>(k3_004C8B80, game::exe::fn::shared::fn_4C8B80, self, {a1, a2}); }
+inline Object_31* function_4C8B80(Word self, Word a1, Word a2) { return callVia<Object_31*>(k3_004C8B80, game::exe::fn::awards::findCounter, self, {a1, a2}); }
 inline Object_7* NativeRenderResourceAliasNode_AllocateCopy(Word a1, Word a2, Word a3) { return callVia<Object_7*>(k3_004CE6F0, game::exe::fn::render::BSP_NativeRenderResourceAliasNode_AllocateCopy, 0, {a1, a2, a3}); }
 inline s32 NativeAliasList_GrowCount(Word self, Word a1) { return callVia<s32>(k3_004CE780, game::exe::fn::other::BSP_NativeAliasList_GrowCount, self, {a1}); }
-inline Object_30* RenderAliasList_EraseNode(Word self, Word a1, Word a2, Word a3) { return callVia<Object_30*>(k3_004D0990, game::exe::fn::render::BSP_RenderAliasList_EraseNode, self, {a1, a2, a3}); }
-inline s32* STL_CaseInsensitiveStringIntMap_Index(Word self, Word a1) { return callVia<s32*>(k3_005070C0, game::exe::fn::other::STL_CaseInsensitiveStringIntMap_Index, self, {a1}); }
+inline Object_30* RenderAliasList_EraseNode(Word self, Word a1, Word a2, Word a3) { return callVia<Object_30*>(k3_004D0990, game::exe::fn::text::eraseFromNameList, self, {a1, a2, a3}); }
+inline s32* STL_CaseInsensitiveStringIntMap_Index(Word self, Word a1) { return callVia<s32*>(k3_005070C0, game::exe::fn::awards::counterFor, self, {a1}); }
 inline s32 function_5FE8B0(Word self, Word a1) { return callVia<s32>(k3_005FE8B0, game::exe::fn::menu::fn_5FE8B0, self, {a1}); }
 inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_00694A60, game::exe::fn::entity::watch, self, edx_); }
 inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_006952A0, game::exe::fn::entity::watchEnds, self, edx_); }

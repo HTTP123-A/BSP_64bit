@@ -2,12 +2,13 @@
 #pragma once
 #include "../runtime/guest.h"
 #include "r4_ipc.h"
+#include <atomic>
 #include <initializer_list>
 #include <string>
 namespace x32::ring {
 std::string out_path(const std::string& name);     // absolute path beside the exe
 float mission_clock();                             // game seconds since the mission began, -1 = no mission
-extern bool on, drop;                              // on = a renderer reads the ring; drop = it is behind: the draws of this frame are left out
+extern std::atomic<bool> on; extern bool drop;     // on = a renderer reads the ring (off from any thread); drop = it is behind: the draws of this frame are left out
 bool start(u32 window, int mode);                  // [d3d9] renderer=1 or 2, called by the thread that owns the window; false = no picture, the game runs on
 u8* begin(u16 op, u32 bytes, u16 flags = 0);       // room for one record, null when off
 template <class T> T* rec(u16 op, u32 extra = 0) { return (T*)begin(op, sizeof(T) + extra); }
@@ -31,6 +32,7 @@ bool gone(); bool restart(u32 window);
 // and not while the caller holds the loader lock. true = closed; false = not within ms (then the process should end anyway, but say so in the log)
 bool close(u32 ms = 8000);
 void stop_renderer();                              // close(1900): what ring.cpp gives to quit_add
+bool screenshot();                                 // the screenshot key: the renderer saves the next finished frame as a PNG (folder and name: renderer shot_file.h); false = no renderer
 bool ui(const void* frame, size_t bytes);          // the 2D layer over every present (shared/ui_layer.h), any thread; false = this renderer has none (host process, old DLL)
 #ifndef _WIN32
 extern void* (*window_of)(u32 guest_hwnd);          // Linux: guest HWND -> SDL_Window* (set by the window side); null = the renderer runs off screen

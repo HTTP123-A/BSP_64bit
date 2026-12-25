@@ -8,11 +8,8 @@ namespace game::xrender410630e {
 struct RenderEntryArray;
 struct CriticalSection;
 struct RenderEntryCache;
-struct StructuredReader;
-struct Object_5;
 struct CausticsTextureSource;
 struct ArchiveReaderRef;
-struct Object_8;
 struct Object_9;
 struct Object_10;
 
@@ -34,15 +31,6 @@ struct RenderEntryCache {
     CriticalSection field_10;
 };
 static_assert(sizeof(RenderEntryCache) == 0x14);
-struct StructuredReader {
-    Ref<Object_8> field_0;
-};
-static_assert(sizeof(StructuredReader) == 0x4);
-struct Object_5 {
-    s32 field_0;
-    Ref<s32> field_4;
-};
-static_assert(sizeof(Object_5) == 0x8);
 struct CausticsTextureSource {
     u8 unknown_0[0x8];
     s32 shoreWaveTextureSource1;
@@ -57,10 +45,6 @@ struct ArchiveReaderRef {
     Ref<Object_9> field_8;
 };
 static_assert(sizeof(ArchiveReaderRef) == 0xC);
-struct Object_8 {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Object_8) == 0x4);
 struct Object_9 {
     u8 unknown_0[0x4];
 };

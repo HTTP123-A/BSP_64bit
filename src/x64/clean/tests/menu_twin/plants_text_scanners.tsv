@@ -1,0 +1,61 @@
+peek: the line counts twice	own/text/word_scanner.h>own/text/scene_tokenizer.cpp	++s.line;	s.line += 2;
+peek: the end is not marked	own/text/word_scanner.h>own/text/scene_tokenizer.cpp	            s.atEnd = 1;\n	
+advance: the character taken is not kept	own/text/word_scanner.h>own/text/scene_tokenizer.cpp	        s.current = s.next;\n        s.hasNext = 0;	        s.hasNext = 0;
+blanks: the comma is none	own/text/word_scanner.h>own/text/scene_tokenizer.cpp	return isOneOf(character, Source::blanks()); }	return character != ',' && isOneOf(character, Source::blanks()); }
+comment: the new line belongs to it	own/text/word_scanner.h>own/text/scene_tokenizer.cpp	while (!s.atEnd && s.next !=	while (!s.atEnd && s.current !=
+comment: ends at any star	own/text/word_scanner.h>own/text/scene_tokenizer.cpp	!(s.current == '*' && s.next == '/')	!(s.current == '*')
+comment: a slash alone is one	own/text/word_scanner.h>own/text/scene_tokenizer.cpp	if (s.current == '/' && s.next == '/') while	if (s.current == '/') while
+comment: at the end there is a word	own/text/word_scanner.h>own/text/scene_tokenizer.cpp	        } while (!s.atEnd);\n        return false;	        } while (!s.atEnd);\n        return true;
+word: a delimiter is no word of its own	own/text/word_scanner.h>own/text/scene_tokenizer.cpp	        if (isOneOf(s.current, s.delimiters.get())) return add(s.current);\n	
+word: a delimiter does not end it	own/text/word_scanner.h>own/text/scene_tokenizer.cpp	!isBlank(peek()) && !isOneOf(peek(), s.delimiters.get());	!isBlank(peek());
+quotes: not remembered	own/text/word_scanner.h>own/text/scene_tokenizer.cpp	            s.isQuoted = 1;\n	
+quotes: the closing one stays	own/text/word_scanner.h>own/text/scene_tokenizer.cpp	                if (peek() == '"') {\n                    advance();\n	                if (peek() == '"') {\n
+quotes: a blank ends them	own/text/word_scanner.h>own/text/scene_tokenizer.cpp	if (peek() == '"') {	if (peek() == '"' || isBlank(peek())) {
+peek word: quotes of the last word	own/text/word_scanner.h>own/text/scene_tokenizer.cpp	        s.isQuoted = 0;\n	
+peek word: the end is seen at once	own/text/word_scanner.h>own/text/scene_tokenizer.cpp	        s.wasAtEnd = s.atEnd;\n        s.word[0] = 0;\n        peek();\n	        s.word[0] = 0;\n        peek();\n        s.wasAtEnd = s.atEnd;\n
+peek word: read again	own/text/word_scanner.h>own/text/scene_tokenizer.cpp	        s.hasWord = 1;\n        return s.word;\n    }\n    void takeWord	        return s.word;\n    }\n    void takeWord
+take: without its end	own/text/word_scanner.h>own/text/scene_tokenizer.cpp	std::strlen(s.word) + 1);	std::strlen(s.word));
+take: stays ahead	own/text/word_scanner.h>own/text/scene_tokenizer.cpp	        s.hasWord = 0;\n	
+missing: an empty text in quotes, too	own/text/word_scanner.h>own/text/scene_tokenizer.cpp	(!s.word[0] && !s.isQuoted)	!s.word[0]
+missing: the end is not asked	own/text/word_scanner.h>own/text/scene_tokenizer.cpp	return s.wasAtEnd || (	return (
+skip: only one blank	own/text/word_scanner.h>own/text/scene_tokenizer.cpp	            advance();\n        } while (!s.atEnd);\n        s.wasAtEnd	            advance();\n        } while (false);\n        s.wasAtEnd
+skip: not remembered	own/text/word_scanner.h>own/text/scene_tokenizer.cpp	        } while (!s.atEnd);\n        s.wasAtEnd = s.atEnd;	        } while (!s.atEnd);
+skip: at the end nothing more is read	own/text/word_scanner.h>own/text/scene_tokenizer.cpp	if (!isBlank(s.next) || !peek()) break;	if (!isBlank(s.next) || s.atEnd) break;
+accept: with case	own/text/word_scanner.h>own/text/scene_tokenizer.cpp	compareNames(a, b) == 0); }	std::strcmp(a, b) == 0); }
+accept: any word	own/text/word_scanner.h>own/text/scene_tokenizer.cpp	if (!sameWord(peekWord(), keyword)) return false;	peekWord();
+text: an empty one is good	own/text/word_scanner.h>own/text/scene_tokenizer.cpp	*ok = !s.wasAtEnd && s.word[0];	*ok = !s.wasAtEnd && (s.word[0] || s.isQuoted);
+text: answers the word behind it	own/text/word_scanner.h>own/text/scene_tokenizer.cpp	        takeWord();\n        return s.word;\n	        takeWord();\n        return peekWord();\n
+text: nothing is skipped	own/text/word_scanner.h>own/text/scene_tokenizer.cpp	            skipBlanks();\n            return peekWord();	            return peekWord();
+memory: reads one behind the end	own/text/scene_tokenizer.cpp	if (t.position >= t.size) return false;	if (t.position > t.size) return false;
+is integer: as a float	own/text/scene_tokenizer.cpp	return parse(peekWord(t), exe::var::text::formatOfInteger, value); }	return parse(peekWord(t), exe::var::text::formatOfFloat, value); }
+is float: as an integer	own/text/scene_tokenizer.cpp	return parse(peekWord(t), exe::var::text::formatOfFloat, value); }	return parse(peekWord(t), exe::var::text::formatOfInteger, value); }
+bool: 0 is none	own/text/scene_tokenizer.cpp	*ok = value == 0 || value == 1;	*ok = value == 1;
+bool: every number is one	own/text/scene_tokenizer.cpp	*ok = value == 0 || value == 1;	*ok = value != -1;
+bool: all but 0 is yes	own/text/scene_tokenizer.cpp	    return value == 1;	    return value != 0;
+expect: nothing is skipped	own/text/scene_tokenizer.cpp	if (acceptWord(t, keyword)) return true;\n    skipBlanks(t);	if (acceptWord(t, keyword)) return true;
+word: not taken	own/text/scene_tokenizer.cpp	    takeWord(t);\n    return word;	    return word;
+read bool: not taken	own/text/scene_tokenizer.cpp	    if (*ok) takeWord(t);\n    else skipBlanks(t);	    if (!*ok) skipBlanks(t);
+number: not taken	own/text/scene_tokenizer.cpp	    takeWord(t);\n    return value;\n}\ns32 readInteger	    return value;\n}\ns32 readInteger
+number: nothing is skipped	own/text/scene_tokenizer.cpp	        skipBlanks(t);\n        return 0;	        return 0;
+unit: times instead of through	own/text/scene_tokenizer.cpp	pair.isInverse ? pair.factor / value : pair.factor * value	pair.isInverse ? pair.factor * value : pair.factor * value
+unit: the way back as the way there	own/text/scene_tokenizer.cpp	: value / pair.factor;	: value * pair.factor;
+unit: the inverse way back in one step	own/text/scene_tokenizer.cpp	static_cast<float>(kept(kept(1.0 / value) / pair.factor))	pair.factor / value
+unit: the wanted one stays ahead	own/text/scene_tokenizer.cpp	if (scan(t).isMissing() || acceptWord(t, wanted)) return value;	if (scan(t).isMissing() || sameWord(unit, wanted)) return value;
+unit: the last pair is not asked	own/text/scene_tokenizer.cpp	i < global<s32>(exe::var::mission::unitTableCount)	i < global<s32>(exe::var::mission::unitTableCount) - 1
+unit: only this one is compared	own/text/scene_tokenizer.cpp	sameWord(unit, pair.from.get()) && sameWord(wanted, pair.to.get())	sameWord(unit, pair.from.get())
+escapes: a strange one stays	own/text/scene_tokenizer.cpp	        else if (*from == 'q') *to++ = '"';	        else if (*from == 'q') *to++ = '"';\n        else *to++ = *from;
+escapes: r is the new line	own/text/scene_tokenizer.cpp	else if (*from == 'n')	else if (*from == 'r')
+escapes: on behind the end	own/text/scene_tokenizer.cpp	        if (!*++from) break; 	        ++from; 
+construct: only the word is emptied	own/text/scene_tokenizer.cpp	sizeof t->words.word + sizeof t->words.token);	sizeof t->words.word);
+construct: the line stays	own/text/scene_tokenizer.cpp	    t->words.line = 0;\n	
+construct: always the usual delimiters	own/text/scene_tokenizer.cpp	    if (delimiters) {	    if (delimiters && *delimiters) {
+construct: one byte less	own/text/scene_tokenizer.cpp	std::strlen(delimiters)) + 2)	std::strlen(delimiters)) + 1)
+construct: the name is not given back	own/text/scene_tokenizer.cpp	    name.destroy();\n    return t;	    return t;
+destroy: the usual delimiters, too	own/text/scene_tokenizer.cpp	if (t->words.delimiters.address != global<u32>(exe::var::text::usualDelimiters)) release	release
+destroy: the file stays	own/text/scene_tokenizer.cpp	    t->file.set(nullptr);\n	    t->file.address = 0;\n
+stream: two at a time	own/text/text_scanner.cpp	{&to, 1, &got}	{&to, 2, &got}
+stream: what it got is not asked	own/text/text_scanner.cpp	return got != 0;	return true;
+stream: next is only a look	own/text/text_scanner.cpp	scan(t).advance()	scan(t).peek()
+stream: a keyword is not taken	own/text/text_scanner.cpp	return scan(t).accept(keyword);	return sameWord(scan(t).peekWord(), keyword);
+stream: the text is a word	own/text/text_scanner.cpp	return scan(t).readText(ok);	{ *ok = 1; return scan(t).peekWord(); }
+stream: blanks are not skipped	own/text/text_scanner.cpp	{ scan(t).skipBlanks(); }	{ scan(t).peek(); }

@@ -117,7 +117,7 @@ at884C1F:
     ecx = eax;
     word4 = 0xFFFFFFFFu;
     memory<u32>(edi + 4) = eax;
-    enter(c, entry - 0x28, game::exe::fn::script::BSP_LuaMachine_RunString, game::exe::fn::script::BSP_MissionLuaHost_Initialize + 0x5C);  // LuaMachine_RunString
+    enter(c, entry - 0x28, game::exe::fn::script::runString, game::exe::fn::script::BSP_MissionLuaHost_Initialize + 0x5C);  // LuaMachine_RunString
     ecx = memory<u32>(game::exe::var::data::data_E0B7BC);
     esi = 0;
     if (ecx == 0) goto at884C74;

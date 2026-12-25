@@ -56,7 +56,9 @@ def check():
     if '00A39500:auto_network=0' not in switches or '00A39500:net_offline=1' not in switches:
         bad.append('A39500: expected the offline socket closer')
     clean = OWN.parent
-    files = list(clean.rglob('*.cpp')) + list((ROOT / 'src/game/core').rglob('*.cpp'))
+    # tests/core_twin runs the exe's translation offline and sets the console's place itself; nothing of it is in the game
+    twin = clean / 'tests/core_twin'
+    files = [p for p in clean.rglob('*.cpp') if twin not in p.parents] + list((ROOT / 'src/game/core').rglob('*.cpp'))
     files.append(ROOT / 'src/game/hard_lift/src/app/app.h')
     for path in files:
         data = path.read_bytes()

@@ -40,7 +40,7 @@ at5FD396:
     word1C = 0;
     word20 = 0;
     word24 = eax;
-    enter(c, entry - 0x24, game::exe::fn::script::BSP_LuaMachine_RunString, game::exe::fn::script::BSP_HudPauseScreen_RunLuaCommand + 0x51);  // LuaMachine_RunString
+    enter(c, entry - 0x24, game::exe::fn::script::runString, game::exe::fn::script::BSP_HudPauseScreen_RunLuaCommand + 0x51);  // LuaMachine_RunString
     { const u32 result = u32(eax); zero = result == 0; }
     eax = esi;
     if (zero) goto at5FD3C8;

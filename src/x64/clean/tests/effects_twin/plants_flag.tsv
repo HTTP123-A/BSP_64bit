@@ -1,0 +1,15 @@
+one side is locked	own/effects/flag_cloth_lock.cpp	kSides = 2	kSides = 1
+the back side takes the normals of the front	own/effects/flag_cloth_lock.cpp	points + i, place, {normal.x * kNormalScale	points + i, place, {-normal.x * kNormalScale
+the length of the normals	own/effects/flag_cloth_lock.cpp	kNormalScale = 0.5f	kNormalScale = 1.0f
+columns and rows are swapped	own/effects/flag_cloth_lock.cpp	static_cast<float>(i % columns)	static_cast<float>(i / columns)
+the last column is not the edge	own/effects/flag_cloth_lock.cpp	static_cast<float>(columns - 1)	static_cast<float>(columns)
+the last row is not the edge	own/effects/flag_cloth_lock.cpp	static_cast<float>(rows - 1)	static_cast<float>(rows)
+the picture is not stretched to its corner	own/effects/flag_cloth_lock.cpp	first + (last - first) * share	first + last * share
+no colour bytes at place 0	own/effects/flag_cloth_lock.cpp	if (stream.colourAt >= 0)	if (stream.colourAt > 0)
+no alpha	own/effects/flag_cloth_lock.cpp	stream.blueAt, stream.alphaAt})	stream.blueAt})
+not quite white	own/effects/flag_cloth_lock.cpp	kWhite = ~0u	kWhite = ~0u >> 8
+a stream without bytes is asked for	own/effects/flag_cloth_lock.cpp	return stream.bytes && call(	return call(
+the answer of the check is ignored	own/effects/flag_cloth_lock.cpp	if (isWritable(stream, vertexCount)) writePoints	isWritable(stream, vertexCount); writePoints
+the check forgets the place in the vertex	own/effects/flag_cloth_lock.cpp	stream.bytes.address + stream.placeAt	stream.bytes.address
+unlocked under no lock	own/effects/flag_cloth_lock.cpp	if (isWritable(stream, vertexCount)) writePoints(*cloth, stream);	if (isWritable(stream, vertexCount)) writePoints(*cloth, stream); callVirtual(cloth->vertices.get(), kUnlockVertices); return;
+another table slot	own/effects/flag_cloth_lock.cpp	kUnlockVertices = 5	kUnlockVertices = 3

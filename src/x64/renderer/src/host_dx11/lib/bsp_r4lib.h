@@ -25,7 +25,9 @@ struct InitDesc {
     const wchar_t* logPath = nullptr;       // log file (appended). nullptr = bsp_r4lib.log in the current folder
     void* window = nullptr;                 // HWND to present into (a child window with its own swap chain fills its client area)
                                             // nullptr = the renderer's own window (on screen, or off screen with `offscreen`)
-    bool offscreen = false;                 // own window off screen (tests / replay); synchronous ocean read-back (deterministic)
+    bool offscreen = false;                 // own window off screen (tests / replay)
+    bool replay = false;                    // a trace is played back: the ocean read-back waits for the GPU, so every run is the same. Never for a game that is flown: a
+                                            // hidden flight then measures a stall of 13 .. 140 ms every 30th frame that no player has (25.12, rt_linux3080 fault 1)
     bool vsync = false;
     uint32_t msaa = 1;                      // MSAA cap (the ResetRec's request is limited to this)
     const char* vOptions = nullptr;         // host [v] options, same keys as bsp_ultra.ini [v] / --v, e.g. "post_native=1,white_guard=10"

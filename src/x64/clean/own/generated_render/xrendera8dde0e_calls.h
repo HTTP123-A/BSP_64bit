@@ -28,7 +28,6 @@ inline s32 DirectionalShadow_FitCascade(Word self, Word a1, Word a2, Word a3) { 
 inline s32 ShadowJob_Get(Word self) { return callVia<s32>(k3_00A8E090, game::exe::fn::render::BSP_ShadowJob_Get, self); }
 inline s32 DirectionalShadowOwner_Construct(Word self, Word a1) { return callVia<s32>(k3_00A8FA30, game::exe::fn::render::BSP_DirectionalShadowOwner_Construct, self, {a1}); }
 inline Object_10* SystemShadowTarget_GetColorTexture(Word self) { return callVia<Object_10*>(k3_00A8FD90, game::exe::fn::render::SystemShadowTarget_GetColorTexture, self); }
-inline Object_10* SystemShadowTarget_GetDepthTexture(Word self) { return callVia<Object_10*>(k3_00A8FDB0, game::exe::fn::render::SystemShadowTarget_GetDepthTexture, self); }
 inline s32 RenderCommand_SetMetadata(Word self, Word a1) { return callVia<s32>(k3_00B1BF50, game::exe::fn::render::BSP_RenderCommand_SetMetadata, self, {a1}); }
 inline s32 RenderCommandQueue_SetLastCommandMetadata(Word self, Word a1) { return callVia<s32>(k3_00B1CB50, game::exe::fn::render::BSP_RenderCommandQueue_SetLastCommandMetadata, self, {a1}); }
 inline s32 RenderCommand_SetDiagnosticName(Word self, Word a1) { return callVia<s32>(k3_00B1D910, game::exe::fn::render::BSP_RenderCommand_SetDiagnosticName, self, {a1}); }

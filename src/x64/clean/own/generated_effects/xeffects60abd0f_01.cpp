@@ -4,6 +4,7 @@
 #include "xeffects60abd0f_calls.h"
 #include "../auto/plain_support.h"
 #include "own/weapons/director/state/orders.h"
+#include "own/weapons/parts/weapon_line.h"
 
 namespace game::xeffects60abd0f {
 namespace {
@@ -439,6 +440,7 @@ at1251526:
     enterPatch(c, esp, patch1251617_60ABD0, 0x1251535u);
     memory<u8>(edi) = u8(0);
 at1251538:
+    edi += weapon_line::apart(pointer<char>(game::exe::var::ultra::ultra_1255100), 256);   // by hand (locleft): name and number apart, for the text lookup
     eax = edi;
     eax -= game::exe::var::ultra::ultra_1255100;
     memory<u32>(game::exe::var::ultra::ultra_1255020) = eax;
@@ -1962,7 +1964,7 @@ at60BBDC:
     enter(c, entry - 0x1D4, game::exe::fn::input::get, game::exe::fn::planes::BSP_HudPlaneEffectsScreen_Update + 0x1011);  // InputManager_GetSingleton
     ecx = memory<u32>(eax + 4);
     ecx += 0x1E90u;
-    enter(c, entry - 0x1D4, game::exe::fn::camera::BSP_InputAction_AnyBindingForcesUnitScale, game::exe::fn::planes::BSP_HudPlaneEffectsScreen_Update + 0x101F);  // InputAction_AnyBindingForcesUnitScale
+    enter(c, entry - 0x1D4, game::exe::fn::input::hasScaledBinding, game::exe::fn::planes::BSP_HudPlaneEffectsScreen_Update + 0x101F);  // InputAction_AnyBindingForcesUnitScale
     setLow(ebx, u8(eax));
     part<u8>(word19C, 3) = u8(u8(ebx));
     enter(c, entry - 0x1D4, game::exe::fn::input::get, game::exe::fn::planes::BSP_HudPlaneEffectsScreen_Update + 0x102A);  // InputManager_GetSingleton

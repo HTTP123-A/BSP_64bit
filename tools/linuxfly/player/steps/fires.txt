@@ -1,0 +1,3 @@
+# the ships of fires_tail.lua burn since clock 40 s
+clock 75 400
+mark ships burn

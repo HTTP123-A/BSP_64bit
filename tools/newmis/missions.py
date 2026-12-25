@@ -41,7 +41,9 @@ CLASSES = {
     'Baltimore': (295, 'DestroyerGen', 'USA\\SEA\\Farragut-class'),
 }
 # shore batteries (LandFort, top-level entities as in bsm_06): LandFortClasses enum name -> (id, template text)
-FORTS = {'coastal_gun_jap': (450, 'Japan\\LAND\\Coastal Gun, Japanese')}
+FORTS = {'coastal_gun_jap': (450, 'Japan\\LAND\\Coastal Gun, Japanese'), 'heavy_aa_jap': (452, 'Japan\\LAND\\Heavy AA, Japanese'),
+         'oiltank_big': (571, 'Landforts\\Piers\\Oil Tank, Big'), 'watchtower': (564, 'Landforts\\Towers\\Watchtower, 01')}   # bigmap1
+ARMED = ('Helldiver', 'Avenger')                                             # carrier planes whose ready squadrons carry equipment 1 (bomb / torpedo)
 ALLIED, JAPANESE = 'Allied', 'Japanese'
 
 
@@ -51,8 +53,18 @@ def U(name, cls, x, z, hdg, party, race, gui, player=False, follow=None, speed=8
 
 
 def F(name, cls, x, z, hdg, party, race, stance='HoldFire'):
-    """a shore battery (LandFort), snapped to the terrain"""
+    """a shore battery (LandFort); layer.py puts it at the height of the terrain"""
     return dict(name=name, cls=cls, x=float(x), z=float(z), hdg=float(hdg), party=party, race=race, stance=stance)
+
+
+def CV(name, cls, x, z, hdg, party, race, gui, planes, **kw):
+    """a carrier; planes = [(plane class, number on board)], the first eight are also a ready squadron of three (bigmap1)"""
+    return dict(U(name, cls, x, z, hdg, party, race, gui, **kw), planes=planes)
+
+
+def PL(name, cls, x, z, y, hdg, party, race, wing, hidden=True, speed=400.0):
+    """a squadron in the air at height y (bigmap1)"""
+    return dict(U(name, cls, x, z, hdg, party, race, '', speed=speed, hidden=hidden), y=float(y), wing=wing)
 
 
 def column(names_classes_guis, x0, z0, hdg, gap, party, race, lead_player=False, speed=8.0, stance='FreeFire'):
@@ -92,9 +104,12 @@ MISSIONS.append(dict(
     id='WW2SAVO', key='savo', script='newmis/ww2_savo_island', template='missions/COTP-USN/usn_05_guadalcanal_1st_battle',
     border=(46000, 40000), title='Battle of Savo Island', side='japanese', group='japan',
     units=SAVO_IJN + SAVO_SOUTH + SAVO_NORTH + SAVO_PICKETS,
-    paths={'IJNRoute': [(-14500, 1500), (-10000, 300), (-6000, 1000), (-3000, -1000), (1500, 2500), (3000, 7000), (-1000, 12500), (-9000, 13000)],
-           'SouthPatrol': [(-3500, -1800), (1500, -4500), (-4500, -1200)],
-           'NorthPatrol': [(0, 6000), (2500, 10500), (6500, 9500), (4000, 5000)],
+    # the corners are round: at one of 50 degrees and more the leading ship stops dead (flights of 25.12). The two Allied groups keep short beats across the way
+    # of the column (check N9), else it passes a dark sea: with the long ones of 22.12 the southern group was 4 km away when Mikawa came by at 700 s
+    paths={'IJNRoute': [(-14500, 1500), (-10000, 300), (-6000, 1000), (-3900, -300), (-3400, -520), (-2900, -560), (-2400, -400), (1500, 2500), (2700, 5700), (2800, 7200),
+                        (2000, 9000), (-1000, 12500), (-2500, 13000), (-9000, 13000)],
+           'SouthPatrol': [(-3500, -1800), (-2300, -2000), (-4000, -1500)],
+           'NorthPatrol': [(0, 6000), (1800, 7800), (4200, 7400), (3000, 5600)],
            'BluePatrol': [(-9500, 11500), (-6500, 13500), (-11500, 9500)],
            'TalbotPatrol': [(-1000, 14000), (3000, 14000), (-4000, 14000)]},
     points={'Withdraw': (-12000, 12500)},
@@ -201,26 +216,71 @@ MISSIONS.append(dict(
 #    as Inchon (staged terrain): mainland west of x -500 down to a point at (1600, -2300), Wolmi-do the island x 1300..4000 z -800..2700, an
 #    island across x 2300..6000 z -3500..-4600; Flying Fish Channel = the deep water west of it, x 0..2000, then north-east round the point). Day.
 #    Six destroyers anchor close off Wolmi-do as bait so that the hidden batteries show themselves; four cruisers fire from further out.
+#    B20.11 PW04: the anchorage is the channel south of Wolmi-do (3600, -1500). Flights PW04 D1-D4 (big, 23.12): the destroyers fired at none
+#    but the lowest shore batteries. The reason, found 24.12 (ddshore): the scene had the batteries at 0 m, 3.5-7 m under the ground, and a dual-purpose
+#    gun (every US destroyer gun) asks for a free line to 5 m above its target, an 8 / 6 inch gun does not. The layer now writes the height of the
+#    ground. (The gunnery AI does rank a LandFort for dual-purpose guns.) NOT FLOWN since: the plan below is from before. So the destroyers are the bait (as in 1950) and the cruisers do the killing from two stations that between them see
+#    every gun: Toledo and Rochester east of the islands, Jamaica and Kenya south of the channel.
+#    Flights R2-R4: at the anchorage the destroyer column trailed back into the narrows (now they spread to berths DDStation2-6), and
+#    cruisers would not take the narrows or crawled over the shallows of the basin's south-east mouth - they stay outside.
 # ============================================================================================================================================
 P04_DD = column([('Mansfield', 'AllenMSumner', 'USS Mansfield'), ('DeHaven', 'AllenMSumner', 'USS De Haven'),
                  ('Swenson', 'AllenMSumner', 'USS Lyman K. Swenson'), ('Collett', 'AllenMSumner', 'USS Collett'),
                  ('Gurke', 'Gearing', 'USS Gurke'), ('Henderson', 'Gearing', 'USS Henderson')], 1000, -7500, 0, 450, ALLIED, 'USA', speed=5.0)
-P04_CA = [U('Toledo', 'Baltimore', 2000, -10400, 0, ALLIED, 'USA', 'USS Toledo', speed=4.0),        # out of their 9 km gun range of every battery
-          U('Rochester', 'Baltimore', 3000, -10600, 0, ALLIED, 'USA', 'USS Rochester', speed=4.0),
-          U('Jamaica', 'PACK3_Fiji', 4000, -10600, 0, ALLIED, 'GB', 'HMS Jamaica', speed=4.0),
-          U('Kenya', 'PACK3_Fiji', 4900, -10300, 0, ALLIED, 'GB', 'HMS Kenya', speed=4.0)]
+P04_CA = [U('Toledo', 'Baltimore', 7000, -11000, 0, ALLIED, 'USA', 'USS Toledo', speed=4.0),         # east of the islands; out of reach of every gun
+          U('Rochester', 'Baltimore', 7600, -11400, 0, ALLIED, 'USA', 'USS Rochester', speed=4.0),   # at the start, so the destroyers are in before the
+          U('Jamaica', 'PACK3_Fiji', 2500, -10500, 0, ALLIED, 'GB', 'HMS Jamaica', speed=4.0),       # cruisers can fire (flight R7: from nearer starts
+          U('Kenya', 'PACK3_Fiji', 3300, -10800, 0, ALLIED, 'GB', 'HMS Kenya', speed=4.0)]           # all eight were silent before the destroyers anchored)
 for u in P04_DD + P04_CA:
     u['player'] = True
+# flights R2-R6 (23.12): the ships only ever silenced the guns they could see within their own reach - the old Wolmi-do guns stood on the far
+# (west) side of the island's 50-100 m ridge from the anchorage east of it, the Inchon-shore guns 5.5-6.2 km away. B20.11 PW04 (flights R1-R6a
+# on big, batteries still under the ground, see above): only the cruisers' main guns engaged a battery, and only a low one (ground <= 10 m) in the clear from their station at 3.5-7 km
+# (guns on a slope above the water or closer than ~3 km were never engaged). Every gun below: ground 3-10 m on a shore, a clear line from at
+# least two cruiser stations and from most destroyer berths (the guns must have something to shoot at).
 P04_BAT = [F('Battery_%d' % (i + 1), 'coastal_gun_jap', x, z, h, JAPANESE, 'Japan') for i, (x, z, h) in enumerate(
-    [(1500, 2000, 90), (1750, 1250, 90), (2250, 750, 120), (2000, 0, 150),         # Wolmi-do
-     (-1500, 1000, 90), (-750, 500, 90), (-1000, -500, 120), (-500, -1500, 150)])]   # the Inchon shore
+    [(1375, 750, 150), (1875, 0, 152), (2375, -125, 165), (3000, -500, 189), (3500, -375, 207),   # Wolmi-do, south shore
+     (250, -250, 120), (-375, 500, 125), (1125, -2375, 70)])]                       # the Inchon shore, the last one at the head of the narrows
 MISSIONS.append(dict(
     menu=False,   # B20.11 (coordinator 23.12): staged but NOT in the mission tree; auto-play cannot win it yet (ships engage only the first battery), fix in B20.12
     id='PW04', key='p04', script='newmis/pw_p04_wolmido', template='missions/COTP-USN/usn_12_indochina',
     border=(24000, 24000), title='Sitting Ducks', side='allied', group='postwar',
     units=P04_DD + P04_CA, forts=P04_BAT,
-    paths={'DDRun': [(1000, -7500), (1100, -3400), (1600, -2900), (2000, -2200), (2600, -1900), (3600, -1500), (4800, -300), (4700, 1500)]},
-    points={'Anchorage': (4700, 1500), 'CruiserLine': (1500, -6500), 'WolmiDo': (4700, 1000)},
+    paths={'DDRun': [(1000, -7500), (1100, -3400), (1600, -2900), (2000, -2200), (2600, -1900), (3600, -1500)]},
+    points={'Anchorage': (3600, -1500), 'CruiserStation1': (6750, -3000), 'CruiserStation2': (7000, -3500), 'CruiserStation3': (2250, -6000),
+            'CruiserStation4': (1500, -6000), 'DDStation2': (2900, -1750), 'DDStation3': (2550, -1850), 'DDStation4': (2650, -1450),
+            'DDStation5': (3000, -1400), 'DDStation6': (2250, -2000), 'WolmiDo': (2750, -1250)},
     date=(1950, 9, 13), pos=(-0.060, -0.228), picture='fe/missions/usn18.dds', movie='movies/Footage_USN13.bik',
     player_classes={11: 4, 308: 2, 295: 2, 263: 2},
 ))
+
+# ============================================================================================================================================
+# B20.12 NEWMIS3 (23.12), round 3: one module per mission, tools/newmis/r3_<key>.py (CLASSES: new unit classes, MISSION: the dict as above,
+# MENU: its texts.py entry, FLIGHT: the auto-play config of the hidden flights; translations in loc_<key>.tsv). Env NEWMIS_ONLY3="ID ID"
+# keeps only those round-3 / round-4 (r4_<key>.py, bigmap1) missions (a mission still being made does not break the checks of the others); unset = all.
+# ============================================================================================================================================
+def _round3():
+    import glob, importlib, os
+    only = os.environ.get('NEWMIS_ONLY3', '').replace(',', ' ').split()
+    mods = []
+    for p in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'r[34]_*.py'))):
+        mod = importlib.import_module(os.path.splitext(os.path.basename(p))[0])
+        if only and mod.MISSION['id'] not in only:
+            continue
+        if getattr(mod, 'HELD', None) and not only and not os.environ.get('NEWMIS_HELD'): continue      # 25.12: in the tree, not in a release (the reason stands in the module); NEWMIS_HELD=1 or NEWMIS_ONLY3 for its test stage
+        mods.append(mod)
+    return mods
+
+
+R3 = _round3()
+NO_UNITLIB = set()                                                          # dunkirk: civil boats without a unitlib line, each used by the game's own scenes
+def R3_MISSIONS(): return [m.MISSION for m in R3]
+for _m in R3:
+    for _k, _v in _m.CLASSES.items():
+        if _k in CLASSES and CLASSES[_k] != _v:
+            raise SystemExit('missions.py: class %s of %s differs from the one already here (%s != %s)' % (_k, _m.__name__, _v, CLASSES[_k]))
+        CLASSES[_k] = _v
+    for _k, _v in getattr(_m, 'FORTS', {}).items():                        # dunkirk, WW2NORM: a mission's own LandFort classes
+        if FORTS.setdefault(_k, _v) != _v: raise SystemExit('missions.py: fort class %s of %s differs from the one already here' % (_k, _m.__name__))
+    NO_UNITLIB |= set(getattr(_m, 'NO_UNITLIB', ()))
+    MISSIONS.append(_m.MISSION)

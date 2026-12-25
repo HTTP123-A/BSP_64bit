@@ -113,7 +113,7 @@ u32 botapproach_land_ctor_9afff0(E& e, u32 s, u32 a0, u32 ar, u32 slot) {
 template <class E>
 u32 scene_tokenizer_ctor_8d9f20(E& e, u32 s, u32 stm, u32 suffix) {
     const u32 str = s + 0x820;
-    e.w32(s, ::game::exe::var::rdata::rdata_D15FE4);
+    e.w32(s, ::game::exe::var::text::sceneTokenizerTable);
     e.w32(str, 0);
     e.w32(str + 4, 0);
     e.w32(s + 0x81C, 0);
@@ -145,14 +145,14 @@ u32 scene_tokenizer_ctor_8d9f20(E& e, u32 s, u32 stm, u32 suffix) {
     e.w32(s + 0x834, 0);
     call_v(e, vfn(e, st2, 0x24), st2, {buf, n, 0});
     if (!suffix) {
-        e.w32(s + 0x818, e.r32(::game::exe::var::data::data_E0C944));
+        e.w32(s + 0x818, e.r32(::game::exe::var::text::usualDelimiters));
         return s;
     }
-    const u32 l1 = cstrlen(e, e.r32(::game::exe::var::data::data_E0C944));
+    const u32 l1 = cstrlen(e, e.r32(::game::exe::var::text::usualDelimiters));
     const u32 l2 = cstrlen(e, suffix);
     const u32 q = call_i(e, kNewB, 0, {l2 + l1 + 2});
     e.w32(s + 0x818, q);
-    u32 src = e.r32(::game::exe::var::data::data_E0C944), d = q;
+    u32 src = e.r32(::game::exe::var::text::usualDelimiters), d = q;
     for (;;) {
         const u8 c = e.r8(src++);
         e.w8(d++, c);

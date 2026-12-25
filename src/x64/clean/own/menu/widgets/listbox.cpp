@@ -63,15 +63,15 @@ void loaded(ListBox* w) {
 }
 void setRowListener(ListBox* w, u32 listener) { w->rowListener.address = listener; }
 void setInputFilter(ListBox* w, u32 filter) { w->inputFilter = filter; }
-void setFlags(ListBox* w, u8 keepsRows, u8 b, u8 staysActive) { w->keepsRows = keepsRows; w->unknown11D = b; w->staysActive = staysActive; }
+void setFlags(ListBox* w, u8 keepsRows, u8 centresRows, u8 staysActive) { w->keepsRows = keepsRows; w->centresRows = centresRows; w->staysActive = staysActive; }
 void clearChoice(ListBox* w) { chooseNone(w); setActive(w, false); }
 void useOnly(ListBox* w, ListBox* a, ListBox* b) {                        // one of three lists is used now
     if (a != w) clearChoice(a);
     if (b != w) clearChoice(b);
     setActive(w, true);
 }
-void setShare(ListBox* w, float share, bool layRows) {
-    w->unknown124 = share;
+void setShare(ListBox* w, float width, bool layRows) {
+    w->rowWidth = width;
     if (layRows) for (const Ref<Widget>& row : w->rows) callVia<u32>(k3_00A9BB70, ::game::exe::fn::guiListbox::layoutItem, w, {row, 1});
 }
 // in a list that is not in use all rows are drawn as out of use, but for the chosen one
@@ -94,7 +94,7 @@ void applyState(void*, Widget* part, s32 state) {                         // how
 void destroyList(ListBox* w) {
     w->table = ::game::exe::vtable::MenuList;
     w->names.destroy();
-    call(::game::exe::fn::guiWidgetChildList::destroyStorage, &w->unknown14C);
+    call(::game::exe::fn::guiWidgetChildList::destroyStorage, &w->allRows);
     call(::game::exe::fn::guiWidgetChildList::destroyStorage, &w->rows);
     call(exe::fn::menu::destroyWidget, w);
 }

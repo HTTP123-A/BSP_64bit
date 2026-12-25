@@ -1,0 +1,68 @@
+submarine: table of another screen	own/menu/screens/battle_screens.cpp	constructScreen(s, ::game::exe::vtable::HudSubmarineScreen); return s;	constructScreen(s, ::game::exe::vtable::HudPlaneSpawnScreen); return s;
+submarine: the page stays	own/menu/screens/battle_screens.cpp	    s->table = ::game::exe::vtable::HudSubmarineScreen;\n    removePage(s->page.get());	    s->table = ::game::exe::vtable::HudSubmarineScreen;
+submarine: number	own/menu/screens/battle_screens.cpp	screenNumber<72>	screenNumber<71>
+submarine: goes on fading	own/menu/screens/battle_screens.cpp	    s->isFading = 0;\n    s->warningAlpha = 0;	    s->warningAlpha = 0;
+submarine: air for depth	own/menu/screens/battle_screens.cpp	setRef(s->air, Child(s->page, "sub_air_arrow_Icon").widget);	setRef(s->depth, Child(s->page, "sub_air_arrow_Icon").widget);
+submarine: other name	own/menu/screens/battle_screens.cpp	sub_depht_arrow_dest_Icon	sub_depth_arrow_dest_Icon
+pulse: turns above	own/menu/screens/battle_screens.cpp	alpha >= kBrightest	alpha > kBrightest + kStep
+pulse: step twice	own/menu/screens/battle_screens.cpp	s->warningAlpha - kStep :	s->warningAlpha - 2 * kStep :
+pulse: 0 does not turn	own/menu/screens/battle_screens.cpp	if (alpha <= 0) s->isFading = 0;\n    else if	if
+pages: not of the plane	own/menu/screens/battle_screens.cpp	collectPage<PlaneSpawnScreen>	collectPage<SubmarineScreen>
+pages: not of the submarine	own/menu/screens/battle_screens.cpp	HudSubmarineScreen_CollectChildren, collectPage<SubmarineScreen>	HudSubmarineScreen_CollectChildren, collectPage<PlaneSpawnScreen>
+plane: watches from the start	own/menu/screens/battle_screens.cpp	    s->observer.unknown10 = 0;\n	
+plane: camera not cleared	own/menu/screens/battle_screens.cpp	    s->camera.address = s->plane.address = s->deck.address = 0;\n    return s;	    s->plane.address = s->deck.address = 0;\n    return s;
+plane: end leaves the page	own/menu/screens/battle_screens.cpp	    removePage(s->page.get());\n    call(exe::fn::hud::BSP_HudScreenSlot40_Destruct, s);	    call(exe::fn::hud::BSP_HudScreenSlot40_Destruct, s);
+plane: number	own/menu/screens/battle_screens.cpp	screenNumber<65>	screenNumber<66>
+plane: other page	own/menu/screens/battle_screens.cpp	GUI_plane_spawn	GUI_plane_spawm
+plane: hides at the start	own/menu/screens/battle_screens.cpp	void planeSpawnEnter(PlaneSpawnScreen*) { call(exe::fn::hud::BSP_HudWarningScreen_ShowWait	void planeSpawnEnter(PlaneSpawnScreen*) { call(exe::fn::hud::BSP_HudWarningScreen_HideWait
+plane: the deck itself is watched	own/menu/screens/battle_screens.cpp	stopObserving(&s->observer, s->deck->unit.get());	stopObserving(&s->observer, s->deck.get());
+plane: camera stays	own/menu/screens/battle_screens.cpp	stopObserving(&s->observer, s->camera.get()); s->camera.address = 0;	stopObserving(&s->observer, s->camera.get());
+plane: always the squadron	own/menu/screens/battle_screens.cpp	else if (call<bool>(exe::fn::planes::BSP_Plane_IsLocalInputEnabled, s->plane)) call	else call
+plane: forgets every deck	own/menu/screens/battle_screens.cpp	if (s->deck && s->deck->unit.get() == gone)	if (s->deck)
+plane: keeps the lost camera	own/menu/screens/battle_screens.cpp	    if (s->camera.get() == gone) s->camera.address = 0;\n	
+home: also while it lands	own/menu/screens/battle_screens.cpp	if (plane->isLanding) return	if (plane->isLanding == 1) return
+home: class is not asked	own/menu/screens/battle_screens.cpp	plane->planeClass->unknown198 == 0 || 	
+init: end keeps observing	own/menu/screens/battle_screens.cpp	    call(exe::fn::observer::end, &s->observer);\n    destroyScreen(s);\n}\nconst String* shownHint	    destroyScreen(s);\n}\nconst String* shownHint
+init: guest waits too	own/menu/screens/battle_screens.cpp	 && !game()->isGuest	
+init: hint one further	own/menu/screens/battle_screens.cpp	&texts.hints[loadingHint()] : nullptr	&texts.hints[0] : nullptr
+init: list not asked	own/menu/screens/battle_screens.cpp	return static_cast<u32>(loadingHint()) < static_cast<u32>(texts.hints.size()) ?	return texts.hints.size() ?
+init: narrow frame	own/menu/screens/battle_screens.cpp	titleWidth > kFrameEdges ?	titleWidth > 0.5 ?
+init: edges rounded first	own/menu/screens/battle_screens.cpp	static_cast<float>(titleWidth + kFrameEdges)	titleWidth + static_cast<float>(kFrameEdges)
+init: always one flag	own/menu/screens/battle_screens.cpp	loadingTexts().hasSecondFlag != 0	false
+init: nobody waits	own/menu/screens/battle_screens.cpp	    if (waitsForOthers()) showNow(pleaseWait());\n	
+init: goes on waiting	own/menu/screens/battle_screens.cpp	pleaseWait()->isWanted = 0;	pleaseWait()->isWanted = 1;
+init: slower	own/menu/screens/battle_screens.cpp	kSpeed = 2.0f, kChange = 0.75f	kSpeed = 1.0f, kChange = 0.75f
+init: negative wave	own/menu/screens/battle_screens.cpp	std::fabs(static_cast<float>(std::sin(static_cast<double>(game()->seconds * kSpeed))))	static_cast<float>(std::sin(static_cast<double>(game()->seconds * kSpeed)))
+init: other step of the test	own/menu/screens/battle_screens.cpp	kSceneInitStep = 11	kSceneInitStep = 12
+init: page of another	own/menu/screens/battle_screens.cpp	collectPage<SceneInitScreen>	collectPage<SubmarineScreen>
+warning: waits after loading	own/menu/screens/battle_screens.cpp	    bindLayout(s);\n    s->showsWait = 0;	    bindLayout(s);
+warning: one sign for both	own/menu/screens/battle_screens.cpp	setRef(s->icons[1], Child(s->first	setRef(s->icons[0], Child(s->first
+warning: third text not white	own/menu/screens/battle_screens.cpp	    setColour(Child(s->third, "warning_2_text").widget, {1, 1, 1, 1});\n	
+warning: reset while it waits	own/menu/screens/battle_screens.cpp	    if (s->showsWait) return;\n	
+warning: reset keeps the alpha	own/menu/screens/battle_screens.cpp	    show(s->first, false);\n    setWarningAlpha(s, 1);	    show(s->first, false);
+warning: sounds go on	own/menu/screens/battle_screens.cpp	        callVirtual(sound.get(), 2, {0});                                 // stops it\n	
+warning: sound kept	own/menu/screens/battle_screens.cpp	        sound.set(nullptr);\n	
+warning: time stands	own/menu/screens/battle_screens.cpp	seconds = s->frameSeconds + seconds;	seconds = s->frameSeconds;
+warning: darker	own/menu/screens/battle_screens.cpp	kChange = 0.7f, kDarkest = 0.3f	kChange = 0.7f, kDarkest = 0.2f
+warning: sum not rounded	own/menu/screens/battle_screens.cpp	kept(kept(kept(static_cast<double>(wave) + 1.0) * 0.5) * kChange)	(kept(static_cast<double>(wave) + 1.0) * 0.5 * kChange)
+warning: oxygen sounds like water	own/menu/screens/battle_screens.cpp	"ingame.warning_o2"); playSound(s, kOxygen);	"ingame.warning_o2"); playSound(s, kShallowWater);
+warning: water without sound	own/menu/screens/battle_screens.cpp	"ingame.warning_shallowwater"); playSound(s, kShallowWater);	"ingame.warning_shallowwater");
+warning: time of another	own/menu/screens/battle_screens.cpp	warningShow<kExitZone>(s	warningShow<kStall>(s
+warning: no hint for the stall	own/menu/screens/battle_screens.cpp	        call(::game::exe::fn::awardTracker::triggerHint, call<void*>(exe::fn::hud::awards, 0), {&hint, 0});\n	
+warning: text is not given back	own/menu/screens/battle_screens.cpp	    text.destroy();\n	
+warning: one picture	own/menu/screens/battle_screens.cpp	    setFrame(Child(s->second, "second_2_Icon").widget, picture);\n	
+warning: colour of the page	own/menu/screens/battle_screens.cpp	callVirtual(Child(s->second, "second_Text").widget, 20, {colour});	callVirtual(s->second.get(), 20, {colour});
+binoculars: end keeps the page	own/menu/screens/battle_screens.cpp	HudBinocularsScreen2;\n    removePage(s->page.get());	HudBinocularsScreen2;
+binoculars: zoom stays	own/menu/screens/battle_screens.cpp	s->wantedZoom = s->zoom = 1;	s->wantedZoom = 1;
+binoculars: 2 steps	own/menu/screens/battle_screens.cpp	for (u8& step : s->inputSteps) step = 0;	s->inputSteps[0] = s->inputSteps[1] = 0;
+binoculars: view stays	own/menu/screens/battle_screens.cpp	    call(exe::fn::hud::BSP_HudBinoculars_ApplyFov, s);\n	
+binoculars: page of another	own/menu/screens/battle_screens.cpp	collectPage<BinocularsScreen>	collectPage<SubmarineScreen>
+overlay: seen at once	own/menu/screens/battle_screens.cpp	show(PageFile("GUI_binoculars").widget, false);	show(PageFile("GUI_binoculars").widget, true);
+overlay: has pages	own/menu/screens/battle_screens.cpp	void overlayPages(BinocularsOverlayScreen*, WidgetList*) {}	void overlayPages(BinocularsOverlayScreen* s, WidgetList* list) { collectPage<BinocularsScreen>(reinterpret_cast<BinocularsScreen*>(s), list); }
+spectator: not wanted	own/menu/screens/battle_screens.cpp	    s->isWanted = 1;\n	
+spectator: page of another	own/menu/screens/battle_screens.cpp	collectPage<SpectatorScreen>	collectPage<PlaneSpawnScreen>
+common: number	own/menu/screens/battle_screens.cpp	screenNumber<39>	screenNumber<38>
+common: not registered	own/menu/screens/battle_screens.cpp	HudCommonOverlayScreen_Register, registerScreen)	HudCommonOverlayScreen_Register, nothing)
+spectator: does not open itself	own/menu/screens/battle_screens.cpp	HudSpectatorScreen_IsSelfManaged, opensItself)	HudSpectatorScreen_IsSelfManaged, screenNumber<0>)
+init: does not open itself	own/menu/screens/battle_screens.cpp	HudSceneInitScreen_IsSelfManaged, opensItself)	HudSceneInitScreen_IsSelfManaged, screenNumber<0>)
+init: lower screens seen	own/menu/screens/battle_screens.cpp	HudSceneInitScreen_OccludesLowerLevels, opensItself)	HudSceneInitScreen_OccludesLowerLevels, screenNumber<0>)

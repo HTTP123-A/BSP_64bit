@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: proven
 #include "landing_troops_construct_calls.h"
+#include "own/script/dead_unit.h"
 
 namespace game::ships_landing_troops_construct {
 namespace {
@@ -35,11 +36,13 @@ void addSoldier(PointerArray& types, LuaObject& description) {
 }
 
 void addVehicle(PointerArray& types, LuaObject& description) {
-    auto* type = static_cast<TroopType*>(allocate(sizeof(TroopType)));
-    if (!type) return append(types, 0);
     LuaResult field;
     const s32 id = exe::LuaObject_GetInteger(exe::LuaObject_GetByName(&description, &field, game::exe::var::text::ClassId));
-    exe::SoldierType_ConstructFromLua(type, exe::VehicleVisualClass_GetOrCreate(exe::VehicleClass_GetOrCreate(id, true)), &description);
+    const u32 look = exe::VehicleVisualClass_GetOrCreate(exe::VehicleClass_GetOrCreate(id, true));
+    if (::script::gone(reinterpret_cast<const void*>(static_cast<uintptr_t>(look)), "LandingTroopClass", "the Type of its vehicle class is none")) return;
+    auto* type = static_cast<TroopType*>(allocate(sizeof(TroopType)));
+    if (!type) return append(types, 0);
+    exe::SoldierType_ConstructFromLua(type, look, &description);
     type->table = game::exe::var::rdata::rdata_CE6794;
     type->field_38 = 0;
     append(types, addressOf(type));

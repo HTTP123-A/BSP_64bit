@@ -1,0 +1,6 @@
+# asan_supp.txt - memguard: ASan suppressions of the Linux ASan flavour (asan_sweep_a40.py passes it). Third-party libraries only, and only
+# errors the sanitizer finds inside its interceptors (printf, memcpy, strlen ...) when the library itself calls them: our code stays checked.
+# Each line: the library, what it did, when it was seen.
+#   libvulkan.so.1 (Ubuntu 22.04 loader 1.3.204, A40, 24.12): vsnprintf of a string the loader freed itself, in SDL_CreateWindow's Vulkan
+#   loader start (user32 CreateWindowExA, BECEE0) - every flight, before the game's first frame.
+interceptor_via_lib:libvulkan.so.1

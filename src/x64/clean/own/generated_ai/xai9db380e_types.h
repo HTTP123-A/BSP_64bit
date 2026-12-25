@@ -22,13 +22,6 @@ struct Geometry;
 struct EntityPose;
 struct Vector2f;
 struct Object_17;
-struct AvoidZoneSegmentList;
-struct ShipAiAvoidZoneSearcher;
-struct Object_20;
-struct Object_21;
-struct Object_22;
-struct Object_23;
-struct Object_24;
 struct Object_25;
 struct Object_26;
 struct Object_27;
@@ -192,51 +185,6 @@ struct Object_17 {
     float field_4;
 };
 static_assert(sizeof(Object_17) == 0x8);
-struct AvoidZoneSegmentList {
-    Ref<Object_24> field_0;
-};
-static_assert(sizeof(AvoidZoneSegmentList) == 0x4);
-struct ShipAiAvoidZoneSearcher {
-    u8 enabled;
-    u8 unknown_1[0x17];
-    AvoidZoneSegmentList field_18;
-};
-static_assert(sizeof(ShipAiAvoidZoneSearcher) == 0x1C);
-struct Object_20 {
-    float field_0;
-    float field_4;
-    Geometry field_8;
-};
-static_assert(sizeof(Object_20) == 0x20);
-struct Object_21 {
-    float field_0;
-    float field_4;
-};
-static_assert(sizeof(Object_21) == 0x8);
-struct Object_22 {
-    float field_0;
-};
-static_assert(sizeof(Object_22) == 0x4);
-struct Object_23 {
-    float field_0;
-    float field_4;
-    float field_8;
-    float field_C;
-    s32 field_10;
-};
-static_assert(sizeof(Object_23) == 0x14);
-struct Object_24 {
-    float field_0;
-    float field_4;
-    float field_8;
-    float field_C;
-    Ref<Object_24> field_10;
-    u8 unknown_14[0x4];
-    Ref<Object_24> field_18;
-    u8 field_1C;
-    u8 unknown_1D[0x3];
-};
-static_assert(sizeof(Object_24) == 0x20);
 struct Object_25 {
     float field_0;
     float field_4;

@@ -2,6 +2,8 @@
 #pragma once
 #include <cmath>
 #include <cstdint>
+#include "own/weapons/approach.h"
+#include "own/weapons/night_look.h"
 
 namespace weapons::director {
 inline constexpr int weaponGroups = 20;
@@ -13,6 +15,8 @@ struct Settings {
     std::uint8_t artillery = 1, antiAir = 1, torpedoes = 1, depthCharges = 1;
     std::uint32_t orderFlags = 511;                                       // the kinds of orders the player may give
     float lastMainShot = neverFired;                                      // mission time, native only
+    ::realism::Approach approach;                                         // native only
+    ::night_fire::Look nightLook;                                         // native only
     float lastShot[weaponGroups];                                         // game time
 
     Settings() { for (float& time : lastShot) time = neverFired; }

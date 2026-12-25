@@ -93,7 +93,7 @@ struct Sea : Stage {
         n->gear = random.below(4);
         for (PathPlanShell& p : n->shellPlans) { if (random.chance(50)) setRef(p.first, node(spot(9))); p.state = 2; p.slack = 5; p.best = 3; }
         auto* reached = fresh<PathPlanShell>(); reached->goal = spot(60); setRef(n->shellPlan, reached);
-        n->isAtGoal = static_cast<u8>(random.below(2)); n->isAtNode = static_cast<u8>(random.below(2)); n->isReplanning = 1; n->unknown314 = 4; n->unknown360 = 5; n->reversePause = 6;
+        n->isAtGoal = static_cast<u8>(random.below(2)); n->isAtNode = static_cast<u8>(random.below(2)); n->isReplanning = 1; n->untilGoalLook = 4; n->unknown360 = 5; n->reversePause = 6;
         n->avoidsTorpedoes = random.chance(70);
         setRef(n->ship, ship());
         return n;
@@ -103,7 +103,7 @@ std::string show(const Navigation* n) {
     const Steering& s = steeringOf(n);
     std::string t = written + say("mode %d %d %d ", s.mode, s.throttleMode, s.requestedGear) + number(s.throttle) + " " + number(s.heading) + " " + point(s.goal) + say(" %d ", s.stopsThere) + point(s.plannedGoal) + " " + number(s.plannedLength);
     for (const PathPlanShell& p : n->shellPlans) t += say(" | %d %d %d %g %g %d %d", p.state, p.first.address, p.last.address, p.best, p.slack, p.depth, p.layer);
-    return t + say(" | %d%d%d %g %g %g", n->isReplanning, n->isAtGoal, n->isAtNode, n->unknown314, n->unknown360, n->reversePause);
+    return t + say(" | %d%d%d %g %g %g", n->isReplanning, n->isAtGoal, n->isAtNode, n->untilGoalLook, n->unknown360, n->reversePause);
 }
 std::string bytes(const void* p, size_t count) { std::string t; for (size_t i = 0; i < count; ++i) t += say("%02X", static_cast<const u8*>(p)[i]); return t; }
 

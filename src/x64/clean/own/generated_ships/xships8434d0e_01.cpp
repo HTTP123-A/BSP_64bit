@@ -224,7 +224,7 @@ void Shipyard_ChangeSlotClass(Shipyard* self, s32 arg1, s32 arg2, s32 arg3) {
         }
         checked::checkIterator(addressOf(stock) != 0);
         checked::checkIterator(addressOf(child_7742) < self->field_778.address);
-        ++child_7742->items_0[0].field_8;
+        if (addressOf(child_7742) != self->field_778.address) ++child_7742->items_0[0].field_8;   // memreview: a class that was never in stock
     }
     s32 value2 = value * 32;
     bool leave{};
@@ -293,6 +293,7 @@ void Shipyard_CreateLaunchedUnit(Shipyard* self, Object_19* object) {
     Object_22* freeLiveHangar{};
     do {
         freeLiveHangar = exe::Shipyard_FindFreeLiveHangar(self);
+        if (!freeLiveHangar) return;                                         // memreview: its hangar was destroyed: the slot waits on (state 2) until one stands again
         object->field_4 = 3;
         object->field_2C.address = addressOf(freeLiveHangar);
         exe::ScenePropertyBag_Construct(&matrix.field_74.source, 0);

@@ -1,6 +1,7 @@
 // xscene8f5670e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene8f5670e_calls.h"
+#include "own/shared/copy_word.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene8f5670e {
@@ -26,6 +27,7 @@ void PropertyTreeLibrary_Destruct(PropertyTreeLibrary* self) {
 // 8F67B0
 // to polish: 38 places without a name
 void CPropTreeLibrary_Load(CPropTreeLibrary* self, s32 arg1) {
+    constexpr u32 kBlockName = 128;                                       // memreview: the name of an enum or properties block, here (+28 of 156) and in CEnum (+284 of 412)
     struct { String part; u8 rest[148]; } string2_{};
     String& string2 = string2_.part;
     at<s32>(&string2, 24) = addressOf(self);
@@ -59,10 +61,8 @@ void CPropTreeLibrary_Load(CPropTreeLibrary* self, s32 arg1) {
         at<s32>(&string2, 16) = addressOf(construct);
         value = 0u;
     }
-    s32 value_0{};
     s32 value_02{};
     Object_9* object2{};
-    s32 value_03{};
     for (;;) {
         exe::SceneTokenizer_PeekToken(construct);
         if (construct->field_80A != 0) break;
@@ -78,13 +78,7 @@ void CPropTreeLibrary_Load(CPropTreeLibrary* self, s32 arg1) {
         if (exe::CString_CompareInsensitive(exe::SceneTokenizer_PeekToken(construct), kText_enum) == 0) {
             exe::SceneTokenizer_ConsumeToken(construct);
             auto* token2 = exe::SceneTokenizer_ReadToken(construct);
-            auto* object5 = as<Object_11>(advance(&string2, 28));
-            do {
-                value_03 = token2->field_0;
-                object5->items_0[0] = u8(value_03);
-                token2 = advance(token2, 1);
-                object5 = advance(object5, 1);
-            } while (u8(value_03) != 0);
+            ::game::copyWord(as<char>(advance(&string2, 28)), kBlockName, as<char>(token2));
             value = (value & 0xFFFFFF00u) | exe::EnumTable_ContainsName(g_E1867C, value, advance(&string2, 28));
             exe::SceneTokenizer_ExpectToken(construct, s32(game::exe::var::rdata::rdata_CE4D38));
             SceneEnum* constructStorage{};
@@ -114,13 +108,7 @@ void CPropTreeLibrary_Load(CPropTreeLibrary* self, s32 arg1) {
         else if (exe::CString_CompareInsensitive(exe::SceneTokenizer_PeekToken(construct), kText_properties) == 0) {
             exe::SceneTokenizer_ConsumeToken(construct);
             auto* token = exe::SceneTokenizer_ReadToken(construct);
-            auto* object6 = as<Object_11>(advance(&string2, 28));
-            do {
-                value_0 = token->field_0;
-                object6->items_0[0] = u8(value_0);
-                token = advance(token, 1);
-                object6 = advance(object6, 1);
-            } while (u8(value_0) != 0);
+            ::game::copyWord(as<char>(advance(&string2, 28)), kBlockName, as<char>(token));
             value = (value & 0xFFFFFF00u) | exe::SceneNameHash_ContainsName(g_E18678, value, advance(&string2, 28));
             ScenePropertyBag* allocate4{};
             if (u8(value) == 0) {

@@ -77,7 +77,11 @@ u32 getPlayerActWeapon(u32 luaState) {
     call(exe::fn::script::BSP_LuaStateOwner_ConstructBorrowed, stateOwner, {luaState});
     call(exe::fn::script::BSP_LuaObject_OpenCallFrame, stateOwner, {callFrame});
     const View* view = x32::gp<View>(owners::view<u32>());
-    const u32 name = weaponNameOf(view->selection.get()->weaponKind);
+    // until a unit is bound to the weapon screen of the HUD there may be no group yet (global/smartweapons.lua asks in every tick): the name of kind 0
+    constexpr u32 kKinds = 7;
+    const auto* const selection = view ? view->selection.get() : nullptr;
+    const u32 kind = selection ? static_cast<u32>(selection->weaponKind) : 0;
+    const u32 name = weaponNameOf(kind < kKinds ? kind : 0);
     call(exe::fn::script::BSP_LuaObject_PushCString, callFrame, {name});
     const u32 results = call(exe::fn::script::BSP_LuaObject_ResultCount, callFrame);
     call(exe::fn::lua::end, callFrame);

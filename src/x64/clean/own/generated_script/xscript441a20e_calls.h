@@ -6,7 +6,7 @@
 
 namespace game::xscript441a20e {
 constexpr u32 kTable_LuaReader = game::exe::vtable::LuaReader;   // table of functions
-constexpr u32 kTable_LuaReader_ = game::exe::var::rdata::rdata_CE374C;   // table of functions
+constexpr u32 kTable_LuaReader_ = game::exe::vtable::ReadArchive;   // table of functions
 constexpr u32 kText_device = game::exe::var::text::device;   // "_device"
 constexpr u32 kText_platform = game::exe::var::text::platform_CE4460;   // "platform"
 inline float& g_F87574 = global<float>(game::exe::var::nowhere);

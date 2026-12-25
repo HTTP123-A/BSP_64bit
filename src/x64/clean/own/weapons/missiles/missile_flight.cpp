@@ -5,6 +5,7 @@
 // on the thread of the fixed step. launched() and afterAirStep() only leave a request in the inbox; the fixed step's own callback list
 // (874DE0, after all job waves and before the mission's queued Lua calls) takes them out and does the list and the Lua work there.
 #include "../../shared/owners.h"
+#include "../../shared/exe_fields.h"
 #include <cstdio>
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include <cstring>
@@ -12,8 +13,12 @@
 #include "../../shared/game.h"
 #include "../../exe/addresses.h"
 #include "missile_flight.h"
+#include "player_shot.h"
+#include "target_rule.h"
+#include "own/shared/mission_end.h"
 #include "../clock.h"
 #include "missile_inbox.h"
+#include "missile_look_game.h"
 #include "rocket_object.h"
 #include "guest_text.h"
 #include "cell_launch.h"
@@ -23,6 +28,8 @@
 #include "../shots/shots_types.h"
 #include "gen_src/dll/features/lua51.h"
 #include "missile_host.h"
+#include "missile_reach.h"
+#include "lua_types.h"   // lua_cpp::unitByNumber
 #include "../under_keel.h"   // [realism] switches (missile_terrain*)
 #include "gen_src/modules/gui/mainmenu_map/missile_icons.h"
 
@@ -30,7 +37,6 @@ namespace x32 { void glog(const char* format, ...); Fn core_fn(u32 va); }
 
 namespace weapons::missile {
 // the salvo plan's hooks, defined below outside the anonymous namespace (declared here so the plan setup inside it binds to them)
-int committedOn(int32_t targetNumber, int32_t side);
 void refreshRooms(ultra::lua::State* L);
 void planLog(const char* line);
 namespace {
@@ -84,6 +90,7 @@ struct InFlight {
     bool ordered = false;                                                  // the player's own trigger: its target is not re-planned
     bool sam = false;                                                      // a SAM (salvo_plan.h), for guidedBy
     s32 side = -1;                                                         // the launcher's, for committedOn
+    s32 plane = 0;                                                         // a SAM: the plane it flies at, for committedOn (target may be its squadron)
     double id = 0;                                                         // its ID in Lua; key "s<id>" in SmartShots
     float lastStep = 0;                                                    // game seconds
     float launchedAt = 0;                                                  // game seconds when the fixed step thread took its launch
@@ -115,6 +122,21 @@ msl::GuideState& guideOf(double id, double) {
     spare = {};
     return spare;
 }
+const bool endsAreHeard = [] {                                             // ended(): the memory of the rocket goes back now; the sweep of the next step drops the Lua table
+    endedInList.store([](u32 rocket) {
+        const std::lock_guard<std::recursive_mutex> guard(g_listLock);
+        if (InFlight* const m = find(rocket + static_cast<u32>(offsetof(Rocket, flight)))) m->gone = true;
+    }, std::memory_order_release);
+    return true;
+}();
+const bool idsAreTold = [] {                                               // for the log lines of missile_look.cpp
+    look::idInList.store([](u32 flight) {
+        const std::lock_guard<std::recursive_mutex> guard(g_listLock);
+        const InFlight* const m = find(flight);
+        return m ? m->id : 0.0;
+    }, std::memory_order_release);
+    return true;
+}();
 void keyOf(const InFlight& m, char (&key)[24]) { std::snprintf(key, sizeof key, "s%.0f", m.id); }
 lua::State* luaState() {
     const GameLua* game = reinterpret_cast<const GameLua*>(static_cast<uintptr_t>(owners::game<u32>()));
@@ -159,6 +181,23 @@ void sweep(lua::State* L) {
         m = InFlight{};
     }
 }
+// The rockets go with their mission; until the sweep above noticed, the map read their places in freed memory (missilesInFlight). Their Lua tables went with the Lua.
+void clearRooms();
+void missionEnds() {
+    clearRooms();
+    selectNoMissiles();
+    releaseHold();
+    rule::takeNotice();
+    firedByHand().unit.store(0);
+    firedByHand().until.store(0.0f);
+    const std::lock_guard<std::recursive_mutex> guard(g_listLock);
+    static LaunchRequest launches[game::limits::kMissilesInFlight];
+    static StepRequest steps[game::limits::kMissilesInFlight];
+    g_inbox.takeLaunches(launches);
+    g_inbox.takeSteps(steps);
+    for (InFlight& m : g_list) m = InFlight{};
+}
+const game::mission_end::Registered kMissionEnd("missiles", &missionEnds);
 // pushes thisTable[tostring(number)] (nil when there is none); returns its stack index or 0
 int pushUnit(lua::State* L, s32 number) {
     if (number == 0) return 0;
@@ -220,7 +259,8 @@ struct RocketBody {
         c.climbDeg = s.climbDeg;
         return true;
     }
-    static constexpr u32 kWorldAt = 0x19CC;                                // theGame + 19CCh: the world (ai/ship_avoidance.cpp GameView)
+    static bool samTerrainCfg(msl::TerrainCfg& c) { return under_keel::samTerrain(c); }
+    static constexpr u32 kWorldAt = offsetof(exe_fields::Game, world);
 };
 
 // the number of the shot's vehicle class (SmartMissile / SmartSamProfiles / SmartAamFlights key), 0 = none
@@ -243,22 +283,33 @@ void addLaunch(const LaunchRequest& r) {
         m.ordered = r.ordered;
         m.sam = r.sam;
         m.side = r.side;
+        m.plane = r.plane;
         m.id = g_nextId++;
         m.lastStep = m.launchedAt = now();
+        if (r.rail.isArm) {                                                // the rail as it was drawn at the shot: the missile has to leave along it
+            char key[24];
+            keyOf(m, key);
+            x32::glog("MSL arm %s: yaw %.1f pitch %.1f at %.1f %.1f %.1f", key, r.rail.yaw, r.rail.pitch, r.rail.x, r.rail.y, r.rail.z);
+        }
         return;
     }
     if (!g_fullLogged) { g_fullLogged = true; x32::glog("MSL shots full (%d): a new Missile shot is not guided", game::limits::kMissilesInFlight); }
 }
 // the player fired at a target the missile cannot reach (missile_reach.h): the HUD line of the scripts (MissionNarrative, as "AIM-9 HIT"),
 // the shot flies on (owner 17/12: warning only). The text is a literal of this image, below 4 GB.
-void warnOutOfRange(lua::State* L) {
+void sayToPlayer(lua::State* L, const char* text) {
     const int top = A51::gettop(L);
     A51::getglobal(L, "MissionNarrative");
     if (A51::type(L, -1) == kFunction) {
-        A51::pushstring(L, "OUT OF RANGE");
+        A51::pushstring(L, text);
         A51::pcall(L, 1, 0);
     }
     A51::settop(L, top);
+}
+void warnOutOfRange(lua::State* L) { sayToPlayer(L, "OUT OF RANGE"); }
+// why his missile was not fired (target_rule.h): left by the player's trigger, said here because only this thread may call Lua
+void sayRefusal(lua::State* L) {
+    if (const char* const text = rule::textOf(rule::takeNotice())) sayToPlayer(L, text);
 }
 // one guidance tick of the rocket that asked for it in this fixed step. Its entry and its life are checked again here: no pointer is kept
 // from the worker's step except the rocket's address of this same fixed step (objects are released only at its end, 875BB0 World_ReleaseExpiredObjects)
@@ -311,9 +362,10 @@ void stepOne(lua::State* L, u32 rocket) {
         ++g_launchLogged;
         const msl::Vec3 at = body.place();
         // gun target: what the launcher aimed at (0 = none); target: what the launch tick took (also its own pick, 0 = none: the law ends it)
-        x32::glog("MSL shot %s: vehicle %d owner %d gun target %d target %d at %.1f m, %.2f s after launch, guided %d", key, vehicleId, m->owner,
-                  m->target, static_cast<s32>(launch.targetId), at.y, now() - m->launchedAt, ok ? 1 : 0);
+        x32::glog("MSL shot %s: vehicle %d owner %d gun target %d target %d at %.1f m, %.2f s after launch, guided %d, plane %d, side %d", key, vehicleId, m->owner,
+                  m->target, static_cast<s32>(launch.targetId), at.y, now() - m->launchedAt, ok ? 1 : 0, static_cast<s32>(launch.planeId), m->side);
     }
+    if (first && m->sam) m->plane = static_cast<s32>(launch.planeId);      // 0 = no lock: it climbs and bursts, on its way to nobody
     if (first && launch.targetId > 0) m->target = static_cast<s32>(launch.targetId);   // the plan's target: the side's count per target
     m->born = true;
     if (!ok) m->unguided = true;                                           // no SmartMissile entry, or a Lua error (logged as MSLERR)
@@ -330,7 +382,12 @@ void stepOne(lua::State* L, u32 rocket) {
 }
 void drainInbox() {
     claimLuaThread();
-    planEnv().committedOn = &committedOn;                                  // the salvo plan's count and log (missile_host.h)
+    planEnv().committedOn = [](int32_t target, int32_t side) { return committedOn(target, side, false); };                                  // the salvo plan's count and log (missile_host.h)
+    planEnv().gunReaches = [](int32_t ship, int32_t target) {
+        const auto reaches = gunReachesHook().load();
+        const u32 from = addressOf(lua_cpp::unitByNumber(static_cast<uint16_t>(ship))), at = addressOf(lua_cpp::unitByNumber(static_cast<uint16_t>(target)));
+        return reaches && from && at && reaches(from, at);
+    };
     planEnv().log = &planLog;
     static LaunchRequest launches[game::limits::kMissilesInFlight];
     static StepRequest steps[game::limits::kMissilesInFlight];
@@ -343,6 +400,7 @@ void drainInbox() {
     for (int i = 0; i < stepCount; ++i)
         if (steps[i].step == step) stepOne(L, steps[i].rocket);           // a request of an older step: its rocket may be gone, it is dropped
     if (L) sweep(L);
+    if (L) sayRefusal(L);
     if (L) refreshRooms(L);
     if (!g_inboxFullLogged && g_inbox.dropped()) { g_inboxFullLogged = true; x32::glog("MSL inbox full (%d): some Missile shots were not guided in a step", game::limits::kMissilesInFlight); }
     if (const u32 refused = refusedOffLuaThread().load(std::memory_order_relaxed); refused != g_refusedLogged) {
@@ -410,13 +468,18 @@ int guidedBy(int32_t ownerNumber, bool sam) {
     for (const InFlight& m : g_list) n += m.flight && !m.gone && !m.unguided && m.owner == ownerNumber && m.sam == sam ? 1 : 0;
     return n + g_inbox.waitingBy(ownerNumber, sam);
 }
-// anti-ship missiles of `side` flying at unit `targetNumber`: the list (its target is what the launch tick chose) + the inbox (planEnv)
-int committedOn(int32_t targetNumber, int32_t side) {
+// missile_flight.h. The one count of the salvo plan (planEnv) and of the crews' SAMs (gun.h hasEnoughSams)
+int committedOn(int32_t targetNumber, int32_t side, bool sam) {
     if (targetNumber == 0) return 0;
     const std::lock_guard<std::recursive_mutex> guard(g_listLock);
+    const float t = now();
     int n = 0;
-    for (const InFlight& m : g_list) n += m.flight && !m.gone && !m.sam && m.born && m.target == targetNumber && m.side == side ? 1 : 0;
-    return n;
+    for (const InFlight& m : g_list) {
+        if (!m.flight || m.gone) continue;
+        const reach::Row* const row = m.sam ? reach::rowOf(m.vehicle) : nullptr;
+        n += msl::salvo::countsOn({m.sam, m.born, m.target, m.plane, m.side, t - m.launchedAt, row ? row->lifetime : 0.0}, targetNumber, side, sam) ? 1 : 0;
+    }
+    return sam ? n + g_inbox.waitingAt(targetNumber, side) : n;
 }
 // anti-ship missiles of `side` whose target is not chosen yet: still in the inbox or in their cells (not born)
 int unbornOf(int32_t side) {
@@ -430,7 +493,8 @@ namespace {
 struct RoomAsk {
     int32_t owner = 0, vehicle = 0;
     float asked = -1e9f, at = -1e9f, refusedSaid = -1e9f;
-    bool room = false;
+    msl::salvo::Share room{};
+    s32 side = 0;
     int samCap = msl::salvo::kSamPerShip;
     int capFrom = 0;                                                       // 0 not read yet, 1 the SmartFc row, 2 the default (salvo_plan.h)
     char name[32] = {};                                                    // the ship's Name (for the FC line)
@@ -438,7 +502,14 @@ struct RoomAsk {
 constexpr float kRefusedEvery = 5.0f;                                      // game seconds between two "refused" FC lines of one ship
 constexpr float kRoomFresh = 0.5f, kRoomAskedLately = 3.0f;               // game seconds
 RoomAsk g_rooms[game::limits::kMissilesInFlight];
+unsigned g_granted[3] = {};                                                // anti-ship launches allowed per side, ever (under g_roomLock)
+unsigned& grantedOf(s32 side) { return g_granted[side >= 0 && side < 3 ? side : 2]; }
 std::mutex g_roomLock;
+void clearRooms() {
+    const std::lock_guard<std::mutex> guard(g_roomLock);
+    for (RoomAsk& r : g_rooms) r = RoomAsk{};
+    for (unsigned& n : g_granted) n = 0;
+}
 }
 bool shipHasRoom(int32_t ownerNumber, int32_t vehicle) {
     const float t = now();
@@ -454,9 +525,9 @@ bool shipHasRoom(int32_t ownerNumber, int32_t vehicle) {
             if (r.owner == ownerNumber && r.vehicle == vehicle) { found = &r; break; }
             if (!free && (r.owner == 0 || t - r.asked > kRoomAskedLately)) free = &r;
         }
-        if (!found && free) { *free = RoomAsk{ownerNumber, vehicle, t, -1e9f, false}; found = free; }
+        if (!found && free) { *free = RoomAsk{ownerNumber, vehicle, t}; found = free; }
         if (found) found->asked = t;
-        if (!sam) return found && t - found->at <= kRoomFresh && found->room;   // not worked out yet: it holds one step
+        if (!sam) return found && t - found->at <= kRoomFresh && msl::salvo::take(found->room, grantedOf(found->side));   // not worked out yet: it holds one step
         if (found) { samCap = found->samCap; capFrom = found->capFrom; if (found->name[0]) std::snprintf(name, sizeof name, "%s", found->name); }
     }
     const int inUse = guidedBy(ownerNumber, true);
@@ -482,11 +553,14 @@ void refreshRooms(lua::State* L) {
             if (r.owner != 0 && t - r.asked <= kRoomAskedLately && t - r.at > kRoomFresh / 2) asks[n++] = r;
     }
     for (int i = 0; i < n; ++i) {
+        unsigned granted[3];                                               // before the counts below: a launch in between counts twice for a moment, never not at all
+        { const std::lock_guard<std::mutex> guard(g_roomLock); std::memcpy(granted, g_granted, sizeof granted); }
         const int top = A51::gettop(L);
         A51::checkstack(L, 48);
         msl::LuaHost<A51> h{};
         h.L = L;
-        bool room = false;
+        int need = 0;
+        s32 side = 0;
         int samCap = msl::salvo::kSamPerShip, capFrom = 0;
         char name[32] = {};
         if (const int owner = pushUnit(L, asks[i].owner)) {
@@ -499,14 +573,15 @@ void refreshRooms(lua::State* L) {
                 msl::Vec3 p{};
                 PlanResult r;
                 if (h.Pos(owner, p)) planTargets<A51>(h, owner, asks[i].vehicle, p, r);
-                room = msl::salvo::mayLaunch(false, 0, r.room, unbornOf(static_cast<int32_t>(r.side)));
+                side = static_cast<s32>(r.side);
+                need = r.room - unbornOf(side);
             }
         }
         A51::settop(L, top);
         const std::lock_guard<std::mutex> guard(g_roomLock);
         for (RoomAsk& r : g_rooms)
             if (r.owner == asks[i].owner && r.vehicle == asks[i].vehicle) {
-                r.room = room; r.samCap = samCap; r.at = t;
+                r.room = {need, granted[side >= 0 && side < 3 ? side : 2]}; r.side = side; r.samCap = samCap; r.at = t;
                 if (capFrom) { r.capFrom = capFrom; std::memcpy(r.name, name, sizeof name); }
             }
     }

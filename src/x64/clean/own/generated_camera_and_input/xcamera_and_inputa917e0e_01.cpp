@@ -101,20 +101,6 @@ void InputAction_ForceHeld(InputAction* self, float amount) {
 
 
 
-// A92050
-// to polish: 2 places without a name
-bool InputAction_AnyBindingForcesUnitScale(InputAction* self) {
-    auto* currentDown = self->currentDown.get();
-    if (currentDown != advance(currentDown, self->listener * 52)) {
-        auto* object = advance(currentDown, self->listener * 52);
-        do {
-            if (currentDown->field_14 != 0) return true;
-            currentDown = advance(currentDown, 52);
-        } while (currentDown != object);
-    }
-    return false;
-}
-
 // A92180
 void InputManagerBase_Destruct(InputManagerBase* self) {
     g_F8BBF8 = 0;
@@ -149,43 +135,14 @@ void InputAction_ApplyModifierName(InputAction* self, String* listener) {
     if (exe::NativeString_EqualsCStringInsensitive(listener, kText_holdPress)) part<u8>(self->currentDown, 0) = 1;
 }
 
-// A92790
-void InputManager_ReadBindingDescriptor(InputManager* self, s32 arg1, s32 arg2, Object_13* object, float* to) {
-    auto* object2 = as<Object_14>(advance(self->inputAction_4.get(), arg1 * 48 + 16));
-    if (object2->field_4 <= arg2) {
-        object->field_0 = -1;
-        object->field_4 = 0;
-        object->field_8 = 0;
-        object->field_C = -1;
-        object->field_10 = 0;
-        *to = 0.0f;
-        return;
-    }
-    Object_15* object3 = pointer<Object_15>(arg2 * 52 + object2->field_0);
-    object->field_0 = object3->field_4;
-    object->field_4 = object3->field_8;
-    object->field_8 = object3->field_C;
-    object->field_C = object3->field_10;
-    object->field_10 = object3->field_14;
-    *to = object3->field_30;
-}
-
-// A92820
-s32 InputManager_CountBindings(InputManager* self, s32 action) {
-    return at<s32>(self->inputAction_4, action * 48 + 20);
-}
-
 x32::Rep rows[] = {
     {EXE_ROW(fn::camera::BSP_InputBackend_ConfigureClass), "auto_camera_and_input", "InputBackend_ConfigureClass", enter_A917E0},
     {EXE_ROW(fn::camera_and_input::InputAction_ForceHeld), "auto_camera_and_input", "InputAction_ForceHeld", GAME_MEMBER(InputAction_ForceHeld)},
     {EXE_ROW(fn::camera::BSP_InputAction_Reset), "auto_camera_and_input", "InputAction_Reset", GAME_MEMBER(::input::resetAction)},
-    {EXE_ROW(fn::camera::BSP_InputAction_AnyBindingForcesUnitScale), "auto_camera_and_input", "InputAction_AnyBindingForcesUnitScale", GAME_MEMBER(InputAction_AnyBindingForcesUnitScale)},
     {EXE_ROW(fn::camera_and_input::InputManagerBase_Destruct), "auto_camera_and_input", "InputManagerBase_Destruct", GAME_MEMBER(InputManagerBase_Destruct)},
     {EXE_ROW(fn::camera::BSP_InputManager_IsActionRegistered), "auto_camera_and_input", "InputManager_IsActionRegistered", GAME_MEMBER(InputManager_IsActionRegistered)},
     {EXE_ROW(fn::input::bindAgain), "auto_camera_and_input", "InputManager_RebindAllActions", GAME_MEMBER(InputManager_RebindAllActions)},
     {EXE_ROW(fn::camera::BSP_InputAction_ApplyModifierName), "auto_camera_and_input", "InputAction_ApplyModifierName", GAME_MEMBER(InputAction_ApplyModifierName)},
-    {EXE_ROW(fn::camera_and_input::InputManager_ReadBindingDescriptor), "auto_camera_and_input", "InputManager_ReadBindingDescriptor", GAME_MEMBER(InputManager_ReadBindingDescriptor)},
-    {EXE_ROW(fn::camera_and_input::InputManager_CountBindings), "auto_camera_and_input", "InputManager_CountBindings", GAME_MEMBER(InputManager_CountBindings)},
 };
 extern "C" const x32::Fn k3a_00A917E0 = enter_A917E0; extern "C" void k3_00A917E0(x32::Cpu& c) { k3a_00A917E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A926F0 = GAME_MEMBER(InputAction_ApplyModifierName); extern "C" void k3_00A926F0(x32::Cpu& c) { k3a_00A926F0(c); }   // K3 direct target

@@ -24,17 +24,7 @@ struct MeshObject;
 struct Object_18;
 struct ParticleTexture;
 struct Object_20;
-struct Object_22;
-struct Matrix;
-struct Node;
-struct Object_24;
-struct Geometry;
-struct DrawSection;
 struct Material;
-struct ShadowTextureOwner;
-struct Object_29;
-struct LogicalTextureBase;
-struct Object_31;
 struct ParticleDefinition;
 struct Object_33;
 
@@ -191,116 +181,11 @@ struct Object_20 {
     u8 unknown_5[0x3];
 };
 static_assert(sizeof(Object_20) == 0x8);
-struct Object_22 {
-    s32 field_0;
-    s32 field_4;
-};
-static_assert(sizeof(Object_22) == 0x8);
-struct Matrix {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Matrix) == 0x4);
-struct Node {
-    s32 vtable;
-    u8 unknown_4[0x30];
-    Ref<Object_31> firstChild;
-    u8 unknown_38[0x10];
-    s32 views;
-    u8 unknown_4C[0x138];
-    float field_184;
-    float field_188;
-    Ref<Object_24> field_18C;
-    s32 field_190;
-    Object_22 field_194;
-    s32 field_19C;
-    float field_1A0;
-    u8 field_1A4;
-    u8 field_1A5;
-    u8 unknown_1A6[0x2];
-    s32 field_1A8;
-    s32 field_1AC;
-    u8 field_1B0;
-    u8 field_1B1;
-    u8 unknown_1B2[0x2];
-    Ref<Geometry> geometry_1B4;
-    u8 unknown_1B8[0x10];
-    Ref<Geometry> geometry_1C8;
-    u8 unknown_1CC[0x8];
-    u8 field_1D4;
-    u8 unknown_1D5[0x3];
-    float field_1D8;
-    float field_1DC;
-    float field_1E0;
-    float field_1E4;
-    float field_1E8;
-    s32 field_1EC;
-    s32 field_1F0;
-    s32 field_1F4;
-    s32 field_1F8;
-    Ref<Material> material_1FC;
-    u8 unknown_200[0x18];
-    Matrix field_218;
-    u8 unknown_21C[0x3C];
-    Matrix field_258;
-    u8 unknown_25C[0x3C];
-    Matrix field_298;
-};
-static_assert(sizeof(Node) == 0x29C);
-struct Object_24 {
-    u8 unknown_0[0x4];
-    s32 field_4;
-    u8 unknown_8[0x4C];
-    s32 field_54;
-    s32 field_58;
-    s32 field_5C;
-    u8 unknown_60[0x4];
-    u8 field_64;
-    u8 field_65;
-    u8 unknown_66[0xE];
-    u32 field_74;
-    u8 field_78;
-    u8 field_79;
-    u8 unknown_7A[0x2];
-};
-static_assert(sizeof(Object_24) == 0x7C);
-struct Geometry {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Geometry) == 0x4);
-struct DrawSection {
-    u8 unknown_0[0x4];
-    s32 references;
-    s32 primitiveType;
-    s32 threshold;
-    s32 adoptedSubstreams;
-    s32 actualFileTypeIds0109db58;
-    s32 depth;
-};
-static_assert(sizeof(DrawSection) == 0x1C);
 struct Material {
     u8 unknown_0[0x4];
     u32 references;
 };
 static_assert(sizeof(Material) == 0x8);
-struct ShadowTextureOwner {
-    u8 unknown_0[0x4];
-    u32 field_4;
-};
-static_assert(sizeof(ShadowTextureOwner) == 0x8);
-struct Object_29 {
-    u8 unknown_0[0x4];
-    u32 field_4;
-};
-static_assert(sizeof(Object_29) == 0x8);
-struct LogicalTextureBase {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(LogicalTextureBase) == 0x4);
-struct Object_31 {
-    u8 unknown_0[0x3C];
-    Ref<Object_31> field_3C;
-};
-static_assert(sizeof(Object_31) == 0x40);
 struct ParticleDefinition {
     u8 unknown_0[0x3C];
     Ref<Object_33> children[1];

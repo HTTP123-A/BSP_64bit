@@ -14016,7 +14016,7 @@
 008255B0	unit_entity	UnitInstance_Update
 00825DE0	ship_helm	assistedTurn
 00825EC0	ship_helm	accelerationOf
-00825F20	auto_ships	UnitInstance_UpdateShipMotion
+00825F20	ship_motion	stepShip
 00826D70	ship_life	watchBorder
 00826F10	ship_hits	takeHit
 00827960	ship_repair	addPoint
@@ -15703,7 +15703,7 @@
 008AECD0	script_placing	LuaNative_GetClosestBorderZone
 008AF020	auto_script	LuaBinding_IsInBorderZone
 008AF260	script_placing	GetBorderZone
-008AF700	auto_script	LuaBinding_GetBorderCross
+008AF700	script_placing	GetBorderCross
 008AFBD0	script_mission	EnableInput
 008AFD50	script_mission	Pause
 008AFEC0	auto_network	LuaBinding_ForceMultiScoreSend

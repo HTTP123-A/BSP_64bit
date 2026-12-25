@@ -560,7 +560,9 @@ void HudOrderScreen_Idle(HudOrderScreen* self, Math* math, Unit* unit2) {
             exe::HudOrder_Attack();
             return;
         }
-        if (callVirtual<bool>(self->field_1C.get(), 14)) exe::HudOrder_IssueMoveToEntity(exe::ControlledTarget(g_E188D8));
+        if (callVirtual<bool>(self->field_1C.get(), 14)) {
+            if (const auto target = exe::ControlledTarget(g_E188D8)) exe::HudOrder_IssueMoveToEntity(target);   // memreview: it may be lost while the wheel is open
+        }
         return;
     }
     if (mapPing_883 == pointer<MapPing>(0x2)) {

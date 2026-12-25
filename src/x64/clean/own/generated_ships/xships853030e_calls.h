@@ -37,7 +37,7 @@ inline s32 SceneNode_InvalidateSubtreePose(Word self) { return callVia<s32>(k3_0
 inline s32 Material_CreateForEffectName(Word self) { return callVia<s32>(k3_00535320, game::exe::fn::menu::createMaterial, self); }
 inline Object_21* GameResource_LookupNamedPointGroup(Word self, Word a1, Word a2) { return callVia<Object_21*>(k3_00718870, game::exe::fn::files::BSP_GameResource_LookupNamedPointGroup, self, {a1, a2}); }
 inline Node* Model_FindNoteNode(Word self, Word a1) { return callVia<Node*>(k3_0071AD50, game::exe::fn::node::find, self, {a1}); }
-inline s32 UnitInstance_SEntityInit(Word self) { return callVia<s32>(k3_00822C20, game::exe::fn::ship::init, self); }
+inline s32 UnitInstance_SEntityInit(Word self) { return call<s32>(game::exe::fn::ship::init, self); }
 inline s32 SubmarineUnit_Destruct(Word self) { return callVia<s32>(k3_00853110, game::exe::fn::ships::BSP_SubmarineUnit_Destruct, self); }
 inline s32 SubmarinePeriscopeDebris_Init(Word self, Word ebx_, Word a1) { return callWith<s32>(game::exe::fn::ships::BSP_SubmarinePeriscopeDebris_Init, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
 inline Object_16* ScenePropertyBag_Find(Word self, Word a1) { return callVia<Object_16*>(k3_008F2260, game::exe::fn::scenePropertyBag::find, self, {a1}); }

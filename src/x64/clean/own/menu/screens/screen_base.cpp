@@ -193,7 +193,7 @@ WatchingScreen* constructBinoculars(WatchingScreen* s) {
     return s;
 }
 WatchingScreen* constructGroupView(WatchingScreen* s) {                   // screen 2E
-    constructWatching<::game::exe::var::menu::textPsT, ::game::exe::vtable::HudScreen2E, 0x20, 0x24, 0x28, 0x30, 0x34, 0x38, 0x40, 0xE4, 0xE8, 0xEC, 0xF0, 0xF4, 0xF8>(s);
+    constructWatching<::game::exe::var::menu::textPsT, ::game::exe::vtable::HudScreen2E, 0x20, 0x24, 0x28, 0x30, 0x34, 0x38, 0x40, 68, 0xE4, 0xE8, 0xEC, 0xF0, 0xF4, 0xF8>(s);   // 68 (hex 0x44), the weapon group: the exe leaves it out and only binding a unit sets it, but smartweapons.lua asks GetPlayerActWeapon before that (it read the text a freed block still held)
     field<u8>(s, 0x3C) = 1;
     field<u32>(s, 0x2C) = ::game::exe::var::menu::constructGroupViewValue;
     return s;
@@ -394,7 +394,7 @@ extern "C" const x32::Fn k3a_005CC120 = (game::entryOf<x32::CC_THISCALL, &constr
 extern "C" const x32::Fn k3a_005D3540 = (game::entryOf<x32::CC_THISCALL, &constructListening<::game::exe::vtable::DestroyPauseOfNetworkGameTable, ::game::exe::var::menu::destroyPauseOfNetworkGameValue, ::game::exe::var::menu::destroyPauseOfNetworkGameValue2, 0x24>>()); extern "C" void k3_005D3540(x32::Cpu& c) { k3a_005D3540(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005EA8C0 = (game::entryOf<x32::CC_THISCALL, &constructScrolling<::game::exe::var::rdata::rdata_CF2B44, ::game::exe::var::rdata::rdata_CF2B30, ::game::exe::var::rdata::rdata_CF2B10, 0x3C>>()); extern "C" void k3_005EA8C0(x32::Cpu& c) { k3a_005EA8C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0060FD90 = (game::entryOf<x32::CC_THISCALL, &constructListening<::game::exe::var::rdata::hudScoringScreenVtableCF4B98, ::game::exe::var::rdata::hudScoringScreenVtableCF4B84, ::game::exe::var::rdata::hudScoringScreenVtable, 0x20, 0x24, 0x28, 0x30, 0x34, 0x38>>()); extern "C" void k3_0060FD90(x32::Cpu& c) { k3a_0060FD90(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00636D90 = (game::entryOf<x32::CC_THISCALL, &constructWatching<::game::exe::var::rdata::rdata_CF569C, ::game::exe::var::rdata::rdata_CF5684>>()); extern "C" void k3_00636D90(x32::Cpu& c) { k3a_00636D90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00636D90 = (game::entryOf<x32::CC_THISCALL, &constructWatching<::game::exe::vtable::HudSceneInitScreen, ::game::exe::vtable::HudSceneInitObserver>>()); extern "C" void k3_00636D90(x32::Cpu& c) { k3a_00636D90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00643DA0 = (game::entryOf<x32::CC_THISCALL, &constructSpectator>()); extern "C" void k3_00643DA0(x32::Cpu& c) { k3a_00643DA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00650B00 = (game::entryOf<x32::CC_THISCALL, &constructPeriscope>()); extern "C" void k3_00650B00(x32::Cpu& c) { k3a_00650B00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0067C840 = (game::entryOf<x32::CC_THISCALL, &constructPressStart>()); extern "C" void k3_0067C840(x32::Cpu& c) { k3a_0067C840(c); }   // K3 direct target

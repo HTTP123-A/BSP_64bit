@@ -13,10 +13,14 @@
 //             the camera comes into the puff or the screen holds too much smoke. A row this mission did not load is said once in bsp_ultra.log
 //             and skipped (the layer is not installed).
 #include "../ships/ship_calls.h"
+#include "../shared/exe_fields.h"
 #include "../ocean/sea_state.h"
 #include "../shared/memory.h"
+#include "../shared/mission_end.h"
 #include "fire_fx.h"
+#include <algorithm>
 #include <atomic>
+#include <iterator>
 #include <mutex>
 
 namespace ultra { int IniInt(const char*, const char*, int); float IniFloat(const char*, const char*, float); void Log(const char*, ...); void AddFlush(void (*fn)()); }
@@ -25,9 +29,8 @@ namespace fire_fx {
 namespace {
 using namespace ::ships;
 constexpr int kShipList = 6;                                                 // world chain of the ships (fx/ship_wake.cpp kShipChain)
-constexpr u32 kCameraAt = 0x19FC;                                            // Game: the scene camera node
-constexpr u32 kNodeWorldPlace = 0xF0 + 0x30;                                 // Node::world (0xF0), its place row
-constexpr u32 kEndEffect = ::game::exe::fn::other::BSP_WreckEffectItem_ClearOwnedReferences;   // 8673B0, own effects/live_effects.cpp Effect::end
+constexpr u32 kCameraAt = offsetof(exe_fields::Game, sceneCamera);
+constexpr u32 kNodeWorldPlace = offsetof(exe_fields::Node, world.place);
 
 // ---- effect users (guest addresses of PointEffects), always under the game's effect lock (866440: other threads make and delete effects too)
 ::game::Lock* effectsLock() {
@@ -59,7 +62,7 @@ Started start(int row, const V3& place, u32* effect) {
 void finish(const Starts& out) {                                             // the ends and releases of a plan
     if (out.endCount == 0 && out.releaseCount == 0) return;
     const ::game::Guard guard(effectsLock());
-    for (int i = 0; i < out.endCount; ++i) { ::game::call(kEndEffect, out.ends[i]); letGo(out.ends[i]); }
+    for (int i = 0; i < out.endCount; ++i) { ::game::call(::game::exe::fn::other::BSP_WreckEffectItem_ClearOwnedReferences, out.ends[i]); letGo(out.ends[i]); }
     for (int i = 0; i < out.releaseCount; ++i) letGo(out.releases[i]);
 }
 
@@ -135,6 +138,20 @@ void summary() {
     }
     ultra::Log("%s (exit)", text);
 }
+// Without this the puffs' effects outlive their mission: the game drops its own user, ours keeps their parts in the effects' job list, their
+// particle models go with the scene, and the job threads read them in the next mission's first frame (crash of 25.12, BSM 6 -> BSM 7)
+void missionEnds() {
+    static Starts out;
+    {
+        std::lock_guard g(g_lock);
+        forgetAll(g_state, out);
+    }
+    g_lastLog = -1e9f;
+    std::fill(std::begin(g_missing), std::end(g_missing), false);            // the next mission may have the row
+    finish(out);
+    if (out.releaseCount) ultra::Log("fire fx: %d effects let go, the mission ends", out.releaseCount);
+}
+const ::game::mission_end::Registered kMissionEnd("fire_fx", &missionEnds);
 }  // namespace
 
 void step(float now) {

@@ -62,7 +62,7 @@ s32 indexOf(const Squadron* s, const Plane* plane) {
 void addPlane(Squadron* s, Plane* plane, s32 number) {                       // keeps the list in the order of the numbers
     auto& list = recordOf(s).roster;
     s->racksHaveChanged = 1;
-    if (!plane || list.count >= kMostPlanes) return;                    // the game wrote behind the list
+    if (!plane || list.count >= kMostInFormation) return;               // the game wrote behind the list
     setRef(plane->squadron, s);
     plane->index = number;
     s32 at = 0;

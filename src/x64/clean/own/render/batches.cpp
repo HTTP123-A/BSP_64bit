@@ -1,7 +1,7 @@
 // batches.cpp - every frame: entries of what is to be drawn, their order, and the states that are told to the graphics card when they change.
 #include <vector>
 #include "../shared/owners.h"
-#include "entries.h"
+#include "scene_command.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::render {
@@ -62,8 +62,12 @@ void sortEntries(Ref<Entry>* first, Ref<Entry>* last, s32, u32 isBefore) {      
     else std::stable_sort(first, last, [=](const Ref<Entry>& a, const Ref<Entry>& b) { return (callRegisters(isBefore, a, b.address) & 0xFF) != 0; });
 }
 struct BatchLock { u32 table; Ref<Lock> lock; };
+Lock* lockOfBatches() {
+    if (const auto* made = owners::slot<Ref<BatchLock>>(owners::renderBatchLockPlace()).get()) return made->lock.get();
+    return call<BatchLock*>(::game::exe::fn::render::lockOf, 0)->lock.get();
+}
 void keepBatch(Array<Ref<Batch>>* unused, Batch* batch) {                 // batches nobody uses now are kept for the next picture
-    const Guard guard(call<BatchLock*>(::game::exe::fn::render::lockOf, 0)->lock.get());
+    const Guard guard(lockOfBatches());
     unused->append({addressOf(batch)});
 }
 // Each entry is looked at once, for its key; then only keys are compared. A list in order of keys stays as it is.
@@ -82,6 +86,31 @@ void sortBatch(Batch* self, s32 kind) {
     std::sort(keys.begin(), keys.end(), isBefore);
     std::transform(keys.begin(), keys.end(), self->entries.begin(), [](const Keyed& k) { return k.entry; });
 }
+
+}  // namespace
+// B1E870
+BatchPool* batchPool() {
+    Ref<BatchPool>& place = owners::slot<Ref<BatchPool>>(owners::renderCacheClientPlace());
+    if (place) return place.get();
+    const Guard guard(singletons().lock.get());
+    if (!place) {                                                         // another thread may have been faster
+        auto* made = static_cast<BatchPool*>(allocate(sizeof(BatchPool)));
+        if (made) *made = {::game::exe::var::rdata::rdata_D5E5DC, {}};
+        setRef(place, made);
+        call(::game::exe::fn::scene::endSingleton, &singletons(), {place});
+    }
+    return place.get();
+}
+// B1D5B0
+Batch* takeBatch(Array<Ref<Batch>>* unused) {
+    const Guard guard(lockOfBatches());
+    Batch* batch = unused->isEmpty() ? static_cast<Batch*>(allocate(sizeof(Batch))) : (*unused)[--unused->count].get();
+    if (!batch) return nullptr;
+    constructBatch(batch);
+    batch->table = ::game::exe::var::rdata::rdata_D5E5AC;                 // this kind goes back to the unused ones when its last user lets go (B1D8F0, keepBatch)
+    return batch;
+}
+namespace {
 
 // ---- states: told only when they differ
 void bindStates(Device* self, StateBlock* block) {
@@ -190,6 +219,8 @@ x32::Rep rows[] = {
     {0xB21430, "render_states", "clear", GAME_MEMBER(clear)},
     {0xB1DCE0, "render_sort", "sortEntries", GAME_REGISTERS(sortEntries)},
     {0xB555E0, "render_batches", "keepBatch", GAME_MEMBER(keepBatch)},
+    {EXE_ROW(fn::render::BSP_RenderBatchPool_GetSingleton), "render_batches", "batchPool", GAME_STDCALL(batchPool)},
+    {EXE_ROW(fn::render::BSP_RenderBatchPool_Acquire), "render_batches", "takeBatch", GAME_MEMBER(takeBatch)},
     {0xB26770, "render_states", "bindViewport", GAME_MEMBER(bindViewport)},
     {0xB404A0, "render_states", "writeTransposed", GAME_MEMBER(writeTransposed)},
     {0xB232B0, "render_states", "rewind", GAME_MEMBER(rewind)},
@@ -199,6 +230,8 @@ extern "C" const x32::Fn k3a_00B24A40 = GAME_MEMBER(setStreamRepeats); extern "C
 extern "C" const x32::Fn k3a_00B404A0 = GAME_MEMBER(writeTransposed); extern "C" void k3_00B404A0(x32::Cpu& c) { k3a_00B404A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B51A20 = GAME_MEMBER(constructEntry); extern "C" void k3_00B51A20(x32::Cpu& c) { k3a_00B51A20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B555E0 = GAME_MEMBER(keepBatch); extern "C" void k3_00B555E0(x32::Cpu& c) { k3a_00B555E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1E870 = GAME_STDCALL(batchPool); extern "C" void k3_00B1E870(x32::Cpu& c) { k3a_00B1E870(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1D5B0 = GAME_MEMBER(takeBatch); extern "C" void k3_00B1D5B0(x32::Cpu& c) { k3a_00B1D5B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B51D20 = GAME_MEMBER(constructBatch); extern "C" void k3_00B51D20(x32::Cpu& c) { k3a_00B51D20(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

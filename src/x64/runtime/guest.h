@@ -15,7 +15,7 @@ void gfree(u32 p);
 u32 gsize(u32 p);                               // size asked for
 u32 grealloc(u32 p, u32 n, bool zero = false);
 u32 gpages(u32 bytes, u32 at = 0, bool commit = true, u32 protect = 4);   // page memory below 4 GB (VirtualAlloc granularity); 0 = failed
-bool gpages_free(u32 p); int gpages_at(u32 a, u32& base, u32& bytes); void gpages_report();   // give back with gpages_free, never with VirtualFree: it is a piece of one reservation
+bool gpages_free(u32 p); int gpages_at(u32 a, u32& base, u32& bytes); void gpages_report(); bool gpages_short();   // short: less than 256 MB left below 2 GB. Give back with gpages_free, never with VirtualFree: it is a piece of one reservation
 u32 gstr(const char* s); u32 gwstr(const wchar_t* s);                      // copy into the guest heap
 
 // ---- handles. Kernel handles, HWND, HDC, HICON...: Windows keeps them inside 32 bits. HMODULE, SOCKET from 64-bit code, COM pointers: objects table

@@ -22,7 +22,7 @@ inline Object_5* LuaObject_Destruct(Word self, Word eax_) { return callWith<Obje
 inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return callVia<LuaObject*>(k3_00B67800, game::exe::fn::lua::byName, self, {a1, a2}); }
 inline s32 LuaObject_GetByLiteral(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67910, game::exe::fn::lua::byText, self, {a1, a2}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline s32 NativeString_Duplicate(Word self) { return callVia<s32>(k3_00438E40, game::exe::fn::other::BSP_NativeString_Duplicate, self); }
+inline s32 NativeString_Duplicate(Word self) { return callVia<s32>(k3_00438E40, game::exe::fn::text::duplicateOnHeap, self); }
 inline s32 TMPL_PtrArray_Reserve(Word self, Word a1) { return callVia<s32>(k3_00529760, game::exe::fn::other::TMPL_PtrArray_Reserve_00529760, self, {a1}); }
 inline s32 MissionLuaVariant_AdvancePair(Word self) { return callVia<s32>(k3_006EDA20, game::exe::fn::script::BSP_MissionLuaVariant_AdvancePair, self); }
 inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }

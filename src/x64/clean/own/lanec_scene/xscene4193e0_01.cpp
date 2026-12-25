@@ -274,27 +274,6 @@ void function_931760(Object_23* self, Object_23* object, u32, u32) {
     }
 }
 
-// A84680
-// to polish: 7 places without a name
-SoundResourceCacheRecord* SoundResourceCacheRecord_Assign_Provisional(SoundResourceCacheRecord* self, String* source) {
-    as<String>(self)->assign(*source);
-    auto* pooledStringList = as<PooledStringList>(advance(source, 8));
-    auto* pooledStringList2 = &self->field_8;
-    if (pooledStringList2 != pooledStringList) {
-        auto* child_4 = pooledStringList->field_4.get();
-        const s32 child_42 = *child_4;
-        exe::PooledStringList_ClearStorage(pooledStringList2);
-        exe::RenderAliasList_InsertRange(pooledStringList2, pooledStringList2, *pooledStringList2->field_4.get(), pooledStringList, child_42, pooledStringList, child_4, child_4);
-    }
-    self->field_8.field_C = at<s32>(source, 20);
-    self->field_18 = at<s32>(source, 24);
-    self->field_1C = at<s32>(source, 28);
-    self->field_20 = at<s32>(source, 32);
-    self->field_24 = at<s32>(source, 36);
-    self->field_28 = at<s32>(source, 40);
-    return self;
-}
-
 // ACEF10
 s32 STL_allocator_allocate(Bad_alloc_std* self) {
     if (!self) {
@@ -373,7 +352,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::effects::fn_92F080), "lanec_scene", "function_92F080", GAME_CDECL(function_92F080)},
     {EXE_ROW(fn::scene::function_92FE70), "lanec_scene", "function_92FE70", GAME_MEMBER(function_92FE70)},
     {EXE_ROW(fn::ships::fn_931760), "lanec_scene", "function_931760", GAME_REGISTERS(function_931760)},
-    {EXE_ROW(fn::files::BSP_SoundResourceCacheRecord_Assign_Provisional), "lanec_scene", "SoundResourceCacheRecord_Assign_Provisional", GAME_MEMBER(SoundResourceCacheRecord_Assign_Provisional)},
     {EXE_ROW(fn::other::STL_allocator_allocate_00acef10), "lanec_scene", "STL_allocator_allocate", GAME_MEMBER(STL_allocator_allocate)},
     {EXE_ROW(fn::other::STL_xlen_throw_00ad1810), "lanec_scene", "STL_xlen_throw_AD1810", GAME_STDCALL(STL_xlen_throw_AD1810)},
     {EXE_ROW(fn::scene::ParticleParameterBuilder_ReleaseKeys), "lanec_scene", "ParticleParameterBuilder_ReleaseKeys", GAME_MEMBER(ParticleParameterBuilder_ReleaseKeys)},

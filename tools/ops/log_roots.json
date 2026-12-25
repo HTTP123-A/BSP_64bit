@@ -1,0 +1,344 @@
+{
+  "_doc": "log_retention.py config (storage policy 24.12). roots = folders whose direct children are runs (optional 'match' = fnmatch on the child name). recorded = where results are written (train MANIFEST / train_results / release json / REPORT). Machines without the records use an index made on the main PC (--export-index) and copied by the conductor. outbox = verified tars of IMPORTANT runs waiting for QNAP Legacy_Stuffs/BSP/<machine>/logs/<date>/. Kit layout target: <kit root>/kit/<version>, builds/{current,previous}, logs/ (see D:/BSP_work/ops/storage_report.md). slim = sub folders (the run's package copy) removed from a finished run after slim_hours; logs, shots and verdict stay. 24.12: pkg_* min_age 3 h and slim_hours 3 on the flight machines; w4060_run.sh runs --light (slim + builds) after every flight under the machine lock (the LG had refilled to 29 GB free: 22 pkg_* and 106 un-slimmed runs = 108 GB of BSP64 copies; the main root moved to C:\\BSP_test_main was in no root). folders (owner 24.12 \"few top-level folders\"): scan/match/allowed per machine; every pass logs one STRAY line per folder of ours outside the allowed list (report only).",
+  "defaults": {
+    "keep_rounds": 2,
+    "orphan_days": 3,
+    "quiet_hours": 1,
+    "min_free_gb": 30,
+    "important_patterns": [
+      "(?i)owner",
+      "(?i)(^|_)before(_|$)",
+      "(?i)(^|_)after(_|$)",
+      "(?i)first_?evidence",
+      "(?i)proof"
+    ]
+  },
+  "machines": {
+    "main": {
+      "hosts": [],
+      "roots": [
+        "C:/BSP_test_main/runs",
+        "D:/BSP_test_main/runs",
+        "C:/BSP/g2d_wt/out/w4060",
+        {
+          "path": "C:/BSP/g2d_wt/out",
+          "match": "player_b*.console"
+        },
+        {
+          "path": "C:/BSP/g2d_wt/out",
+          "match": "w4060_b*"
+        },
+        {
+          "path": "C:/BSP/g2d_wt/out",
+          "match": "smoke_test_*.txt"
+        },
+        {
+          "path": "C:/BSP/g2d_wt/out",
+          "match": "k3verify_b*.console"
+        },
+        {
+          "path": "C:/BSP/g2d_wt/out",
+          "match": "prei_*"
+        },
+        {
+          "path": "C:/BSP/g2d_wt/out",
+          "match": "wake_b*"
+        },
+        {
+          "path": "C:/BSP/g2d_wt/out",
+          "match": "wake_B*"
+        }
+      ],
+      "recorded": [
+        "D:/BSP_work/ops/train_results",
+        "D:/BSP_work/ops/*.md",
+        "C:/BSP/g2d_wt/out/release/*.json",
+        "E:/BSP_cold/release_*.log",
+        "D:/BSP_work/*/REPORT*"
+      ],
+      "train_results": [
+        "D:/BSP_work/ops/train_results"
+      ],
+      "ledger": "D:/BSP_work/ops/train_rounds.tsv",
+      "keep_list": [
+        "D:/BSP_work/ops/keep_runs.txt"
+      ],
+      "outbox": "E:/BSP_cold/qnap_outbox/logs",
+      "qnap": {
+        "ssh_file": "C:/BSP/g2d_wt/out/big_ssh.txt",
+        "dir": "~/QNAP/Legacy_Stuffs/BSP/mainpc/logs"
+      },
+      "volumes": [
+        "C:/",
+        "D:/",
+        "E:/"
+      ],
+      "min_free_gb": 40,
+      "log": "C:/BSP/ops/log_retention.log",
+      "builds": [
+        {
+          "path": "C:/BSP_test_main",
+          "match": "pkg_*",
+          "keep_newest": 4,
+          "min_age_hours": 3
+        },
+        {
+          "path": "C:/BSP_test_main",
+          "match": "p_*.tar",
+          "keep_newest": 0,
+          "min_age_hours": 3
+        },
+        {
+          "path": "D:/BSP_test_main",
+          "match": "pkg_*",
+          "keep_newest": 4,
+          "min_age_hours": 3
+        },
+        {
+          "path": "D:/BSP_test_main",
+          "match": "p_*.tar",
+          "keep_newest": 0,
+          "min_age_hours": 3
+        }
+      ],
+      "slim": [
+        "BSP64"
+      ],
+      "slim_hours": 3,
+      "folders": {
+        "scan": [
+          "C:/",
+          "D:/",
+          "E:/"
+        ],
+        "match": "(?i)^bsp",
+        "allowed": [
+          "C:/BSP",
+          "C:/BSP_test_main",
+          "D:/BSP_work",
+          "E:/BSP_cold"
+        ]
+      }
+    },
+    "win4060": {
+      "roots": [
+        "D:/test/w4060/runs",
+        "D:/test/w4060_2/runs"
+      ],
+      "outbox": "D:/test/w4060/qnap_outbox",
+      "volumes": [
+        "C:/",
+        "D:/"
+      ],
+      "min_free_gb": 15,
+      "log": "D:/test/w4060/log_retention.log",
+      "builds": [
+        {
+          "path": "D:/test/w4060",
+          "match": "pkg_*",
+          "keep_newest": 4,
+          "min_age_hours": 3
+        },
+        {
+          "path": "D:/test/w4060",
+          "match": "p_*.tar",
+          "keep_newest": 0,
+          "min_age_hours": 3
+        }
+      ],
+      "slim": [
+        "BSP64"
+      ],
+      "slim_hours": 3,
+      "_note": "slot win4060_2 (kit 24.12) shares pkg_* in D:/test/w4060 (M_SHARE) and runs this config too (w4060_run.sh: --machine ${M_NAME%_[0-9]*})",
+      "folders": {
+        "scan": [
+          "C:/",
+          "D:/"
+        ],
+        "match": "(?i)bsp|^(hybrid|native)_game$|^game_|n64run|save_before_menu|treetest|wer_dumps|^agents$",
+        "allowed": [
+          "D:/test",
+          "C:/BSP"
+        ],
+        "_note": "C:/BSP = the approved C:\\BSP\\w junction"
+      }
+    },
+    "lenovo": {
+      "roots": [
+        "C:/BSP_old/hidden/runs"
+      ],
+      "outbox": "C:/BSP_old/hidden/qnap_outbox",
+      "volumes": [
+        "C:/",
+        "D:/"
+      ],
+      "min_free_gb": 15,
+      "log": "C:/BSP_old/hidden/log_retention.log",
+      "builds": [
+        {
+          "path": "C:/BSP_old/hidden",
+          "match": "pkg_*",
+          "keep_newest": 4,
+          "min_age_hours": 3
+        },
+        {
+          "path": "C:/BSP_old/hidden",
+          "match": "p_*.tar",
+          "keep_newest": 0,
+          "min_age_hours": 3
+        }
+      ],
+      "slim": [
+        "BSP64"
+      ],
+      "slim_hours": 3,
+      "folders": {
+        "scan": [
+          "C:/",
+          "D:/"
+        ],
+        "match": "(?i)bsp|^(hybrid|native)_game$|^game_|n64run|save_before_menu|treetest|wer_dumps|^agents$",
+        "allowed": [
+          "C:/BSP_old",
+          "C:/BSP",
+          "D:/BSP_test"
+        ],
+        "_note": "C:/BSP = the C:\\BSP\\w junctions to the machine mirror; D:/BSP_test = the shared Lenovo lock (tools/lenovo/lenovo_lock.py)"
+      }
+    },
+    "lg": {
+      "roots": [
+        "C:/BSP_hidden/runs"
+      ],
+      "outbox": "C:/BSP_hidden/qnap_outbox",
+      "volumes": [
+        "C:/"
+      ],
+      "log": "C:/BSP_hidden/log_retention.log",
+      "builds": [
+        {
+          "path": "C:/BSP_hidden",
+          "match": "pkg_*",
+          "keep_newest": 4,
+          "min_age_hours": 3
+        },
+        {
+          "path": "C:/BSP_hidden",
+          "match": "p_*.tar",
+          "keep_newest": 0,
+          "min_age_hours": 3
+        }
+      ],
+      "slim": [
+        "BSP64"
+      ],
+      "slim_hours": 3,
+      "_note": "24.12: no system python on the LG (M_PY=0 stays for the flight tools); the kit carries its own: C:\\BSP_hidden\\kit\\py\\python.exe (stdlib only)",
+      "min_free_gb": 15,
+      "folders": {
+        "scan": [
+          "C:/"
+        ],
+        "match": "(?i)bsp|^(hybrid|native)_game$|^game_|n64run|save_before_menu|treetest|wer_dumps|^agents$",
+        "allowed": [
+          "C:/BSP_hidden",
+          "C:/BSP",
+          "C:/BSP_test"
+        ],
+        "_note": "C:/BSP_test is the owner's (never touched); C:/BSP = the C:\\BSP\\w junctions"
+      }
+    },
+    "big": {
+      "hosts": [
+        "phuonglps"
+      ],
+      "roots": [
+        "~/bsp_ci/agents/faultsim",
+        "~/bsp_ci/logs"
+      ],
+      "outbox": "~/bsp_kit/logs/qnap_outbox",
+      "qnap": {
+        "dir": "~/QNAP/Legacy_Stuffs/BSP/big/logs",
+        "pull": [
+          {
+            "name": "pctest",
+            "ssh_role": "linux_test",
+            "dir": "~/bsp_kit/logs/qnap_outbox"
+          },
+          {
+            "name": "a40",
+            "ssh_role": "linux_build",
+            "dir": "~/bsp_kit/logs/qnap_outbox"
+          }
+        ]
+      },
+      "volumes": [
+        "/"
+      ],
+      "min_free_gb": 60,
+      "log": "~/bsp_kit/logs/log_retention.log",
+      "folders": {
+        "scan": [
+          "~"
+        ],
+        "match": "(?i)^bsp",
+        "allowed": [
+          "~/bsp_release",
+          "~/bsp_ci"
+        ]
+      }
+    },
+    "pctest": {
+      "hosts": [
+        "pctest"
+      ],
+      "roots": [
+        "~/bsp_ci/agents/faultsim_shard"
+      ],
+      "outbox": "~/bsp_kit/logs/qnap_outbox",
+      "volumes": [
+        "/",
+        "/mnt/eac_nvme"
+      ],
+      "min_free_gb": 30,
+      "log": "~/bsp_kit/logs/log_retention.log",
+      "folders": {
+        "scan": [
+          "~"
+        ],
+        "match": "(?i)^bsp",
+        "allowed": [
+          "~/bsp_release",
+          "~/bsp_ci"
+        ]
+      }
+    },
+    "a40": {
+      "hosts": [
+        "poweredge-r760xa"
+      ],
+      "roots": [
+        "~/bsp_farm/bspfs",
+        "~/bsp_farm/native_runs"
+      ],
+      "outbox": "~/bsp_kit/logs/qnap_outbox",
+      "volumes": [
+        "/",
+        "/E",
+        "/F"
+      ],
+      "min_free_gb": 50,
+      "log": "~/bsp_kit/logs/log_retention.log",
+      "folders": {
+        "scan": [
+          "~"
+        ],
+        "match": "(?i)^bsp",
+        "allowed": [
+          "~/bsp_ci"
+        ]
+      }
+    }
+  }
+}

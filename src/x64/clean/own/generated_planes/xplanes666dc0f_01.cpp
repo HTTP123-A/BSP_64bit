@@ -2,6 +2,7 @@
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
 #include "xplanes666dc0f_calls.h"
+#include "own/menu/set_symbol.h"
 
 namespace game::xplanes666dc0f {
 namespace {
@@ -128,13 +129,8 @@ void HudSupportManager_BuildHangarLoadoutRing(HudSupportManager* self) {
                     exe::function_662FB0(length_error_std2, 1);
                     at<s32>(p18, 4) = addressOf(result4);
                     at<s32>(pointer<u8>(at<s32>(result4, 4)), 0) = addressOf(result4);
-                    auto* record = exe::class_loadout_record(self->field_2A0, 1);
-                    auto* resolveAndActivate = exe::DeviceClass_ResolveAndActivate(record->field_4->field_8->deviceClass_4, 0);
-                    const s32 value_78 = resolveAndActivate->field_74->field_34->field_78;
-                    auto* record2 = as<Object_15>(exe::class_loadout_record(self->field_2A0, 1));
-                    auto* child_4 = record2->field_4.get();
-                    auto* resolveAndActivate2 = exe::DeviceClass_ResolveAndActivate(child_4->field_8->deviceClass_4, addressOf(child_4) & 0xFFFFFF00u);
-                    auto* child_34 = resolveAndActivate2->field_74->field_34.get();
+                    auto* child_34 = pointer<Object_14>(::menu::setSymbol(self->field_2A0.address, 1));
+                    const s32 value_78 = child_34->field_78;
                     local4.field_0 = child_34->field_80;
                     local4.field_4 = child_34->field_84;
                     local4.field_8 = child_34->field_88;
@@ -217,12 +213,8 @@ void HudSupportManager_BuildHangarLoadoutRing(HudSupportManager* self) {
                     string.length = addressOf(length_error_std2);
                     string.characters.address = addressOf(p15);
                     checked::checkIterator(addressOf(p15) != at<u32>(length_error_std2, 4));
-                    auto* record3 = as<Object_18>(exe::class_loadout_record(self->field_2A0, local3));
-                    auto* resolveAndActivate3 = exe::DeviceClass_ResolveAndActivate(record3->field_4->field_8->deviceClass_4, 0);
-                    const s32 value_782 = resolveAndActivate3->field_74->field_34->field_78;
-                    auto* record4 = as<Object_21>(exe::class_loadout_record(self->field_2A0, local3));
-                    auto* resolveAndActivate4 = exe::DeviceClass_ResolveAndActivate(record4->field_4->field_8->deviceClass_4, 0);
-                    auto* child_342 = resolveAndActivate4->field_74->field_34.get();
+                    auto* child_342 = pointer<Object_14>(::menu::setSymbol(self->field_2A0.address, local3));
+                    const s32 value_782 = child_342->field_78;
                     local5.field_0 = child_342->field_80;
                     local5.field_4 = child_342->field_84;
                     local5.field_8 = child_342->field_88;

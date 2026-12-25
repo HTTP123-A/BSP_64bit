@@ -1,0 +1,10 @@
+# NAME<TAB>FILE<TAB>OLD TEXT<TAB>NEW TEXT: a wrong change that cases_border.cpp must catch ("* ": also with --quick, in the check pool)
+* reach stays 50 km with the key on	own/script/placing.cpp	::scale_fire::settings().bigMap ? ::scale_fire::kBigBorderReach : ::scale_fire::kBorderReach;	::scale_fire::kBorderReach;
+300 km with the key off	own/script/placing.cpp	::scale_fire::settings().bigMap ? ::scale_fire::kBigBorderReach : ::scale_fire::kBorderReach;	::scale_fire::kBigBorderReach;
+degrees taken as radians	own/script/placing.cpp	float angle = call.number(1) * kRadians;	float angle = call.number(1);
+the heading of the unit forgotten	own/script/placing.cpp	angle += std::atan2(m.forward[2], m.forward[0]) - kPi / 2;	(void)m;
+a quarter turn too far	own/script/placing.cpp	m.forward[0]) - kPi / 2;	m.forward[0]);
+mirrored	own/script/placing.cpp	from.x - std::sin(angle) * kFar	from.x + std::sin(angle) * kFar
+outside: goes on outwards	own/script/placing.cpp	if (isOutside(from)) to = {0.0f, from.y, 0.0f};	
+outside: towards 5 km beside the middle	own/script/placing.cpp	to = {0.0f, from.y, 0.0f};	to = {5000.0f, from.y, 0.0f};
+nil never given	own/script/placing.cpp	else call.pushNil();	else call.pushVector(to);

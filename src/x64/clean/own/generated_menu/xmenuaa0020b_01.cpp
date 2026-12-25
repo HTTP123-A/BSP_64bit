@@ -719,7 +719,7 @@ atAC67CC:
     part<u8>(word4, 0) = u8(6);
     enter(c, entry - 0x504, game::exe::fn::script::BSP_LuaObjectVector_Tidy, game::exe::fn::script::BSP_GuiLayer_ConstructFromScript + 0x243);  // LuaObjectVector_Tidy
     ecx = entry - 0x4D4;
-    word4EC = game::exe::var::rdata::rdata_CE374C;
+    word4EC = game::exe::vtable::ReadArchive;
     part<u8>(word4, 0) = u8(1);
     enter(c, entry - 0x504, game::exe::fn::mission::endScripts, game::exe::fn::script::BSP_GuiLayer_ConstructFromScript + 0x25C);  // LuaStateOwner_Close_00b669a0
     ecx = wordC;

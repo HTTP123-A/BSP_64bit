@@ -6,67 +6,6 @@
 
 namespace game::xmenuaad9a0e {
 namespace {
-// AAD9A0
-void GuiMovie_DescribeProperties(GuiMovie* self, Object_2* object) {
-    exe::GuiWidget_DescribeProperties(self, object);
-    s32 secondPair = self->secondPair;
-    Object_4 local{};
-    local.field_0 = 0;
-    local.field_4 = game::exe::var::strings::empty;
-    TaggedValue taggedValue{};
-    taggedValue.tag = 0;
-    if (secondPair == 0) secondPair = game::exe::var::data::data_F8BD94;
-    taggedValue.value = secondPair;
-    if (!exe::TaggedValue_Equals(&taggedValue, &local)) {
-        callVirtual(object, 3, {0, kText_MovieName, taggedValue.tag, taggedValue.value});
-    }
-}
-
-// AADF40
-// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3), kept below: still called in this file
-void enter_AADF40(Cpu& c) {
-    using namespace plain;
-    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi;
-    u32& esp = c.esp;
-    const Fpu fpu{c};
-    fpu.push(memory<float>(esp + 4));
-    push(c, esi);
-    push(c, ecx);
-    memory<float>(esp) = float(fpu.pop());
-    esi = ecx;
-    enter(c, esp, game::exe::fn::menu::updateWidget, game::exe::fn::menu::GuiMovie_Update + 0x10);  // GuiWidget_Update
-    ecx = esi;
-    enter(c, esp, game::exe::fn::render::BSP_GuiMovie_BindVideoTextures, game::exe::fn::menu::GuiMovie_Update + 0x17);  // GuiMovie_BindVideoTextures
-    ecx = memory<u32>(esi + 0xF0);
-    eax = memory<u32>(ecx);
-    edx = memory<u32>(eax + 0x2C);
-    enter(c, esp, edx, game::exe::fn::menu::GuiMovie_Update + 0x24);
-    eax = memory<u32>(esi + 0xF0);
-    if (memory<u32>(eax + 4) == 0) goto atAADFA8;
-    ecx = eax;
-    edx = memory<u32>(ecx);
-    eax = memory<u32>(edx + 0x20);
-    enter(c, esp, eax, game::exe::fn::menu::GuiMovie_Update + 0x39);
-    if (u8(eax) == 0) goto atAADFA1;
-    if (memory<u32>(esi + 0xF8) == 0) goto atAADFA8;
-    ecx = memory<u32>(esi + 0xF0);
-    edx = memory<u32>(ecx);
-    eax = memory<u32>(edx + 0x10);
-    enter(c, esp, eax, game::exe::fn::menu::GuiMovie_Update + 0x53);
-    edx = memory<u32>(esi + 0xF8);
-    ecx = esi;
-    enter(c, esp, edx, game::exe::fn::menu::GuiMovie_Update + 0x5D);
-    esi = pop(c);
-    c.esp = esp + 8; return;
-atAADFA1:
-    ecx = esi;
-    enter(c, esp, game::exe::fn::hud::BSP_GuiMovie_UpdateSubtitles, game::exe::fn::menu::GuiMovie_Update + 0x68);  // GuiMovie_UpdateSubtitles
-atAADFA8:
-    esi = pop(c);
-    c.esp = esp + 8; return;
-}
-
-
 // AAE0C0
 // to polish: 9 places without a name
 String* function_AAE0C0(String* string, String* string2, String* string3) {
@@ -220,8 +159,6 @@ void function_AAEB60() {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::menu::GuiMovie_DescribeProperties), "auto_menu", "GuiMovie_DescribeProperties", GAME_MEMBER(GuiMovie_DescribeProperties)},
-    {EXE_ROW(fn::menu::GuiMovie_Update), "auto_menu", "GuiMovie_Update", enter_AADF40},
     {EXE_ROW(fn::menu::fn_AAE0C0), "auto_menu", "function_AAE0C0", GAME_CDECL(function_AAE0C0)},
     {EXE_ROW(fn::menu::fn_AAE130), "auto_menu", "function_AAE130", GAME_CDECL(function_AAE130)},
     {EXE_ROW(fn::menu::fn_AAE230), "auto_menu", "function_AAE230", GAME_CDECL(function_AAE230)},

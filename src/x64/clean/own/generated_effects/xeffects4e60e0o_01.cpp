@@ -21,7 +21,7 @@ void enter_4E60E0(Cpu& c) {
     word8 = ecx;
     wordC = 0x40u;
     word10 = edx;
-    enter(c, entry - 0x10, game::exe::fn::other::fn_BF7289, game::exe::fn::other::BSP_FormatString64 + 0x16);
+    enter(c, entry - 0x10, game::exe::fn::crt::printInto, game::exe::fn::other::BSP_FormatString64 + 0x16);
     c.esp = entry + 4; return;
 }
 
@@ -40,7 +40,7 @@ void enter_4F9A80(Cpu& c) {
     word8 = ecx;
     wordC = 0x80u;
     word10 = edx;
-    enter(c, entry - 0x10, game::exe::fn::other::fn_BF7289, game::exe::fn::other::BSP_FormatString128 + 0x19);
+    enter(c, entry - 0x10, game::exe::fn::crt::printInto, game::exe::fn::other::BSP_FormatString128 + 0x19);
     c.esp = entry + 4; return;
 }
 

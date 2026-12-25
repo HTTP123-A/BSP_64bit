@@ -8,7 +8,7 @@ namespace game::h849f70 {
 constexpr u32 kTable_FrontEndManager = game::exe::vtable::EntityWatcherC;   // table of functions
 constexpr u32 kTable_HudSupportManagerScreen = game::exe::var::rdata::rdata_CF6544;   // table of functions
 constexpr u32 kTable_LuaReader = game::exe::vtable::LuaReader;   // table of functions
-constexpr u32 kTable_LuaReader_ = game::exe::var::rdata::rdata_CE374C;   // table of functions
+constexpr u32 kTable_LuaReader_ = game::exe::vtable::ReadArchive;   // table of functions
 constexpr u32 kTable_Shipyard = game::exe::var::rdata::rdata_D0B6A0;   // table of functions
 constexpr u32 kTable_ShipyardStockRecord = game::exe::var::rdata::rdata_CF69A8;   // table of functions
 constexpr u32 kTable_TargetObserver = game::exe::var::rdata::interfaceRequestVtable;   // table of functions
@@ -60,7 +60,7 @@ inline s32 function_849170(Word self, Word a1) { return callVia<s32>(k3_00849170
 inline s32 function_849280(Word self, Word a1) { return callVia<s32>(k3_00849280, game::exe::fn::other::fn_849280, self, {a1}); }
 inline s32 function_8499A0(Word self, Word a1) { return callVia<s32>(k3_008499A0, game::exe::fn::other::fn_8499A0, self, {a1}); }
 inline Object_9* SceneProperty_GetStringValue(Word self) { return callVia<Object_9*>(k3_008F0DF0, game::exe::fn::sceneProperty::getStringValue, self); }
-inline Object_9* SceneProperty_GetValueText(Word self) { return callVia<Object_9*>(k3_008F0E20, game::exe::fn::hud::BSP_SceneProperty_GetValueText, self); }
+inline Object_9* SceneProperty_GetValueText(Word self) { return callVia<Object_9*>(k3_008F0E20, game::exe::fn::sceneProperty::getValueText, self); }
 inline SceneProperty* ScenePropertyBag_Find(Word self, Word a1) { return callVia<SceneProperty*>(k3_008F2260, game::exe::fn::scenePropertyBag::find, self, {a1}); }
 inline s32 SEntity_GetSavedEntityLuaData(Word self, Word a1) { return callVia<s32>(k3_009238A0, game::exe::fn::saved::data, self, {a1}); }
 inline LandFort* EntityRegistry_FindEntityByName(Word self, Word a1) { return callVia<LandFort*>(k3_00925A90, game::exe::fn::other::BSP_EntityRegistry_FindEntityByName, self, {a1}); }

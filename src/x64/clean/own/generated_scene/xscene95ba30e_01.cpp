@@ -2,6 +2,7 @@
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
 #include "xscene95ba30e_calls.h"
+#include "own/shared/limits.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
@@ -103,6 +104,10 @@ at95BFED:
 
 // 95C4D0
 void VehicleClassStockQueue_Append(VehicleClassStockQueue* self) {
+    if (addressOf(self) >= u32(::game::limits::kUnitClasses)) {               // memreview: Type of a stock in a scene
+        x32::glog("scene: a stock asks for the unit class %d, there is none", s32(addressOf(self)));
+        return;
+    }
     auto* singleton = exe::VehicleClassRegistry_GetSingleton(self);
     auto* vehicleClass_10 = advance(&singleton->vehicleClass_10[0], s32(addressOf(self) * 4))->get();
     auto* object_7 = g_F8A0B0.get();
@@ -571,7 +576,7 @@ void VehicleClass_BindModelData(VehicleClassCFF790* self) {
                     matrix.field_7C = z3;
                     exe::Matrix_OrthonormalizeBasisRows(&matrix.field_64);
                     auto* vehicleClassModelData_BC = self->vehicleClassModelData_BC.get();
-                    if (vehicleClassModelData_BC && value4 < vehicleClassModelData_BC->field_4) {
+                    if (vehicleClassModelData_BC && value4 >= 0 && value4 < vehicleClassModelData_BC->field_4) {
                         exe::Matrix_Copy4x4X87(s32(u32(value4) * 92 + u32(vehicleClassModelData_BC->field_0) + 8), &matrix.field_64);
                     }
                 }

@@ -2,10 +2,10 @@
 26	generated_ai
 4	generated_camera_and_input
 101	generated_effects
-92	generated_menu
+91	generated_menu
 3	generated_mission
-14	generated_mixed
-57	generated_network
+13	generated_mixed
+51	generated_network
 13	generated_ocean
 0	generated_physics
 12	generated_planes
@@ -19,7 +19,6 @@
 12	generated_shared_layouts
 0	generated_shared_lua
 0	generated_shared_math
-0	generated_shared_memory
 0	generated_shared_menu
 0	generated_shared_mission
 0	generated_shared_scene
@@ -27,13 +26,13 @@
 0	generated_shared_units
 18	generated_ships
 7	generated_sound
-7	generated_weapons
+4	generated_weapons
 5	lanec_ai
 0	lanec_camera_and_input
 1	lanec_effects
 3	lanec_menu
 2	lanec_mission
-3	lanec_network
+0	lanec_network
 0	lanec_ocean
 0	lanec_physics
 3	lanec_planes
@@ -56,7 +55,6 @@
 0	lanec_shared_scene
 0	lanec_shared_ships
 0	lanec_shared_sound
-0	lanec_shared_strings
 0	lanec_shared_units
 0	lanec_shared_weapons
 0	lanec_ships

@@ -1,0 +1,82 @@
+{
+ "tag": "jap_ambulance",
+ "glb": "D:/BSP_work/models_1222/stock_upgrade/jap_ambulance/tripo/jap_ambulance_tripo.glb",
+ "out": "D:/BSP_work/models_1222/stock_upgrade/_work/jap_ambulance",
+ "stock": {
+  "lo": [
+   -1.0252020082643867,
+   4.57763671875e-05,
+   -2.9911086703032197
+  ],
+  "hi": [
+   1.025233296377337,
+   3.002016544342041,
+   2.991199717453128
+  ]
+ },
+ "lod_tris": [
+  10000,
+  1500,
+  300
+ ],
+ "flip": true,
+ "v2": {
+  "tex": [
+   {
+    "op": "kill_red",
+    "reach": 90
+   },
+   {
+    "op": "denoise"
+   }
+  ],
+  "decals": [
+   {
+    "at": "side",
+    "c": [
+     1.85,
+     -1.3
+    ],
+    "size": 0.75
+   },
+   {
+    "at": "rear",
+    "c": [
+     0,
+     1.9
+    ],
+    "size": 0.6
+   }
+  ]
+ },
+ "v3": {
+  "tex": [
+   {
+    "op": "kill_red",
+    "reach": 90
+   },
+   {
+    "op": "sharpen"
+   }
+  ],
+  "body_tris": [
+   11000,
+   1300,
+   300
+  ],
+  "round": {
+   "lamps": [
+    [
+     0.51,
+     1.27,
+     0.13
+    ]
+   ]
+  }
+ },
+ "v5": {
+  "hooks": [
+   "clean5"
+  ]
+ }
+}

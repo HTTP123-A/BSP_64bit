@@ -6,25 +6,6 @@
 
 namespace game::xeffects4087f0e {
 namespace {
-// 4087F0
-// to polish: 5 places without a name
-LegacySboString* LegacySboString_Erase(LegacySboString* self, s32 extra, u32 arg1, u32 arg2) {
-    if (self->field_14 < arg1) exe::function_BF56D4(extra);
-    const u32 value = self->field_14 - arg1;
-    const u32 value2 = value < arg2 ? value : arg2;
-    if (value2 == 0u) return self;
-    const u32 value_18 = self->field_18;
-    auto* object = &self->field_4;
-    auto* object2 = value_18 < 16u ? object : pointer<Object_8>(at<s32>(object, 0));
-    auto* object3 = value_18 < 16u ? object : pointer<Object_8>(at<s32>(object, 0));
-    exe::memmove_s(&object3->items_0[s32(arg1)], value_18 - arg1, advance(object2, s32(arg1) + s32(value2)), value - value2);
-    const u32 value3 = self->field_14 - value2;
-    self->field_14 = value3;
-    if (self->field_18 >= 16u) object = pointer<Object_8>(at<s32>(object, 0));
-    object->items_0[s32(value3)] = 0;
-    return self;
-}
-
 // 414130
 float Math_Lerp(Math* self, float* b, float* t) {
     const float x_0 = self->field_0;
@@ -37,13 +18,6 @@ Vector3f* Vector3f_Assign(Vector3f* self, Vec3* source) {
     self->field_4 = source->y;
     self->field_8 = source->z;
     return self;
-}
-
-// 419210
-float Vector2f_Length(Vector2f* self) {
-    const float x_4 = self->field_4;
-    const float x_0 = self->field_0;
-    return std::sqrt(x_0 * x_0 + x_4 * x_4);
 }
 
 // 4256F0
@@ -166,14 +140,10 @@ s32 GameplayEffectNameIndex_AtExit() {
     return 0;
 }
 
-// ---- functions whose arguments come in registers
-void enter_4087F0(Cpu& c) { enterPrivate(c, 2, [&] { return LegacySboString_Erase(incoming<LegacySboString*>(c.ecx), incoming<s32>(c.ebp), incomingArgument<u32>(c, 0), incomingArgument<u32>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {s32(game::exe::fn::other::BSP_LegacySboString_Erase), "auto_effects", "LegacySboString_Erase", enter_4087F0},
     {EXE_ROW(fn::other::BSP_Math_Lerp), "auto_effects", "Math_Lerp", GAME_REGISTERS(Math_Lerp)},
     {EXE_ROW(fn::other::BSP_Vector3f_Assign_00414220), "auto_effects", "Vector3f_Assign", GAME_MEMBER(Vector3f_Assign)},
-    {EXE_ROW(fn::effects::Vector2f_Length), "auto_effects", "Vector2f_Length", GAME_MEMBER(Vector2f_Length)},
     {EXE_ROW(fn::app::BSP_ClockTimestamp_AddInto), "auto_effects", "ClockTimestamp_AddInto", GAME_MEMBER(ClockTimestamp_AddInto)},
     {EXE_ROW(fn::app::BSP_ClockTimestamp_Less), "auto_effects", "ClockTimestamp_Less", GAME_MEMBER(ClockTimestamp_Less)},
     {EXE_ROW(fn::menu::fn_425A50), "auto_effects", "function_425A50", GAME_MEMBER(function_425A50)},
@@ -189,4 +159,3 @@ extern "C" const x32::Fn k3a_00414130 = GAME_REGISTERS(Math_Lerp); extern "C" vo
 const bool installed = install(rows);
 }  // namespace
 }
-extern "C" const x32::Fn k3a_004087F0 = &::game::xeffects4087f0e::enter_4087F0; extern "C" void k3_004087F0(x32::Cpu& c) { k3a_004087F0(c); }   // K3 direct target (batch 6: adapter of this module)

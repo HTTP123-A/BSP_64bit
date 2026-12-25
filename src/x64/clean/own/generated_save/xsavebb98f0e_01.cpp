@@ -55,6 +55,12 @@ MPKG* MPKG_OpenDecodedArchive(MPKG* self, String* string) {
     self->field_C.address = addressOf(exe::MemoryStream_CreateFromBacking(child_02));
     letGo(child_02);
     exe::MPKG_FindEndOfCentralDirectory(self);
+    if (self->field_1C < 0) {                                             // memreview: no end record in it: nothing below can be read
+        self->field_14 = 0;
+        self->field_18 = self->field_20 = self->field_24 = 0;
+        exe::MPKG_LoadDirectoryEntries(self);
+        return self;
+    }
     callVirtual(self->field_C.get(), 7, {self->field_1C, 0, 0});
     callVirtual(self->field_C.get(), 9, {&local, 4, 0});
     callVirtual(self->field_C.get(), 9, {&local, 2, 0});
@@ -169,11 +175,6 @@ MsarProvider* ArchivePath_IsMsarArchive(s32 extra, String* string, u32) {
     return construct;
 }
 
-// BD3580
-void StorageOperation_Update(StorageOperation* self) {
-    callVirtual(self, 17);
-}
-
 // BD4BF0
 bool Matrix4x4_Equals(Matrix4x4* self, Object_16* b) {
     if (self->field_0 == b->field_0 && self->field_4 == b->field_4 && self->field_8 == b->field_8 && self->field_C == b->field_C && self->field_10 == b->field_10 && self->field_14 == b->field_14) {
@@ -200,7 +201,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_MsarProvider_Destroy), "auto_save", "MsarProvider_Destroy", GAME_MEMBER(MsarProvider_Destroy)},
     {s32(game::exe::fn::files::BSP_MsarProvider_ValidateArchive), "auto_save", "MsarProvider_ValidateArchive", enter_BBBB90},
     {s32(game::exe::fn::files::BSP_ArchivePath_IsMsarArchive), "auto_save", "ArchivePath_IsMsarArchive", enter_BBBBF0},
-    {EXE_ROW(fn::save::StorageOperation_Update), "auto_save", "StorageOperation_Update", GAME_MEMBER(StorageOperation_Update)},
     {EXE_ROW(fn::other::BSP_Matrix4x4_Equals), "auto_save", "Matrix4x4_Equals", GAME_MEMBER(Matrix4x4_Equals)},
 };
 extern "C" const x32::Fn k3a_00BB9920 = GAME_MEMBER(MPKG_OpenDecodedArchive); extern "C" void k3_00BB9920(x32::Cpu& c) { k3a_00BB9920(c); }   // K3 direct target

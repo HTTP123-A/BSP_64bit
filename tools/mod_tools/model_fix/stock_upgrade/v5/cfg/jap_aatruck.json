@@ -1,0 +1,190 @@
+{
+ "tag": "jap_aatruck",
+ "glb": "D:/BSP_work/models_1222/stock_upgrade/jap_truck/tripo/jap_truck_tripo_v1.glb",
+ "out": "D:/BSP_work/models_1222/stock_upgrade/_work/jap_aatruck",
+ "stock": {
+  "lo": [
+   -1.1006054310128093,
+   4.458427429199219e-05,
+   -3.049674279987812
+  ],
+  "hi": [
+   1.0864472957327962,
+   2.914797782897949,
+   3.136428587138653
+  ]
+ },
+ "lod_tris": [
+  10000,
+  1500,
+  300
+ ],
+ "flip": true,
+ "keep_comps": [
+  14,
+  114,
+  37,
+  113,
+  44,
+  61,
+  81,
+  106,
+  83,
+  85,
+  87,
+  88,
+  92
+ ],
+ "note": "body = Tripo jap_truck v1 (open bed); Tripo aatruck generation not used (blobby twin tubes); stock 25 mm-type gun and ammo boxes kept",
+ "v2": {
+  "fz": 0.97,
+  "deck": true
+ },
+ "v3": {
+  "tex": [
+   {
+    "op": "sharpen"
+   }
+  ],
+  "body_tris": [
+   11000,
+   1300,
+   300
+  ],
+  "round": {
+   "lamps": [
+    [
+     0.54,
+     1.43,
+     0.14
+    ]
+   ],
+   "barrels": [
+    {
+     "c0": [
+      -0.012,
+      2.272,
+      -1.672
+     ],
+     "c1": [
+      -0.012,
+      2.273,
+      -3.05
+     ],
+     "r0": 0.031,
+     "r1": 0.027,
+     "cut_r": 0.001,
+     "kind": "dark"
+    },
+    {
+     "c0": [
+      -0.013,
+      2.206,
+      -1.681
+     ],
+     "c1": [
+      -0.013,
+      2.206,
+      -2.503
+     ],
+     "r0": 0.022,
+     "r1": 0.02,
+     "cut_r": 0.001,
+     "kind": "dark"
+    }
+   ]
+  },
+  "drop_comps": [
+   87,
+   92
+  ]
+ },
+ "v4": {
+  "hooks": [
+   "arch4"
+  ],
+  "arch": {
+   "clear": 0.07,
+   "keep": 0.05,
+   "x_ramp": [
+    0.56,
+    0.64
+   ],
+   "axles": [
+    {
+     "th": [
+      -50,
+      35
+     ],
+     "fade": 20,
+     "band": 0.22,
+     "fall": 0.1,
+     "lip_in": 0.0,
+     "band_out": 0.6,
+     "band_x": [
+      0.68,
+      0.73
+     ],
+     "z_keep": [
+      1.5,
+      1.58
+     ],
+     "z_keep_x": [
+      0.7,
+      0.73
+     ],
+     "flat_uv": {
+      "ratio": 2.5,
+      "uv": [
+       0.8599,
+       0.7629
+      ],
+      "min_lum": 40
+     },
+     "smooth": {
+      "it": 25,
+      "lam": 0.5,
+      "lo": 0.01,
+      "hi": 0.99
+     },
+     "clear": 0.05
+    },
+    {
+     "mode": "mudguard",
+     "th": [
+      -88,
+      60
+     ],
+     "x_pad": [
+      0.03,
+      0.04
+     ],
+     "lip": 0.04,
+     "segs": [
+      36,
+      14,
+      6
+     ],
+     "brackets": [
+      -40,
+      40
+     ],
+     "cut_box": [
+      0.6,
+      -2.65,
+      0.35,
+      1.25,
+      -0.05,
+      1.515
+     ]
+    }
+   ],
+   "max_delta": 0.6,
+   "cut_pad": 0.035
+  }
+ },
+ "v5": {
+  "hooks": [],
+  "arch": null
+ }
+}

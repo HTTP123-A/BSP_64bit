@@ -277,6 +277,19 @@ void readPacked(PackedItem* self, NodeFile* file) {
             m.frames.append(f);
         }
     }
+    // memreview: a picture of every movement is `number` matrices: the draw copies that many (pose.h frameAddress), into the vertex constants at most
+    constexpr u32 kMostBones = 256 / 3;
+    if (self->number < 1 || self->number > kMostBones) {
+        x32::glog("model file: an animation of %d bones, 1 .. %u are possible", static_cast<s32>(self->number), kMostBones);
+        self->number = std::clamp<u32>(self->number, 1, static_cast<s32>(self->number) < 1 ? 1 : kMostBones);
+    }
+    const s32 bones = static_cast<s32>(self->number);
+    for (PackedMovement& m : self->movements) {
+        if (m.frames.count >= bones && m.frames.count % bones == 0) continue;
+        x32::glog("model file: the movement \"%s\" has %d matrices for %d bones", m.name.text(), m.frames.count, bones);
+        if (m.frames.count > bones) m.frames.count -= m.frames.count % bones;
+        else while (m.frames.count < bones) m.frames.append(PackedFrame{{{1, 0, 0, 0}, {0, 1, 0, 0}, {0, 0, 1, 0}}});
+    }
 }
 PackedItem* readPackedItem(void*, NodeFile* file) {
     auto* item = static_cast<PackedItem*>(allocate(sizeof(PackedItem)));

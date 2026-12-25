@@ -1033,49 +1033,7 @@ void SceneRecord_ReadSkyAndLights(SceneRecord* self, Object_5* record) {
     if (find5 && find5->type == 2) exe::NativeString_AssignCString(&record->field_104C, exe::SceneProperty_GetStringValue(find5));
 }
 
-// 535430
-void InterfaceView_DrawTargetOrtho(InterfaceView* self, s32 extra) {
-    if (self->field_4 == 0) return;
-    auto* child_138 = self->field_138.get();
-    auto* entityPose_14 = child_138->entityPose_14.get();
-    if (entityPose_14->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose_14, child_138);
-    auto* object = &entityPose_14->world;
-    self->field_17C = object->field_30;
-    if (entityPose_14->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose_14, object);
-    auto* child_178 = self->field_178.get();
-    const float x_38 = object->field_38;
-    struct { Object_24 part; u8 rest[60]; } local_{};
-    Object_24& local = local_.part;
-    local.field_0 = self->field_17C;
-    self->field_180 = x_38;
-    local.field_4 = self->field_18C;
-    local.field_8 = x_38;
-    callVirtual(child_178, 12, {&local});
-    auto* child_174 = self->field_174.get();
-    local.field_0 = self->field_17C;
-    local.field_4 = self->field_188;
-    local.field_8 = self->field_180;
-    auto* result = callVirtual<Object_26*>(child_174, 12, {&local});
-    if (entityPose_14->worldValid == 0) result = exe::EntityPose_RefreshWorld(entityPose_14, result);
-    if (entityPose_14->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose_14, result);
-    const s32 value_20 = object->field_20;
-    const s32 value_24 = object->field_24;
-    const s32 value_28 = object->field_28;
-    const float x_30 = object->field_30;
-    local.field_0 = x_30;
-    local.field_4 = 0.0f;
-    const float x_382 = object->field_38;
-    local.field_C.x = x_30;
-    local.field_8 = x_382;
-    local.field_C.y = optics::mapHeight;
-    local.field_C.z = x_382;
-    const s32 buildLookAt = exe::Matrix_BuildLookAt(&local.field_18, &local.field_C, &local, value_20, value_24, value_28);
-    exe::Camera_SetViewMatrix(self->camera_10, buildLookAt);
-    const float x_34 = self->field_34;
-    const float x_302 = self->field_30;
-    exe::Camera_SetGuiOrthoProjection(self->camera_10, 0.5f * -x_302, x_302 * 0.5f, -x_34 * 0.5f, x_34 * 0.5f, optics::initialNear, s32(floatBits(optics::mapFar)));
-    exe::Simple3dScene_SubmitRender(&self->field_8, extra);
-}
+// 535430 InterfaceView_DrawTargetOrtho: moved by hand to own/menu/formation_view.cpp with its row (B20.11 deployzoom: the camera follows the view's pan)
 
 // 59D7B0
 void InterfaceView_DrawGroundOrtho(InterfaceView* self, s32 extra) {
@@ -1338,7 +1296,6 @@ void FlagModel_Render(FlagModel* self, Object_39* object, float x2, float x3, s3
 }
 
 // ---- functions whose arguments come in registers
-void enter_535430(Cpu& c) { enterPrivate(c, 0, [&] { return InterfaceView_DrawTargetOrtho(incoming<InterfaceView*>(c.ecx), incoming<s32>(c.ebx)); }); }
 void enter_59D7B0(Cpu& c) { enterPrivate(c, 0, [&] { return InterfaceView_DrawGroundOrtho(incoming<InterfaceView*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
@@ -1347,7 +1304,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_SceneRecord_ReadAnimatedTextureFrames), "auto_render", "SceneRecord_ReadAnimatedTextureFrames", GAME_REGISTERS(SceneRecord_ReadAnimatedTextureFrames)},
     {EXE_ROW(fn::render::SceneFile_ApplyTerrainTextureHeader), "auto_render", "SceneFile_ApplyTerrainTextureHeader", enter_4ED910},
     {EXE_ROW(fn::render::BSP_SceneRecord_ReadSkyAndLights), "auto_render", "SceneRecord_ReadSkyAndLights", GAME_REGISTERS(SceneRecord_ReadSkyAndLights)},
-    {s32(game::exe::fn::render::BSP_InterfaceView_DrawTargetOrtho), "auto_render", "InterfaceView_DrawTargetOrtho", enter_535430},
     {s32(game::exe::fn::render::BSP_InterfaceView_DrawGroundOrtho), "auto_render", "InterfaceView_DrawGroundOrtho", enter_59D7B0},
     {EXE_ROW(fn::render::BSP_PromptResult_Surrender), "auto_render", "PromptResult_Surrender", GAME_MEMBER(PromptResult_Surrender)},
     {EXE_ROW(fn::render::BSP_Game_SubmitMainSceneRender), "auto_render", "Game_SubmitMainSceneRender", GAME_STDCALL(Game_SubmitMainSceneRender)},
@@ -1362,5 +1318,4 @@ extern "C" const x32::Fn k3a_004EE450 = GAME_REGISTERS(SceneRecord_ReadSkyAndLig
 const bool installed = install(rows);
 }  // namespace
 }
-extern "C" const x32::Fn k3a_00535430 = &::game::xrender4d2660e::enter_535430; extern "C" void k3_00535430(x32::Cpu& c) { k3a_00535430(c); }   // K3 direct target (batch 6: adapter of this module)
 extern "C" const x32::Fn k3a_0059D7B0 = &::game::xrender4d2660e::enter_59D7B0; extern "C" void k3_0059D7B0(x32::Cpu& c) { k3a_0059D7B0(c); }   // K3 direct target (batch 6: adapter of this module)

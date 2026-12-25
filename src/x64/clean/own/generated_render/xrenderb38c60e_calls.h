@@ -76,6 +76,6 @@ inline char* SizedStoragePool_GetSingleton(Word self) { return callVia<char*>(k3
 inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline String* NativeString_Assign(Word self, Word a1) { return callVia<String*>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline s32 ParticleClock_GetSingleton(Word self) { return callVia<s32>(k3_004DE4B0, game::exe::fn::render::clock, self); }
-inline Object_5* NativeString_ConstructSignedDecimal(Word self, Word a1) { return callVia<Object_5*>(k3_005F1840, game::exe::fn::other::BSP_NativeString_ConstructSignedDecimal, self, {a1}); }
+inline Object_5* NativeString_ConstructSignedDecimal(Word self, Word a1) { return callVia<Object_5*>(k3_005F1840, game::exe::fn::text::constructSigned, self, {a1}); }
 }
 }

@@ -5,22 +5,6 @@
 
 namespace game::xshipsc36730e {
 namespace {
-// C36730
-// to polish: 2 places without a name
-void* DYN_ConvexHull_FindNeighborSlot(Object_1* t, s32 a, s32 b) {
-    s32 value = 2;
-    auto* object = t;
-    for (;;) {
-        const s32 value2 = (value - 1) % 3;
-        const s32 value3 = value % 3;
-        const s32 value_0 = object->items_0[0];
-        if ((value_0 == a && at<s32>(t, value2 * 4) == b) || (value_0 == b && at<s32>(t, value2 * 4) == a)) return &t->items_C[value3];
-        ++value;
-        object = advance(object, 4);
-        if (value - 2 >= 3) return pointer<void>(game::exe::var::data::data_E1750C);
-    }
-}
-
 // C37450
 void DYN_ConvexHull_Destroy(DYN* self) {
     auto* child_0 = self->field_0.get();
@@ -84,7 +68,6 @@ s32 function_C47FC0(Object_7* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::ships::DYN_ConvexHull_FindNeighborSlot_00C36730), "auto_ships", "DYN_ConvexHull_FindNeighborSlot", GAME_STDCALL(DYN_ConvexHull_FindNeighborSlot)},
     {EXE_ROW(fn::physics::endHull), "auto_ships", "DYN_ConvexHull_Destroy", GAME_MEMBER(DYN_ConvexHull_Destroy)},
     {EXE_ROW(fn::ships::DYN_ConvexHull_CopyHandle_00C40F50), "auto_ships", "DYN_ConvexHull_CopyHandle", GAME_MEMBER(DYN_ConvexHull_CopyHandle)},
     {EXE_ROW(fn::hullBody::removeGroups), "auto_ships", "function_C47F60", GAME_MEMBER(function_C47F60)},
@@ -93,7 +76,6 @@ x32::Rep rows[] = {
 };
 extern "C" const x32::Fn k3a_00C37450 = GAME_MEMBER(DYN_ConvexHull_Destroy); extern "C" void k3_00C37450(x32::Cpu& c) { k3a_00C37450(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00C40F50 = GAME_MEMBER(DYN_ConvexHull_CopyHandle); extern "C" void k3_00C40F50(x32::Cpu& c) { k3a_00C40F50(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00C36730 = GAME_STDCALL(DYN_ConvexHull_FindNeighborSlot); extern "C" void k3_00C36730(x32::Cpu& c) { k3a_00C36730(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

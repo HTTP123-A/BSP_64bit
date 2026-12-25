@@ -310,6 +310,17 @@ template <class A> struct LuaHost {
     bool Turn(Ent u, const Vec3& v) { PushEnt(u); PushVec(v); A::pushboolean(L, 1); return Call("EntityTurnToPosition", 3, 0); }
     int kills = 0;   // 08/12: Kill calls of this step (the flight trace must not read a unit the step just killed)
     void Kill(Ent u) { ++kills; PushEnt(u); Call("Kill", 1, 0); }
+    // SAMFX 23.12: an aircraft a missile hits gets the game's own death of a plane (smartweapons.lua luaMslDownPlane: SetFailure "explosion" ->
+    // the class's explosion, the airframe breaks into burning debris that falls). Kill alone took it out of the world at once (no debris, no
+    // wreck: only the missile's fireball was seen, owner 23.12). A stage without luaMslDownPlane: Kill as before.
+    void DownPlane(Ent u) {
+        ++kills;
+        A::getglobal(L, "luaMslDownPlane");
+        const bool own = A::type(L, -1) == kFunction;
+        Pop(1);
+        PushEnt(u);
+        Call(own ? "luaMslDownPlane" : "Kill", 1, 0);
+    }
     void PilotSetTarget(Ent u, Ent t) { PushEnt(u); PushEnt(t); Call("PilotSetTarget", 2, 0); }
     void TravelAlt(Ent u, double v) { PushEnt(u); A::pushnumber(L, v); A::pushboolean(L, 1); Call("SquadronSetTravelAlt", 3, 0); }
     void AttackAlt(Ent u, double v) { PushEnt(u); A::pushnumber(L, v); A::pushboolean(L, 1); Call("SquadronSetAttackAlt", 3, 0); }

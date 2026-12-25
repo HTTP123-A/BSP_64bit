@@ -99,11 +99,6 @@ void FrontEndScreen_BaseCollectChildren(u32) {
 
 }
 
-// 4F8940
-void MoviePlayer_Virtual18_NoOp() {
-
-}
-
 // 4F8950
 void function_4F8950() {
 
@@ -164,7 +159,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::FrontEndScreen_BaseExit), "lanec_scene", "FrontEndScreen_BaseExit", GAME_STDCALL(FrontEndScreen_BaseExit)},
     {EXE_ROW(fn::scene::FrontEndScreen_BaseUpdate), "lanec_scene", "FrontEndScreen_BaseUpdate", GAME_STDCALL(FrontEndScreen_BaseUpdate)},
     {EXE_ROW(fn::scene::FrontEndScreen_BaseCollectChildren), "lanec_scene", "FrontEndScreen_BaseCollectChildren", GAME_STDCALL(FrontEndScreen_BaseCollectChildren)},
-    {EXE_ROW(fn::scene::MoviePlayer_Virtual18_NoOp), "lanec_scene", "MoviePlayer_Virtual18_NoOp", GAME_STDCALL(MoviePlayer_Virtual18_NoOp)},
     {EXE_ROW(fn::scene::function_4F8950), "lanec_scene", "function_4F8950", GAME_STDCALL(function_4F8950)},
     {EXE_ROW(fn::scene::function_4F8B40), "lanec_scene", "function_4F8B40", GAME_STDCALL(function_4F8B40)},
     {EXE_ROW(fn::scene::MainMenu_ListboxListenerNoOp0C), "lanec_scene", "MainMenu_ListboxListenerNoOp0C", GAME_STDCALL(MainMenu_ListboxListenerNoOp0C)},

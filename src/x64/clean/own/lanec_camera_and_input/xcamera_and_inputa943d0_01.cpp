@@ -75,23 +75,8 @@ s32 XInputDevice_IdentifierZero() {
     return 0;
 }
 
-// A9AC00
-void GuiWidget_BasePostConstructReturn() {
-
-}
-
 // A9AC30
 void GuiListbox_ConstructedNoOp() {
-
-}
-
-// A9E100
-void GuiWidget_BaseVisibilityChangedNoOp(u32) {
-
-}
-
-// A9E120
-void GuiWidget_BaseBounds64(u32, u32, u32, u32) {
 
 }
 
@@ -584,10 +569,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::camera_and_input::function_A9A110), "lanec_camera_and_input", "function_A9A110", GAME_MEMBER(deleteDevice)},
     {EXE_ROW(fn::camera_and_input::CG_scalar_deleting_dtor), "lanec_camera_and_input", "CG_scalar_deleting_dtor", GAME_MEMBER(deleteMouse)},
     {EXE_ROW(fn::camera_and_input::XInputDevice_IdentifierZero), "lanec_camera_and_input", "XInputDevice_IdentifierZero", GAME_STDCALL(XInputDevice_IdentifierZero)},
-    {EXE_ROW(fn::camera_and_input::GuiWidget_BasePostConstructReturn), "lanec_camera_and_input", "GuiWidget_BasePostConstructReturn", GAME_STDCALL(GuiWidget_BasePostConstructReturn)},
     {EXE_ROW(fn::camera_and_input::GuiListbox_ConstructedNoOp), "lanec_camera_and_input", "GuiListbox_ConstructedNoOp", GAME_STDCALL(GuiListbox_ConstructedNoOp)},
-    {EXE_ROW(fn::camera_and_input::GuiWidget_BaseVisibilityChangedNoOp), "lanec_camera_and_input", "GuiWidget_BaseVisibilityChangedNoOp", GAME_STDCALL(GuiWidget_BaseVisibilityChangedNoOp)},
-    {EXE_ROW(fn::camera_and_input::GuiWidget_BaseBounds64), "lanec_camera_and_input", "GuiWidget_BaseBounds64", GAME_STDCALL(GuiWidget_BaseBounds64)},
     {EXE_ROW(fn::hud::STL_GuiIconStateVector_Size), "lanec_camera_and_input", "STL_GuiIconStateVector_Size", GAME_MEMBER(STL_GuiIconStateVector_Size)},
     {EXE_ROW(fn::other::STL_rotate_ptr_00aa1e60), "lanec_camera_and_input", "STL_rotate_ptr", GAME_REGISTERS(STL_rotate_ptr)},
     {EXE_ROW(fn::hud::STL_Med3_WidgetByName_00aa2a30), "lanec_camera_and_input", "STL_Med3_WidgetByName", GAME_REGISTERS(STL_Med3_WidgetByName)},

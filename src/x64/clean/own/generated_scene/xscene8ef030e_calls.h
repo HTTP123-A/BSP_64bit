@@ -7,11 +7,11 @@
 namespace game::xscene8ef030e {
 constexpr u32 kTable_SceneTokenizer = game::exe::var::rdata::rdata_D162CC;   // table of functions
 constexpr u32 kTable_Win32FileWriter = game::exe::var::rdata::rdata_CE4DFC;   // table of functions
-constexpr u32 kText__0gN = game::exe::var::text::n0gN;   // "0gN"
+constexpr u32 kText__0gN = game::exe::var::text::scenePropertyTable;   // "0gN"
 namespace exe {
 inline s32 operator_new(Word a1) { return call<s32>(game::exe::fn::memory::takeBytes, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline s32 NativeString_Duplicate(Word self) { return callVia<s32>(k3_00438E40, game::exe::fn::other::BSP_NativeString_Duplicate, self); }
-inline s32 SceneTextChunkList_Clear(Word self) { return callVia<s32>(k3_00950320, game::exe::fn::models::BSP_SceneTextChunkList_Clear, self); }
+inline s32 NativeString_Duplicate(Word self) { return callVia<s32>(k3_00438E40, game::exe::fn::text::duplicateOnHeap, self); }
+inline s32 SceneTextChunkList_Clear(Word self) { return callVia<s32>(k3_00950320, game::exe::fn::text::clearChunks, self); }
 }
 }

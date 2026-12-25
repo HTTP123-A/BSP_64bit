@@ -7,6 +7,7 @@
 //   - per kind of record: count and FNV of the bytes, input vs output, listed (differences are named; dedup of unchanged sets is allowed)
 // Modes:  d3d9_replay IN.rec OUT.rec [frames] [log]       null: records only
 //         R4=1 ... (with the linked renderer: d3d9_replay_r4) the records also go into the DX11 renderer through DXVK-native, PNG shots of chosen frames
+// L4_THREAD=1: render_thread=1, the records are taken by the renderer's own thread (render_thread.sh: the same bytes in the same order as without).
 // Plants (faults put in on purpose, the check must catch them): L4_PLANT=draw:N leaves out the N-th draw (one packet), drop:N the N-th call, byte:N changes
 // one byte of the N-th vertex/index buffer upload.
 #include "../../../d3d9/facade.h"
@@ -15,6 +16,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <map>
+#include <mutex>
 #include <set>
 #include <string>
 #include <unordered_map>
@@ -72,7 +74,8 @@ static u32 payload(const Rec* r) {                                 // bytes a re
 }
 static void fnv(u64& h, const Rec* r) { if (!h) h = 1469598103934665603ull; const u8* b = (const u8*)(r + 1); const u32 n = std::min(payload(r), r->size - 8); h = (h ^ r->op) * 1099511628211ull; for (u32 i = 0; i < n; ++i) h = (h ^ b[i]) * 1099511628211ull; }   // op + meaning bytes
 static u32 fid(u32 g) { return g ? gfx::object(g, ~0u)->id : 0; }
-static void learn(u32 trace, u32 g) { if (const u32 f = fid(g)) g_back[f] = trace; }
+static std::mutex g_names;                                         // g_back, g_surfOf: with render_thread=1 the records arrive on the renderer's thread while the game goes on
+static void learn(u32 trace, u32 g) { if (const u32 f = fid(g)) { std::lock_guard l(g_names); g_back[f] = trace; } }
 static u32 handle_of(u32 id) {
     if (!id) return 0; auto f = g_res.find(id); if (f != g_res.end()) return f->second.g;
     static u32 said; if (said++ < 20) glog("replay: id %u of the trace is not known (made before the trace began?)", id); return 0;
@@ -143,7 +146,7 @@ static void play(const Rec* r) {
         case OP_SURFACE: {
             const SurfRec& s = *(const SurfRec*)p; auto t = g_res.find(s.res); if (t == g_res.end() || !t->second.g) break; const Res& x = t->second;
             if (x.type == RT_CUBE) call(x.g, "IDirect3DCubeTexture9", "GetCubeMapSurface", {s.face, s.level, o}); else call(x.g, "IDirect3DTexture9", "GetSurfaceLevel", {s.level, o});
-            const u32 g = m32(o); if (!g) break; call(g, "IDirect3DSurface9", "Release", {}); g_res[s.surf] = {g, RT_SURF_PLAIN, 0, x.fmt}; g_surfOf[{s.res, s.face, s.level}] = s.surf; break;
+            const u32 g = m32(o); if (!g) break; call(g, "IDirect3DSurface9", "Release", {}); g_res[s.surf] = {g, RT_SURF_PLAIN, 0, x.fmt}; { std::lock_guard l(g_names); g_surfOf[{s.res, s.face, s.level}] = s.surf; } break;
         }
         case OP_DESTROY: {
             auto f = g_res.find(p[0]); if (f == g_res.end()) break; const Res x = f->second; g_res.erase(f);
@@ -240,6 +243,9 @@ int r4_init(void* w, const wchar_t* an, const wchar_t* log, const char* opt, int
     return 1;
 }
 size_t r4_submit(const void* d, size_t n) {
+    // L4_THREAD=1: this renderer is slow at first, so that records do wait in the queue: a wrong order shows only then (a fast machine missed that plant, 24.12)
+    static const bool slow = getenv("L4_THREAD") && atoi(getenv("L4_THREAD")); static int times = 0; if (slow && ++times <= 6) usleep(400000);
+    std::lock_guard l(g_names);
     std::vector<u8> v((const u8*)d, (const u8*)d + n); for (size_t at = 0; at + 8 <= n;) { Rec* r = (Rec*)(v.data() + at); if (r->size < 8) break; remap(r); if (r->op < OP_COUNT) { ++g_outN[r->op]; if (r->op != OP_FRAME_END) fnv(g_outH[r->op], r); } at += r->size; }
     if (g_out) fwrite(v.data(), 1, n, g_out); g_outBytes += n;
 #ifdef L4_WITH_R4
@@ -274,7 +280,7 @@ volatile unsigned* r4_hostcaps() {
 #ifdef L4_WITH_R4
     if (g_r4) return r4x_hostcaps();
 #endif
-    return nullptr;
+    static volatile unsigned none[64]; return none + 37;              // a renderer without extras; ring.cpp host_word reads from 37 words before it
 }
 int r4_reset() { return 1; }
 void r4_ui(const void*, size_t) {}
@@ -289,7 +295,7 @@ int main(int argc, char** argv) {
 #endif
     // d3d9.ini of this run: the in-process renderer (2), no frame packet / short path (they need the exe), every set written as the trace has it
     if (!getenv("G64_D3D9_INI")) {
-        FILE* f = fopen("d3d9_replay.ini", "w"); fprintf(f, "[d3d9]\nrenderer=2\npacket=0\nshort_path=0\nshort_many=0\nsync=0\ntime_frames=0\n");
+        FILE* f = fopen("d3d9_replay.ini", "w"); fprintf(f, "[d3d9]\nrenderer=2\npacket=0\nshort_path=0\nshort_many=0\nsync=0\ntime_frames=0\nrender_thread=%d\n", getenv("L4_THREAD") ? atoi(getenv("L4_THREAD")) : 0);
         if (const char* s = getenv("L4_SHOTS")) fprintf(f, "shots=%s\nshot_dir=%s\n", s, getenv("L4_SHOT_DIR") ? getenv("L4_SHOT_DIR") : ".");
         if (const char* a = getenv("L4_ANALYSIS")) fprintf(f, "analysis=%s\n", a); if (const char* o = getenv("L4_OPTIONS")) fprintf(f, "options=%s\n", o); if (const char* m = getenv("L4_MSAA")) fprintf(f, "msaa=%s\n", m);
         fclose(f); setenv("G64_D3D9_INI", "d3d9_replay.ini", 1);

@@ -1,0 +1,159 @@
+# apply_options.txt - main menu > Options: on each of the 7 pages two values changed and accepted, then QUIT > EXIT GAME (170 s; apply_check.py judges).
+# Page 3 (Video) makes the game throw its graphics device away and make a new one, and asks whether to keep the change (Return = no: a second new device).
+# Pages 4-6 are ours (applied at the next start): Escape leaves them, a changed row is already kept.
+state 5 60
+w 5
+key Down
+w 1
+key Down
+w 1
+mark OPTIONS
+key Return
+w 4
+mark page 1
+key Return
+w 3
+key Down
+w 0.5
+key Right
+w 0.5
+key Down
+w 0.5
+key Right
+w 0.5
+mark page 1 changed
+w 1
+key Return
+w 4
+mark page 1 accepted
+w 1
+key Down
+w 1
+mark page 2
+key Return
+w 3
+key Down
+w 0.5
+key Right
+w 0.5
+key Down
+w 0.5
+key Right
+w 0.5
+mark page 2 changed
+w 1
+key Return
+w 4
+mark page 2 accepted
+w 1
+key Down
+w 1
+mark page 3
+key Return
+w 3
+key Down
+w 0.5
+key Right
+w 0.5
+key Down
+w 0.5
+key Right
+w 0.5
+mark page 3 changed
+w 1
+key Return
+w 4
+mark keep: no
+key Return
+w 6
+mark page 3 accepted
+w 1
+key Down
+w 1
+mark page 4
+key Return
+w 3
+key Down
+w 0.5
+key Right
+w 0.5
+key Down
+w 0.5
+key Right
+w 0.5
+mark page 4 changed
+w 1
+key Escape
+w 4
+mark page 4 accepted
+w 1
+key Down
+w 1
+mark page 5
+key Return
+w 3
+key Down
+w 0.5
+key Right
+w 0.5
+key Down
+w 0.5
+key Right
+w 0.5
+mark page 5 changed
+w 1
+key Escape
+w 4
+mark page 5 accepted
+w 1
+key Down
+w 1
+mark page 6
+key Return
+w 3
+key Down
+w 0.5
+key Right
+w 0.5
+key Down
+w 0.5
+key Right
+w 0.5
+mark page 6 changed
+w 1
+key Escape
+w 4
+mark page 6 accepted
+w 1
+key Down
+w 1
+mark page 7
+key Return
+w 3
+key Down
+w 0.5
+key Right
+w 0.5
+key Down
+w 0.5
+key Right
+w 0.5
+mark page 7 changed
+w 1
+key Escape
+w 4
+mark page 7 accepted
+w 1
+key Escape
+w 4
+key Down
+w 1
+key Return
+w 4
+key Left
+w 1
+mark EXIT GAME
+key Return
+w 25
+mark still here: the quit did not work
+end

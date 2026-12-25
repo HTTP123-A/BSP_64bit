@@ -399,30 +399,6 @@ s32 RenderBatch_GetCount(RenderBatch* self) {
     return self->field_10;
 }
 
-// BE5A50
-Object_27* FileStore_FindNativeName(FileStore* self, Object_27* object, s32 arg2) {
-    const s32 lowerBoundNativeName = exe::FileStore_LowerBoundNativeName(self, arg2);
-    Object_28 local{};
-    local.field_4 = lowerBoundNativeName;
-    checked::checkIterator(addressOf(self) != 0);
-    const s32 value_4 = self->field_4;
-    local.fileStore_0.address = addressOf(self);
-    Object_28 local2{};
-    Object_28* object2{};
-    if (lowerBoundNativeName != value_4 && !exe::NativeString_LessCaseInsensitive(arg2, lowerBoundNativeName + 12)) {
-        object2 = &local;
-    }
-    else {
-        local2.field_4 = self->field_4;
-        local2.fileStore_0.address = addressOf(self);
-        object2 = &local2;
-    }
-    const s32 value_42 = object2->field_4;
-    object->fileStore_0.address = object2->fileStore_0.address;
-    object->field_4 = value_42;
-    return object;
-}
-
 // ---- functions whose arguments come in registers
 void enter_40EE00(Cpu& c) { enterPrivate(c, 0, [&] { return DYN_Vector4_SetCapacity(incoming<s32>(c.eax), incoming<Object_25*>(c.esi)); }); }
 void enter_A6EEA0(Cpu& c) { enterPrivate(c, 2, [&] { return findindex(incoming<Object_1*>(c.edi), incomingArgument<s32>(c, 0), incomingArgument<Object_2*>(c, 1)); }); }
@@ -448,12 +424,10 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::renderDiagnostics::setCommandLabel), "lanec_script", "RenderDiagnostics_SetCommandLabel", GAME_MEMBER(RenderDiagnostics_SetCommandLabel)},
     {EXE_ROW(fn::renderDiagnostics::resetCommandLabel), "lanec_script", "RenderDiagnostics_ResetCommandLabel", GAME_STDCALL(RenderDiagnostics_ResetCommandLabel)},
     {EXE_ROW(fn::render::BSP_RenderBatch_GetCount), "lanec_script", "RenderBatch_GetCount", GAME_MEMBER(RenderBatch_GetCount)},
-    {EXE_ROW(fn::files::BSP_FileStore_FindNativeName), "lanec_script", "FileStore_FindNativeName", GAME_MEMBER(FileStore_FindNativeName)},
 };
 extern "C" const x32::Fn k3a_00B13030 = GAME_MEMBER(RenderDiagnostics_SetCommandLabel); extern "C" void k3_00B13030(x32::Cpu& c) { k3a_00B13030(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B51B20 = GAME_MEMBER(RenderBatch_GetCount); extern "C" void k3_00B51B20(x32::Cpu& c) { k3a_00B51B20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0063BCD0 = GAME_MEMBER(function_63BCD0); extern "C" void k3_0063BCD0(x32::Cpu& c) { k3a_0063BCD0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00BE5A50 = GAME_MEMBER(FileStore_FindNativeName); extern "C" void k3_00BE5A50(x32::Cpu& c) { k3a_00BE5A50(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

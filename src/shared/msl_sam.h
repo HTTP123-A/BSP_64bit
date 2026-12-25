@@ -281,8 +281,16 @@ template <class H> bool SamStepBody(H& h, Ent unit, bool vls = false, const SamF
         aimZ = aim.z + (aimZ - aim.z) * alpha;
     }
     h.SetVec(unit, "SmAim", Vec3{aimX, aimY, aimZ});
-    const double ax = aimX - p.x, ay = aimY - p.y, az = aimZ - p.z;
+    double ax = aimX - p.x, ay = aimY - p.y, az = aimZ - p.z;
     const double adist = std::sqrt(ax * ax + ay * ay + az * az);
+    if constexpr (HasSamGround<H>::value) {   // ground in the way: over it first, then onto the plane (msl_terrain.h). Not in the Lua law
+        TerrainCfg terrain;
+        if (h.SamTerrainCfgFor(terrain) && SamSteer([&h](double x, double z, double& g) { return h.GroundAt(x, z, g); }, p.x, p.y, p.z, ax, ay, az, terrain) &&
+            !h.Truthy(unit, "SmOverGround")) {
+            h.SetTrue(unit, "SmOverGround");
+            SamLog(h, unit, pr, "ground in the way: climbs over it first");
+        }
+    }
     const Ent sel = h.Selected();
     // VLS (08/12, user via the coordinator; [msl] vls_launch=1, native only): straight up out of the cell until
     // unit.SmVlsUntil, nose leaning a little towards the aim so the pitch-over goes that way. Launch phase only: the aim

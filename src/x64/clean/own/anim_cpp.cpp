@@ -109,7 +109,6 @@ const x32::GuiRow kRows[] = {
     X64_GUI_ROW(0xB78310, CC_FASTCALL, anim::pose::findName, "STL_AnimationNameTree_Find", 0, 0x00),
     X64_GUI_ROW(0xB776D0, CC_FASTCALL, anim::pose::nextName, "AnimationNameTreeIterator_Increment", 0, 0x00),
     X64_GUI_ROW(0xB774E0, CC_FASTCALL, anim::pose::resizeChannels, "AnimationChannelPointers_Resize", 0, 0x00),
-    X64_GUI_ROW(0x85CAD0, CC_FASTCALL, anim::trace::segmentOverlapsBox, "Geometry_SegmentOverlapsAabb", 0, 0x00),
     X64_GUI_ROW(0x7238E0, CC_FASTCALL, anim::trace::traceNode, "GeomMeshElement_TraceSegmentNode", 0, 0x00),
     X64_GUI_ROW(0x723AA0, CC_FASTCALL, anim::trace::traceElement, "GeomMeshElement_TraceSegment", 0, 0x00),
     X64_GUI_ROW(0x723D60, CC_FASTCALL, anim::trace::traceClosest, "GeomMesh_TraceSegmentClosestElement", 0, 0x00),

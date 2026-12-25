@@ -4,12 +4,51 @@
 # in both gates, and the two paths flew differently. smartweapons.lua is game data (assets/, untracked), so the C++ constants and the text of
 # the rule are compared here, cheaply, on every build (tools/build/player.py names()); the behaviour is compared by msl_step_gate.sh.
 # 18/12 (mslretarget): also the lost-target policy table (src/shared/msl_policy.h vs SmartLostPolicy), its constants, the retarget log text and call sites.
+# 23.12 (samfx): a missile that hits an aircraft gives it the game's own death (Lua luaMslDownPlane: SetFailure "explosion", C++ msl_aam.h
+# h.DownPlane -> LuaHost calls luaMslDownPlane, dry host records it as "kill" as the Lua recorder does). Kill(plane) took the plane out of the world
+# at once: no debris, no wreck ("a yellow flash, then the SAM, the plane and the fireball are gone", owner 23.12). The C++ side is checked always;
+# the Lua side only once the data has luaMslDownPlane (samfx layer, tools/msl_groups/samfx_patch.py); before that one NOTE line.
 #   python -B tools/checks/msl_rule_drift.py [game dir]      exit 0 = same, 1 = drift (listed), 2 = INFRA (nothing to compare: no Lua / no rule found)
+#   python -B tools/checks/msl_rule_drift.py --plant          the samfx rule catches its 5 plants (C++ and Lua texts with the bug put back)
 import os, re, sys
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 def read(p): return open(p, encoding='latin-1').read()
 
+def samfx_rule(aam, host, dry, L):
+    """(drift lines, note): the missile-on-a-plane rule (23.12) on the C++ texts and the Lua"""
+    bad = []
+    hit = re.search(r'if \(distance <= fuse\) \{(.*?)return true;', aam, re.S)
+    if not hit: return ['C++ msl_aam.h: the AAM hit block (distance <= fuse) is not found'], ''
+    if 'h.DownPlane(plane);' not in hit.group(1) or re.search(r'h\.Kill\(plane\)', hit.group(1)): bad.append('C++ msl_aam.h: the AAM hit Kills the plane (want h.DownPlane(plane): its own death)')
+    dp = re.search(r'void DownPlane\(Ent u\) \{(.*?)\n    \}', host, re.S)
+    if not dp or '"luaMslDownPlane"' not in dp.group(1): bad.append('C++ msl_luahost.h: DownPlane does not call luaMslDownPlane')
+    if not re.search(r'void DownPlane\(Ent u\) \{ Record\(kCmdKill, u\); \}', dry): bad.append('C++ msl_dryhost.h: DownPlane is not recorded as kCmdKill (the Lua recorder records "kill")')
+    if 'function luaMslDownPlane(plane)' not in L:
+        return bad, 'NOTE Lua without luaMslDownPlane (data before the samfx layer): planes hit by missiles still vanish; C++ falls back to Kill'
+    if re.search(r'"\s*HIT"\)\r?\n[ \t]*Kill\(shot\.plane\)', L) or 'luaMslDownPlane(shot.plane)' not in L: bad.append('Lua luaAamStep: the AAM hit Kills the plane (C++ gives it DownPlane)')
+    if 'pcall(Kill, plane)' in L or 'pcall(luaMslDownPlane, plane)' not in L: bad.append('Lua luaStandardImpact: the SAM hit Kills the plane')
+    if 'luaMslDownPlane = function(u) luaMslRec("kill", u)' not in L: bad.append('Lua luaMslRecord: luaMslDownPlane is not recorded as one "kill" (the C++ dry host records DownPlane so)')
+    return bad, ''
+
+
+def plants():
+    aam, host, dry = (read(os.path.join(R, 'src', 'shared', f)) for f in ('msl_aam.h', 'msl_luahost.h', 'msl_dryhost.h'))
+    L = ('MissionNarrative(spec.name .. " HIT")\n\t\t\tluaMslDownPlane(shot.plane)\nfunction luaMslDownPlane(plane)\n'
+         'local ok, err = pcall(luaMslDownPlane, plane)\nluaMslDownPlane = function(u) luaMslRec("kill", u) return luaMslInner(s[19], u) end\n')
+    base, _ = samfx_rule(aam, host, dry, L)
+    if base: print('PLANT INFRA: the rule is not clean on the tree:', base); return 2
+    P = [('C++ AAM hit back to Kill', (aam.replace('h.DownPlane(plane);', 'h.Kill(plane);', 1), host, dry, L)),
+         ('LuaHost DownPlane calls Kill only', (aam, host.replace('"luaMslDownPlane"', '"Kill"'), dry, L)),
+         ('dry host does not record it', (aam, host, dry.replace('void DownPlane(Ent u) { Record(kCmdKill, u); }', 'void DownPlane(Ent) {}'), L)),
+         ('Lua AAM hit back to Kill', (aam, host, dry, L.replace('luaMslDownPlane(shot.plane)', 'Kill(shot.plane)'))),
+         ('Lua SAM impact back to Kill', (aam, host, dry, L.replace('pcall(luaMslDownPlane, plane)', 'pcall(Kill, plane)')))]
+    missed = [n for n, a in P if not samfx_rule(*a)[0]]
+    print('msl_rule_drift --plant: samfx rule %d of %d plants caught%s' % (len(P) - len(missed), len(P), ': MISSED ' + ', '.join(missed) if missed else ''))
+    return 1 if missed else 0
+
+
 def main():
+    if '--plant' in sys.argv: return plants()
     games = [sys.argv[1]] if len(sys.argv) > 1 else [os.path.join(R, 'out', 'game'), os.path.join(R, 'assets'), 'C:/BSP/BSP_Source/out/game']
     lua = next((g + '/scripts/global/smartweapons.lua' for g in games if os.path.isfile(g + '/scripts/global/smartweapons.lua')), None)
     if not lua: print('INFRA: no smartweapons.lua under', games); return 2
@@ -67,6 +106,10 @@ def main():
     n += 1
     csites, lsites = len(re.findall(r'h\.Retarget\(', step)), len(re.findall(r'(?<!function )luaMissileRetarget\(unit\)', L))
     if csites != lsites: bad.append('Retarget call sites in the step: C++ %d, Lua %d' % (csites, lsites))
+    aam, host, dry = (read(os.path.join(R, 'src', 'shared', f)) for f in ('msl_aam.h', 'msl_luahost.h', 'msl_dryhost.h'))
+    sbad, note = samfx_rule(aam, host, dry, L)
+    n += 1; bad += sbad
+    if note: print(note)
     print('msl_rule_drift: %d comparisons, %d drift (%s)' % (n, len(bad), lua))
     for b in bad: print('  DRIFT', b)
     return 1 if bad else 0

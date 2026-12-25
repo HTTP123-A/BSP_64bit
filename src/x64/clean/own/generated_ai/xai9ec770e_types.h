@@ -13,17 +13,13 @@ struct ShipAiSubAttack;
 struct ShipAi;
 struct Recon;
 struct UnitInstance;
-struct Object_9;
 struct Object_11;
 struct Entity;
 struct UnitBot;
 struct Object_13;
 struct Object_14;
-struct Object_15;
 struct GameSettings;
 struct VehicleClass;
-struct AvoidZoneManager;
-struct AvoidZoneGroup;
 struct ShipAiPathPlan;
 struct Object_21;
 struct Object_22;
@@ -45,7 +41,6 @@ struct Object_37;
 struct Matrix;
 struct Object_38;
 struct EntityCommand;
-struct ShipGroup;
 struct UnitController;
 
 struct Vector2f {
@@ -250,12 +245,6 @@ struct UnitInstance {
     Ref<UnitController> unitController_1018;
 };
 static_assert(sizeof(UnitInstance) == 0x101C);
-struct Object_9 {
-    u8 unknown_0[0x241];
-    u8 field_241;
-    u8 unknown_242[0x2];
-};
-static_assert(sizeof(Object_9) == 0x244);
 struct Object_11 {
     u8 unknown_0[0x10];
     s32 field_10;
@@ -320,11 +309,6 @@ struct Object_14 {
     float field_28;
 };
 static_assert(sizeof(Object_14) == 0x2C);
-struct Object_15 {
-    float field_0;
-    float field_4;
-};
-static_assert(sizeof(Object_15) == 0x8);
 struct GameSettings {
     u8 unknown_0[0x48];
     s32 field_48;
@@ -339,15 +323,6 @@ struct VehicleClass {
     Ref<GameSettings> gameSettings_560;
 };
 static_assert(sizeof(VehicleClass) == 0x564);
-struct AvoidZoneManager {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(AvoidZoneManager) == 0x4);
-struct AvoidZoneGroup {
-    u8 unknown_0[0x10];
-    Ref<GameSettings> gameSettings_10;
-};
-static_assert(sizeof(AvoidZoneGroup) == 0x14);
 struct ShipAiPathPlan {
     u8 unknown_0[0x1C];
     s32 state;
@@ -544,10 +519,6 @@ struct EntityCommand {
     u8 unknown_0[0x4];
 };
 static_assert(sizeof(EntityCommand) == 0x4);
-struct ShipGroup {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(ShipGroup) == 0x4);
 struct UnitController {
     u8 unknown_0[0x4];
 };

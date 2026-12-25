@@ -99,7 +99,7 @@ at88782A:
     word38 = edx;
     setLow(edx, 0x2Eu);
     part<u8>(word4, 0) = u8(1);
-    enter(c, entry - 0x38, game::exe::fn::other::BSP_String_SplitNonemptyOnByte, game::exe::fn::script::BSP_MissionLuaHost_CallNamed + 0x11F);  // String_SplitNonemptyOnByte
+    enter(c, entry - 0x38, game::exe::fn::text::splitAt, game::exe::fn::script::BSP_MissionLuaHost_CallNamed + 0x11F);  // String_SplitNonemptyOnByte
     eax = word18;
     eax = memory<u32>(eax + 4);
     if (eax != ebx) goto at88787F;

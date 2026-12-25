@@ -18,8 +18,8 @@ inline String* NativeString_Assign(Word self, Word a1) { return callVia<String*>
 inline void NativeString_AssignHeader(Word self, Word a1) { callVia<u32>(k3_00425F40, game::exe::fn::other::BSP_NativeString_AssignHeader, self, {a1}); }
 inline String* NativeString_Concat(Word self, Word a1, Word a2) { return callVia<String*>(k3_004261A0, game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
 inline SpatialIndex* SpatialIndex_GetSingleton() { return callVia<SpatialIndex*>(k3_0042E630, game::exe::fn::hit::space, 0); }
-inline SceneProperty* ScenePropertyBag_FindByCString_A(Word self, Word a1) { return callVia<SceneProperty*>(k3_004772C0, game::exe::fn::other::BSP_ScenePropertyBag_FindByCString_A, self, {a1}); }
-inline SceneProperty* ScenePropertyBag_FindByCString_B(Word self, Word a1) { return callVia<SceneProperty*>(k3_004773A0, game::exe::fn::other::BSP_ScenePropertyBag_FindByCString_B, self, {a1}); }
+inline SceneProperty* ScenePropertyBag_FindByCString_A(Word self, Word a1) { return callVia<SceneProperty*>(k3_004772C0, game::exe::fn::scenePropertyBag::findByText, self, {a1}); }
+inline SceneProperty* ScenePropertyBag_FindByCString_B(Word self, Word a1) { return callVia<SceneProperty*>(k3_004773A0, game::exe::fn::scenePropertyBag::findByTextToo, self, {a1}); }
 inline s32 DecalList_RegisterOwner(Word self) { return callVia<s32>(k3_00740FE0, game::exe::fn::decalList::registerOwner, self); }
 inline void Landscape_ResetTerrainState(Word self) { callVia<u32>(k3_00881A70, game::exe::fn::ocean::BSP_Landscape_ResetTerrainState, self); }
 inline void Landscape_LoadTerrain(Word self, Word a1) { callVia<u32>(k3_00882AC0, game::exe::fn::ocean::BSP_Landscape_LoadTerrain, self, {a1}); }

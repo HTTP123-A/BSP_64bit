@@ -10,9 +10,9 @@ constexpr u32 kText_A = game::exe::vtable::NoTable;   // "@$A"
 constexpr u32 kText_FoliageGroup = game::exe::var::text::FoliageGroup;   // "FoliageGroup"
 constexpr u32 kText_Fonts = game::exe::var::text::Fonts;   // "Fonts\"
 constexpr u32 kText_VC = game::exe::vtable::FileWriter;   // "@VC"
-constexpr u32 kText_X360COMP_false = game::exe::var::text::X360COMP_false;   // "X360COMP=false"
-constexpr u32 kText_X360COMP_true = game::exe::var::text::X360COMP_true;   // "X360COMP=true"
-constexpr u32 kText__0gN = game::exe::var::text::n0gN;   // "0gN"
+constexpr u32 kText_X360COMP_false = game::exe::var::script::xboxCompatibleFalse;   // "X360COMP=false"
+constexpr u32 kText_X360COMP_true = game::exe::var::script::xboxCompatibleTrue;   // "X360COMP=true"
+constexpr u32 kText__0gN = game::exe::var::text::scenePropertyTable;   // "0gN"
 constexpr u32 kText_globals = game::exe::var::text::globals;   // "globals"
 inline Ref<Game>& g_E188A8 = global<Ref<Game>>(game::exe::var::theGame);
 inline s32& g_E198C4 = global<s32>(game::exe::var::view);
@@ -30,7 +30,7 @@ inline Ref<Object_33>& g_F8BBF0 = global<Ref<Object_33>>(game::exe::var::data::w
 inline Ref<Localization>& g_F8BC4C = global<Ref<Localization>>(game::exe::var::mission::translator);
 inline Ref<Renderer>& g_F8D394 = global<Ref<Renderer>>(game::exe::var::mission::renderer);
 inline Ref<RenderService>& g_F8D39C = global<Ref<RenderService>>(game::exe::var::ship::updateSubmarine);
-inline u8& g_108FF20 = global<u8>(game::exe::var::data::data_108FF20);
+inline u8& g_108FF20 = global<u8>(game::exe::var::mission::isXboxCompatible);
 inline String& g_108FF24 = global<String>(game::exe::var::data::data_108FF24);
 inline Ref<Object_24>& g_109CECC = global<Ref<Object_24>>(game::exe::var::mission::storage);
 inline Ref<Object_36>& g_109CF04 = global<Ref<Object_36>>(game::exe::var::application);
@@ -38,14 +38,14 @@ inline s32& g_109DB98 = global<s32>(game::exe::var::data::data_109DB98);
 inline s32& g_109DB9C = global<s32>(game::exe::var::data::data_109DB9C);
 namespace exe {
 inline s32 DownloadManager_Construct(Word self) { return callVia<s32>(k3_009955F0, game::exe::fn::other::BSP_DownloadManager_Construct, self); }
-inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, self); }
+inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::users::hasSelectedUser, self); }
 inline s32 function_A4D46A(Word a1) { return callVia<s32>(k3_00A4D46A, game::exe::fn::menu::revertVideoCall, 0, {a1}); }
 inline s32 GamepadForce_SetEnabled(Word self) { return callVia<s32>(k3_00A94C50, game::exe::fn::input::setPadShaking, self); }
 inline s32 Localization_ReloadTables(Word self, Word ebx_, Word a1) { return callWith<s32>(game::exe::fn::localization::reloadTables, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
 inline s32 Localization_SetLanguage(Word self, Word a1) { return callVia<s32>(k3_00AA09D0, game::exe::fn::other::BSP_Localization_SetLanguage, self, {a1}); }
 inline s32 Localization_RegisterTableName(Word self, Word a1) { return callVia<s32>(k3_00AA0D30, game::exe::fn::localization::registerTableName, self, {a1}); }
 inline s32 GuiManager_RelayoutAllPagesWideScreen(Word self) { return callVia<s32>(k3_00AA4EF0, game::exe::fn::hud::BSP_GuiManager_RelayoutAllPagesWideScreen, self); }
-inline s32 FontRegistry_ReloadPaths(Word self, Word a1, Word a2) { return callVia<s32>(k3_00AC3610, game::exe::fn::hud::BSP_FontRegistry_ReloadPaths, self, {a1, a2}); }
+inline s32 FontRegistry_ReloadPaths(Word self, Word a1, Word a2) { return callVia<s32>(k3_00AC3610, game::exe::fn::fonts::replacePaths, self, {a1, a2}); }
 inline s32 RenderService_SetFilmEffect(Word self, Word a1) { return callVia<s32>(k3_00B0D080, game::exe::fn::render::BSP_RenderService_SetFilmEffect, self, {a1}); }
 inline s32 RenderService_SetMotionBlurAndSamples(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B0D580, game::exe::fn::render::BSP_RenderService_SetMotionBlurAndSamples, self, {a1, a2}); }
 inline s32 RenderResources_ReleaseMembers(Word self) { return callVia<s32>(k3_00B0FC00, game::exe::fn::render::BSP_RenderResources_ReleaseMembers_00b0fc00, self); }
@@ -67,7 +67,7 @@ inline GuiManager* GuiManager_GetOrCreate(Word self) { return callVia<GuiManager
 inline Object_16* function_4C1710(Word self) { return callVia<Object_16*>(k3_004C1710, game::exe::fn::menu::soundAnswerCall2, self); }
 inline s32 Game_ApplyCameraDisplaySettings(Word self) { return callVia<s32>(k3_004DCDF0, game::exe::fn::camera::BSP_Game_ApplyCameraDisplaySettings, self); }
 inline StorageOperation* StorageOperation_RunContinuation(Word self) { return callVia<StorageOperation*>(k3_006ADB50, game::exe::fn::mission::afterStorage, self); }
-inline s32 LuaMachine_RunString(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_006B8AD0, game::exe::fn::script::BSP_LuaMachine_RunString, self, {a1, a2, a3, a4}); }
+inline s32 LuaMachine_RunString(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_006B8AD0, game::exe::fn::script::runString, self, {a1, a2, a3, a4}); }
 inline FontRegistry* FontSystem_GetRegistry(Word self) { return callVia<FontRegistry*>(k3_007371D0, game::exe::fn::menu::fonts, self); }
 inline s32 LanguageEntry_Destruct(Word self) { return callVia<s32>(k3_008D4F50, game::exe::fn::other::BSP_LanguageEntry_Destruct, self); }
 inline s32 Settings_ApplyAudio(Word self) { return callVia<s32>(k3_008D5430, game::exe::fn::sound::BSP_Settings_ApplyAudio, self); }

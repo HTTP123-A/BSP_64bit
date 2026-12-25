@@ -2,6 +2,7 @@
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
 #include "xships759090e_calls.h"
+#include "own/scene/points_or_middle.h"
 
 namespace game::xships759090e {
 namespace {
@@ -13,7 +14,7 @@ void MotherShipClass_BindModelData_Provisional(VehicleClass* self) {
     characterString.field_14 = 0;
     characterString.field_4 = 0;
     exe::CharacterString_AssignCounted(&characterString, kText_liftexitpoint, 13);
-    auto* lastNamedPointGroup = exe::GameResource_FindLastNamedPointGroup(self->gameResource_50, &characterString, 2);
+    auto* lastNamedPointGroup = ::scene::pointsOrMiddle(exe::GameResource_FindLastNamedPointGroup(self->gameResource_50, &characterString, 2), "liftexitpoint2");   // memreview
     checked::checkIndex<12>(&lastNamedPointGroup->field_44, 0);
     const u32 value_18 = characterString.field_18;
     auto* child_42 = lastNamedPointGroup->field_44.field_4.get();
@@ -28,7 +29,7 @@ void MotherShipClass_BindModelData_Provisional(VehicleClass* self) {
     characterString2.field_14 = 0;
     characterString2.field_4 = 0;
     exe::CharacterString_AssignCounted(&characterString2, kText_runwaycenter, 12);
-    auto* lastNamedPointGroup2 = exe::GameResource_FindLastNamedPointGroup(self->gameResource_50, &characterString2, 0);
+    auto* lastNamedPointGroup2 = ::scene::pointsOrMiddle(exe::GameResource_FindLastNamedPointGroup(self->gameResource_50, &characterString2, 0), "runwaycenter");   // memreview
     checked::checkIndex<12>(&lastNamedPointGroup2->field_44, 0);
     auto* object = &lastNamedPointGroup2->field_44;
     const u32 value_182 = characterString2.field_18;

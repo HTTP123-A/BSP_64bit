@@ -753,15 +753,6 @@ s32 TaggedLeaf_ReadDword0030(TaggedLeaf* self) {
     return self->field_30;
 }
 
-// BE62E0
-BSP* CopyNativeFileStorePendingPair(BSP* self, String* string) {
-    self->model = 0;
-    self->order = 0;
-    as<String>(self)->assign(*string);
-    self->field_8 = at<s32>(string, 8);
-    return self;
-}
-
 x32::Rep rows[] = {
     {EXE_ROW(fn::ships::function_4B4B40), "lanec_ships", "function_4B4B40", GAME_MEMBER(function_4B4B40)},
     {EXE_ROW(fn::script::STL_MissionObjectiveTree_EraseSubtree), "lanec_ships", "STL_MissionObjectiveTree_EraseSubtree", GAME_MEMBER(STL_MissionObjectiveTree_EraseSubtree)},
@@ -787,7 +778,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ships::STL_Vector_InsertN_849660), "lanec_ships", "STL_Vector_InsertN", GAME_MEMBER(STL_Vector_InsertN)},
     {EXE_ROW(fn::ships::STL_EntityIntMap_Find), "lanec_ships", "STL_EntityIntMap_Find", GAME_MEMBER(STL_EntityIntMap_Find)},
     {EXE_ROW(fn::other::BSP_TaggedLeaf_ReadDword0030_00ba7180), "lanec_ships", "TaggedLeaf_ReadDword0030", GAME_MEMBER(TaggedLeaf_ReadDword0030)},
-    {EXE_ROW(fn::ships::CopyNativeFileStorePendingPair), "lanec_ships", "CopyNativeFileStorePendingPair", GAME_MEMBER(CopyNativeFileStorePendingPair)},
 };
 extern "C" const x32::Fn k3a_00625F50 = GAME_MEMBER(STL_StringIntMap_Subscript); extern "C" void k3_00625F50(x32::Cpu& c) { k3a_00625F50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BA7180 = GAME_MEMBER(TaggedLeaf_ReadDword0030); extern "C" void k3_00BA7180(x32::Cpu& c) { k3a_00BA7180(c); }   // K3 direct target

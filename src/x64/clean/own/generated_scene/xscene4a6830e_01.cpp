@@ -1,6 +1,7 @@
 // xscene4a6830e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/scene/map_edge.h"
+#include "own/scene/traffic_guard.h"
 #include "own/auto/checked_iterators.h"
 #include "xscene4a6830e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -30,10 +31,17 @@ void UnitTraffic_Create(UnitTraffic* self, Object_2* unit2) {
         exe::TrafficRecord_Copy(&local.field_C, object);
         const s32 value_4C = object->field_4C;
         local.field_58 = value_4C;
-        ::game::checked::checkIndex<4>(advance(local22, 0x1178), value_4C);
-        const s32 value4 = *advance(local22->field_117C.get(), s32(u32(value_4C) * 4u));
+        const u32 firstPath = local22->field_117C.address, paths = firstPath != 0 ? (at<u32>(local22, 0x1180) - firstPath) / 4 : 0u;
+        const s32 value4 = u32(value_4C) < paths ? *advance(local22->field_117C.get(), s32(u32(value_4C) * 4u)) : 0;
         auto* object2 = value4 == 0 ? nullptr : pointer<Object_8>(value4 + 368);
         local.field_C.unit.address = addressOf(object2);
+        if (const char* no = as<traffic::Record>(&local.field_C)->missing()) {   // memreview: the exe read address 8 or 3Ch
+            x32::glog("ship traffic: row %u of a ship class has no %s, it is left out", value + 1, no);
+            exe::TrafficRecord_Destruct(&local.field_C);
+            ++value;
+            value2 += 80;
+            continue;
+        }
         if (local.field_14 <= local.field_10) {
             local.field_14 = 0;
             const s32 value_8 = object2->field_8;
@@ -331,7 +339,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_SceneRecordList_DestroyAll), "auto_scene", "SceneRecordList_DestroyAll", GAME_MEMBER(SceneRecordList_DestroyAll)},
     {EXE_ROW(fn::scene::Library_CaseInsensitiveStringIntMapLowerBound), "auto_scene", "Library_CaseInsensitiveStringIntMapLowerBound", GAME_MEMBER(Library_CaseInsensitiveStringIntMapLowerBound)},
 };
-extern "C" const x32::Fn k3a_004A6830 = GAME_MEMBER(UnitTraffic_Create); extern "C" void k3_004A6830(x32::Cpu& c) { k3a_004A6830(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004B01E0 = GAME_MEMBER(SoldierRegistryNode_Initialize); extern "C" void k3_004B01E0(x32::Cpu& c) { k3a_004B01E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004BC120 = GAME_MEMBER(World_FirstBoxEdgeCrossing); extern "C" void k3_004BC120(x32::Cpu& c) { k3a_004BC120(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004BF930 = GAME_MEMBER(SceneRecordList_DestroyAll); extern "C" void k3_004BF930(x32::Cpu& c) { k3a_004BF930(c); }   // K3 direct target

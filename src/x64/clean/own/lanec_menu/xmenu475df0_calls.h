@@ -29,7 +29,7 @@ inline StringBuilder* StringBuilder_Construct(Word self) { return callVia<String
 inline s32 STL_allocator_allocate(Word self) { return callVia<s32>(k3_0042BF40, game::exe::fn::other::STL_allocator_allocate_0042bf40, self); }
 inline s32 STL_xlen_throw() { return callVia<s32>(k3_00431F70, game::exe::fn::other::STL_xlen_throw_00431f70, 0); }
 inline bool NativeString_LessCaseInsensitive(Word a1, Word a2) { return callVia<bool>(k3_00443D00, game::exe::fn::other::BSP_NativeString_LessCaseInsensitive, 0, {a1, a2}); }
-inline s32 NativeString_ConstructCopy(Word self, Word edx_) { return callRegistersVia<s32>(k3_0044BCB0, game::exe::fn::other::BSP_NativeString_ConstructCopy, self, edx_); }
+inline s32 NativeString_ConstructCopy(Word self, Word edx_) { return callRegistersVia<s32>(k3_0044BCB0, game::exe::fn::text::constructStringCopy, self, edx_); }
 inline s32 function_535110(Word self) { return callVia<s32>(k3_00535110, game::exe::fn::other::fn_535110, self); }
 inline s32 STL_NativeStringRange_UninitializedCopy(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_00556B10, game::exe::fn::app::STL_NativeStringRange_UninitializedCopy_00556b10, self, edx_, {a1, a2, a3, a4}); }
 inline s32 function_63AD70(Word self, Word a1) { return callVia<s32>(k3_0063AD70, game::exe::fn::other::fn_63AD70, self, {a1}); }

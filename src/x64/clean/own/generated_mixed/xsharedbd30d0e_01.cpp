@@ -34,32 +34,6 @@ u8 TaggedValue_Equals(TaggedValue* self, Object_3* right) {
     return 1;
 }
 
-// BDCB30
-void FileBlock_Destroy(FileBlock* self) {
-    self->words = kTable_FileBlock;
-    auto* string = &self->field_14;
-    exe::VFS_LeaveFileBlock(g_109CEEC, string);
-    string->destroy();
-    exe::RefCounted_DestroyBase(self);
-}
-
-// BE0A30
-FileBlock* FileBlock_Construct(FileBlock* self, String* name, s32 mode) {
-    self->words = kTable_LogicalTextureBase;
-    self->field_4 = 1;
-    self->words = kTable_FileBlock;
-    auto* string = &self->field_14;
-    self->field_8 = 0;
-    self->field_C = 0;
-    self->field_10 = 0;
-    string->length = 0;
-    string->characters.address = 0;
-    string->assign(*name);
-    exe::FileBlock_PrepareIdentifier(self);
-    exe::VFS_EnterFileBlock(g_109CEEC, string, mode);
-    return self;
-}
-
 // BE2700
 s32 AllocationStats_ReadZeroedBudget() {
     struct { Object_6 part; u8 rest[20]; } local_{};
@@ -127,8 +101,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::app::BSP_RandomThreads_Shutdown), "auto_mixed", "RandomThreads_Shutdown", GAME_STDCALL(RandomThreads_Shutdown)},
     {EXE_ROW(fn::counted::end), "auto_mixed", "RefCounted_DestroyBase", GAME_MEMBER(RefCounted_DestroyBase)},
     {EXE_ROW(fn::taggedValue::equals), "auto_mixed", "TaggedValue_Equals", GAME_MEMBER(TaggedValue_Equals)},
-    {EXE_ROW(fn::other::BSP_FileBlock_Destroy), "auto_mixed", "FileBlock_Destroy", GAME_MEMBER(FileBlock_Destroy)},
-    {EXE_ROW(fn::other::BSP_FileBlock_Construct), "auto_mixed", "FileBlock_Construct", GAME_MEMBER(FileBlock_Construct)},
     {EXE_ROW(fn::mixed::AllocationStats_ReadZeroedBudget), "auto_mixed", "AllocationStats_ReadZeroedBudget", GAME_STDCALL(AllocationStats_ReadZeroedBudget)},
     {EXE_ROW(fn::mixed::AllocationStats_ReadZeroedBudgetVariant), "auto_mixed", "AllocationStats_ReadZeroedBudgetVariant", GAME_STDCALL(AllocationStats_ReadZeroedBudgetVariant)},
     {EXE_ROW(fn::other::BSP_AllocationStats_Construct), "auto_mixed", "AllocationStats_Construct", GAME_MEMBER(AllocationStats_Construct)},
@@ -138,8 +110,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mixed::FrameJobPool_UnwindBase), "auto_mixed", "FrameJobPool_UnwindBase", GAME_MEMBER(FrameJobPool_UnwindBase)},
 };
 extern "C" const x32::Fn k3a_00BD5680 = GAME_MEMBER(TaggedValue_Equals); extern "C" void k3_00BD5680(x32::Cpu& c) { k3a_00BD5680(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00BDCB30 = GAME_MEMBER(FileBlock_Destroy); extern "C" void k3_00BDCB30(x32::Cpu& c) { k3a_00BDCB30(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00BE0A30 = GAME_MEMBER(FileBlock_Construct); extern "C" void k3_00BE0A30(x32::Cpu& c) { k3a_00BE0A30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BE2900 = GAME_MEMBER(AllocationStats_Construct); extern "C" void k3_00BE2900(x32::Cpu& c) { k3a_00BE2900(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BE2AC0 = GAME_MEMBER(WindowPlatformBase_Construct); extern "C" void k3_00BE2AC0(x32::Cpu& c) { k3a_00BE2AC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BE2B10 = GAME_MEMBER(WindowPlatformBase_Destroy); extern "C" void k3_00BE2B10(x32::Cpu& c) { k3a_00BE2B10(c); }   // K3 direct target

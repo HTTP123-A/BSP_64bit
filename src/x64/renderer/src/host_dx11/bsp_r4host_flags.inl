@@ -18,6 +18,8 @@ static ComPtr<ID3D11Texture2D> g_tex; static ComPtr<ID3D11ShaderResourceView> g_
 static ComPtr<ID3D11SamplerState> g_smp; static ComPtr<ID3D11RasterizerState> g_rs; static ComPtr<ID3D11DepthStencilState> g_ds; static ComPtr<ID3D11BlendState> g_bs;
 static bool g_ready, g_failed; static uint32_t g_gridQ = 0, g_nearIdx = 0, g_farIdx = 0, g_farBase = 0, g_farStart = 0;
 static uint64_t g_recs, g_bad, g_drawsMade, g_instDrawn, g_framesDrawn, g_noSnap, g_late, g_gameFlagDraws, g_frames0; static long long g_ticks; static ULONGLONG g_lastLog;
+static uint32_t g_viewTotal, g_viewBase, g_sentTotal, g_sentBase; static bool g_viewKnown;   // the sender's own count (OP_FLAG_VIEW)
+static uint64_t g_shown, g_tooFar, g_faded, g_offScreen, g_recsBase, g_lostFrames; static bool g_listDrawn = true;   // since the last line: flags in view that were drawn on the picture, and why others were not
 static uint32_t g_drawnFrame = ~0u;   // frame whose flags are drawn (a record after that = it came after the sea draw)
 struct Cb { float vp[4][4]; float eye[4], fogA[4], fogB[4], fogSky[4], skyDir[4][4], sunCol[4], sunDir[4], amb[6][4], hdr[4], base[4]; };
 
@@ -118,28 +120,42 @@ static bool init() {
 
 static void logLine(bool force) {
     const ULONGLONG now = GetTickCount64();
-    if (!g_recs && !g_gameFlagDraws) return;
+    if (!g_recs && !g_gameFlagDraws && !g_viewKnown) return;
     if (!force && now - g_lastLog < 10000) return;
     g_lastLog = now; LARGE_INTEGER f; QueryPerformanceFrequency(&f);
     const double frames = std::max<double>(1.0, double(g_frame - g_frames0)); g_frames0 = g_frame;
     Log("flags: per frame %.2f game flag draws (flag* shaders), %.2f GPU flag draws, %.1f flags drawn, host %.3f ms; %llu records, %llu bad, %llu frames without world registers, %llu records after the sea",
         g_gameFlagDraws / frames, g_drawsMade / frames, g_instDrawn / frames, g_ticks * 1000.0 / f.QuadPart / frames, g_recs, g_bad, g_noSnap, g_late);
     Log("BSPCHECK flags_draws_per_frame=%.2f flags_game_draws_per_frame=%.2f", g_drawsMade / frames, g_gameFlagDraws / frames);
+    if (g_viewKnown) {   // flaggpu2 24/12: judged by tools/flags/flags_judge.py and hidden_run.ps1
+        const uint32_t inView = g_viewTotal - g_viewBase, sent = g_sentTotal - g_sentBase; const flagw::Coverage v = flagw::judgeCoverage(g_shown, inView);
+        Log("BSPCHECK flags_coverage %s: %llu of %u flags in view drawn (%.2f, least %.2f); %u records sent, %llu came; not drawn: %llu too far, %llu faded, %llu off the picture; %llu frames with flags but no sea draw",
+            v == flagw::Coverage::fail ? "FAIL" : v == flagw::Coverage::ok ? "ok" : "few", (unsigned long long)g_shown, inView, inView ? double(g_shown) / inView : 1.0, flagw::kCoverageRatio, sent,
+            (unsigned long long)(g_recs - g_recsBase), (unsigned long long)g_tooFar, (unsigned long long)g_faded, (unsigned long long)g_offScreen, (unsigned long long)g_lostFrames);
+        g_viewBase = g_viewTotal; g_sentBase = g_sentTotal; g_recsBase = g_recs; g_shown = g_tooFar = g_faded = g_offScreen = g_lostFrames = 0;
+    }
     g_gameFlagDraws = g_drawsMade = g_instDrawn = 0; g_ticks = 0;
 }
 
 static void onRecord(const Rec* r) {
     const uint8_t* p = (const uint8_t*)(r + 1); const uint32_t n = r->size - (uint32_t)sizeof(Rec);
+    if (r->op == flagpk::OP_FLAG_VIEW) {
+        flagpk::View v; if (n < sizeof v) { ++g_bad; return; } memcpy(&v, p, sizeof v);
+        if (!g_viewKnown) { g_viewKnown = true; g_viewBase = g_viewTotal = v.inView; g_sentBase = g_sentTotal = v.sent; }
+        g_viewTotal = v.inView; g_sentTotal = v.sent;
+        logLine(false);                                              // also when no record and no sea draw comes any more
+        return;
+    }
     if (r->op == flagpk::OP_FLAG_TEX) {
         flagpk::Tex t{}; if (n < sizeof t) { ++g_bad; return; } memcpy(&t, p, sizeof t); t.path[sizeof t.path - 1] = 0;
         if (t.slot >= flagpk::kMaxSlots || !init()) { ++g_bad; return; }
         std::vector<uint8_t> file, px; uint32_t w = 0, h = 0;
         if (r4ui::readAll(t.path, file) && decodeTga(file, px, w, h)) { fillSlot(t.slot, px, w, h); Log("flags: slot %u <- %s (%ux%u)", t.slot, t.path, w, h); }
-        else Log("flags: slot %u: cannot read %s (plain cloth instead)", t.slot, t.path);
+        else Log("BSPCHECK flags_texture FAIL: slot %u: cannot read %s (plain cloth instead)", t.slot, t.path);
         return;
     }
     if (n % sizeof(flagpk::Inst)) { ++g_bad; return; }
-    if (g_listFrame != g_frame) { g_list.clear(); g_listFrame = g_frame; }
+    if (g_listFrame != g_frame) { if (!g_listDrawn && !g_list.empty()) ++g_lostFrames; g_listDrawn = false; g_list.clear(); g_listFrame = g_frame; }
     if (g_drawnFrame == g_frame) ++g_late;                           // the sea of this frame is drawn already: this flag waits for the next frame
     for (uint32_t o = 0; o + sizeof(flagpk::Inst) <= n; o += sizeof(flagpk::Inst)) {
         flagpk::Inst in; memcpy(&in, p + o, sizeof in); ++g_recs;
@@ -164,7 +180,7 @@ static void after() {
     logLine(false);
     // this frame's list; if the records of a frame come after its sea draw (g_late), the previous frame's list is drawn now: one frame behind
     if (g_drawnFrame == g_frame || (g_listFrame != g_frame && g_listFrame + 1 != g_frame) || g_list.empty()) return;
-    g_drawnFrame = g_frame;
+    g_drawnFrame = g_frame; g_listDrawn = true;
     if (!init()) return;
     if (!g_snapOk) { ++g_noSnap; return; }
     LARGE_INTEGER q0, q1; QueryPerformanceCounter(&q0);
@@ -177,8 +193,10 @@ static void after() {
     for (int pass = 0; pass < 2; ++pass)
         for (const auto& in : g_list) {
             const float dx = in.hoist[0] - eye[0], dy = in.hoist[1] - eye[1], dz = in.hoist[2] - eye[2], d = std::sqrt(dx * dx + dy * dy + dz * dz);
-            if (d > Q.cullM || in.fade <= 0.f) continue;
-            if ((d < Q.lodM) == (pass == 0)) { order.push_back(in); if (pass == 0) ++nearN; }
+            if (d > Q.cullM || in.fade <= 0.f) { if (pass == 0 && in.seen) ++(d > Q.cullM ? g_tooFar : g_faded); continue; }
+            if ((d < Q.lodM) != (pass == 0)) continue;
+            order.push_back(in); if (pass == 0) ++nearN;
+            if (in.seen) ++(flagw::onScreen(&g_snapVs[15], in) ? g_shown : g_offScreen);
         }
     const uint32_t farN = (uint32_t)order.size() - nearN;
     if (order.empty()) return;

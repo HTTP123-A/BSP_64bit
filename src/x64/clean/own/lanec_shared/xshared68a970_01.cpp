@@ -36,15 +36,6 @@ void function_6935C0(u32) {
 
 }
 
-// 696470
-bool GuiListbox_ReadDefaultInput(GuiListbox* self, u8* to, u8* to2) {
-    self->vtable = exe::FrontEnd_ActionEdgeOrRepeat(g_E188A8, 70);
-    *to = exe::FrontEnd_ActionEdgeOrRepeat(g_E188A8, 71);
-    const bool actionEdgeOrRepeat = exe::FrontEnd_ActionEdgeOrRepeat(g_E188A8, 74);
-    *to2 = actionEdgeOrRepeat;
-    return actionEdgeOrRepeat;
-}
-
 // 69B790
 void STL_Copy20_69B790(Object_2* object, Object_2* object2, Object_3* object3) {
     for (; object != object2; ++object) {
@@ -275,7 +266,6 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::shared::fn_68A970), "lanec_shared", "sub_68A970", enter_68A970},
     {EXE_ROW(fn::shared::ObserverEndpoint_NoOp08), "lanec_shared", "ObserverEndpoint_NoOp08", GAME_STDCALL(ObserverEndpoint_NoOp08)},
     {EXE_ROW(fn::shared::function_6935C0), "lanec_shared", "function_6935C0", GAME_STDCALL(function_6935C0)},
-    {EXE_ROW(fn::camera::BSP_GuiListbox_ReadDefaultInput), "lanec_shared", "GuiListbox_ReadDefaultInput", GAME_REGISTERS(GuiListbox_ReadDefaultInput)},
     {EXE_ROW(fn::other::STL_Copy20_0069b790), "lanec_shared", "STL_Copy20_69B790", GAME_CDECL(STL_Copy20_69B790)},
     {EXE_ROW(fn::other::STL_CopyBackward20_0069b810), "lanec_shared", "STL_CopyBackward20_69B810", GAME_CDECL(STL_CopyBackward20_69B810)},
     {EXE_ROW(fn::shared::function_6B8700), "lanec_shared", "function_6B8700", GAME_MEMBER(function_6B8700)},

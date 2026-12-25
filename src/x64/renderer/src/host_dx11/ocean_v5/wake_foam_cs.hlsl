@@ -29,10 +29,10 @@ float3 wkSeed(int i, float2 p) {
     float sb = wkE[i].w, sw = wkF[i].x, pl = wkF[i].y, tf = wkD[i].z, wr = wkD[i].x;
     float hbw = wkHalfBeam(u, L, B), out_ = max(av - hbw, 0.0);
     [branch] if (u < 1.2 * L && av < 2.5 * B + 0.4 * L) {
-        float bu = (u + 0.01 * L) / (0.04 * L + 0.25 * B), bv = v / (0.6 * B);
-        float cushion = sb * exp(-bu * bu - bv * bv);                                                     // bow cushion
+        float bu = (u - 0.06 * L) / (0.04 * L + 0.25 * B), bv = v / (0.6 * B);
+        float cushion = 0.75 * sb * exp(-bu * bu - bv * bv) * smoothstep(0.02 * L, 0.05 * L, u);          // bow cushion (25/12: from the stem aft, none ahead of the ship)
         float so = 0.12 * B + 0.3;
-        float side = sb * 0.7 * exp(-(out_ * out_) / (so * so)) * smoothstep(-0.02 * L, 0.05 * L, u) * (1.0 - smoothstep(0.45 * L, 0.75 * L, u));
+        float side = sb * 0.7 * exp(-(out_ * out_) / (so * so)) * smoothstep(0.02 * L, 0.07 * L, u) * (1.0 - smoothstep(0.45 * L, 0.75 * L, u));
         float sq = 0.15 * B + 0.3, uq = (u - 0.88 * L) / (0.1 * L);
         float quarter = 0.5 * sw * exp(-(out_ * out_) / (sq * sq) - uq * uq);
         // turning: the outer side (away from the turn, -sign(Rs) n) gets a thicker band and the skid of the stern

@@ -1,0 +1,16 @@
+# the first start of a real player: nobody on the profile screen (xlive_stub.ini mode=alter; kind profile), so its name field is open and empty; a name typed
+strict
+state 2 60
+w 12
+mark profile screen: a name, Return
+text Nimitz
+w 1
+key Return
+w 14
+mark title: Return
+key Return
+state 5 60
+w 8
+screen main 1 60
+w 2
+mark main menu

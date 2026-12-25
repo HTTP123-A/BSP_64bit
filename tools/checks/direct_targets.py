@@ -8,6 +8,10 @@ every older row (port.py wraps, hooks). If an own row is on there, the direct ca
 bodies (B10.106: 007BB9A0 and 007BCFA0 got own rows, the direct calls still ran the wraps; the game logged K3_BYPASS only in flight). On or off is
 answered by rep_rules.h itself (compiled here, with config/game/replace.ini). src/x64/k3/winners_b10.tsv must name the same row.
 Not seen here: which of two own rows that are both on runs (the order of start): reported as a fault, too.
+Step 3, own wraps (shipproof 23.12): wrap_fn(game::exe::fn::X, ...) in clean/own puts a function in front of X in the dispatcher only; the direct
+C++ callers of a K3 target never reach it (and x32::k3_check runs before the own installs, so no K3_BYPASS line either). B20.11: deck_crew wrapped
+UnitTraffic_Create 004A6830, called directly by UnitInstance_SEntityInit: gun crews and fire teams were never made in any flight. A wrapped target
+must be in src/x64/k3/exclude.txt and dropped (k3/k3drop.py).
   python -B tools/checks/direct_targets.py [--selftest]      exit 1 = a fault"""
 import collections, os, pathlib, re, subprocess, sys
 R = pathlib.Path(__file__).resolve().parents[2]
@@ -36,6 +40,11 @@ SKEY = r'(?:s32\(\s*(?:::)?game::exe::(?P<sname>fn::[\w:]+)\s*\))'    # {s32(gam
                                                                        # exe_rows.KEY does not read (B20.1: 720850 on, its direct calls ran the weapon wrap)
 
 
+KROW = r'\{\s*%s\s*,\s*kModule\s*,\s*"(\w+)"'                               # guestrep3: the module's name stands once per file, constexpr char kModule[] = "..."
+MENU = re.compile(r'\bMENU_ROW2?\(\s*(?:::)?(?:game::)?(?:exe::)?(fn::[\w:]+)\s*,\s*([\w:<>, ]+?)\s*\)')
+KMODULE = re.compile(r'\bkModule\[\]\s*=\s*"(\w+)"')
+
+
 def key_value(m, A):
     return A[m.group('sname')] if m.groupdict().get('sname') else exe_rows_value(m, A)
 
@@ -57,6 +66,12 @@ def own_rows(texts):
                 try: va = key_value(m, A)
                 except KeyError: continue
                 rows[va].add((m.group(m.lastindex - 1), m.group(m.lastindex), f))
+        module = KMODULE.search(text)
+        for rx in (KROW % exe_rows.KEY, MENU) if module else ():
+            for m in re.finditer(rx, text):
+                try: va = A[m[1]] if rx is MENU else exe_rows.value(m, A)
+                except KeyError: continue
+                rows[va].add((module[1], m.group(m.lastindex), f))
         for m in re.finditer(FROM % exe_rows.KEY, text):
             try: before[exe_rows.value(m, A)] = m.group(m.lastindex)
             except KeyError: pass
@@ -112,6 +127,24 @@ def winner_faults(targets, texts, wrapped, rows, before, on, winners):
     return out
 
 
+WRAP = re.compile(r'\bwrap_fn\(\s*(?:::)?game::exe::(fn::[\w:]+)\s*,')
+
+
+def wrap_faults(targets, texts, A=None):
+    """own wrap_fn of an address that C++ also calls directly (k3_direct.cpp): the direct callers skip the wrap"""
+    if A is None:
+        import exe_rows
+        A = exe_rows.names(str(OWN.parent))
+    wanted = set(TARGET.findall(targets)); out = []
+    for name, text in sorted(texts.items()):
+        for m in WRAP.finditer(text):
+            va = A.get(m[1])
+            if va is not None and '%08X' % va in wanted:
+                out.append('%08X: %s wraps %s, but C++ calls it directly (K3): the wrap never runs for those callers; add it to src/x64/k3/exclude.txt and run k3/k3drop.py'
+                           % (va, name, m[1]))
+    return out
+
+
 def read_winners(text=None):
     text = text if text is not None else (R / 'src/x64/k3/winners_b10.tsv').read_text(encoding='utf-8')
     return {int(f[0], 16): (f[1], f[2]) for f in (l.split('\t') for l in text.splitlines() if l.strip() and not l.startswith('#')) if len(f) >= 3}
@@ -140,6 +173,11 @@ def selftest(real, start):
     assert any(x.startswith('00720850: the own row lanec_weapons/') for x in winner_faults(targets, old, old_wrap, rows, before, on, winners)), 'plant not caught: 720850 before the B20.1 fix'
     assert any(x.startswith('00720850: winners_b10.tsv names weapon') for x in winner_faults(targets, texts, wrapped, rows, before, on, {**winners, 0x720850: ('weapon', 'weapon WeaponDirector_InternalClearPrimaryCommand')})), 'plant not caught: 720850 winners line before the B20.1 fix'
 
+    # t5 25.12: rows with kModule and MENU_ROW were not read, so nothing was said about 1000 addresses of guestrep3
+    for name, va in (('text/scene_tokenizer.cpp', 0x8D9980), ('files/scene_paths.cpp', 0x7B34F0)):
+        old = {**texts, name: texts[name].replace('k3a_%08X' % va, 'k3a_gone'), 'ai/second.cpp': 'extern "C" const x32::Fn k3a_%08X = GAME_MEMBER(old);\n' % va}
+        assert any(x.startswith('%08X: the own row ' % va) for x in winner_faults(targets, old, wrapped, own_rows(old)[0], before, on, {})), 'plant not caught: the direct calls of %s run an older body' % name
+
     clean = faults(*real)[0]
     planted = dict(texts); name = 'ai/path_search.cpp'; line = re.search(r'^extern "C" const x32::Fn k3a_([0-9A-F]{8}) =.*\n', texts[name], re.M)
     planted[name] = texts[name].replace(line[0], '')
@@ -148,7 +186,14 @@ def selftest(real, start):
     assert set(faults(targets, planted, wrapped)[0]) - set(clean), 'plant not caught: a body written twice'
     first = next(l for l in wrapped.splitlines() if l.strip() and not l.startswith('#'))
     assert set(faults(targets, texts, wrapped.replace(first, '', 1))[0]) - set(clean), 'plant not caught: a wrapped body taken away'
-    print('direct_targets selftest ok: 7 plants caught')
+    # shipproof 23.12: deck_crew wrapped UnitTraffic_Create while UnitInstance_SEntityInit called it directly (gun crews / fire teams never made)
+    assert not wrap_faults(targets, texts), 'own wraps of direct targets in the real tree: ' + '; '.join(wrap_faults(targets, texts))
+    t0 = sorted(TARGET.findall(targets))[0]
+    import exe_rows
+    A = exe_rows.names(str(OWN.parent)); nm = next(k for k, v in A.items() if v == int(t0, 16) and k.startswith('fn::'))
+    planted = {**texts, 'ships/planted_wrap.cpp': 'void f() { g_next = wrap_fn(::game::exe::%s, &mine); }' % nm}
+    assert any(x.startswith(t0 + ': ships/planted_wrap.cpp wraps') for x in wrap_faults(targets, planted, A)), 'plant not caught: an own wrap of a direct target'
+    print('direct_targets selftest ok: 10 plants caught')
 
 
 if __name__ == '__main__':
@@ -157,6 +202,7 @@ if __name__ == '__main__':
     if '--selftest' in sys.argv: selftest(real, start)
     bad, count = faults(*real)
     bad += winner_faults(*real, *start)
+    bad += wrap_faults(real[0], real[1])
     for line in bad: print('FAIL ' + line)
     print('direct_targets: %d targets, %d wrong' % (count, len(bad)))
     sys.exit(1 if bad else 0)

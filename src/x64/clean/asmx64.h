@@ -55,6 +55,14 @@ inline u32 asm_call_object(u32 ctor, u32 cecx, u32 nbytes, u32 target, u32 tecx)
     c.esp = room - 4u; m32(c.esp) = 0x0000C0DEu; c.eax = target; c.ecx = tecx; call(c, target); const u32 r = c.eax;
     c.esp = sp; c.ebx = bx; c.esi = si; c.edi = di; return r;
 }
+// the same behind two plain words: ctor(ecx = room, source) makes the object, it gets its class table, target(ecx = tecx, first, second, object) ends it
+inline void asm_call_object_behind(u32 ctor, u32 source, u32 nbytes, u32 table, u32 first, u32 second, u32 target, u32 tecx) {
+    Cpu& c = *cur(); const u32 sp = c.esp, room = sp - nbytes, bx = c.ebx, si = c.esi, di = c.edi, bp = c.ebp;
+    c.esp = room; u32 e, d; double s; s32 l; asm_call(ctor, room, 0, Regs{ctor}, &source, 1, 1, e, d, s, l);
+    m32(room) = table; m32(room - 4u) = second; m32(room - 8u) = first;
+    c.esp = room - 12u; m32(c.esp) = 0x0000C0DEu; c.eax = target; c.ecx = tecx; call(c, target);
+    c.esp = sp; c.ebx = bx; c.esi = si; c.edi = di; c.ebp = bp;
+}
 // plain call for the short helper blocks: eax only
 inline u32 asm_calli(u32 target, u32 ecx, u32 edx, const u32* args, int n) { u32 e, d; double s; s32 l; asm_call(target, ecx, edx, Regs{target}, args, n, 1, e, d, s, l); return e; }
 // call with x87 operands already loaded (a pushed first, then b); kind 1 = eax, 2 = st0

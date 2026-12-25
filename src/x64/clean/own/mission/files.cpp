@@ -14,10 +14,15 @@ struct Path {                                                             // tex
 class File {
 public:
     File(const std::string& path, bool forWriting) : handle_(ask(exe::var::imports::createFile, {Path(path).get(), forWriting ? kForWriting : kForReading, forWriting ? kShareWriting : kShareReading, 0, forWriting ? kCreateAlways : kOpenExisting, 0, 0})) {}
-    ~File() { if (isOpen()) ask(exe::var::imports::closeHandle, {handle_}); }
+    ~File() { close(); }
     File(const File&) = delete;
     File& operator=(const File&) = delete;
     bool isOpen() const { return handle_ != kNoHandle; }
+    bool close() {                                                        // false: what was written is not on the disk, the file is the old one (imports: close_save)
+        const bool isClosed = isOpen() && ask(exe::var::imports::closeHandle, {handle_});
+        handle_ = kNoHandle;
+        return isClosed;
+    }
     u32 handle() const { return handle_; }
 private:
     u32 handle_;
@@ -38,9 +43,10 @@ Content read(const std::string& path) {
     return {nullptr, content.size, true};
 }
 bool write(const std::string& path, const void* data, u32 size) {
-    const File file(path, true);
+    File file(path, true);
     u32 done = 0;
-    return file.isOpen() && ask(exe::var::imports::writeFile, {file.handle(), data, size, &done, 0});                           // BEAD45: only the answer is tested; it is 0 on a full disk
+    const bool isWritten = file.isOpen() && ask(exe::var::imports::writeFile, {file.handle(), data, size, &done, 0});            // BEAD45: only the answer is tested; it is 0 on a full disk
+    return file.close() && isWritten;                                     // the exe does not look at the close; there our file takes the place of the old one
 }
 void erase(const std::string& path) { ask(exe::var::imports::deleteFile, {Path(path).get()}); }
 bool touch(const std::string& path) {

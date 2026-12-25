@@ -85,7 +85,7 @@ planes/native_vector_10_push_back.cpp:29: via Ref member self->field_0: auto* ob
 render/renderer_draw_debug_sphere_records.cpp:77: via local child_0: auto* object2 = as<Object_6>(&child_0->items_0[value2]);
 render/renderer_draw_debug_sprite_records.cpp:67: via local child_0: auto* object2 = as<Object_11>(&child_0->items_0[value]);
 render/renderer_draw_debug_sprite_records.cpp:102: via local child_02: auto* p = as<s32>(&child_02->items_0[value]);
-scene/mesh.cpp:133: via local used: if (_InterlockedDecrement(reinterpret_cast<WinLong*>(&used->users)) == 0) callVirtual(used.get(), 0);
+scene/mesh.cpp:138: via local used: if (texture && _InterlockedDecrement(reinterpret_cast<WinLong*>(&used->users)) == 0) callVirtual(used.get(), 0);
 scene/resources.cpp:135: via local resource: _InterlockedIncrement(reinterpret_cast<WinLong*>(&resource->users));
 scene/resources.cpp:169: via local owner: findType(&owner->byType, &self->place, &type);
 scene/resources.cpp:172: via local owner: if (!self->place.tree || self->place.tree.get() != &owner->byType) complain();
@@ -116,3 +116,6 @@ ai/plane_squadron_formation_station_point.cpp:96: via local leader: call(fn::oth
 planes/plane_fx_component_step.cpp:165: via local plane: u32 world = addressOf(&plane->local);
 planes/plane_fx_component_step.cpp:167: via local plane: if (parent != 0) world = call(fn::ship::multiplied, &plane->local, {&w.turned, parent + static_cast<u32>(offsetof(Parent, world))});
 planes/plane_fx_component_step.cpp:168: via local plane: call(fn::other::BSP_Matrix_Copy4x4X87, &plane->world, {world});
+scene/structured_reader.cpp:66: via local part: readBytes(part->reader.get(), to, bytes, &part->bytesLeft);
+scene/structured_reader.cpp:70: via local part: return readFloat(part->reader.get(), &part->bytesLeft);
+weapons/aa/aa_layers.cpp:69: via local unit: now.reach[i] = &unit->rangeOf[kCategories[i]];

@@ -132,5 +132,37 @@ void testLaunch() {
 }
 void run() { testSight(); testSetup(); testLaunch(); }
 Group group("sight", run);
+
+// ---- ours: [ddshore] a dual-purpose gun with a target on land looks along the way of its shell (sight.cpp isShellWayFree). No exe to compare with: what
+// must happen is written down here. DDSHORE=1 ./crews shore (without DDSHORE the switch is off and the group above holds the exe's behaviour)
+struct ShoreDrill { const char* name; int category, kind; bool lineBlocked; float hillHeight; int between; bool free; };   // between: 0 nobody, 1 a friend, 2 an enemy
+const ShoreDrill kShoreDrills[] = {
+    {"nothing in the way", 6, 27, false, 0, 0, true},         {"low ridge, fort", 6, 27, true, 40, 0, true},          {"low ridge, coast gun", 6, 69, true, 40, 0, true},
+    {"low ridge, airfield", 6, 70, true, 40, 0, true},        {"hill, fort", 6, 27, true, 400, 0, false},             {"low ridge, friend between", 6, 27, true, 40, 1, false},
+    {"low ridge, enemy between", 6, 27, true, 40, 2, true},   {"low ridge, a ship behind it", 6, 6, true, 40, 0, false}, {"low ridge, a plane", 6, 15, true, 40, 0, false},
+    {"low ridge, flak gun", 5, 27, true, 40, 0, false},       {"low ridge, machine gun", 1, 27, true, 40, 0, false},
+};
+const ShoreDrill* shoreDrill = nullptr;
+void shoreKind(Cpu& c) { leaveStub(c, 1, argument(c, 1) == static_cast<u32>(shoreDrill->kind)); }
+void shoreLine(Cpu& c) { leaveStub(c, 4, shoreDrill->lineBlocked); }
+void shoreGround(Cpu& c) { const float z = x32::gp<Vec3>(argument(c, 1))->z; *x32::gp<float>(argument(c, 2)) = z > 2400 && z < 2600 ? shoreDrill->hillHeight : -20.0f; leaveStub(c, 2, 1); }
+void shoreNearest(Cpu& c) { if (shoreDrill->between) x32::m32(argument(c, 5)) = addressOf(world->carrier[0]); leaveStub(c, 6, shoreDrill->between != 0); }
+void shore() {
+    if (!std::getenv("DDSHORE")) return;
+    for (const ShoreDrill& d : kShoreDrills)
+        compare(d.name, 0x729670, 20, [&d](Run& run, Random& r) -> std::string {
+            if (!run.own) return d.free ? "free" : "blocked";
+            makeWorld(r);
+            shoreDrill = &d;
+            World& w = *world;
+            static const u32 kindOf = addressFor(shoreKind), line = addressFor(shoreLine);
+            w.table[23] = kindOf; w.flightTable[1] = line; w.line[2] = addressOf(w.predicate);
+            x32::set_fn(::game::exe::fn::planes::groundHeight, shoreGround, "note"); x32::set_fn(::game::exe::fn::hit::nearestUnitOnLine, shoreNearest, "note");
+            at<s32>(w.gunClass, 0x80) = d.category; at<float>(w.shotClass, 0x50) = 300;     // m/s: a way 5000 m long is up to 350 m high
+            for (u8* e : {w.gun, w.target}) { at<Vec3>(e, 0xFC) = {0, 10, e == w.target ? 5000.0f : 0.0f}; e[0xC8] = 1; }
+            at<u32>(w.unit, 0x54) = 1; at<u32>(w.carrier[0], 0x54) = d.between == 1 ? 1 : 2; at<u32>(w.carrier[0], 0xC) = 0;
+            return run(0x729670, w.line, {w.target}, 0, false) & 0xFF ? "free" : "blocked"; });
+}
+Group group2("shore", shore);
 }  // namespace
 }  // namespace weapons::racks

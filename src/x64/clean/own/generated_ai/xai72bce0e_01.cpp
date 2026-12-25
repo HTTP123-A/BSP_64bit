@@ -22,13 +22,6 @@ s32 GunBot_HasFireTarget(GunBot* self) {
     return 1;
 }
 
-// 72BD30
-Observer* GunBot_GetFireTargetEntity(GunBot* self) {
-    const auto& target = ::weapons::crewTargetOf(self);
-    if (target.isEntity == 0) return nullptr;
-    return reinterpret_cast<Observer*>(target.resolve());
-}
-
 // 72BD40
 TickSubnodeOwner* function_72BD40(GunBot* self, u32 arg1) {
     auto* tickSubnodeOwner = as<TickSubnodeOwner>(advance(self, -28));
@@ -238,7 +231,6 @@ void UnitGroup_ReleaseMember(UnitGroup* self, Object_17* other) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::ai::GunBot_OnTargetDestroyed), "auto_ai", "GunBot_OnTargetDestroyed", GAME_MEMBER(GunBot_OnTargetDestroyed)},
     {EXE_ROW(fn::ai::GunBot_HasFireTarget), "auto_ai", "GunBot_HasFireTarget", GAME_MEMBER(GunBot_HasFireTarget)},
-    {EXE_ROW(fn::ai::GunBot_GetFireTargetEntity), "auto_ai", "GunBot_GetFireTargetEntity", GAME_MEMBER(GunBot_GetFireTargetEntity)},
     {EXE_ROW(fn::ai::function_72BD40), "auto_ai", "function_72BD40", GAME_MEMBER(function_72BD40)},
     {EXE_ROW(fn::weapons::BSP_GunBot_ClearFireTarget), "auto_ai", "GunBot_ClearFireTarget", GAME_MEMBER(GunBot_ClearFireTarget)},
     {EXE_ROW(fn::ai::GunBot_SetFireTargetPoint), "auto_ai", "GunBot_SetFireTargetPoint", GAME_MEMBER(GunBot_SetFireTargetPoint)},

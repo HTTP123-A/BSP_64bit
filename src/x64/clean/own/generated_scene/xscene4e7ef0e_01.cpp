@@ -1,6 +1,7 @@
 // xscene4e7ef0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene4e7ef0e_calls.h"
+#include "own/scene/property_or_zero.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene4e7ef0e {
@@ -44,11 +45,11 @@ void SceneRecord_ReadPlayerSlot(SceneRecord* self, ScenePropertyBag* sceneProper
     if (find && find->type == 6) {
         auto* scenePropertyBag_C = find->scenePropertyBag_C.get();
         Object_11* object = pointer<Object_11>(s32(addressOf(self)) * 288 + arg1 + 4);
-        auto* find2 = exe::ScenePropertyBag_Find(scenePropertyBag_C, kText_Party);
+        auto* find2 = ::scene::orZero(exe::ScenePropertyBag_Find(scenePropertyBag_C, kText_Party), "Party");
         auto* scenePropertyBag_C2 = find2->scenePropertyBag_C.get();
-        auto* find3 = exe::ScenePropertyBag_Find(scenePropertyBag_C, kText_Race);
+        auto* find3 = ::scene::orZero(exe::ScenePropertyBag_Find(scenePropertyBag_C, kText_Race), "Race");
         auto* scenePropertyBag_C3 = find3->scenePropertyBag_C.get();
-        object->scenePropertyBag_0.address = addressOf(scenePropertyBag_C2);
+        object->scenePropertyBag_0.address = u32(::scene::numberWithin(s32(addressOf(scenePropertyBag_C2)), 0, 2, "Party"));   // memreview: a side of the game
         object->scenePropertyBag_4.address = addressOf(scenePropertyBag_C3);
         auto* object2 = &object->field_C;
         struct { Object_9 part; u8 rest[8]; } local_{};
@@ -68,7 +69,7 @@ void SceneRecord_ReadPlayerSlot(SceneRecord* self, ScenePropertyBag* sceneProper
             if (exe::ScenePropertyBag_Find(scenePropertyBag_C, &local)) {
                 auto* find7 = exe::ScenePropertyBag_Find(scenePropertyBag_C, &local);
                 auto* scenePropertyBag_C5 = find7->scenePropertyBag_C.get();
-                const s32 stringValue = exe::SceneProperty_GetStringValue(exe::ScenePropertyBag_Find(scenePropertyBag_C5, kText_Name));
+                const s32 stringValue = exe::SceneProperty_GetStringValue(::scene::orZero(exe::ScenePropertyBag_Find(scenePropertyBag_C5, kText_Name), "Name"));
                 s32 value2{};
                 if (stringValue == 0) {
                     value2 = 0;
@@ -80,11 +81,11 @@ void SceneRecord_ReadPlayerSlot(SceneRecord* self, ScenePropertyBag* sceneProper
                 exe::NativeString_Resize(string, value2, 0);
                 char* p = pointer<char>(at<s32>(object2, 0));
                 if (p) std::memcpy(p, pointer<void>(stringValue), u32(string->length));
-                auto* find8 = exe::ScenePropertyBag_Find(scenePropertyBag_C5, kText_Icon);
+                auto* find8 = ::scene::orZero(exe::ScenePropertyBag_Find(scenePropertyBag_C5, kText_Icon), "Icon");
                 object2->scenePropertyBag_4.address = find8->scenePropertyBag_C.address;
-                auto* find9 = exe::ScenePropertyBag_Find(scenePropertyBag_C5, kText_ClassId);
+                auto* find9 = ::scene::orZero(exe::ScenePropertyBag_Find(scenePropertyBag_C5, kText_ClassId), "ClassId");
                 object2->scenePropertyBag_8.address = find9->scenePropertyBag_C.address;
-                const s32 stringValue2 = exe::SceneProperty_GetStringValue(exe::ScenePropertyBag_Find(scenePropertyBag_C5, kText_ClassName));
+                const s32 stringValue2 = exe::SceneProperty_GetStringValue(::scene::orZero(exe::ScenePropertyBag_Find(scenePropertyBag_C5, kText_ClassName), "ClassName"));
                 s32 value3{};
                 if (stringValue2 == 0) {
                     value3 = 0;
@@ -108,9 +109,9 @@ void SceneRecord_ReadPlayerSlot(SceneRecord* self, ScenePropertyBag* sceneProper
                     else {
                         find4 = exe::ScenePropertyBag_Find(scenePropertyBag_C5, &local2);
                         scenePropertyBag_C4 = find4->scenePropertyBag_C.get();
-                        find5 = exe::ScenePropertyBag_Find(scenePropertyBag_C4, kText_Icon);
+                        find5 = ::scene::orZero(exe::ScenePropertyBag_Find(scenePropertyBag_C4, kText_Icon), "Icon");
                         object3->scenePropertyBag_0.address = find5->scenePropertyBag_C.address;
-                        find6 = exe::ScenePropertyBag_Find(scenePropertyBag_C4, kText_Num);
+                        find6 = ::scene::orZero(exe::ScenePropertyBag_Find(scenePropertyBag_C4, kText_Num), "Num");
                         object3->scenePropertyBag_4.address = find6->scenePropertyBag_C.address;
                     }
                     ++value4;
@@ -131,9 +132,9 @@ void SceneUnit_RegisterLaunchStock(SceneUnit* self) {
     ScenePropertyBag* scenePropertyBag_C{};
     ScenePropertyBag* scenePropertyBag_C2{};
     do {
-        auto* find3 = exe::ScenePropertyBag_Find(self, kText_Type);
+        auto* find3 = ::scene::orZero(exe::ScenePropertyBag_Find(self, kText_Type), "Type");
         auto* scenePropertyBag_C3 = find3->scenePropertyBag_C.get();
-        auto* find2 = exe::ScenePropertyBag_Find(self, kText_Party);
+        auto* find2 = ::scene::orZero(exe::ScenePropertyBag_Find(self, kText_Party), "Party");
         scenePropertyBag_C2 = find2->scenePropertyBag_C.get();
         exe::VehicleClass_MarkPartyRequired(scenePropertyBag_C3, scenePropertyBag_C2);
         auto* find = exe::ScenePropertyBag_Find(self, kText_LaunchClassID);
@@ -194,13 +195,13 @@ void SceneClass_ReadStockLists(SceneClass* self) {
         for (;;) {
             at<s32>(&string2, 8) = addressOf(scenePropertyBag);
             exe::FormatToBuffer32(&local2, kText_Stock_d, scenePropertyBag);
-            auto* find2 = exe::ScenePropertyBag_Find(at<s32>(&string, 8), &local2);
+            auto* find2 = at<s32>(&string, 8) != 0 ? exe::ScenePropertyBag_Find(at<s32>(&string, 8), &local2) : nullptr;
             if (!find2 || find2->type != 6) break;
             auto* scenePropertyBag_C = find2->scenePropertyBag_C.get();
             if (!scenePropertyBag_C) break;
-            auto* find3 = exe::ScenePropertyBag_Find(scenePropertyBag_C, kText_Count);
+            auto* find3 = ::scene::orZero(exe::ScenePropertyBag_Find(scenePropertyBag_C, kText_Count), "Count");
             if (find3->scenePropertyBag_C) {
-                auto* find4 = exe::ScenePropertyBag_Find(scenePropertyBag_C, kText_Type);
+                auto* find4 = ::scene::orZero(exe::ScenePropertyBag_Find(scenePropertyBag_C, kText_Type), "Type");
                 auto* scenePropertyBag_C2 = find4->scenePropertyBag_C.get();
                 exe::VehicleClass_MarkPartyRequired(scenePropertyBag_C2, 1);
                 exe::SceneEntity_RegisterHiddenStockUnit(g_E18680, scenePropertyBag_C2);
@@ -243,13 +244,13 @@ void SceneClass_ReadStockLists(SceneClass* self) {
         String string7{};
         for (;;) {
             exe::FormatToBuffer32(&local2, kText_Stock_d, scenePropertyBag);
-            auto* find6 = exe::ScenePropertyBag_Find(at<s32>(&string, 8), &local2);
+            auto* find6 = at<s32>(&string, 8) != 0 ? exe::ScenePropertyBag_Find(at<s32>(&string, 8), &local2) : nullptr;
             if (!find6 || find6->type != 6) break;
             auto* scenePropertyBag_C3 = find6->scenePropertyBag_C.get();
             if (!scenePropertyBag_C3) break;
-            auto* find7 = exe::ScenePropertyBag_Find(scenePropertyBag_C3, kText_Count);
+            auto* find7 = ::scene::orZero(exe::ScenePropertyBag_Find(scenePropertyBag_C3, kText_Count), "Count");
             if (find7->scenePropertyBag_C) {
-                auto* find8 = exe::ScenePropertyBag_Find(scenePropertyBag_C3, kText_Type);
+                auto* find8 = ::scene::orZero(exe::ScenePropertyBag_Find(scenePropertyBag_C3, kText_Type), "Type");
                 auto* scenePropertyBag_C4 = find8->scenePropertyBag_C.get();
                 exe::VehicleClass_MarkPartyRequired(scenePropertyBag_C4, 0);
                 exe::SceneEntity_RegisterHiddenStockUnit(g_E18680, scenePropertyBag_C4);

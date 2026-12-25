@@ -7,7 +7,7 @@
 namespace game::xmenu44ef30e {
 constexpr u32 kTable_DialogCommand = game::exe::var::rdata::rdata_CE49DC;   // table of functions
 constexpr u32 kTable_LuaReader = game::exe::vtable::LuaReader;   // table of functions
-constexpr u32 kTable_LuaReader_ = game::exe::var::rdata::rdata_CE374C;   // table of functions
+constexpr u32 kTable_LuaReader_ = game::exe::vtable::ReadArchive;   // table of functions
 constexpr u32 kTable_Record40 = game::exe::var::rdata::panelSequenceEntryVtable;   // table of functions
 constexpr u32 kText_DialogCharacters = game::exe::var::text::DialogCharacters;   // "DialogCharacters"
 constexpr u32 kText_DialogColors = game::exe::var::text::DialogColors;   // "DialogColors"

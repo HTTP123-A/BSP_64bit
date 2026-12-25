@@ -12,8 +12,12 @@
 //          (TEXTINPUT, UTF-8 to Windows-1252, Enter/Back from TranslateMessage); mouse messages; WM_CLOSE / WM_SIZE / WM_QUIT
 //   grab   cursor hidden + clip + in front = mouse grab; focus lost: grab released, keys up (GetKeyState and DirectInput), motors stopped; back: grab again
 //   rumble XInputSetState -> the rumble call of the pad
+//   full   a window without a frame over the whole screen, or of a full screen device = SDL's full screen state; the desktop window's size
+//   away   SetFocus while another program is in front; minimise / restore; Win and Alt+Tab let the mouse go
+//   other  key names of another layout, GetKeyState's sign, keypad without NumLock, text input only with a text field open, Windows-1252
 // Plants (--expect-fail must end "INPUT PLANT CAUGHT"): NATIVE_INPUT_PLANT=key (SDL's W gives DIK_Q), text (typed text gives no WM_CHAR),
-//   grab (focus loss keeps the grab), keyup (focus loss keeps GetKeyState keys down), keyname (GetKeyNameText gives SDL names).
+//   grab (focus loss keeps the grab), keyup (focus loss keeps GetKeyState keys down), keyname (GetKeyNameText gives SDL names), layout (US names only),
+//   full (the window is only moved and sized), steal (SetFocus takes the front from another program), ime (text input always on).
 #include "native_input.h"
 #include "user_sdl.h"   // imports/linux (build: -Iimports/linux)
 #include <cstdio>
@@ -23,6 +27,7 @@
 #include <map>
 #include <memory>
 #include <sstream>
+#include <time.h>
 #include <vector>
 #include <string>
 
@@ -249,6 +254,71 @@ void focusKeysCase() {                                                     // ke
     std::printf("focus keys: D down %s; focus lost: lifted %s, new key ignored %s\n", before ? "yes" : "no", after ? "yes" : "no", ignored ? "yes" : "no");
     expect(before && after && ignored, "focus keys: keys must go up (GetKeyState and DirectInput) when the focus is lost, and new ones must not count");
 }
+// ---- lxparity: what a player on another desktop, keyboard or language met
+template <class F> F sym(const char* n) { return reinterpret_cast<F>(dlsym(RTLD_DEFAULT, n)); }
+uint32_t sdlFlags(uint32_t h) { static const auto f = sym<uint32_t (*)(void*)>("SDL_GetWindowFlags"); return f ? f(usr::sdlWindow(h)) : 0; }
+void fullScreenCase() {                                                    // the exe's own order of calls (0xBECEE0, 0xCE1840, 0xBED3F3) on a second window
+    drain(); const int W = usr::metric(0), Hh = usr::metric(1); const auto isFull = [](uint32_t h) { return (sdlFlags(h) & 0x1001) == 0x1001; };
+    const uint32_t w = usr::createWindow("bsptest", "full", usr::WS_CAPTION_, 0, 0, 0, W / 2, Hh / 2, 0, 0); int32_t r[4];
+    expect(w && !isFull(w), "full screen: a window with a frame must not be full screen");
+    usr::setLong(w, -16, 0x80000000u); usr::setPos(w, 0, 0, W, Hh, true, true); usr::show(w, true); usr::getRect(w, r, true);
+    expect(isFull(w) && r[2] == W && r[3] == Hh, "full screen: a window without a frame over the whole screen (the exe's windowed mode) must get SDL's full screen state, or the panels of the desktop lie over it");
+    usr::setPos(w, 10, 10, W / 2, Hh / 2, true, true); usr::getRect(w, r, true);
+    expect(!isFull(w) && r[2] == W / 2, "full screen: a smaller place must leave it");
+    usr::cover(w); drain();                                                // a full screen device with a smaller picture
+    usr::setPos(w, 0, 0, W / 2, Hh / 2, true, true); usr::getRect(w, r, true);
+    expect(isFull(w) && r[2] == W && r[3] == Hh, "full screen: SetWindowPos with the size of the picture (every activation) must not shrink the window of a full screen device");
+    for (const auto& m : drain()) expect(m.hwnd != w || m.msg != usr::WM_SIZE_, "full screen: WM_SIZE without a change");
+    usr::setPos(w, 0, 0, W, Hh, true, true); expect(isFull(w), "full screen: back to the exe's windowed mode");   // the device is windowed again: the place counts again
+    usr::setPos(w, 0, 0, W / 2, Hh / 2, true, true); expect(!isFull(w), "full screen: after the device is windowed again a smaller place must count");
+    usr::cover(w); usr::setLong(w, -16, usr::WS_CAPTION_); expect(!isFull(w), "full screen: a frame must leave it");
+    const auto hint = sym<const char* (*)(const char*)>("SDL_GetHint"); const char* v = hint ? hint("SDL_VIDEO_MINIMIZE_ON_FOCUS_LOSS") : nullptr;
+    expect(v && !std::strcmp(v, "0"), "full screen: the window must stay when it loses the focus, as on Windows");
+    usr::destroyWindow(w); usr::setFocus(H); drain();
+    int32_t d[4] = {-1, -1, -1, -1}, c[4] = {-1, -1, -1, -1}; const bool ok = usr::getRect(usr::kDesktop, d, false) && usr::getRect(usr::kDesktop, c, true);
+    expect(ok && !d[0] && !d[1] && d[2] == W && d[3] == Hh && !std::memcmp(d, c, sizeof d), "full screen: the desktop window must have the size of the screen (the exe divides by it)");
+    std::printf("full screen: screen %d x %d, desktop window %d x %d\n", W, Hh, d[2], d[3]);
+}
+void awayCase() {                                                          // another program in front; the exe calls SetFocus from its WM_SIZE (0xBED557)
+    drain(); usr::clip(true); usr::showCursor(false);
+    push(Event(0x200).put<uint8_t>(12, 13)); pump(); drain();
+    usr::setFocus(H); const auto g = usr::grab();
+    expect(!g.wanted && !g.applied && usr::focus() == 0, "away: SetFocus while another program is in front must not take the mouse or the focus");
+    push(Event(0x200).put<uint8_t>(12, 12)); pump(); const auto v = drain(); bool told = false; for (const auto& m : v) told |= m.msg == usr::WM_ACTIVATE_ && m.wp == 1;
+    std::printf("away: back in front:%s\n", names(v).c_str());
+    expect(told, "away: back in front the game must hear WM_ACTIVATE(1), or it stays paused and silent");
+    push(Event(0x200).put<uint8_t>(12, 7)); push(Event(0x200).put<uint8_t>(12, 9)); pump(); const auto z = drain();
+    std::printf("away: minimised, restored:"); for (const auto& m : z) std::printf(" %X(%X,%08X)", m.msg, m.wp, m.lp); std::printf("\n");
+    expect(z.size() == 2 && z[0].msg == 5 && z[0].wp == 1 && z[1].msg == 5 && z[1].wp == 0 && z[1].lp == (200u << 16 | 320u), "away: minimised / restored must give WM_SIZE 1 and WM_SIZE 0 with the size");
+    // Win, Alt+Tab: the mouse is let go before the desktop acts, and taken again when it didn't
+    const int win = sdl.GetScancodeFromName("Left GUI"), alt = sdl.GetScancodeFromName("Left Alt"), tab = sdl.GetScancodeFromName("Tab");
+    expect(usr::grab().applied, "release keys: the mouse is held before");
+    push(Event(0x300).put<int32_t>(16, win)); pump(); expect(!usr::grab().applied, "release keys: the Windows key must let the mouse go");
+    push(Event(0x301).put<int32_t>(16, win)); pump(); struct timespec t{0, 300000000}; nanosleep(&t, nullptr); pump(); expect(usr::grab().applied, "release keys: the mouse must be held again after the key");
+    push(Event(0x300).put<int32_t>(16, alt)); pump(); expect(usr::grab().applied, "release keys: Alt alone is a game key"); push(Event(0x300).put<int32_t>(16, tab)); pump(); expect(!usr::grab().applied, "release keys: Alt+Tab must let the mouse go");
+    push(Event(0x301).put<int32_t>(16, tab)); push(Event(0x301).put<int32_t>(16, alt)); pump(); nanosleep(&t, nullptr); pump(); expect(usr::grab().applied, "release keys: held again after Alt+Tab without a change");
+    usr::showCursor(true); usr::clip(false); drain();
+}
+int azerty(int sc) { return sc == 20 ? 'a' : sc == 4 ? 'q' : sc == 51 ? 'm' : sc == 31 ? 0xE9 : sc == 47 ? 0x40000000 : sc == 48 ? 0x0444 : sc - 4 + 'a'; }
+void otherKeyboardsCase() {
+    drain(); const auto nm = [](int v) { return usr::keyName(((v & 0x7F) << 16) | ((v & 0x80) << 17)); };
+    usr::setKeymap(azerty);
+    std::printf("layout: DIK_Q \"%s\", DIK_A \"%s\", DIK_SEMICOLON \"%s\", Num 7 \"%s\"\n", nm(0x10).c_str(), nm(0x1E).c_str(), nm(0x27).c_str(), nm(0x47).c_str());
+    expect(nm(0x10) == "A" && nm(0x1E) == "Q" && nm(0x27) == "M" && nm(0x03) == "\xC9", "layout: the names of the letter keys must be those of the player's keyboard (AZERTY)");
+    expect(nm(0x1A) == "[" && nm(0x1B) == "]" && nm(0x47) == "Num 7" && nm(0x1D) == "Ctrl", "layout: dead keys, letters outside Windows-1252 and the named keys keep the Windows names");
+    usr::setKeymap(nullptr);
+    const int alt = sdl.GetScancodeFromName("Left Alt"), k8 = sdl.GetScancodeFromName("Keypad 8"); push(Event(0x300).put<int32_t>(16, alt)); pump();
+    expect(usr::keyStateShort(0xA4) < 0 && usr::keyStateShort(0xA5) == 0, "GetKeyState: a key that is down must be below 0 (the exe tests the sign of Alt at 0x68C685)");
+    push(Event(0x301).put<int32_t>(16, alt)); pump(); expect(usr::keyStateShort(0xA4) == 0, "GetKeyState: Alt let go"); drain();
+    push(Event(0x300).put<int32_t>(16, k8).put<uint16_t>(24, 0x1000)); push(Event(0x301).put<int32_t>(16, k8).put<uint16_t>(24, 0x1000)); push(Event(0x300).put<int32_t>(16, k8)); push(Event(0x301).put<int32_t>(16, k8)); pump();
+    const auto v = drain(); expect(v.size() == 4 && v[0].wp == 0x68 && v[2].wp == 0x26 && v[2].lp == 0x00480001u, "keypad: 8 must be VK_NUMPAD8 with NumLock and VK_UP without");
+    // text input only while the exe has a text field open: SDL hands the letters to an input method (ibus, fcitx) first, and the game would not get W A S D
+    const auto state = sym<uint8_t (*)(uint32_t, int)>("SDL_EventState"); const auto on = [&] { return state && state(0x303, -1) == 1; };
+    expect(!on(), "text input: must be off while no text field is open"); usr::textMode(true); expect(on(), "text input: must be on with a text field"); usr::textMode(false); expect(!on(), "text input: off again");
+    usr::textOwn(true); usr::textMode(false); expect(on(), "text input: must stay on for our own screen (the profile name) whatever the exe has"); usr::textOwn(false); expect(!on(), "text input: off after our own screen");
+    Event e(0x303); std::memcpy(e.b + 12, "\xE2\x80\x99\xC5\xA1\xC6\xB0", 8); push(e); pump(); std::string got; for (const auto& m : drain()) got += hex(m.wp) + " ";
+    expect(got == "92 9A 3F ", "text: Windows-1252 of the quote and s-caron (92 9A), '?' for a letter it does not have; got " + got);
+}
 struct Rumble { void* ctl; int lo, hi; int n; } last{nullptr, -1, -1, 0};
 void rumbleCase() {
     native::input::setPadOpen([](int i) -> void* { return reinterpret_cast<void*>(0x1000 + i); }, [](void* c) { return static_cast<int>(reinterpret_cast<uintptr_t>(c) - 0x1000); });
@@ -267,20 +337,38 @@ void rumbleCase() {
 }
 }  // namespace
 
+// two monitors (two_monitors.c, input_run.sh): the portrait one lies at 0,0, the main one 1280x720 at 720,193. L20.13 gave SDL the guest's 0,0 as it was
+int monitorsMain(int want) {
+    const auto place = [](uint32_t h, int* r) { static const auto p = sym<void (*)(void*, int*, int*)>("SDL_GetWindowPosition"), s = sym<void (*)(void*, int*, int*)>("SDL_GetWindowSize"); usr::pump(); p(usr::sdlWindow(h), r, r + 1); s(usr::sdlWindow(h), r + 2, r + 3); };
+    const int mon[2][4] = {{720, 193, 1280, 720}, {0, 0, 720, 1152}}; const int* m = mon[want == 1]; const int any = static_cast<int>(0x80000000);
+    const auto in = [&](const int* r) { return r[0] >= m[0] && r[1] >= m[1] && r[0] + r[2] <= m[0] + m[2] && r[1] + r[3] <= m[1] + m[3]; };
+    std::printf("%s\n", usr::monitorText().c_str()); usr::registerClass("BSPTest", 0x401000, 0);
+    expect(usr::metric(0) == m[2] && usr::metric(1) == m[3], "monitors: the screen's size must be that of the chosen monitor");
+    int r[4]; const auto show = [&](const char* s) { std::printf("%s: %d x %d at %d,%d\n", s, r[2], r[3], r[0], r[1]); };
+    const uint32_t a = usr::createWindow("bsptest", "anywhere", usr::WS_VISIBLE_ | usr::WS_CAPTION_, 0, any, any, 640, 480, 0, 0); place(a, r); show("no place asked"); expect(in(r), "monitors: a window without a place must come up on the chosen monitor"); usr::destroyWindow(a);
+    const uint32_t w = usr::createWindow("bsptest", "game", usr::WS_CAPTION_, 0, 0, 0, 640, 480, 0, 0); usr::show(w, true); place(w, r); show("window at 0,0"); expect(r[0] == m[0] && r[1] == m[1], "monitors: 0,0 of the game is the corner of the chosen monitor");
+    usr::setLong(w, -16, 0x80000000u); usr::setPos(w, 0, 0, m[2], m[3], true, true); place(w, r); show("full screen"); expect(r[0] == m[0] && r[1] == m[1] && r[2] == m[2] && r[3] == m[3], "monitors: full screen must fill the chosen monitor");
+    usr::setPos(w, 10, 10, 640, 480, true, true); place(w, r); show("window again"); expect(r[0] == m[0] + 10 && r[1] == m[1] + 10, "monitors: out of full screen on the same monitor");
+    usr::setPos(w, 0, 0, m[2], m[3], true, true); place(w, r); show("full screen again"); expect(r[0] == m[0] && r[1] == m[1] && r[2] == m[2], "monitors: back into full screen on the same monitor");
+    std::printf("INPUT MONITORS %s\n", bad.empty() ? "PASS" : ("FAIL: " + bad).c_str()); usr::shutdown(); return bad.empty() ? 0 : 1;
+}
+
 int main(int argc, char** argv) {
     const bool expectFail = argc > 1 && std::string(argv[1]) == "--expect-fail";
     std::string dir = argv[0]; dir = dir.find('/') == std::string::npos ? "." : dir.substr(0, dir.rfind('/'));
     if (const char* d = std::getenv("INPUT_DATA")) dir = d;
     inputDir = dir;
     std::string why;
-    usr::Options o; o.vulkan = false;                                       // no card in this test: a plain X11 window
+    usr::Options o; if (argc > 2 && std::string(argv[1]) == "--monitors") o.monitor = std::atoi(argv[2]);
+    o.vulkan = false;                                       // no card in this test: a plain X11 window
     if (!usr::init(o, why)) { std::printf("INPUT INFRA: no SDL (%s); run under xvfb-run\n", why.c_str()); return 2; }
+    if (argc > 2 && std::string(argv[1]) == "--monitors") return monitorsMain(o.monitor);
     usr::registerClass("BSPTest", 0x401000, 0);
     H = usr::createWindow("bsptest", "input_test", usr::WS_VISIBLE_, 0, static_cast<int>(0x80000000), static_cast<int>(0x80000000), 320, 200, 0, 0);
     if (!H) { std::printf("INPUT INFRA: no window (%s)\n", why.c_str()); return 2; }
     std::printf("platform sdl2 %s; plant %s\n", usr::driver(), std::getenv("NATIVE_INPUT_PLANT") ? std::getenv("NATIVE_INPUT_PLANT") : "none");
     pump();                                                                // the window's own first events
-    windowCase(); keysCase(dir); mouseCase(); padsCase(); focusCase(); keyMessagesCase(); keyNamesCase(); textCase(); mouseMessagesCase(); lifeCase(); grabCase(); focusKeysCase(); rumbleCase();
+    windowCase(); keysCase(dir); mouseCase(); padsCase(); focusCase(); keyMessagesCase(); keyNamesCase(); textCase(); mouseMessagesCase(); lifeCase(); grabCase(); focusKeysCase(); fullScreenCase(); awayCase(); otherKeyboardsCase(); rumbleCase();
     std::printf("input events taken: %d, checks %d\n", native::input::events(), checks);
     std::printf("INPUT %s\n", bad.empty() ? "PASS" : ("FAIL: " + bad).c_str());
     usr::shutdown();

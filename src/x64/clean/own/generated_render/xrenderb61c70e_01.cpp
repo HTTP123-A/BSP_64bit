@@ -98,24 +98,6 @@ void Model_SetTextureSlotAll_Provisional(Model* self, s32 extra, s32 arg1) {
     }
 }
 
-// B90490
-void SkinModel_Render(SkinModel* self, Object_9* object, float x2, float x3, s32 arg4) {
-    auto* camera_C = object->camera_C.get();
-    Object_10 local{};
-    if (exe::Node_GetNotificationContext(self) != 0) {
-        const s32 viewProjectionMatrix = exe::Camera_GetViewProjectionMatrix(camera_C);
-        exe::Sphere_TransformAffine(callVirtual<Sphere*>(self, 18 /* GetWorldSphere */), &local, viewProjectionMatrix);
-        float x_8 = local.field_8;
-        if (!(x_8 > 0.01f)) x_8 = 0.01f;
-        x2 = 1.0f - camera_C->screenScale * std::fabs(local.field_C / x_8);
-        if (0.0f > x2) {
-            x2 = 0.0f;
-        }
-        else if (x2 > 1.0f) x2 = 1.0f;
-    }
-    exe::NativeGeneratedModel_Render(self, object, x2, x3, arg4);
-}
-
 // B91A50
 void QuadTreeNode_Render(QuadTreeNode* self, Object_14* object, s32 arg2, s32 arg3, u32 arg4) {
     auto* camera_8 = object->camera_8.get();
@@ -313,7 +295,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::LogicalVertexStream_GetDecodeRecord), "auto_render", "LogicalVertexStream_GetDecodeRecord", GAME_MEMBER(LogicalVertexStream_GetDecodeRecord)},
     {EXE_ROW(fn::render::BSP_AmbientLight_Construct), "auto_render", "AmbientLight_Construct", GAME_MEMBER(AmbientLight_Construct)},
     {EXE_ROW(fn::render::BSP_Model_SetTextureSlotAll_Provisional), "auto_render", "Model_SetTextureSlotAll_Provisional", GAME_REGISTERS(Model_SetTextureSlotAll_Provisional)},
-    {EXE_ROW(fn::render::SkinModel_Render), "auto_render", "SkinModel_Render", GAME_MEMBER(SkinModel_Render)},
     {EXE_ROW(fn::render::QuadTreeNode_Render), "auto_render", "QuadTreeNode_Render", GAME_MEMBER(QuadTreeNode_Render)},
     {EXE_ROW(fn::scene::readLight), "auto_render", "StructuredReader_ReadLightingRecord", enter_B93390},
     {EXE_ROW(fn::render::BSP_Material_ReadLightingSettingsField), "auto_render", "Material_ReadLightingSettingsField", GAME_STDCALL(Material_ReadLightingSettingsField)},

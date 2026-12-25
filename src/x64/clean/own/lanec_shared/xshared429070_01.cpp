@@ -6,12 +6,6 @@
 
 namespace game::xshared429070 {
 namespace {
-// 429070
-void BitCursor_WriteUnsignedDwordBits(BitCursor* self, s32 value, s32 bitCount) {
-    Object_12& local = argumentObject<Object_12>(1);
-    exe::BitCursor_WriteBits(self, &local, local.field_4);
-}
-
 // 432090
 bool STL_NativeStringVector_Buy(Object_1* self, u32 arg1) {
     self->field_4 = 0;
@@ -346,7 +340,6 @@ s32 NativeTaggedB6_ReadDword0C(Object_30* self) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::other::BSP_BitCursor_WriteUnsignedDwordBits), "lanec_shared", "BitCursor_WriteUnsignedDwordBits", GAME_MEMBER(BitCursor_WriteUnsignedDwordBits)},
     {EXE_ROW(fn::other::STL_NativeStringVector_Buy_00432090), "lanec_shared", "STL_NativeStringVector_Buy", GAME_MEMBER(STL_NativeStringVector_Buy)},
     {EXE_ROW(fn::other::STL_NativeStringRange_DestroyDispatch_00432360), "lanec_shared", "STL_NativeStringRange_DestroyDispatch", GAME_MEMBER(STL_NativeStringRange_DestroyDispatch)},
     {EXE_ROW(fn::other::STL_NativeStringRange_AssignDispatch_0048f400), "lanec_shared", "STL_NativeStringRange_AssignDispatch", GAME_CDECL(STL_NativeStringRange_AssignDispatch)},
@@ -373,7 +366,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_NativeTaggedB6_ReadDword0C_00b663f0), "lanec_shared", "NativeTaggedB6_ReadDword0C", GAME_MEMBER(NativeTaggedB6_ReadDword0C)},
 };
 extern "C" const x32::Fn k3a_0051B9E0 = GAME_MEMBER(TMPL_Rec1C_Construct); extern "C" void k3_0051B9E0(x32::Cpu& c) { k3a_0051B9E0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00429070 = GAME_MEMBER(BitCursor_WriteUnsignedDwordBits); extern "C" void k3_00429070(x32::Cpu& c) { k3a_00429070(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00432090 = GAME_MEMBER(STL_NativeStringVector_Buy); extern "C" void k3_00432090(x32::Cpu& c) { k3a_00432090(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0048F400 = GAME_CDECL(STL_NativeStringRange_AssignDispatch); extern "C" void k3_0048F400(x32::Cpu& c) { k3a_0048F400(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00498FF0 = GAME_MEMBER(STL_CheckedNativeStringVector_Clear); extern "C" void k3_00498FF0(x32::Cpu& c) { k3a_00498FF0(c); }   // K3 direct target

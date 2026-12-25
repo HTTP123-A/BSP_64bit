@@ -2,6 +2,7 @@
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrendera8dde0e_calls.h"
 #include "../auto/plain_support.h"
+#include "own/shared/stock.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xrendera8dde0e {
@@ -636,15 +637,6 @@ void DirectionalShadowOwner_SubmitCascades(DirectionalShadowOwner* self) {
     }
 }
 
-// A8FCF0
-Object_10* SystemShadowMap_GetDepthTexture(DirectionalShadowOwner* self) {
-    auto* systemShadowTarget = g_F8BBF0.get();
-    if (systemShadowTarget->field_C != 0 && systemShadowTarget->field_D != 0) {
-        return exe::SystemShadowTarget_GetDepthTexture(systemShadowTarget);
-    }
-    return pointer<Object_10>(at<s32>(&self->field_20, 868));
-}
-
 // A8FD10
 Object_10* SystemShadowMap_GetColorTexture(DirectionalShadowOwner* self) {
     auto* systemShadowTarget = g_F8BBF0.get();
@@ -833,7 +825,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_DirectionalShadowOwner_RenderSingleView), "auto_render", "DirectionalShadowOwner_RenderSingleView", GAME_MEMBER(DirectionalShadowOwner_RenderSingleView)},
     {EXE_ROW(fn::render::BSP_DirectionalShadowBase_Construct), "auto_render", "DirectionalShadowBase_Construct", enter_A8E2E0},
     {EXE_ROW(fn::render::BSP_DirectionalShadowOwner_SubmitCascades), "auto_render", "DirectionalShadowOwner_SubmitCascades", GAME_MEMBER(DirectionalShadowOwner_SubmitCascades)},
-    {EXE_ROW(fn::render::SystemShadowMap_GetDepthTexture), "auto_render", "SystemShadowMap_GetDepthTexture", GAME_MEMBER(SystemShadowMap_GetDepthTexture)},
     {EXE_ROW(fn::render::SystemShadowMap_GetColorTexture), "auto_render", "SystemShadowMap_GetColorTexture", GAME_MEMBER(SystemShadowMap_GetColorTexture)},
     {EXE_ROW(fn::render::BSP_DirectionalLight_CreateShadowOwner), "auto_render", "DirectionalLight_CreateShadowOwner", enter_A8FD30},
     {EXE_ROW(fn::render::SystemShadowTarget_ToggleReportedDimensions), "auto_render", "SystemShadowTarget_ToggleReportedDimensions", enter_A8FDD0},
@@ -846,6 +837,7 @@ extern "C" const x32::Fn k3a_00A8DDE0 = GAME_MEMBER(ShadowJob_DeletingDestructor
 extern "C" const x32::Fn k3a_00A8E180 = GAME_MEMBER(DirectionalShadowOwner_RenderSingleView); extern "C" void k3_00A8E180(x32::Cpu& c) { k3a_00A8E180(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A8FD30 = enter_A8FD30; extern "C" void k3_00A8FD30(x32::Cpu& c) { k3a_00A8FD30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A8FE30 = GAME_MEMBER(ShadowDepthTarget_Construct); extern "C" void k3_00A8FE30(x32::Cpu& c) { k3a_00A8FE30(c); }   // K3 direct target
+extern "C" const x32::Fn stock_00A8EA20 = GAME_MEMBER(DirectionalShadowOwner_SubmitCascades);   // for the extension that owns the address (own/shared/stock.h)
 const bool installed = install(rows);
 }  // namespace
 }

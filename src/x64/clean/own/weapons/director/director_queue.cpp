@@ -1,5 +1,6 @@
 // director_queue.cpp - what stands in the queue of orders and how orders get in and out of it.
 #include "../../shared/owners.h"
+#include "../../shared/answer_places.h"
 #include "director_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -12,7 +13,12 @@ bool acceptsTarget(const OrderObject* order, const OrderTarget* target) {
         if (!entity || entity->isDead) return false;
     }
     if (order == orderOf(Order::torpedo)) return callRegisters<bool>(exe::fn::entity::kindOrFakedKind, target->resolve(), kShip);
-    if (order == orderOf(Order::moveOnPath) && target->isEntity) return call(exe::fn::entity::pathOf, target->resolve()) != 0;
+    if (order == orderOf(Order::moveOnPath) && target->isEntity) {
+        const u32 path = call(exe::fn::entity::pathOf, target->resolve());
+        if (path && call<s32>(exe::fn::script::pathPointCountCall, path) > 0) return true;
+        if (path) x32::glog("order: a path without points cannot be followed");   // memreview: the ship would ask for its point 0
+        return false;
+    }
     if (order == orderOf(Order::attackMove)) target->resolve();            // only so that the target knows its entity from here on
     return true;
 }
@@ -79,12 +85,10 @@ UserPath* userPathOfSlot(const Director* d, u32 slot) {
     return path && path->isUserMade() ? path : nullptr;
 }
 bool attackMayBeRemoved(const OrderObject* order, s32 slot) { return isAttack(order) && slot > 0; }
-// For code of the game that asks for a target by its address: a copy, in the place where the exe keeps "no target"
+// For code of the game that asks for a target by its address: a copy, in a place of the thread that asks (the exe answered the address of the record itself)
 OrderTarget* copyForGame(const OrderTarget& target) {
     target.resolve();                                                     // the owner is the one that remembers the entity
-    auto& copy = global<OrderTarget>(exe::var::data::data_E19B98);
-    copy = target;
-    return &copy;
+    return AnswerPlaces<OrderTarget, &poolAllocate>::put(target);
 }
 OrderTarget* activeTargetForGame(const Director* d) { return copyForGame(director::activeTarget(d)); }
 OrderTarget* newestAttackTargetForGame(const Director* d) { return copyForGame(director::newestAttackTarget(d)); }

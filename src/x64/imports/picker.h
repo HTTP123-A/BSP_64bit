@@ -12,6 +12,9 @@
 #include <string>
 #include <vector>
 
+#ifndef _WIN32   // the virtual keys of Ui::key, as windows.h has them
+enum : int { VK_LBUTTON = 1, VK_RBUTTON = 2, VK_TAB = 9, VK_RETURN = 13, VK_ESCAPE = 27, VK_SPACE = 32, VK_END = 35, VK_HOME, VK_LEFT, VK_UP, VK_RIGHT, VK_DOWN, VK_DELETE = 46, VK_F4 = 115 };
+#endif
 namespace picker {
 // ---------------------------------------------------------------- profiles
 struct Profile {
@@ -19,6 +22,8 @@ struct Profile {
     uint64_t lastPlayed = 0;    // seconds since 1970 (UTC), 0 = never
     std::string name;           // 1..15 characters of kNameChars
 };
+constexpr const char* kDefaultName = "Player";
+constexpr const char* kWhy = "It keeps your campaign, options and saves. Enter alone takes the name shown.";
 constexpr size_t kNameMax = 15;   // XUSER_NAME_SIZE 16 with the zero
 bool nameChar(char c);            // letters, digits, space, - _ . (the font of the menus has them all)
 uint64_t offlineXuid(const std::string& name);   // 0xE000... + FNV-1a of the name, the rule of the single profile before (saves keep their owner)
@@ -32,6 +37,7 @@ public:
     const Profile* find(uint32_t id) const;
     const Profile* byName(const std::string& name) const;         // case does not count
     uint32_t lastId() const { return last_; }
+    std::string freeName() const;            // "Player", "Player 2" ..: a profile nobody named; never the name of the system's user
     int add(const std::string& name);        // -> id, -1 = bad or used name
     bool remove(uint32_t id);                // only the entry: the save folder stays where it is
     void touch(uint32_t id, uint64_t now);   // played now: first in the list, remembered as the last one
@@ -70,6 +76,7 @@ class Ui {
 public:
     void open(Store& s, bool canCancel);      // canCancel: Esc on the list closes without a choice (someone is signed in already)
     bool isOpen() const { return open_; }
+    bool typing() const { return open_ && page_ == Page::Name; }
     // results, read once after the screen closed by itself
     bool chosen(uint32_t& id) { if (!picked_) return false; picked_ = false; id = pickedId_; return true; }
     // input. Virtual keys (VK_*); characters of WM_CHAR; mouse in the 4:3 frame

@@ -1,0 +1,10 @@
+# pause menu > OPTIONS, and back into the mission afterwards (the part between them is flown with the clock held)
+hints off
+w 1
+key Escape
+w 2
+row pause 3
+key Return
+screen options 0
+w 1
+mark options in the mission

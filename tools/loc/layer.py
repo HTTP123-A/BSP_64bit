@@ -37,6 +37,9 @@ Checks (each with a planted error that it must catch):
      whose English has changed since (another layer rewrote the key) is stale: not written (English shows) and E1 fails. Every key the
      other layers rewrite (englishauthentic.lan1.., the new texts of <stage>/objectives_text_changes.tsv) must have a fresh translation
      in every language                                                                                plants english_changed, layer20_untranslated
+  P1 a translation has the places for values (%1, #Mission.x#) of its English text                     plant other_place
+  H1 no script puts a text of the player together around a value (luaLocText does it)                 (planted in tools/checks/hardcoded_text.py)
+  C1 no missing or English-identical text except reviewed id/language/text triples (english_allow.tsv)   plant english_copy
   L1 every .lan parses, ids are English ids (or L./language names), no NUL; every .lng names a lockit_id that exists   plant bad_id
   X1 companions: every lockit table the game opens has its <file>x (empty, as the game's englishauthentic.lanx): <lanfile>.lan of every
      .lng and englishauthentic, and every numbered <lanfile>.lanN (the B20.8 engine asked for <file>x of those too; a missing one is fatal
@@ -48,7 +51,7 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import lan, fonts, layout, strings
 
-GAME = r'C:\BSP\BSP_Source\out\game'
+GAME = os.environ.get('BSP_LOC_GAME') or r'C:\BSP\BSP_Source\out\game'
 LAYER = 'loc'
 LANGS = [   # (code of data/loc, lanfile, name of the language in itself)
     ('ja', 'bsp_ja', '日本語'),
@@ -72,7 +75,7 @@ BUTTON_KEYS = ('globals.select', 'globals.back', 'globals.accept', 'globals.canc
                'FE.opt_apply', 'FE.opt_cancel', 'FE_pc.cs_apply', 'FE_pc.cs_back', 'FE_pc.cs_launch')
 OPT_ROWS = ('FE.opt_game', 'FE.opt_audio', 'FE.opt_video', 'FE.opt_controls', 'FE.opt_controllayout', 'FE.opt_clantext', 'FE.opt_downloaded_content')
 OPT_VALUES = ('FE.opt_enabled', 'FE.opt_disabled', 'FE.opt_game_metric', 'FE.opt_game_imperial', 'FE.opt_pe_none', 'FE.opt_englishauthentic')
-SKIP = {'FE.opt_japanese', 'FE.opt_russian'}                               # names of languages the mod does not ship (FE.opt_japanese is broken)
+SKIP = {'FE.opt_russian'}                                                  # name of a language the mod does not ship, in its own letters
 
 
 def data(name):
@@ -85,6 +88,9 @@ def lang_names():
 
 def thai_breaks(text, english):
     """the translator's '|' between words -> U+200B; a '|' the English text has itself stays (at the end)"""
+    # Direct score labels have a separator before their counter, sometimes supplied separately.
+    if '| ' in english and text.count('|') == english.count('|'):
+        return text
     keep = len(english) - len(english.rstrip('|'))
     body = text[:len(text) - keep] if keep and text.endswith('|' * keep) else text
     tail = text[len(body):]
@@ -137,7 +143,17 @@ def texts_of(code, en, stale=None):
         if t == en[i]:
             continue
         out[i] = thai_breaks(t, en[i]) if code == 'th' else t
+    for i, t in ship_labels(code).items():
+        out.setdefault(i, t)
     out.update(lang_names())
+    return out
+
+
+def ship_labels(code):
+    """{L.<hash of the name>: its text}: scenes and scripts write GuiName "Ise", "Cargo1" as literals, the HUD looks them up like every other text.
+    data/loc/shipnames.tsv: Japanese warships in kanji (ja, zh-TW); data/loc/labels.tsv: names that are words (Airfield, Transport), en = better English"""
+    out = {strings.literal_id(r['name']): r[code] for r in lan.read_tsv(data('shipnames.tsv')) if r.get(code)}
+    out.update({strings.literal_id(r['name']): thai_breaks(r[code], r['name']) if code == 'th' else r[code] for r in lan.read_tsv(data('labels.tsv')) if r.get(code)})
     return out
 
 
@@ -165,7 +181,10 @@ def build(src, out, samples=False):
     set_extra_rows(src)
     en, rows = english(os.path.join(src, 'overlay'))
     polish = {r['id']: r['en'] for r in lan.read_tsv(data('en_polish.tsv')) if r['id'] in en}
-    lan0 = [(i, t) for i, t in polish.items()] + sorted(lang_names().items())
+    for i, t in strings.added_keys().items():                              # keys of scripts that no text file has
+        if i in en:
+            polish.setdefault(i, t)
+    lan0 = [(i, t) for i, t in polish.items()] + sorted((i, t) for i, t in ship_labels('en').items() if i not in polish) + sorted(lang_names().items())
     write(os.path.join(ov, 'lockit', 'englishauthentic.lan0'), lan.lan_bytes(lan0))
     write(os.path.join(ov, 'lockit', 'englishauthentic.lan0x'), b'')       # X1: the companion (empty)
     game_fonts = os.path.join(src, 'overlay', 'fonts') if os.path.exists(os.path.join(src, 'overlay', 'fonts', 'arial18.dat')) else os.path.join(GAME, 'fonts')
@@ -398,7 +417,7 @@ def check_widths(st, out, plant=None):
 def check_fallback(st, out, plant=None):
     """F1: the game's order: English .lan, .lan0, then the language; every English key must show a text, translated where we have one"""
     bad, missing = [], {}
-    en_ids = set(st['en_lan']) | {i for i in st['lan0'] if i.startswith('L.')}
+    en_ids = set(st['en_lan']) | {i for i in st['lan0'] if i.startswith('L.') or i in strings.added_keys()}
     for code, lanfile, name in LANGS:
         table = {} if plant == 'no_english' else dict(st['en_lan'])
         if plant != 'no_english':
@@ -448,7 +467,7 @@ def check_marks(st, plant=None):
 
 def check_files(st, plant=None):
     bad = []
-    en_ids = set(st['en_lan']) | set(lang_names())
+    en_ids = set(st['en_lan']) | set(lang_names()) | {i for i in strings.added_keys() if i in st['lan0']}     # keys the game never had stand in lan0
     lit = {i for i in st['lan0'] if i.startswith('L.')}
     for code, lanfile, name in LANGS:
         ids = set(st['langs'][code])
@@ -652,6 +671,56 @@ def check_fresh(out, en_rows, plant=None):
     return bad, rewritten
 
 
+def check_coverage(en, tables, effective, plant=None):
+    """C1 checks actual language records before English fallback, including hashed Lua literals."""
+    allowed = {(code, r['id'], r['en']) for r in lan.read_tsv(data('english_allow.tsv'))
+               for code in r['langs'].split(',')}
+    bad = []
+    for code, _, _ in LANGS:
+        own = tables[code]
+        if plant == 'english_copy' and code == 'vi':
+            own = own.copy()
+            own['FE.briefing'] = en['FE.briefing']
+        missing = []
+        for key, source in en.items():
+            text = own.get(key)
+            english = effective.get(key, source)
+            if text and text not in (source, english):
+                continue
+            if (code, key, english) not in allowed:
+                missing.append(key)
+        if missing:
+            bad.append('C1 %s: %d missing or English texts, e.g. %s' % (code, len(missing), missing[:6]))
+    return bad
+
+
+def check_sources(stage, plants=False):
+    """Check the inputs of the next build without rendering fonts or modifying the stage."""
+    set_extra_rows(stage)
+    ov = os.path.join(stage, 'overlay')
+    en, rows = english(ov)
+    by_id = {r['id']: r for r in rows}
+    bad, rewritten = check_fresh(stage, by_id)
+    tables = {code: texts_of(code, en) for code, _, _ in LANGS}
+    effective = english_table(ov)
+    bad += check_coverage(en, tables, effective)
+    bad += strings.place_problems(en, tables) + strings.composed_problems(ov)
+    if plants:
+        for name in ('english_changed', 'layer20_untranslated', 'english_copy', 'other_place'):
+            errors = (check_coverage(en, tables, effective, name) if name == 'english_copy'
+                      else strings.place_problems(en, tables, name) if name == 'other_place'
+                      else check_fresh(stage, by_id, name)[0])
+            caught = any(error not in bad for error in errors)
+            print('  plant %s: %s' % (name, 'caught' if caught else 'NOT CAUGHT'))
+            if not caught:
+                bad.append(name)
+    for error in bad:
+        print('FAIL', error)
+    if not bad:
+        print('E1 C1 P1 H1 OK: %d keys, %d rewritten, %d languages' % (len(en), len(rewritten), len(tables)))
+    return not bad
+
+
 def run_checks(out, plants=False):
     set_extra_rows(out)
     st = read_stage(out)
@@ -670,6 +739,11 @@ def run_checks(out, plants=False):
     en_rows = {r['id']: r for r in strings.build(st['ov'])}
     ebad, rewritten = check_fresh(out, en_rows)
     bad += ebad
+    source = {i: r['en'] for i, r in en_rows.items()}
+    effective = english_table(st['ov'])
+    bad += check_coverage(source, st['langs'], effective)
+    sources = {code: texts_of(code, source) for code, _, _ in LANGS}         # as translated: st['langs'] has the Thai codes of the atlas
+    bad += strings.place_problems(source, sources) + strings.composed_problems(st['ov'])
     print('checks: %d texts rewritten by other layers (E1)' % len(rewritten))
     for code, ids in missing.items():
         lan.write_tsv(os.path.join(out, 'loc_report', 'missing_%s.tsv' % code), ['id', 'context', 'tier'],
@@ -682,7 +756,7 @@ def run_checks(out, plants=False):
     for b in bad:
         print('FAIL', b)
     if not bad:
-        print('checks OK (G1 W1 F1 R1 T1 V1 E1 L1 S1 X1)')
+        print('checks OK (G1 W1 F1 R1 T1 V1 E1 C1 L1 S1 X1 P1 H1)')
     caught = True
     if plants:
         tests = [('drop_glyph', lambda: check_glyphs(st, 'drop_glyph')), ('cut_glyph', lambda: check_glyphs(st, 'cut_glyph')), ('long_text', lambda: check_widths(st, out, 'long_text')[0]),
@@ -691,6 +765,8 @@ def run_checks(out, plants=False):
                  ('thin_font', lambda: check_style(st, 'thin_font')), ('no_companion', lambda: companion_problems(st['ov'], 'no_companion')),
                  ('no_fallback', lambda: resolve_problems(st['ov'], 'no_fallback')), ('drop_section', lambda: resolve_problems(st['ov'], 'drop_section')),
                  ('main_file_only', lambda: resolve_problems(st['ov'], 'main_file_only')),
+                 ('other_place', lambda: strings.place_problems(source, sources, 'other_place')),
+                 ('english_copy', lambda: check_coverage(source, st['langs'], effective, 'english_copy')),
                  ('english_changed', lambda: check_fresh(out, en_rows, 'english_changed')[0]),
                  ('layer20_untranslated', lambda: check_fresh(out, en_rows, 'layer20_untranslated')[0])] + [
                  (p, (lambda p=p: check_widths(st, out, p)[0])) for p in MENU_PLANTS]
@@ -710,11 +786,14 @@ def main():
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--plant', action='store_true')
     ap.add_argument('--samples', action='store_true')
+    ap.add_argument('--coverage', metavar='STAGE', help='E1 and C1 on source translations for this stage, without rendering')
     ap.add_argument('--companions', metavar='OVERLAY', help='only X1 on this overlay (e.g. the final data), exit 1 when a companion is missing')
     ap.add_argument('--resolve', metavar='OVERLAY', help='only R1 on this overlay (e.g. the final data), exit 1 when a key would show as a key')
     ap.add_argument('--fallback', nargs=2, metavar=('OVERLAY', 'TO'), help='write lockit/bsp_<x>.lan0 (+ .lan0x) of OVERLAY into the overlay TO '
                     '(a fix overlay for data built before R1), then R1 on OVERLAY + TO')
     a = ap.parse_args()
+    if a.coverage:
+        sys.exit(0 if check_sources(a.coverage, a.plant) else 1)
     if a.fallback:
         src, to = a.fallback
         rels = write_fallback(src, to)

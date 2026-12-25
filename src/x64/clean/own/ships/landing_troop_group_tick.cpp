@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: proven
 #include "landing_troop_group_tick_calls.h"
+#include "own/ships/unit_state.h"
 
 namespace ships { float landingFootHeight(void*, float, float, float); }
 
@@ -74,6 +75,8 @@ void placeSoldier(const LandingTroopGroup* self, const Member* member) {
 // 4A2FC0
 void LandingTroopGroup_Tick(LandingTroopGroup* self, float seconds) {
     if (!g_troopsOn) return;
+    // memreview: a script can take the craft away (Kill, DeleteScript) while its soldiers run up the beach; only a wreck or a lost base let go of it here
+    if (self->ship && !::units::alive(self->ship.get())) self->ship.address = 0;
     const bool isInView = exe::Game_IsAabbInView(g_E188A8, self->box);
     exe::LandingTroop_DisembarkSoldiers(self);
     exe::LandingTroop_SpawnMissingMemberEntities(self);

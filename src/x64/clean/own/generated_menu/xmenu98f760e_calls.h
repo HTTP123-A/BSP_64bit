@@ -20,7 +20,7 @@ inline s32 HardwareInfo_Collect(Word self) { return callVia<s32>(k3_00992640, ga
 inline s32 OnlineSignin_BeginUser(Word self, Word a1) { return callVia<s32>(k3_00A3F100, game::exe::fn::other::BSP_OnlineSignin_BeginUser, self, {a1}); }
 inline s32 function_A4C4A0() { return callVia<s32>(k3_00A4C4A0, game::exe::fn::other::fn_A4C4A0, 0); }
 inline s32 MediaList_Destroy_Provisional(Word self) { return callVia<s32>(k3_00A4C510, game::exe::fn::other::BSP_MediaList_Destroy_Provisional, self); }
-inline s32 function_BF5695(Word ebp_) { return callWith<s32>(game::exe::fn::other::fn_BF5695, {{&Cpu::ebp, ebp_}}, {}); }
+inline s32 function_BF5695(Word ebp_) { return callWith<s32>(game::exe::fn::crt::stringTooLong, {{&Cpu::ebp, ebp_}}, {}); }
 inline s32 function_BF5F2E(Word self) { return call<s32>(game::exe::fn::other::fn_BF5F2E, self); }
 inline s32 AllocatorExceptionBase_Cleanup(Word self) { return callVia<s32>(k3_00BF6454, game::exe::fn::other::BSP_AllocatorExceptionBase_Cleanup, self); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }

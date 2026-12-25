@@ -9,7 +9,7 @@ constexpr u32 kImport_InterlockedDecrement = game::exe::var::imports::interlocke
 constexpr u32 kTable_bad_alloc_std = game::exe::var::rdata::rdata_D6923C;   // table of functions
 inline s32& g_CE221C = global<s32>(game::exe::var::imports::interlockedIncrement);
 namespace exe {
-inline s32 function_BF5695(Word ebp_) { return callWith<s32>(game::exe::fn::other::fn_BF5695, {{&Cpu::ebp, ebp_}}, {}); }
+inline s32 function_BF5695(Word ebp_) { return callWith<s32>(game::exe::fn::crt::stringTooLong, {{&Cpu::ebp, ebp_}}, {}); }
 inline s32 exception(Word self, Word a1) { return call<s32>(game::exe::fn::other::exception, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 function_BF672C(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BF672C, game::exe::fn::other::fn_BF672C, 0, {a1, a2, a3, a4}); }

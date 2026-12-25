@@ -9,6 +9,7 @@
 #include "own/ai/driver_state.h"
 #include "own/ships/lever_rates.h"
 #include "ship_navigation.h"
+#include "helm_law.h"
 #include "neighbour.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../shared/geometry.h"
@@ -89,7 +90,11 @@ void drive(Navigation* navigation, float seconds) {
             navigation->blockage = 0.0f;
         }
     }
+    helm::watchBefore(navigation, seconds);                                  // ours [helm]: counts and traces (helm_law.cpp)
     if (navigation->isSteeredByPlayer) return;
+    helm::keepOrder(navigation);                                             // ours [helm] test=turns: the harness's order holds
+    helm::keepWayInTurn(navigation);                                         // ours [helm]: a big turn to a far point is sailed round, not backed and filled
+    helm::keepStation(navigation);                                           // ours [helm]: a follower waits for its place ahead, not astern
 
     ShipBrain* brain = brainOf(navigation);
     auto* ship = static_cast<DrivenShip*>(navigation->ship.get());
@@ -132,12 +137,14 @@ void drive(Navigation* navigation, float seconds) {
     if (gear == 0) {
         steering.throttle = 0.0f;
     } else if (steering.throttleMode != 0) {
-        steering.throttle = allowedThrottle(navigation, error, crowding, std::max(1.0f, navigation->throttleLimit));
+        // ours [helm]: ships of the human side keep their throttle in turns (the rules slow the computer's own ships at large errors)
+        steering.throttle = allowedThrottle(navigation, helm::keepsThrottle(navigation) ? 0.0f : error, crowding, std::max(1.0f, navigation->throttleLimit));
         if (plannedOtherWay) steering.throttle = goesAhead ? std::min(steering.throttle, navigation->throttleLimit) : std::max(steering.throttle, -navigation->throttleLimit);
     }
     chooseThrottle(&navigation->prices, &steering.throttle, -kMostThrottle, kMostThrottle);
     const s32 side = movesAstern ? kSideAstern : movesAhead ? kSideAhead : goesAhead ? kSideAhead : kSideAstern;
-    if (steering.mode != 0) steering.rudder = rudderFor(navigation, error);
+    const float classicRudder = rudderFor(navigation, error);
+    if (steering.mode != 0) steering.rudder = helm::rudder(navigation, error, classicRudder);   // ours [helm]: the side of a large turn
     if (movesAsGeared && meansAsGeared && navigation->unknown33C < 0.0f) steering.rudder = keepWithin(steering.rudder, -navigation->rudderLimit, navigation->rudderLimit);
 
     // the way that this rudder takes is blocked: take the next one
@@ -145,14 +152,15 @@ void drive(Navigation* navigation, float seconds) {
     if (movesAstern) sector = 4 - sector;
     const DriveSectors& ways = sectorsOf(navigation);
     const DriveSector (&sectors)[kRudderSectors] = ways.ways[side];
-    if (sectors[sector].isBlocked || sectors[sector + 1].isBlocked) {
+    const bool sectorBlocked = sectors[sector].isBlocked || sectors[sector + 1].isBlocked;
+    if (sectorBlocked) {
         atLeast(navigation->alertSeconds, kAlertSeconds);
         atLeast(ship->accelerationAssistSeconds, kAssistMost);
         atLeast(ship->turnAssistSeconds, kAssistMost);
         if (sector <= 2 ? !sectors[sector].isBlocked : sectors[sector + 1].isBlocked) ++sector;
         const DriveSector& way = sectors[sector];
         error = angleBetween(way.heading, sectorHeading);
-        steering.rudder = rudderFor(navigation, error);
+        steering.rudder = helm::sectorRudder(navigation, error, rudderFor(navigation, error));   // ours [helm]: the same band as the law
         if (gear == 0) {
             if (!movesAstern && movesAhead) steering.throttle = keepWithin(steering.throttle, -1.0f, 0.0f);
             if (movesAstern && !movesAhead) steering.throttle = keepWithin(steering.throttle, 0.0f, 1.0f);
@@ -224,6 +232,13 @@ void drive(Navigation* navigation, float seconds) {
         }
     }
 
+    // ours [helm]: a follower keeps clear of its own formation
+    helm::keepClear(navigation, steering.rudder, steering.throttle);
+
+    // ours [helm]: land on the arc ahead turns it away and slows it (helm_law.cpp). Whatever moves ahead is looked after, not what means to:
+    // torpedo boats on an attack run have goesAhead 0 from their start on and ran ashore at 20 m/s; a ship without an order still runs on
+    if (gear != kAstern) helm::lookAhead(navigation, steering.rudder, steering.throttle, seconds, allBlocked(ways.ways[kSideAstern]));
+
     // the levers follow
     if (std::fabs(steering.throttle) < kIdleThrottle && std::fabs(speedAhead(ship)) < kIdleSpeed) steering.rudder = 0.0f;
     const float step = seconds * kLeverSpeed;
@@ -232,6 +247,7 @@ void drive(Navigation* navigation, float seconds) {
     // into the newest helm order through the ring's own setters: they look up the newest slot again (a callee above may have moved it)
     call(::game::exe::fn::other::BSP_UnitOrderRing_SetWriteSlotParamB, navigation->ship.get(), {rudderLever});
     call(::game::exe::fn::other::BSP_UnitOrderRing_SetWriteSlotParamA, navigation->ship.get(), {throttleLever});
+    helm::watchAfter(navigation, error, classicRudder, steering.rudder, steering.throttle, rudderLever, throttleLever, sectorBlocked ? sector : -1);
 }
 
 x32::Rep rows[] = {

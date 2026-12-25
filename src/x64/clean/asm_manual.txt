@@ -7,6 +7,8 @@ x32::asm_call_object(ctor, cecx, nbytes, target, tecx);
 x32::asm_call_object(0x9238A0, s, 0x14, 0x4425C0, R);
 @@ e0fb653109 lua_reader_inplace, unit_entity
 x32::asm_call_object(0x9238A0, ent, 0x14, 0x4425C0, reader);
+@@ b8d8a67860 scene_data scd_env call_object
+x32::asm_call_object_behind(ctor, source, bytes, table, first, second, target, tecx);
 @@ fc3722fe59 camera_input ci_env (st0 result stored as float)
 { u32 e_, d_; double s_ = 0; x32::s32 l_; x32::asm_call(t, rcx, rdx, x32::Regs{t}, a, n, st0 ? 2 : 1, e_, d_, s_, l_); argleft_ = l_; r = e_; if (st0) *(float*)out = (float)s_; }
 @@ b8eba9f6e1 camera / particles guns_env (fstp st = 32 or 64 bit by its type)

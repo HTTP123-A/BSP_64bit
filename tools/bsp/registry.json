@@ -25,8 +25,8 @@
   "queue": {"root": "g2d", "path": "tools/win4060/fly_queue.sh", "run": "sh", "help": "queue of flights"},
   "run": {"root": "g2d", "path": "tools/win4060/w4060_run.sh", "run": "sh", "help": "one hidden flight on a machine (W4060_MACHINE)"},
   "sync": {"root": "g2d", "path": "tools/win4060/w4060_sync.sh", "run": "sh", "help": "sync a package to the machine"},
-  "lock": {"root": "g2d", "path": "tools/win4060/win4060_lock.py", "run": "py", "help": "machine lock: acquire / release / status"},
-  "lenovo-lock": {"root": "g2d", "path": "tools/lenovo/lenovo_lock.sh", "run": "sh", "help": "Lenovo (Ubuntu) lock"},
+  "lock": {"root": "kit", "path": "tools/win4060/win4060_lock.py", "run": "py", "help": "machine lock: acquire / release / status"},
+  "lenovo-lock": {"root": "kit", "path": "tools/lenovo/lenovo_lock.sh", "run": "sh", "help": "Lenovo (Ubuntu) lock"},
   "checkpoint": {"root": "g2d", "path": "tools/win4060/flights/CHECKPOINT.sh", "run": "sh", "help": "CHECKPOINT flight"},
   "menu-mouse": {"root": "g2d", "path": "tools/win4060/flights/MENU_MOUSE.sh", "run": "sh", "help": "MENU_MOUSE flight"},
   "siege": {"root": "g2d", "path": "tools/win4060/flights/SIEGE_REL.sh", "run": "sh", "help": "SIEGE_REL flight"},
@@ -98,9 +98,11 @@
   "claude2-queue": {"root": "mod", "path": "agents/claude2/dispatcher.ps1", "run": "ps1", "help": "claude2 dispatcher: keeps N jobs of _queue running"}
  },
  "lock": {
-  "machines": {"root": "g2d", "path": "tools/win4060/machines_status.py", "run": "py", "help": "lock status of every test machine + the rule (STALE = acquire takes it, LONG HOLD = stop that job); reads only"},
-  "w4060": {"root": "g2d", "path": "tools/win4060/win4060_lock.py", "run": "py", "help": "acquire OWNER --wait S | release TOKEN | refresh TOKEN | status  (W4060_MACHINE=win4060|lenovo|lg)"},
-  "lenovo": {"root": "g2d", "path": "tools/lenovo/lenovo_lock.py", "run": "py", "help": "the shared Lenovo lock: acquire / release / refresh / status / waiters"}
+  "machines": {"root": "kit", "path": "tools/win4060/machines_status.py", "run": "py", "help": "lock status of every test machine (the kit, lockfix 24.12): FREE / HELD + lease, progress, game; STUCK / LEASE OVER / HOLDER GONE and what the next acquire does; reads only"},
+  "heavy": {"root": "g2d", "path": "tools/build/heavy_queue.py", "run": "py", "help": "the heavy-build lock: holder (alive?), queue, full builds OUTSIDE the lock; --reap removes dead waiter files"},
+  "w4060": {"root": "kit", "path": "tools/win4060/win4060_lock.py", "run": "py", "help": "acquire OWNER --wait S | release TOKEN | refresh TOKEN | status  (W4060_MACHINE=win4060|lenovo|lg|big; big: no lock file, acquire refuses while the owner plays)"},
+  "lenovo": {"root": "kit", "path": "tools/lenovo/lenovo_lock.py", "run": "py", "help": "the shared Lenovo lock: acquire / release / refresh / status / waiters"},
+  "big-play": {"root": "g2d", "path": "tools/build/bigplay.py", "run": "py", "help": "does the owner play on big's desktop? exit 0 plays / 1 free / 2 unknown (= plays); deploy: guard + watcher to big"}
  },
  "ops": {
   "worktrees": {"root": "g2d", "path": "tools/ops/worktrees.py", "run": "py", "help": "report worktrees + packages that can leave C: and write ONE cleanup script (removes nothing itself)"},

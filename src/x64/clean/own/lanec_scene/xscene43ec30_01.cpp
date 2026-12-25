@@ -100,25 +100,6 @@ void STL_CheckedFloatVector_InsertCount(Object_25* self, u32, s32 arg2, u32 arg3
     self->field_8 = allocate2 + value11 * 4;
 }
 
-// 48D4E0
-Object_7* EnumTable_FindNode(EnumTable* self, String* string, s32* to) {
-    const s32 bucket = exe::EnumTable_Bucket(string);
-    *to = bucket;
-    auto* child_8 = self->items_8[bucket].get();
-    if (child_8) {
-        const s32 length2 = string->length;
-        do {
-            if (child_8->field_0 == length2) {
-                s32 value_4 = child_8->field_4;
-                if (value_4 == 0) value_4 = game::exe::var::data::data_E186ED;
-                if (exe::CString_CompareInsensitive(exe::NativeString_DataOrEmpty(string), value_4) == 0) break;
-            }
-            child_8 = child_8->field_C.get();
-        } while (child_8);
-    }
-    return child_8;
-}
-
 // 54A430
 Object_21* function_54A430(s32* self, s32* to, Object_21* object, u32, u32, u32) {
     for (; self != to; ++self) {
@@ -347,12 +328,6 @@ void Waterdrops_SetCount(Waterdrops* self, s32 n) {
     self->field_190 = n;
 }
 
-// BE9A00
-s32 StructuredNode_ReadU32(StructuredNode* self) {
-    auto* streams = self->streams.get();
-    return exe::StreamReader_ReadDwordSlot34AndDebit(streams->streamReader_8, &streams->field_20);
-}
-
 // ---- functions whose arguments come in registers
 void enter_440D30(Cpu& c) { enterPrivate(c, 2, [&] { return STL_LuaObjectRange_Destroy(incoming<s32>(c.eax), incomingArgument<LuaObject*>(c, 0), incomingArgument<LuaObject*>(c, 1)); }); }
 void enter_A67100(Cpu& c) { enterPrivate(c, 0, [&] { return function_A67100(incoming<s32>(c.esi)); }); }
@@ -365,14 +340,13 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::STL_StringFloatMap_AllocateCopyNode), "lanec_scene", "STL_StringFloatMap_AllocateCopyNode", GAME_STDCALL(STL_StringFloatMap_AllocateCopyNode)},
     {EXE_ROW(fn::other::STL_FloatRange_Fill_00455830), "lanec_scene", "STL_FloatRange_Fill", GAME_CDECL(STL_FloatRange_Fill)},
     {EXE_ROW(fn::scene::STL_CheckedFloatVector_InsertCount), "lanec_scene", "STL_CheckedFloatVector_InsertCount", GAME_MEMBER(STL_CheckedFloatVector_InsertCount)},
-    {EXE_ROW(fn::other::BSP_EnumTable_FindNode), "lanec_scene", "EnumTable_FindNode", GAME_MEMBER(EnumTable_FindNode)},
     {EXE_ROW(fn::menu::fn_54A430), "lanec_scene", "function_54A430", GAME_REGISTERS(function_54A430)},
     {EXE_ROW(fn::menu::fn_54A810), "lanec_scene", "function_54A810", GAME_CDECL(function_54A810)},
     {EXE_ROW(fn::scene::STL_UninitFillN8), "lanec_scene", "STL_UninitFillN8", GAME_REGISTERS(STL_UninitFillN8)},
     {EXE_ROW(fn::scene::PointerArray_EraseValue), "lanec_scene", "PointerArray_EraseValue", GAME_MEMBER(PointerArray_EraseValue)},
     {EXE_ROW(fn::role::toBeShown), "lanec_scene", "STL_UnsignedByteMap_Subscript", GAME_MEMBER(STL_UnsignedByteMap_Subscript)},
     {EXE_ROW(fn::scene::function_923040), "lanec_scene", "function_923040", GAME_STDCALL(function_923040)},
-    {EXE_ROW(fn::other::TRIV_body_00a3e500), "lanec_scene", "TRIV_body", GAME_MEMBER(TRIV_body)},
+    {EXE_ROW(fn::users::kindOf), "lanec_scene", "TRIV_body", GAME_MEMBER(TRIV_body)},
     {s32(game::exe::fn::script::fn_A67100), "lanec_scene", "function_A67100", enter_A67100},
     {EXE_ROW(fn::scene::function_A6A260), "lanec_scene", "function_A6A260", GAME_STDCALL(function_A6A260)},
     {EXE_ROW(fn::other::STL_inst_00a9be00), "lanec_scene", "STL_inst", GAME_MEMBER(STL_inst)},
@@ -381,21 +355,18 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::elements), "lanec_scene", "VertexDeclaration_GetElementCount", GAME_MEMBER(VertexDeclaration_GetElementCount)},
     {EXE_ROW(fn::scene::loadedFind), "lanec_scene", "ResourceNameTree_FindEquivalent", GAME_MEMBER(ResourceNameTree_FindEquivalent)},
     {EXE_ROW(fn::scene::Waterdrops_SetCount), "lanec_scene", "Waterdrops_SetCount", GAME_MEMBER(Waterdrops_SetCount)},
-    {EXE_ROW(fn::scene::fileReadNumber), "lanec_scene", "StructuredNode_ReadU32", GAME_MEMBER(StructuredNode_ReadU32)},
 };
 extern "C" const x32::Fn k3a_00444150 = GAME_MEMBER(STL_StringFloatMap_ConstructNode); extern "C" void k3_00444150(x32::Cpu& c) { k3a_00444150(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B47900 = GAME_MEMBER(VertexDeclaration_GetElementCount); extern "C" void k3_00B47900(x32::Cpu& c) { k3a_00B47900(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0043EC30 = GAME_MEMBER(STL_Vector_Size); extern "C" void k3_0043EC30(x32::Cpu& c) { k3a_0043EC30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0043FE70 = GAME_CDECL(STL_LuaObjectRange_Fill); extern "C" void k3_0043FE70(x32::Cpu& c) { k3a_0043FE70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00455830 = GAME_CDECL(STL_FloatRange_Fill); extern "C" void k3_00455830(x32::Cpu& c) { k3a_00455830(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0048D4E0 = GAME_MEMBER(EnumTable_FindNode); extern "C" void k3_0048D4E0(x32::Cpu& c) { k3a_0048D4E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0054A430 = GAME_REGISTERS(function_54A430); extern "C" void k3_0054A430(x32::Cpu& c) { k3a_0054A430(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0054A810 = GAME_CDECL(function_54A810); extern "C" void k3_0054A810(x32::Cpu& c) { k3a_0054A810(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0077EDF0 = GAME_MEMBER(STL_UnsignedByteMap_Subscript); extern "C" void k3_0077EDF0(x32::Cpu& c) { k3a_0077EDF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A3E500 = GAME_MEMBER(TRIV_body); extern "C" void k3_00A3E500(x32::Cpu& c) { k3a_00A3E500(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A9BE00 = GAME_MEMBER(STL_inst); extern "C" void k3_00A9BE00(x32::Cpu& c) { k3a_00A9BE00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B40C80 = GAME_MEMBER(MaterialPassPairs_Reserve); extern "C" void k3_00B40C80(x32::Cpu& c) { k3a_00B40C80(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00BE9A00 = GAME_MEMBER(StructuredNode_ReadU32); extern "C" void k3_00BE9A00(x32::Cpu& c) { k3a_00BE9A00(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,0 +1,3 @@
+# the game is killed (power cut, task manager, a crash of the desktop): player_fly.sh sends SIGKILL at this mark
+mark ready for SIGKILL
+quit 60

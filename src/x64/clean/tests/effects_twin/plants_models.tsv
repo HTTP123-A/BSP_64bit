@@ -1,0 +1,73 @@
+material: base class table left	own/effects/material_construct.cpp	exe::var::rdata::rdata_D5E520	exe::vtable::EffectsCounted
+material: the effect gets no user	own/effects/material_construct.cpp	    hold(effect);	    
+material: the effect is not marked	own/effects/material_construct.cpp	used->isUsed = 1;	(void)used;
+material: the effect is not looked up again	own/effects/material_construct.cpp	MaterialEffect* used = self->effect.get()	MaterialEffect* used = effect
+material: light before the count of pictures	own/effects/material_construct.cpp	    call(exe::fn::scene::beginLight, self->light);	
+material: 108 is 0	own/effects/material_construct.cpp	self->unknown104 = self->unknown108 = -1;	self->unknown104 = -1; self->unknown108 = 0;
+textures: the script is not asked	own/effects/material_construct.cpp	fromScript.isEmpty() ?	true ?
+textures: a nameless one ends the list	own/effects/material_construct.cpp	        if (!file.isEmpty()) {	        if (file.isEmpty()) break; {
+textures: a nameless one is loaded	own/effects/material_construct.cpp	        if (!file.isEmpty()) {	        {
+textures: the count does not grow	own/effects/material_construct.cpp	        if (!has(i)) count = static_cast<s16>(i + 1);	
+textures: the count is one short	own/effects/material_construct.cpp	static_cast<s16>(i + 1)	static_cast<s16>(i)
+textures: the loader stays a user	own/effects/material_construct.cpp	            letGo(texture);	            
+textures: the old one keeps its user	own/effects/material_construct.cpp	    letGo(before);	    
+textures: the same one is held twice	own/effects/material_construct.cpp	    if (before == with) return;	
+textures: the text of the script leaks	own/effects/material_construct.cpp	        destroy(fromScript);	        
+textures: the wrong block size goes back	own/effects/material_construct.cpp	text.length + 1, true	text.length, true
+textures: loaded at another size	own/effects/material_construct.cpp	{&file, 0}	{&file, 1}
+spray: each step	own/effects/sinking_spray.cpp	% kOneStepIn != 0	% kOneStepIn > 4
+spray: one step in four	own/effects/sinking_spray.cpp	kOneStepIn = 5;	kOneStepIn = 4;
+spray: other random stream	own/effects/sinking_spray.cpp	kSimulationRandom = 1;	kSimulationRandom = 0;
+spray: x and z of the box swapped	own/effects/sinking_spray.cpp	randomBetween(low.x, high.x)	randomBetween(low.z, high.z + 0 * low.x)
+spray: the box upside down	own/effects/sinking_spray.cpp	{&low, &high}	{&high, &low}
+spray: also at the water	own/effects/sinking_spray.cpp	!(kWaterHeight > inWorld.y)	!(kWaterHeight >= inWorld.y)
+spray: also at no place at all	own/effects/sinking_spray.cpp	!(kWaterHeight > inWorld.y)	kWaterHeight <= inWorld.y
+spray: at its depth	own/effects/sinking_spray.cpp	inWorld.x, kWaterHeight, inWorld.z	inWorld.x, inWorld.y, inWorld.z
+spray: the turn of the body backwards	own/effects/sinking_spray.cpp	right.z * p.x + up.z * p.y + ahead.z * p.z	right.z * p.x + up.z * p.y + ahead.x * p.z
+spray: height without the place	own/effects/sinking_spray.cpp	ahead.y * p.z + place.y	ahead.y * p.z
+spray: the kind gets no user	own/effects/sinking_spray.cpp	    hold(kind); 	    
+spray: the answer is not read	own/effects/sinking_spray.cpp	{kind, &at, 0, 0})->get();	{kind, &at, 0, 0}) ? made.get() : nullptr;
+spray: the maker stays a user	own/effects/sinking_spray.cpp	    letGo(made.get());	    
+spray: never given free	own/effects/sinking_spray.cpp	    if (spray) spray->isReleased = 1;	    
+wreck: other order of the sounds	own/effects/sinking_spray.cpp	{kSonarSound, kEngineSound, kBowWaveSound, kPropellerSound}	{kBowWaveSound, kPropellerSound, kEngineSound, kSonarSound}
+wreck: sound parts stay	own/effects/sinking_spray.cpp	if (putOut(unit->sounds[sound])) clear(unit->soundParts[sound]);	putOut(unit->sounds[sound]);
+wreck: sound parts go without their sound	own/effects/sinking_spray.cpp	if (putOut(unit->sounds[sound])) clear(	if (putOut(unit->sounds[sound]) || true) clear(
+wreck: effects do not stop	own/effects/sinking_spray.cpp	    call(exe::fn::pointEffect::stopAllParts, effect);	    
+wreck: effects are not given free	own/effects/sinking_spray.cpp	    effect->isReleased = 1;	    
+wreck: the place keeps its effect	own/effects/sinking_spray.cpp	    setRef<T>(place, nullptr);	    
+wreck: the stern wave stays	own/effects/sinking_spray.cpp	    putOut(unit->sternWave);	    
+wreck: one funnel too few	own/effects/sinking_spray.cpp	smoke + unit->funnelSmokeCount, *place	smoke + (unit->funnelSmokeCount ? unit->funnelSmokeCount - 1 : 0), *place
+wreck: a list that has ended is not reported	own/effects/sinking_spray.cpp	if (!first || i >= size()) complain();	
+wreck: one of the list too few	own/effects/sinking_spray.cpp	i < others.size()	i + 1 < others.size()
+wreck: the bubbles stay	own/effects/sinking_spray.cpp	    for (Ref<PointEffect>& bubbles : unit->sinkingBubbles) putOut(bubbles);	    
+wreck: B44 before the bubbles	own/effects/sinking_spray.cpp	unit->sinkingBubbles) putOut	unit->unknownB44) putOut
+model: matrices of a local one are set, too	own/effects/particle_model_construct.cpp	    if (!self->isLocal) {	    {
+model: the names swapped	own/effects/particle_model_construct.cpp	text::cCustWorldMat, self->lastWorld	text::cCustInvWorldMat, self->lastWorld
+model: the name without its end	own/effects/particle_model_construct.cpp	letters, length + 1}	letters, length}
+model: a name without memory is copied	own/effects/particle_model_construct.cpp	        if (characters) call(exe::fn::other::memcpy	        call(exe::fn::other::memcpy
+model: a name leaks	own/effects/particle_model_construct.cpp	        call(exe::fn::other::BSP_SizedStoragePool_ReturnBlock, pool, {characters, length + 1, true});	
+model: the kind it was given, not its own	own/effects/particle_model_construct.cpp	guestField(self->kind, offsetof(SystemKind, colourBurn))	&kind.colourBurn
+model: material of the own kind	own/effects/particle_model_construct.cpp	makeSprites(self, *kind);	makeSprites(self, *self->kind.get());
+model: soft and lit swapped	own/effects/particle_model_construct.cpp	{kind.lightsPixels, kind.isSoft}	{kind.isSoft, kind.lightsPixels}
+model: shadows swapped	own/effects/particle_model_construct.cpp	render::setTexture(material, 1, shadowOfMap());	render::setTexture(material, 1, shadowOfShips());
+model: section of a strip	own/effects/particle_model_construct.cpp	section->primitive = render::kTriangleList;	section->primitive = render::kTriangleStrip;
+model: the mesh is held for good	own/effects/particle_model_construct.cpp	    dropUser(section);	    
+model: the corners are held for good	own/effects/particle_model_construct.cpp	    dropUser(corners);	    
+model: the renderer is looked up late	own/effects/particle_model_construct.cpp	callVirtual<VertexStream*>(device,	callVirtual<VertexStream*>(renderer(),
+model: corners for longer	own/effects/particle_model_construct.cpp	kForOneFrameFlag = 0x1000;	kForOneFrameFlag = 1;
+model: detail range 0	own/effects/particle_model_construct.cpp	kKeepDetail = -1.0f;	kKeepDetail = 0.0f;
+model: the step is not turned over	own/effects/particle_model_construct.cpp	1.0f / static_cast<float>(self->kind->stepsPerSecond)	static_cast<float>(self->kind->stepsPerSecond)
+model: a layer too few	own/effects/particle_model_construct.cpp	i < self->kind->layerCount	i + 1 < self->kind->layerCount
+model: the layer count is read once	own/effects/particle_model_construct.cpp	for (s32 i = 0; i < self->kind->layerCount; ++i)	for (s32 i = 0, n = self->kind->layerCount; i < n; ++i)
+model: room is not doubled	own/effects/particle_model_construct.cpp	std::max(layers.capacity * 2, 1)	layers.capacity + 1
+model: no emitters by the kind	own/effects/particle_model_construct.cpp	{self, self->kind->mostEmitters}	{self, self->kind->stepsPerSecond}
+model: not counted	own/effects/particle_model_construct.cpp	    ++global<s32>(exe::var::effects::modelCount);	    
+model: the number is rounded	own/effects/particle_model_construct.cpp	randomBetween(0.0f, kMostNumber))	randomBetween(0.0f, kMostNumber) + 0.5f)
+model: 1A8 left	own/effects/particle_model_construct.cpp	&self->unknown1A6[2], 0, 8	&self->unknown1A6[2], 0, 4
+model: 1E8 is 0	own/effects/particle_model_construct.cpp	unknown.unknown1E8 = 1.0f;	unknown.unknown1E8 = 0.0f;
+model: seen by the shadows	own/effects/particle_model_construct.cpp	kViews = 27; 	kViews = 31; 
+model: the nodes below do not hear it	own/effects/particle_model_construct.cpp	child = child->next.get()) call	child = nullptr) call
+material: old pictures left	own/effects/material_construct.cpp	    for (Ref<Texture>& texture : self->textures.items) texture.address = 0;	
+wreck: the old effect is let go, not the present one	own/effects/sinking_spray.cpp	    stop(place.get());	    PointEffect* const old = place.get(); stop(old); setRef(place, old);
+wreck: the list is not checked again	own/effects/sinking_spray.cpp	        clear(others.at(i));	        clear(others.first.get()[i]);
+model: a layer without a place is not counted	own/effects/particle_model_construct.cpp	if (Ref<Layer>* const place = layers.place(layers.count)) setRef(*place, layer);	Ref<Layer>* const place = layers.place(layers.count); if (!place) return; setRef(*place, layer);

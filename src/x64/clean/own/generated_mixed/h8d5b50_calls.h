@@ -23,14 +23,14 @@ inline String& g_108FF24 = global<String>(game::exe::var::data::data_108FF24);
 inline Ref<Object_22>& g_109CF04 = global<Ref<Object_22>>(game::exe::var::application);
 namespace exe {
 inline s32 DownloadManager_Construct(Word self) { return callVia<s32>(k3_009955F0, game::exe::fn::other::BSP_DownloadManager_Construct, self); }
-inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, self); }
+inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::users::hasSelectedUser, self); }
 inline s32 function_A4D46A(Word a1) { return callVia<s32>(k3_00A4D46A, game::exe::fn::menu::revertVideoCall, 0, {a1}); }
 inline s32 GamepadForce_SetEnabled(Word self) { return callVia<s32>(k3_00A94C50, game::exe::fn::input::setPadShaking, self); }
 inline s32 Localization_ReloadTables(Word self, Word ebx_, Word a1) { return callWith<s32>(game::exe::fn::localization::reloadTables, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
 inline s32 Localization_SetLanguage(Word self, Word a1) { return callVia<s32>(k3_00AA09D0, game::exe::fn::other::BSP_Localization_SetLanguage, self, {a1}); }
 inline s32 Localization_RegisterTableName(Word self, Word a1) { return callVia<s32>(k3_00AA0D30, game::exe::fn::localization::registerTableName, self, {a1}); }
 inline s32 GuiManager_RelayoutAllPagesWideScreen(Word self) { return callVia<s32>(k3_00AA4EF0, game::exe::fn::hud::BSP_GuiManager_RelayoutAllPagesWideScreen, self); }
-inline s32 FontRegistry_ReloadPaths(Word self, Word a1, Word a2) { return callVia<s32>(k3_00AC3610, game::exe::fn::hud::BSP_FontRegistry_ReloadPaths, self, {a1, a2}); }
+inline s32 FontRegistry_ReloadPaths(Word self, Word a1, Word a2) { return callVia<s32>(k3_00AC3610, game::exe::fn::fonts::replacePaths, self, {a1, a2}); }
 inline s32 RenderService_SetFilmEffect(Word self, Word a1) { return callVia<s32>(k3_00B0D080, game::exe::fn::render::BSP_RenderService_SetFilmEffect, self, {a1}); }
 inline s32 RenderService_SetMotionBlurAndSamples(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B0D580, game::exe::fn::render::BSP_RenderService_SetMotionBlurAndSamples, self, {a1, a2}); }
 inline s32 RenderResources_ReleaseMembers(Word self) { return callVia<s32>(k3_00B0FC00, game::exe::fn::render::BSP_RenderResources_ReleaseMembers_00b0fc00, self); }

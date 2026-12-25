@@ -1,6 +1,7 @@
 // xscript8a4300e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/ships/role_state.h"   // the unit group of a unit lives in the owner of the role owner layer
+#include "own/script/dead_unit.h"
 #include "xscript8a4300e_calls.h"
 #include "../auto/plain_support.h"
 
@@ -34,9 +35,21 @@ EntityPose* LuaBinding_PilotRetreat(LuaBinding* self) {
     LuaObject& luaObject = luaObject_.part;
     auto* fromLuaTable = exe::ObjectHandle_FromLuaTable(exe::LuaObject_ArgumentAt(&local.field_18, &luaObject, 0));
     auto* destruct = exe::LuaObject_Destruct(&luaObject, fromLuaTable);
+    if (::script::gone(fromLuaTable, "PilotRetreat")) {
+        auto* resultCount = exe::LuaObject_ResultCount(&local.field_18);
+        exe::LuaObject_Destruct(&local.field_18, resultCount);
+        exe::LuaStateOwner_Close(&luaStateOwner);
+        return resultCount;
+    }
     const s32 value_54 = fromLuaTable->field_54;
     if (fromLuaTable->worldValid == 0) exe::EntityPose_RefreshWorld(fromLuaTable, destruct);
     auto* closestBorderZone = exe::World_FindClosestBorderZone(g_E188A8, &fromLuaTable->field_FC, value_54, 0, 0);
+    if (::script::gone(closestBorderZone, "PilotRetreat", "the map has no way out")) {
+        auto* resultCount = exe::LuaObject_ResultCount(&local.field_18);
+        exe::LuaObject_Destruct(&local.field_18, resultCount);
+        exe::LuaStateOwner_Close(&luaStateOwner);
+        return resultCount;
+    }
     at<float>(&string, 8) = closestBorderZone->field_10;
     at<float>(&string, 12) = closestBorderZone->field_18;
     local.field_0 = 0;

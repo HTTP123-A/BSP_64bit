@@ -1,5 +1,5 @@
 // aa_gun.h - what the AA rules (aa_rules.h) need to know of a gun of the game: its band, whether it is a CIWS, how far the camera is.
-// weapon_cpp side (gun_fire.h, gunners.h); the gunnery AI (generated_ai/xmixed864fe0r_01.cpp) and gun_state.cpp reach it through aafire::hooks().
+// weapon_cpp side (gun_fire.h, gunners.h); the gunnery AI (ai/gunnery_step.cpp) and gun_state.cpp reach it through aafire::hooks().
 #pragma once
 #include "aa_ini.h"
 #include "../gun.h"

@@ -1,0 +1,14 @@
+# the way of a real player: "press Enter" waits (state 2) with the profile screen open (xlive_stub.ini mode=alter; kind profile), the profile of the last start chosen in the list
+strict
+state 2 60
+w 12
+mark profile screen: Return on the last one
+key Return
+w 14
+mark title: Return
+key Return
+state 5 60
+w 8
+screen main 1 60
+w 2
+mark main menu

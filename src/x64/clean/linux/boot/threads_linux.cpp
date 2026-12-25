@@ -101,7 +101,7 @@ static u32 host_size(const GThread* t) { return t->size <= 0x410000 ? HS : std::
 static void* run(void* p) {
     auto* s = (Start*)p; HStack* const h = s->h; ThreadObj* const o = s->obj;
     o->tid = GetCurrentThreadId();
-    { std::lock_guard l(g_tm); ++o->refs; g_by_tid[o->tid] = o; }
+    { std::lock_guard l(g_tm); g_by_tid[o->tid] = o; }                    // its reference is taken by CreateThread
     { std::unique_lock l(o->m); o->cv.notify_all(); o->resume.wait(l, [o] { return !o->suspended; }); }   // CREATE_SUSPENDED: until ResumeThread
     const u32 code = (u32)run_low(gp(h->base), h->size, body, p); host_give(h);
     { std::lock_guard l(o->m); o->code = code; }
@@ -120,13 +120,15 @@ IMP(kernel32, CreateThread, 6) {
     HStack* const hs = host_take(host_size(t)); if (!hs) { glog("guest CreateThread: no host stack (from %08X)", m32(c.esp)); unmake(t); set_err(ERROR_NOT_ENOUGH_MEMORY); RET32(0); }
     auto* o = new ThreadObj(); o->suspended = A(4) & 4u;                // CREATE_SUSPENDED
     const u32 handle = kobj::handle_new(o); if (!handle) { kobj::release(o); host_give(hs); unmake(t); set_err(ERROR_NOT_ENOUGH_MEMORY); RET32(0); }
+    ++o->refs;                                                       // the thread's own: the caller may close the handle before the thread runs its first line
+    const u32 stack = t->stack, size_ = t->size;                      // t is the thread's as soon as it runs, a short one ends before the line in the log below
     auto* s = new Start{t, A(2), A(3), hs, o};
     pthread_attr_t at; pthread_attr_init(&at); pthread_attr_setstacksize(&at, 0x800000);   /* 8 MB (reserved, touched as used): glibc puts the static TLS block in this stack and refuses (EINVAL) a stack smaller than it; with the rows the TLS is ~390 KB */ pthread_attr_setdetachstate(&at, PTHREAD_CREATE_DETACHED);
-    { std::unique_lock l(o->m); if (const int e = pthread_create(&o->pt, &at, run, s); e != 0) { glog("guest CreateThread: pthread_create %d", e); l.unlock(); pthread_attr_destroy(&at); delete s; kobj::handle_close(handle); host_give(hs); unmake(t); set_err(ERROR_NOT_ENOUGH_MEMORY); RET32(0); }
+    { std::unique_lock l(o->m); if (const int e = pthread_create(&o->pt, &at, run, s); e != 0) { glog("guest CreateThread: pthread_create %d", e); l.unlock(); pthread_attr_destroy(&at); delete s; kobj::release(o); kobj::handle_close(handle); host_give(hs); unmake(t); set_err(ERROR_NOT_ENOUGH_MEMORY); RET32(0); }
       o->cv.wait(l, [o] { return o->tid != 0; }); }                   // the id is known before CreateThread returns, as on Windows
     pthread_attr_destroy(&at);
     if (A(5)) m32(A(5)) = o->tid;
-    glog("guest CreateThread(%08X, %08X) -> %04X id %u, stack %08X+%X, called from %08X", A(2), A(3), handle, o->tid, t->stack, t->size, m32(c.esp));
+    glog("guest CreateThread(%08X, %08X) -> %04X id %u, stack %08X+%X, called from %08X", A(2), A(3), handle, o->tid, stack, size_, m32(c.esp));
     expect((int64_t)o->tid, A(2), !o->suspended); RET32(handle);
 }
 IMP(kernel32, ExitThread, 1) {

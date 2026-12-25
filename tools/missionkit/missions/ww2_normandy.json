@@ -1,0 +1,1590 @@
+{
+ "format": "missionkit/1",
+ "id": "newmis/ww2_normandy",
+ "title": "FE.mtree_ww2norm_name",
+ "tree_id": "WW2NORM",
+ "date": [1944, 6, 6],
+ "player_party": "Allied",
+ "kind": "defense",
+ "source": {"scn": "universe/scenes/missions/newmis/ww2_normandy.scn", "nav": "universe/scenes/missions/newmis/ww2_normandy.nav", "lua": "scripts/missions/newmis/ww2_normandy.lua"},
+ "map": {"border_x": 56000, "border_y": 46000, "border_full_width": true, "nav_half": 51000, "nav_cells": 1020, "landscapes": [{"name": "usn_14_okinawa/okinawa", "x": -900, "z": -2700, "entity": "Landscape 01"}], "fog_end": 9000},
+ "units": [
+  {"name": "Texas", "side": "Allied", "class": "NewYork", "class_id": 13, "type": "BattleShip", "kind": "DestroyerGen", "cat": "ship", "x": 17235, "z": 13176, "hdg": 128, "hidden": false, "group": "GunLine", "designated": true, "upgradeable": false, "ranges": {"gun": 6510, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 220, "command": "Cruise"},
+  {"name": "Glasgow", "side": "Allied", "class": "PACK3_Fiji", "class_id": 263, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": 18042, "z": 12913, "hdg": 128, "hidden": false, "group": "GunLine", "designated": true, "upgradeable": false, "ranges": {"gun": 7130, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 180, "command": "Cruise"},
+  {"name": "Montcalm", "side": "Allied", "class": "Brooklyn", "class_id": 252, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": 18483, "z": 12502, "hdg": 128, "hidden": false, "group": "GunLine", "designated": true, "upgradeable": false, "ranges": {"gun": 7130, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 180, "command": "Cruise"},
+  {"name": "GeorgesLeygues", "side": "Allied", "class": "Brooklyn", "class_id": 252, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": 18936, "z": 12108, "hdg": 128, "hidden": false, "group": "GunLine", "designated": true, "upgradeable": false, "ranges": {"gun": 7130, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 180, "command": "Cruise"},
+  {"name": "Arkansas", "side": "Allied", "class": "WyomingCR", "class_id": 955, "type": "BattleShip", "kind": "DestroyerGen", "cat": "ship", "x": 19374, "z": 11692, "hdg": 128, "hidden": false, "group": "GunLine", "designated": true, "upgradeable": false, "ranges": {"gun": 6758, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 171, "command": "Cruise"},
+  {"name": "Satterlee", "side": "Allied", "class": "Gleaves", "class_id": 296, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 16979, "z": 13826, "hdg": 217, "hidden": false, "group": "DD_Satterlee", "designated": true, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 110, "command": "Cruise"},
+  {"name": "McCook", "side": "Allied", "class": "Gleaves", "class_id": 296, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 18012, "z": 13530, "hdg": 217, "hidden": false, "group": "DD_McCook", "designated": true, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 110, "command": "Cruise"},
+  {"name": "Carmick", "side": "Allied", "class": "Gleaves", "class_id": 296, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 18640, "z": 13197, "hdg": 217, "hidden": false, "group": "DD_Carmick", "designated": true, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 110, "command": "Cruise"},
+  {"name": "Doyle", "side": "Allied", "class": "Gleaves", "class_id": 296, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 19031, "z": 12722, "hdg": 217, "hidden": false, "group": "DD_Doyle", "designated": true, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 110, "command": "Cruise"},
+  {"name": "Frankford", "side": "Allied", "class": "Gleaves", "class_id": 296, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 19505, "z": 12354, "hdg": 217, "hidden": false, "group": "DD_Frankford", "designated": true, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 110, "command": "Cruise"},
+  {"name": "Talybont", "side": "Allied", "class": "VampireCR", "class_id": 959, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 16595, "z": 14311, "hdg": 217, "hidden": false, "group": "DD_Talybont", "designated": true, "upgradeable": false, "ranges": {"gun": 4253, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 96, "command": "Cruise"},
+  {"name": "Ancon", "side": "Allied", "class": "TroopTransUS_light", "class_id": 234, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 19795, "z": 14205, "hdg": 128, "hidden": false, "group": "Transports", "designated": true, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180, "command": "Cruise"},
+  {"name": "SamuelChase", "side": "Allied", "class": "TroopTransUS_light", "class_id": 234, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 19244, "z": 14145, "hdg": 128, "hidden": false, "group": "Transports", "designated": true, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180, "command": "Cruise"},
+  {"name": "Henrico", "side": "Allied", "class": "TroopTransUS_light", "class_id": 234, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 19778, "z": 13527, "hdg": 128, "hidden": false, "group": "Transports", "designated": true, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180, "command": "Cruise"},
+  {"name": "CharlesCarroll", "side": "Allied", "class": "TroopTransUS_light", "class_id": 234, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 19159, "z": 14690, "hdg": 128, "hidden": false, "group": "Transports", "designated": true, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180, "command": "Cruise"},
+  {"name": "ThomasJefferson", "side": "Allied", "class": "TroopTransUS_light", "class_id": 234, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 20399, "z": 13679, "hdg": 128, "hidden": false, "group": "Transports", "designated": true, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180, "command": "Cruise"},
+  {"name": "Rocket_1", "side": "Allied", "class": "LSM", "class_id": 12, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 16328, "z": 11424, "hdg": 217, "hidden": true, "group": "Rockets", "designated": true, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 65, "command": "Cruise"},
+  {"name": "Rocket_2", "side": "Allied", "class": "LSM", "class_id": 12, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 17776, "z": 10273, "hdg": 217, "hidden": true, "group": "Rockets", "designated": true, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 65, "command": "Cruise"},
+  {"name": "Rocket_3", "side": "Allied", "class": "LSM", "class_id": 12, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 18092, "z": 10029, "hdg": 217, "hidden": true, "group": "Rockets", "designated": true, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 65, "command": "Cruise"},
+  {"name": "LCVP_101", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 15052, "z": 10375, "hdg": 218, "hidden": true, "group": "LCVP1", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_102", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 15165, "z": 10290, "hdg": 218, "hidden": true, "group": "LCVP1", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_103", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 15284, "z": 10216, "hdg": 218, "hidden": true, "group": "LCVP1", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_104", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 15388, "z": 10123, "hdg": 218, "hidden": true, "group": "LCVP1", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_105", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 16582, "z": 9181, "hdg": 218, "hidden": true, "group": "LCVP1", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_106", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 16680, "z": 9104, "hdg": 218, "hidden": true, "group": "LCVP1", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_107", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 16779, "z": 9027, "hdg": 218, "hidden": true, "group": "LCVP1", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_108", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 16878, "z": 8951, "hdg": 218, "hidden": true, "group": "LCVP1", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_109", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 16971, "z": 8866, "hdg": 218, "hidden": true, "group": "LCVP1", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_110", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 17073, "z": 8794, "hdg": 218, "hidden": true, "group": "LCVP1", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_111", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 17183, "z": 8732, "hdg": 218, "hidden": true, "group": "LCVP1", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_112", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 17298, "z": 8677, "hdg": 218, "hidden": true, "group": "LCVP1", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_201", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 15095, "z": 10430, "hdg": 218, "hidden": true, "group": "LCVP2", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_202", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 15208, "z": 10346, "hdg": 218, "hidden": true, "group": "LCVP2", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_203", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 15327, "z": 10272, "hdg": 218, "hidden": true, "group": "LCVP2", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_204", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 15431, "z": 10178, "hdg": 218, "hidden": true, "group": "LCVP2", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_205", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 16625, "z": 9237, "hdg": 218, "hidden": true, "group": "LCVP2", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_206", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 16722, "z": 9159, "hdg": 218, "hidden": true, "group": "LCVP2", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_207", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 16822, "z": 9083, "hdg": 218, "hidden": true, "group": "LCVP2", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_208", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 16921, "z": 9006, "hdg": 218, "hidden": true, "group": "LCVP2", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_209", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 17014, "z": 8922, "hdg": 218, "hidden": true, "group": "LCVP2", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_210", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 17116, "z": 8849, "hdg": 218, "hidden": true, "group": "LCVP2", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_211", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 17226, "z": 8788, "hdg": 218, "hidden": true, "group": "LCVP2", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_212", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 17341, "z": 8732, "hdg": 218, "hidden": true, "group": "LCVP2", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_301", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 15138, "z": 10486, "hdg": 218, "hidden": true, "group": "LCVP3", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_302", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 15250, "z": 10401, "hdg": 218, "hidden": true, "group": "LCVP3", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_303", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 15370, "z": 10327, "hdg": 218, "hidden": true, "group": "LCVP3", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_304", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 15474, "z": 10234, "hdg": 218, "hidden": true, "group": "LCVP3", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_305", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 16668, "z": 9292, "hdg": 218, "hidden": true, "group": "LCVP3", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_306", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 16765, "z": 9214, "hdg": 218, "hidden": true, "group": "LCVP3", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_307", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 16864, "z": 9138, "hdg": 218, "hidden": true, "group": "LCVP3", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_308", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 16964, "z": 9062, "hdg": 218, "hidden": true, "group": "LCVP3", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_309", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 17056, "z": 8977, "hdg": 218, "hidden": true, "group": "LCVP3", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_310", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 17158, "z": 8905, "hdg": 218, "hidden": true, "group": "LCVP3", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_311", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 17268, "z": 8843, "hdg": 218, "hidden": true, "group": "LCVP3", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_312", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 17384, "z": 8788, "hdg": 218, "hidden": true, "group": "LCVP3", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_401", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 15181, "z": 10541, "hdg": 218, "hidden": true, "group": "LCVP4", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_402", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 15293, "z": 10457, "hdg": 218, "hidden": true, "group": "LCVP4", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_403", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 15412, "z": 10383, "hdg": 218, "hidden": true, "group": "LCVP4", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_404", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 15516, "z": 10289, "hdg": 218, "hidden": true, "group": "LCVP4", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_405", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 16710, "z": 9348, "hdg": 218, "hidden": true, "group": "LCVP4", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_406", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 16808, "z": 9270, "hdg": 218, "hidden": true, "group": "LCVP4", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_407", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 16907, "z": 9194, "hdg": 218, "hidden": true, "group": "LCVP4", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_408", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 17006, "z": 9117, "hdg": 218, "hidden": true, "group": "LCVP4", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_409", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 17099, "z": 9032, "hdg": 218, "hidden": true, "group": "LCVP4", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_410", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 17201, "z": 8960, "hdg": 218, "hidden": true, "group": "LCVP4", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_411", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 17311, "z": 8898, "hdg": 218, "hidden": true, "group": "LCVP4", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "LCVP_412", "side": "Allied", "class": "Higgins", "class_id": 40, "type": "LandingShip", "kind": "LandingShipGen", "cat": "ship", "x": 17426, "z": 8843, "hdg": 218, "hidden": true, "group": "LCVP4", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 13, "command": "Cruise"},
+  {"name": "Baker1", "side": "Allied", "class": "FlyingFortress", "class_id": 116, "type": "LevelBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": 17243, "z": 12039, "hdg": 218, "hidden": false, "group": "Bombers", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 20, "y": 900, "wing": 5},
+  {"name": "Baker2", "side": "Allied", "class": "FlyingFortress", "class_id": 116, "type": "LevelBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": 18070, "z": 11639, "hdg": 218, "hidden": false, "group": "Bombers", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 20, "y": 900, "wing": 5},
+  {"name": "Baker3", "side": "Allied", "class": "FlyingFortress", "class_id": 116, "type": "LevelBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": 18927, "z": 11275, "hdg": 218, "hidden": false, "group": "Bombers", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 20, "y": 900, "wing": 5},
+  {"name": "P38_1", "side": "Allied", "class": "Lightning", "class_id": 104, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 17268, "z": 12234, "hdg": 218, "hidden": true, "group": "Lightnings", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 12, "y": 700, "wing": 3},
+  {"name": "P38_2", "side": "Allied", "class": "Lightning", "class_id": 104, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 17972, "z": 11674, "hdg": 218, "hidden": true, "group": "Lightnings", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 12, "y": 700, "wing": 3},
+  {"name": "P38_3", "side": "Allied", "class": "Lightning", "class_id": 104, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 18660, "z": 11091, "hdg": 218, "hidden": true, "group": "Lightnings", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 12, "y": 700, "wing": 3},
+  {"name": "P47_1", "side": "Allied", "class": "N15Thunderbolt", "class_id": 269, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 17203, "z": 12643, "hdg": 218, "hidden": true, "group": "Thunderbolts", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 800, "wing": 3},
+  {"name": "P47_2", "side": "Allied", "class": "N15Thunderbolt", "class_id": 269, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 18540, "z": 11593, "hdg": 218, "hidden": true, "group": "Thunderbolts", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 800, "wing": 3},
+  {"name": "Scout_1", "side": "Allied", "class": "Lightning", "class_id": 104, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 16344, "z": 12674, "hdg": 258, "hidden": true, "group": "Scouts", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 12, "y": 600, "wing": 3},
+  {"name": "Scout_2", "side": "Allied", "class": "Lightning", "class_id": 104, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 16814, "z": 12302, "hdg": 258, "hidden": true, "group": "Scouts", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 12, "y": 600, "wing": 3},
+  {"name": "Strike_1", "side": "Allied", "class": "Lightning", "class_id": 104, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 17341, "z": 12002, "hdg": 218, "hidden": true, "group": "Strike1", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 12, "y": 600, "wing": 3},
+  {"name": "Strike_2", "side": "Allied", "class": "Lightning", "class_id": 104, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 17994, "z": 11375, "hdg": 218, "hidden": true, "group": "Strike2", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 12, "y": 600, "wing": 3},
+  {"name": "Strike_3", "side": "Allied", "class": "Lightning", "class_id": 104, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 18622, "z": 10879, "hdg": 218, "hidden": true, "group": "Strike3", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 12, "y": 600, "wing": 3},
+  {"name": "Raider_1", "side": "Japanese", "class": "Bf109T", "class_id": 876, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 10785, "z": 4964, "hdg": 38, "hidden": true, "group": "Raider1", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 700, "wing": 2},
+  {"name": "Raider_2", "side": "Japanese", "class": "Fw190A5", "class_id": 878, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 13061, "z": 3003, "hdg": 38, "hidden": true, "group": "Raider2", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 600, "wing": 2},
+  {"name": "Raider_3", "side": "Japanese", "class": "Bf109T", "class_id": 876, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 11953, "z": 3531, "hdg": 38, "hidden": true, "group": "Raider3", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 900, "wing": 3},
+  {"name": "Raider_4", "side": "Japanese", "class": "Fw190A5", "class_id": 878, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 10979, "z": 4562, "hdg": 38, "hidden": true, "group": "Raider4", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 500, "wing": 2},
+  {"name": "Raider_5", "side": "Japanese", "class": "Bf109T", "class_id": 876, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 12825, "z": 3352, "hdg": 38, "hidden": true, "group": "Raider5", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 800, "wing": 2},
+  {"name": "Counter_1", "side": "Japanese", "class": "Ju87D5", "class_id": 877, "type": "DiveBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": 11398, "z": 4121, "hdg": 38, "hidden": true, "group": "Counter1", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 1100, "wing": 3},
+  {"name": "Counter_2", "side": "Japanese", "class": "Fw190A5", "class_id": 878, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 12398, "z": 3454, "hdg": 38, "hidden": true, "group": "Counter2", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 700, "wing": 3},
+  {"name": "Counter_3", "side": "Japanese", "class": "Ju87D5", "class_id": 877, "type": "DiveBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": 12848, "z": 2890, "hdg": 38, "hidden": true, "group": "Counter3", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 1100, "wing": 3},
+  {"name": "Counter_4", "side": "Japanese", "class": "Bf109T", "class_id": 876, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 11017, "z": 4775, "hdg": 38, "hidden": true, "group": "Counter4", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 900, "wing": 3},
+  {"name": "Night_1", "side": "Japanese", "class": "Betty", "class_id": 167, "type": "LevelBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": 20056, "z": 21427, "hdg": 180, "hidden": true, "group": "Night1", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 17, "y": 500, "wing": 3},
+  {"name": "Night_2", "side": "Japanese", "class": "Betty", "class_id": 167, "type": "LevelBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": 26020, "z": 16879, "hdg": 252, "hidden": true, "group": "Night2", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 17, "y": 560, "wing": 3},
+  {"name": "Night_3", "side": "Japanese", "class": "Betty", "class_id": 167, "type": "LevelBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": 20531, "z": 21061, "hdg": 178, "hidden": true, "group": "Night3", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 17, "y": 620, "wing": 3},
+  {"name": "Night_4", "side": "Japanese", "class": "Betty", "class_id": 167, "type": "LevelBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": 25623, "z": 17184, "hdg": 248, "hidden": true, "group": "Night4", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 17, "y": 680, "wing": 3},
+  {"name": "SBoot_11", "side": "Japanese", "class": "JapPT", "class_id": 77, "type": "TorpedoBoat", "kind": "TBoatGen", "cat": "ship", "x": 20286, "z": 19104, "hdg": 172, "hidden": true, "group": "Boats1", "designated": false, "upgradeable": false, "ranges": {"gun": 4588, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 38, "command": "Cruise"},
+  {"name": "SBoot_12", "side": "Japanese", "class": "JapPT", "class_id": 77, "type": "TorpedoBoat", "kind": "TBoatGen", "cat": "ship", "x": 20152, "z": 19208, "hdg": 172, "hidden": true, "group": "Boats1", "designated": false, "upgradeable": false, "ranges": {"gun": 4588, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 38, "command": "Cruise"},
+  {"name": "SBoot_13", "side": "Japanese", "class": "JapPT", "class_id": 77, "type": "TorpedoBoat", "kind": "TBoatGen", "cat": "ship", "x": 20017, "z": 19312, "hdg": 172, "hidden": true, "group": "Boats1", "designated": false, "upgradeable": false, "ranges": {"gun": 4588, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 38, "command": "Cruise"},
+  {"name": "SBoot_21", "side": "Japanese", "class": "JapPT", "class_id": 77, "type": "TorpedoBoat", "kind": "TBoatGen", "cat": "ship", "x": 24562, "z": 15478, "hdg": 262, "hidden": true, "group": "Boats2", "designated": false, "upgradeable": false, "ranges": {"gun": 4588, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 38, "command": "Cruise"},
+  {"name": "SBoot_22", "side": "Japanese", "class": "JapPT", "class_id": 77, "type": "TorpedoBoat", "kind": "TBoatGen", "cat": "ship", "x": 24696, "z": 15374, "hdg": 262, "hidden": true, "group": "Boats2", "designated": false, "upgradeable": false, "ranges": {"gun": 4588, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 38, "command": "Cruise"},
+  {"name": "SBoot_23", "side": "Japanese", "class": "JapPT", "class_id": 77, "type": "TorpedoBoat", "kind": "TBoatGen", "cat": "ship", "x": 24831, "z": 15270, "hdg": 262, "hidden": true, "group": "Boats2", "designated": false, "upgradeable": false, "ranges": {"gun": 4588, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 38, "command": "Cruise"},
+  {"name": "UBoot", "side": "Japanese", "class": "GermanType7", "class_id": 193, "type": "Submarine", "kind": "SubmarineGen", "cat": "ship", "x": 21144, "z": 15794, "hdg": 217, "hidden": true, "group": "UBoat", "designated": false, "upgradeable": false, "ranges": {"gun": 4960, "radar": 0, "air": 0, "sight": 4500}, "removed": false, "length": 100, "command": "Cruise"},
+  {"name": "Column_1", "side": "Japanese", "class": "Jap_spgun", "class_id": 476, "type": "LandVehicle", "kind": "LandConvoy", "cat": "ground", "x": 15462, "z": 6367, "hdg": 0, "hidden": true, "group": "Column1", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 6000}, "removed": false, "length": 6, "path": "Road_E3"},
+  {"name": "Column_2", "side": "Japanese", "class": "Jap_spgun", "class_id": 476, "type": "LandVehicle", "kind": "LandConvoy", "cat": "ground", "x": 13604, "z": 7904, "hdg": 0, "hidden": true, "group": "Column2", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 6000}, "removed": false, "length": 6, "path": "Road_D1"},
+  {"name": "Column_3", "side": "Japanese", "class": "Jap_tank", "class_id": 479, "type": "LandVehicle", "kind": "LandConvoy", "cat": "ground", "x": 14623, "z": 7030, "hdg": 0, "hidden": true, "group": "Column3", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 6000}, "removed": false, "length": 6, "path": "Road_E1"}
+ ],
+ "bases": [
+  {"name": "CP_Dog", "side": "Japanese", "type": "CommandBuilding", "x": 13726, "z": 8293, "capturable": true, "class": "CommandStation"},
+  {"name": "CP_Easy", "side": "Japanese", "type": "CommandBuilding", "x": 15432, "z": 6900, "capturable": true, "class": "CommandStation"},
+  {"name": "LaneA_1", "side": "Japanese", "type": "LandFort", "class": "coastal_gun_jap", "class_id": 450, "x": 11489, "z": 11132, "capturable": false, "ranges": {"gun": 5495, "gun_game": 1500}, "hidden": true},
+  {"name": "LaneA_2", "side": "Japanese", "type": "LandFort", "class": "coastal_gun_jap", "class_id": 450, "x": 11499, "z": 11092, "capturable": false, "ranges": {"gun": 5495, "gun_game": 1500}, "hidden": true},
+  {"name": "LaneA_3", "side": "Japanese", "type": "LandFort", "class": "coastal_gun_jap", "class_id": 450, "x": 11529, "z": 11063, "capturable": false, "ranges": {"gun": 5495, "gun_game": 1500}, "hidden": true},
+  {"name": "LaneA_4", "side": "Japanese", "type": "LandFort", "class": "coastal_gun_jap", "class_id": 450, "x": 11539, "z": 11022, "capturable": false, "ranges": {"gun": 5495, "gun_game": 1500}, "hidden": true},
+  {"name": "LaneA_5", "side": "Japanese", "type": "LandFort", "class": "coastal_gun_jap", "class_id": 450, "x": 11569, "z": 10994, "capturable": false, "ranges": {"gun": 5495, "gun_game": 1500}, "hidden": true},
+  {"name": "LaneB_1", "side": "Japanese", "type": "LandFort", "class": "coastal_gun_jap", "class_id": 450, "x": 11625, "z": 10737, "capturable": false, "ranges": {"gun": 5495, "gun_game": 1500}, "hidden": true},
+  {"name": "LaneB_2", "side": "Japanese", "type": "LandFort", "class": "coastal_gun_jap", "class_id": 450, "x": 11635, "z": 10697, "capturable": false, "ranges": {"gun": 5495, "gun_game": 1500}, "hidden": true},
+  {"name": "LaneB_3", "side": "Japanese", "type": "LandFort", "class": "coastal_gun_jap", "class_id": 450, "x": 11665, "z": 10668, "capturable": false, "ranges": {"gun": 5495, "gun_game": 1500}, "hidden": true},
+  {"name": "LaneB_4", "side": "Japanese", "type": "LandFort", "class": "coastal_gun_jap", "class_id": 450, "x": 11675, "z": 10627, "capturable": false, "ranges": {"gun": 5495, "gun_game": 1500}, "hidden": true},
+  {"name": "LaneB_5", "side": "Japanese", "type": "LandFort", "class": "coastal_gun_jap", "class_id": 450, "x": 11705, "z": 10599, "capturable": false, "ranges": {"gun": 5495, "gun_game": 1500}, "hidden": true},
+  {"name": "LaneC_1", "side": "Japanese", "type": "LandFort", "class": "coastal_gun_jap", "class_id": 450, "x": 11883, "z": 10471, "capturable": false, "ranges": {"gun": 5495, "gun_game": 1500}, "hidden": true},
+  {"name": "LaneC_2", "side": "Japanese", "type": "LandFort", "class": "coastal_gun_jap", "class_id": 450, "x": 11893, "z": 10430, "capturable": false, "ranges": {"gun": 5495, "gun_game": 1500}, "hidden": true},
+  {"name": "LaneC_3", "side": "Japanese", "type": "LandFort", "class": "coastal_gun_jap", "class_id": 450, "x": 11923, "z": 10401, "capturable": false, "ranges": {"gun": 5495, "gun_game": 1500}, "hidden": true},
+  {"name": "LaneC_4", "side": "Japanese", "type": "LandFort", "class": "coastal_gun_jap", "class_id": 450, "x": 11933, "z": 10361, "capturable": false, "ranges": {"gun": 5495, "gun_game": 1500}, "hidden": true},
+  {"name": "LaneC_5", "side": "Japanese", "type": "LandFort", "class": "coastal_gun_jap", "class_id": 450, "x": 11963, "z": 10332, "capturable": false, "ranges": {"gun": 5495, "gun_game": 1500}, "hidden": true},
+  {"name": "WN73", "side": "Japanese", "type": "LandFort", "x": 13941.3, "z": 8849.7, "capturable": false, "class": "weakbunker-med1"},
+  {"name": "WN72", "side": "Japanese", "type": "LandFort", "x": 14114.7, "z": 8845.3, "capturable": false, "class": "newbunker-small"},
+  {"name": "WN70", "side": "Japanese", "type": "LandFort", "x": 14324.9, "z": 8528.6, "capturable": false, "class": "weakbunker-med2"},
+  {"name": "WN66", "side": "Japanese", "type": "LandFort", "x": 14864.3, "z": 8261.8, "capturable": false, "class": "weakbunker-med1"},
+  {"name": "WN65", "side": "Japanese", "type": "LandFort", "x": 15187.5, "z": 7961.0, "capturable": false, "class": "weakbunker-med2"},
+  {"name": "WN64", "side": "Japanese", "type": "LandFort", "x": 15279.8, "z": 7702.6, "capturable": false, "class": "weakbunker-med1"},
+  {"name": "WN62a", "side": "Japanese", "type": "LandFort", "x": 15651.5, "z": 7530.7, "capturable": false, "class": "weakbunker-med2"},
+  {"name": "WN62b", "side": "Japanese", "type": "LandFort", "x": 15672.3, "z": 7425.9, "capturable": false, "class": "weakbunker-med1"},
+  {"name": "WN61", "side": "Japanese", "type": "LandFort", "x": 15951.5, "z": 7395.1, "capturable": false, "class": "newbunker-small"},
+  {"name": "WN60", "side": "Japanese", "type": "LandFort", "x": 16196.9, "z": 7107.2, "capturable": false, "class": "weakbunker-med2"},
+  {"name": "MG72", "side": "Japanese", "type": "LandFort", "x": 14186.5, "z": 8775.0, "capturable": false, "class": "bunker-med"},
+  {"name": "MG71", "side": "Japanese", "type": "LandFort", "x": 14244.7, "z": 8670.4, "capturable": false, "class": "bunker-med"},
+  {"name": "MG70", "side": "Japanese", "type": "LandFort", "x": 14434.7, "z": 8572.2, "capturable": false, "class": "bunker-med"},
+  {"name": "MG65", "side": "Japanese", "type": "LandFort", "x": 15447.4, "z": 7756.9, "capturable": false, "class": "bunker-med"},
+  {"name": "MG62a", "side": "Japanese", "type": "LandFort", "x": 15633.8, "z": 7622.1, "capturable": false, "class": "bunker-med"},
+  {"name": "MG62b", "side": "Japanese", "type": "LandFort", "x": 15793.6, "z": 7452.1, "capturable": false, "class": "bunker-med"},
+  {"name": "MG61", "side": "Japanese", "type": "LandFort", "x": 16009.7, "z": 7307.4, "capturable": false, "class": "bunker-med"},
+  {"name": "MG60", "side": "Japanese", "type": "LandFort", "x": 16173.5, "z": 7208.2, "capturable": false, "class": "bunker-med"},
+  {"name": "Hoc_1", "side": "Japanese", "type": "LandFort", "x": 11872.8, "z": 11088.2, "capturable": false, "class": "newbunker-medium"},
+  {"name": "Hoc_2", "side": "Japanese", "type": "LandFort", "x": 11869.5, "z": 10993.9, "capturable": false, "class": "newbunker-medium"},
+  {"name": "Hoc_3", "side": "Japanese", "type": "LandFort", "x": 11944.1, "z": 10944.6, "capturable": false, "class": "newbunker-medium"},
+  {"name": "Hoc_4", "side": "Japanese", "type": "LandFort", "x": 11949.5, "z": 10855.4, "capturable": false, "class": "newbunker-medium"},
+  {"name": "Hoc_5", "side": "Japanese", "type": "LandFort", "x": 12024.1, "z": 10806.1, "capturable": false, "class": "newbunker-medium"},
+  {"name": "Hoc_6", "side": "Japanese", "type": "LandFort", "x": 12020.8, "z": 10711.8, "capturable": false, "class": "newbunker-medium"},
+  {"name": "Flak_1", "side": "Japanese", "type": "LandFort", "x": 13907.7, "z": 8690.5, "capturable": false, "class": "light_aa_jap"},
+  {"name": "Flak_2", "side": "Japanese", "type": "LandFort", "x": 14613.2, "z": 8296.0, "capturable": false, "class": "light_aa_jap"},
+  {"name": "Flak_3", "side": "Japanese", "type": "LandFort", "x": 15409.7, "z": 7528.5, "capturable": false, "class": "light_aa_jap"},
+  {"name": "Flak_4", "side": "Japanese", "type": "LandFort", "x": 15969.7, "z": 7107.5, "capturable": false, "class": "light_aa_jap"},
+  {"name": "Flak_Hoc1", "side": "Japanese", "type": "LandFort", "x": 11815.2, "z": 10927.9, "capturable": false, "class": "light_aa_jap"},
+  {"name": "Flak_Hoc2", "side": "Japanese", "type": "LandFort", "x": 11926.5, "z": 10715.1, "capturable": false, "class": "light_aa_jap"}
+ ],
+ "paths": [
+  {"name": "EntryPath_Airfield_02", "points": [[4063, 3688], [4009, 3762], [3967, 3738]], "parent": "Landscape 01"},
+  {"name": "ExitPath_Airfield_02", "points": [[4075, 3703], [4030, 3767], [4070, 3792]], "parent": "Landscape 01"},
+  {"name": "EntryPath_Airfield_01", "points": [[3850, 3907], [3857, 3865], [3841, 3861]], "parent": "Landscape 01"},
+  {"name": "ExitPath_Airfield_01", "points": [[3878, 3914], [3888, 3871], [3924, 3877]], "parent": "Landscape 01"},
+  {"name": "Path_North_Landing01", "points": [[3099, 4297], [3177, 4270], [3206, 4247], [3224, 4227]], "parent": "Landscape 01"},
+  {"name": "Path_North_Landing02", "points": [[3107, 4222], [3163, 4188], [3201, 4163], [3244, 4148]], "parent": "Landscape 01"},
+  {"name": "Path_North_Landing03", "points": [[3131, 4158], [3255, 4127], [3308, 4118], [3369, 4093]], "parent": "Landscape 01"},
+  {"name": "Path_North_Landing04", "points": [[3156, 4062], [3244, 4021], [3294, 4004], [3381, 4038]], "parent": "Landscape 01"},
+  {"name": "Path_North_Landing05", "points": [[3200, 3983], [3330, 4009], [3346, 3994], [3473, 3971]], "parent": "Landscape 01"},
+  {"name": "Path_North_Landing06", "points": [[3235, 3895], [3372, 3857], [3425, 3856], [3461, 3894], [3539, 3909]], "parent": "Landscape 01"},
+  {"name": "Path_Center_Landing01", "points": [[4942, -2464], [4983, -2447], [5012, -2438], [5045, -2435], [5069, -2438], [5086, -2443], [5107, -2458], [5121, -2474], [5129, -2485], [5135, -2492], [5142, -2498], [5149, -2498], [5156, -2495], [5163, -2492], [5169, -2489], [5174, -2488], [5179, -2488], [5184, -2488]], "parent": "Landscape 01"},
+  {"name": "Path_Center_Landing02", "points": [[4932, -2527], [4984, -2530], [5028, -2534], [5044, -2536], [5057, -2534], [5070, -2528], [5086, -2518], [5100, -2510], [5108, -2505], [5113, -2503], [5119, -2502], [5126, -2504], [5132, -2509], [5137, -2515], [5140, -2520], [5143, -2525], [5146, -2529], [5151, -2533], [5157, -2535]], "parent": "Landscape 01"},
+  {"name": "Path_Center_Landing03", "points": [[4923, -2578], [4953, -2579], [4999, -2581], [5035, -2583], [5069, -2586], [5093, -2587], [5102, -2585], [5112, -2582], [5123, -2577], [5130, -2572], [5136, -2568], [5144, -2565], [5153, -2567]], "parent": "Landscape 01"},
+  {"name": "Path_Center_Landing04", "points": [[4913, -2610], [4955, -2609], [4999, -2611], [5037, -2611], [5048, -2612], [5060, -2616], [5073, -2620], [5089, -2626], [5102, -2631], [5120, -2635], [5136, -2636], [5155, -2636], [5177, -2631], [5186, -2625], [5195, -2621], [5204, -2618], [5214, -2619], [5220, -2620]], "parent": "Landscape 01"},
+  {"name": "Path_Center_Landing05", "points": [[4898, -2680], [4936, -2682], [4956, -2681], [4971, -2678], [4988, -2675], [5001, -2672], [5019, -2670], [5031, -2670], [5044, -2670], [5056, -2673], [5077, -2677], [5092, -2680], [5101, -2683], [5113, -2689], [5127, -2696], [5142, -2702], [5156, -2707], [5169, -2711], [5182, -2713], [5197, -2715], [5205, -2715], [5212, -2713], [5220, -2708], [5226, -2704], [5232, -2699], [5239, -2696], [5249, -2696], [5264, -2700], [5272, -2701], [5286, -2702], [5299, -2702], [5307, -2703]], "parent": "Landscape 01"},
+  {"name": "Path_Center_Landing06", "points": [[4876, -2722], [4924, -2728], [4968, -2732], [5010, -2733], [5020, -2732], [5029, -2729], [5036, -2721], [5044, -2715], [5058, -2714], [5072, -2716], [5097, -2716], [5107, -2714], [5124, -2716], [5145, -2720], [5158, -2724], [5177, -2728]], "parent": "Landscape 01"},
+  {"name": "Path_Center_Landing07", "points": [[4856, -2813], [4892, -2805], [4936, -2801], [4972, -2797]], "parent": "Landscape 01"},
+  {"name": "Path_Center_Landing08", "points": [[4825, -2879], [4867, -2898], [4901, -2911], [4941, -2924], [4965, -2931], [4993, -2932], [5020, -2923], [5047, -2912], [5061, -2907], [5072, -2894], [5078, -2883], [5084, -2877], [5103, -2871], [5121, -2869], [5135, -2869], [5145, -2868], [5153, -2863], [5154, -2856]], "parent": "Landscape 01"},
+  {"name": "Path_South_Landing01", "points": [[77, -5289], [151, -5439], [221, -5563], [284, -5592], [307, -5633]], "parent": "Landscape 01"},
+  {"name": "Path_South_Landing02", "points": [[27, -5301], [43, -5413], [151, -5538], [164, -5576], [209, -5617]], "parent": "Landscape 01"},
+  {"name": "Path_South_Landing03", "points": [[-21, -5326], [0, -5396], [78, -5471], [120, -5553], [155, -5601], [154, -5684]], "parent": "Landscape 01"},
+  {"name": "Path_South_Landing04", "points": [[-52, -5355], [-4, -5433], [18, -5442], [23, -5601], [83, -5652], [93, -5705], [161, -5765], [187, -5793], [232, -5798], [294, -5870], [295, -5896]], "parent": "Landscape 01"},
+  {"name": "Path_South_Landing05", "points": [[-93, -5417], [-50, -5462], [-9, -5503], [5, -5588], [7, -5668], [54, -5680], [85, -5818], [196, -5955]], "parent": "Landscape 01"},
+  {"name": "Path_South_Landing06", "points": [[-107, -5479], [-77, -5527], [-60, -5547], [-49, -5604], [-40, -5645]], "parent": "Landscape 01"},
+  {"name": "Path_South_Landing07", "points": [[-178, -5660], [-120, -5708], [-81, -5741]], "parent": "Landscape 01"},
+  {"name": "Path_South_Landing08", "points": [[-207, -5749], [-162, -5786], [-122, -5796]], "parent": "Landscape 01"},
+  {"name": "Path_North_Landing07", "points": [[3250, 3814], [3328, 3807], [3380, 3848], [3566, 3834], [3640, 3864]], "parent": "Landscape 01"},
+  {"name": "Path_North_Landing08", "points": [[3265, 3730], [3378, 3791], [3541, 3766], [3622, 3785]], "parent": "Landscape 01"},
+  {"name": "Path_North_Landing09", "points": [[3280, 3642], [3403, 3675], [3564, 3759], [3647, 3712]], "parent": "Landscape 01"},
+  {"name": "Path_North_Landing10", "points": [[3273, 3575], [3359, 3570], [3421, 3546], [3443, 3622], [3617, 3604], [3702, 3683]], "parent": "Landscape 01"},
+  {"name": "Path_North_Landing11", "points": [[3266, 3517], [3370, 3563], [3424, 3528], [3445, 3605], [3625, 3565], [3787, 3642]], "parent": "Landscape 01"},
+  {"name": "Path_South_Landing09", "points": [[-259, -5853], [-178, -5912], [-122, -5912]], "parent": "Landscape 01"},
+  {"name": "Path_South_Landing10", "points": [[-291, -5913], [-213, -5965], [-132, -5970], [-52, -6089]], "parent": "Landscape 01"},
+  {"name": "Path_South_Landing11", "points": [[-323, -5981], [-274, -6001], [-201, -6047], [-156, -6070], [-108, -6102], [-80, -6161], [-114, -6195], [-9, -6296], [36, -6309], [127, -6418]], "parent": "Landscape 01"},
+  {"name": "Path_South_Landing12", "points": [[-372, -6016], [-317, -6067], [-249, -6085], [-142, -6137]], "parent": "Landscape 01"},
+  {"name": "Path_South_Landing13", "points": [[-438, -6033], [-349, -6116], [-255, -6137]], "parent": "Landscape 01"},
+  {"name": "Path_South_Landing14", "points": [[-490, -6042], [-438, -6102], [-320, -6161], [-267, -6197], [-233, -6200]], "parent": "Landscape 01"},
+  {"name": "Path_South_Landing15", "points": [[-524, -6095], [-454, -6186], [-421, -6223], [-315, -6248]], "parent": "Landscape 01"},
+  {"name": "Path_South_Landing16", "points": [[-564, -6132], [-475, -6218], [-451, -6267], [-416, -6265]], "parent": "Landscape 01"},
+  {"name": "Path_South_Landing17", "points": [[-609, -6150], [-524, -6233], [-471, -6269], [-460, -6301], [-345, -6312], [-256, -6364], [-208, -6413]], "parent": "Landscape 01"},
+  {"name": "Path_South_Landing18", "points": [[-659, -6173], [-565, -6258], [-515, -6315], [-451, -6337]], "parent": "Landscape 01"},
+  {"name": "Path_South_Landing19", "points": [[-675, -6233], [-597, -6318], [-514, -6351], [-472, -6409], [-356, -6455]], "parent": "Landscape 01"},
+  {"name": "Path_South_Landing20", "points": [[-666, -6308], [-607, -6359], [-550, -6428], [-556, -6517]], "parent": "Landscape 01"},
+  {"name": "Path_South_LandingSquare1", "points": [[292, -5698], [310, -5655], [337, -5655], [356, -5637]], "parent": "Landscape 01"},
+  {"name": "Path_South_LandingSquare2", "points": [[214, -5672], [222, -5636], [242, -5630]], "parent": "Landscape 01"},
+  {"name": "Path_South_LandingSquare3", "points": [[160, -5728], [160, -5715], [180, -5709], [192, -5687]], "parent": "Landscape 01"},
+  {"name": "Path_South_LandingSquare4", "points": [[267, -5922], [293, -5924], [313, -5945]], "parent": "Landscape 01"},
+  {"name": "Path_South_LandingSquare5", "points": [[233, -5946], [227, -5967], [202, -5999]], "parent": "Landscape 01"},
+  {"name": "Path_South_LandingSquare6", "points": [[-32, -5699], [-32, -5682], [-18, -5661], [-9, -5637]], "parent": "Landscape 01"},
+  {"name": "Path_South_LandingSquare7", "points": [[-46, -5746], [-71, -5760], [-93, -5770]], "parent": "Landscape 01"},
+  {"name": "Path_South_LandingSquare8", "points": [[-120, -5838], [-109, -5813], [-86, -5791]], "parent": "Landscape 01"},
+  {"name": "Path_South_LandingSquare9", "points": [[-106, -5939], [-101, -5920], [-111, -5887]], "parent": "Landscape 01"},
+  {"name": "Path_South_LandingSquare10", "points": [[-7, -6090], [-33, -6111], [-72, -6114]], "parent": "Landscape 01"},
+  {"name": "Path_South_LandingSquare11", "points": [[171, -6401], [148, -6451], [108, -6466]], "parent": "Landscape 01"},
+  {"name": "Path_South_LandingSquare12", "points": [[-150, -6168], [-125, -6147], [-123, -6123]], "parent": "Landscape 01"},
+  {"name": "Path_South_LandingSquare13", "points": [[-219, -6120], [-230, -6141], [-265, -6165]], "parent": "Landscape 01"},
+  {"name": "Path_South_LandingSquare14", "points": [[-203, -6177], [-195, -6207], [-229, -6250]], "parent": "Landscape 01"},
+  {"name": "Path_South_LandingSquare15", "points": [[-282, -6220], [-307, -6267], [-334, -6273]], "parent": "Landscape 01"},
+  {"name": "Path_South_LandingSquare16", "points": [[-405, -6243], [-403, -6271], [-409, -6297]], "parent": "Landscape 01"},
+  {"name": "Path_South_LandingSquare17", "points": [[-155, -6434], [-182, -6445], [-217, -6436]], "parent": "Landscape 01"},
+  {"name": "Path_South_LandingSquare18", "points": [[-432, -6312], [-427, -6345], [-449, -6363]], "parent": "Landscape 01"},
+  {"name": "Path_South_LandingSquare19", "points": [[-317, -6436], [-338, -6468], [-341, -6504]], "parent": "Landscape 01"},
+  {"name": "Path_South_LandingSquare20", "points": [[-514, -6504], [-542, -6538], [-585, -6559]], "parent": "Landscape 01"},
+  {"name": "LSQ01", "points": [[5191, -2473], [5191, -2498], [5179, -2499], [5181, -2474], [5190, -2472]], "parent": "Landscape 01"},
+  {"name": "LSQ02", "points": [[5158, -2524], [5156, -2549], [5137, -2548], [5137, -2521], [5157, -2522]], "parent": "Landscape 01"},
+  {"name": "LSQ03", "points": [[5156, -2552], [5157, -2587], [5149, -2588], [5147, -2555], [5154, -2553]], "parent": "Landscape 01"},
+  {"name": "LSQ04", "points": [[5228, -2601], [5223, -2631], [5213, -2629], [5218, -2597], [5228, -2598]], "parent": "Landscape 01"},
+  {"name": "LSQ05", "points": [[5310, -2692], [5307, -2716], [5301, -2715], [5302, -2690], [5308, -2690]], "parent": "Landscape 01"},
+  {"name": "LSQ06", "points": [[5184, -2719], [5177, -2746], [5169, -2743], [5175, -2716], [5183, -2718]], "parent": "Landscape 01"},
+  {"name": "LSQ07", "points": [[4975, -2775], [4979, -2808], [4965, -2808], [4963, -2776], [4973, -2775]], "parent": "Landscape 01"},
+  {"name": "LSQ08", "points": [[5140, -2851], [5165, -2849], [5166, -2862], [5140, -2864], [5139, -2852]], "parent": "Landscape 01"},
+  {"name": "Dpath01", "points": [[5393, -2657], [5384, -2655], [5381, -2649], [5380, -2641], [5381, -2633], [5383, -2619], [5377, -2616]], "parent": "Landscape 01"},
+  {"name": "Dpath02", "points": [[5393, -2658], [5383, -2656], [5377, -2647], [5374, -2640], [5367, -2633], [5358, -2627], [5351, -2621], [5347, -2612], [5346, -2608], [5343, -2603], [5343, -2594], [5343, -2586], [5343, -2578], [5343, -2570], [5340, -2565], [5333, -2560]], "parent": "Landscape 01"},
+  {"name": "Dpath03", "points": [[5393, -2656], [5382, -2652], [5376, -2646], [5367, -2637], [5358, -2630], [5350, -2626], [5341, -2624], [5333, -2627], [5325, -2628]], "parent": "Landscape 01"},
+  {"name": "Dpath04", "points": [[5398, -2658], [5387, -2654], [5376, -2648], [5369, -2636], [5361, -2629], [5345, -2622], [5342, -2617], [5339, -2609], [5337, -2599], [5328, -2592], [5318, -2587], [5312, -2580], [5312, -2572], [5310, -2561], [5307, -2552], [5302, -2538], [5300, -2530], [5299, -2516], [5295, -2511], [5289, -2508]], "parent": "Landscape 01"},
+  {"name": "Dpath05", "points": [[5398, -2658], [5384, -2653], [5377, -2646], [5370, -2636], [5358, -2629], [5348, -2625], [5343, -2618], [5341, -2608], [5337, -2600], [5331, -2598], [5323, -2596], [5307, -2595], [5297, -2596], [5290, -2598], [5281, -2606], [5275, -2616], [5274, -2626], [5270, -2633], [5266, -2632]], "parent": "Landscape 01"},
+  {"name": "Dpath06", "points": [[5402, -2660], [5384, -2654], [5372, -2641], [5360, -2631], [5348, -2623], [5342, -2616], [5339, -2601], [5332, -2596], [5326, -2596], [5319, -2606], [5311, -2624], [5307, -2639]], "parent": "Landscape 01"},
+  {"name": "Dpath07", "points": [[5400, -2658], [5390, -2655], [5380, -2650], [5374, -2641], [5365, -2632], [5354, -2626], [5344, -2619], [5341, -2612], [5339, -2601], [5333, -2598], [5320, -2597], [5310, -2595], [5299, -2593], [5290, -2589], [5283, -2585], [5278, -2584], [5263, -2584]], "parent": "Landscape 01"},
+  {"name": "Dpath08", "points": [[5400, -2657], [5387, -2653], [5376, -2642], [5364, -2631], [5349, -2623], [5344, -2617], [5340, -2604], [5330, -2595], [5314, -2595], [5303, -2593], [5290, -2588], [5281, -2586], [5271, -2581], [5259, -2577], [5253, -2570], [5246, -2559], [5231, -2550]], "parent": "Landscape 01"},
+  {"name": "DLSQ01", "points": [[5380, -2609], [5379, -2621], [5372, -2620], [5371, -2609], [5380, -2608]], "parent": "Landscape 01"},
+  {"name": "DLSQ02", "points": [[5335, -2553], [5333, -2572], [5325, -2570], [5326, -2551], [5333, -2554]], "parent": "Landscape 01"},
+  {"name": "DLSQ04", "points": [[5294, -2499], [5290, -2512], [5282, -2509], [5286, -2496], [5293, -2499]], "parent": "Landscape 01"},
+  {"name": "DLSQ08", "points": [[5236, -2545], [5232, -2570], [5228, -2568], [5231, -2543], [5235, -2543]], "parent": "Landscape 01"},
+  {"name": "DLSQ07", "points": [[5255, -2577], [5272, -2586], [5264, -2590], [5250, -2581], [5253, -2578]], "parent": "Landscape 01"},
+  {"name": "DLSQ05", "points": [[5270, -2628], [5267, -2647], [5262, -2647], [5266, -2627], [5269, -2628]], "parent": "Landscape 01"},
+  {"name": "DLSQ03", "points": [[5334, -2618], [5331, -2637], [5325, -2635], [5329, -2617], [5333, -2617]], "parent": "Landscape 01"},
+  {"name": "DLSQ06", "points": [[5316, -2638], [5303, -2634], [5298, -2646], [5314, -2648], [5314, -2638]], "parent": "Landscape 01"},
+  {"name": "Path_Center_Landing09", "points": [[4816, -2934], [4881, -2962], [4999, -2992], [5118, -2971], [5194, -2922], [5220, -2855]], "parent": "Landscape 01"},
+  {"name": "Path_Center_Landing10", "points": [[4779, -2963], [4814, -2993], [4887, -3040], [4986, -3069], [5063, -3073], [5115, -3034], [5219, -3029], [5232, -2930], [5284, -2868]], "parent": "Landscape 01"},
+  {"name": "Path_Center_Landing11", "points": [[4860, -2780], [4910, -2775], [4985, -2779], [5037, -2808]], "parent": "Landscape 01"},
+  {"name": "Path_Center_Landing12", "points": [[4865, -2747], [4965, -2753], [5073, -2771]], "parent": "Landscape 01"},
+  {"name": "LSQ09", "points": [[5189, -2854], [5241, -2874], [5247, -2840], [5218, -2822], [5193, -2848]], "parent": "Landscape 01"},
+  {"name": "LSQ10", "points": [[5302, -2878], [5265, -2858], [5279, -2834], [5313, -2852], [5302, -2880]], "parent": "Landscape 01"},
+  {"name": "LSQ11", "points": [[5036, -2795], [5020, -2818], [5034, -2849], [5075, -2805], [5039, -2794]], "parent": "Landscape 01"},
+  {"name": "LSQ12", "points": [[5087, -2740], [5068, -2786], [5094, -2797], [5114, -2746], [5091, -2738]], "parent": "Landscape 01"},
+  {"name": "Dpath09", "points": [[5396, -2659], [5370, -2651], [5360, -2661], [5355, -2705]], "parent": "Landscape 01"},
+  {"name": "DLSQ09", "points": [[5350, -2694], [5361, -2696], [5361, -2709], [5345, -2708], [5349, -2694]], "parent": "Landscape 01"},
+  {"name": "Dpath10", "points": [[5399, -2697], [5387, -2691], [5373, -2708], [5383, -2739], [5383, -2791]], "parent": "Landscape 01"},
+  {"name": "Dpath11", "points": [[5410, -2732], [5394, -2719], [5377, -2732], [5370, -2770], [5348, -2799]], "parent": "Landscape 01"},
+  {"name": "Dpath12", "points": [[5327, -2676], [5323, -2690], [5321, -2729], [5330, -2742], [5322, -2750], [5299, -2743]], "parent": "Landscape 01"},
+  {"name": "DLSQ10", "points": [[5397, -2809], [5366, -2796], [5355, -2831], [5378, -2842], [5400, -2813]], "parent": "Landscape 01"},
+  {"name": "DLSQ11", "points": [[5353, -2806], [5335, -2799], [5322, -2813], [5345, -2825], [5353, -2808]], "parent": "Landscape 01"},
+  {"name": "DLSQ12", "points": [[5294, -2739], [5307, -2739], [5307, -2729], [5294, -2729], [5294, -2738]], "parent": "Landscape 01"},
+  {"name": "Path_North_LandingSquare1", "points": [[3209, 4229], [3234, 4246], [3248, 4232], [3221, 4215], [3209, 4229]], "parent": "Landscape 01"},
+  {"name": "Path_North_LandingSquare2", "points": [[3240, 4141], [3246, 4160], [3263, 4156], [3256, 4134], [3241, 4139]], "parent": "Landscape 01"},
+  {"name": "Path_North_LandingSquare3", "points": [[3363, 4077], [3369, 4125], [3416, 4116], [3400, 4064], [3363, 4075]], "parent": "Landscape 01"},
+  {"name": "Path_North_LandingSquare4", "points": [[3401, 4009], [3379, 4050], [3421, 4064], [3438, 4012], [3404, 4008]], "parent": "Landscape 01"},
+  {"name": "Path_North_LandingSquare5", "points": [[3449, 3950], [3472, 4003], [3516, 3995], [3490, 3942], [3450, 3951]], "parent": "Landscape 01"},
+  {"name": "Path_North_LandingSquare6", "points": [[3529, 3877], [3526, 3940], [3571, 3934], [3574, 3876], [3530, 3876]], "parent": "Landscape 01"},
+  {"name": "Path_North_LandingSquare7", "points": [[3640, 3835], [3616, 3879], [3660, 3899], [3685, 3853], [3641, 3834]], "parent": "Landscape 01"},
+  {"name": "Path_North_LandingSquare8", "points": [[3613, 3761], [3603, 3802], [3627, 3807], [3636, 3763], [3614, 3759]], "parent": "Landscape 01"},
+  {"name": "Path_North_LandingSquare9", "points": [[3626, 3705], [3643, 3740], [3670, 3727], [3653, 3689], [3627, 3703]], "parent": "Landscape 01"},
+  {"name": "Path_North_LandingSquare10", "points": [[3708, 3650], [3672, 3678], [3693, 3702], [3732, 3674], [3708, 3649]], "parent": "Landscape 01"},
+  {"name": "Path_North_LandingSquare11", "points": [[3805, 3602], [3773, 3661], [3806, 3678], [3824, 3652], [3807, 3602]], "parent": "Landscape 01"},
+  {"name": "Path_North_Defense1", "points": [[3770, 3910], [3683, 3974], [3621, 3975]], "parent": "Landscape 01"},
+  {"name": "Path_North_Defense2", "points": [[3680, 3788], [3665, 3788], [3655, 3790]], "parent": "Landscape 01"},
+  {"name": "Path_North_Defense3", "points": [[3680, 3784], [3663, 3778], [3663, 3745], [3685, 3731], [3725, 3717]], "parent": "Landscape 01"},
+  {"name": "Path_North_DefenseSquare1", "points": [[3541, 4080], [3648, 3937], [3596, 3938], [3468, 4110], [3541, 4082]], "parent": "Landscape 01"},
+  {"name": "Path_North_DefenseSquare2", "points": [[3659, 3757], [3660, 3821], [3636, 3821], [3639, 3749], [3658, 3750]], "parent": "Landscape 01"},
+  {"name": "Path_North_DefenseSquare3", "points": [[3717, 3727], [3766, 3676], [3752, 3655], [3689, 3710], [3713, 3728]], "parent": "Landscape 01"},
+  {"name": "TrafficPath1", "points": [[4011, 3695], [4005, 3708], [3999, 3705], [3980, 3702], [3971, 3702], [3973, 3692], [3995, 3598], [3995, 3593], [3992, 3586], [3954, 3547], [3946, 3544], [3937, 3533], [3930, 3512], [3935, 3486], [3937, 3457], [3910, 3449], [3891, 3444], [3890, 3419], [3896, 3402], [3919, 3329], [3921, 3314], [3930, 3309], [3974, 3299], [3986, 3298], [4012, 3305], [4027, 3305], [4030, 3294], [4032, 3288], [4036, 3283], [4038, 3286], [4040, 3292], [4040, 3299], [4042, 3308], [4052, 3314], [4091, 3323], [4098, 3326], [4103, 3333], [4101, 3348], [4072, 3473]], "parent": "Landscape 01"},
+  {"name": "TrafficPath2", "points": [[4202, 3576], [4134, 3558], [4121, 3562], [4109, 3582], [4102, 3616], [4109, 3632], [4112, 3651], [4113, 3671], [4107, 3697], [4111, 3718], [4135, 3734], [4159, 3736], [4172, 3698], [4190, 3657], [4222, 3601], [4254, 3605], [4278, 3624], [4285, 3649], [4263, 3706], [4294, 3738], [4338, 3784], [4391, 3789], [4446, 3744], [4469, 3685], [4492, 3653], [4514, 3654], [4527, 3678], [4521, 3733], [4497, 3786], [4471, 3797], [4437, 3769], [4426, 3698], [4419, 3641], [4396, 3621], [4344, 3590], [4311, 3590], [4250, 3584]], "parent": "Landscape 01"},
+  {"name": "TrafficPath3", "points": [[4079, 3301], [4067, 3305], [4063, 3297], [4061, 3289], [4057, 3268], [4054, 3256], [4048, 3238], [4042, 3233], [4035, 3229], [4026, 3228], [3924, 3198], [3659, 2787], [3666, 2789], [3735, 2808], [3740, 2812], [3741, 2817], [3740, 2828], [3740, 2835], [3742, 2844], [3762, 2852], [3776, 2854], [3919, 3196], [3830, 2870], [3838, 2871], [3840, 2864], [3862, 2775], [3888, 2688], [3890, 2681], [3896, 2682], [3910, 2685], [4043, 2719], [4125, 2742], [3916, 3191], [4130, 2745], [4133, 2751], [4131, 2757], [4129, 2764], [4085, 2926], [4083, 2930], [4085, 2936], [4090, 2940], [4102, 2943], [4169, 2959], [3913, 3185], [4186, 2965], [4192, 2980], [4193, 2995], [4182, 3018], [4177, 3032], [4175, 3041], [4153, 3123], [4149, 3128], [4144, 3131], [4137, 3130], [3915, 3177], [4132, 3129], [3978, 3087], [3964, 3083], [3961, 3084], [3959, 3086], [3957, 3091], [3944, 3133], [3932, 3171], [3931, 3182], [3934, 3189], [3931, 3139], [3942, 3194], [3954, 3197], [4054, 3224], [4104, 3238], [4127, 3244], [4129, 3253], [4126, 3268], [4122, 3292], [4116, 3310], [4109, 3314], [3939, 3129], [4100, 3316], [4091, 3314], [4091, 3309], [4091, 3301], [4085, 3298], [4083, 3299], [3944, 3115], [3949, 3095], [3952, 3083], [3955, 3077], [3962, 3076], [3968, 3077], [4129, 3123], [4140, 3126], [4148, 3121], [4152, 3111], [4173, 3026], [4184, 2982], [4183, 2970], [4180, 2966], [4175, 2966], [4096, 2946], [4085, 2944], [4080, 2942], [4077, 2935], [4080, 2926], [4107, 2825], [4127, 2755], [4127, 2751], [4124, 2748], [4119, 2747], [3898, 2688], [3895, 2688], [3892, 2689], [3891, 2693], [3859, 2805], [3843, 2871], [3841, 2874], [3837, 2877], [3829, 2876], [3747, 2853], [3734, 2840], [3737, 2821], [3736, 2813], [3725, 2810], [3687, 2799], [3663, 2795], [3656, 2797], [3653, 2818], [3650, 2823], [3643, 2823], [3605, 2811], [3598, 2808], [3599, 2800], [3627, 2705], [3627, 2698], [3615, 2695], [3608, 2700], [3593, 2750], [3588, 2758], [3577, 2758], [3532, 2744], [3517, 2732], [3387, 2610], [3378, 2601], [3380, 2584], [3413, 2451], [3419, 2441], [3434, 2435], [3613, 2399], [3624, 2399], [3636, 2400], [3666, 2407], [3672, 2414], [3675, 2432], [3639, 2564], [3639, 2576], [3644, 2589], [3656, 2607], [3656, 2615], [3653, 2626], [3633, 2704], [3610, 2795], [3608, 2803], [3615, 2808], [3638, 2814], [3645, 2815], [3648, 2808], [3653, 2789]], "parent": "Landscape 01"},
+  {"name": "TrafficPath4", "points": [[3335, 2643], [3329, 2664], [3324, 2686], [3317, 2706], [3314, 2721], [3328, 2726], [3336, 2729], [3369, 2735], [3375, 2723], [3377, 2708], [3372, 2686], [3351, 2666], [3352, 2630], [3358, 2604], [3364, 2581], [3426, 2353], [3430, 2345], [3435, 2347], [3449, 2351], [3490, 2362], [3516, 2371], [3546, 2379], [3559, 2375], [3563, 2360], [3556, 2347], [3542, 2341], [3457, 2322], [3433, 2320], [3424, 2336], [3411, 2373], [3401, 2409], [3390, 2451], [3360, 2553], [3341, 2632]], "parent": "Landscape 01"},
+  {"name": "TrafficPath5", "points": [[3571, 2751], [3560, 2749], [3541, 2744], [3533, 2734], [3530, 2721], [3540, 2690], [3541, 2676], [3537, 2674], [3530, 2662], [3541, 2616], [3532, 2604], [3526, 2607], [3521, 2613], [3518, 2635], [3511, 2646], [3508, 2635], [3513, 2624], [3517, 2612], [3520, 2597], [3530, 2594], [3541, 2598], [3556, 2602], [3577, 2605], [3596, 2609], [3610, 2617], [3612, 2623], [3605, 2624], [3596, 2620], [3589, 2614], [3572, 2609], [3561, 2615], [3558, 2627], [3557, 2642], [3552, 2669], [3550, 2671], [3554, 2672], [3578, 2679], [3584, 2690], [3588, 2714], [3581, 2745]], "parent": "Landscape 01"},
+  {"name": "TrafficPath6", "points": [[5257, -2197], [5254, -2188], [5242, -2191], [5115, -2228], [5109, -2229], [5100, -2228], [5092, -2227], [5083, -2221], [5051, -2200], [5048, -2199], [5048, -2196], [5050, -2191], [5104, -2108], [5112, -2098], [5119, -2101], [5212, -2162], [5236, -2162], [5228, -2141], [5134, -2077], [5121, -2076], [5114, -2084], [5104, -2098], [5101, -2103], [5033, -2207], [5030, -2214], [5029, -2225], [5032, -2246], [5038, -2248], [5090, -2234], [5095, -2234], [5099, -2238], [5105, -2242], [5144, -2268], [5139, -2274], [5128, -2277], [5102, -2284], [5051, -2299], [5045, -2299], [5043, -2294], [5039, -2281], [5030, -2284], [4982, -2294], [4972, -2289], [4969, -2283], [4967, -2275], [4959, -2242], [4957, -2238], [4949, -2239], [4934, -2245], [4924, -2249], [4903, -2267], [4902, -2290], [4902, -2319], [4909, -2340], [4914, -2359], [4915, -2366], [4921, -2369], [4944, -2358], [4980, -2349], [4985, -2348], [4984, -2342], [4976, -2308], [4975, -2302], [4985, -2300], [5030, -2290], [5036, -2290], [5038, -2297], [5040, -2304], [5050, -2304], [5088, -2293], [5096, -2292], [5102, -2296], [5172, -2346], [5180, -2350], [5189, -2346], [5253, -2318], [5260, -2313], [5266, -2305], [5278, -2284], [5278, -2276], [5278, -2268], [5274, -2258]], "parent": "Landscape 01"},
+  {"name": "TrafficPath7", "points": [[5049, -2329], [5059, -2327], [5088, -2319], [5103, -2322], [5115, -2334], [5110, -2348], [5093, -2358], [5070, -2363], [5055, -2362], [5019, -2375], [5005, -2373], [5000, -2359], [4998, -2342], [5012, -2335], [5037, -2332]], "parent": "Landscape 01"},
+  {"name": "TrafficPath8", "points": [[5013, -2226], [5019, -2235], [5022, -2265], [5027, -2276], [5011, -2282], [4992, -2286], [4986, -2286], [4984, -2280], [4976, -2244], [4973, -2235], [4983, -2233], [5004, -2226]], "parent": "Landscape 01"},
+  {"name": "TrafficPath9", "points": [[3471, 2608], [3472, 2590], [3462, 2582], [3434, 2575], [3402, 2562], [3397, 2557], [3399, 2550], [3411, 2499], [3420, 2473], [3423, 2460], [3429, 2458], [3434, 2458], [3451, 2465], [3469, 2475], [3482, 2485], [3489, 2491], [3552, 2505], [3559, 2502], [3566, 2494], [3577, 2471], [3588, 2442], [3591, 2435], [3597, 2428], [3602, 2430], [3613, 2435], [3652, 2444], [3662, 2447], [3660, 2458], [3648, 2497], [3636, 2545], [3636, 2549], [3629, 2548], [3577, 2539], [3567, 2540], [3557, 2547], [3551, 2563], [3545, 2587], [3543, 2596], [3535, 2594], [3517, 2589], [3508, 2592], [3494, 2598], [3482, 2596], [3476, 2598], [3473, 2609]], "parent": "Landscape 01"},
+  {"name": "TrafficPath10", "points": [[543, -5348], [395, -5387], [388, -5389], [392, -5399], [421, -5513], [422, -5537], [429, -5557], [442, -5560], [459, -5554], [584, -5530], [641, -5533], [653, -5534], [715, -5516], [726, -5513], [722, -5496], [712, -5453], [695, -5367], [685, -5318], [662, -5311], [630, -5310], [589, -5325], [566, -5339]], "parent": "Landscape 01"},
+  {"name": "TrafficPath11", "points": [[589, -5588], [588, -5580], [578, -5581], [462, -5613], [453, -5615], [454, -5624], [457, -5637], [459, -5645], [469, -5642], [587, -5609], [595, -5608], [592, -5599]], "parent": "Landscape 01"},
+  {"name": "TrafficPath12", "points": [[891, -5522], [897, -5522], [901, -5531], [916, -5585], [918, -5597], [908, -5607], [878, -5633], [874, -5645], [877, -5656], [884, -5675], [884, -5685], [877, -5689], [850, -5697], [845, -5697], [838, -5690], [832, -5657], [805, -5560], [804, -5551], [811, -5543], [839, -5535], [846, -5536], [849, -5551], [881, -5678], [885, -5686], [893, -5683], [931, -5675], [938, -5670], [935, -5662], [928, -5633], [919, -5604], [913, -5603], [882, -5632], [875, -5636], [870, -5627], [850, -5549], [846, -5539], [853, -5534], [873, -5528]], "parent": "Landscape 01"},
+  {"name": "TrafficPath13", "points": [[1213, -5869], [1216, -5878], [1205, -5884], [1088, -5915], [1080, -5913], [1079, -5907], [1076, -5897], [1074, -5887], [1058, -5891], [1028, -5897], [1019, -5899], [1015, -5888], [977, -5742], [969, -5730], [954, -5729], [944, -5730], [775, -5776], [763, -5779], [766, -5790], [819, -5987], [819, -5998], [813, -6004], [801, -6008], [796, -6003], [792, -5990], [790, -5979], [770, -5901], [757, -5849], [756, -5844], [762, -5843], [775, -5837], [779, -5825], [773, -5791], [770, -5783], [780, -5781], [988, -5726], [996, -5725], [999, -5714], [1000, -5699], [998, -5688], [976, -5613], [976, -5607], [984, -5603], [1010, -5597], [1016, -5596], [1019, -5605], [1027, -5634], [1039, -5634], [1050, -5631], [1125, -5611], [1132, -5610], [1134, -5620], [1144, -5653], [1146, -5661], [1139, -5664], [1079, -5680], [1071, -5685], [1067, -5696], [1065, -5728], [1082, -5789], [1097, -5860], [1103, -5876], [1110, -5876], [1135, -5875], [1166, -5866], [1196, -5858]], "parent": "Landscape 01"},
+  {"name": "Path_South_Defense11", "points": [[153, -6554], [154, -6499]], "parent": "Landscape 01"},
+  {"name": "Path_South_DefenseSquare11", "points": [[199, -6475], [155, -6475], [115, -6488]], "parent": "Landscape 01"},
+  {"name": "AvoidZoneG all 0 #001", "points": [[9010, -9154], [8878, 12862], [8812, 12853], [8747, 12872], [506, 13406], [375, 13397], [300, 13341], [300, 13238], [431, 13106], [497, 13069], [562, 12994], [3038, 2325], [3159, 2344], [3234, 2372], [3309, 2297], [3338, 2269], [3347, 2194], [3384, 2175], [3366, 2100], [3319, 2034], [3319, 1669], [638, 12797], [3347, 1584], [3366, 1388], [3394, 1284], [3403, 1003], [3506, 862], [3562, 759], [3581, 666], [3628, 572], [3647, 459], [3656, 244], [722, 12703], [3741, 141], [3881, 84], [3928, 28], [3984, -103], [4078, -122], [4144, -75], [4172, -19], [4228, 28], [4284, 56], [4341, 56], [788, 12656], [4388, 0], [4425, -84], [4416, -197], [4359, -262], [4359, -384], [4416, -469], [4434, -525], [4425, -591], [4425, -759], [4491, -825], [834, 12581], [4584, -834], [4622, -872], [4612, -938], [4612, -1059], [4631, -1097], [4631, -1144], [4706, -1200], [4819, -1238], [4903, -1238], [5025, -1266], [844, 12375], [5072, -1322], [5072, -1453], [4978, -1622], [4922, -1791], [4856, -1931], [4838, -2025], [4847, -2288], [4875, -2353], [4884, -2438], [4838, -2672], [816, 12328], [4791, -2747], [4781, -2822], [4762, -2878], [4641, -2972], [4434, -3019], [4350, -3084], [4125, -3122], [4059, -3150], [3853, -3356], [3778, -3459], [741, 12262], [3666, -3516], [3516, -3572], [3412, -3628], [3347, -3712], [3347, -3778], [3328, -3825], [3244, -3919], [3216, -4003], [3216, -4172], [3169, -4303], [703, 12253], [3122, -4350], [3075, -4341], [2962, -4181], [2822, -4191], [2719, -4238], [2588, -4275], [2522, -4275], [2447, -4238], [2306, -4247], [2259, -4284], [675, 12225], [2250, -4406], [2231, -4444], [2025, -4631], [1875, -4744], [1838, -4819], [1753, -4931], [1753, -5156], [1734, -5222], [1734, -5381], [1678, -5438], [666, 12019], [1631, -5438], [1528, -5334], [1303, -5194], [1228, -5175], [1125, -5175], [1078, -5156], [938, -5175], [909, -5119], [872, -4950], [797, -4959], [628, 11897], [759, -4941], [694, -4950], [703, -5044], [731, -5119], [750, -5231], [562, -5288], [384, -5297], [375, -5316], [319, -5325], [319, -5353], [619, 11803], [262, -5400], [225, -5391], [169, -5325], [112, -5222], [-9, -5222], [-131, -5325], [-197, -5531], [-216, -5662], [-394, -5934], [-450, -5962], [581, 11700], [-534, -5981], [-628, -6075], [-684, -6084], [-741, -6141], [-741, -6309], [-825, -6431], [-844, -6478], [-862, -6488], [-862, -6525], [-1088, -6675], [572, 11250], [-1144, -6703], [-1256, -6834], [-1388, -6928], [-1434, -6947], [-1594, -6975], [-1903, -7003], [-2184, -7050], [-2475, -7069], [-2672, -7125], [-2850, -7228], [553, 11147], [-3272, -7547], [-3638, -7734], [-3909, -7941], [-4078, -8034], [-4181, -8128], [-4247, -8194], [-4266, -8269], [-4256, -8391], [-4172, -8550], [-3966, -8775], [525, 11081], [-3694, -9009], [-3412, -9178], [-3309, -9253], [-3159, -9412], [-3047, -9591], [-2981, -9769], [-2981, -9853], [-3047, -10181], [-3103, -10312], [-3206, -10434], [516, 10866], [478, 10762], [488, 10650], [525, 10566], [534, 10425], [609, 10341], [619, 10209], [600, 10162], [525, 10069], [534, 9938], [628, 9825], [694, 9684], [703, 9591], [759, 9488], [769, 9403], [741, 9338], [703, 9291], [703, 9188], [825, 9028], [984, 8709], [1022, 8606], [1162, 8400], [1331, 8044], [1397, 7819], [1528, 7528], [1594, 7416], [1622, 7341], [1669, 7284], [1697, 7219], [1716, 7088], [1781, 7050], [1856, 6966], [1875, 6872], [1950, 6816], [2053, 6712], [2081, 6591], [2119, 6516], [2138, 6309], [2156, 6281], [2166, 6084], [2203, 5962], [2325, 5803], [2400, 5691], [2438, 5588], [2456, 5569], [2484, 5494], [2503, 5381], [2559, 5259], [2616, 5194], [2634, 5138], [2634, 5091], [2681, 5044], [2747, 4997], [2775, 4922], [2794, 4817], [2799, 4650], [2882, 4393], [2991, 4153], [3038, 4088], [3141, 3909], [3169, 3806], [3178, 3684], [3197, 3628], [3217, 3412], [3208, 3103], [3217, 2795], [3192, 2755], [3141, 2747], [3094, 2738], [3112, 2634], [3030, 2495], [3038, 2438], [3028, 2391]], "parent": "Landscape 01"},
+  {"name": "AvoidZoneG all 5 #001", "points": [[10147, -10092], [12656, 18262], [741, 13575], [234, 13575], [225, 13528], [141, 13528], [131, 13481], [94, 13481], [94, 13209], [141, 13200], [141, 13162], [1406, 7444], [1453, 7434], [1453, 7350], [1500, 7341], [1500, 7256], [1547, 7247], [1547, 7162], [1594, 7153], [1594, 7069], [1641, 7059], [188, 13153], [1641, 6975], [1688, 6966], [1688, 6928], [1734, 6919], [1734, 6788], [1781, 6778], [1781, 6741], [1828, 6731], [1828, 6647], [1875, 6638], [188, 13116], [1875, 6506], [1922, 6497], [1922, 6459], [1969, 6450], [1969, 6319], [2016, 6309], [2016, 6272], [2062, 6262], [2062, 6131], [2109, 6122], [234, 13106], [2109, 5991], [2156, 5981], [2156, 5897], [2203, 5888], [2203, 5803], [2250, 5794], [2250, 5756], [2297, 5747], [2297, 5662], [2344, 5653], [234, 13069], [2344, 5569], [2391, 5559], [2391, 5475], [2438, 5466], [2438, 5334], [2484, 5325], [2484, 5241], [2531, 5231], [2531, 5147], [2578, 5138], [281, 13059], [2578, 5006], [2662, 5006], [2672, 4959], [2719, 4950], [2719, 4772], [2736, 4544], [2917, 4124], [2957, 4108], [2964, 4074], [3013, 4066], [281, 13022], [3023, 3981], [3055, 3965], [3047, 3881], [3094, 3872], [3141, 3684], [3141, 2803], [3131, 2794], [3047, 2794], [3047, 2616], [3000, 2559], [328, 13012], [3000, 2288], [3166, 2305], [3235, 2324], [3300, 2262], [3234, 2138], [3234, 2053], [3188, 2044], [3188, 1678], [3240, 1676], [3234, 1350], [328, 12975], [3281, 1341], [3281, 928], [3328, 919], [3328, 881], [3375, 872], [3422, 778], [3422, 694], [3469, 553], [3516, 544], [3516, 225], [375, 12966], [3562, 216], [3562, 131], [3609, 122], [3609, 84], [3656, 75], [3656, 38], [3703, 28], [3703, -9], [3750, -19], [3750, -56], [375, 12928], [3797, -66], [3797, -103], [3844, -112], [3844, -150], [3891, -159], [3891, -197], [3938, -206], [3938, -244], [4162, -244], [4204, -295], [422, 12919], [4219, -347], [4219, -572], [4266, -581], [4266, -712], [4312, -722], [4312, -853], [4359, -862], [4359, -900], [4406, -909], [4406, -947], [422, 12881], [4453, -956], [4453, -1088], [4500, -1097], [4500, -1228], [4547, -1238], [4547, -1275], [4594, -1284], [4594, -1322], [4725, -1322], [4734, -1369], [469, 12872], [4866, -1369], [4875, -1416], [4922, -1425], [4912, -1472], [4875, -1472], [4866, -1519], [4828, -1519], [4819, -1566], [4781, -1566], [4781, -1650], [469, 12741], [4734, -1659], [4734, -1791], [4688, -1800], [4688, -1978], [4734, -1988], [4734, -2494], [4688, -2503], [4688, -2681], [4641, -2691], [4641, -2822], [516, 12731], [4631, -2831], [4406, -2831], [4397, -2878], [4359, -2878], [4350, -2925], [4266, -2925], [4256, -2972], [3984, -2972], [3975, -3019], [3938, -3019], [516, 12647], [3928, -3066], [3891, -3066], [3881, -3112], [3844, -3112], [3834, -3159], [3797, -3159], [3788, -3206], [3750, -3206], [3750, -3291], [3741, -3300], [562, 12638], [3656, -3300], [3647, -3347], [3562, -3347], [3553, -3394], [3469, -3394], [3459, -3441], [3422, -3441], [3412, -3488], [3328, -3488], [3319, -3534], [562, 12600], [3281, -3534], [3272, -3581], [3234, -3581], [3234, -3666], [3188, -3675], [3188, -3806], [3141, -3816], [3131, -3862], [3094, -3862], [3084, -3909], [609, 12591], [3047, -3909], [3047, -3994], [3000, -4003], [2991, -4050], [2766, -4050], [2756, -4097], [2625, -4097], [2616, -4144], [2484, -4144], [2475, -4097], [609, 12553], [2297, -4097], [2288, -4144], [2203, -4144], [2194, -4191], [2156, -4191], [2156, -4275], [2109, -4284], [2109, -4369], [2062, -4378], [2053, -4425], [656, 12544], [2016, -4425], [2006, -4472], [1969, -4472], [1959, -4519], [1922, -4519], [1912, -4566], [1875, -4566], [1866, -4612], [1781, -4612], [1781, -4697], [656, 12412], [1734, -4706], [1725, -4753], [1688, -4753], [1678, -4800], [1641, -4800], [1641, -4884], [1594, -4894], [1594, -5119], [1584, -5128], [1406, -5128], [609, 12403], [1397, -5081], [1031, -5081], [1022, -5128], [975, -5119], [975, -5081], [928, -5072], [928, -4894], [656, -4894], [656, -5119], [703, -5128], [600, 12356], [703, -5212], [694, -5222], [516, -5222], [506, -5269], [281, -5269], [272, -5316], [225, -5306], [225, -5222], [178, -5212], [178, -5175], [562, 12356], [-94, -5175], [-103, -5222], [-141, -5222], [-150, -5269], [-188, -5269], [-188, -5353], [-234, -5362], [-234, -5541], [-281, -5550], [-281, -5681], [562, 12272], [-328, -5691], [-338, -5738], [-375, -5738], [-384, -5784], [-422, -5784], [-422, -5869], [-431, -5878], [-516, -5878], [-525, -5925], [-609, -5925], [516, 12262], [-619, -5972], [-656, -5972], [-666, -6019], [-750, -6019], [-759, -6066], [-797, -6066], [-797, -6244], [-844, -6253], [-853, -6300], [-891, -6300], [516, 12038], [-900, -6347], [-938, -6347], [-947, -6394], [-984, -6394], [-984, -6478], [-994, -6488], [-1078, -6488], [-1088, -6534], [-1125, -6534], [-1134, -6581], [469, 12028], [-1219, -6581], [-1228, -6628], [-1312, -6628], [-1312, -6712], [-1359, -6722], [-1369, -6769], [-1453, -6769], [-1462, -6816], [-1547, -6816], [-1556, -6862], [469, 11803], [-1969, -6862], [-1978, -6909], [-2250, -6909], [-2259, -6956], [-2625, -6956], [-2634, -7003], [-2766, -7003], [-2775, -7050], [-2859, -7050], [-2869, -7097], [422, 11794], [-2906, -7097], [-2916, -7144], [-3000, -7144], [-3009, -7191], [-3047, -7191], [-3056, -7238], [-3141, -7238], [-3150, -7284], [-3188, -7284], [-3197, -7331], [422, 11428], [-3234, -7331], [-3244, -7378], [-3328, -7378], [-3338, -7425], [-3375, -7425], [-3384, -7472], [-3469, -7472], [-3478, -7519], [-3562, -7519], [-3572, -7566], [469, 11419], [-3656, -7566], [-3666, -7612], [-3750, -7612], [-3759, -7659], [-3797, -7659], [-3806, -7706], [-3891, -7706], [-3900, -7753], [-3938, -7753], [-3947, -7800], [459, 11372], [-3984, -7800], [-3994, -7847], [-4078, -7847], [-4088, -7894], [-4172, -7894], [-4181, -7941], [-4219, -7941], [-4228, -7988], [-4266, -7988], [-4275, -8034], [422, 11372], [-4312, -8034], [-4322, -8081], [-4359, -8081], [-4359, -8212], [-4406, -8222], [-4406, -8447], [-4359, -8456], [-4359, -8541], [-4312, -8550], [-4312, -8634], [422, 11100], [-4266, -8644], [-4266, -8681], [-4219, -8691], [-4219, -8728], [-4172, -8738], [-4172, -8775], [-4125, -8784], [-4125, -8822], [-4078, -8831], [-4078, -8869], [375, 11091], [-4031, -8878], [-4031, -8916], [-3984, -8925], [-3984, -8962], [-3938, -8972], [-3938, -9009], [-3891, -9019], [-3891, -9056], [-3844, -9066], [-3844, -9103], [375, 10819], [-3759, -9103], [-3750, -9150], [-3703, -9159], [-3703, -9197], [-3656, -9206], [-3656, -9244], [-3609, -9253], [-3609, -9291], [-3525, -9291], [-3516, -9338], [328, 10809], [-3469, -9347], [-3469, -9384], [-3422, -9394], [-3422, -9431], [-3375, -9441], [-3375, -9478], [-3328, -9488], [-3328, -9525], [-3281, -9534], [-3281, -9619], [328, 10631], [-3234, -9628], [375, 10622], [375, 10491], [422, 10481], [422, 10303], [469, 10294], [469, 10209], [422, 10200], [422, 9834], [469, 9825], [469, 9741], [516, 9731], [516, 9694], [562, 9684], [562, 9553], [609, 9544], [609, 9084], [656, 9075], [656, 8991], [703, 8981], [703, 8944], [750, 8934], [750, 8803], [797, 8794], [797, 8756], [844, 8747], [844, 8662], [891, 8653], [891, 8569], [938, 8559], [938, 8475], [984, 8466], [984, 8381], [1031, 8372], [1031, 8288], [1078, 8278], [1078, 8194], [1125, 8184], [1125, 8100], [1172, 8091], [1172, 8006], [1219, 7997], [1219, 7866], [1266, 7856], [1266, 7725], [1312, 7716], [1312, 7631], [1359, 7622], [1359, 7538], [1406, 7528]], "parent": "Landscape 01"},
+  {"name": "AvoidZoneG all 10 #001", "points": [[11296, -11944], [13547, 18262], [13538, 18216], [844, 13669], [834, 13716], [656, 13716], [647, 13762], [516, 13762], [506, 13716], [141, 13716], [131, 13762], [1125, 7959], [1172, 7950], [1172, 7866], [1219, 7856], [1219, 7772], [1266, 7762], [1266, 7678], [1312, 7669], [1312, 7584], [1359, 7575], [47, 13762], [1359, 7491], [1406, 7481], [1406, 7397], [1453, 7388], [1453, 7256], [1500, 7247], [1500, 7209], [1547, 7200], [1547, 7069], [1594, 7059], [47, 13678], [1594, 7022], [1641, 7012], [1641, 6975], [1688, 6966], [1688, 6881], [1734, 6872], [1734, 6741], [1781, 6731], [1781, 6647], [1828, 6638], [0, 13669], [1828, 6506], [1875, 6497], [1875, 6459], [1922, 6450], [1922, 6319], [1969, 6309], [1969, 6225], [2016, 6216], [2016, 6178], [2062, 6169], [0, 13584], [2062, 6131], [2109, 6122], [2109, 5991], [2156, 5981], [2156, 5897], [2203, 5888], [2203, 5803], [2250, 5794], [2250, 5756], [2297, 5747], [-9, 13575], [2297, 5662], [2344, 5653], [2344, 5569], [2391, 5559], [2391, 5475], [2438, 5466], [2438, 5334], [2484, 5325], [2484, 5241], [2531, 5231], [-94, 13575], [2531, 5194], [2578, 5184], [2578, 5053], [2550, 4945], [2561, 4774], [2603, 4387], [2623, 3812], [2533, 3622], [2537, 3352], [2579, 2975], [-94, 13444], [2655, 2209], [2933, 1602], [3108, 1536], [3234, 1303], [3281, 1294], [3281, 975], [3328, 881], [3375, 872], [3422, 778], [3469, 638], [-141, 13434], [3469, 412], [3516, 403], [3516, 225], [3562, 216], [3562, 131], [3609, 122], [3609, 38], [3656, 28], [3771, -234], [3905, -2057], [-141, 13209], [3844, -2831], [3844, -2962], [3797, -2972], [3797, -3056], [3750, -3066], [3741, -3112], [3703, -3112], [3694, -3159], [3656, -3159], [3647, -3206], [-56, 13209], [3609, -3206], [3600, -3253], [3516, -3253], [3506, -3300], [3469, -3300], [3459, -3347], [3375, -3347], [3366, -3394], [3328, -3394], [3319, -3441], [-47, 13162], [3281, -3441], [3272, -3488], [3234, -3488], [3225, -3534], [3188, -3534], [3178, -3581], [3141, -3581], [3141, -3666], [3094, -3675], [3084, -3722], [84, 13162], [3047, -3722], [3038, -3769], [3000, -3769], [2991, -3816], [2953, -3816], [2944, -3862], [2906, -3862], [2897, -3909], [2859, -3909], [2859, -3994], [94, 13116], [2850, -4003], [2766, -4003], [2756, -4050], [2625, -4050], [2616, -4097], [2391, -4097], [2381, -4050], [2250, -4050], [2241, -4097], [2203, -4097], [178, 13116], [2194, -4144], [2156, -4144], [2147, -4191], [2109, -4191], [2109, -4322], [2062, -4331], [2062, -4416], [2016, -4425], [2006, -4472], [1922, -4472], [188, 13069], [1912, -4519], [1482, -4524], [931, -4497], [382, -4619], [-285, -5107], [-348, -5377], [-996, -6190], [-1172, -6534], [-1181, -6581], [-1266, -6581], [234, 13059], [-1275, -6628], [-1312, -6628], [-1322, -6675], [-1359, -6675], [-1369, -6722], [-1406, -6722], [-1416, -6769], [-1500, -6769], [-1509, -6816], [-1688, -6816], [234, 13022], [-1697, -6862], [-2156, -6862], [-2166, -6909], [-2484, -6909], [-2494, -6956], [-2672, -6956], [-2681, -7003], [-2766, -7003], [-2775, -7050], [-2859, -7050], [281, 13012], [-2869, -7097], [-2953, -7097], [-2962, -7144], [-3047, -7144], [-3056, -7191], [-3094, -7191], [-3103, -7238], [-3188, -7238], [-3197, -7284], [-3234, -7284], [281, 12881], [-3244, -7331], [-3328, -7331], [-3338, -7378], [-3422, -7378], [-3431, -7425], [-3469, -7425], [-3478, -7472], [-3562, -7472], [-3572, -7519], [-3656, -7519], [328, 12872], [-3666, -7566], [-3750, -7566], [-3759, -7612], [-3797, -7612], [-3806, -7659], [-3891, -7659], [-3900, -7706], [-3938, -7706], [-3947, -7753], [-4031, -7753], [328, 12834], [-4041, -7800], [-4078, -7800], [-4088, -7847], [-4125, -7847], [-4134, -7894], [-4219, -7894], [-4228, -7941], [-4266, -7941], [-4266, -8025], [-4312, -8034], [375, 12825], [-4322, -8081], [-4359, -8081], [-4369, -8128], [-4406, -8128], [-4406, -8494], [-4359, -8503], [-4312, -8597], [-4312, -8634], [-4266, -8644], [-4266, -8728], [375, 12788], [-4219, -8738], [-4219, -8775], [-4172, -8784], [-4172, -8869], [-4125, -8878], [-4125, -8916], [-4078, -8925], [-4078, -8962], [-4031, -8972], [-4031, -9009], [422, 12778], [-3947, -9009], [-3938, -9056], [-3891, -9066], [-3891, -9103], [-3844, -9112], [-3844, -9150], [-3759, -9150], [-3750, -9197], [-3703, -9206], [-3703, -9244], [422, 12694], [-3656, -9253], [-3656, -9291], [-3609, -9300], [-3609, -9338], [-3562, -9347], [-3562, -9384], [-3516, -9394], [-3516, -9431], [-3469, -9441], [-3469, -9525], [469, 12684], [469, 12506], [516, 12497], [516, 12412], [469, 12403], [469, 12272], [422, 12262], [422, 12084], [375, 12075], [375, 11897], [366, 11888], [281, 11888], [281, 11756], [328, 11747], [328, 11709], [375, 11700], [375, 11475], [422, 11466], [422, 11241], [375, 11231], [375, 10959], [328, 10950], [328, 10538], [375, 10528], [375, 10350], [422, 10341], [422, 10162], [375, 10153], [375, 9928], [422, 9919], [422, 9788], [469, 9778], [469, 9694], [516, 9684], [516, 9600], [562, 9591], [562, 9412], [609, 9403], [600, 9356], [562, 9356], [562, 9225], [609, 9216], [609, 9038], [656, 9028], [656, 8944], [703, 8934], [703, 8850], [750, 8841], [750, 8803], [797, 8794], [797, 8709], [844, 8700], [844, 8616], [891, 8606], [891, 8522], [938, 8512], [938, 8381], [984, 8372], [984, 8288], [1031, 8278], [1031, 8100], [1078, 8091], [1078, 8053], [1125, 8044]], "parent": "Landscape 01"},
+  {"name": "LP_Dog01_Way", "points": [[13957, 9066], [13932, 9044], [13914, 9001], [13879, 8965]]},
+  {"name": "LP_Dog01_End", "points": [[13879, 8965], [13851, 8949], [13852, 8929], [13870, 8934], [13878, 8964]]},
+  {"name": "LP_Dog02_Way", "points": [[13980, 9038], [13955, 9015], [13937, 8972], [13902, 8936]]},
+  {"name": "LP_Dog02_End", "points": [[13902, 8936], [13874, 8920], [13875, 8901], [13893, 8905], [13901, 8935]]},
+  {"name": "LP_Dog03_Way", "points": [[14010, 9017], [13985, 8995], [13967, 8952], [13931, 8916]]},
+  {"name": "LP_Dog03_End", "points": [[13931, 8916], [13904, 8899], [13904, 8880], [13923, 8885], [13931, 8915]]},
+  {"name": "LP_Dog04_Way", "points": [[14040, 8997], [14015, 8975], [13997, 8932], [13962, 8896]]},
+  {"name": "LP_Dog04_End", "points": [[13962, 8896], [13934, 8880], [13934, 8860], [13953, 8865], [13961, 8895]]},
+  {"name": "LP_Dog05_Way", "points": [[14069, 8976], [14045, 8954], [14027, 8911], [13991, 8875]]},
+  {"name": "LP_Dog05_End", "points": [[13991, 8875], [13964, 8859], [13964, 8839], [13983, 8844], [13991, 8874]]},
+  {"name": "LP_Dog06_Way", "points": [[14095, 8950], [14070, 8927], [14052, 8884], [14017, 8848]]},
+  {"name": "LP_Dog06_End", "points": [[14017, 8848], [13989, 8832], [13989, 8813], [14008, 8817], [14016, 8848]]},
+  {"name": "LP_Dog07_Way", "points": [[14126, 8932], [14101, 8909], [14083, 8866], [14048, 8830]]},
+  {"name": "LP_Dog07_End", "points": [[14048, 8830], [14020, 8814], [14021, 8795], [14039, 8799], [14047, 8829]]},
+  {"name": "LP_Dog08_Way", "points": [[14157, 8913], [14132, 8890], [14114, 8847], [14079, 8811]]},
+  {"name": "LP_Dog08_End", "points": [[14079, 8811], [14051, 8795], [14051, 8776], [14070, 8780], [14078, 8811]]},
+  {"name": "LP_Dog09_Way", "points": [[14181, 8887], [14156, 8864], [14138, 8821], [14103, 8785]]},
+  {"name": "LP_Dog09_End", "points": [[14103, 8785], [14075, 8769], [14076, 8750], [14094, 8754], [14103, 8785]]},
+  {"name": "LP_Dog10_Way", "points": [[14217, 8873], [14192, 8851], [14174, 8808], [14139, 8772]]},
+  {"name": "LP_Dog10_End", "points": [[14139, 8772], [14111, 8755], [14111, 8736], [14130, 8741], [14138, 8771]]},
+  {"name": "LP_Dog11_Way", "points": [[14246, 8853], [14221, 8830], [14203, 8787], [14168, 8751]]},
+  {"name": "LP_Dog11_End", "points": [[14168, 8751], [14140, 8735], [14141, 8716], [14159, 8720], [14168, 8750]]},
+  {"name": "LP_Dog12_Way", "points": [[14271, 8827], [14247, 8804], [14229, 8761], [14193, 8725]]},
+  {"name": "LP_Dog12_End", "points": [[14193, 8725], [14166, 8709], [14166, 8690], [14185, 8694], [14193, 8725]]},
+  {"name": "LP_Dog13_Way", "points": [[14300, 8804], [14275, 8782], [14257, 8739], [14222, 8703]]},
+  {"name": "LP_Dog13_End", "points": [[14222, 8703], [14194, 8687], [14195, 8667], [14213, 8672], [14222, 8702]]},
+  {"name": "LP_Dog14_Way", "points": [[14327, 8781], [14302, 8759], [14285, 8716], [14249, 8680]]},
+  {"name": "LP_Dog14_End", "points": [[14249, 8680], [14221, 8663], [14222, 8644], [14240, 8648], [14249, 8679]]},
+  {"name": "LP_Dog15_Way", "points": [[14355, 8758], [14330, 8735], [14312, 8692], [14277, 8656]]},
+  {"name": "LP_Dog15_End", "points": [[14277, 8656], [14249, 8640], [14249, 8621], [14268, 8625], [14276, 8656]]},
+  {"name": "LP_Dog16_Way", "points": [[14384, 8735], [14359, 8713], [14341, 8670], [14306, 8634]]},
+  {"name": "LP_Dog16_End", "points": [[14306, 8634], [14278, 8618], [14278, 8598], [14297, 8603], [14305, 8633]]},
+  {"name": "LP_Dog17_Way", "points": [[14419, 8722], [14394, 8700], [14376, 8657], [14341, 8621]]},
+  {"name": "LP_Dog17_End", "points": [[14341, 8621], [14313, 8605], [14313, 8585], [14332, 8590], [14340, 8620]]},
+  {"name": "LP_Dog18_Way", "points": [[14451, 8706], [14426, 8683], [14408, 8640], [14373, 8604]]},
+  {"name": "LP_Dog18_End", "points": [[14373, 8604], [14345, 8588], [14346, 8569], [14364, 8573], [14372, 8603]]},
+  {"name": "LP_Easy01_Way", "points": [[15491, 7870], [15466, 7848], [15448, 7805], [15413, 7769]]},
+  {"name": "LP_Easy01_End", "points": [[15413, 7769], [15385, 7753], [15385, 7733], [15404, 7738], [15412, 7768]]},
+  {"name": "LP_Easy02_Way", "points": [[15512, 7844], [15487, 7822], [15469, 7779], [15434, 7743]]},
+  {"name": "LP_Easy02_End", "points": [[15434, 7743], [15406, 7727], [15406, 7707], [15425, 7712], [15433, 7742]]},
+  {"name": "LP_Easy03_Way", "points": [[15538, 7825], [15513, 7802], [15495, 7759], [15460, 7723]]},
+  {"name": "LP_Easy03_End", "points": [[15460, 7723], [15432, 7707], [15432, 7688], [15451, 7692], [15459, 7723]]},
+  {"name": "LP_Easy04_Way", "points": [[15567, 7809], [15542, 7787], [15524, 7744], [15489, 7708]]},
+  {"name": "LP_Easy04_End", "points": [[15489, 7708], [15461, 7691], [15461, 7672], [15480, 7676], [15488, 7707]]},
+  {"name": "LP_Easy05_Way", "points": [[15592, 7789], [15567, 7767], [15549, 7724], [15514, 7688]]},
+  {"name": "LP_Easy05_End", "points": [[15514, 7688], [15486, 7672], [15486, 7652], [15505, 7657], [15513, 7687]]},
+  {"name": "LP_Easy06_Way", "points": [[15616, 7768], [15591, 7745], [15573, 7702], [15538, 7666]]},
+  {"name": "LP_Easy06_End", "points": [[15538, 7666], [15510, 7650], [15510, 7631], [15529, 7635], [15537, 7665]]},
+  {"name": "LP_Easy07_Way", "points": [[15639, 7743], [15614, 7721], [15596, 7678], [15561, 7642]]},
+  {"name": "LP_Easy07_End", "points": [[15561, 7642], [15533, 7626], [15533, 7606], [15552, 7611], [15560, 7641]]},
+  {"name": "LP_Easy08_Way", "points": [[15669, 7730], [15644, 7707], [15626, 7664], [15591, 7628]]},
+  {"name": "LP_Easy08_End", "points": [[15591, 7628], [15563, 7612], [15564, 7593], [15582, 7597], [15590, 7628]]},
+  {"name": "LP_Easy09_Way", "points": [[15696, 7711], [15671, 7689], [15653, 7646], [15618, 7610]]},
+  {"name": "LP_Easy09_End", "points": [[15618, 7610], [15590, 7594], [15591, 7574], [15609, 7579], [15617, 7609]]},
+  {"name": "LP_Easy10_Way", "points": [[15719, 7687], [15694, 7665], [15676, 7622], [15641, 7586]]},
+  {"name": "LP_Easy10_End", "points": [[15641, 7586], [15613, 7570], [15613, 7550], [15632, 7555], [15640, 7585]]},
+  {"name": "LP_Easy11_Way", "points": [[15741, 7663], [15716, 7641], [15698, 7598], [15663, 7562]]},
+  {"name": "LP_Easy11_End", "points": [[15663, 7562], [15635, 7545], [15636, 7526], [15654, 7531], [15662, 7561]]},
+  {"name": "LP_Easy12_Way", "points": [[15767, 7644], [15742, 7622], [15724, 7579], [15689, 7543]]},
+  {"name": "LP_Easy12_End", "points": [[15689, 7543], [15661, 7526], [15662, 7507], [15680, 7511], [15688, 7542]]},
+  {"name": "LP_Easy13_Way", "points": [[15800, 7632], [15775, 7610], [15757, 7567], [15722, 7531]]},
+  {"name": "LP_Easy13_End", "points": [[15722, 7531], [15694, 7514], [15694, 7495], [15713, 7500], [15721, 7530]]},
+  {"name": "LP_Easy14_Way", "points": [[15822, 7608], [15797, 7586], [15779, 7543], [15744, 7507]]},
+  {"name": "LP_Easy14_End", "points": [[15744, 7507], [15716, 7491], [15717, 7471], [15735, 7476], [15744, 7506]]},
+  {"name": "LP_Easy15_Way", "points": [[15844, 7583], [15819, 7561], [15801, 7518], [15766, 7482]]},
+  {"name": "LP_Easy15_End", "points": [[15766, 7482], [15738, 7465], [15738, 7446], [15757, 7451], [15765, 7481]]},
+  {"name": "LP_Easy16_Way", "points": [[15866, 7559], [15842, 7537], [15824, 7494], [15788, 7458]]},
+  {"name": "LP_Easy16_End", "points": [[15788, 7458], [15761, 7441], [15761, 7422], [15780, 7427], [15788, 7457]]},
+  {"name": "LP_Easy17_Way", "points": [[15889, 7535], [15864, 7513], [15846, 7470], [15811, 7434]]},
+  {"name": "LP_Easy17_End", "points": [[15811, 7434], [15783, 7417], [15784, 7398], [15802, 7402], [15810, 7433]]},
+  {"name": "LP_Easy18_Way", "points": [[15914, 7514], [15889, 7491], [15871, 7448], [15836, 7412]]},
+  {"name": "LP_Easy18_End", "points": [[15836, 7412], [15808, 7396], [15809, 7377], [15827, 7381], [15835, 7412]]},
+  {"name": "LP_Easy19_Way", "points": [[15946, 7503], [15921, 7480], [15903, 7437], [15868, 7401]]},
+  {"name": "LP_Easy19_End", "points": [[15868, 7401], [15840, 7385], [15840, 7366], [15859, 7370], [15867, 7401]]},
+  {"name": "LP_Easy20_Way", "points": [[15971, 7483], [15947, 7460], [15929, 7417], [15893, 7381]]},
+  {"name": "LP_Easy20_End", "points": [[15893, 7381], [15866, 7365], [15866, 7346], [15885, 7350], [15893, 7381]]},
+  {"name": "LP_Easy21_Way", "points": [[15995, 7460], [15970, 7437], [15952, 7394], [15917, 7358]]},
+  {"name": "LP_Easy21_End", "points": [[15917, 7358], [15889, 7342], [15889, 7323], [15908, 7327], [15916, 7357]]},
+  {"name": "LP_Easy22_Way", "points": [[16022, 7441], [15997, 7419], [15979, 7376], [15944, 7340]]},
+  {"name": "LP_Easy22_End", "points": [[15944, 7340], [15916, 7324], [15917, 7304], [15935, 7309], [15943, 7339]]},
+  {"name": "LP_Easy23_Way", "points": [[16048, 7422], [16023, 7400], [16005, 7357], [15970, 7321]]},
+  {"name": "LP_Easy23_End", "points": [[15970, 7321], [15942, 7305], [15943, 7285], [15961, 7290], [15970, 7320]]},
+  {"name": "LP_Easy24_Way", "points": [[16074, 7404], [16049, 7381], [16031, 7338], [15996, 7302]]},
+  {"name": "LP_Easy24_End", "points": [[15996, 7302], [15968, 7286], [15969, 7267], [15987, 7271], [15995, 7301]]},
+  {"name": "LP_Easy25_Way", "points": [[16107, 7392], [16082, 7369], [16064, 7326], [16029, 7290]]},
+  {"name": "LP_Easy25_End", "points": [[16029, 7290], [16001, 7274], [16001, 7255], [16020, 7259], [16028, 7290]]},
+  {"name": "LP_Easy26_Way", "points": [[16136, 7377], [16111, 7355], [16094, 7312], [16058, 7276]]},
+  {"name": "LP_Easy26_End", "points": [[16058, 7276], [16030, 7259], [16031, 7240], [16049, 7245], [16058, 7275]]},
+  {"name": "LP_Easy27_Way", "points": [[16164, 7359], [16139, 7337], [16121, 7294], [16086, 7258]]},
+  {"name": "LP_Easy27_End", "points": [[16086, 7258], [16058, 7242], [16058, 7222], [16077, 7227], [16085, 7257]]},
+  {"name": "LP_Easy28_Way", "points": [[16199, 7352], [16174, 7329], [16156, 7286], [16121, 7250]]},
+  {"name": "LP_Easy28_End", "points": [[16121, 7250], [16093, 7234], [16093, 7215], [16112, 7219], [16120, 7249]]},
+  {"name": "LP_Easy29_Way", "points": [[16230, 7338], [16205, 7316], [16187, 7273], [16152, 7237]]},
+  {"name": "LP_Easy29_End", "points": [[16152, 7237], [16124, 7221], [16124, 7201], [16143, 7206], [16151, 7236]]},
+  {"name": "LP_Easy30_Way", "points": [[16256, 7319], [16231, 7297], [16213, 7254], [16178, 7218]]},
+  {"name": "LP_Easy30_End", "points": [[16178, 7218], [16150, 7201], [16150, 7182], [16169, 7186], [16177, 7217]]},
+  {"name": "LP_Easy31_Way", "points": [[16284, 7302], [16259, 7280], [16241, 7237], [16206, 7201]]},
+  {"name": "LP_Easy31_End", "points": [[16206, 7201], [16178, 7185], [16179, 7165], [16197, 7170], [16205, 7200]]},
+  {"name": "LP_Easy32_Way", "points": [[16313, 7287], [16289, 7265], [16271, 7222], [16235, 7186]]},
+  {"name": "LP_Easy32_End", "points": [[16235, 7186], [16208, 7169], [16208, 7150], [16227, 7155], [16235, 7185]]},
+  {"name": "LP_Easy33_Way", "points": [[16344, 7274], [16319, 7251], [16301, 7208], [16266, 7172]]},
+  {"name": "LP_Easy33_End", "points": [[16266, 7172], [16238, 7156], [16238, 7137], [16257, 7141], [16265, 7171]]},
+  {"name": "LP_Easy34_Way", "points": [[16371, 7255], [16346, 7233], [16328, 7190], [16293, 7154]]},
+  {"name": "LP_Easy34_End", "points": [[16293, 7154], [16265, 7137], [16265, 7118], [16284, 7122], [16292, 7153]]},
+  {"name": "Road_D1", "points": [[13604, 7904], [13623, 7935], [13641, 7966], [13659, 7997], [13678, 8028], [13696, 8059], [13715, 8090], [13733, 8121], [13756, 8148], [13779, 8176], [13802, 8203], [13825, 8230], [13848, 8258], [13870, 8285], [13893, 8313], [13915, 8344], [13938, 8375], [13960, 8407], [13982, 8438], [14004, 8470], [14026, 8501], [14047, 8527], [14069, 8554], [14090, 8580], [14112, 8606], [14134, 8633], [14154, 8658], [14175, 8683], [14196, 8708], [14217, 8732]]},
+  {"name": "Road_E1", "points": [[14623, 7030], [14645, 7058], [14668, 7085], [14691, 7113], [14714, 7140], [14737, 7167], [14760, 7195], [14783, 7222], [14806, 7249], [14829, 7277], [14851, 7304], [14874, 7331], [14897, 7359], [14920, 7386], [14943, 7413], [14963, 7444], [14982, 7474], [15002, 7504], [15021, 7534], [15041, 7564], [15061, 7595], [15080, 7625], [15100, 7652], [15120, 7679], [15139, 7706], [15159, 7732], [15179, 7759], [15198, 7786], [15217, 7813], [15236, 7840], [15255, 7866], [15274, 7893]]},
+  {"name": "Road_E3", "points": [[15462, 6367], [15483, 6395], [15503, 6424], [15523, 6453], [15543, 6481], [15564, 6510], [15584, 6538], [15604, 6567], [15622, 6600], [15641, 6633], [15659, 6666], [15677, 6699], [15695, 6732], [15713, 6766], [15732, 6799], [15755, 6825], [15778, 6852], [15801, 6879], [15825, 6905], [15848, 6932], [15871, 6958], [15894, 6985], [15915, 7015], [15935, 7044], [15956, 7073], [15977, 7103], [15997, 7132], [16018, 7162], [16040, 7189], [16063, 7217], [16086, 7244], [16109, 7272]]},
+  {"name": "NORM_Satterlee", "points": [[16796, 13588], [15456, 12095], [14831, 11693]]},
+  {"name": "NORM_Talybont", "points": [[16442, 14113], [15186, 12809], [14719, 12285]]},
+  {"name": "NORM_McCook", "points": [[17829, 13292], [15105, 10083], [14881, 9709]]},
+  {"name": "NORM_Carmick", "points": [[18457, 12960], [15888, 9788], [15644, 9471]]},
+  {"name": "NORM_Doyle", "points": [[18848, 12484], [16323, 9123], [16079, 8806]]},
+  {"name": "NORM_Frankford", "points": [[19322, 12116], [16955, 8632], [16681, 8276]]},
+  {"name": "NORM_ScreenWest", "points": [[15715, 10876], [17869, 14655], [18626, 15965]]},
+  {"name": "NORM_ScreenEast", "points": [[17604, 9395], [20902, 12364], [21896, 13491]]}
+ ],
+ "points": [
+  {"name": "AimDog", "x": 14034, "z": 8772, "kind": "NavPoint"},
+  {"name": "AimEasy", "x": 15116, "z": 7966, "kind": "NavPoint"},
+  {"name": "AimFox", "x": 15859, "z": 7374, "kind": "NavPoint"},
+  {"name": "Inland_1", "x": 13582, "z": 7285, "kind": "NavPoint"},
+  {"name": "Inland_2", "x": 14196, "z": 6608, "kind": "NavPoint"},
+  {"name": "Inland_3", "x": 14961, "z": 6125, "kind": "NavPoint"},
+  {"name": "Lane_A", "x": 11529, "z": 11063, "kind": "NavPoint"},
+  {"name": "Lane_B", "x": 11665, "z": 10668, "kind": "NavPoint"},
+  {"name": "Lane_C", "x": 11923, "z": 10401, "kind": "NavPoint"},
+  {"name": "ScreenWest", "x": 18626, "z": 15965, "kind": "NavPoint"},
+  {"name": "ScreenEast", "x": 21896, "z": 13491, "kind": "NavPoint"},
+  {"name": "Anchorage", "x": 19673, "z": 14047, "kind": "NavPoint"},
+  {"name": "HomeSea", "x": 23700, "z": 19276, "kind": "NavPoint"}
+ ],
+ "groups": [
+  {"id": "GunLine", "side": "Allied", "role": "surface", "leader": "Texas", "units": ["Texas", "Arkansas", "Glasgow", "Montcalm", "GeorgesLeygues"], "stage": 1, "spawn": "start", "path": null, "note": "fire support, 5.3 km out: each ship keeps her place"},
+  {"id": "Bombers", "side": "Allied", "role": "escort", "leader": "Baker1", "units": ["Baker1", "Baker2", "Baker3"], "stage": 1, "spawn": "start", "path": null, "note": "the B-17 squadrons of stage 1; the player starts in Baker1"},
+  {"id": "Transports", "side": "Allied", "role": "convoy", "leader": "Ancon", "units": ["Ancon", "SamuelChase", "Henrico", "CharlesCarroll", "ThomasJefferson"], "stage": 1, "spawn": "start", "path": null, "note": "anchored"},
+  {"id": "DD_Frankford", "side": "Allied", "role": "escort", "leader": "Frankford", "units": ["Frankford"], "stage": 1, "spawn": "start", "path": null, "note": "a destroyer with a course of her own"},
+  {"id": "DD_McCook", "side": "Allied", "role": "escort", "leader": "McCook", "units": ["McCook"], "stage": 1, "spawn": "start", "path": null, "note": "a destroyer with a course of her own"},
+  {"id": "DD_Carmick", "side": "Allied", "role": "escort", "leader": "Carmick", "units": ["Carmick"], "stage": 1, "spawn": "start", "path": null, "note": "a destroyer with a course of her own"},
+  {"id": "DD_Doyle", "side": "Allied", "role": "escort", "leader": "Doyle", "units": ["Doyle"], "stage": 1, "spawn": "start", "path": null, "note": "a destroyer with a course of her own"},
+  {"id": "DD_Satterlee", "side": "Allied", "role": "escort", "leader": "Satterlee", "units": ["Satterlee"], "stage": 1, "spawn": "start", "path": null, "note": "a destroyer with a course of her own"},
+  {"id": "DD_Talybont", "side": "Allied", "role": "escort", "leader": "Talybont", "units": ["Talybont"], "stage": 1, "spawn": "start", "path": null, "note": "a destroyer with a course of her own"},
+  {"id": "Raider1", "side": "Japanese", "role": "patrol", "leader": "Raider_1", "units": ["Raider_1"], "stage": 2, "spawn": "wave", "path": null, "note": "small scattered planes; 3 / 5 / 5 by difficulty"},
+  {"id": "Raider2", "side": "Japanese", "role": "patrol", "leader": "Raider_2", "units": ["Raider_2"], "stage": 2, "spawn": "wave", "path": null, "note": "small scattered planes; 3 / 5 / 5 by difficulty"},
+  {"id": "Raider3", "side": "Japanese", "role": "patrol", "leader": "Raider_3", "units": ["Raider_3"], "stage": 2, "spawn": "wave", "path": null, "note": "small scattered planes; 3 / 5 / 5 by difficulty"},
+  {"id": "Raider4", "side": "Japanese", "role": "patrol", "leader": "Raider_4", "units": ["Raider_4"], "stage": 2, "spawn": "wave", "path": null, "note": "small scattered planes; 3 / 5 / 5 by difficulty"},
+  {"id": "Raider5", "side": "Japanese", "role": "patrol", "leader": "Raider_5", "units": ["Raider_5"], "stage": 2, "spawn": "wave", "path": null, "note": "small scattered planes; 3 / 5 / 5 by difficulty"},
+  {"id": "Lightnings", "side": "Allied", "role": "patrol", "leader": "P38_1", "units": ["P38_1", "P38_2", "P38_3"], "stage": 3, "spawn": "wave", "path": null, "note": "P-38 with bombs, offered to the player"},
+  {"id": "Thunderbolts", "side": "Allied", "role": "patrol", "leader": "P47_1", "units": ["P47_1", "P47_2"], "stage": 3, "spawn": "wave", "path": null, "note": "P-47, machine guns only"},
+  {"id": "Rockets", "side": "Allied", "role": "surface", "leader": "Rocket_1", "units": ["Rocket_1", "Rocket_2", "Rocket_3"], "stage": 4, "spawn": "wave", "path": null, "note": "rocket ships ahead of the first wave"},
+  {"id": "LCVP1", "side": "Allied", "role": "invasion", "leader": "LCVP_101", "units": ["LCVP_101", "LCVP_102", "LCVP_103", "LCVP_104", "LCVP_105", "LCVP_106", "LCVP_107", "LCVP_108", "LCVP_109", "LCVP_110", "LCVP_111", "LCVP_112"], "stage": 4, "spawn": "wave", "path": null, "note": "wave 1: 4 craft for Dog, 8 for Easy and Fox"},
+  {"id": "LCVP2", "side": "Allied", "role": "invasion", "leader": "LCVP_201", "units": ["LCVP_201", "LCVP_202", "LCVP_203", "LCVP_204", "LCVP_205", "LCVP_206", "LCVP_207", "LCVP_208", "LCVP_209", "LCVP_210", "LCVP_211", "LCVP_212"], "stage": 4, "spawn": "wave", "path": null, "note": "wave 2: 4 craft for Dog, 8 for Easy and Fox"},
+  {"id": "LCVP3", "side": "Allied", "role": "invasion", "leader": "LCVP_301", "units": ["LCVP_301", "LCVP_302", "LCVP_303", "LCVP_304", "LCVP_305", "LCVP_306", "LCVP_307", "LCVP_308", "LCVP_309", "LCVP_310", "LCVP_311", "LCVP_312"], "stage": 4, "spawn": "wave", "path": null, "note": "wave 3: 4 craft for Dog, 8 for Easy and Fox"},
+  {"id": "LCVP4", "side": "Allied", "role": "invasion", "leader": "LCVP_401", "units": ["LCVP_401", "LCVP_402", "LCVP_403", "LCVP_404", "LCVP_405", "LCVP_406", "LCVP_407", "LCVP_408", "LCVP_409", "LCVP_410", "LCVP_411", "LCVP_412"], "stage": 4, "spawn": "wave", "path": null, "note": "wave 4: 4 craft for Dog, 8 for Easy and Fox"},
+  {"id": "Scouts", "side": "Allied", "role": "patrol", "leader": "Scout_1", "units": ["Scout_1", "Scout_2"], "stage": 5, "spawn": "wave", "path": null, "note": "P-38, the search for the moved guns"},
+  {"id": "LaneA", "side": "Japanese", "role": "static", "leader": "LaneA_1", "units": ["LaneA_1", "LaneA_2", "LaneA_3", "LaneA_4", "LaneA_5"], "stage": 5, "spawn": "wave", "path": null, "note": "the five guns of Pointe du Hoc, if this lane was drawn"},
+  {"id": "LaneB", "side": "Japanese", "role": "static", "leader": "LaneB_1", "units": ["LaneB_1", "LaneB_2", "LaneB_3", "LaneB_4", "LaneB_5"], "stage": 5, "spawn": "wave", "path": null, "note": "the five guns of Pointe du Hoc, if this lane was drawn"},
+  {"id": "LaneC", "side": "Japanese", "role": "static", "leader": "LaneC_1", "units": ["LaneC_1", "LaneC_2", "LaneC_3", "LaneC_4", "LaneC_5"], "stage": 5, "spawn": "wave", "path": null, "note": "the five guns of Pointe du Hoc, if this lane was drawn"},
+  {"id": "Strike1", "side": "Allied", "role": "patrol", "leader": "Strike_1", "units": ["Strike_1"], "stage": 6, "spawn": "wave", "path": null, "note": "P-38 with bombs for column 1"},
+  {"id": "Column1", "side": "Japanese", "role": "convoy", "leader": "Column_1", "units": ["Column_1"], "stage": 6, "spawn": "wave", "path": null, "note": "four vehicles on a road, no guns: dangerous by arriving"},
+  {"id": "Strike2", "side": "Allied", "role": "patrol", "leader": "Strike_2", "units": ["Strike_2"], "stage": 6, "spawn": "wave", "path": null, "note": "P-38 with bombs for column 2"},
+  {"id": "Column2", "side": "Japanese", "role": "convoy", "leader": "Column_2", "units": ["Column_2"], "stage": 6, "spawn": "wave", "path": null, "note": "four vehicles on a road, no guns: dangerous by arriving"},
+  {"id": "Strike3", "side": "Allied", "role": "patrol", "leader": "Strike_3", "units": ["Strike_3"], "stage": 6, "spawn": "wave", "path": null, "note": "P-38 with bombs for column 3"},
+  {"id": "Column3", "side": "Japanese", "role": "convoy", "leader": "Column_3", "units": ["Column_3"], "stage": 6, "spawn": "wave", "path": null, "note": "four vehicles on a road, no guns: dangerous by arriving"},
+  {"id": "Counter1", "side": "Japanese", "role": "patrol", "leader": "Counter_1", "units": ["Counter_1"], "stage": 6, "spawn": "wave", "path": null, "note": "2 / 3 / 4 by difficulty, one less when most of the morning groups were shot down"},
+  {"id": "Counter2", "side": "Japanese", "role": "patrol", "leader": "Counter_2", "units": ["Counter_2"], "stage": 6, "spawn": "wave", "path": null, "note": "2 / 3 / 4 by difficulty, one less when most of the morning groups were shot down"},
+  {"id": "Counter3", "side": "Japanese", "role": "patrol", "leader": "Counter_3", "units": ["Counter_3"], "stage": 6, "spawn": "wave", "path": null, "note": "2 / 3 / 4 by difficulty, one less when most of the morning groups were shot down"},
+  {"id": "Counter4", "side": "Japanese", "role": "patrol", "leader": "Counter_4", "units": ["Counter_4"], "stage": 6, "spawn": "wave", "path": null, "note": "2 / 3 / 4 by difficulty, one less when most of the morning groups were shot down"},
+  {"id": "Night1", "side": "Japanese", "role": "patrol", "leader": "Night_1", "units": ["Night_1"], "stage": 8, "spawn": "wave", "path": null, "note": "2 / 3 / 4 by difficulty"},
+  {"id": "Night2", "side": "Japanese", "role": "patrol", "leader": "Night_2", "units": ["Night_2"], "stage": 8, "spawn": "wave", "path": null, "note": "2 / 3 / 4 by difficulty"},
+  {"id": "Night3", "side": "Japanese", "role": "patrol", "leader": "Night_3", "units": ["Night_3"], "stage": 8, "spawn": "wave", "path": null, "note": "2 / 3 / 4 by difficulty"},
+  {"id": "Night4", "side": "Japanese", "role": "patrol", "leader": "Night_4", "units": ["Night_4"], "stage": 8, "spawn": "wave", "path": null, "note": "2 / 3 / 4 by difficulty"},
+  {"id": "Boats1", "side": "Japanese", "role": "surface", "leader": "SBoot_11", "units": ["SBoot_11", "SBoot_12", "SBoot_13"], "stage": 8, "spawn": "wave", "path": null, "note": "2 / 3 / 3 by difficulty"},
+  {"id": "Boats2", "side": "Japanese", "role": "surface", "leader": "SBoot_21", "units": ["SBoot_21", "SBoot_22", "SBoot_23"], "stage": 8, "spawn": "wave", "path": null, "note": "2 / 3 / 3 by difficulty"},
+  {"id": "UBoat", "side": "Japanese", "role": "patrol", "leader": "UBoot", "units": ["UBoot"], "stage": 8, "spawn": "wave", "path": null, "note": "alone"}
+ ],
+ "objectives": [
+  {"level": "primary", "n": 1, "id": "NormCraft", "text": "mk_norm_obj_p1", "kind": "other", "targets": [], "stage": 4, "score": 2000, "rule": "done at the win; failed when 24 craft can no longer come ashore, or when fewer than 450 men are left from stage 5 on"},
+  {"level": "primary", "n": 2, "id": "NormTransports", "text": "mk_norm_obj_p2", "kind": "protect", "targets": ["Ancon", "SamuelChase", "Henrico", "CharlesCarroll", "ThomasJefferson"], "stage": 1, "score": 1000, "rule": "failed when fewer than transports_min are left; done at the win"},
+  {"level": "primary", "n": 3, "id": "NormColumns", "text": "mk_norm_obj_p3", "kind": "other", "targets": [], "stage": 6, "score": 1000, "rule": "done when the three columns are over and no more than one came through; the vehicles are added as targets by the script"},
+  {"level": "secondary", "n": 1, "id": "NormHoc", "text": "mk_norm_obj_s1", "kind": "destroy", "targets": ["Hoc_1", "Hoc_2", "Hoc_3", "Hoc_4", "Hoc_5", "Hoc_6"], "stage": 2, "score": 1000, "rule": "all six out"},
+  {"level": "secondary", "n": 2, "id": "NormPosts", "text": "mk_norm_obj_s2", "kind": "destroy", "targets": ["WN73", "WN72", "WN70", "WN66", "WN65", "WN64", "WN62a", "WN62b", "WN61", "WN60", "MG72", "MG71", "MG70", "MG65", "MG62a", "MG62b", "MG61", "MG60"], "stage": 1, "score": 1000, "rule": "14 of the 18 out, at any time"},
+  {"level": "secondary", "n": 3, "id": "NormGuns", "text": "mk_norm_obj_s3", "kind": "other", "targets": [], "stage": 5, "score": 1000, "rule": "all five out; the guns are added as targets by the script when they are found"},
+  {"level": "secondary", "n": 4, "id": "NormEnds", "text": "mk_norm_obj_s4", "kind": "destroy", "targets": ["WN72", "WN61"], "stage": 3, "score": 1000, "rule": "both out when stage 3 ends"},
+  {"level": "secondary", "n": 5, "id": "NormScreen", "text": "mk_norm_obj_s5", "kind": "other", "targets": [], "stage": 7, "score": 500, "rule": "four destroyers, or all that are left, within screen_range of ScreenWest or ScreenEast when stage 7 ends"},
+  {"level": "hidden", "n": 1, "id": "NormShips", "text": "mk_norm_obj_h1", "kind": "protect", "targets": ["Texas", "Arkansas", "Glasgow", "Montcalm", "GeorgesLeygues", "Frankford", "McCook", "Carmick", "Doyle", "Satterlee", "Talybont"], "stage": 8, "score": 2000, "rule": "no warship lost at the win"}
+ ],
+ "stages": [
+  {
+   "n": 1,
+   "title": "mk_norm_s1_title",
+   "pace": "battle",
+   "start": {
+    "t": 0
+   },
+   "end": {
+    "any": [
+     {
+      "all": [
+       {
+        "when": "Mission.BombersDone"
+       },
+       {
+        "t": 90
+       }
+      ]
+     },
+     {
+      "t": 215
+     }
+    ]
+   },
+   "objectives": [
+    "primary/2",
+    "secondary/2"
+   ],
+   "waves": [],
+   "orders": [],
+   "texts": {
+    "start": "mk_norm_dlg_s1"
+   }
+  },
+  {
+   "n": 2,
+   "title": "mk_norm_s2_title",
+   "pace": "battle",
+   "checkpoint": 1,
+   "start": {
+    "after": 1,
+    "delay": 4
+   },
+   "end": {
+    "any": [
+     {
+      "all": [
+       {
+        "when": "Mission.HocLeft == 0"
+       },
+       {
+        "when": "Mission.PostsLeft <= 12"
+       },
+       {
+        "t": 240
+       }
+      ]
+     },
+     {
+      "t": 390
+     }
+    ]
+   },
+   "objectives": [
+    "secondary/1"
+   ],
+   "waves": [
+    {
+     "group": "Raider1",
+     "side": "Japanese",
+     "at": {
+      "t": 10
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "Raider2",
+     "side": "Japanese",
+     "at": {
+      "t": 50
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "Raider3",
+     "side": "Japanese",
+     "at": {
+      "t": 90
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "Raider4",
+     "side": "Japanese",
+     "at": {
+      "t": 130
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "Raider5",
+     "side": "Japanese",
+     "at": {
+      "t": 170
+     },
+     "how": "GenerateObject"
+    }
+   ],
+   "orders": [],
+   "texts": {
+    "start": "mk_norm_dlg_s2"
+   }
+  },
+  {
+   "n": 3,
+   "title": "mk_norm_s3_title",
+   "pace": "battle",
+   "checkpoint": 2,
+   "start": {
+    "after": 2,
+    "delay": 4
+   },
+   "end": {
+    "any": [
+     {
+      "all": [
+       {
+        "when": "Mission.EndsLeft == 0"
+       },
+       {
+        "t": 180
+       }
+      ]
+     },
+     {
+      "t": 300
+     }
+    ]
+   },
+   "objectives": [
+    "secondary/4"
+   ],
+   "waves": [
+    {
+     "group": "Lightnings",
+     "side": "Allied",
+     "at": {
+      "t": 2
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "Thunderbolts",
+     "side": "Allied",
+     "at": {
+      "t": 8
+     },
+     "how": "GenerateObject"
+    }
+   ],
+   "orders": [
+    {
+     "group": "DD_Frankford",
+     "path": "NORM_Frankford",
+     "mode": "simple"
+    },
+    {
+     "group": "DD_McCook",
+     "path": "NORM_McCook",
+     "mode": "simple"
+    },
+    {
+     "group": "DD_Carmick",
+     "path": "NORM_Carmick",
+     "mode": "simple"
+    },
+    {
+     "group": "DD_Doyle",
+     "path": "NORM_Doyle",
+     "mode": "simple"
+    },
+    {
+     "group": "DD_Satterlee",
+     "path": "NORM_Satterlee",
+     "mode": "simple"
+    },
+    {
+     "group": "DD_Talybont",
+     "path": "NORM_Talybont",
+     "mode": "simple"
+    }
+   ],
+   "texts": {
+    "start": "mk_norm_dlg_s3"
+   }
+  },
+  {
+   "n": 4,
+   "title": "mk_norm_s4_title",
+   "pace": "battle",
+   "checkpoint": 3,
+   "start": {
+    "after": 3,
+    "delay": 4
+   },
+   "end": {
+    "any": [
+     {
+      "when": "Mission.LandingOver"
+     },
+     {
+      "t": 530
+     }
+    ]
+   },
+   "objectives": [
+    "primary/1"
+   ],
+   "waves": [
+    {
+     "group": "Rockets",
+     "side": "Allied",
+     "at": {
+      "t": 1
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "LCVP1",
+     "side": "Allied",
+     "at": {
+      "t": 5
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "LCVP2",
+     "side": "Allied",
+     "at": {
+      "t": 35
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "LCVP3",
+     "side": "Allied",
+     "at": {
+      "t": 65
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "LCVP4",
+     "side": "Allied",
+     "at": {
+      "t": 95
+     },
+     "how": "GenerateObject"
+    }
+   ],
+   "orders": [],
+   "texts": {
+    "start": "mk_norm_dlg_s4"
+   },
+   "call_off": true
+  },
+  {
+   "n": 5,
+   "title": "mk_norm_s5_title",
+   "pace": "quiet",
+   "quiet": {
+    "factor": 2,
+    "contact_range": 9000,
+    "calm_s": 15
+   },
+   "checkpoint": 4,
+   "start": {
+    "after": 4,
+    "delay": 5
+   },
+   "end": {
+    "any": [
+     {
+      "all": [
+       {
+        "when": "Mission.Found"
+       },
+       {
+        "when": "Mission.GunsLeft == 0"
+       },
+       {
+        "t": 40
+       }
+      ]
+     },
+     {
+      "t": 240
+     }
+    ]
+   },
+   "objectives": [
+    "secondary/3"
+   ],
+   "waves": [
+    {
+     "group": "LaneA",
+     "side": "Japanese",
+     "at": {
+      "t": 2
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "LaneB",
+     "side": "Japanese",
+     "at": {
+      "t": 2
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "LaneC",
+     "side": "Japanese",
+     "at": {
+      "t": 2
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "Scouts",
+     "side": "Allied",
+     "at": {
+      "t": 3
+     },
+     "how": "GenerateObject"
+    }
+   ],
+   "orders": [],
+   "texts": {
+    "start": "mk_norm_dlg_s5"
+   }
+  },
+  {
+   "n": 6,
+   "title": "mk_norm_s6_title",
+   "pace": "battle",
+   "checkpoint": 5,
+   "start": {
+    "after": 5,
+    "delay": 4
+   },
+   "end": {
+    "any": [
+     {
+      "when": "Mission.CounterOver"
+     },
+     {
+      "t": 520
+     }
+    ]
+   },
+   "objectives": [
+    "primary/3"
+   ],
+   "waves": [
+    {
+     "group": "Counter1",
+     "side": "Japanese",
+     "at": {
+      "t": 5
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "Strike1",
+     "side": "Allied",
+     "at": {
+      "t": 15
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "Column1",
+     "side": "Japanese",
+     "at": {
+      "t": 40
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "Counter2",
+     "side": "Japanese",
+     "at": {
+      "t": 60
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "Strike2",
+     "side": "Allied",
+     "at": {
+      "t": 140
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "Column2",
+     "side": "Japanese",
+     "at": {
+      "t": 165
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "Counter3",
+     "side": "Japanese",
+     "at": {
+      "t": 120
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "Strike3",
+     "side": "Allied",
+     "at": {
+      "t": 265
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "Column3",
+     "side": "Japanese",
+     "at": {
+      "t": 290
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "Counter4",
+     "side": "Japanese",
+     "at": {
+      "t": 185
+     },
+     "how": "GenerateObject"
+    }
+   ],
+   "orders": [
+    {
+     "group": "DD_Satterlee",
+     "path": "NORM_ScreenWest",
+     "mode": "simple"
+    },
+    {
+     "group": "DD_Doyle",
+     "path": "NORM_ScreenEast",
+     "mode": "simple"
+    }
+   ],
+   "texts": {
+    "start": "mk_norm_dlg_s6"
+   },
+   "call_off": true
+  },
+  {
+   "n": 7,
+   "title": "mk_norm_s7_title",
+   "pace": "quiet",
+   "quiet": {
+    "factor": 4,
+    "contact_range": 9000,
+    "calm_s": 15
+   },
+   "checkpoint": 6,
+   "start": {
+    "after": 6,
+    "delay": 8
+   },
+   "end": {
+    "any": [
+     {
+      "all": [
+       {
+        "when": "Mission.Ready"
+       },
+       {
+        "t": 20
+       }
+      ]
+     },
+     {
+      "t": 420
+     }
+    ]
+   },
+   "objectives": [
+    "secondary/5"
+   ],
+   "waves": [],
+   "orders": [
+    {
+     "group": "DD_Satterlee",
+     "path": "NORM_ScreenWest",
+     "mode": "simple"
+    },
+    {
+     "group": "DD_McCook",
+     "path": "NORM_ScreenWest",
+     "mode": "simple"
+    },
+    {
+     "group": "DD_Talybont",
+     "path": "NORM_ScreenWest",
+     "mode": "simple"
+    },
+    {
+     "group": "DD_Frankford",
+     "path": "NORM_ScreenEast",
+     "mode": "simple"
+    },
+    {
+     "group": "DD_Carmick",
+     "path": "NORM_ScreenEast",
+     "mode": "simple"
+    },
+    {
+     "group": "DD_Doyle",
+     "path": "NORM_ScreenEast",
+     "mode": "simple"
+    }
+   ],
+   "texts": {
+    "start": "mk_norm_dlg_s7"
+   }
+  },
+  {
+   "n": 8,
+   "title": "mk_norm_s8_title",
+   "pace": "battle",
+   "checkpoint": 7,
+   "start": {
+    "after": 7,
+    "delay": 4
+   },
+   "end": {
+    "any": [
+     {
+      "all": [
+       {
+        "when": "Mission.SeaClear"
+       },
+       {
+        "t": 215
+       }
+      ]
+     },
+     {
+      "t": 360
+     }
+    ]
+   },
+   "objectives": [
+    "primary/2",
+    "hidden/1"
+   ],
+   "waves": [
+    {
+     "group": "Night1",
+     "side": "Japanese",
+     "at": {
+      "t": 5
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "Boats1",
+     "side": "Japanese",
+     "at": {
+      "t": 10
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "Night2",
+     "side": "Japanese",
+     "at": {
+      "t": 45
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "Boats2",
+     "side": "Japanese",
+     "at": {
+      "t": 35
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "UBoat",
+     "side": "Japanese",
+     "at": {
+      "t": 20
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "Night3",
+     "side": "Japanese",
+     "at": {
+      "t": 85
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "Night4",
+     "side": "Japanese",
+     "at": {
+      "t": 125
+     },
+     "how": "GenerateObject"
+    }
+   ],
+   "orders": [],
+   "texts": {
+    "start": "mk_norm_dlg_s8"
+   }
+  }
+ ],
+ "timeline": [
+  {"t": 0, "event": "stage 1: the player flies a B-17 squadron; two more and two B-24 squadrons fly on their own, the B-24 bomb inland", "trigger": "luaNormBegin -> MK_Start"},
+  {"t": null, "event": "stage 2: ship guns against Pointe du Hoc and the strongpoints; raiders from 10 s on, one group every 40 s: about four minutes of flight to the ships", "trigger": "every bomb dropped, or 215 s"},
+  {"t": null, "event": "stage 3: P-38 against WN72 and WN61; the destroyers close to 1100 m", "trigger": "Hoc out, 12 posts or fewer and 240 s; or 390 s"},
+  {"t": null, "event": "stage 4: four waves of twelve landing craft; every living strongpoint fires", "trigger": "both concrete posts out and 180 s; or 300 s"},
+  {"t": null, "event": "stage 5 (quiet): search three lanes for the five guns", "trigger": "no craft on the way; or 530 s; or 60 s after the last wave set out when every strongpoint is out"},
+  {"t": null, "event": "stage 6: three columns, each with 190 s (easy), 170 s (normal) or 150 s (hard), planes from inland, the lane guns that are left", "trigger": "guns found and out; or 240 s"},
+  {"t": null, "event": "stage 7 (quiet): dusk, the destroyers go to the screen", "trigger": "all columns over; or 520 s"},
+  {"t": null, "event": "stage 8: bombers, torpedo boats, a submarine against the anchored transports", "trigger": "Enter when four destroyers (or all that are left) are on the screen, 60 s later by itself; or 420 s"},
+  {"t": null, "event": "WON", "type": "win", "trigger": "stage 8 over by clearing the sea (after 215 s) or by 360 s"},
+  {"t": null, "event": "LOST", "type": "loss", "trigger": "24 craft impossible, fewer than 450 men, three transports lost, two columns through, the last warship and plane lost"}
+ ],
+ "strings": {
+  "mk_norm_s1_title": {
+   "en": "Stage 1: Bombs on the coast",
+   "ja": "第1段階: 海岸への爆撃",
+   "zh-TW": "第一階段：轟炸海岸",
+   "th": "ขั้น|ที่ 1: ทิ้ง|ระเบิด|ชายฝั่ง",
+   "vi": "Giai đoạn 1: Ném bom bờ biển"
+  },
+  "mk_norm_s2_title": {
+   "en": "Stage 2: The ships open fire",
+   "ja": "第2段階: 艦砲射撃",
+   "zh-TW": "第二階段：艦砲開火",
+   "th": "ขั้น|ที่ 2: เรือ|เปิด|ฉาก|ยิง",
+   "vi": "Giai đoạn 2: Pháo hạm khai hỏa"
+  },
+  "mk_norm_s3_title": {
+   "en": "Stage 3: The last minutes before the landing",
+   "ja": "第3段階: 上陸直前",
+   "zh-TW": "第三階段：登陸前的最後時刻",
+   "th": "ขั้น|ที่ 3: นาที|สุดท้าย|ก่อน|ยก|พล|ขึ้น|บก",
+   "vi": "Giai đoạn 3: Những phút cuối trước giờ đổ bộ"
+  },
+  "mk_norm_s4_title": {
+   "en": "Stage 4: Omaha Beach",
+   "ja": "第4段階: オマハ・ビーチ",
+   "zh-TW": "第四階段：奧馬哈海灘",
+   "th": "ขั้น|ที่ 4: หาด|โอมาฮา",
+   "vi": "Giai đoạn 4: Bãi Omaha"
+  },
+  "mk_norm_s5_title": {
+   "en": "Stage 5: The guns in the lane",
+   "ja": "第5段階: 小道に隠された砲",
+   "zh-TW": "第五階段：小路上的火砲",
+   "th": "ขั้น|ที่ 5: ปืน|ใน|ทาง|เล็ก",
+   "vi": "Giai đoạn 5: Những khẩu pháo trong đường làng"
+  },
+  "mk_norm_s6_title": {
+   "en": "Stage 6: The counter-attack",
+   "ja": "第6段階: 反撃",
+   "zh-TW": "第六階段：反擊",
+   "th": "ขั้น|ที่ 6: การ|ตี|โต้",
+   "vi": "Giai đoạn 6: Cuộc phản công"
+  },
+  "mk_norm_s7_title": {
+   "en": "Stage 7: Dusk",
+   "ja": "第7段階: 夕暮れ",
+   "zh-TW": "第七階段：黃昏",
+   "th": "ขั้น|ที่ 7: พลบ|ค่ำ",
+   "vi": "Giai đoạn 7: Trời sẩm tối"
+  },
+  "mk_norm_s8_title": {
+   "en": "Stage 8: Attack from the sea",
+   "ja": "第8段階: 海からの襲撃",
+   "zh-TW": "第八階段：來自海上的攻擊",
+   "th": "ขั้น|ที่ 8: การ|โจมตี|จาก|ทะเล",
+   "vi": "Giai đoạn 8: Đòn đánh từ phía biển"
+  },
+  "mk_norm_obj_p1": {
+   "en": "Bring 24 of the 48 landing craft to Omaha Beach and keep 450 men there",
+   "ja": "上陸用舟艇48隻のうち24隻をオマハ・ビーチに到達させ、海岸の兵員450名を維持せよ",
+   "zh-TW": "讓48艘登陸艇中的24艘抵達奧馬哈海灘，並保住岸上450名士兵",
+   "th": "พา|เรือ|ยก|พล 24 จาก 48 ลำ|ขึ้น|หาด|โอมาฮา และ|รักษา|กำลัง|ทหาร|บน|หาด|ไว้ 450 นาย",
+   "vi": "Đưa 24 trong 48 xuồng đổ bộ lên bãi Omaha và giữ được 450 lính ở đó"
+  },
+  "mk_norm_obj_p2": {
+   "en": "Keep at least three of the five anchored transports afloat",
+   "ja": "停泊中の輸送船5隻のうち3隻以上を守れ",
+   "zh-TW": "五艘下錨的運輸艦至少保住三艘",
+   "th": "รักษา|เรือ|ลำเลียง|ที่|ทอด|สมอ|ให้|เหลือ|อย่างน้อย 3 จาก 5 ลำ",
+   "vi": "Giữ ít nhất ba trong năm tàu vận tải đang neo không bị chìm"
+  },
+  "mk_norm_obj_p3": {
+   "en": "Stop the three armoured columns: no more than one may reach the beach",
+   "ja": "3つの装甲縦隊を阻止せよ。海岸への到達は1つまで",
+   "zh-TW": "攔住三支裝甲縱隊：最多只能讓一支抵達海灘",
+   "th": "หยุด|ขบวน|ยาน|เกราะ|ทั้ง 3 ขบวน: ให้|ถึง|หาด|ได้|ไม่|เกิน 1 ขบวน",
+   "vi": "Chặn ba đoàn xe thiết giáp: không để quá một đoàn tới bãi"
+  },
+  "mk_norm_obj_s1": {
+   "en": "Destroy the six casemates at Pointe du Hoc with ship guns",
+   "ja": "艦砲でオック岬の6基の砲郭を破壊せよ",
+   "zh-TW": "以艦砲摧毀奧克角的六座砲堡",
+   "th": "ใช้|ปืน|เรือ|ทำลาย|ป้อม|ปืน 6 แห่ง|ที่|ปวงต์|ดู|ออก",
+   "vi": "Dùng pháo hạm phá sáu lô cốt pháo ở Pointe du Hoc"
+  },
+  "mk_norm_obj_s2": {
+   "en": "Destroy at least 14 of the 18 strongpoints above the beach",
+   "ja": "海岸を見下ろす18か所の拠点のうち14か所以上を破壊せよ",
+   "zh-TW": "海灘上方的18處據點至少摧毀14處",
+   "th": "ทำลาย|ที่|มั่น|เหนือ|หาด|อย่างน้อย 14 จาก 18 แห่ง",
+   "vi": "Phá ít nhất 14 trong 18 cứ điểm phía trên bãi"
+  },
+  "mk_norm_obj_s3": {
+   "en": "Find the five hidden guns behind Pointe du Hoc and destroy them",
+   "ja": "オック岬の後方に隠された5門の砲を見つけて破壊せよ",
+   "zh-TW": "找出奧克角後方藏匿的五門火砲並加以摧毀",
+   "th": "ค้นหา|ปืน 5 กระบอก|ที่|ซ่อน|อยู่|หลัง|ปวงต์|ดู|ออก แล้ว|ทำลาย",
+   "vi": "Tìm và phá năm khẩu pháo giấu phía sau Pointe du Hoc"
+  },
+  "mk_norm_obj_s4": {
+   "en": "Bomb the concrete strongpoints WN72 and WN61 at the two ends of the beach before the landing",
+   "ja": "上陸前に、海岸の両端にあるコンクリート拠点WN72とWN61を爆撃せよ",
+   "zh-TW": "登陸前轟炸海灘兩端的混凝土據點 WN72 與 WN61",
+   "th": "ทิ้ง|ระเบิด|ที่|มั่น|คอนกรีต WN72 และ WN61 ที่|ปลาย|หาด|ทั้ง|สอง|ด้าน|ก่อน|ยก|พล|ขึ้น|บก",
+   "vi": "Ném bom hai cứ điểm bê tông WN72 và WN61 ở hai đầu bãi trước giờ đổ bộ"
+  },
+  "mk_norm_obj_s5": {
+   "en": "Send four destroyers, or all that are left, to the two ends of the anchorage",
+   "ja": "駆逐艦4隻、または残る全艦を停泊地の両端に配置せよ",
+   "zh-TW": "派四艘驅逐艦或剩下的全部驅逐艦前往錨地兩端",
+   "th": "ส่ง|เรือ|พิฆาต 4 ลำ หรือ|ทุก|ลำ|ที่|เหลือ ไป|ที่|ปลาย|ทั้ง|สอง|ด้าน|ของ|จุด|ทอด|สมอ",
+   "vi": "Đưa bốn khu trục hạm, hoặc tất cả tàu còn lại, tới hai đầu khu neo tàu"
+  },
+  "mk_norm_obj_h1": {
+   "en": "Lose no warship",
+   "ja": "軍艦を1隻も失うな",
+   "zh-TW": "不損失任何一艘軍艦",
+   "th": "อย่า|เสีย|เรือ|รบ|แม้แต่|ลำ|เดียว",
+   "vi": "Không để mất tàu chiến nào"
+  },
+  "mk_norm_dlg_s1": {
+   "en": "You lead a B-17 squadron. Fly to the coast, choose a marked strongpoint and drop your bombs on it.",
+   "ja": "君はB-17飛行隊を率いる。海岸へ飛び、印の付いた拠点を選んで爆弾を落とせ。",
+   "zh-TW": "你率領一個B-17中隊。飛向海岸，選定一處標記的據點投彈。",
+   "th": "คุณ|นำ|ฝูงบิน B-17 บิน|ไป|ที่|ชายฝั่ง เลือก|ที่|มั่น|ที่|มี|เครื่องหมาย แล้ว|ทิ้ง|ระเบิด",
+   "vi": "Anh dẫn một phi đội B-17. Bay vào bờ, chọn một cứ điểm được đánh dấu và thả bom xuống đó."
+  },
+  "mk_norm_dlg_s2": {
+   "en": "Ship guns now. Shell the casemates of Pointe du Hoc in the west, then the strongpoints above the beach.",
+   "ja": "次は艦砲だ。西のオック岬の砲郭を撃ち、続いて海岸を見下ろす拠点を撃て。",
+   "zh-TW": "現在輪到艦砲。先轟擊西面奧克角的砲堡，再打海灘上方的據點。",
+   "th": "ถึง|คราว|ปืน|เรือ ยิง|ป้อม|ปืน|ที่|ปวงต์|ดู|ออก|ทาง|ตะวันตก แล้ว|ยิง|ที่|มั่น|เหนือ|หาด",
+   "vi": "Giờ tới pháo hạm. Bắn các lô cốt pháo ở Pointe du Hoc phía tây, rồi các cứ điểm phía trên bãi."
+  },
+  "mk_norm_dlg_s3": {
+   "en": "Bombs for the concrete strongpoints WN72 and WN61, machine guns for the open machine-gun posts.",
+   "ja": "コンクリート拠点WN72とWN61には爆弾を、掩蓋のない機銃陣地には機銃を使え。",
+   "zh-TW": "混凝土據點 WN72 與 WN61 用炸彈，露天機槍陣地用機槍。",
+   "th": "ใช้|ระเบิด|กับ|ที่|มั่น|คอนกรีต WN72 และ WN61 ใช้|ปืน|กล|กับ|รัง|ปืน|กล|ที่|เปิด|โล่ง",
+   "vi": "Bom dành cho hai cứ điểm bê tông WN72 và WN61, súng máy dành cho các ổ súng máy lộ thiên."
+  },
+  "mk_norm_dlg_s4": {
+   "en": "The landing craft are on their way. Destroyers, go close to the shore and silence whatever fires at them.",
+   "ja": "上陸用舟艇が向かっている。駆逐艦は岸に寄り、舟艇を撃つ敵を黙らせろ。",
+   "zh-TW": "登陸艇正駛向海灘。驅逐艦靠近岸邊，壓制一切向登陸艇開火的陣地。",
+   "th": "เรือ|ยก|พล|กำลัง|มุ่ง|หน้า|เข้า|หาด เรือ|พิฆาต|เข้า|ใกล้|ฝั่ง แล้ว|หยุด|ทุก|จุด|ที่|ยิง|ใส่|เรือ|ยก|พล",
+   "vi": "Xuồng đổ bộ đang vào bờ. Khu trục hạm áp sát bờ, dập tắt mọi thứ đang bắn vào xuồng."
+  },
+  "mk_norm_dlg_s5": {
+   "en": "The guns of Pointe du Hoc must be in a lane inland. Fly over the three marked places and look.",
+   "ja": "オック岬の砲は内陸の小道にあるはずだ。印の付いた3か所の上空を飛んで探せ。",
+   "zh-TW": "奧克角的火砲一定藏在內陸的小路上。飛越三處標記地點搜索。",
+   "th": "ปืน|ของ|ปวงต์|ดู|ออก|ต้อง|อยู่|ใน|ทาง|เล็ก|ลึก|เข้าไป บิน|เหนือ|จุด|ที่|มี|เครื่องหมาย|ทั้ง 3 แห่ง|แล้ว|มองหา",
+   "vi": "Pháo của Pointe du Hoc hẳn nằm trong một con đường làng phía sau. Bay qua ba chỗ được đánh dấu mà tìm."
+  },
+  "mk_norm_dlg_s6": {
+   "en": "The Germans are counter-attacking. Armour comes down the three roads to the beach, planes come from inland.",
+   "ja": "ドイツ軍が反撃してくる。装甲部隊が3本の道を下って海岸へ、航空機は内陸から来る。",
+   "zh-TW": "德軍正在反擊。裝甲部隊沿三條道路直下海灘，飛機則從內陸飛來。",
+   "th": "เยอรมัน|กำลัง|ตี|โต้ ยาน|เกราะ|ลง|มา|ตาม|ถนน 3 สาย|สู่|หาด เครื่องบิน|มา|จาก|ใน|แผ่นดิน",
+   "vi": "Quân Đức phản công. Thiết giáp theo ba con đường xuống bãi, máy bay từ đất liền bay ra."
+  },
+  "mk_norm_dlg_s7": {
+   "en": "Night is falling. Put the destroyers between the anchored ships and the open sea.",
+   "ja": "日が暮れる。駆逐艦を停泊中の艦船と外海の間に置け。",
+   "zh-TW": "夜幕將至。把驅逐艦部署在下錨船隻與外海之間。",
+   "th": "ใกล้|ค่ำ|แล้ว วาง|เรือ|พิฆาต|ไว้|ระหว่าง|เรือ|ที่|ทอด|สมอ|กับ|ทะเล|เปิด",
+   "vi": "Trời sắp tối. Đặt khu trục hạm giữa các tàu đang neo và biển khơi."
+  },
+  "mk_norm_dlg_s8": {
+   "en": "Here they come. Shoot down the bombers and sink the boats before they reach the transports.",
+   "ja": "来たぞ。輸送船に届く前に爆撃機を撃ち落とし、艇を沈めろ。",
+   "zh-TW": "他們來了。在敵人接近運輸艦之前，擊落轟炸機、擊沉快艇。",
+   "th": "พวก|มัน|มา|แล้ว ยิง|เครื่องบิน|ทิ้ง|ระเบิด|ให้|ตก และ|จม|เรือ|เร็ว|ก่อน|ถึง|เรือ|ลำเลียง",
+   "vi": "Chúng tới rồi. Bắn rơi máy bay ném bom và đánh chìm xuồng phóng lôi trước khi chúng tới được tàu vận tải."
+  },
+  "mk_norm_offer": {
+   "en": "Press #Mission.KeyName# to take over #Mission.OfferName#",
+   "ja": "#Mission.KeyName#キーで指揮を引き継ぐ: #Mission.OfferName#",
+   "zh-TW": "按 #Mission.KeyName# 鍵接管：#Mission.OfferName#",
+   "th": "กด #Mission.KeyName# เพื่อ|รับ|ช่วง|บังคับ #Mission.OfferName#",
+   "vi": "Nhấn #Mission.KeyName# để nhận quyền chỉ huy #Mission.OfferName#"
+  },
+  "mk_norm_taken": {
+   "en": "You command #Mission.OfferName#",
+   "ja": "指揮中: #Mission.OfferName#",
+   "zh-TW": "你正在指揮：#Mission.OfferName#",
+   "th": "คุณ|บังคับ #Mission.OfferName#",
+   "vi": "Anh đang chỉ huy #Mission.OfferName#"
+  },
+  "mk_norm_ready": {
+   "en": "The screen is in place. Press #Mission.KeyName# to go on",
+   "ja": "警戒線の配置完了。#Mission.KeyName#キーで先へ進む",
+   "zh-TW": "警戒線已就位。按 #Mission.KeyName# 鍵繼續",
+   "th": "แนว|คุ้มกัน|พร้อม|แล้ว กด #Mission.KeyName# เพื่อ|ไป|ต่อ",
+   "vi": "Màn chắn đã vào vị trí. Nhấn #Mission.KeyName# để tiếp tục"
+  },
+  "mk_norm_dlg_s2b": {
+   "en": "Small groups of German planes are about. Shoot them down: they will be missing from the counter-attack.",
+   "ja": "ドイツ機の小編隊が飛び回っている。撃ち落とせ。その分、反撃の機数が減る。",
+   "zh-TW": "附近有零星德機。擊落它們，反擊時敵機就會減少。",
+   "th": "มี|เครื่องบิน|เยอรมัน|กลุ่ม|เล็ก|บิน|อยู่ ยิง|ให้|ตก: ตอน|ตี|โต้|ศัตรู|จะ|มี|เครื่องบิน|น้อย|ลง",
+   "vi": "Có vài tốp nhỏ máy bay Đức quanh đây. Bắn rơi chúng: lúc phản công địch sẽ thiếu máy bay."
+  },
+  "mk_norm_dlg_s4b": {
+   "en": "Every strongpoint still standing fires at the landing craft now.",
+   "ja": "残っている拠点はすべて上陸用舟艇を撃ってくる。",
+   "zh-TW": "所有尚未摧毀的據點現在都會向登陸艇開火。",
+   "th": "ที่|มั่น|ทุก|แห่ง|ที่|ยัง|เหลือ|จะ|ยิง|ใส่|เรือ|ยก|พล|แล้ว",
+   "vi": "Cứ điểm nào còn đứng vững thì lúc này đều bắn vào xuồng đổ bộ."
+  },
+  "mk_norm_dlg_drop": {
+   "en": "Bombs away. Turn for home.",
+   "ja": "爆弾投下。帰投せよ。",
+   "zh-TW": "炸彈已投下。返航。",
+   "th": "ทิ้ง|ระเบิด|แล้ว บิน|กลับ|ฐาน",
+   "vi": "Bom đã thả. Quay về."
+  },
+  "mk_norm_dlg_hoc": {
+   "en": "Pointe du Hoc is silent. The Rangers report empty casemates: the guns were moved inland.",
+   "ja": "オック岬は沈黙した。レンジャー部隊の報告では砲郭は空だ。砲は内陸へ移されている。",
+   "zh-TW": "奧克角沉寂了。遊騎兵報告砲堡是空的：火砲已移往內陸。",
+   "th": "ปวงต์|ดู|ออก|เงียบ|แล้ว หน่วย|เรนเจอร์|รายงาน|ว่า|ป้อม|ปืน|ว่าง|เปล่า: ปืน|ถูก|ย้าย|ลึก|เข้าไป",
+   "vi": "Pointe du Hoc đã im tiếng. Biệt kích Rangers báo các lô cốt trống không: pháo đã dời vào trong."
+  },
+  "mk_norm_dlg_wave": {
+   "en": "The next wave is heading for the beach.",
+   "ja": "次の上陸波が海岸へ向かっている。",
+   "zh-TW": "下一波正駛向海灘。",
+   "th": "ระลอก|ต่อไป|กำลัง|มุ่ง|หน้า|เข้า|หาด",
+   "vi": "Đợt tiếp theo đang tiến vào bãi."
+  },
+  "mk_norm_dlg_half": {
+   "en": "Half of the needed landing craft are ashore.",
+   "ja": "必要な上陸用舟艇の半数が到達した。",
+   "zh-TW": "所需登陸艇已有一半抵達。",
+   "th": "เรือ|ยก|พล|ขึ้น|ฝั่ง|แล้ว|ครึ่ง|หนึ่ง|ของ|จำนวน|ที่|ต้องการ",
+   "vi": "Một nửa số xuồng cần thiết đã lên bờ."
+  },
+  "mk_norm_dlg_enough": {
+   "en": "Enough landing craft are ashore. Bring in the rest.",
+   "ja": "必要な数の舟艇が到達した。残りも上陸させろ。",
+   "zh-TW": "抵達的登陸艇已足夠。把其餘的也送上岸。",
+   "th": "เรือ|ยก|พล|ขึ้น|ฝั่ง|ครบ|ตาม|ต้องการ|แล้ว พา|ที่|เหลือ|เข้า|มา",
+   "vi": "Đã đủ số xuồng lên bờ. Đưa nốt số còn lại vào."
+  },
+  "mk_norm_dlg_free": {
+   "en": "The beach is silent. The last craft land unhindered.",
+   "ja": "海岸は沈黙した。残る舟艇は妨害なく上陸する。",
+   "zh-TW": "海灘已沉寂。最後的登陸艇將暢通無阻地登陸。",
+   "th": "ชายหาด|เงียบ|แล้ว เรือ|ชุด|สุด|ท้าย|ขึ้น|ฝั่ง|ได้|โดย|ไม่|มี|ใคร|ขัด|ขวาง",
+   "vi": "Bãi biển đã im tiếng súng. Những xuồng cuối cùng đổ bộ không bị cản trở."
+  },
+  "mk_norm_dlg_lane": {
+   "en": "Nothing in this lane. Look at the next marker.",
+   "ja": "この小道には何もない。次の印を調べろ。",
+   "zh-TW": "這條小路上什麼也沒有。去看下一個標記。",
+   "th": "ทาง|เล็ก|นี้|ไม่|มี|อะไร ไป|ดู|เครื่องหมาย|ถัดไป",
+   "vi": "Đường làng này không có gì. Xem chỗ được đánh dấu tiếp theo."
+  },
+  "mk_norm_dlg_found": {
+   "en": "There they are, under the hedge! Destroy the five guns.",
+   "ja": "いたぞ、生け垣の下だ！5門の砲を破壊せよ。",
+   "zh-TW": "找到了，就在樹籬下！摧毀那五門火砲。",
+   "th": "เจอ|แล้ว อยู่|ใต้|แนว|พุ่ม|ไม้! ทำลาย|ปืน|ทั้ง 5 กระบอก",
+   "vi": "Kia rồi, dưới hàng rào cây! Phá năm khẩu pháo đi."
+  },
+  "mk_norm_dlg_rangers": {
+   "en": "The Rangers have found the guns. They are marked now.",
+   "ja": "レンジャー部隊が砲を発見した。位置に印を付けた。",
+   "zh-TW": "遊騎兵找到火砲了。位置已標出。",
+   "th": "หน่วย|เรนเจอร์|พบ|ปืน|แล้ว ทำ|เครื่องหมาย|ไว้|ให้|แล้ว",
+   "vi": "Rangers đã tìm ra các khẩu pháo. Giờ chúng đã được đánh dấu."
+  },
+  "mk_norm_dlg_fire": {
+   "en": "The guns in the lane open fire on the beach!",
+   "ja": "小道の砲が海岸を撃ち始めた！",
+   "zh-TW": "小路上的火砲向海灘開火了！",
+   "th": "ปืน|ใน|ทาง|เล็ก|เปิด|ฉาก|ยิง|ใส่|หาด|แล้ว!",
+   "vi": "Pháo trong đường làng bắt đầu nã xuống bãi!"
+  },
+  "mk_norm_dlg_col": {
+   "en": "An armoured column is rolling towards the beach! Flares mark it. Stop it with bombs, or with ship guns on the last slope.",
+   "ja": "装甲縦隊が海岸へ向かっている！照明弾が目印だ。爆弾で、または最後の坂で艦砲を使って止めろ。",
+   "zh-TW": "一支裝甲縱隊正駛向海灘！照明彈標出了位置。用炸彈，或在最後的斜坡上用艦砲攔住它。",
+   "th": "ขบวน|ยาน|เกราะ|กำลัง|มุ่ง|หน้า|สู่|หาด! พลุ|ส่อง|บอก|ตำแหน่ง|ไว้ หยุด|ด้วย|ระเบิด หรือ|ปืน|เรือ|เมื่อ|ถึง|เนิน|สุดท้าย",
+   "vi": "Một đoàn thiết giáp đang tiến xuống bãi! Có pháo sáng đánh dấu. Chặn nó bằng bom, hoặc bằng pháo hạm ở đoạn dốc cuối."
+  },
+  "mk_norm_dlg_colgone": {
+   "en": "The column is destroyed.",
+   "ja": "縦隊を撃滅した。",
+   "zh-TW": "縱隊已被殲滅。",
+   "th": "ขบวน|ถูก|ทำลาย|แล้ว",
+   "vi": "Đoàn xe đã bị tiêu diệt."
+  },
+  "mk_norm_dlg_reach": {
+   "en": "A column has broken through to the beach. Many men are lost.",
+   "ja": "縦隊が海岸まで突破した。多くの兵を失った。",
+   "zh-TW": "一支縱隊突破到海灘。我軍傷亡慘重。",
+   "th": "ขบวน|หนึ่ง|ฝ่า|มา|ถึง|หาด|แล้ว เรา|เสีย|ทหาร|ไป|มาก",
+   "vi": "Một đoàn xe đã đột phá ra tới bãi. Ta mất nhiều lính."
+  },
+  "mk_norm_dlg_stuck": {
+   "en": "A column is stuck on its road. It will not reach the beach.",
+   "ja": "縦隊が道で立ち往生した。海岸には届かない。",
+   "zh-TW": "一支縱隊受困於途中，到不了海灘。",
+   "th": "ขบวน|หนึ่ง|ติด|อยู่|บน|ถนน จะ|มา|ไม่|ถึง|หาด",
+   "vi": "Một đoàn xe bị kẹt trên đường. Nó sẽ không ra tới bãi."
+  },
+  "mk_norm_dlg_planes": {
+   "en": "German planes from inland!",
+   "ja": "内陸からドイツ機！",
+   "zh-TW": "德機從內陸飛來！",
+   "th": "เครื่องบิน|เยอรมัน|มา|จาก|ใน|แผ่นดิน!",
+   "vi": "Máy bay Đức từ đất liền!"
+  },
+  "mk_norm_dlg_night": {
+   "en": "Bombers and torpedo boats are coming for the anchored ships!",
+   "ja": "爆撃機と魚雷艇が停泊中の艦船を狙っている！",
+   "zh-TW": "轟炸機和魚雷艇正撲向下錨的船隻！",
+   "th": "เครื่องบิน|ทิ้ง|ระเบิด|และ|เรือ|ตอร์ปิโด|กำลัง|มุ่ง|ใส่|เรือ|ที่|ทอด|สมอ!",
+   "vi": "Máy bay ném bom và xuồng phóng lôi đang nhắm vào các tàu neo!"
+  },
+  "mk_norm_dlg_uboat": {
+   "en": "A periscope! There is a submarine near the anchorage.",
+   "ja": "潜望鏡だ！停泊地の近くに潜水艦がいる。",
+   "zh-TW": "潛望鏡！錨地附近有潛艦。",
+   "th": "กล้อง|ตา|เรือ! มี|เรือ|ดำน้ำ|อยู่|ใกล้|จุด|ทอด|สมอ",
+   "vi": "Kính tiềm vọng! Có tàu ngầm gần khu neo."
+  },
+  "mk_norm_score_main": {
+   "en": "Craft ashore: #Mission.Ashore# (24 needed), men: #Mission.Men# (450 needed), transports: #Mission.TrLeft# of 5",
+   "ja": "到達した舟艇: #Mission.Ashore# (必要24)、兵員: #Mission.Men# (必要450)、輸送船: 5隻中#Mission.TrLeft#",
+   "zh-TW": "已抵岸登陸艇：#Mission.Ashore#（需24），士兵：#Mission.Men#（需450），運輸艦：#Mission.TrLeft#/5",
+   "th": "เรือ|ขึ้น|ฝั่ง: #Mission.Ashore# (ต้องการ 24) ทหาร: #Mission.Men# (ต้องการ 450) เรือ|ลำเลียง: #Mission.TrLeft# จาก 5",
+   "vi": "Xuồng lên bờ: #Mission.Ashore# (cần 24), lính: #Mission.Men# (cần 450), tàu vận tải: #Mission.TrLeft# trên 5"
+  },
+  "mk_norm_score_bomb": {
+   "en": "Strongpoints left: #Mission.PostsLeft# of 18",
+   "ja": "残る拠点: 18か所中#Mission.PostsLeft#",
+   "zh-TW": "剩餘據點：#Mission.PostsLeft#/18",
+   "th": "ที่|มั่น|ที่|เหลือ: #Mission.PostsLeft# จาก 18",
+   "vi": "Cứ điểm còn lại: #Mission.PostsLeft# trên 18"
+  },
+  "mk_norm_score_ship": {
+   "en": "Casemates left: #Mission.HocLeft# of 6, strongpoints: #Mission.PostsLeft# of 18, air groups shot down: #Mission.RaidersShot#",
+   "ja": "残る砲郭: 6基中#Mission.HocLeft#、拠点: 18か所中#Mission.PostsLeft#、撃墜した編隊: #Mission.RaidersShot#",
+   "zh-TW": "剩餘砲堡：#Mission.HocLeft#/6，據點：#Mission.PostsLeft#/18，擊落敵機小隊：#Mission.RaidersShot#",
+   "th": "ป้อม|ปืน|ที่|เหลือ: #Mission.HocLeft# จาก 6 ที่|มั่น: #Mission.PostsLeft# จาก 18 กลุ่ม|เครื่องบิน|ที่|ยิง|ตก: #Mission.RaidersShot#",
+   "vi": "Lô cốt pháo còn lại: #Mission.HocLeft# trên 6, cứ điểm: #Mission.PostsLeft# trên 18, tốp máy bay bắn rơi: #Mission.RaidersShot#"
+  },
+  "mk_norm_score_hour": {
+   "en": "Concrete strongpoints left: #Mission.EndsLeft# of 2, all strongpoints: #Mission.PostsLeft# of 18. Landing in #Mission.TimeLeft# s",
+   "ja": "残るコンクリート拠点: 2か所中#Mission.EndsLeft#、全拠点: 18か所中#Mission.PostsLeft#。上陸まで#Mission.TimeLeft#秒",
+   "zh-TW": "剩餘混凝土據點：#Mission.EndsLeft#/2，全部據點：#Mission.PostsLeft#/18。距登陸#Mission.TimeLeft#秒",
+   "th": "ที่|มั่น|คอนกรีต|ที่|เหลือ: #Mission.EndsLeft# จาก 2 ที่|มั่น|ทั้งหมด: #Mission.PostsLeft# จาก 18 ยก|พล|ใน #Mission.TimeLeft# วินาที",
+   "vi": "Cứ điểm bê tông còn lại: #Mission.EndsLeft# trên 2, tất cả cứ điểm: #Mission.PostsLeft# trên 18. Đổ bộ sau #Mission.TimeLeft# giây"
+  },
+  "mk_norm_score_land": {
+   "en": "Craft on the way: #Mission.Afloat#, lost: #Mission.Lost#, strongpoints firing: #Mission.PostsLeft#",
+   "ja": "航行中の舟艇: #Mission.Afloat#、喪失: #Mission.Lost#、射撃中の拠点: #Mission.PostsLeft#",
+   "zh-TW": "航行中的登陸艇：#Mission.Afloat#，損失：#Mission.Lost#，開火的據點：#Mission.PostsLeft#",
+   "th": "เรือ|กำลัง|เข้า: #Mission.Afloat# เสีย|แล้ว: #Mission.Lost# ที่|มั่น|ที่|ยิง|อยู่: #Mission.PostsLeft#",
+   "vi": "Xuồng đang vào: #Mission.Afloat#, đã mất: #Mission.Lost#, cứ điểm đang bắn: #Mission.PostsLeft#"
+  },
+  "mk_norm_score_lane": {
+   "en": "Lanes left to search: #Mission.LanesLeft#",
+   "ja": "未捜索の小道: #Mission.LanesLeft#",
+   "zh-TW": "尚待搜索的小路：#Mission.LanesLeft#",
+   "th": "ทาง|เล็ก|ที่|ยัง|ไม่ได้|ค้น: #Mission.LanesLeft#",
+   "vi": "Đường làng chưa tìm: #Mission.LanesLeft#"
+  },
+  "mk_norm_score_guns": {
+   "en": "Hidden guns left: #Mission.GunsLeft# of 5",
+   "ja": "残る隠し砲: 5門中#Mission.GunsLeft#",
+   "zh-TW": "剩餘藏匿火砲：#Mission.GunsLeft#/5",
+   "th": "ปืน|ซ่อน|ที่|เหลือ: #Mission.GunsLeft# จาก 5",
+   "vi": "Pháo giấu còn lại: #Mission.GunsLeft# trên 5"
+  },
+  "mk_norm_score_col": {
+   "en": "Column #Mission.ColName#: #Mission.ColLeft# vehicles, #Mission.ColTime# s to the beach. Columns through: #Mission.ColReached#",
+   "ja": "縦隊#Mission.ColName#: #Mission.ColLeft#両、海岸まで#Mission.ColTime#秒。突破した縦隊: #Mission.ColReached#",
+   "zh-TW": "#Mission.ColName#縱隊：#Mission.ColLeft#輛，#Mission.ColTime#秒後抵達海灘。已突破縱隊：#Mission.ColReached#",
+   "th": "ขบวน #Mission.ColName#: #Mission.ColLeft# คัน ถึง|หาด|ใน #Mission.ColTime# วินาที ขบวน|ที่|ผ่าน|ได้: #Mission.ColReached#",
+   "vi": "Đoàn xe #Mission.ColName#: #Mission.ColLeft# xe, còn #Mission.ColTime# giây tới bãi. Đoàn đã lọt: #Mission.ColReached#"
+  },
+  "mk_norm_score_nocol": {
+   "en": "No column in sight. Columns through: #Mission.ColReached#, hidden guns left: #Mission.GunsLeft#",
+   "ja": "縦隊なし。突破した縦隊: #Mission.ColReached#、残る隠し砲: #Mission.GunsLeft#",
+   "zh-TW": "目前沒有縱隊。已突破縱隊：#Mission.ColReached#，剩餘藏匿火砲：#Mission.GunsLeft#",
+   "th": "ยัง|ไม่|มี|ขบวน ขบวน|ที่|ผ่าน|ได้: #Mission.ColReached# ปืน|ซ่อน|ที่|เหลือ: #Mission.GunsLeft#",
+   "vi": "Chưa thấy đoàn xe. Đoàn đã lọt: #Mission.ColReached#, pháo giấu còn lại: #Mission.GunsLeft#"
+  },
+  "mk_norm_score_dusk": {
+   "en": "Destroyers on the screen: #Mission.Screen# of #Mission.ScreenGoal#",
+   "ja": "警戒線の駆逐艦: #Mission.ScreenGoal#隻中#Mission.Screen#",
+   "zh-TW": "警戒線上的驅逐艦：#Mission.Screen#/#Mission.ScreenGoal#",
+   "th": "เรือ|พิฆาต|ใน|แนว|คุ้มกัน: #Mission.Screen# จาก #Mission.ScreenGoal#",
+   "vi": "Khu trục hạm đã vào màn chắn: #Mission.Screen# trên #Mission.ScreenGoal#"
+  },
+  "mk_norm_score_sea": {
+   "en": "Torpedo boats and submarine: #Mission.SeaLeft#, bombers: #Mission.AirLeft#. Hold out for #Mission.TimeLeft# s",
+   "ja": "魚雷艇と潜水艦: #Mission.SeaLeft#、爆撃機: #Mission.AirLeft#。あと#Mission.TimeLeft#秒持ちこたえろ",
+   "zh-TW": "魚雷艇與潛艦：#Mission.SeaLeft#，轟炸機：#Mission.AirLeft#。再堅守#Mission.TimeLeft#秒",
+   "th": "เรือ|ตอร์ปิโด|และ|เรือ|ดำน้ำ: #Mission.SeaLeft# เครื่องบิน|ทิ้ง|ระเบิด: #Mission.AirLeft# ยืนหยัด|อีก #Mission.TimeLeft# วินาที",
+   "vi": "Xuồng phóng lôi và tàu ngầm: #Mission.SeaLeft#, máy bay ném bom: #Mission.AirLeft#. Cầm cự thêm #Mission.TimeLeft# giây"
+  },
+  "mk_norm_win": {
+   "en": "Omaha Beach is ours, and the fleet lies safe off the coast.",
+   "ja": "オマハ・ビーチは我々のものだ。艦隊も沖で無事だ。",
+   "zh-TW": "奧馬哈海灘已在我軍手中，艦隊安然停泊在外海。",
+   "th": "หาด|โอมาฮา|เป็น|ของ|เรา|แล้ว และ|กองเรือ|ปลอดภัย|อยู่|นอก|ฝั่ง",
+   "vi": "Bãi Omaha đã thuộc về ta, và hạm đội vẫn an toàn ngoài khơi."
+  },
+  "mk_norm_fail_craft": {
+   "en": "Too few landing craft are left. The landing has failed.",
+   "ja": "残った上陸用舟艇が少なすぎる。上陸は失敗した。",
+   "zh-TW": "剩下的登陸艇太少。登陸失敗。",
+   "th": "เรือ|ยก|พล|เหลือ|น้อย|เกินไป การ|ยก|พล|ขึ้น|บก|ล้มเหลว",
+   "vi": "Còn quá ít xuồng đổ bộ. Cuộc đổ bộ thất bại."
+  },
+  "mk_norm_fail_men": {
+   "en": "Too few men are left on the beach. The landing has failed.",
+   "ja": "海岸に残る兵が少なすぎる。上陸は失敗した。",
+   "zh-TW": "海灘上剩下的士兵太少。登陸失敗。",
+   "th": "ทหาร|บน|หาด|เหลือ|น้อย|เกินไป การ|ยก|พล|ขึ้น|บก|ล้มเหลว",
+   "vi": "Trên bãi còn quá ít lính. Cuộc đổ bộ thất bại."
+  },
+  "mk_norm_fail_transports": {
+   "en": "Three transports are lost. The landing is called off.",
+   "ja": "輸送船3隻を失った。上陸は中止だ。",
+   "zh-TW": "已損失三艘運輸艦。登陸行動取消。",
+   "th": "เสีย|เรือ|ลำเลียง|ไป 3 ลำ|แล้ว ยกเลิก|การ|ยก|พล|ขึ้น|บก",
+   "vi": "Đã mất ba tàu vận tải. Cuộc đổ bộ bị hủy."
+  },
+  "mk_norm_fail_fleet": {
+   "en": "The last warship is lost. Nobody covers the landing any more.",
+   "ja": "最後の軍艦を失った。もはや上陸を援護する者はいない。",
+   "zh-TW": "最後一艘軍艦也已沉沒，再也沒有人能掩護登陸。",
+   "th": "เสีย|เรือ|รบ|ลำ|สุด|ท้าย|แล้ว ไม่|มี|ใคร|คุ้มกัน|การ|ยก|พล|ขึ้น|บก|อีก",
+   "vi": "Chiến hạm cuối cùng đã mất. Không còn ai yểm trợ cuộc đổ bộ nữa."
+  },
+  "mk_norm_fail_columns": {
+   "en": "Two armoured columns have reached the beach. The beach is lost.",
+   "ja": "装甲縦隊2つが海岸に達した。海岸を失った。",
+   "zh-TW": "兩支裝甲縱隊已抵達海灘。海灘失守。",
+   "th": "ขบวน|ยาน|เกราะ 2 ขบวน|มา|ถึง|หาด|แล้ว เรา|เสีย|หาด|ไป",
+   "vi": "Hai đoàn thiết giáp đã tới bãi. Ta mất bãi."
+  }
+ },
+ "unit_select": {"side": "allied", "rows": [{"class_id": 13, "class": "NewYork", "type": "BattleShip", "count": 1, "kind": "designated"}, {"class_id": 234, "class": "TroopTransUS_light", "type": "Cargo", "count": 5, "kind": "designated"}, {"class_id": 252, "class": "Brooklyn", "type": "Cruiser", "count": 2, "kind": "designated"}, {"class_id": 263, "class": "PACK3_Fiji", "type": "Cruiser", "count": 1, "kind": "designated"}, {"class_id": 296, "class": "Gleaves", "type": "Destroyer", "count": 5, "kind": "designated"}, {"class_id": 955, "class": "WyomingCR", "type": "BattleShip", "count": 1, "kind": "designated"}, {"class_id": 959, "class": "VampireCR", "type": "Destroyer", "count": 1, "kind": "designated"}], "changeables": [], "lock": [], "src": "scripts/datatables/missiontree.lua WW2NORM"},
+ "notes": ["Scene, menu entry and the plain script come from tools/newmis (r4_norm.py, lua/ww2_normandy.lua); every wave unit is a hidden unit of that scene, but the B-24 squadrons (SpawnNew: no enumerator of their class in the scene data).", "German side = party Japanese, race German. Stand-ins and changes to history are named in the briefing (r4_norm.py MENU background).", "Men are reckoned by the script; the soldiers on the sand are pictures. The game counts craft only.", "The mock knows landing craft, columns and a bot (mk.mock.landing, scenario.bot): an estimate of the balance from the [assault] rule of the engine, no proof. Every number of \"rules\" is a first guess until it was flown."],
+ "mk": {"script": "lua/ww2_normandy.own.lua", "runtime": "runtime/mk_stages.lua", "key_prefix": "mk_norm_", "log_id": "ww2_normandy", "think": "luaNorm_think", "tick": "luaNorm_think", "hooks": {"setup": "luaNormSetupUnit", "wave": "luaNormWave", "units": "luaNormWaveUnits", "save": "luaNormSave", "load": "luaNormLoad", "say": "luaNormSay", "status": "luaNormStatus", "stage": "luaNormStage", "busy": "luaNormBusy"}, "mock": {"want": {"idle": "lost"}, "skip": ["loss_fleet"], "plants": {"win": "win_careful", "loss": "loss_transports", "hits_ignored": "win_wade", "contact_not_seen": false, "load_forgets_dead": "win_average"}, "landing": {"range": 2650, "hit": 0.04, "gun_range": 1500, "guns": "^[WM][NG]", "sand": 850, "harm": {"Fighter": 0.02, "DiveBomber": 0.1, "LevelBomber": 0.15, "TorpedoBomber": 0.15, "TorpedoBoat": 0.1, "Submarine": 0.1}}, "scenarios": {"win_careful": {"want": "won", "hits": [{"unit": "WN70", "from": 60, "per_min": 1.5, "floor": 0}, {"unit": "WN64", "from": 90, "per_min": 1.5, "floor": 0}, {"unit": "WN65", "from": 120, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_1", "from": 240, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_2", "from": 260, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_3", "from": 280, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_4", "from": 300, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_5", "from": 320, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_6", "from": 340, "per_min": 1.5, "floor": 0}, {"unit": "WN66", "from": 380, "per_min": 1.5, "floor": 0}, {"unit": "MG70", "from": 410, "per_min": 1.5, "floor": 0}, {"unit": "MG65", "from": 440, "per_min": 1.5, "floor": 0}, {"unit": "WN62a", "from": 470, "per_min": 1.5, "floor": 0}, {"unit": "WN72", "from": 640, "per_min": 1.5, "floor": 0}, {"unit": "WN61", "from": 670, "per_min": 1.5, "floor": 0}, {"unit": "MG72", "from": 700, "per_min": 1.5, "floor": 0}, {"unit": "MG61", "from": 730, "per_min": 1.5, "floor": 0}, {"unit": "WN73", "from": 930, "per_min": 1.5, "floor": 0}, {"unit": "WN60", "from": 970, "per_min": 1.5, "floor": 0}], "bot": {"columns": 60, "lane": 60, "raiders": 40, "night": 60, "enter": 8, "visit": ["Lane_C", "Lane_B", "Lane_A"]}}, "win_average": {"want": null, "hits": [{"unit": "WN70", "from": 100, "per_min": 1.5, "floor": 0}, {"unit": "WN64", "from": 130, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_1", "from": 300, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_2", "from": 340, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_3", "from": 380, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_4", "from": 420, "per_min": 1.5, "floor": 0}, {"unit": "WN66", "from": 480, "per_min": 1.5, "floor": 0}, {"unit": "WN72", "from": 630, "per_min": 1.5, "floor": 0}, {"unit": "MG70", "from": 1000, "per_min": 1.5, "floor": 0}, {"unit": "MG65", "from": 1060, "per_min": 1.5, "floor": 0}, {"unit": "MG61", "from": 1120, "per_min": 1.5, "floor": 0}, {"unit": "Ancon", "from": 1700, "per_min": 1.5, "floor": 0}], "bot": {"skip_column": 2, "columns": 120, "lane": 110, "raiders": 80, "night": 110, "enter": 15, "visit": ["Lane_C", "Lane_B", "Lane_A"]}}, "loss_careless": {"want": null, "hits": [{"unit": "WN70", "from": 300, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_1", "from": 400, "per_min": 1.5, "floor": 0}], "bot": {"columns": 165, "lane": null, "raiders": 200, "night": 170, "enter": null, "skip_column": 2}}, "loss_craft": {"want": "lost", "hits": [], "bot": {"columns": 60, "lane": 60, "raiders": 40, "night": 60, "enter": 8, "hit": 0.12}}, "loss_stuck": {"want": "lost", "hits": [{"unit": "WN70", "from": 60, "per_min": 1.5, "floor": 0}, {"unit": "WN64", "from": 90, "per_min": 1.5, "floor": 0}, {"unit": "WN65", "from": 120, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_1", "from": 240, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_2", "from": 260, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_3", "from": 280, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_4", "from": 300, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_5", "from": 320, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_6", "from": 340, "per_min": 1.5, "floor": 0}, {"unit": "WN66", "from": 380, "per_min": 1.5, "floor": 0}, {"unit": "MG70", "from": 410, "per_min": 1.5, "floor": 0}, {"unit": "MG65", "from": 440, "per_min": 1.5, "floor": 0}, {"unit": "WN62a", "from": 470, "per_min": 1.5, "floor": 0}, {"unit": "WN72", "from": 640, "per_min": 1.5, "floor": 0}, {"unit": "WN61", "from": 670, "per_min": 1.5, "floor": 0}, {"unit": "MG72", "from": 700, "per_min": 1.5, "floor": 0}, {"unit": "MG61", "from": 730, "per_min": 1.5, "floor": 0}, {"unit": "WN73", "from": 930, "per_min": 1.5, "floor": 0}, {"unit": "WN60", "from": 970, "per_min": 1.5, "floor": 0}], "bot": {"columns": 60, "lane": 60, "raiders": 40, "night": 60, "enter": 8, "stuck": "sea"}}, "win_wade": {"want": "won", "hits": [{"unit": "WN70", "from": 60, "per_min": 1.5, "floor": 0}, {"unit": "WN64", "from": 90, "per_min": 1.5, "floor": 0}, {"unit": "WN65", "from": 120, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_1", "from": 240, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_2", "from": 260, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_3", "from": 280, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_4", "from": 300, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_5", "from": 320, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_6", "from": 340, "per_min": 1.5, "floor": 0}, {"unit": "WN66", "from": 380, "per_min": 1.5, "floor": 0}, {"unit": "MG70", "from": 410, "per_min": 1.5, "floor": 0}, {"unit": "MG65", "from": 440, "per_min": 1.5, "floor": 0}, {"unit": "WN62a", "from": 470, "per_min": 1.5, "floor": 0}, {"unit": "WN72", "from": 640, "per_min": 1.5, "floor": 0}, {"unit": "WN61", "from": 670, "per_min": 1.5, "floor": 0}, {"unit": "MG72", "from": 700, "per_min": 1.5, "floor": 0}, {"unit": "MG61", "from": 730, "per_min": 1.5, "floor": 0}, {"unit": "WN73", "from": 930, "per_min": 1.5, "floor": 0}, {"unit": "WN60", "from": 970, "per_min": 1.5, "floor": 0}], "bot": {"columns": 60, "lane": 60, "raiders": 40, "night": 60, "enter": 8, "stuck": "sand", "ruins": true, "planes": 900}}, "win_unit_lost": {"want": "won", "hits": [{"unit": "WN70", "from": 60, "per_min": 1.5, "floor": 0}, {"unit": "WN64", "from": 90, "per_min": 1.5, "floor": 0}, {"unit": "WN65", "from": 120, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_1", "from": 240, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_2", "from": 260, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_3", "from": 280, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_4", "from": 300, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_5", "from": 320, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_6", "from": 340, "per_min": 1.5, "floor": 0}, {"unit": "WN66", "from": 380, "per_min": 1.5, "floor": 0}, {"unit": "MG70", "from": 410, "per_min": 1.5, "floor": 0}, {"unit": "MG65", "from": 440, "per_min": 1.5, "floor": 0}, {"unit": "WN62a", "from": 470, "per_min": 1.5, "floor": 0}, {"unit": "WN72", "from": 640, "per_min": 1.5, "floor": 0}, {"unit": "WN61", "from": 670, "per_min": 1.5, "floor": 0}, {"unit": "MG72", "from": 700, "per_min": 1.5, "floor": 0}, {"unit": "MG61", "from": 730, "per_min": 1.5, "floor": 0}, {"unit": "WN73", "from": 930, "per_min": 1.5, "floor": 0}, {"unit": "WN60", "from": 970, "per_min": 1.5, "floor": 0}], "bot": {"columns": 60, "lane": 60, "raiders": 40, "night": 60, "sink": [30, 200, 560, 800, 1010, 1100, 1450], "visit": ["Lane_C", "Lane_B", "Lane_A"]}}, "loss_fleet_gone": {"want": "lost", "hits": [{"unit": "Texas", "from": 250, "per_min": 1.5, "floor": 0}, {"unit": "Arkansas", "from": 270, "per_min": 1.5, "floor": 0}, {"unit": "Glasgow", "from": 290, "per_min": 1.5, "floor": 0}, {"unit": "Montcalm", "from": 310, "per_min": 1.5, "floor": 0}, {"unit": "GeorgesLeygues", "from": 330, "per_min": 1.5, "floor": 0}, {"unit": "Frankford", "from": 350, "per_min": 1.5, "floor": 0}, {"unit": "McCook", "from": 370, "per_min": 1.5, "floor": 0}, {"unit": "Carmick", "from": 390, "per_min": 1.5, "floor": 0}, {"unit": "Doyle", "from": 410, "per_min": 1.5, "floor": 0}, {"unit": "Satterlee", "from": 430, "per_min": 1.5, "floor": 0}, {"unit": "Talybont", "from": 450, "per_min": 1.5, "floor": 0}], "bot": {"raiders": 40, "sink": [620, 630, 640, 650, 660, 670]}}, "win_few_ships": {"want": null, "hits": [{"unit": "WN70", "from": 60, "per_min": 1.5, "floor": 0}, {"unit": "WN64", "from": 90, "per_min": 1.5, "floor": 0}, {"unit": "WN65", "from": 120, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_1", "from": 240, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_2", "from": 260, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_3", "from": 280, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_4", "from": 300, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_5", "from": 320, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_6", "from": 340, "per_min": 1.5, "floor": 0}, {"unit": "WN66", "from": 380, "per_min": 1.5, "floor": 0}, {"unit": "MG70", "from": 410, "per_min": 1.5, "floor": 0}, {"unit": "MG65", "from": 440, "per_min": 1.5, "floor": 0}, {"unit": "WN62a", "from": 470, "per_min": 1.5, "floor": 0}, {"unit": "WN72", "from": 640, "per_min": 1.5, "floor": 0}, {"unit": "WN61", "from": 670, "per_min": 1.5, "floor": 0}, {"unit": "MG72", "from": 700, "per_min": 1.5, "floor": 0}, {"unit": "MG61", "from": 730, "per_min": 1.5, "floor": 0}, {"unit": "WN73", "from": 930, "per_min": 1.5, "floor": 0}, {"unit": "WN60", "from": 970, "per_min": 1.5, "floor": 0}, {"unit": "McCook", "from": 1000, "per_min": 1.5, "floor": 0}, {"unit": "Doyle", "from": 1100, "per_min": 1.5, "floor": 0}, {"unit": "Talybont", "from": 1200, "per_min": 1.5, "floor": 0}], "bot": {"columns": 60, "lane": 60, "raiders": 40, "night": 60, "visit": ["Lane_C", "Lane_B", "Lane_A"]}}, "win_all_out": {"want": null, "hits": [{"unit": "WN73", "from": 60, "per_min": 1.5, "floor": 0}, {"unit": "WN72", "from": 85, "per_min": 1.5, "floor": 0}, {"unit": "WN70", "from": 110, "per_min": 1.5, "floor": 0}, {"unit": "WN66", "from": 135, "per_min": 1.5, "floor": 0}, {"unit": "WN65", "from": 160, "per_min": 1.5, "floor": 0}, {"unit": "WN64", "from": 185, "per_min": 1.5, "floor": 0}, {"unit": "WN62a", "from": 210, "per_min": 1.5, "floor": 0}, {"unit": "WN62b", "from": 235, "per_min": 1.5, "floor": 0}, {"unit": "WN61", "from": 260, "per_min": 1.5, "floor": 0}, {"unit": "WN60", "from": 285, "per_min": 1.5, "floor": 0}, {"unit": "MG72", "from": 310, "per_min": 1.5, "floor": 0}, {"unit": "MG71", "from": 335, "per_min": 1.5, "floor": 0}, {"unit": "MG70", "from": 360, "per_min": 1.5, "floor": 0}, {"unit": "MG65", "from": 385, "per_min": 1.5, "floor": 0}, {"unit": "MG62a", "from": 410, "per_min": 1.5, "floor": 0}, {"unit": "MG62b", "from": 435, "per_min": 1.5, "floor": 0}, {"unit": "MG61", "from": 460, "per_min": 1.5, "floor": 0}, {"unit": "MG60", "from": 485, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_1", "from": 240, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_2", "from": 260, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_3", "from": 280, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_4", "from": 300, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_5", "from": 320, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_6", "from": 340, "per_min": 1.5, "floor": 0}], "bot": {"columns": 60, "lane": 60, "raiders": 40, "night": 60, "enter": 8, "visit": ["Lane_C", "Lane_B", "Lane_A"]}}, "loss_transports": {"want": "lost", "hits": [{"unit": "Ancon", "from": 400, "per_min": 1.5, "floor": 0}, {"unit": "Henrico", "from": 460, "per_min": 1.5, "floor": 0}, {"unit": "SamuelChase", "from": 520, "per_min": 1.5, "floor": 0}]}, "loss_columns": {"want": "lost", "hits": [{"unit": "WN70", "from": 60, "per_min": 1.5, "floor": 0}, {"unit": "WN64", "from": 90, "per_min": 1.5, "floor": 0}, {"unit": "WN65", "from": 120, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_1", "from": 240, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_2", "from": 260, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_3", "from": 280, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_4", "from": 300, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_5", "from": 320, "per_min": 1.5, "floor": 0}, {"unit": "Hoc_6", "from": 340, "per_min": 1.5, "floor": 0}, {"unit": "WN66", "from": 380, "per_min": 1.5, "floor": 0}, {"unit": "MG70", "from": 410, "per_min": 1.5, "floor": 0}, {"unit": "MG65", "from": 440, "per_min": 1.5, "floor": 0}, {"unit": "WN62a", "from": 470, "per_min": 1.5, "floor": 0}, {"unit": "WN72", "from": 640, "per_min": 1.5, "floor": 0}, {"unit": "WN61", "from": 670, "per_min": 1.5, "floor": 0}, {"unit": "MG72", "from": 700, "per_min": 1.5, "floor": 0}, {"unit": "MG61", "from": 730, "per_min": 1.5, "floor": 0}, {"unit": "WN73", "from": 930, "per_min": 1.5, "floor": 0}, {"unit": "WN60", "from": 970, "per_min": 1.5, "floor": 0}], "bot": {"columns": null, "lane": 60, "raiders": 40, "night": 60, "enter": 8}}}}, "flight": {"stand": 5200, "base_s": 99999, "land": {"stage": 9}}},
+ "release": false,
+ "effects": [
+  {"id": "hoc", "what": "Every casemate of Pointe du Hoc that is out takes observers from the guns in the lane: their fire on the beach falls to hoc_share", "count_dead": ["Hoc_1", "Hoc_2", "Hoc_3", "Hoc_4", "Hoc_5", "Hoc_6"], "apply": "luaNormEffectHoc"}
+ ],
+ "rules": {"fields": {"PostsLeft": "strongpoints above the beach that still stand (18)", "HocLeft": "casemates of Pointe du Hoc left (6)", "EndsLeft": "of WN72 and WN61", "RaidersShot": "planes of stage 2 shot down, not those that went home", "BombersDone": "every B-17 squadron has dropped its bombs 25 s ago or is gone", "LandingOver": "all four waves came and no craft is on the way", "Found": "the guns in the lane are found", "LanesLeft": "lanes nobody has looked into", "GunsLeft": "guns in the lane left (5)", "CounterOver": "all three columns are destroyed or have come through", "Ready": "Enter was pressed in stage 7, when the screen stood", "SeaClear": "every night attacker that came is gone", "Ashore": "landing craft ashore", "Afloat": "craft on the way", "Lost": "craft lost", "Men": "men on the beach, reckoned: men_per_craft less men_lost_per_post for each living strongpoint, less what the enemy costs later", "TrLeft": "transports afloat", "ColReached": "columns that reached the beach"}, "craft_total": 48, "craft_needed": 24, "men_needed": 450, "men_per_craft": 30, "men_lost_per_post": 0.4, "craft_limit_s": 420, "craft_stay_s": 90, "wade_range": 1100, "transports_min": 3, "columns_max": 1, "posts_wanted": 14, "helper_posts": [6, 4, 2], "landing_ships": [4, 2, 1], "raiders": [3, 5, 5], "raiders_shot_for_less": [2, 4, 4], "counters": [2, 3, 4], "night": [2, 3, 4], "boats": [2, 3, 3], "found_range": 320, "empty_range": 280, "column_s": [190, 170, 150], "column_road_m": [1115, 1032, 1082], "column_length_m": 85, "column_men": 100, "column_ships": [3, 1, 0], "strike_wait_s": [60, 100, 115], "post_man_s": [50, 40, 30], "lane_man_s": [15, 12, 9], "hoc_share": 0.4, "hour_s": 300, "night_s": 360, "screen_reach": 5000, "screen_range": 2000, "screen_wanted": 4, "screen_wait_s": 60, "free_run_s": 60, "raiders_home_s": 200, "strafe_posts": [3, 2, 2], "column_end": [[16109, 7272], [14217, 8732], [15274, 7893]], "column_near_m": 250, "column_late_s": 40},
+ "briefing": {"hiddenHints": [{"en": "Every destroyer that comes home can guard the anchorage.", "ja": "戻ってきた駆逐艦はみな停泊地を守れる。", "zh-TW": "每一艘平安歸來的驅逐艦都能守護錨地。", "th": "เรือ|พิฆาต|ทุก|ลำ|ที่|กลับ|มา|ช่วย|คุ้มกัน|จุด|ทอด|สมอ|ได้", "vi": "Mỗi khu trục hạm trở về là thêm một tàu giữ khu neo."}]}
+}

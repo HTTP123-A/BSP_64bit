@@ -5,7 +5,7 @@
 #include "xmenu817380e_types.h"
 
 namespace game::xmenu817380e {
-constexpr u32 kTable_FixedStringBuilder = game::exe::var::rdata::rdata_D0BEAC;   // table of functions
+constexpr u32 kTable_FixedStringBuilder = game::exe::var::text::fixedTextTable;   // table of functions
 constexpr u32 kText_C_Ptr = game::exe::var::text::C_Ptr;   // " <C Ptr>"
 constexpr u32 kText_Map = game::exe::var::text::Map;   // "{Map}"
 constexpr u32 kText_NIL = game::exe::var::text::NIL;   // "<NIL>"
@@ -16,7 +16,7 @@ inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, 
 inline s32 operator_new(Word a1) { return call<s32>(game::exe::fn::memory::takeBytes, 0, {a1}); }
 inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline s32 function_BF7289(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BF7289, game::exe::fn::other::fn_BF7289, 0, {a1, a2, a3, a4}); }
+inline s32 function_BF7289(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BF7289, game::exe::fn::crt::printInto, 0, {a1, a2, a3, a4}); }
 inline s32 function_BF9010(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00BF9010, game::exe::fn::other::fn_BF9010, 0, {a1, a2, a3}); }
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, game::exe::fn::other::BSP_NativeString_DestroyStorage, self); }

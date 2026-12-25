@@ -5,11 +5,6 @@
 
 namespace game::xeffects822560e {
 #pragma pack(push, 1)
-struct Object_1;
-struct Object_2;
-struct Object_3;
-struct Object_4;
-struct UnitDamageSmoke;
 struct Explosion;
 struct Object_7;
 struct Object_8;
@@ -28,33 +23,6 @@ struct LIBINST;
 struct Object_22;
 struct UnitController;
 
-struct Object_1 {
-    u8 unknown_0[0x4];
-    s32 field_4;
-    s32 field_8;
-};
-static_assert(sizeof(Object_1) == 0xC);
-struct Object_2 {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Object_2) == 0x4);
-struct Object_3 {
-    u8 unknown_0[0x4];
-    s32 field_4;
-};
-static_assert(sizeof(Object_3) == 0x8);
-struct Object_4 {
-    Ref<Object_2> field_0;
-    s32 field_4;
-};
-static_assert(sizeof(Object_4) == 0x8);
-struct UnitDamageSmoke {
-    u8 unknown_0[0x8];
-    Object_1 field_8;
-    u8 unknown_14[0x18];
-    s32 field_2C;
-};
-static_assert(sizeof(UnitDamageSmoke) == 0x30);
 struct Explosion {
     float field_0;
     float field_4;

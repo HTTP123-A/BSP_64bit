@@ -57,17 +57,11 @@ bool sumCorners(const Corner* data, int from, int to, Part& part) {
 inline constexpr int kParallelCorners = 8192, kCornersPerRun = 2048, kMostRuns = 16;
 template<class Corner>
 bool sumAllCorners(const Corner* data, int corners, Part& all) {
-#if defined(_WIN32)                                                      // the jobs pool is Windows only (jobs.cpp); elsewhere the plain loop
     const int runs = std::min(kMostRuns, std::min(jobs::helpers() + 1, corners / kCornersPerRun));
-#else
-    const int runs = 1;
-#endif
     if (!perf::chained() || runs < 2 || corners < kParallelCorners) return sumCorners(data, 0, corners, all);
     Part parts[kMostRuns];
     bool ok[kMostRuns];
-#if defined(_WIN32)
     jobs::each(runs, 1, [&](int i) { ok[i] = sumCorners(data, int(int64_t(corners) * i / runs), int(int64_t(corners) * (i + 1) / runs), parts[i]); });
-#endif
     for (int i = 0; i < runs; ++i) if (!ok[i]) return false;
     all = parts[0];
     for (int i = 1; i < runs; ++i) {

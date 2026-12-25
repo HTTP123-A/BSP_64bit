@@ -5,26 +5,6 @@
 
 namespace game::xsound872f40y {
 namespace {
-// 872F40
-u32 EffectSoundInstance_Update(EffectSoundInstance* self, u32, u32) {
-    auto* child_1C = self->field_1C.get();
-    const u32 value = child_1C ? -1 : 0;
-    if (!(value & 0xE19311u)) return value;
-    auto* child_10 = self->field_10.get();
-    Vec3 place2{};
-    place2.x = child_10->field_5C;
-    place2.y = child_10->field_60;
-    place2.z = child_10->field_64;
-    auto* transform_110 = self->field_10->transform_110.get();
-    if (!(transform_110->flags & 2)) exe::Transform_RefreshWorldMatrix(transform_110);
-    Vec3 place{};
-    place.x = transform_110->field_120;
-    place.y = transform_110->field_124;
-    place.z = transform_110->field_128;
-    const u32 result = callVirtual<u32>(child_1C, 13, {place.x, place.y, place.z, place2.x, place2.y, place2.z});
-    return result;
-}
-
 // 87BCC0
 // to polish: block left with break
 void UnitInstance_InitHealthAndParts(UnitTickableEntity* self) {
@@ -151,7 +131,6 @@ void UnitInstance_InitHealthAndParts(UnitTickableEntity* self) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::sound::EffectSoundInstance_Update), "auto_sound", "EffectSoundInstance_Update", GAME_MEMBER(EffectSoundInstance_Update)},
     {EXE_ROW(fn::unitInstance::initHealthAndParts), "auto_sound", "UnitInstance_InitHealthAndParts", GAME_MEMBER(UnitInstance_InitHealthAndParts)},
 };
 const bool installed = install(rows);

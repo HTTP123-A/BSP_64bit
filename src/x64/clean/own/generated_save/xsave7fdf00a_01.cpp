@@ -2,6 +2,7 @@
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsave7fdf00a_calls.h"
 #include "../auto/plain_support.h"
+#include "own/mission/profile_limits.h"
 
 namespace game::xsave7fdf00a {
 namespace {
@@ -103,6 +104,7 @@ void enter_7FDF00(Cpu& c) {
     enter(c, esp, edx, game::exe::fn::files::BSP_PlayerProfile_ReadArchive + 0x117);
     eax = memory<u32>(esp + 0x14);
     memory<u32>(edi + 0x60) = eax;
+    ::mission::keepDifficulties(edi + 0x5C, edi + 0x60);                   // memreview: the place in the best scores and the damage factors
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 1;
@@ -1070,7 +1072,9 @@ at7FEBE5:
     push(c, eax);
     ecx = ebx;
     memory<u32>(esp + 0x818) = 8;
-    enter(c, esp, game::exe::fn::other::STL_CaseInsensitiveStringIntMap_Index, game::exe::fn::files::BSP_PlayerProfile_ReadArchive + 0xCFC);  // STL_CaseInsensitiveStringIntMap_Index
+    enter(c, esp, game::exe::fn::awards::counterFor, game::exe::fn::files::BSP_PlayerProfile_ReadArchive + 0xCFC);  // STL_CaseInsensitiveStringIntMap_Index
+    {
+    const u32 number = eax;
     esp -= 8;
     ecx = esp;
     memory<u32>(ecx + 4) = eax;
@@ -1085,6 +1089,8 @@ at7FEBE5:
     push(c, eax);
     ecx = esi;
     enter(c, esp, edx, game::exe::fn::files::BSP_PlayerProfile_ReadArchive + 0xD22);
+    ::mission::keepAchievement(::game::pointer<const char>(ebp), number);   // memreview: RANK is a number into Achievements.RANK.Params
+    }
     { const u32 result = u32(ebp); zero = result == 0; }
     memory<u32>(esp + 0x814) = 0xFFFFFFFFu;
     if (zero) goto at7FEC48;
@@ -1158,7 +1164,7 @@ at7FECB9:
     eax = esp + 0x2C;
     push(c, eax);
     ecx = ebx;
-    enter(c, esp, game::exe::fn::other::STL_CaseInsensitiveStringIntMap_Index, game::exe::fn::files::BSP_PlayerProfile_ReadArchive + 0xE17);  // STL_CaseInsensitiveStringIntMap_Index
+    enter(c, esp, game::exe::fn::awards::counterFor, game::exe::fn::files::BSP_PlayerProfile_ReadArchive + 0xE17);  // STL_CaseInsensitiveStringIntMap_Index
     memory<u32>(eax) = 1;
     eax = memory<u32>(esp + 0x30);
     { const u32 left = eax, right = ebp, result = u32(left - right); zero = result == 0; }

@@ -1,0 +1,14 @@
+scene	mission	digest	flights	wins	faults	seconds	variants
+chg/chg_6_forcez	CHG06	842eaf13938f85b9	3	3	0	2248 2863 2371	F2
+chg/chg_8_persicope	CHG08	6f07e3dac597c35e	12	10	0	383 524 749 569 1187 455 881 692 485 893	CHG08_v8a CHG08_v8c
+chg/chg_9_coup	CHG09	1419d529419d4f9d	3	2	0	1272 1242	F2
+cotp-ijn/prcpijn/ijn_06_prelude_to_midway	JM06	8815e050a2aae644	4	4	2	4465 3398 3089 6449	JM06_v8
+cotp-ijn/shogo_two	IJN37	b9d17be57e44ade7	3	3	0	3187 3212 3132	F2
+ijn/esmp/07_surigao	ESMP07	81a14f9b82768d17	6	6	0	3293 3293 3298 3303 3293 3298	F
+ijn/esmp/08_engano	ESMP08	0cb58d90a65a96f6	3	2	0	3632 3496	F2
+ijn/ijn_11_operation_to	IJN11	b6aef6c6ea46fd01	6	5	0	7924 7867 7573 7482 7883	F
+newmis/ww2_denmark_strait	WW2DMST	a3726d8baac7f424	3	3	0	590 671 614	F2
+newmis/ww2_tassafaronga	WW2TASS	dddaa5c8b5fc76ef	6	5	0	902 986 878 965 1007	F3
+source/newmis/ww2_denmark_strait	WW2DMST	f076e02c6def249d	6	6	0	740 746 605 638 683 572	WW2DMST_base
+source/newmis/ww2_river_plate_spee	WW2RPLS	80026b828b2ed14f	6	6	0	2025 2103 2028 2025 2103 2061	WW2RPLS_base
+source/newmis/ww2_tassafaronga	WW2TASS	b56c55e252a64874	6	5	0	902 986 878 965 1007	F3

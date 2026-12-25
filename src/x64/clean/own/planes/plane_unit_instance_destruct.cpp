@@ -4,6 +4,7 @@
 #include "own/native64/marshal.h"
 #include "airframe.h"
 #include "flaps.h"
+#include "own/weapons/missiles/missile_look_game.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::planes::arrest_game { void forgetPlane(const void* plane); }   // plane_steps.cpp (arrest.h): fix2010
@@ -31,6 +32,7 @@ void destroyList(PlaneUnitInstance* self, List& list) {
 // 7D03A0
 void PlaneUnitInstance_Destruct(PlaneUnitInstance* self) {
     modForget(self);
+    weapons::missile::look::ended(native64::shellAddress(self));              // a missile that is a plane: its nodes and its fire are never touched again
     planes::flaps::forget(self);                                              // its flap nodes are never touched again
     planes::arrest_game::forgetPlane(self);                                   // fix2010: its wire run ends with it (a new plane here must not inherit it)
     self->table = game::exe::var::rdata::rdata_D05F20;

@@ -108,7 +108,9 @@ static inline bool read_real(const std::wstring& real, std::vector<unsigned char
 }
 #ifdef _WIN32   // the film library beside boot.exe or in the source tree, tried in this order
 static const char* const kBinkLib[] = {"bink64.dll", "imports\\films\\bink64\\bink64.dll", "..\\..\\imports\\films\\bink64\\bink64.dll"};
+static const wchar_t* const kBinkByName = nullptr;
 #else
 static const char* const kBinkLib[] = {"libbink64.so", "imports/films/bink64/libbink64.so", "../../imports/films/bink64/libbink64.so"};
+static const char* const kBinkByName = "libbink64.so";   // then by the loader: the package keeps it in lib/ (LD_LIBRARY_PATH of bsp.sh), and home() is the run folder there, not the package
 #endif
 }

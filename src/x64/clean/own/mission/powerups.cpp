@@ -205,7 +205,7 @@ void Powerups::removeItem(PowerupItem* item) {
         while (node != list.head.get() && &node->value != item) node = node->next.get();
         if (node == list.head.get()) continue;
         item->releaseModifiers();
-        if (isHost()) {
+        if (isHost() && item->kind) {                                      // memreview: an item of no class (AddPowerup) was never told to anybody
             const PowerupMessage message(player, *item);
             if (item->group) {
                 alignas(8) u8 withUnit[0x30];

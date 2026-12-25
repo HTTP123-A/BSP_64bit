@@ -7,7 +7,7 @@
 namespace game::xrender410630e {
 constexpr u32 kFunction_RenderEntry_Initialize = game::exe::fn::render::BSP_RenderEntry_Initialize_00bebf00;
 constexpr u32 kTable_ArchiveReaderRef = game::exe::vtable::ReadPart;   // table of functions
-constexpr u32 kTable_LuaReader = game::exe::var::rdata::rdata_CE374C;   // table of functions
+constexpr u32 kTable_LuaReader = game::exe::vtable::ReadArchive;   // table of functions
 constexpr u32 kTable_RenderEntryCache = game::exe::var::rdata::rdata_D68CC0;   // table of functions
 inline Ref<Object_10>& g_109CF04 = global<Ref<Object_10>>(game::exe::var::application);
 namespace exe {

@@ -43,7 +43,7 @@ inline constexpr int32_t kMostFrameJobs = 10000;
 
 // ---- draw records of one frame (40 bytes each, array at [0x108FE88]+4)
 // The game had room for 10,000 and no check (heap overwritten above, crash at A9ECB8). Now set at build time by bsp_ultra.ini [exefix]
-//   drawlist_cap (default 40,000): patches/image.py DRAW_CAP, patches/image/sites.tsv (0xBED20F), stubs.cpp (bounded append). Not a constant here:
+//   drawlist_cap (default 40,000): patches/image.py DRAW_CAP, patches/image/sites.tsv (0xBED20F), stubs.cpp (bounded append of the exe's own code), render/render_entries.h (of ours). Not a constant here:
 //   the value lives in the ini; change it there and rebuild the guest image.
 
 // ---- sprites in one particle buffer (effects/particle_layers.cpp)
@@ -55,6 +55,12 @@ inline constexpr int32_t kMostSpritesPerBuffer = 10000;
 // ---- classes of units (script/calls_setup.h ClassList, menu/screens/menu_screens.cpp)
 // kUnitClasses: ClassList has two arrays by class number (placeOf at +0x10, usedInstead at +0x2010). Fixed by that layout (the game's object).
 inline constexpr int32_t kUnitClasses = 0x800;
+
+// ---- skill of a crew, 0..5 (stun, rookie, regular, veteran, elite, ace)
+// kSkillLevels: rows of the tables of robots.lua by level (weapons/gunners.h, artillery_crew.h, torpedo_crew.h; pilots, captains): the loader 8F8610 takes
+//   six blocks of the heap that hold exactly six rows. The numbers of a scene, a script and a save are cut to them where they come in.
+//   Test: clean/tests/mem_review/numbers_test.cpp.
+inline constexpr int32_t kSkillLevels = 6;
 
 // ---- weapon groups of the player (weapons/parts/weapon_group_ids.h, the table in weapons/parts/weapon_groups.h)
 // kWeaponGroups: groups 0..7 (0 none, 1..5 the game's, 6 anti-ship missiles, 7 SAM). The table has one row per group; everything that knows
@@ -79,6 +85,8 @@ inline constexpr int32_t kMissilesInFlight = 128;
 // ---- ships whose vertical launch cells have lids (weapons/missiles/vls_lid_nodes.h): each ship that made a cell launch, with or without lids
 // (a ship without lids is kept too, so its model is searched once). Full = the ship asked longest ago gives its place. 32 x ~12 KB.
 inline constexpr int32_t kShipsWithVlsLids = 32;
+// ---- arm launchers (weapons/missiles/rail_arm_nodes.h): one per Mk 13 in the mission. Full = the arm that has not stepped for longest gives its place.
+inline constexpr int32_t kRailArms = 32;
 
 // ---- the hit test of one fixed step of a shot (weapons/game_calls.h FlightLines, weapons/hit_test.h)
 // kFlightLinesPerTest: a step is tested as up to this many straight pieces (also shots/impact.cpp Segments) (FlightLines: 8 x 24 bytes + count = 0xC4). Fixed by that layout:

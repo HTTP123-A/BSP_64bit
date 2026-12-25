@@ -1,6 +1,7 @@
 // xscript8ae760e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript8ae760e_calls.h"
+#include "own/script/dead_unit.h"
 
 namespace game::xscript8ae760e {
 namespace {
@@ -28,11 +29,14 @@ AirOpsBlock* LuaBinding_GetAirbaseOrders(LuaBinding* self) {
     exe::LuaObject_OpenCallFrame(&luaStateOwner, &luaObject);
     struct { LuaObject part; u8 rest[16]; } luaObject2_{};
     LuaObject& luaObject2 = luaObject2_.part;
-    auto* block = exe::AirOps_GetBlock(exe::ObjectHandle_FromLuaTable(exe::LuaObject_ArgumentAt(&luaObject, &luaObject2, 0)), 0);
+    auto* unit = exe::ObjectHandle_FromLuaTable(exe::LuaObject_ArgumentAt(&luaObject, &luaObject2, 0));
+    auto* block = unit ? exe::AirOps_GetBlock(unit, 0) : nullptr;
     exe::LuaObject_Destruct(&luaObject2, block);
-    exe::LuaObject_PushBoolean(&luaObject, block->field_E0);
-    exe::LuaObject_PushBoolean(&luaObject, block->field_E1);
-    exe::LuaObject_PushInteger(&luaObject, block->field_E4);
+    if (!::script::gone(block, "GetAirbaseOrders", "that is no living air base")) {
+        exe::LuaObject_PushBoolean(&luaObject, block->field_E0);
+        exe::LuaObject_PushBoolean(&luaObject, block->field_E1);
+        exe::LuaObject_PushInteger(&luaObject, block->field_E4);
+    }
     auto* resultCount = exe::LuaObject_ResultCount(&luaObject);
     exe::LuaObject_Destruct(&luaObject, resultCount);
     exe::LuaStateOwner_Close(&luaStateOwner);
@@ -63,8 +67,15 @@ AirOpsBlock* LuaBinding_SetAirbaseOrders(LuaBinding* self) {
     exe::LuaObject_OpenCallFrame(&luaStateOwner, &luaObject);
     struct { LuaObject part; u8 rest[16]; } luaObject5_{};
     LuaObject& luaObject5 = luaObject5_.part;
-    auto* block = exe::AirOps_GetBlock(exe::ObjectHandle_FromLuaTable(exe::LuaObject_ArgumentAt(&luaObject, &luaObject5, 0)), 0);
+    auto* unit = exe::ObjectHandle_FromLuaTable(exe::LuaObject_ArgumentAt(&luaObject, &luaObject5, 0));
+    auto* block = unit ? exe::AirOps_GetBlock(unit, 0) : nullptr;
     exe::LuaObject_Destruct(&luaObject5, block);
+    if (::script::gone(block, "SetAirbaseOrders", "that is no living air base")) {
+        auto* resultCount = exe::LuaObject_ResultCount(&luaObject);
+        exe::LuaObject_Destruct(&luaObject, resultCount);
+        exe::LuaStateOwner_Close(&luaStateOwner);
+        return resultCount;
+    }
     struct { LuaObject part; u8 rest[16]; } luaObject4_{};
     LuaObject& luaObject4 = luaObject4_.part;
     auto* argumentAt = exe::LuaObject_ArgumentAt(&luaObject, &luaObject4, 3);

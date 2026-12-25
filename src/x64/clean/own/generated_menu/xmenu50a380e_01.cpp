@@ -11,15 +11,6 @@ namespace {
 void checkedIteratorFailed() { call(::game::exe::fn::crt::invalidParameter, 0); }
 // index i of the s32 vector at +4 (first) / +8 (last) of an Object_36 (50B5C6 50B60D 50B644 50B67F)
 void checkIndex(Object_36* o, u32 i) { const s32 first = at<s32>(o, 4); if (first == 0 || i >= u32(at<s32>(o, 8) - first >> 2)) checkedIteratorFailed(); }
-// 50A380
-AwardTable* AwardTable_CopyStringRecordPair(AwardTable* self, String* string) {
-    self->field_0 = 0;
-    self->field_4 = 0;
-    as<String>(self)->assign(*string);
-    exe::AwardRecord_CopyConstruct(&self->field_8, advance(string, 8));
-    return self;
-}
-
 // 50A400
 // to polish: block left with break
 void TacticalLibrary_ReadVehicleClassRow(s32 arg1, s32 arg2, s32 arg3, u32) {
@@ -207,15 +198,6 @@ void TacticalLibraryPreview_LoadVehicleModel(TacticalLibraryPreview* self, s32 e
 s32 function_50ADF0(u32 value, s32 arg1, s32 arg2, s32 arg3) {
     exe::function_5096E0(arg1, arg2, arg3, value, arg3, value & 0xFFFFFF00u);
     return arg2 * 44 + arg1;
-}
-
-// 50AE60
-AwardTable* AwardTable_ConstructStringRecordPair(AwardTable* self, String* string, String* string2) {
-    self->field_0 = 0;
-    self->field_4 = 0;
-    as<String>(self)->assign(*string);
-    exe::AwardRecord_CopyConstruct(&self->field_8, string2);
-    return self;
 }
 
 // 50B2D0
@@ -759,12 +741,10 @@ void TacticalLibraryScreen_LoadMovieList(TacticalLibraryScreen* self) {
 void enter_50AA10(Cpu& c) { enterPrivate(c, 0, [&] { return TacticalLibraryPreview_LoadVehicleModel(incoming<TacticalLibraryPreview*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::menu::AwardTable_CopyStringRecordPair), "auto_menu", "AwardTable_CopyStringRecordPair", GAME_MEMBER(AwardTable_CopyStringRecordPair)},
     {EXE_ROW(fn::other::BSP_TacticalLibrary_ReadVehicleClassRow), "auto_menu", "TacticalLibrary_ReadVehicleClassRow", GAME_STDCALL(TacticalLibrary_ReadVehicleClassRow)},
     {EXE_ROW(fn::other::BSP_TacticalLibraryPreview_ClearRotors), "auto_menu", "TacticalLibraryPreview_ClearRotors", GAME_MEMBER(TacticalLibraryPreview_ClearRotors)},
     {s32(game::exe::fn::models::BSP_TacticalLibraryPreview_LoadVehicleModel), "auto_menu", "TacticalLibraryPreview_LoadVehicleModel", enter_50AA10},
     {EXE_ROW(fn::menu::fn_50ADF0), "auto_menu", "function_50ADF0", GAME_MEMBER(function_50ADF0)},
-    {EXE_ROW(fn::other::BSP_AwardTable_ConstructStringRecordPair), "auto_menu", "AwardTable_ConstructStringRecordPair", GAME_MEMBER(AwardTable_ConstructStringRecordPair)},
     {EXE_ROW(fn::menu::TacticalLibraryScreen_Exit), "auto_menu", "TacticalLibraryScreen_Exit", GAME_MEMBER(TacticalLibraryScreen_Exit)},
     {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_RebuildEntryList), "auto_menu", "TacticalLibraryScreen_RebuildEntryList", GAME_MEMBER(TacticalLibraryScreen_RebuildEntryList)},
     {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_ShowSelectedGroup), "auto_menu", "TacticalLibraryScreen_ShowSelectedGroup", GAME_MEMBER(TacticalLibraryScreen_ShowSelectedGroup)},
@@ -773,7 +753,6 @@ x32::Rep rows[] = {
 };
 extern "C" const x32::Fn k3a_0050B8E0 = GAME_MEMBER(TacticalLibraryScreen_LoadPowerUpLib); extern "C" void k3_0050B8E0(x32::Cpu& c) { k3a_0050B8E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0050ADF0 = GAME_MEMBER(function_50ADF0); extern "C" void k3_0050ADF0(x32::Cpu& c) { k3a_0050ADF0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0050AE60 = GAME_MEMBER(AwardTable_ConstructStringRecordPair); extern "C" void k3_0050AE60(x32::Cpu& c) { k3a_0050AE60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0050B440 = GAME_MEMBER(TacticalLibraryScreen_RebuildEntryList); extern "C" void k3_0050B440(x32::Cpu& c) { k3a_0050B440(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0050B730 = GAME_MEMBER(TacticalLibraryScreen_ShowSelectedGroup); extern "C" void k3_0050B730(x32::Cpu& c) { k3a_0050B730(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0050C300 = GAME_MEMBER(TacticalLibraryScreen_LoadMovieList); extern "C" void k3_0050C300(x32::Cpu& c) { k3a_0050C300(c); }   // K3 direct target

@@ -4,6 +4,7 @@
 # 3080 off screen, SDL audio dummy. Real input all the way (input_script_linux.cpp, G64_INPUT): the mission is started by the test driver, then every 30 s
 # a block of throttle, rudder, mouse turns, fire, unit switch and map; a meter line each second. A shot every 60 s of mission clock (ring.cpp shot_clock).
 # Summary line: "M8 <NAME> PASS|FAIL mission M, N s game time, frame mean/worst, renderer ms, units seen, shells, events, faults, shots".
+[ -f "$(dirname "$0")/play_guard.sh" ] && { . "$(dirname "$0")/play_guard.sh" || exit 75; }   # 23.12: no hidden run while the owner plays on big (play_guard.sh; a host without the guard: go)
 N=${1:?name}; M=${2:?mission}; MIN=${3:-10}; RES=${4:-1920x1080}; PKG=${5:-$HOME/bsp_release/current}; W=${RES%x*}; H=${RES#*x}
 O=$HOME/bsp_ci/agents/${LB_NAME:-l201}/m8/$N; rm -rf $O; P5=$O/save/user_folders/csidl_5/Battlestations-Pacific; mkdir -p $P5 $O/shots
 printf 'Language englishauthentic\r\nFullscreen 0\r\nResolution %s %s\r\nVsync 0\r\nShaderModel 2\r\nAntialias 0\r\nClouds 1\r\nFoliage 1\r\nShadow 1\r\nReflection 1\r\nTextureDetail 2\r\nObjectDetail 2\r\nSoundEnabled 1\r\nFirewall 0\r\nHardwareReported 1\r\n' ${M8_OPT_RES:-$W $H} > $P5/options.txt   # M8_OPT_RES="1234 777": plant (a size no list has -> the check must FAIL)

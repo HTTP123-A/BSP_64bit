@@ -149,94 +149,6 @@ void ShipAi_PublishOrderSlot(ShipAi* self, float x1) {
     exe::ShipAi_RefreshTurnClearance(self, x1);
 }
 
-// 9F4DA0
-// to polish: block left with break
-void ShipAi_ThrottleCeilingStep(ShipAi* self, float x1) {
-    const s32 value_B38 = self->field_B38;
-    auto* math2 = &self->field_350;
-    part<float>(math2->field_0, 0) = float(1.0);
-    if (value_B38 == 0) {
-        float local{};
-        local = self->field_34C;
-        float local2{};
-        local2 = self->mostThrottle;
-        const double value = !(local2 > local) ? local2 : local;
-        self->field_34C = float(value);
-        Math math{};
-        if (!exe::UnitInstance_IsOccupantOwner(self->ship)) {
-            if (exe::Unit_IsFormationFollower(self->ship)) {
-                exe::UnitGunneryAi_SetFlag7DClearGunTargets(self->ship->unitGunneryAi_6DC, 1);
-                auto* ship = self->ship.get();
-                auto* unitGroup_284 = pointer<UnitGroup>(::units::roleOf(ship).group);
-                local2 = float(1.25);
-                local = float(1.0);
-                math.field_0 = exe::UnitGroup_GetSpeedCeiling(unitGroup_284) + 6.70421028137207;
-                const double referenceSpeed = exe::UnitInstance_GetReferenceSpeed(ship);
-                part<float>(math.field_0, 0) = float(math.field_0 / referenceSpeed);
-                local2 = exe::Math_ClampFloatByRef(&math, &local, &local2);
-                if (const game::ai::Station& station = game::ai::stationOf(advance(self, 8)); station.isKept != 0) {
-                    do {
-                        const double value_3A4 = station.throttle;
-                        if (self->field_364 == 1) {
-                            if (!(0.0 > value_3A4)) {
-                                self->field_374 = 0;
-                                self->field_34C = float(value_3A4);
-                                break;
-                            }
-                            self->field_34C = float(-0.0 - value_3A4);
-                        }
-                        else {
-                            if (0.0 >= value_3A4) {
-                                self->field_374 = 0;
-                                self->field_34C = float(-0.0 - value_3A4);
-                                break;
-                            }
-                            self->field_34C = float(value_3A4);
-                        }
-                        self->field_374 = 1;
-                    } while (false);
-                    if (self->field_34C > local2) self->field_34C = local2;
-                }
-                auto* type = self->type.get();
-                math.field_0 = exe::UnitGroup_GetMaxFollowerTurnRadius(pointer<UnitGroup>(::units::roleOf(self->ship.get()).group)) * 1.25;
-                const double turnRadius = exe::ShipClass_GetTurnRadius(type);
-                auto* type2 = self->type.get();
-                local = float(math.field_0 / turnRadius);
-                local2 = float(exe::ShipClass_GetTurnRadius(type2) / 200.0);
-                const double value2 = !(local > local2) ? local : local2;
-                part<float>(math2->field_0, 0) = float(value2);
-                part<float>(math.field_0, 0) = float(1.25);
-                local2 = float(1.0);
-                exe::Math_ClampInPlace(math2, &local2, &math);
-            }
-        }
-        else {
-            local = exe::UnitGroup_ReduceMemberSpeeds(pointer<UnitGroup>(::units::roleOf(self->ship.get()).group));
-            local2 = exe::UnitGroup_GetSpeedCeiling(pointer<UnitGroup>(::units::roleOf(self->ship.get()).group));
-            const double value3 = !(local > local2) ? local : local2;
-            auto* ship2 = self->ship.get();
-            local2 = float(value3);
-            math.field_0 = local2;
-            const double referenceSpeed2 = exe::UnitInstance_GetReferenceSpeed(ship2);
-            local2 = float(math.field_0 / referenceSpeed2);
-            if (self->field_34C > local2) self->field_34C = local2;
-            auto* unitGroup_2842 = pointer<UnitGroup>(::units::roleOf(self->ship.get()).group);
-            math.field_0 = exe::ShipClass_GetTurnRadius(self->type);
-            const double maxFollowerTurnRadius = exe::UnitGroup_GetMaxFollowerTurnRadius(unitGroup_2842);
-            local2 = float(math.field_0 / (maxFollowerTurnRadius * 1.2000000476837158));
-            if (0.75 > local2) {
-                part<float>(math2->field_0, 0) = float(0.75);
-            }
-            else {
-                double local22 = local2;
-                if (local22 > 1.0) local22 = 1.0;
-                part<float>(math2->field_0, 0) = float(local22);
-            }
-        }
-    }
-    exe::ShipAi_DriveOrderRing(advance(self, 8), x1);
-}
-
 // 9F5290
 AutoTargetBase* function_9F5290(AutoTargetBase* self, u32 arg1) {
     self->field_0 = kTable_AutoTargetBase;
@@ -254,10 +166,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::weapons::BSP_ShipAiGunBot_DestructBody), "auto_ai", "ShipAiGunBot_DestructBody", GAME_MEMBER(ShipAiGunBot_DestructBody)},
     {EXE_ROW(fn::ships::BSP_ShipAi_AllocateBrain), "auto_ai", "ShipAi_AllocateBrain", GAME_MEMBER(ShipAi_AllocateBrain)},
     {EXE_ROW(fn::ships::BSP_ShipAi_PublishOrderSlot), "auto_ai", "ShipAi_PublishOrderSlot", GAME_MEMBER(ShipAi_PublishOrderSlot)},
-    {EXE_ROW(fn::planes::BSP_ShipAi_ThrottleCeilingStep), "auto_ai", "ShipAi_ThrottleCeilingStep", GAME_MEMBER(ShipAi_ThrottleCeilingStep)},
     {EXE_ROW(fn::ai::function_9F5290), "auto_ai", "function_9F5290", GAME_MEMBER(function_9F5290)},
 };
-extern "C" const x32::Fn k3a_009F4DA0 = GAME_MEMBER(ShipAi_ThrottleCeilingStep); extern "C" void k3_009F4DA0(x32::Cpu& c) { k3a_009F4DA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009F3BA0 = GAME_MEMBER(ShipAiGunBot_Construct); extern "C" void k3_009F3BA0(x32::Cpu& c) { k3a_009F3BA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009F3D00 = GAME_MEMBER(Bot_SubControllerForCommand); extern "C" void k3_009F3D00(x32::Cpu& c) { k3a_009F3D00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009F3F20 = GAME_MEMBER(ShipAi_AllocateBrain); extern "C" void k3_009F3F20(x32::Cpu& c) { k3a_009F3F20(c); }   // K3 direct target

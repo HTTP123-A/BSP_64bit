@@ -3,12 +3,12 @@
 
 namespace game::xlayouta45d90e::exe {
 inline Object_26* cNetworkClient_RemoveRemotePlayer(Word self, Word a1) { return callVia<Object_26*>(k3_00A39F00, game::exe::fn::network::BSP_cNetworkClient_RemoveRemotePlayer, self, {a1}); }
-inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, self); }
+inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::users::hasSelectedUser, self); }
 inline s32 XenonSystemManager_GetActiveUserSlot(Word self) { return callVia<s32>(k3_00A3EAC0, game::exe::fn::other::BSP_XenonSystemManager_GetActiveUserSlot, self); }
 inline u64 XenonSystemManager_GetActiveXuid(Word self) { callVia<u32>(k3_00A3EB00, game::exe::fn::other::BSP_XenonSystemManager_GetActiveXuid, self); return bothWords(); }
 inline s32 VoiceChangeMessage_Construct(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A42FB0, game::exe::fn::sound::BSP_VoiceChangeMessage_Construct, self, {a1, a2, a3}); }
 inline s32 function_A443E0(Word self, Word a1) { return callVia<s32>(k3_00A443E0, game::exe::fn::network::fn_A443E0, self, {a1}); }
-inline Object_13* function_A45620(Word self, Word a1, Word a2, Word a3) { return callVia<Object_13*>(k3_00A45620, game::exe::fn::network::fn_A45620, self, {a1, a2, a3}); }
+inline Object_13* function_A45620(Word self, Word a1, Word a2, Word a3) { return callVia<Object_13*>(k3_00A45620, game::exe::fn::text::eraseNamedId, self, {a1, a2, a3}); }
 inline s32 XLiveSystem_RefreshFriends(Word self) { return callVia<s32>(k3_00A45C60, game::exe::fn::network::BSP_XLiveSystem_RefreshFriends, self); }
 inline s32 function_A45DA0(Word self, Word a1) { return callVia<s32>(k3_00A45DA0, game::exe::fn::other::fn_A45DA0, self, {a1}); }
 inline s32 function_A45E70(Word self, Word a1) { return callVia<s32>(k3_00A45E70, game::exe::fn::network::fn_A45E70, self, {a1}); }

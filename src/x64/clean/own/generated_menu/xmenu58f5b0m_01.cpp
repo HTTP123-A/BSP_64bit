@@ -4,6 +4,7 @@
 #include "xmenu58f5b0m_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
+#include "own/menu/briefing_page.h"
 
 namespace game::xmenu58f5b0m {
 namespace {
@@ -27,8 +28,13 @@ void MainMenu_BindObjectiveGroups(MainMenu* self) {
     auto* selectedMission = exe::MainMenu_GetSelectedMission();
     at<s32>(&string, 12) = addressOf(selectedMission);
     const s32 sideIndex = exe::MissionRecord_SideIndex(selectedMission);
-    auto* index = exe::STL_BriefingPageMap_Index(g_E198AC->field_64 + 300, advance(&selectedMission->sides[sideIndex], 4));
-    auto* index2 = (*index).get();
+    auto* layer = as<String>(advance(&selectedMission->sides[sideIndex], 4));
+    const u32 pages = g_E198AC->field_64 + 300;
+    GuiWidget* index2 = layer->length ? (*exe::STL_BriefingPageMap_Index(pages, layer)).get() : nullptr;   // memreview: the look-up of a name that is not there would put an entry without a page into the map
+    if (!index2) {
+        x32::glog("mission tree: briefingGuiLayer \"%s\" has no page, the usual one is shown", layer->characters ? as<char>(layer->characters.get()) : "");
+        index2 = pointer<GuiWidget>(::menu::standInPage(pages));
+    }
     self->guiWidget_2C8.address = addressOf(index2);
     callVirtual(index2, 13 /* SetVisible */, {1});
     as<String>(&string.characters)->construct(pointer<char>(kText_BG_01_Group));

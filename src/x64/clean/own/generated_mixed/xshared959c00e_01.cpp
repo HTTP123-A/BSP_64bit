@@ -80,12 +80,6 @@ s32 EventRangeFilter_Matches(LeakSubscription* self, Object_10* parameter) {
     return 0;
 }
 
-// 96CD90
-void NativeString_ReleaseStorage(KillSubscription* self) {
-    self->vtable = kTable_KillSubscription;
-    self->values.destroy();
-}
-
 // 96EBB0
 s32 function_96EBB0(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     const s32 allocate2 = addressOf(allocate(32u));
@@ -103,7 +97,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mixed::function_963D70), "auto_mixed", "function_963D70", GAME_STDCALL(function_963D70)},
     {EXE_ROW(fn::mixed::function_963F00), "auto_mixed", "function_963F00", GAME_STDCALL(function_963F00)},
     {EXE_ROW(fn::mixed::EventRangeFilter_Matches), "auto_mixed", "EventRangeFilter_Matches", GAME_MEMBER(EventRangeFilter_Matches)},
-    {EXE_ROW(fn::mixed::NativeString_ReleaseStorage), "auto_mixed", "NativeString_ReleaseStorage", GAME_MEMBER(NativeString_ReleaseStorage)},
     {EXE_ROW(fn::mixed::function_96EBB0), "auto_mixed", "function_96EBB0", GAME_STDCALL(function_96EBB0)},
 };
 const bool installed = install(rows);

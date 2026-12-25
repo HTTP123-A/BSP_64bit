@@ -1,0 +1,7 @@
+# the six battles of the job (battle_lx.sh set): MISSION:PLAY:SPEED   what it is. All end by themselves in an unattended flight. PLAY = cut-off in battle seconds
+ESMP10:3000:4   small, Japanese: Rei-go, San Jose 1944. 2 cruisers + 6 destroyers against 17 PT boats and bombers, close to the shore (most groundings of all)
+JM09:3000:4     small, Japanese: Guadalcanal, 3 cruisers against 7 ships, islands
+WW2SAVO:3000:4  middle, Japanese: Savo Island, 8 against 11 ships in columns round an island
+USN08:3000:4    middle, Allied: Cape Esperance, 9 ships in formation against 11
+ESMP06:3600:4   large, Japanese: Sibuyan Sea, 32 ships in ring formation under air attack
+IJN37:4500:4    large, Japanese: Surigao Strait, 17 against 109 ships in a narrow strait

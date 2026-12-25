@@ -55,6 +55,7 @@ Picture pictureOf(const Picture::Corner& from, const Picture::Corner& to) {
 }  // namespace
 
 // ---- pictures
+Picture pictureFrom(const void* found) { return pictureOf(cornersOf(found)[0], cornersOf(found)[1]); }
 void* findPicture(const char* name) { return call<void*>(exe::fn::effects::findPicture, owners::atlas<Ref<void>>(), {name}); }
 PictureSeries::PictureSeries(const char* texture) : prefix(Words(texture)[0]), extension(prefix), isSeries(false) {
     // names with spaces are not cut
@@ -116,8 +117,8 @@ void ParticleKind::destroy() {
 }
 void ParticleKind::addPicture(const Picture::Corner& from, const Picture::Corner& to) { pictures.append(pictureOf(from, to)); }
 void ParticleKind::limitPictures() {
-    lastPicture = std::min(lastPicture, pictures.count - 1);
-    firstPicture = std::min(firstPicture, lastPicture);
+    lastPicture = std::max(std::min(lastPicture, pictures.count - 1), 0);
+    firstPicture = std::clamp(firstPicture, 0, lastPicture);              // memreview: AnimStartFrame may be below 0
 }
 bool ParticleKind::loadPictures(const char* texture) {
     if (!texture || texture[0] == 0) return false;
@@ -318,6 +319,14 @@ void readOwnCurve(TracerKind* kind, const PoolText& name, CurveParam& curve) {
         for (const ColourName& c : kTracerColours)
             if (name.is(c.name)) setRef((kind->*c.colour)[c.part], makeCurve(curve.keys, curve.spread()));
 }
+void giveOwnMissing(SpriteKind* kind) { giveMissing(kind, kSpriteCurves); giveMissing(kind, kind->size, "Size"); }
+void giveOwnMissing(FloatingKind* kind) { giveMissing(kind, kFloatingCurves); }
+void giveOwnMissing(AxialKind* kind) { giveMissing(kind, kAxialCurves); }
+void giveOwnMissing(ObjectKind* kind) { giveMissing(kind, kObjectCurves); giveMissing(kind, kind->size, "Size"); }
+void giveOwnMissing(TracerKind* kind) {
+    giveMissing(kind, kTracerCurves);
+    for (const ColourName& c : kTracerColours) giveMissing(kind, (kind->*c.colour)[c.part], c.name);
+}
 // B08AC0 and its twins: the lines of the block, each one taken apart word by word in the game's order
 template <class KIND> bool readKind(KIND* kind, TextFile* file) {
     if constexpr (!std::is_same_v<KIND, FloatingKind> && !std::is_same_v<KIND, AxialKind>) kind->hasLight = 0;
@@ -330,6 +339,9 @@ template <class KIND> bool readKind(KIND* kind, TextFile* file) {
         CurveParam curve(text);
         if (!kind->readCurve(name.get(), curve.keys, curve.spread())) readOwnCurve(kind, name, curve);
     });
+    for (const CurveName<ParticleKind>& c : kCurves)
+        if (c.place != &ParticleKind::inheritedSpeed) giveMissing(kind, kind->*c.place, c.name);   // InheritedSpeed: the one that may be missing, its users ask
+    giveOwnMissing(kind);
     return true;
 }
 
@@ -402,8 +414,12 @@ ParticleKind* createParticle(const String& name, const String& type, EmitterKind
         : sameName(type, "FloatingParticle") ? makeKind<FloatingKind, exe::vtable::EffectsFloating, ParticleKind::kFloating>(name, emitter)
         : sameName(type, "ObjectParticle") ? makeKind<ObjectKind, exe::vtable::EffectsObject, ParticleKind::kObject>(name, emitter)
         : sameName(type, "TracerParticle") ? makeKind<TracerKind, exe::vtable::EffectsTracer, ParticleKind::kTracer>(name, emitter)
-        : reinterpret_cast<ParticleKind*>(emitter);                       // a type nobody knows: as B00CE0, the emitter's function 2 gets the block and the emitter is the answer
-    if (!kind) { file.skipBlock(); return nullptr; }                      // no emitter either: the game crashed
+        : nullptr;
+    if (!kind) {                                                          // memreview: a type nobody knows. B00CE0 answered the emitter, which then stood in its own list of particles
+        x32::glog("particles: \"%s\" is left out, there is no particle \"%s\"", name.characters ? name.characters.get() : "", type.characters ? type.characters.get() : "");
+        file.skipBlock();
+        return nullptr;
+    }
     callVirtual(kind, 2, {&file});
     return kind;
 }

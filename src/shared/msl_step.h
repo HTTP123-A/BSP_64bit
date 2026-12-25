@@ -13,7 +13,7 @@
 //   bool GN(table, key, double&);  bool GB(table, key);  double FuzeDamage(double classId, double def);
 //   GuideState& GuideFor(double key, double now);
 //   void SetNum/SetNil/SetTrue/SetEnt/SetVec(Ent, key, ...);
-//   bool Turn(Ent, Vec3)  (direct call: false = Lua error);  void Kill(Ent);  void PilotSetTarget(Ent, Ent);
+//   bool Turn(Ent, Vec3)  (direct call: false = Lua error);  void Kill(Ent);  void DownPlane(Ent)  (an aircraft hit by a missile: its death, msl_aam.h);  void PilotSetTarget(Ent, Ent);
 //   void TravelAlt(Ent, double);  void AttackAlt(Ent, double);  void TravelSpeed(Ent, double);  void Speed(Ent, double);
 //   void Effect(const char*, Vec3);  void Burst(Ent, Vec3)  (the missile's own air burst);  void Blast(Ent, Vec3)  (its own blast on a ship);  void AddDamage(Ent, double);  void Log(const std::string&);
 // Implementations: msl_luahost.h (real Lua: the exe's Lua 5.1 in bsp_ultra.dll, Lua 5.2 in the Linux test) and
@@ -145,13 +145,18 @@ template <class H> bool LostClimb(H& h, Ent unit, const Vec3& p, const char* spe
 template <class H, class = void> struct HasGround : std::false_type {};
 template <class H> struct HasGround<H, std::void_t<decltype(std::declval<H&>().GroundAt(0.0, 0.0, std::declval<double&>())),
                                                     decltype(std::declval<H&>().TerrainCfgFor(Ent{}, std::declval<TerrainCfg&>()))>> : std::true_type {};
-template <class H> Terrain TerrainFor(H& h, Ent spec, const Vec3& p, const Vec3& tp) {
+// a SAM has no row in SmartMissile: its host says bool SamTerrainCfgFor(TerrainCfg&) (msl_sam.h, msl_terrain.h SamSteer)
+template <class H, class = void> struct HasSamGround : std::false_type {};
+template <class H> struct HasSamGround<H, std::void_t<decltype(std::declval<H&>().GroundAt(0.0, 0.0, std::declval<double&>())),
+                                                       decltype(std::declval<H&>().SamTerrainCfgFor(std::declval<TerrainCfg&>()))>> : std::true_type {};
+template <class H> Terrain TerrainFor(H& h, Ent spec, const Vec3& p, const Vec3& tp, double speed) {
     if constexpr (HasGround<H>::value) {
         TerrainCfg c;
         if (!h.TerrainCfgFor(spec, c) || !c.on) return Terrain{};
+        if (speed > 0) c.lead = LeadAt(speed);
         return TerrainAhead([&h](double x, double z, double& g) { return h.GroundAt(x, z, g); }, p.x, p.y, p.z, tp.x, tp.z, c);
     } else {
-        (void)h, (void)spec, (void)p, (void)tp;
+        (void)h, (void)spec, (void)p, (void)tp, (void)speed;
         return Terrain{};
     }
 }
@@ -173,7 +178,7 @@ template <class H> bool MissileGuide(H& h, Ent unit, Ent spec, Ent t, double now
     }
     const GuideIn in{now, p.x, p.y, p.z, tp.x, tp.y, tp.z, cruise, NumOr(h, unit, "MslBorn", now), NumOr(h, unit, "MslBoostT", 0)};
     GuideOut out;
-    const Terrain terrain = TerrainFor(h, spec, p, tp);
+    const Terrain terrain = TerrainFor(h, spec, p, tp, HasGround<H>::value ? NumOr(h, unit, "MslSpeed", 0) : 0);
     GuideStep(h.GuideFor(h.KeyNum(unit, "ID"), now), in, cfg, out, terrain.has ? &terrain : nullptr);   // Lua: Ultra.MslGuide(unit.ID or 0, ...) -> lua_tonumber
     if (!out.steer) return true;
     if (!MslTurn(h, unit, Vec3{out.ax, out.ay, out.az}, "MslSpeed")) return false;

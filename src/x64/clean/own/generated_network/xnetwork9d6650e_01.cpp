@@ -43,6 +43,7 @@ void Session_SpawnPlayerVehicles(Session* self) {
         s32 value = 0;
         struct { Object_5 part; u8 rest[4]; } local_{};
         Object_5& local = local_.part;
+        u8 hasUnit[8]{};                                                      // memreview: the exe keeps these in front of the list; here they are their own
         do {
             s32 value2{};
             if (exe::SpawnManager_SumRequestValue(g_F89B3C, value) > 0.0f) {
@@ -51,13 +52,13 @@ void Session_SpawnPlayerVehicles(Session* self) {
             else {
                 value2 = 0;
             }
-            at<u8>(&local, value + -8) = u8(value2);
+            hasUnit[value] = u8(value2);
             ++value;
         } while (value < 8);
         auto* child_34 = g_E188A8->world->field_34.get();
         while (child_34) {
             const u32 lossCountingSlot = exe::Unit_LossCountingSlot(child_34->unit_8);
-            if (lossCountingSlot <= 7u) at<u8>(&local, s32(lossCountingSlot) + -8) = 1;
+            if (lossCountingSlot <= 7u) hasUnit[lossCountingSlot] = 1;
             child_34 = child_34->field_4.get();
         }
         s32 value3 = 0;
@@ -65,7 +66,7 @@ void Session_SpawnPlayerVehicles(Session* self) {
         struct { String part; u8 rest[8]; } string_{};
         String& string = string_.part;
         do {
-            if (at<u8>(&local, value3 + -8) == 0) {
+            if (hasUnit[value3] == 0) {
                 Object_10* object = pointer<Object_10>(at<s32>(g_E188A8, value4));
                 if (object->field_8 != 0 && (object->field_9 == 0 || object->field_A != 0)) {
                     local.field_4.address = addressOf(exe::function_6599C0());

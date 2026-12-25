@@ -1,0 +1,71 @@
+name	en	vi	ja	zh-TW	th
+Airfield		Sân bay	飛行場	機場	สนามบิน
+Midway Airfield		Sân bay Midway	ミッドウェー飛行場	中途島機場	สนามบิน|มิดเวย์
+Shipyard		Xưởng đóng tàu	造船所	造船廠	อู่|ต่อ|เรือ
+Headquarter	Headquarters	Sở chỉ huy	司令部	司令部	กอง|บัญชาการ
+Tarawa HQ		Sở chỉ huy Tarawa	タラワ司令部	塔拉瓦司令部	กอง|บัญชาการ|ทาราวา
+Recon Base		Căn cứ trinh sát	偵察基地	偵察基地	ฐาน|ลาดตระเวน
+Storage Facility		Kho hàng	貯蔵施設	倉儲設施	คลัง|เก็บ|ของ
+Submarine Hangar	Submarine Pen	Hầm tàu ngầm	潜水艦格納庫	潛艦機庫	โรง|เก็บ|เรือ|ดำน้ำ
+Patrol Boat Hangar	Patrol Boat Shed	Nhà xuồng tuần tra	哨戒艇格納庫	巡邏艇庫	โรง|เก็บ|เรือ|ตรวจการณ์
+fort	Fort	Pháo đài	要塞	要塞	ป้อม
+fort1	Fort 1	Pháo đài 1	要塞1	要塞 1	ป้อม 1
+fort2	Fort 2	Pháo đài 2	要塞2	要塞 2	ป้อม 2
+fort3	Fort 3	Pháo đài 3	要塞3	要塞 3	ป้อม 3
+fort4	Fort 4	Pháo đài 4	要塞4	要塞 4	ป้อม 4
+Fort 1		Pháo đài 1	要塞1	要塞 1	ป้อม 1
+Fort 2		Pháo đài 2	要塞2	要塞 2	ป้อม 2
+Fort 3		Pháo đài 3	要塞3	要塞 3	ป้อม 3
+Cargo	Cargo Ship	Tàu hàng	貨物船	貨船	เรือ|สินค้า
+Cargo1	Cargo Ship 1	Tàu hàng 1	貨物船1	貨船 1	เรือ|สินค้า 1
+Cargo2	Cargo Ship 2	Tàu hàng 2	貨物船2	貨船 2	เรือ|สินค้า 2
+Cargo3	Cargo Ship 3	Tàu hàng 3	貨物船3	貨船 3	เรือ|สินค้า 3
+Cargo4	Cargo Ship 4	Tàu hàng 4	貨物船4	貨船 4	เรือ|สินค้า 4
+Convoy		Đoàn tàu	船団	船團	ขบวน|เรือ
+Transport		Tàu vận tải	輸送船	運輸艦	เรือ|ลำเลียง
+US Troop Transport		Tàu chở quân Mỹ	米軍兵員輸送船	美軍運兵船	เรือ|ลำเลียง|พล|อเมริกา
+Supply Ship		Tàu tiếp tế	補給艦	補給艦	เรือ|ส่ง|กำลัง|บำรุง
+Hospital Ship		Tàu bệnh viện	病院船	醫療船	เรือ|พยาบาล
+Civilian vessel	Civilian Vessel	Tàu dân sự	民間船	民用船隻	เรือ|พลเรือน
+Commando Ship		Tàu biệt kích	コマンド輸送艦	突擊隊運輸艦	เรือ|คอมมานโด
+Ammunition Ship		Tàu chở đạn	弾薬輸送船	彈藥船	เรือ|กระสุน
+Ammunition ship 1	Ammunition Ship 1	Tàu chở đạn 1	弾薬輸送船1	彈藥船 1	เรือ|กระสุน 1
+Ammunition ship 2	Ammunition Ship 2	Tàu chở đạn 2	弾薬輸送船2	彈藥船 2	เรือ|กระสุน 2
+Ammunition ship 3	Ammunition Ship 3	Tàu chở đạn 3	弾薬輸送船3	彈藥船 3	เรือ|กระสุน 3
+Ammunition ship 4	Ammunition Ship 4	Tàu chở đạn 4	弾薬輸送船4	彈藥船 4	เรือ|กระสุน 4
+Ammunition ship 5	Ammunition Ship 5	Tàu chở đạn 5	弾薬輸送船5	彈藥船 5	เรือ|กระสุน 5
+Ammunition ship 6	Ammunition Ship 6	Tàu chở đạn 6	弾薬輸送船6	彈藥船 6	เรือ|กระสุน 6
+Oiler		Tàu tiếp dầu	給油艦	油輪	เรือ|เติม|น้ำมัน
+Fleet Oiler		Tàu tiếp dầu hạm đội	艦隊給油艦	艦隊油輪	เรือ|เติม|น้ำมัน|กอง|เรือ
+Gunboat 1		Pháo hạm 1	砲艦1	砲艇 1	เรือ|ปืน 1
+Gunboat 2		Pháo hạm 2	砲艦2	砲艇 2	เรือ|ปืน 2
+G-5 torpedo boat 21	G-5 Torpedo Boat 21	Xuồng phóng lôi G-5 số 21	G-5型魚雷艇 21号	G-5 魚雷艇 21	เรือ|ตอร์ปิโด G-5 21
+G-5 torpedo boat 22	G-5 Torpedo Boat 22	Xuồng phóng lôi G-5 số 22	G-5型魚雷艇 22号	G-5 魚雷艇 22	เรือ|ตอร์ปิโด G-5 22
+G-5 torpedo boat 23	G-5 Torpedo Boat 23	Xuồng phóng lôi G-5 số 23	G-5型魚雷艇 23号	G-5 魚雷艇 23	เรือ|ตอร์ปิโด G-5 23
+G-5 torpedo boat 24	G-5 Torpedo Boat 24	Xuồng phóng lôi G-5 số 24	G-5型魚雷艇 24号	G-5 魚雷艇 24	เรือ|ตอร์ปิโด G-5 24
+Japanese PT	Japanese Torpedo Boat	Xuồng phóng lôi Nhật	日本魚雷艇	日軍魚雷艇	เรือ|ตอร์ปิโด|ญี่ปุ่น
+Gyoraitei PT	Gyoraitei	Xuồng phóng lôi Nhật	魚雷艇	日軍魚雷艇	เรือ|ตอร์ปิโด|ญี่ปุ่น
+(pa)Troll Boat	Patrol Boat	Xuồng tuần tra	哨戒艇	巡邏艇	เรือ|ตรวจการณ์
+Minisub Type A		Tàu ngầm mini Type A	甲標的	甲標的	เรือ|ดำน้ำ|จิ๋ว Type A
+Doorman's Flagship		Soái hạm của Doorman	ドールマンの旗艦	多爾曼的旗艦	เรือ|ธง|ของ Doorman
+Kamikaze Judy		Judy kamikaze	特攻機 Judy	神風特攻機 Judy	กามิกาเซ่ Judy
+Kamikaze Oscar		Oscar kamikaze	特攻機 Oscar	神風特攻機 Oscar	กามิกาเซ่ Oscar
+Kamikaze Val		Val kamikaze	特攻機 Val	神風特攻機 Val	กามิกาเซ่ Val
+Kamikaze Zero		Zero kamikaze	特攻機 Zero	神風特攻機 Zero	กามิกาเซ่ Zero
+Wildcat CAP		Wildcat tuần tra (CAP)	直掩 Wildcat	巡邏 Wildcat (CAP)	Wildcat คุ้มกัน (CAP)
+Recon 1		Trinh sát 1	偵察機1	偵察機 1	ลาดตระเวน 1
+Recon 2		Trinh sát 2	偵察機2	偵察機 2	ลาดตระเวน 2
+Scout		Trinh sát	偵察機	偵察機	ลาดตระเวน
+Target		Mục tiêu	目標	目標	เป้าหมาย
+Eagle Squadron		Phi đội Eagle	Eagle 飛行隊	Eagle 中隊	ฝูงบิน Eagle
+Falcon Squadron		Phi đội Falcon	Falcon 飛行隊	Falcon 中隊	ฝูงบิน Falcon
+Falcon squadron	Falcon Squadron	Phi đội Falcon	Falcon 飛行隊	Falcon 中隊	ฝูงบิน Falcon
+Super Yamato		Siêu Yamato	超大和	超大和	ซูเปอร์ Yamato
+Super Musashi		Siêu Musashi	超武蔵	超武藏	ซูเปอร์ Musashi
+Tilman	Tillman	Tillman	Tillman	Tillman	Tillman
+USS Parrot	USS Parrott	USS Parrott	USS Parrott	USS Parrott	USS Parrott
+USS Brnham	USS Benham	USS Benham	USS Benham	USS Benham	USS Benham
+USS Minneaopolis	USS Minneapolis	USS Minneapolis	USS Minneapolis	USS Minneapolis	USS Minneapolis
+USS Interpid	USS Intrepid	USS Intrepid	USS Intrepid	USS Intrepid	USS Intrepid
+Kishimani	Kishinami	Kishinami	岸波	岸波	Kishinami
+Akashimo	Akishimo	Akishimo	秋霜	秋霜	Akishimo

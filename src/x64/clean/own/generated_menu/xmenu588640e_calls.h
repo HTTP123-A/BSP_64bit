@@ -98,7 +98,7 @@ inline s32 STL_ObjectiveWidgetList_AllocateSentinel() { return callVia<s32>(k3_0
 inline s32 MainMenuScreen_ReleaseMissionPreview(Word self) { return callVia<s32>(k3_005830A0, game::exe::fn::script::BSP_MainMenuScreen_ReleaseMissionPreview, self); }
 inline s32 MainMenu_BuildTopLevelPage(Word self, Word a1) { return call<s32>(game::exe::fn::hud::BSP_MainMenu_BuildTopLevelPage, self, {a1}); }
 inline s32 MainMenu_BuildSinglePlayerPage(Word self) { return callVia<s32>(k3_00584F50, game::exe::fn::hud::BSP_MainMenu_BuildSinglePlayerPage, self); }
-inline LegacySboStringPair* LegacySboStringPair_Construct(Word self, Word a1) { return callVia<LegacySboStringPair*>(k3_00588640, game::exe::fn::other::BSP_LegacySboStringPair_Construct_00588640, self, {a1}); }
+inline LegacySboStringPair* LegacySboStringPair_Construct(Word self, Word a1) { return callVia<LegacySboStringPair*>(k3_00588640, game::exe::fn::text::copySessionEntry, self, {a1}); }
 inline s32 MainMenu_BuildTacticalLibraryPage(Word self) { return callVia<s32>(k3_005886F0, game::exe::fn::hud::BSP_MainMenu_BuildTacticalLibraryPage, self); }
 inline s32 MainMenu_StartSelectedMission() { return callVia<s32>(k3_0058BDF0, game::exe::fn::mainMenu::startSelectedMission, 0); }
 inline s32 MainMenu_BuildMissionDetailPage(Word self) { return callVia<s32>(k3_0058C010, game::exe::fn::mainMenu::buildMissionDetailPage, self); }
@@ -113,7 +113,7 @@ inline s32 OptionsScreen_SyncProfileValues(Word self) { return callVia<s32>(k3_0
 inline s32 MissionStats_ResetForMission(Word self) { return callVia<s32>(k3_00626930, game::exe::fn::script::BSP_MissionStats_ResetForMission, self); }
 inline s32 GuiScroller_Construct(Word self) { return callVia<s32>(k3_00683610, game::exe::fn::menu::constructScroller, self); }
 inline s32 AwardTracker_RebuildHintHistory(Word self) { return callVia<s32>(k3_00690CD0, game::exe::fn::other::BSP_AwardTracker_RebuildHintHistory, self); }
-inline s32 LuaMachine_RunString(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_006B8AD0, game::exe::fn::script::BSP_LuaMachine_RunString, self, {a1, a2, a3, a4}); }
+inline s32 LuaMachine_RunString(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_006B8AD0, game::exe::fn::script::runString, self, {a1, a2, a3, a4}); }
 inline s32 MetricsSystem_ReportMissionStart(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::script::BSP_MetricsSystem_ReportMissionStart, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
 inline s32 Session_SetMode(Word self, Word a1) { return callVia<s32>(k3_0076FAD0, game::exe::fn::menu::setSession, self, {a1}); }
 inline bool function_7F8D60(Word self, Word a1) { return callVia<bool>(k3_007F8D60, game::exe::fn::script::hasCheckpointCall, self, {a1}); }

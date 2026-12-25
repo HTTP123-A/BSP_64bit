@@ -1,6 +1,6 @@
 // aa_rules.h - anti-aircraft fire that looks like the war and costs little: which rounds are drawn, which flak bursts are drawn, which plane a
 // gun takes when many come at once, what a CIWS shoots at, and how rounds can be merged. Pure numbers (no game): the game code feeds them
-// (gun_fire.h, shells.h, shots/impact.cpp, generated_ai/xmixed864fe0r_01.cpp, gunners.h; settings from [aa] of bsp_ultra.ini in aa_settings.h);
+// (gun_fire.h, shells.h, shots/impact.cpp, ai/gunnery_step.cpp, gunners.h; settings from [aa] of bsp_ultra.ini in aa_settings.h);
 // tests/weapons/aa_rules_test.cpp checks them. Owner 22/12: "lưới lửa AA nhìn real nhưng chất, đừng xả đạn ồ ạt"; spread the guns over the planes;
 // CIWS fully automatic; balance rounds / damage / range.
 //
@@ -19,8 +19,7 @@
 //     `cap` guns of the category: light AA cap = max(spread_min, ceil(guns / targets)) (local control); heavy AA as fire control directors
 //     (Mk 37: 1-4 per ship, one target each): cap = ceil(guns / min(directors, targets)), directors = clamp(guns / 2, 1, 4).
 //     A gun whose every target is full takes the best one it accepts (no gun stays silent). A CIWS takes the most dangerous, no cap.
-//   CIWS (ciws=1): its own fire control, the player's hands never on it: missiles of the enemy first (soonest to arrive), then planes by danger,
-//     inside its reach; exact radar aim (no crew error), a short pause when it changes target.
+//   CIWS (ciws=1): its own fire control, the player's hands never on it: ciws_rules.h.
 //   Merge (merge=k, 1 = off): one round in k of a light AA mount flies, with k times the damage. Mean damage the same; only if a flight shows
 //     that the shots themselves (not their effects) cost the frames. aa_rules_test.cpp: Monte-Carlo of time to kill, k = 1 against k = 2, 3.
 #pragma once
@@ -43,7 +42,9 @@ struct Settings {
     int mostDirectors = 4;                  // directors: most heavy AA groups of one ship
     bool ciws = true;                       // ciws
     float ciwsSwitch = 0.3f;                // ciws_switch: seconds of no fire after a new target
-    float ciwsMissileSpeed = 250.0f;        // ciws_missile_speed m/s, for lead and time to arrive (the list has no speed)
+    float ciwsMissileSpeed = 250.0f;        // ciws_missile_speed m/s, for time to arrive and the first lead (the list has no speed)
+    float ciwsReload = 120.0f;              // ciws_reload: seconds to fill an empty magazine (ciws_rules.h)
+    float ciwsLog = 0.0f;                   // ciws_log: a line of every mount each so many seconds, 0 = none
     int merge = 1;                          // merge (1 = off)
     float damageMg = 1.0f, damageLight = 1.0f, damageMedium = 1.0f, damageHeavy = 1.0f;   // damage_mg ... damage_heavy: balance
     float logSeconds = 0.0f;                // log_s: a line of rounds, hits and bursts per band every so many seconds, 0 = none
@@ -156,21 +157,6 @@ template <class Accepts> int pickTarget(int count, Accepts accepts, const int* e
         if (fallback < 0) fallback = i;
     }
     return fallback;
-}
-
-// ---- CIWS: the most dangerous thing in reach; missiles always before planes
-struct Threat { bool missile; float distance, arrive; };
-inline bool moreDangerous(const Threat& a, const Threat& b) {
-    if (a.missile != b.missile) return a.missile;
-    return a.arrive < b.arrive;
-}
-inline int ciwsPick(const Threat* t, int count, float reach) {
-    int best = -1;
-    for (int i = 0; i < count; ++i) {
-        if (!(t[i].distance < reach)) continue;
-        if (best < 0 || moreDangerous(t[i], t[best])) best = i;
-    }
-    return best;
 }
 
 // ---- merge: is this round of the mount one that flies (1 in k), and with what damage factor

@@ -52,7 +52,7 @@ ln -s \$PWD/clean/linux/settings_keys.tsv \$S/clean/linux/settings_keys.tsv; ln 
 if [ -f native_run.txt ] && grep -q "^serve: $FRAMES frames reached" native_run.txt; then
   { grep -o 'game digest [0-9a-f]*' native_run.txt | head -1 | cut -d' ' -f3; grep -o 'last frame [0-9]* digest [0-9a-f]*' native_run.txt | tail -1 | cut -d' ' -f5; } > \$S/expect_digests.txt
 fi
-$X $A40 'mkdir -p ~/bsp_farm/native_runs/cur ~/bsp_farm/native_runs/runs' < /dev/null || { echo "VERDICT INCONCLUSIVE: INFRA a40 not reachable"; rm -rf \$S; exit 2; }
+$X $A40 'bash ~/bsp_farm/bin/disk_guard.sh native && mkdir -p ~/bsp_farm/native_runs/cur ~/bsp_farm/native_runs/runs' < /dev/null || { echo "VERDICT INCONCLUSIVE: INFRA a40 not reachable or its disk guard refused (tools/a40/disk_guard.sh: >= 40 GB free on the shared /E)"; rm -rf \$S; exit 2; }
 rsync -rLtc --delete --link-dest=../../linux_native -e "$X" \$S/ $A40:bsp_farm/native_runs/cur/ < /dev/null || { echo "VERDICT INCONCLUSIVE: INFRA copy to a40 failed"; rm -rf \$S; exit 2; }
 rm -rf \$S
 $X $A40 'bash -s' <<'A40'

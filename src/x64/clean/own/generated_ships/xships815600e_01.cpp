@@ -323,6 +323,7 @@ at819F55:
     if (s32(eax) >= s32(memory<u32>(esp + 0x10))) goto at81A4D4;
 at819F6E:
     edi = memory<u32>(esi + 0x538);
+    if (memory<u32>(edi + 0x7FC) == memory<u32>(edi + 0x7F8)) goto at81A4D4;   // memreview: a class without StructuralDamageEfx: nothing to pick from
     ebx = memory<u32>(esi + 0x4A4);
     push(c, 0);
     push(c, 0);
@@ -593,6 +594,7 @@ at81A352:
     goto at819F55;
 at81A365:
     ecx = memory<u32>(eax + 0x7F8);
+    if (memory<u32>(eax + 0x7FC) == ecx) goto at81A4D4;                    // memreview: as above
     if (ecx != ebx) goto at81A373;
     edi = 0;
     goto at81A37E;

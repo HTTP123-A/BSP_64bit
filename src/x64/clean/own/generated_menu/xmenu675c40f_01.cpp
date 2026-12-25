@@ -2,6 +2,8 @@
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu675c40f_calls.h"
 #include "../auto/plain_support.h"
+#include "own/menu/lost_bases.h"
+#include "own/menu/set_symbol.h"
 
 namespace game::xmenu675c40f {
 namespace {
@@ -1586,7 +1588,7 @@ at6774E1:
 at6774F7:
     eax = memory<u32>(esi + 0x304);
     ecx = memory<u32>(eax + 8);
-    if (memory<u8>(ecx + 0x5D) == 0) goto at67758D;
+    if (memory<u8>(ecx + 0x5D) == 0) { ::menu::dropLostBases(esi); goto at67758D; }   // memreview: another base may be gone
 at67750A:
     ecx = esi;
     enter(c, esp, game::exe::fn::hud::BSP_HudSupportManagerScreen_RebuildUnitMarkers, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x18D1);  // HudSupportManagerScreen_RebuildUnitMarkers
@@ -1594,6 +1596,11 @@ at67750A:
     memory<u32>(esi + 0x5C) = 1;
     memory<u32>(esi + 0x318) = edi;
     enter(c, esp, game::exe::fn::hud::BSP_HudSupportManager_SyncCursorIterators, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x18E5);  // HudSupportManager_SyncCursorIterators
+    if (memory<u32>(esi + 0x1F4) == 0) {                                     // memreview: it was the last base: no name to show
+        memory<u32>(esi + 0x324) = memory<u32>(esi + 0x32C) = memory<u32>(esi + 0x334) = 0;
+        memory<u8>(esi + 0x3A8) = u8(0);
+        goto at677707;
+    }
     if (memory<u32>(esi + 0x300) != edi) goto at677532;
     enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x18F2);  // LIBCRT_unmatched_00bf6713
 at677532:
@@ -1782,6 +1789,11 @@ at677794:
     memory<u32>(esi + 0x5C) = 1;
     memory<u32>(esi + 0x318) = edi;
     enter(c, esp, game::exe::fn::hud::BSP_HudSupportManager_SyncCursorIterators, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x1BAB);  // HudSupportManager_SyncCursorIterators
+    if (memory<u32>(esi + 0x34C) == 0) {                                     // memreview: it was the last site
+        memory<u32>(esi + 0x324) = memory<u32>(esi + 0x328) = memory<u32>(esi + 0x32C) = memory<u32>(esi + 0x334) = 0;
+        memory<u8>(esi + 0x3A8) = u8(0);
+        goto at67788A;
+    }
     if (memory<u32>(esi + 0x350) != edi) goto at6777F8;
     enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x1BB8);  // LIBCRT_unmatched_00bf6713
 at6777F8:
@@ -2117,29 +2129,11 @@ at677D05:
     eax = memory<u32>(esi + 0x334);
     if (eax == edi) goto at677E30;
     ecx = memory<u32>(esi + 0x3A4);
-    push(c, eax);
-    enter(c, esp, game::exe::fn::rack::loadoutOf, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x2145);  // class_loadout_record_009552e0
-    edx = memory<u32>(eax + 4);
-    eax = memory<u32>(edx + 8);
-    ecx = memory<u32>(eax + 4);
-    setLow(edx, 0);
-    enter(c, esp, game::exe::fn::gun::loadedClass, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x2155);  // DeviceClass_ResolveAndActivate
-    ecx = memory<u32>(eax + 0x74);
+    eax = ::menu::setSymbol(ecx, eax);
     edx = memory<u32>(esi + 0x334);
-    eax += 0x74u;
-    eax = memory<u32>(ecx + 0x34);
     ecx = memory<u32>(esi + 0x3A4);
     ebx = memory<u32>(eax + 0x7C);
-    push(c, edx);
-    enter(c, esp, game::exe::fn::rack::loadoutOf, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x2173);  // class_loadout_record_009552e0
-    eax = memory<u32>(eax + 4);
-    ecx = memory<u32>(eax + 8);
-    ecx = memory<u32>(ecx + 4);
-    setLow(edx, 0);
-    enter(c, esp, game::exe::fn::gun::loadedClass, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x2183);  // DeviceClass_ResolveAndActivate
-    edx = memory<u32>(eax + 0x74);
-    eax += 0x74u;
-    eax = memory<u32>(edx + 0x34);
+    eax = ::menu::setSymbol(ecx, edx);
     ecx = memory<u32>(eax + 0x90);
     memory<u32>(esp + 0x1C) = ecx;
     edx = memory<u32>(eax + 0x94);
@@ -2348,29 +2342,11 @@ at67802C:
     eax = memory<u32>(esi + 0x334);
     if (eax == edi) goto at678139;
     ecx = memory<u32>(esi + 0x2A0);
-    push(c, eax);
-    enter(c, esp, game::exe::fn::rack::loadoutOf, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x244B);  // class_loadout_record_009552e0
-    ecx = memory<u32>(eax + 4);
-    eax = memory<u32>(ecx + 8);
-    ecx = memory<u32>(eax + 4);
-    setLow(edx, 0);
-    enter(c, esp, game::exe::fn::gun::loadedClass, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x245B);  // DeviceClass_ResolveAndActivate
-    ecx = memory<u32>(eax + 0x74);
+    eax = ::menu::setSymbol(ecx, eax);
     edx = memory<u32>(esi + 0x334);
-    eax += 0x74u;
-    eax = memory<u32>(ecx + 0x34);
     ecx = memory<u32>(esi + 0x2A0);
     edi = memory<u32>(eax + 0x7C);
-    push(c, edx);
-    enter(c, esp, game::exe::fn::rack::loadoutOf, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x2479);  // class_loadout_record_009552e0
-    eax = memory<u32>(eax + 4);
-    ecx = memory<u32>(eax + 8);
-    ecx = memory<u32>(ecx + 4);
-    setLow(edx, 0);
-    enter(c, esp, game::exe::fn::gun::loadedClass, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x2489);  // DeviceClass_ResolveAndActivate
-    edx = memory<u32>(eax + 0x74);
-    eax += 0x74u;
-    eax = memory<u32>(edx + 0x34);
+    eax = ::menu::setSymbol(ecx, edx);
     ecx = memory<u32>(eax + 0x90);
     memory<u32>(esp + 0x1C) = ecx;
     edx = memory<u32>(eax + 0x94);
@@ -3070,7 +3046,7 @@ at678A03:
     ebx = memory<u32>(esi + 0x324);
     ecx = edi;
     enter(c, esp, game::exe::fn::menu::fn_656440, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x2E81);
-    ecx = eax;
+    ecx = ::menu::slotsShown(eax);   // memreview
     eax = ebx + 3;
     edx = u32(s32(eax) >> 31);
     { const int64_t number = int64_t(wide(eax, edx)), by = s32(ecx); eax = u32(number / by); edx = u32(number % by); }
@@ -3092,7 +3068,7 @@ at678AD7:
     if (memory<u32>(esi + 0x228) != 0) goto at678B36;
     ecx = edi;
     enter(c, esp, game::exe::fn::menu::fn_656440, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x2EDF);
-    ecx = eax;
+    ecx = ::menu::slotsShown(eax);   // memreview
     eax = ebx + 3;
     edx = u32(s32(eax) >> 31);
     { const int64_t number = int64_t(wide(eax, edx)), by = s32(ecx); eax = u32(number / by); edx = u32(number % by); }
@@ -3141,6 +3117,7 @@ at678BB6:
     ecx = edi;
     memory<u32>(esp + 0x14) = ebx;
     enter(c, esp, game::exe::fn::other::BSP_LockedRecord_ReadAt50, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x2F87);  // LockedRecord_ReadAt50
+    eax = ::menu::slotsShown(eax);   // memreview
     ecx = eax;
     eax = ebx + 3;
     edx = u32(s32(eax) >> 31);
@@ -3164,6 +3141,7 @@ at678BE0:
     if (eax == 5) goto at678C33;
     ecx = edi;
     enter(c, esp, game::exe::fn::other::BSP_LockedRecord_ReadAt50, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x2FDF);  // LockedRecord_ReadAt50
+    eax = ::menu::slotsShown(eax);   // memreview
     ecx = eax;
     eax = ebx + 3;
     edx = u32(s32(eax) >> 31);
@@ -3295,29 +3273,11 @@ at678D83:
     eax = memory<u32>(esi + 0x334);
     if (eax == edi) goto at678EB5;
     ecx = memory<u32>(esi + 0x3A4);
-    push(c, eax);
-    enter(c, esp, game::exe::fn::rack::loadoutOf, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x31CA);  // class_loadout_record_009552e0
-    edx = memory<u32>(eax + 4);
-    eax = memory<u32>(edx + 8);
-    ecx = memory<u32>(eax + 4);
-    setLow(edx, 0);
-    enter(c, esp, game::exe::fn::gun::loadedClass, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x31DA);  // DeviceClass_ResolveAndActivate
-    ecx = memory<u32>(eax + 0x74);
+    eax = ::menu::setSymbol(ecx, eax);
     edx = memory<u32>(esi + 0x334);
-    eax += 0x74u;
-    eax = memory<u32>(ecx + 0x34);
     ecx = memory<u32>(esi + 0x3A4);
     ebx = memory<u32>(eax + 0x7C);
-    push(c, edx);
-    enter(c, esp, game::exe::fn::rack::loadoutOf, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x31F8);  // class_loadout_record_009552e0
-    eax = memory<u32>(eax + 4);
-    ecx = memory<u32>(eax + 8);
-    ecx = memory<u32>(ecx + 4);
-    setLow(edx, 0);
-    enter(c, esp, game::exe::fn::gun::loadedClass, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x3208);  // DeviceClass_ResolveAndActivate
-    edx = memory<u32>(eax + 0x74);
-    eax += 0x74u;
-    eax = memory<u32>(edx + 0x34);
+    eax = ::menu::setSymbol(ecx, edx);
     ecx = memory<u32>(eax + 0x90);
     memory<u32>(esp + 0x1C) = ecx;
     edx = memory<u32>(eax + 0x94);
@@ -3552,29 +3512,11 @@ at67910A:
     eax = memory<u32>(esi + 0x334);
     if (eax == edi) goto at679214;
     ecx = memory<u32>(esi + 0x2A0);
-    push(c, eax);
-    enter(c, esp, game::exe::fn::rack::loadoutOf, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x3529);  // class_loadout_record_009552e0
-    ecx = memory<u32>(eax + 4);
-    eax = memory<u32>(ecx + 8);
-    ecx = memory<u32>(eax + 4);
-    setLow(edx, 0);
-    enter(c, esp, game::exe::fn::gun::loadedClass, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x3539);  // DeviceClass_ResolveAndActivate
-    ecx = memory<u32>(eax + 0x74);
+    eax = ::menu::setSymbol(ecx, eax);
     edx = memory<u32>(esi + 0x334);
-    eax += 0x74u;
-    eax = memory<u32>(ecx + 0x34);
     ecx = memory<u32>(esi + 0x2A0);
     ebx = memory<u32>(eax + 0x7C);
-    push(c, edx);
-    enter(c, esp, game::exe::fn::rack::loadoutOf, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x3557);  // class_loadout_record_009552e0
-    eax = memory<u32>(eax + 4);
-    ecx = memory<u32>(eax + 8);
-    ecx = memory<u32>(ecx + 4);
-    setLow(edx, 0);
-    enter(c, esp, game::exe::fn::gun::loadedClass, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x3567);  // DeviceClass_ResolveAndActivate
-    edx = memory<u32>(eax + 0x74);
-    eax += 0x74u;
-    eax = memory<u32>(edx + 0x34);
+    eax = ::menu::setSymbol(ecx, edx);
     ecx = memory<u32>(eax + 0x90);
     memory<u32>(esp + 0x1C) = ecx;
     edx = memory<u32>(eax + 0x94);
@@ -4202,7 +4144,7 @@ at679A1B:
     ebx = memory<u32>(esi + 0x324);
     ecx = edi;
     enter(c, esp, game::exe::fn::menu::fn_656440, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x3E99);
-    ecx = eax;
+    ecx = ::menu::slotsShown(eax);   // memreview
     eax = ebx + 1;
     edx = u32(s32(eax) >> 31);
     { const int64_t number = int64_t(wide(eax, edx)), by = s32(ecx); eax = u32(number / by); edx = u32(number % by); }
@@ -4224,7 +4166,7 @@ at679AF0:
     if (memory<u32>(esi + 0x228) != 0) goto at679B4F;
     ecx = edi;
     enter(c, esp, game::exe::fn::menu::fn_656440, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x3EF8);
-    ecx = eax;
+    ecx = ::menu::slotsShown(eax);   // memreview
     eax = ebx + 1;
     edx = u32(s32(eax) >> 31);
     { const int64_t number = int64_t(wide(eax, edx)), by = s32(ecx); eax = u32(number / by); edx = u32(number % by); }
@@ -4264,6 +4206,7 @@ at679BB1:
 at679BB3:
     ecx = ebx;
     enter(c, esp, game::exe::fn::other::BSP_LockedRecord_ReadAt50, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x3F7A);  // LockedRecord_ReadAt50
+    eax = ::menu::slotsShown(eax);   // memreview
     eax -= 1;
     { const u32 left = memory<u32>(esi + 0x324), right = eax, result = u32(left - right); zero = result == 0; }
     ecx = esi;
@@ -4279,6 +4222,7 @@ at679BB3:
     ecx = ebx;
     memory<u32>(esp + 0x14) = edi;
     enter(c, esp, game::exe::fn::other::BSP_LockedRecord_ReadAt50, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x3FB7);  // LockedRecord_ReadAt50
+    eax = ::menu::slotsShown(eax);   // memreview
     ecx = eax;
     eax = edi + 1;
     edx = u32(s32(eax) >> 31);
@@ -4301,6 +4245,7 @@ at679C07:
     if (eax == 5) goto at679C5A;
     ecx = ebx;
     enter(c, esp, game::exe::fn::other::BSP_LockedRecord_ReadAt50, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x4006);  // LockedRecord_ReadAt50
+    eax = ::menu::slotsShown(eax);   // memreview
     ecx = eax;
     eax = edi + 1;
     edx = u32(s32(eax) >> 31);
@@ -4387,29 +4332,11 @@ at679D75:
     { const u32 left = eax, right = edi, result = u32(left - right); zero = result == 0; }
     ecx = memory<u32>(esi + 0x3A4);
     if (zero) goto at679E3D;
-    push(c, eax);
-    enter(c, esp, game::exe::fn::rack::loadoutOf, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x414F);  // class_loadout_record_009552e0
-    ecx = memory<u32>(eax + 4);
-    eax = memory<u32>(ecx + 8);
-    ecx = memory<u32>(eax + 4);
-    setLow(edx, 0);
-    enter(c, esp, game::exe::fn::gun::loadedClass, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x415F);  // DeviceClass_ResolveAndActivate
-    ecx = memory<u32>(eax + 0x74);
+    eax = ::menu::setSymbol(ecx, eax);
     edx = memory<u32>(esi + 0x334);
-    eax += 0x74u;
-    eax = memory<u32>(ecx + 0x34);
     ecx = memory<u32>(esi + 0x3A4);
     ebx = memory<u32>(eax + 0x7C);
-    push(c, edx);
-    enter(c, esp, game::exe::fn::rack::loadoutOf, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x417D);  // class_loadout_record_009552e0
-    eax = memory<u32>(eax + 4);
-    ecx = memory<u32>(eax + 8);
-    ecx = memory<u32>(ecx + 4);
-    setLow(edx, 0);
-    enter(c, esp, game::exe::fn::gun::loadedClass, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x418D);  // DeviceClass_ResolveAndActivate
-    edx = memory<u32>(eax + 0x74);
-    eax += 0x74u;
-    eax = memory<u32>(edx + 0x34);
+    eax = ::menu::setSymbol(ecx, edx);
     ecx = memory<u32>(eax + 0x90);
     memory<u32>(esp + 0x4C) = ecx;
     edx = memory<u32>(eax + 0x94);
@@ -4477,35 +4404,17 @@ at679E62:
     enter(c, esp, eax, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x426A);
     if (u8(eax) == 0) goto at679EC0;
     if (memory<u32>(esi + 0x334) != edi) goto at679EC0;
-    memory<u32>(esi + 0x334) = 1;
+    memory<u32>(esi + 0x334) = ::menu::firstLoadout(memory<u32>(esi + 0x2A0));   // memreview
 at679EC0:
     eax = memory<u32>(esi + 0x334);
     { const u32 left = eax, right = edi, result = u32(left - right); zero = result == 0; }
     ecx = memory<u32>(esi + 0x2A0);
     if (zero) goto at679F85;
-    push(c, eax);
-    enter(c, esp, game::exe::fn::rack::loadoutOf, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x429A);  // class_loadout_record_009552e0
-    ecx = memory<u32>(eax + 4);
-    eax = memory<u32>(ecx + 8);
-    ecx = memory<u32>(eax + 4);
-    setLow(edx, 0);
-    enter(c, esp, game::exe::fn::gun::loadedClass, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x42AA);  // DeviceClass_ResolveAndActivate
-    ecx = memory<u32>(eax + 0x74);
+    eax = ::menu::setSymbol(ecx, eax);
     edx = memory<u32>(esi + 0x334);
-    eax += 0x74u;
-    eax = memory<u32>(ecx + 0x34);
     ecx = memory<u32>(esi + 0x2A0);
     ebx = memory<u32>(eax + 0x7C);
-    push(c, edx);
-    enter(c, esp, game::exe::fn::rack::loadoutOf, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x42C8);  // class_loadout_record_009552e0
-    eax = memory<u32>(eax + 4);
-    ecx = memory<u32>(eax + 8);
-    ecx = memory<u32>(ecx + 4);
-    setLow(edx, 0);
-    enter(c, esp, game::exe::fn::gun::loadedClass, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x42D8);  // DeviceClass_ResolveAndActivate
-    edx = memory<u32>(eax + 0x74);
-    eax += 0x74u;
-    eax = memory<u32>(edx + 0x34);
+    eax = ::menu::setSymbol(ecx, edx);
     ecx = memory<u32>(eax + 0x90);
     memory<u32>(esp + 0x4C) = ecx;
     edx = memory<u32>(eax + 0x94);
@@ -4588,7 +4497,7 @@ at679FBA:
     enter(c, esp, eax, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x43D5);
     if (u8(eax) == 0) goto at679D75;
     if (memory<u32>(esi + 0x334) != edi) goto at679D75;
-    memory<u32>(esi + 0x334) = 1;
+    memory<u32>(esi + 0x334) = ::menu::firstLoadout(memory<u32>(esi + 0x3A4));   // memreview
     goto at679D75;
 at67A038:
     push(c, edi);
@@ -5239,6 +5148,7 @@ at67A915:
     ecx = edi;
     memory<u32>(esi + 0x5C) = 1;
     enter(c, esp, game::exe::fn::other::BSP_LockedRecord_ReadAt50, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x4D4B);  // LockedRecord_ReadAt50
+    eax = ::menu::slotsShown(eax);   // memreview
     ecx = eax;
     eax = memory<u32>(esi + 0x324);
     eax += 1;
@@ -5265,6 +5175,7 @@ at67A9DA:
     if (eax == 5) goto at67AA02;
     ecx = edi;
     enter(c, esp, game::exe::fn::other::BSP_LockedRecord_ReadAt50, game::exe::fn::hud::BSP_HudSupportManagerScreen_Update + 0x4DAB);  // LockedRecord_ReadAt50
+    eax = ::menu::slotsShown(eax);   // memreview
     ecx = eax;
     eax = ebx + 1;
     edx = u32(s32(eax) >> 31);

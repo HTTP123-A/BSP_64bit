@@ -90,7 +90,7 @@ ShipPartsTable* ShipExplosion_ReadPartsTable(s32 explosion, u8 isNeeded) {
     LuaObject globals{}, all{}, source{};
     exe::LuaStateOwner_GetGlobals(g_E188A8 + 0x1A0C, &globals);
     exe::LuaObject_GetByName(&globals, &all, kText_ShipExplosion);
-    char number[8]{};
+    char number[12]{};
     exe::sprintf(number, kText_d, explosion);
     exe::LuaObject_GetByName(&all, &source, number);
     ShipPartsTable* table = exe::LuaObject_IsNil(&source) && isNeeded == 0 ? nullptr : readTable(&source, explosion);

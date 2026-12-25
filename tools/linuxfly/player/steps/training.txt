@@ -1,0 +1,18 @@
+# main menu > SINGLE PLAYER > Training > the first range
+row main 0
+key Return
+screen main 2
+w 1
+row main 5
+key Return
+screen main 8
+w 1
+row main 0
+key Return
+w 4
+unit 240
+w 5
+mark in the training
+hints on
+w 8
+meter

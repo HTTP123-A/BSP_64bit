@@ -9,7 +9,7 @@ void MultiSessionBrowserScreen_JoinSession(MultiSessionBrowserScreen* self, s32 
     auto* object2 = object->field_20 < 8u ? &object->field_C : object->field_C.field_0.get();
     String string{};
     const s32 result = exe::NativeString_ConstructFromWideLowBytes(&string, object2);
-    struct { LuaObject part; u8 rest[13]; } luaObject_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject_{};   // 16: LuaStateOwner_GetGlobals writes the whole object, 20 bytes (tools/checks/row_import_blocks.py)
     LuaObject& luaObject = luaObject_.part;
     exe::LuaObject_SetString(exe::LuaStateOwner_GetGlobals(advance(g_E188A8.get(), 6668), &luaObject), game::exe::var::text::sessionname, result);
     exe::LuaObject_Destruct(&luaObject);

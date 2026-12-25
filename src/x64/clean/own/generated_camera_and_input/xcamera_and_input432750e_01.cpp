@@ -687,6 +687,12 @@ void CameraTrack_UpdateShakes(CameraTrack* self) {
         auto* singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool);
         characters = exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, sizedStoragePool, 1);
     }
+    if (!result || !result2) {                                             // memreview: a mission.ema with a camera track beside a scene without its two entities
+        static bool said = false;
+        if (!said) x32::glog("engine movie: the scene has no \"CameraPosition 01\" or no \"CameraLookat 01\", the camera of the movie stands still");
+        said = true;
+        return;
+    }
     const s32 value_4 = g_E188A8->field_38->field_4;
     if (result->worldValid == 0) exe::EntityPose_RefreshWorld(result, characters);
     Vec3 place2{};

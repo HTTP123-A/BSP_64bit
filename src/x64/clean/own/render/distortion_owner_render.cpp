@@ -1,21 +1,13 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "distortion_owner_render_calls.h"
+#include "render_entries.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::render_distortion_owner_render {
 namespace {
-constexpr s32 kMostRenderEntries = 40000;
-
-// a patch of the mod: the list of a frame has room for 40000 entries. Whoever comes later shares the one behind them, instead of writing over other memory
 RenderEntry* takeRenderEntry() {
-    auto* const list = &g_frameObjects->renderEntries;
-    s32 count = list->count;
-    while (count < kMostRenderEntries) {
-        const s32 seen = _InterlockedCompareExchange(reinterpret_cast<WinLong*>(&list->count), count + 1, count);
-        if (seen == count) return list->items.get() + count;
-        count = seen;
-    }
-    return list->items.get() + kMostRenderEntries;
+    auto& list = g_frameObjects->renderEntries;
+    return list.items.get() + ::game::render::takeRenderPlace(list.count);                   // memreview: one bound for all (render_entries.h)
 }
 
 // B4F1C0

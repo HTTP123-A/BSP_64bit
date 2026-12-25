@@ -7,7 +7,8 @@
 #   FUNCTION  a function of that file (the last part of its name); the code must stand inside its body. * = anywhere in the file
 #   CODE      a piece of the code, compared without comments and white space
 # A row fails when: it has no proof (unless it is in guard_proofs_open.txt, a list that only shrinks) | the code is not there | the body that holds the proof
-# is switched off in config/game/replace.ini (then the guard would stand in a body that never runs) | MOD_CHANGES.tsv is not what port.py changes writes.
+# is switched off in config/game/replace.ini (then the guard would stand in a body that never runs) | MOD_CHANGES.tsv is not what port.py changes writes |
+# a difference of any kind stands there twice (a merge that kept the old and the new row, 24.12: gun_flash with two proofs, one of them gone from the code).
 # A guard that is taken out on purpose: change the row to the kind "exe" and say "Dropped on purpose: WHY" in it. Such a row needs no proof.
 #   python -B tools/checks/guard_proofs.py              exit 0 = all there, 1 = a hole
 #   python -B tools/checks/guard_proofs.py --selftest   the real tree passes and the planted breaks fail (used by player.py)
@@ -26,19 +27,19 @@ def code(text):
 def tight(text): return re.sub(r'\s+', '', text)
 def bodies(text, name):
     """the bodies of all functions of that name in text (comments gone)"""
-    out = []
+    out = []; plain = re.sub(r'"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'', lambda m: re.sub(r'[{}()]', ' ', m[0]), text)   # brackets inside texts ("}") count for nothing
     for m in re.finditer(r'(?<![\w.>])' + re.escape(name) + r'\s*\(', text):
         line = re.sub(r'__declspec\(\w+\)', '', text[text.rfind('\n', 0, m.start()) + 1:m.start()])
         if re.search(r'[;=(]|\breturn\b', line.split('{')[-1]): continue       # a call, not a definition
         depth = 0
         for i in range(m.end() - 1, len(text)):
-            depth += (text[i] == '(') - (text[i] == ')')
+            depth += (plain[i] == '(') - (plain[i] == ')')
             if depth == 0: break
         head = re.match(r'\s*(?:const\b\s*)?(?:noexcept\b\s*)?(?:->\s*[\w:<>*& ]+)?\{', text[i + 1:i + 200])
         if not head: continue
         start = i + head.end(); depth = 0
         for j in range(start, len(text)):
-            depth += (text[j] == '{') - (text[j] == '}')
+            depth += (plain[j] == '{') - (plain[j] == '}')
             if depth == 0: out.append(text[start:j + 1]); break
     return out
 
@@ -68,14 +69,15 @@ def names_of(tree):
         if len(f) > 2 and f[0] == 'fn': out.setdefault(int(f[1], 16), []).append(f[2])
     return out
 
-def switched_off(text, va, ini, names):
+def switched_off(text, va, ini, names, module=None):
     """the module of the row of this address in this file when the play ini takes another body"""
     modules = set(re.findall(r'\{\s*0[xX]0*%X\s*,\s*"([^"]+)"' % va, text))
     for n in names.get(va, []): modules |= set(re.findall(r'\bfn::%s\s*\)\s*,\s*"([^"]+)"' % re.escape(n), text))
+    if not modules and module: modules = {module}                              # a script row (ROW(0x8BFD50, "GetInputOn", ...)) or a header names no module: the one of the change row
     off = sorted(m for m in modules if ini.get('%08X:%s' % (va, m), ini.get('%08X' % va, ini.get(m))) == '0')
     return off[0] if modules and len(off) == len(modules) else None
 
-def prove(tree, va, proof, ini, names):
+def prove(tree, va, proof, ini, names, module=None):
     """None, or what is wrong"""
     for part in proof.split(' ;; '):
         f = part.split('#', 2)
@@ -89,25 +91,27 @@ def prove(tree, va, proof, ini, names):
         places = [text] if function == '*' else bodies(text, function)
         if not places: return 'no function %s in %s' % (function, path)
         if not any(want in tight(b) for b in places): return '%s of %s has lost: %s' % ('the code' if function == '*' else function, path, f[2].strip())
-        off = switched_off(text, va, ini, names)
+        off = switched_off(text, va, ini, names, module)
         if off: return 'the body in %s (module %s) is switched off in %s: the guard does not run' % (path, off, INI)
     return None
 
 def check(tree):
     bad = []; rows = rows_of(tree); ini = switches(tree.read(INI)); names = names_of(tree)
-    opened = [l for l in (tree.read(OPEN) or '').split('\n') if l.strip() and not l.startswith('#')]; used = set(); proved = 0
+    opened = [l for l in (tree.read(OPEN) or '').split('\n') if l.strip() and not l.startswith('#')]; used = set(); proved = 0; seen = {}
     if len(opened) > OPEN_MOST: bad.append('%s has %d rows, at most %d are allowed: give the new row a proof' % (OPEN, len(opened), OPEN_MOST))
     for path, n, f in rows:
         where = '%s:%d %s %s' % (os.path.basename(path), n, f[0], f[1] if len(f) > 1 else '')
         if len(f) not in (8, 9): bad.append('%s: %d columns, not 8 or 9 (%s)' % (where, len(f), HEAD.replace('\t', ' '))); continue
         if f[2] not in KINDS: bad.append('%s: unknown kind "%s"' % (where, f[2])); continue
+        first = seen.setdefault('\t'.join(f[:6]), where)
+        if first != where: bad.append('%s: the difference stands twice, the other row is %s' % (where, first))
         if f[2] == 'exe' and 'Dropped on purpose: ' not in f[3]: bad.append('%s: kind exe without "Dropped on purpose: WHY"' % where)
         if f[2] not in GUARDS: continue
         if not f[7].strip():
             if key_of(f) in opened: used.add(key_of(f))
             else: bad.append('%s: no proof in the 8th column: %s' % (where, f[3][:100]))
             continue
-        wrong = prove(tree, int(f[0], 16), f[7], ini, names)
+        wrong = prove(tree, int(f[0], 16), f[7], ini, names, f[1])
         if wrong: bad.append('%s: %s' % (where, wrong))
         else: proved += 1
     for l in opened:
@@ -134,8 +138,10 @@ def selftest():
     plant('a row without a proof', table, '\n008685E0\t', '\n' + row + '\t\n008685E0\t', '00123456 effect_list: no proof')
     plant('a row of the old 7 columns', table, '\n008685E0\t', '\n' + row + '\n008685E0\t', '7 columns')
     plant('the body with the guard is switched off', INI, '\n0084BF00=1', '\n0084BF00:auto_weapons=0\n0084BF00=1', 'switched off')
+    plant('the module that the row names is switched off (GetInputOn: the repaired body in own/script did not run)', INI, '\n008BFD50:script_screens=0', '\n008BFD50:script_screens=0\n008C20D0:script_screens=0', '008C20D0 script_screens: the body')
     plant('a guard is dropped without a reason', table, 'Dropped on purpose: nobody reads them', 'nobody reads them', 'kind exe without')
     plant('the list of open rows grows', OPEN, '# rows', key_of(row.split('\t')) + '\n# rows', 'at most')
+    plant('a merge keeps the old row beside the new one', table, '\n008685E0\t', '\n' + row + '\tan/old.cpp#f#proof\n' + row + '\ta/new.cpp#f#proof\n008685E0\t', 'stands twice')
     plant('MOD_CHANGES.tsv is forgotten', MOD, '\n008685E0\t', '\n008685E1\t', 'not up to date')
     return wrong, plants
 

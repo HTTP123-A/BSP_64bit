@@ -27,7 +27,7 @@ struct String {
     void assign(const String& from) {                                     // step by step like the game: the other string is read again after the new block
         if (this == &from) return;
         resize(from.length, true);
-        if (from.length != 0) std::memcpy(characters.get(), from.characters.get(), static_cast<u32>(length));
+        if (length > 0) std::memcpy(characters.get(), from.characters.get(), static_cast<u32>(length));
     }
     void append(std::string_view from);
     void appendNumber(s32 value);

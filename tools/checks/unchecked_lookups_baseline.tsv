@@ -1,0 +1,43 @@
+# unchecked_lookups.py: places of 24.12 that it cannot tell from a fault. Only gets shorter. file, function, rule:call, how many, why it is none (or where it is written down)
+src/game/ai/a4_s2/hook/a4s2replace.cpp	Summary	T:strcat	1	two fixed words in 64 letters
+src/game/ai/ai/planner/ports_ai_b17.h	call	L:unitClass::byNumber	1	84D560 gives only classes that exist (units/supply.cpp available)
+src/game/core/vfs_asset/src/vfsa_r4_1_sfent.h	scene_entity_block_46cf40	L:kBagFind	1	asked for a few lines before
+src/game/physics/physics_port/src/phy_port4.h	clamp01	L:scenePropertyBag::find	2	a squadron without Type is not made any more (4F0AD0)
+src/game/world/scene_data/src/scd_port.h	unit_create_landfort_4f0fb0	L:scenePropertyBag::find	1	Stationary was asked for in the line before
+src/game/world/scene_data/src/scd_port4_main.h	path_runtime_construct_body	L:unitClass::byNumber	1	49CF80 leaves such a class out of the list before
+src/x64/clean/own/generated_effects/h4aed50_01.cpp	readTable	T:sprintf	1	"Part%d" with a number of the loop, at most 98
+src/x64/clean/own/generated_effects/xeffects4ba870e_01.cpp	SceneRecord_ApplyPostEffectProperties	L:ScenePropertyBag_Find	32	keys of the head of a scene: scene.props / landscape.props bring each of them
+src/x64/clean/own/generated_effects/xeffects4ba870e_01.cpp	SceneRecord_LoadCloudAreas	L:ScenePropertyBag_Find	11	keys of the head of a scene: scene.props / landscape.props bring each of them
+src/x64/clean/own/generated_effects/xeffects4e9920e_01.cpp	SceneRecord_ReadWeatherFogAndCloudLights	L:ScenePropertyBag_Find	36	keys of the head of a scene: scene.props / landscape.props bring each of them
+src/x64/clean/own/generated_effects/xeffects4e9920e_01.cpp	SceneRecord_ReadWeatherFogAndCloudLights	L:ScenePropertyBag_FindByCString_B	9	keys of the head of a scene: scene.props / landscape.props bring each of them
+src/x64/clean/own/generated_network/xnetwork728ff0e_01.cpp	SessionMessage_GUN_CREATE_CreateEntity	L:DeviceClass_ResolveAndActivate	1	the class of a unit that lives, written into the message by us (one game, no other PC)
+src/x64/clean/own/generated_network/xnetwork8d2f50f_01.cpp	MultiGlobals_LoadLobbyTables	N:LuaObject_GetInteger	2	levels 1..5 of multiglobals.lua, only for the lobby of a network game
+src/x64/clean/own/generated_ocean/xocean4eb9b0f_01.cpp	SceneRecord_ReadWaterProperties	L:ScenePropertyBag_Find	80	keys of the head of a scene: scene.props / landscape.props bring each of them
+src/x64/clean/own/generated_ocean/xocean4eb9b0f_01.cpp	SceneRecord_ReadWaterProperties	L:ScenePropertyBag_FindByCString_B	6	keys of the head of a scene: scene.props / landscape.props bring each of them
+src/x64/clean/own/generated_render/xrender4d2660e_01.cpp	SceneRecord_ReadAnimatedTextureFrames	L:ScenePropertyBag_Find	22	keys of the head of a scene: scene.props / landscape.props bring each of them
+src/x64/clean/own/generated_render/xrender4d2660e_01.cpp	SceneRecord_ReadAnimatedTextureFrames	L:ScenePropertyBag_FindByCString_B	1	keys of the head of a scene: scene.props / landscape.props bring each of them
+src/x64/clean/own/generated_render/xrender4d2660e_01.cpp	SceneRecord_ReadSunLightProperties	L:ScenePropertyBag_Find	35	keys of the head of a scene: scene.props / landscape.props bring each of them
+src/x64/clean/own/generated_render/xrender4d2660e_01.cpp	SceneRecord_ReadSunLightProperties	L:ScenePropertyBag_FindByCString_B	12	keys of the head of a scene: scene.props / landscape.props bring each of them
+src/x64/clean/own/generated_render/xrender4ee9e0f_01.cpp	SceneRecord_ReadStaticShadowAndShaderTextures	L:ScenePropertyBag_Find	39	keys of the head of a scene: scene.props / landscape.props bring each of them
+src/x64/clean/own/generated_render/xrender4ee9e0f_01.cpp	SceneRecord_ReadStaticShadowAndShaderTextures	L:ScenePropertyBag_FindByCString_B	12	keys of the head of a scene: scene.props / landscape.props bring each of them
+src/x64/clean/own/generated_scene/xscene46bd10e_01.cpp	SceneEntity_ShouldGenerate	L:ScenePropertyBag_Find	11	the templates Common and MultiEntity (global.enums) bring them, in a group "MultiType" too
+src/x64/clean/own/generated_scene/xscene6f3660e_01.cpp	CommandBuilding_RespawnGarrison	L:ScenePropertyBag_Find	1	the men of the garrison are units that were made before (6F6740): they have a Type and a class
+src/x64/clean/own/generated_scene/xscene6f3660e_01.cpp	CommandBuilding_RespawnGarrison	L:VehicleClass_GetOrCreate	1	the men of the garrison are units that were made before (6F6740): they have a Type and a class
+src/x64/clean/own/generated_script/xscript7aaf50e_01.cpp	PlaneSquadron_AttachLuaSelfAndSpawnPlanes	L:ScenePropertyBag_Find	1	a squadron without Type is not made any more (4F0AD0)
+src/x64/clean/own/generated_shared_scene/xscene412010e_01.cpp	SceneRecord_ReadWaterBeamParticles	L:ScenePropertyBag_Find	22	keys of the head of a scene: scene.props / landscape.props bring each of them
+src/x64/clean/own/generated_shared_scene/xscene412010e_01.cpp	SceneRecord_ReadWaterBeamParticles	L:ScenePropertyBag_FindByCString_B	1	keys of the head of a scene: scene.props / landscape.props bring each of them
+src/x64/clean/own/generated_shared_units/xunits733b10e_01.cpp	LandConvoy_AttachAndBuildRoster	L:ScenePropertyBag_Find	2	landconvoy.props brings Type1..Type4 with Type and Position1..4
+src/x64/clean/own/generated_ships/xships822c20f_01.cpp	UnitInstance_SEntityInit	L:ScenePropertyBag_Find	4	the group was asked for before, its parts r g b a are written together
+src/x64/clean/own/lanec_ai/xaia03b20_01.cpp	AiDebug_WriteVsTable	L:VehicleClass_GetOrCreate	1	writes the debug text of the AI, never asked for in the product
+src/x64/clean/own/lanec_ai/xaia0a280_lc1g_01.cpp	AiDebug_WriteVsTableTo	L:VehicleClass_GetOrCreate	2	writes the debug text of the AI, never asked for in the product
+src/x64/clean/own/lanec_ai/xaia0b420_lc1g_01.cpp	AiDebug_WriteVsTableFrom	L:VehicleClass_GetOrCreate	2	writes the debug text of the AI, never asked for in the product
+src/x64/clean/own/lanec_planes/xplanes7beee0_01.cpp	Plane_AttachLuaAndReadType	L:ScenePropertyBag_Find	1	a squadron without Type is not made any more (4F0AD0)
+src/x64/clean/own/lanec_scene/xscene927050_lc5_01.cpp	enter_927050	L:scenePropertyBag::find	2	the template Common (global.enums) brings Race and Party
+src/x64/clean/own/lanec_script/xscript831840_lc1g_01.cpp	ShipClass_ReadLuaFields	L:VehicleClass_GetOrCreate	1	the row that runs is ship_class_read_lua (physics_port), it has the test
+src/x64/clean/own/lanec_shared/xshared74d210_01.cpp	SessionMessage_GRNDVEHICLE_CREATE_CreateEntity	L:VehicleClass_GetOrCreate	1	the class of a unit that lives, written into the message by us (one game, no other PC)
+src/x64/clean/own/lanec_weapons/xweapons815340_01.cpp	SessionMessage_SHIP_CREATE_Instantiate	L:VehicleClass_GetOrCreate	1	the class of a unit that lives, written into the message by us (one game, no other PC)
+src/x64/clean/own/net/session_message_airfield_create_create_entity.cpp	SessionMessage_AIRFIELD_CREATE_CreateEntity	L:VehicleClass_GetOrCreate	1	the class of a unit that lives, written into the message by us (one game, no other PC)
+src/x64/clean/own/net/session_message_landfort_create_create_entity.cpp	SessionMessage_LANDFORT_CREATE_CreateEntity	L:VehicleClass_GetOrCreate	1	the class of a unit that lives, written into the message by us (one game, no other PC)
+src/x64/clean/own/net/session_message_plane_create_create_entity.cpp	SessionMessage_PLANE_CREATE_CreateEntity	L:VehicleClass_GetOrCreate	1	the class of a unit that lives, written into the message by us (one game, no other PC)
+src/x64/clean/own/scene/landscape_init_attach_terrain.cpp	readShallowWater	L:ScenePropertyBag_Find	2	keys of the head of a scene: scene.props / landscape.props bring each of them
+src/x64/clean/own/script/bases.cpp	addAirBaseStock	L:call.object	1	baseArgument answered for the same unit

@@ -21,7 +21,7 @@ inline char* SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline char* NativeString_Assign(Word self, Word a1) { return callVia<char*>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
-inline s32* STL_CaseInsensitiveStringIntMap_Index(Word self, Word a1) { return callVia<s32*>(k3_005070C0, game::exe::fn::other::STL_CaseInsensitiveStringIntMap_Index, self, {a1}); }
+inline s32* STL_CaseInsensitiveStringIntMap_Index(Word self, Word a1) { return callVia<s32*>(k3_005070C0, game::exe::fn::awards::counterFor, self, {a1}); }
 inline Object_5* STL_WarningTree28_AllocateBlankNode() { return callVia<Object_5*>(k3_005826B0, game::exe::fn::other::STL_WarningTree28_AllocateBlankNode_005826b0, 0); }
 inline s32 STL_NativeStringIntTree_EraseRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_0058D860, game::exe::fn::stl::nativeStringIntTreeEraseRange, self, {a1, a2, a3, a4, a5}); }
 inline Object_4* function_88A520() { return callVia<Object_4*>(k3_0088A520, game::exe::fn::other::fn_88A520, 0); }

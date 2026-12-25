@@ -125,6 +125,9 @@ private:
 #include <mutex>
 #include <thread>
 #include "perf_overlay_sh.h"   // g_perfovVS / g_perfovPS (fxc output of perf_overlay.hlsl)
+#ifndef _WIN32
+#include "overlay_font.h"   // renderer/linux
+#endif
 #pragma comment(lib, "d3d11.lib")
 #pragma comment(lib, "dxgi.lib")
 #pragma comment(lib, "pdh.lib")
@@ -339,6 +342,9 @@ struct Overlay::Impl {
             if (pdh.read(gpuPid ? gpuPid : GetCurrentProcessId(), a, b, c)) { s.gpuPct = a; s.gpu3dPct = b; s.gpuAllPct = c; }
             s.pdhOk = pdh.ok;
         }
+#ifndef _WIN32   // no PDH. Not from timestamps: the first one runs right after the last Present, so they count the card's idle time as work
+        if (DXGI_ADAPTER_DESC d; cfg.pdh && ad3 && SUCCEEDED(ad3->GetDesc(&d))) s.gpuPct = winshim::gpuBusy(d.Description, d.DeviceId);
+#endif
         const long long t2 = qpcNow();
         s.sampleMs = 1000.0 * (tD - t0) / qpcFreq(); s.pdhMs = 1000.0 * (t2 - t1) / qpcFreq(); s.pdhOpenMs = pdhOpenMs;
         std::lock_guard<std::mutex> l(mu);
@@ -353,8 +359,19 @@ struct Overlay::Impl {
     }
 
     // ---------------- GPU objects (lazy: first time the panel is shown)
+    bool makeAtlas(std::vector<uint8_t>& a) {
+        for (int y = 0; y < cellH; y++) for (int x = 0; x < cellW; x++) a[(size_t)(5 * cellH + y) * atlasW + 15 * cellW + x] = 255;   // cell 127 = solid (panel)
+        D3D11_TEXTURE2D_DESC td{}; td.Width = atlasW; td.Height = atlasH; td.MipLevels = 1; td.ArraySize = 1; td.Format = DXGI_FORMAT_R8_UNORM; td.SampleDesc.Count = 1;
+        td.Usage = D3D11_USAGE_IMMUTABLE; td.BindFlags = D3D11_BIND_SHADER_RESOURCE;
+        D3D11_SUBRESOURCE_DATA sd{a.data(), (UINT)atlasW, 0};
+        return SUCCEEDED(dev->CreateTexture2D(&td, &sd, &atlas)) && SUCCEEDED(dev->CreateShaderResourceView(atlas, nullptr, &atlasSrv));
+    }
     bool buildFont(int px) {
         rel(atlasSrv); rel(atlas);
+#ifndef _WIN32   // no GDI: built-in letters (overlay_font.h). 14 px of Consolas make a line of 16 to 17 px
+        perfovfont::Atlas l = perfovfont::make((int)std::lround(px * 1.17)); cw = l.cw; ch = l.ch; cellW = l.cellW; cellH = l.cellH; atlasW = l.w; atlasH = l.h;
+        const bool made = makeAtlas(l.px); fontPx = made ? px : 0; dirty = true; return made;
+#else
         HDC dc = CreateCompatibleDC(nullptr); if (!dc) return false;
         HFONT f = nullptr;
         for (const wchar_t* face : {L"Consolas", L"Lucida Console", L"Courier New"}) {
@@ -378,16 +395,13 @@ struct Overlay::Impl {
             GdiFlush();
             std::vector<uint8_t> a((size_t)atlasW * atlasH);
             for (int i = 0; i < atlasW * atlasH; i++) { const uint8_t* p = (const uint8_t*)bits + (size_t)i * 4; a[i] = std::max(p[0], std::max(p[1], p[2])); }
-            for (int y = 0; y < cellH; y++) for (int x = 0; x < cellW; x++) a[(size_t)(5 * cellH + y) * atlasW + 15 * cellW + x] = 255;   // cell 127 = solid (panel)
-            D3D11_TEXTURE2D_DESC td{}; td.Width = atlasW; td.Height = atlasH; td.MipLevels = 1; td.ArraySize = 1; td.Format = DXGI_FORMAT_R8_UNORM; td.SampleDesc.Count = 1;
-            td.Usage = D3D11_USAGE_IMMUTABLE; td.BindFlags = D3D11_BIND_SHADER_RESOURCE;
-            D3D11_SUBRESOURCE_DATA sd{a.data(), (UINT)atlasW, 0};
-            ok = SUCCEEDED(dev->CreateTexture2D(&td, &sd, &atlas)) && SUCCEEDED(dev->CreateShaderResourceView(atlas, nullptr, &atlasSrv));
+            ok = makeAtlas(a);
             SelectObject(dc, oldBm); DeleteObject(bm);
         }
         SelectObject(dc, old); DeleteObject(f); DeleteDC(dc);
         fontPx = ok ? px : 0; dirty = true;
         return ok;
+#endif
     }
     bool initGpu() {
         if (gpuReady) return true;

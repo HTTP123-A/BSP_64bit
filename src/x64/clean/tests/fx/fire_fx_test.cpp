@@ -169,6 +169,26 @@ static void handlesBalance() {
     expect(started > 0 && started == done, t);
 }
 
+// T10 the mission ends (shared/mission_end.h) with puffs alive: forgetAll hands out every handle once and leaves nothing for the next mission
+static void missionEnds() {
+    Settings set; State s; Starts out; Wind w; w.speed = 8.0f;
+    ShipView v[2] = {ship(1, 0, 0, 130.0f), ship(2, 500, 0, 60.0f)};
+    uint32_t next = 1; long started = 0, done = 0;
+    for (int i = 0; i < 400; ++i) {
+        plan(s, set, v, 2, V3{-1000.0f, 200.0f, -100.0f}, w, 0.25f * i, out);
+        done += out.endCount + out.releaseCount;
+        for (int j = 0; j < out.count; ++j) { s.puffs[out.items[j].slot].handle = next++; ++started; }
+    }
+    const long alive = started - done;
+    forgetAll(s, out);
+    const int let = out.releaseCount; int left = 0;
+    for (const Puff& p : s.puffs) left += p.live || p.handle != 0;
+    plan(s, set, nullptr, 0, V3{0, 0, 0}, w, 200.0f, out);             // the next mission, its clock ahead of the old one's: nothing comes back
+    char t[160];
+    std::snprintf(t, sizeof t, "T10 mission end: %ld alive, %d let go (want equal, > 0), %d left", alive, let, left);
+    expect(alive > 0 && let == alive && left == 0 && out.releaseCount == 0 && out.endCount == 0, t);
+}
+
 // T8 the contract with the layer: rows inside the range, names and rows once each, sizes grow
 static void contract() {
     bool ok = kLookCount <= kLastEffect - kFirstEffect + 1;
@@ -206,6 +226,7 @@ int main(int argc, char** argv) {
     lodCull();
     burnOutAndDrift();
     handlesBalance();
+    missionEnds();
     contract();
     std::printf("fire_fx: %s (%d failed)\n", g_failed ? "FAIL" : "PASS", g_failed);
     return g_failed ? 1 : 0;

@@ -56,7 +56,7 @@ fn	0xB18780	material::take	void* thiscall(u32 size)	lifted	memory for a Material
 fn	0xB18B60	material::copyConstruct	void* thiscall(void* memory, const void* from)	lifted
 fn	0xB864C0	section::setMaterial	void thiscall(void* section, void* material)	cpp	src/x64 render/geometry.cpp setMaterial
 fn	0x414DB0	entity::refreshWorld	-	lifted	its world matrix, when worldIsFresh is 0 (weapons/guns)
-fn	0xB63D50	math::invertAffine	-	cpp	hot_math invertAffine; registers
+fn	0xB63D50	math::invertAffine	-	cpp	shared_geometry inverse; registers
 fn	0xB6DB70	node::refreshWorld	-	cpp	hot_math refreshWorld (scene node, state bit 2)
 fn	0x475E60	node::setFlags	-	lifted	(node, flags): the node and everything below it
 fn	0x728340	node::clearFlags	-	lifted	(node, flags): the node and everything below it
@@ -331,6 +331,7 @@ var	0xE19998	skills::bullet	u32		SkillTable<BulletSkill> (pointer)
 var	0xE19988	skills::depthCharge	u32		SkillTable<DepthChargeSkill> (pointer)
 var	0xE1998C	skills::torpedo	u32		SkillTable<TorpedoSkill> (pointer)
 var	0xE199A0	skills::spot	u32		SkillTable<SpotSkill> (pointer)
+var	0xE19990	skills::artillery	u32		SkillTable<ArtillerySkill> (pointer)
 var	0xE0B588	torpedoYawSearch	float		how far beside the course a tube may point
 fn	0x951FC0	crew::nextTorpedoSpread	-	lifted	
 fn	0x4120D0	zones::ofKind	-	lifted	(zones, kind) 5 = zones torpedoes avoid
@@ -792,6 +793,185 @@ fn	0xA93220	binding::reserve	-	lifted	(array of bindings, capacity)
 fn	0x696E70	words::resize	-	lifted	(array of u32, count)
 fn	0x696D80	words::reserve	-	lifted	(array of u32, capacity)
 fn	0xBF6713	crt::invalidParameter	-	lifted	_invalid_parameter_noinfo: a checked iterator of the CRT complains
+fn	0xC053DC	crt::startThreads	-	-	_mtinit
+fn	0xC0D36C	crt::startLowFiles	-	-	_ioinit
+fn	0xBFBC47	crt::runStarters	-	-	_cinit
+fn	0xBFD0DD	crt::programStart	-	-	__tmainCRTStartup
+fn	0xBFD27E	crt::programStartFailed	-	-	where it goes on after an exception that nobody took
+fn	0xBFD2A8	crt::programStartNoInfo	-	-	where it goes on when GetStartupInfo faults
+fn	0xBFFB50	crt::errorOfOsError	-	-	_get_errno_from_oserr
+fn	0xC01A7F	crt::updateThreadLocale	-	-	__updatetlocinfo
+fn	0xC21119	crt::compareStrings	-	-	__crtCompareStringA
+fn	0xC21159	crt::codePageOfLocale	-	-	__ansicp
+fn	0xC211A0	crt::convertCodePage	-	-	__convertcp
+fn	0xC1846F	crt::mapWideString	-	-	__crtLCMapStringW
+fn	0xC184AF	crt::isWideKind	-	-	_iswctype_l
+fn	0xBF94FA	crt::lowerLetter	-	-	_tolower_l
+fn	0xBF7C10	crt::destroyObjects	-	-	__ArrayUnwind
+fn	0xC1C47A	crt::makeNarrowEnvironment	-	-	__wtomb_environ
+fn	0xC15700	crt::compareAsciiNoCase	-	-	__ascii_strnicmp
+fn	0xC16D50	crt::isImage	-	-	_ValidateImageBase
+fn	0xC16D80	crt::sectionOfImage	-	-	_FindPESection
+fn	0xBFD078	crt::exitWithBanner	-	-	fast_error_exit
+fn	0xC119BF	crt::startHeap	-	-	__heap_init
+fn	0xBFBDDD	crt::runExitFunctions	-	-	_cexit
+fn	0xC1815E	crt::startSecurityCookie	-	-	__security_init_cookie
+fn	0xC17C4B	crt::cxxExceptionFilter	-	-	__CxxUnhandledExceptionFilter
+fn	0xBFE120	crt::checkSecurityCookie	-	-	__security_check_cookie; ecx = the cookie
+fn	0xC0DCB6	crt::callExceptionFilter	-	-	_EH4_CallFilterFunc; ecx = filter, edx = ebp of the frame
+fn	0xC0DCE6	crt::unwindOuterFrames	-	-	_EH4_GlobalUnwind; ecx = the frame that stays
+fn	0xC0DD00	crt::unwindInnerLevels	-	-	_EH4_LocalUnwind; ecx = frame, edx = the level that stays
+fn	0xC0DCCD	crt::jumpToHandler	-	-	_EH4_TransferToHandler; ecx = handler, edx = ebp of the frame
+fn	0xC067EE	crt::floatCheck	-	-	_fptrap ?
+fn	0xC05E93	crt::floatPrint	-	-	_cropzeros .. the table of float formats
+fn	0xC05E51	crt::floatTable2	-	-	
+fn	0xC05E85	crt::floatTable3	-	-	
+fn	0xC05DFB	crt::floatTable4	-	-	
+fn	0xC06768	crt::floatTable6	-	-	
+fn	0xC05E11	crt::floatTable7	-	-	
+fn	0xC05D7B	crt::floatTable8	-	-	
+fn	0xC05D0A	crt::floatTable9	-	-	
+var	0x109DD84	crt::systemPlatform	-	-	_osplatform
+var	0x109DD88	crt::systemBuild	-	-	_osver
+var	0x109DD8C	crt::systemVersion	-	-	_winver
+var	0x109DD90	crt::systemMajor	-	-	_winmajor
+var	0x109DD94	crt::systemMinor	-	-	_winminor
+var	0x109DDD8	crt::startTime	-	-	start_tics: 64 bits, 100 ns
+var	0x109DDAC	crt::wideEnvironment	-	-	_wenviron
+var	0x109EEA0	crt::hasSse2	-	-	of the memory functions; the float unit has its own word (data_109EEA4)
+var	0xE168B8	crt::firstFloatAction	-	-	_First_FPE_Indx
+var	0xE168BC	crt::floatActionCount	-	-	_Num_FPE
+var	0xE168C4	crt::exceptionActionCount	-	-	_XcptActTabCount
+var	0xE15590	crt::securityCookie	-	-	
+var	0xD6A618	crt::destroyExceptionPlace	-	-	__pDestructExceptionObject
+var	0x109DCAC	crt::firstFacetNote	-	-	_Fac_head
+var	0x109DCB0	crt::globalLocale	-	-	global_locale
+var	0xD692C0	crt::localePartsTable	-	-	class table of std::locale::_Locimp
+var	0x109DD68	crt::noMemoryError	-	-	static std::bad_alloc of operator new
+var	0x109DD7C	crt::dividesWrong	-	-	_adjust_fdiv: the Pentium of 1994
+var	0xD6A60C	crt::textKernel32	-	-	
+var	0xD6A5F0	crt::textIsProcessorFeaturePresent	-	-	
+var	0x109E174	crt::systemCodePageAsked	-	-	fSystemSet
+var	0xE160D4	crt::rangeKinds	-	-	__rgctypeflag
+var	0xE160D8	crt::codePageRecords	-	-	__rgcodepageinfo: 5 code pages of East Asia
+var	0x109E178	crt::multibyteWideRanges	-	-	__mbulinfo
+var	0x109E184	crt::multibyteCodePage	-	-	__mbcodepage
+var	0x109E188	crt::multibyteIsMultibyte	-	-	__ismbcodepage
+var	0x109E18C	crt::multibyteLocale	-	-	__mblcid
+var	0xE15EC8	crt::multibyteKinds	-	-	_mbctype
+var	0xE15FD0	crt::multibyteOtherCase	-	-	_mbcasemap
+var	0x109DE2C	crt::mapStringWay	-	-	f_use in __crtLCMapStringA: 0 = not tried, 1 = wide, 2 = only the A function
+var	0x109E950	crt::stringTypeWay	-	-	the same in __crtGetStringTypeA
+var	0xD697A8	crt::textEmptyWide	-	-	
+var	0xE159EC	crt::osErrorWithoutThread	-	-	_doserrno of a thread without data
+var	0xE03030	crt::protectedRangesOfStart	-	-	scope table of __tmainCRTStartup
+var	0xE02DD0	crt::protectedRangesOfConstruct	-	-	scope table of __ehvec_ctor
+var	0xCE2074	imports::setFilePointer	-	-	
+var	0xCE2094	imports::getFileType	-	-	
+var	0xCE2098	imports::setHandleCount	-	-	
+var	0xCE209C	imports::isValidCodePage	-	-	
+var	0xCE20A0	imports::getOemCodePage	-	-	
+var	0xCE20A4	imports::getAnsiCodePage	-	-	
+var	0xCE20A8	imports::heapSize	-	-	
+var	0xCE20AC	imports::getStandardHandle	-	-	
+var	0xCE20B0	imports::tlsFree	-	-	
+var	0xCE20B4	imports::tlsSetValue	-	-	
+var	0xCE20B8	imports::tlsAlloc	-	-	
+var	0xCE20BC	imports::tlsGetValue	-	-	
+var	0xCE20C0	imports::getCodePageInfo	-	-	
+var	0xCE20C4	imports::mapStringWide	-	-	
+var	0xCE20C8	imports::mapStringAnsi	-	-	
+var	0xCE20E8	imports::getProcessHeap	-	-	
+var	0xCE20EC	imports::getCommandLine	-	-	
+var	0xCE20F8	imports::heapAlloc	-	-	
+var	0xCE20FC	imports::heapFree	-	-	
+var	0xCE2100	imports::getSystemTimeAsFileTime	-	-	
+var	0xCE218C	imports::getStringTypeAnsi	-	-	
+var	0xCE2190	imports::getStringTypeWide	-	-	
+var	0xCE21A8	imports::setStandardHandle	-	-	
+var	0xCE21C8	imports::getStartupInfo	-	-	
+fn	0xBFFB9E	crt::osErrorPlace	-	-	_doserrno
+fn	0xBFFBB1	crt::setErrorOfOs	-	-	_dosmaperr
+fn	0xC04FDE	crt::decodePointer	-	-	_decode_pointer
+fn	0xC17653	crt::startLockSpinning	-	-	__crtInitCritSecAndSpinCount
+fn	0xC15D27	crt::writeLow	-	-	_write
+fn	0xC2AC14	crt::setLengthUnlocked	-	-	_chsize_nolock
+fn	0xBFBAB2	crt::platformOfSystem	-	-	_get_osplatform
+fn	0xBFDCEC	crt::reallocate	-	-	realloc
+fn	0xC055B1	crt::askNewHandler	-	-	_callnewh
+fn	0xC12968	crt::smallBlockAllocate	-	-	__sbh_alloc_block
+fn	0xC11D3D	crt::smallBlockFind	-	-	__sbh_find_block
+fn	0xC11D68	crt::smallBlockRelease	-	-	__sbh_free_block
+fn	0xBF6802	crt::makeBadAllocation	-	-	std::bad_alloc::bad_alloc
+fn	0xCE1122	crt::endBadAllocation	-	-	its destructor for crt::badAllocation, called at the end of the program
+fn	0xC07C90	crt::handleFrameException	-	-	_except_handler4
+fn	0xC05070	crt::getterOfThreadData	-	-	___set_flsgetvalue
+fn	0xC04EFB	crt::hostEncodesPointers	-	-	the gate before EncodePointer is looked up
+fn	0xC0190B	crt::addLocaleReference	-	-	___addlocaleref
+fn	0xC050BB	crt::endThreadData	-	-	_mtterm
+fn	0xC0504C	crt::tlsAllocForFls	-	-	__crtTlsAlloc: TlsAlloc behind the FlsAlloc signature
+fn	0xC05246	crt::freeThreadData	-	-	_freefls
+fn	0xBFBA09	crt::exitWithMessage	-	-	_amsg_exit
+fn	0xBFBA53	crt::exitProcess	-	-	__crtExitProcess
+fn	0xC05B68	crt::writeBanner	-	-	_FF_MSGBANNER
+fn	0xC059A8	crt::writeMessage	-	-	_NMSG_WRITE
+fn	0xC07A75	crt::unhandledCxxException	-	-	__CxxUnhandledExceptionFilter
+fn	0xC16D26	crt::runtimeChecksEnd	-	-	_RTC_Terminate
+fn	0xC0680F	crt::startFloatFormats	-	-	_initp_misc_cfltcvt_tab
+fn	0xC17639	crt::setSpinInitializer	-	-	_initp_misc_...: keeps the encoded pointer of InitializeCriticalSectionAndSpinCount
+var	0x109EDA0	crt::lowFileBlocks	-	-	__pioinfo: 64 blocks of 32 files
+var	0x109ED84	crt::lowFileCount	-	-	_nhandle
+var	0x109DDE0	crt::openedFiles	-	-	_cflush
+var	0x109E9BC	crt::fileMode	-	-	_fmode
+var	0x109E94C	crt::commitMode	-	-	_commode
+var	0x109DD80	crt::creationMask	-	-	_umaskval
+var	0xE1558C	crt::programType	-	-	_app_type; 1 = console
+var	0xE15598	crt::standardStreams	-	-	_iob
+var	0xE162C0	crt::noLowFile	-	-	__badioinfo
+var	0xE16730	crt::utf8Trails	-	-	_lookuptrailbytes
+var	0xE16478	crt::lockTable	-	-	_locktable
+var	0x109E1C0	crt::lockStorage	-	-	lclcritsects
+var	0x109E1BC	crt::processHeap	-	-	_crtheap
+var	0x109DD68	crt::badAllocation	-	-	std::bad_alloc that operator new throws copies of
+var	0x109DD74	crt::badAllocationMade	-	-	bit 0: crt::badAllocation is made
+var	0x109ED7C	crt::heapKind	-	-	__active_heap; 3 = the small block heap of version 6
+var	0x109ED6C	crt::smallBlockLimit	-	-	__sbh_threshold
+var	0x109E314	crt::newHandlerForMalloc	-	-	_newmode
+var	0x109DE30	crt::longestWait	-	-	_maxwait
+var	0xE15AFC	crt::threadDataSlot	-	-	__flsindex
+var	0xE15B00	crt::getterSlot	-	-	__getvalueindex
+var	0x109DE34	crt::flsAlloc	-	-	gpFlsAlloc
+var	0x109DE38	crt::flsGetValue	-	-	gpFlsGetValue
+var	0x109DE3C	crt::flsSetValue	-	-	gpFlsSetValue
+var	0x109DE40	crt::flsFree	-	-	gpFlsFree
+var	0xE16840	crt::exceptionActions	-	-	_XcptActTab
+var	0xE15CA8	crt::firstMultibyteTable	-	-	__initialmbcinfo
+var	0xE160D0	crt::multibyteTable	-	-	__ptmbcinfo
+var	0xE162B0	crt::localeTable	-	-	__ptlocinfo
+var	0xE161D8	crt::firstLocaleTable	-	-	__initiallocinfo
+var	0xE161C8	crt::localeStatus	-	-	__globallocalestatus
+var	0x109DD64	crt::invalidParameterHandler	-	-	__pInvalidArgHandler
+var	0x109DE44	crt::newHandler	-	-	_pnhHeap
+var	0x109E16C	crt::pureCallHandler	-	-	
+var	0x109E170	crt::unhandledExceptionFilter	-	-	
+var	0x109E43C	crt::signalActions	-	-	ctrlc_action .. term_action
+var	0x109E450	crt::inconsistencyHandler	-	-	
+var	0xE15580	crt::exitWithoutMessage	-	-	
+var	0x109FED0	crt::atExitBegin	-	-	__onexitbegin
+var	0x109FECC	crt::atExitEnd	-	-	__onexitend
+var	0xD693D8	crt::startFloatPlace	-	-	_FPinit: the word that holds _fpmath
+var	0x109FED8	crt::threadLocalStart	-	-	__dyn_tls_init_callback
+var	0xCE36E8	crt::cStartersBegin	-	-	__xi_a
+var	0xCE3708	crt::cStartersEnd	-	-	__xi_z
+var	0xCE2734	crt::cxxStartersBegin	-	-	__xc_a
+var	0xCE36E4	crt::cxxStartersEnd	-	-	__xc_z
+var	0xD69FD0	crt::textKernelDll	-	-	
+var	0xD69FC0	crt::textEncodePointer	-	-	
+var	0xD69FE0	crt::textDecodePointer	-	-	
+var	0xD69FF0	crt::textFlsFree	-	-	
+var	0xD69FF8	crt::textFlsSetValue	-	-	
+var	0xD6A004	crt::textFlsGetValue	-	-	
+var	0xD6A010	crt::textFlsAlloc	-	-	
 fn	0xA97880	guids::put	-	lifted	fastcall(place, 1; from, vector, from, tag): std::vector<GUID> construct in place
 fn	0xA97F10	guids::insert	-	lifted	(vector; out where, vector, at, from): std::vector<GUID>::_Insert_n
 fn	0x55C110	inputSettings::ofDevice	-	lifted	(map of the settings, device) -> the settings of a device
@@ -1178,6 +1358,7 @@ slot	0x114	entity::guardOf	-	-	byte offset in the class table
 slot	0x2C	director::target	-	-	byte offset in the class table
 slot	0x2C	node::setPlace	-	-	byte offset in the class table
 slot	0x1D0	gun::canFireNow	-	-	byte offset in the class table
+slot	0x1D4	gun::mayShootAt	-	-	(target) the line of fire is free (small and dual-purpose guns; true for all others)
 slot	0x1E8	gun::trigger	-	-	byte offset in the class table
 slot	0x1D8	gun::fire	-	-	byte offset in the class table
 slot	0x1F0	gun::launch	-	-	byte offset in the class table
@@ -1189,6 +1370,7 @@ slot	0x200	unit::tellFireEffect	-	-	byte offset in the class table
 slot	0xC	message::isKind	-	-	byte offset in the class table
 slot	0x1B4	gun::tellDestroyed	-	-	byte offset in the class table
 slot	0x44	crew::targetOf	-	-	byte offset in the class table
+slot	0x40	crew::hasTarget	-	-	an object or a place
 slot	0x38	crew::forgetTarget	-	-	byte offset in the class table
 slot	0x1C	crew::acceptsTarget	-	-	byte offset in the class table
 slot	0x24	crew::scatterFactorOf	-	-	byte offset in the class table
@@ -1423,6 +1605,12 @@ var	0x109CEE4	mission::scrambled	-	lifted
 var	0x109CEDC	mission::numberOfReference	-	lifted	
 vtable	0xCE3768	ReadPart	-	lifted	
 vtable	0xCE3794	WritePart	-	lifted	
+vtable	0xCE374C	ReadArchive	-	-	the bare archive that is read: an object that ends has it last
+vtable	0xCE3784	WriteArchive	-	-	the bare archive that is written
+vtable	0xCE4DB8	FilmTrack	-	-	one track of a cut scene
+vtable	0xCE4DCC	FilmCameraTrack	-	-	the track of its camera
+vtable	0xD64400	PackedStream	-	-	a file that is unpacked while it is read
+vtable	0xD68380	EndedQuestion	-	-	a question to the places of files that is over
 fn	0x6ADB50	mission::afterStorage	-	lifted	(function) calls it when the storage is ready
 fn	0xBD3DC0	mission::storageWriteTwo	-	lifted	
 fn	0xBD3E10	mission::storageWriteOne	-	lifted	
@@ -2288,6 +2476,7 @@ fn	0xB0CCB0	render::publishCounters	-	lifted
 var	0xE1306C	render::mustClear	-	lifted	
 var	0x108D4B9	render::wasHung	-	lifted	
 var	0x108FE88	render::entries	-	lifted	
+var	0xBED20F	render::entryRoom	-	lifted	places of the list of draw records, a number in the code of the exe
 fn	0xB51B00	render::byOrder	-	lifted	
 fn	0xB51AB0	render::byDistance	-	lifted	
 fn	0xB1CB30	render::howToSort	-	lifted	
@@ -2453,6 +2642,7 @@ fn	0xB79740	scene::registerName	-	lifted
 fn	0xB801C0	scene::forgetName	-	lifted	
 fn	0xB80A50	scene::registerParser	-	lifted	
 fn	0xB87A90	scene::takeHierarchyItem	-	lifted	
+fn	0xB87AE0	scene::appendHierarchyItem	-	lifted	
 fn	0xB87930	scene::newTypeTree	-	lifted	
 fn	0xB89C50	scene::bindingsForType	-	lifted	
 fn	0xB922C0	scene::typePackedTrack	-	lifted	
@@ -2701,6 +2891,7 @@ fn	0xAE1FB0	hotScene::chooseDetail	-	lifted
 var	0xE130B4	hotSea::seaMoves	-	lifted	
 fn	0xA60870	lua::firstLibraryFunction	-	lifted	
 var	0xCE2260	imports::createFile	-	lifted	place in the import table of the game (a pointer to the Windows function)
+var	0xCE2170	imports::createFileWide	-	lifted	place in the import table of the game (CreateFileW)
 var	0xCE2174	imports::fileSize	-	lifted	place in the import table of the game (a pointer to the Windows function)
 var	0xCE2208	imports::readFile	-	lifted	place in the import table of the game (a pointer to the Windows function)
 var	0xCE2290	imports::writeFile	-	lifted	place in the import table of the game (a pointer to the Windows function)
@@ -3233,7 +3424,7 @@ var	0x1090054	scene::modelPool	-	lifted	from src/game/animation/anim_cpp/game_ca
 fn	0xB74750	modelPool::returnSlot	-	lifted	BSP_ModelPool_ReturnSlot
 var	0x109DBF0	physicalProviderPool::pool	-	lifted	? from the row macro POOL_GIVE_TO (POOL), row PhysicalProviderPool_ReturnGlobalSlot
 fn	0xBF2FC0	physicalProviderPool::returnSlot	-	lifted	BSP_PhysicalProviderPool_ReturnSlot
-var	0xE0879C	callFor::object	-	lifted	? from the row macro CALL_FOR (OBJECT), row 
+var	0xE0879C	menu::nextLoadingTexts	-	-	LoadingTexts for the next loading
 fn	0x57CFF0	loadingScreen::publishConfig	-	lifted	BSP_LoadingScreen_PublishConfig
 fn	0x70B070	flagPool::allocate	-	lifted	BSP_FlagPool_Allocate
 fn	0xB74D00	nativeModelPool::allocateRawSlot	-	lifted	BSP_NativeModelPool_AllocateRawSlot
@@ -3980,7 +4171,7 @@ fn	0x426E60	other::BSP_AutoLog_Group	-	-	? auto: bsp_names
 fn	0x427040	other::BSP_AutoLog_Memory	-	-	? auto: bsp_names
 fn	0x4278A0	other::BSP_AutoTest_ParseTestName	-	-	? auto: bsp_names
 fn	0x427AC0	other::BSP_NativeStringVector_Size	-	-	? auto: bsp_names
-fn	0x427AE0	menu::fn_427AE0	-	-	? auto: generated.tsv
+fn	0x427AE0	text::bindingAt	-	-	operator[] of a checked std::vector with entries of 8 bytes
 fn	0x427C90	other::BSP_Vector3f_SubtractTo	-	-	? auto: bsp_names
 fn	0x427D10	other::BSP_Aabb3_IncludePoint	-	-	? auto: bsp_names
 fn	0x427E30	other::BSP_Vector3f_LengthSquared_00427e30	-	-	? auto: bsp_names
@@ -4107,14 +4298,14 @@ fn	0x435960	other::BSP_VehicleClassPartyRows_Reserve	-	-	? auto: bsp_names
 fn	0x4359E0	other::BSP_VehicleClassPartyRows_Resize	-	-	? auto: bsp_names
 fn	0x435A50	other::BSP_LocaleNodePool_Destroy	-	-	? auto: bsp_names
 fn	0x436430	other::BSP_WideString_Destruct	-	-	? auto: bsp_names
-fn	0x436490	other::BSP_NativeStringAt0C_DestroyStorage_00436490	-	-	? auto: bsp_names
+fn	0x436490	text::destroyStringAtC	-	-	
 fn	0x436530	other::BSP_VehicleClassRegistry_ReserveCache	-	-	? auto: bsp_names
 fn	0x436630	other::BSP_NativeString_ConstructFromWideLowBytes	-	-	? auto: bsp_names
 fn	0x436710	other::BSP_ProfileManager_ConstructEmptySaveName	-	-	? auto: bsp_names
 fn	0x437490	other::BSP_ProfileCheckpointRecord_CopyConstruct	-	-	? auto: bsp_names
 fn	0x4379C0	other::BSP_ProfileManager_LoadCheckpoint	-	-	? auto: bsp_names
 fn	0x438A00	other::BSP_ProfileManager_RequestSaveCheckpoint	-	-	? auto: bsp_names
-fn	0x438E40	other::BSP_NativeString_Duplicate	-	-	? auto: bsp_names
+fn	0x438E40	text::duplicateOnHeap	-	-	
 fn	0x438F80	other::construct_borrowed_cstring_key_00438f80	-	-	? auto: bsp_names
 fn	0x438FE0	other::transfer_cstring_key_00438fe0	-	-	? auto: bsp_names
 fn	0x439000	other::destroy_cstring_key_00439000	-	-	? auto: bsp_names
@@ -4124,7 +4315,7 @@ fn	0x4391A0	menu::fn_4391A0	-	-	? auto: generated.tsv
 fn	0x4396F0	hud::BSP_HudDigitGauge_RoundValue	-	-	? auto: bsp_names
 fn	0x439750	shared::fn_439750	-	-	? auto: generated.tsv
 fn	0x439820	other::BSP_Vector3f_TransformProjectPoint	-	-	? auto: bsp_names
-fn	0x439AC0	other::BSP_String_FormatStatic	-	-	? auto: bsp_names
+fn	0x439AC0	text::formatStatic	-	-	
 fn	0x439F50	camera::BSP_Camera_UnprojectScreenRay	-	-	? auto: bsp_names
 fn	0x43A610	other::compare_cstring_key_casefold_0043a610	-	-	? auto: bsp_names
 fn	0x43A660	camera::BSP_Camera_ProjectWorldToScreen	-	-	? auto: bsp_names
@@ -4238,7 +4429,7 @@ fn	0x44ADA0	other::STL_inst_0044ada0	-	-	? auto: bsp_names
 fn	0x44B530	other::BSP_PanelSequenceSlot_Destroy	-	-	? auto: bsp_names
 fn	0x44BA00	other::BSP_PanelSequenceMap_Find	-	-	? auto: bsp_names
 fn	0x44BC50	other::STL_NativeStringRange_CopyBackward_0044BC50	-	-	? auto: bsp_names
-fn	0x44BCB0	other::BSP_NativeString_ConstructCopy	-	-	? auto: bsp_names
+fn	0x44BCB0	text::constructStringCopy	-	-	
 fn	0x44BE50	files::BSP_DialogCommand_CreateFromArchive	-	-	? auto: bsp_names
 fn	0x44C060	other::BSP_DialogCommand_WriteBase	-	-	? auto: bsp_names
 fn	0x44C620	other::BSP_PanelSequenceSlot_CopyConstruct	-	-	? auto: bsp_names
@@ -4389,7 +4580,7 @@ fn	0x467310	other::BSP_FormatToBuffer32	-	-	? auto: bsp_names
 fn	0x4674F0	other::BSP_PodPointerArray_Reserve	-	-	? auto: bsp_names
 fn	0x467980	other::STL_TreeIter_Inc_00467980	-	-	? auto: bsp_names
 fn	0x467C80	other::BSP_ScenePropertyValue_ConstructVector3	-	-	? auto: bsp_names
-fn	0x467CC0	other::BSP_SceneTokenizer_MatchAndConsumeKeyword	-	-	? auto: bsp_names
+fn	0x467CC0	text::acceptWord	-	-	
 fn	0x467CF0	other::BSP_NativeString_ReverseFindHeader	-	-	? auto: bsp_names
 fn	0x467D90	other::BSP_NativeDword_MoveRange_00467D90	-	-	? auto: bsp_names
 fn	0x467F30	other::BSP_SceneNodeList_ChildAt	-	-	? auto: bsp_names
@@ -4475,8 +4666,8 @@ fn	0x476550	ocean::BSP_CloudParticleArray_Reserve	-	-	? auto: bsp_names
 fn	0x476770	other::fn_476770	-	-	? auto: no name
 fn	0x476FA0	other::fn_476FA0	-	-	? auto: no name
 fn	0x477020	ocean::BSP_CloudParticleArray_Clear_00477020	-	-	? auto: bsp_names
-fn	0x4772C0	other::BSP_ScenePropertyBag_FindByCString_A	-	-	? auto: bsp_names
-fn	0x4773A0	other::BSP_ScenePropertyBag_FindByCString_B	-	-	? auto: bsp_names
+fn	0x4772C0	scenePropertyBag::findByText	-	-	
+fn	0x4773A0	scenePropertyBag::findByTextToo	-	-	
 fn	0x478B30	other::STL_Tree_ConstructNode_00478B30	-	-	? auto: bsp_names
 fn	0x478F50	other::fn_478F50	-	-	? auto: no name
 fn	0x4792F0	other::fn_4792F0	-	-	? auto: no name
@@ -4611,7 +4802,7 @@ fn	0x489460	other::fn_489460	-	-	? auto: no name
 fn	0x489490	other::fn_489490	-	-	? auto: no name
 fn	0x4894C0	other::fn_4894C0	-	-	? auto: no name
 fn	0x4895B0	other::BSP_EnumSymbol_Bucket	-	-	? auto: bsp_names
-fn	0x489610	other::BSP_EnumTable_Bucket	-	-	? auto: bsp_names
+fn	0x489610	namedTable::bucketOf	-	-	
 fn	0x489AF0	ships::fn_489AF0	-	-	? auto: generated.tsv
 fn	0x489D50	other::BSP_TrafficStringPair_Destroy	-	-	? auto: bsp_names
 fn	0x489DD0	other::BSP_ListNode_Destruct	-	-	? auto: bsp_names
@@ -4640,7 +4831,7 @@ fn	0x48D330	effects::fn_48D330	-	-	? auto: generated.tsv
 fn	0x48D370	mission::fn_48D370	-	-	? auto: generated.tsv
 fn	0x48D3B0	other::STL_BitIterator_Advance_0048D3B0	-	-	? auto: bsp_names
 fn	0x48D480	other::BSP_EnumSymbol_FindNode	-	-	? auto: bsp_names
-fn	0x48D4E0	other::BSP_EnumTable_FindNode	-	-	? auto: bsp_names
+fn	0x48D4E0	namedTable::findNode	-	-	
 fn	0x48D6C0	other::BSP_SceneEntity_SetName	-	-	? auto: bsp_names
 fn	0x48DA50	other::STL_NativeStringRange_Assign_0048da50	-	-	? auto: bsp_names
 fn	0x48DBD0	app::BSP_ClassEntity37_SEntityInitBase	-	-	? auto: bsp_names
@@ -4653,9 +4844,9 @@ fn	0x48E400	other::STL_inst_0048e400	-	-	? auto: bsp_names
 fn	0x48E670	other::fn_48E670	-	-	? auto: no name
 fn	0x48E6A0	other::fn_48E6A0	-	-	? auto: no name
 fn	0x48E6D0	other::fn_48E6D0	-	-	? auto: no name
-fn	0x48E840	other::BSP_EnumSymbol_ReadWord	-	-	? auto: bsp_names
+fn	0x48E840	sceneEnumeration::valueOf	-	-	
 fn	0x48E8D0	other::BSP_EnumSymbol_Contains	-	-	? auto: bsp_names
-fn	0x48E960	other::BSP_EnumTable_ReadWord	-	-	? auto: bsp_names
+fn	0x48E960	namedTable::valueOf	-	-	
 fn	0x48E9F0	other::BSP_ScenePropertyBag_Contains	-	-	? auto: bsp_names
 fn	0x48EE90	other::BSP_TrafficPathSet_Destruct	-	-	? auto: bsp_names
 fn	0x48F1D0	other::fn_48F1D0	-	-	? auto: no name
@@ -4878,7 +5069,7 @@ fn	0x4B7C70	other::fn_4B7C70	-	-	? auto: no name
 fn	0x4B7D60	menu::fn_4B7D60	-	-	? auto: generated.tsv
 fn	0x4B7DE0	other::fn_4B7DE0	-	-	? auto: no name
 fn	0x4B7EC0	app::BSP_ParentList_InitializeRawHeaderStorage	-	-	? auto: bsp_names
-fn	0x4B7F70	other::BSP_FormatString512	-	-	? auto: bsp_names
+fn	0x4B7F70	text::formatText	-	-	
 fn	0x4B8410	other::BSP_FormatString255	-	-	? auto: bsp_names
 fn	0x4B8490	other::BSP_FormatString256	-	-	? auto: bsp_names
 fn	0x4B85F0	other::fn_4B85F0	-	-	? auto: no name
@@ -5020,7 +5211,7 @@ fn	0x4C8950	hud::BSP_Game_SetCommandLineText	-	-	? auto: bsp_names
 fn	0x4C89A0	other::BSP_Game_AssignConsoleString2198	-	-	? auto: bsp_names
 fn	0x4C8AA0	other::BSP_Scene_ClearPendingClassIds	-	-	? auto: bsp_names
 fn	0x4C8B30	shared::fn_4C8B30	-	-	? auto: generated.tsv
-fn	0x4C8B80	shared::fn_4C8B80	-	-	? auto: generated.tsv
+fn	0x4C8B80	awards::findCounter	-	-	
 fn	0x4C8BF0	other::thunk_BSP_GameParticipantPairs_DestroyStorage	-	-	? auto: bsp_names
 fn	0x4C8CD0	ships::fn_4C8CD0	-	-	? auto: generated.tsv
 fn	0x4C8D50	other::fn_4C8D50	-	-	? auto: no name
@@ -5029,7 +5220,7 @@ fn	0x4C90D0	other::STL_String_AppendSubstr_004c90d0	-	-	? auto: bsp_names
 fn	0x4C9220	other::BSP_LocalisedEntry_Assign	-	-	? auto: bsp_names
 fn	0x4C94E0	ships::fn_4C94E0	-	-	? auto: generated.tsv
 fn	0x4C9550	other::BSP_LiveEffectReferences_Resize	-	-	? auto: bsp_names
-fn	0x4C95D0	other::BSP_LocalisedEntry_Construct	-	-	? auto: bsp_names
+fn	0x4C95D0	text::constructNameNode	-	-	node of a std::set of strings
 fn	0x4C9780	network::BSP_SessionMessageE4_BuildSessionManager	-	-	? auto: bsp_names
 fn	0x4C9800	other::BSP_SceneRecordPlayerSlot_Construct	-	-	? auto: bsp_names
 fn	0x4C9820	other::BSP_SceneRecordPlayerSlot_Destroy	-	-	? auto: bsp_names
@@ -5051,7 +5242,7 @@ fn	0x4CB420	other::BSP_SceneEnvironmentBlock_ConstructDefault	-	-	? auto: bsp_na
 fn	0x4CC390	other::BSP_LocalisedEntry_CopyConstruct	-	-	? auto: bsp_names
 fn	0x4CC3F0	script::BSP_EndOfMissionMovie_Construct	-	-	? auto: bsp_names
 fn	0x4CC5A0	script::fn_4CC5A0	-	-	? auto: generated.tsv
-fn	0x4CC650	other::BSP_LocalisedEntryVector_Destruct	-	-	? auto: bsp_names
+fn	0x4CC650	text::destroyNamedHint	-	-	std::pair<String, HintDefinition>
 fn	0x4CC760	other::BSP_ReferencePointerRange_Release	-	-	? auto: bsp_names
 fn	0x4CC7A0	network::fn_4CC7A0	-	-	? auto: generated.tsv
 fn	0x4CC920	network::fn_4CC920	-	-	? auto: generated.tsv
@@ -5097,7 +5288,7 @@ fn	0x4D05E0	other::BSP_PooledStringList_ClearStorage	-	-	? auto: bsp_names
 fn	0x4D0760	other::BSP_EnumTable_ClearCEnums	-	-	? auto: bsp_names
 fn	0x4D0860	shared::std_operator	-	-	? auto: bsp_names
 fn	0x4D0920	other::fn_4D0920	-	-	? auto: no name
-fn	0x4D0990	render::BSP_RenderAliasList_EraseNode	-	-	? auto: bsp_names
+fn	0x4D0990	text::eraseFromNameList	-	-	
 fn	0x4D0B80	network::fn_4D0B80	-	-	? auto: generated.tsv
 fn	0x4D0BC0	network::fn_4D0BC0	-	-	? auto: generated.tsv
 fn	0x4D0D50	other::STL_ParticipantPairList_InsertCopiesBefore	-	-	? auto: bsp_names
@@ -5123,7 +5314,7 @@ fn	0x4D2BB0	other::BSP_Game_DestroyWorld	-	-	? auto: bsp_names
 fn	0x4D3040	other::BSP_Game_CreateEnumRegistryAndUniverseLibrary	-	-	? auto: bsp_names
 fn	0x4D30F0	script::BSP_Game_RefillScriptedNameList	-	-	? auto: bsp_names
 fn	0x4D32A0	script::BSP_Game_NilScriptAddedGlobals	-	-	? auto: bsp_names
-fn	0x4D35D0	menu::fn_4D35D0	-	-	? auto: generated.tsv
+fn	0x4D35D0	menu::copyPageList	-	-	a copy of a list of pages
 fn	0x4D3A70	ships::fn_4D3A70	-	-	? auto: generated.tsv
 fn	0x4D3B70	other::fn_4D3B70	-	-	? auto: no name
 fn	0x4D3CD0	other::fn_4D3CD0	-	-	? auto: no name
@@ -5217,7 +5408,7 @@ fn	0x4E7A10	other::fn_4E7A10	-	-	? auto: no name
 fn	0x4E7A40	menu::fn_4E7A40	-	-	? auto: generated.tsv
 fn	0x4E7AE0	other::fn_4E7AE0	-	-	? auto: no name
 fn	0x4E7BB0	sound::BSP_SoundSampleReference_Assign	-	-	? auto: bsp_names
-fn	0x4E7C00	other::BSP_EnumNodePool_Allocate14h	-	-	? auto: bsp_names
+fn	0x4E7C00	namedTable::allocateNode	-	-	
 fn	0x4E7F90	other::BSP_Entity5C_Construct	-	-	? auto: bsp_names
 fn	0x4E8060	other::BSP_Entity5C_Destruct	-	-	? auto: bsp_names
 fn	0x4E8150	other::fn_4E8150	-	-	? auto: no name
@@ -5363,7 +5554,7 @@ fn	0x4FAC50	other::BSP_TacticalLibraryScreen_BuildEntryIndex	-	-	? auto: bsp_nam
 fn	0x4FADC0	network::BSP_Session_SendPlayerUnlockUnit	-	-	? auto: bsp_names
 fn	0x4FB090	other::BSP_TacticalLibrary_FindEntryById	-	-	? auto: bsp_names
 fn	0x4FB150	hud::BSP_IconAtlas_ApplyById	-	-	? auto: bsp_names
-fn	0x4FB1F0	other::BSP_NativeString_ToUpperAscii	-	-	? auto: bsp_names
+fn	0x4FB1F0	text::upperCase	-	-	
 fn	0x4FB230	planes::fn_4FB230	-	-	? auto: generated.tsv
 fn	0x4FB310	other::BSP_ReserveNativeLoadingJobPointers	-	-	? auto: bsp_names
 fn	0x4FB9E0	hud::BSP_GuiWidget_SetUniformScale	-	-	? auto: bsp_names
@@ -5419,9 +5610,9 @@ fn	0x5018A0	other::BSP_ReserveNativeLoadingWorkItems	-	-	? auto: bsp_names
 fn	0x501A50	other::TMPL_Rec6C_CopyConstruct_00501a50	-	-	? auto: bsp_names
 fn	0x501D10	script::BSP_TacticalLibrary_ReadLuaStringField	-	-	? auto: bsp_names
 fn	0x501E10	other::TMPL_Copy_N6C_00501e10	-	-	? auto: bsp_names
-fn	0x501FA0	other::BSP_AwardRecord_DestroyActualStorage	-	-	? auto: bsp_names
-fn	0x5020A0	other::BSP_AwardRecord_Destroy	-	-	? auto: bsp_names
-fn	0x502110	other::BSP_AwardRecord_ConstructList	-	-	? auto: bsp_names
+fn	0x501FA0	awards::destroyRecord	-	-	
+fn	0x5020A0	awards::destroyNamedRecord	-	-	
+fn	0x502110	awards::constructNameList	-	-	
 fn	0x502170	other::STL_NativeStringIntNode1c_Construct	-	-	? auto: bsp_names
 fn	0x5021E0	other::BSP_TacticalLibraryScreen_LoadDownloadableClasse	-	-	? auto: bsp_names
 fn	0x502480	other::BSP_TacticalLibraryPreview_SetupEnvironment	-	-	? auto: bsp_names
@@ -5456,7 +5647,7 @@ fn	0x505EB0	menu::fn_505EB0	-	-	? auto: generated.tsv
 fn	0x505F10	other::TMPL_Rec2C_CopyConstruct_00505f10	-	-	? auto: bsp_names
 fn	0x505FC0	other::fn_505FC0	-	-	? auto: no name
 fn	0x506140	other::TMPL_Rec2C_Assign_00506140	-	-	? auto: bsp_names
-fn	0x506270	other::BSP_AwardRecord_Construct	-	-	? auto: bsp_names
+fn	0x506270	awards::constructRecord	-	-	
 fn	0x506550	other::BSP_TacticalLibraryScreen_ShowCurrentEntryDetail	-	-	? auto: bsp_names
 fn	0x506660	other::BSP_TacticalLibraryScreen_BuildOrderOfBattleList	-	-	? auto: bsp_names
 fn	0x506C80	other::BSP_StringVector_Assign	-	-	? auto: bsp_names
@@ -5464,7 +5655,7 @@ fn	0x506DD0	other::STL_CheckedDwordVector_Append_00506dd0	-	-	? auto: bsp_names
 fn	0x506ED0	other::fn_506ED0	-	-	? auto: no name
 fn	0x506F00	other::TMPL_Copy_N2C_00506f00	-	-	? auto: bsp_names
 fn	0x507020	other::fn_507020	-	-	? auto: no name
-fn	0x5070C0	other::STL_CaseInsensitiveStringIntMap_Index	-	-	? auto: bsp_names
+fn	0x5070C0	awards::counterFor	-	-	
 fn	0x5071B0	menu::fn_5071B0	-	-	? auto: generated.tsv
 fn	0x5072C0	models::BSP_TacticalLibraryPreview_OnModelLoaded	-	-	? auto: bsp_names
 fn	0x509190	other::BSP_LoadingQueue_Update	-	-	? auto: bsp_names
@@ -5472,21 +5663,21 @@ fn	0x5092E0	other::BSP_LoadingQueue_StopAndWait	-	-	? auto: bsp_names
 fn	0x509390	other::TMPL_Rec6CVector_InsertN_00509390	-	-	? auto: bsp_names
 fn	0x5096B0	menu::fn_5096B0	-	-	? auto: generated.tsv
 fn	0x5096E0	other::fn_5096E0	-	-	? auto: no name
-fn	0x5097D0	files::BSP_Profile_GetNamedCounter	-	-	? auto: bsp_names
-fn	0x509830	other::BSP_AwardRecord_CopyStringVectorPair	-	-	? auto: bsp_names
+fn	0x5097D0	awards::namedCounter	-	-	
+fn	0x509830	awards::copyNameList	-	-	
 fn	0x5098B0	other::BSP_TacticalLibraryScreen_Construct	-	-	? auto: bsp_names
 fn	0x509DE0	other::BSP_TacticalLibraryScreen_BuildMapEntries	-	-	? auto: bsp_names
 fn	0x509FB0	shared::fn_509FB0	-	-	? auto: generated.tsv
 fn	0x50A110	menu::fn_50A110	-	-	? auto: generated.tsv
 fn	0x50A1B0	other::fn_50A1B0	-	-	? auto: no name
-fn	0x50A210	other::BSP_AwardRecord_CopyConstruct	-	-	? auto: bsp_names
+fn	0x50A210	awards::copyRecord	-	-	
 fn	0x50A400	other::BSP_TacticalLibrary_ReadVehicleClassRow	-	-	? auto: bsp_names
 fn	0x50A820	other::BSP_TacticalLibrary_ReceiveDlcList	-	-	? auto: bsp_names
 fn	0x50A950	other::BSP_TacticalLibraryPreview_ClearRotors	-	-	? auto: bsp_names
 fn	0x50AA10	models::BSP_TacticalLibraryPreview_LoadVehicleModel	-	-	? auto: bsp_names
 fn	0x50AD00	other::fn_50AD00	-	-	? auto: no name
 fn	0x50ADF0	menu::fn_50ADF0	-	-	? auto: generated.tsv
-fn	0x50AE60	other::BSP_AwardTable_ConstructStringRecordPair	-	-	? auto: bsp_names
+fn	0x50AE60	awards::constructNamedRecord	-	-	
 fn	0x50AF20	other::BSP_TacticalLibraryScreen_Destruct_0050af20	-	-	? auto: bsp_names
 fn	0x50B440	other::BSP_TacticalLibraryScreen_RebuildEntryList	-	-	? auto: bsp_names
 fn	0x50B730	other::BSP_TacticalLibraryScreen_ShowSelectedGroup	-	-	? auto: bsp_names
@@ -5500,7 +5691,7 @@ fn	0x50D8E0	shared::fn_50D8E0	-	-	? auto: generated.tsv
 fn	0x50D900	other::BSP_TacticalLibraryScreen_ClearList	-	-	? auto: bsp_names
 fn	0x50DA40	other::TMPL_Rec2CVector_InsertN_0050da40	-	-	? auto: bsp_names
 fn	0x50E110	other::fn_50E110	-	-	? auto: no name
-fn	0x50E1C0	other::fn_50E1C0	-	-	? auto: no name
+fn	0x50E1C0	awards::insertRecord	-	-	
 fn	0x50E3C0	other::BSP_TacticalLibraryScreen_OpenEntryAsUnlocks	-	-	? auto: bsp_names
 fn	0x50EF80	other::BSP_TacticalLibraryScreen_OpenEntryAsOrderOfBatt	-	-	? auto: bsp_names
 fn	0x50FD10	other::BSP_TacticalLibrary_IsMapUnlocked	-	-	? auto: bsp_names
@@ -5681,7 +5872,7 @@ fn	0x5309F0	hud::BSP_MenuPromptWidgetListener_SetToggle	-	-	? auto: bsp_names
 fn	0x530E30	other::fn_530E30	-	-	? auto: no name
 fn	0x530F40	hud::BSP_MenuPromptRecord_Construct	-	-	? auto: bsp_names
 fn	0x530F90	hud::BSP_MenuPromptRecord_Destroy	-	-	? auto: bsp_names
-fn	0x531030	other::BSP_NativeString_ConstructByte	-	-	? auto: bsp_names
+fn	0x531030	text::constructCharacter	-	-	
 fn	0x531130	hud::BSP_TextContext_SetGlyphReference	-	-	? auto: bsp_names
 fn	0x531C90	hud::BSP_MenuPromptRecord_CopyConstruct	-	-	? auto: bsp_names
 fn	0x531F10	menu::fn_531F10	-	-	? auto: generated.tsv
@@ -5848,11 +6039,11 @@ fn	0x54A810	menu::fn_54A810	-	-	? auto: generated.tsv
 fn	0x54A8D0	hud::BSP_MainMenuCommandOwner_Construct	-	-	? auto: bsp_names
 fn	0x54A990	hud::BSP_MainMenuCommandOwner_Destruct_0054a990	-	-	? auto: bsp_names
 fn	0x54AA40	other::fn_54AA40	-	-	? auto: no name
-fn	0x54AA70	other::BSP_NativeString_AppendByte	-	-	? auto: bsp_names
+fn	0x54AA70	text::appendCharacter	-	-	
 fn	0x54AB10	other::fn_54AB10	-	-	? auto: no name
 fn	0x54AB90	menu::fn_54AB90	-	-	? auto: generated.tsv
 fn	0x54ABF0	shared::fn_54ABF0	-	-	? auto: generated.tsv
-fn	0x54AC10	other::BSP_NativeString_ConcatChar_0054ac10	-	-	? auto: bsp_names
+fn	0x54AC10	text::concatCharacter	-	-	
 fn	0x54ACA0	menu::fn_54ACA0	-	-	? auto: generated.tsv
 fn	0x54AD00	other::fn_54AD00	-	-	? auto: no name
 fn	0x54AD60	menu::fn_54AD60	-	-	? auto: generated.tsv
@@ -5920,7 +6111,7 @@ fn	0x553260	other::STL_allocator_allocate_00553260	-	-	? auto: bsp_names
 fn	0x553300	other::STL_allocator_allocate_00553300	-	-	? auto: bsp_names
 fn	0x5536A0	other::fn_5536A0	-	-	? auto: no name
 fn	0x553B00	camera::BSP_ControlBindingScreen_PositionMarker	-	-	? auto: bsp_names
-fn	0x553C80	other::BSP_NativeString_HasPrefixAt	-	-	? auto: bsp_names
+fn	0x553C80	text::hasPrefixAt	-	-	
 fn	0x553E30	other::fn_553E30	-	-	? auto: no name
 fn	0x553F00	other::STL_Tree_Rotate_00553f00	-	-	? auto: bsp_names
 fn	0x554020	menu::fn_554020	-	-	? auto: generated.tsv
@@ -6038,7 +6229,7 @@ fn	0x566370	network::fn_566370	-	-	? auto: generated.tsv
 fn	0x5663B0	network::fn_5663B0	-	-	? auto: generated.tsv
 fn	0x5672D0	other::fn_5672D0	-	-	? auto: no name
 fn	0x567BA0	network::fn_567BA0	-	-	? auto: generated.tsv
-fn	0x567EE0	network::fn_567EE0	-	-	? auto: generated.tsv
+fn	0x567EE0	text::allocateWideCharacters	-	-	of std::wstring
 fn	0x568220	hud::BSP_GuiColour_StaticRed	-	-	? auto: bsp_names
 fn	0x568290	hud::BSP_GuiIcon_SetUvRect	-	-	? auto: bsp_names
 fn	0x568490	network::BSP_SessionRecord_HasRequiredContent	-	-	? auto: bsp_names
@@ -6050,7 +6241,7 @@ fn	0x568D40	network::BSP_MultiSessionBrowserScreen_GetSelectedXuid	-	-	? auto: b
 fn	0x568DF0	network::BSP_MultiSessionBrowserScreen_SelectToggle	-	-	? auto: bsp_names
 fn	0x568F00	network::fn_568F00	-	-	? auto: generated.tsv
 fn	0x569B00	other::fn_569B00	-	-	? auto: no name
-fn	0x569F30	network::fn_569F30	-	-	? auto: generated.tsv
+fn	0x569F30	text::wideIteratorAt	-	-	of std::wstring
 fn	0x569FF0	network::fn_569FF0	-	-	? auto: generated.tsv
 fn	0x56A090	other::fn_56A090	-	-	? auto: no name
 fn	0x56A2F0	other::fn_56A2F0	-	-	? auto: no name
@@ -6068,7 +6259,7 @@ fn	0x56AB80	network::fn_56AB80	-	-	? auto: generated.tsv
 fn	0x56AC40	network::fn_56AC40	-	-	? auto: generated.tsv
 fn	0x56AC70	network::fn_56AC70	-	-	? auto: generated.tsv
 fn	0x56ACA0	network::fn_56ACA0	-	-	? auto: generated.tsv
-fn	0x56B0F0	network::fn_56B0F0	-	-	? auto: generated.tsv
+fn	0x56B0F0	text::growWide	-	-	of std::wstring
 fn	0x56B610	network::BSP_MultiSessionBrowserScreen_MoveSelection	-	-	? auto: bsp_names
 fn	0x56B850	network::BSP_SessionBrowser_FindSessionById	-	-	? auto: bsp_names
 fn	0x56B8C0	network::fn_56B8C0	-	-	? auto: generated.tsv
@@ -6232,7 +6423,7 @@ fn	0x5861A0	hud::BSP_MainMenu_OnMovieAdvance	-	-	? auto: bsp_names
 fn	0x5861B0	hud::BSP_MainMenuScreen_BindLayout	-	-	? auto: bsp_names
 fn	0x588460	files::BSP_MainMenu_RemoveFileStoreFile	-	-	? auto: bsp_names
 fn	0x5885D0	hud::BSP_MainMenu_OpenTacticalLibraryWithSelection	-	-	? auto: bsp_names
-fn	0x588640	other::BSP_LegacySboStringPair_Construct_00588640	-	-	? auto: bsp_names
+fn	0x588640	text::copySessionEntry	-	-	
 fn	0x5886C0	hud::BSP_MainMenu_OpenTacticalLibrary	-	-	? auto: bsp_names
 fn	0x5886F0	hud::BSP_MainMenu_BuildTacticalLibraryPage	-	-	? auto: bsp_names
 fn	0x588A80	hud::BSP_MainMenu_ActivateTopLevelItem	-	-	? auto: bsp_names
@@ -6746,8 +6937,8 @@ fn	0x5F0390	other::BSP_OptionsScreen_FindAutoControlGroup	-	-	? auto: bsp_names
 fn	0x5F0800	hud::BSP_OptionsScreen_SetRowValueText	-	-	? auto: bsp_names
 fn	0x5F0A80	hud::BSP_OptionsScreen_LeaveToMainMenu	-	-	? auto: bsp_names
 fn	0x5F1620	other::BSP_OptionsScreen_ShowValueArrows	-	-	? auto: bsp_names
-fn	0x5F1750	other::BSP_NativeString_FromUnsigned_005f1750	-	-	? auto: bsp_names
-fn	0x5F1840	other::BSP_NativeString_ConstructSignedDecimal	-	-	? auto: bsp_names
+fn	0x5F1750	text::constructUnsigned	-	-	
+fn	0x5F1840	text::constructSigned	-	-	
 fn	0x5F1930	other::BSP_NativeStringPairArray_RemoveSwapLast	-	-	? auto: bsp_names
 fn	0x5F1BB0	other::BSP_OptionsScreen_Destruct	-	-	? auto: bsp_names
 fn	0x5F24D0	other::BSP_OptionsScreen_BuildSettingsPage	-	-	? auto: bsp_names
@@ -6814,7 +7005,7 @@ fn	0x5FD790	app::BSP_HintDefinition_CopyConstruct	-	-	? auto: bsp_names
 fn	0x5FDCA0	other::BSP_IdNamePair_Construct	-	-	? auto: bsp_names
 fn	0x5FDD00	shared::fn_5FDD00	-	-	? auto: generated.tsv
 fn	0x5FDD90	app::BSP_HintDefinition_AssignFull	-	-	? auto: bsp_names
-fn	0x5FE010	app::BSP_HintDefinition_CopyConstruct_005fe010	-	-	? auto: bsp_names
+fn	0x5FE010	hints::copyDefinition	-	-	
 fn	0x5FE370	other::BSP_NamedValue_ConstructFromString_005fe370	-	-	? auto: bsp_names
 fn	0x5FE8B0	menu::fn_5FE8B0	-	-	? auto: generated.tsv
 fn	0x5FE9E0	other::fn_5FE9E0	-	-	? auto: no name
@@ -6822,7 +7013,7 @@ fn	0x5FEC30	other::fn_5FEC30	-	-	? auto: no name
 fn	0x5FEDC0	other::fn_5FEDC0	-	-	? auto: no name
 fn	0x5FEE90	menu::fn_5FEE90	-	-	? auto: generated.tsv
 fn	0x5FF130	other::fn_5FF130	-	-	? auto: no name
-fn	0x5FF330	other::BSP_StringMapCI_NodeValue_Construct	-	-	? auto: bsp_names
+fn	0x5FF330	text::constructNamedList	-	-	std::pair<String, std::list<String>> from its two parts
 fn	0x5FF3B0	menu::fn_5FF3B0	-	-	? auto: generated.tsv
 fn	0x5FF5D0	menu::fn_5FF5D0	-	-	? auto: generated.tsv
 fn	0x5FF6F0	menu::fn_5FF6F0	-	-	? auto: generated.tsv
@@ -7701,7 +7892,7 @@ fn	0x6B87F0	script::BSP_LuaVariantVector_Reserve	-	-	? auto: bsp_names
 fn	0x6B88E0	script::BSP_LuaVariantVector_Resize	-	-	? auto: bsp_names
 fn	0x6B89C0	script::BSP_LuaVariantVectorHolder_Reset	-	-	? auto: bsp_names
 fn	0x6B89F0	models::BSP_LuaMachine_RunChunk	-	-	? auto: bsp_names
-fn	0x6B8AD0	script::BSP_LuaMachine_RunString	-	-	? auto: bsp_names
+fn	0x6B8AD0	script::runString	-	-	
 fn	0x6B8B10	menu::fn_6B8B10	-	-	? auto: generated.tsv
 fn	0x6B8CC0	other::STL_List_Begin_006b8cc0	-	-	? auto: bsp_names
 fn	0x6B8CE0	menu::fn_6B8CE0	-	-	? auto: generated.tsv
@@ -8366,7 +8557,7 @@ fn	0x7374A0	other::BSP_FileAccessLogBase_Construct	-	-	? auto: bsp_names
 fn	0x737970	app::BSP_Application_Construct	-	-	? auto: bsp_names
 fn	0x7379A0	app::BSP_Application_Destruct	-	-	? auto: bsp_names
 fn	0x737C40	app::BSP_Application_CreateFileAccessLog	-	-	? auto: bsp_names
-fn	0x737CE0	weapons::BSP_StringMapNode_DestroyPayloads	-	-	? auto: bsp_names
+fn	0x737CE0	text::destroyLanguageEntry	-	-	key and wide text
 fn	0x737D60	network::BSP_XLiveApplication_ApplyProfileName	-	-	? auto: bsp_names
 fn	0x737E20	app::BSP_Application_ConstructLifetimeSingleton	-	-	? auto: bsp_names
 fn	0x737F30	app::BSP_Application_Shutdown	-	-	? auto: bsp_names
@@ -8661,7 +8852,7 @@ fn	0x770C50	network::BSP_Session_SendToUnmutedPlayers	-	-	? auto: bsp_names
 fn	0x770D40	network::BSP_Session_SendToTeamUnmuted	-	-	? auto: bsp_names
 fn	0x770E40	network::BSP_Session_SetModeHost	-	-	? auto: bsp_names
 fn	0x770E50	other::BSP_WideString_Substring	-	-	? auto: bsp_names
-fn	0x770FA0	other::BSP_LanHostRecord_CopyConstruct	-	-	? auto: bsp_names
+fn	0x770FA0	text::constructNetworkName	-	-	
 fn	0x770FF0	network::BSP_SessionMessage08_BuildSceneName	-	-	? auto: bsp_names
 fn	0x7710E0	network::BSP_SessionMessage18_BuildSubScene	-	-	? auto: bsp_names
 fn	0x771190	network::BSP_SessionMessage09_BuildSceneIndex	-	-	? auto: bsp_names
@@ -8699,20 +8890,20 @@ fn	0x773120	network::BSP_Session_ReceiveAddPlayer	-	-	? auto: bsp_names
 fn	0x773420	network::BSP_Session_ReceiveRemovePlayer	-	-	? auto: bsp_names
 fn	0x773600	other::fn_773600	-	-	? auto: no name
 fn	0x7736A0	other::fn_7736A0	-	-	? auto: no name
-fn	0x773740	other::fn_773740	-	-	? auto: no name
-fn	0x773FD0	network::fn_773FD0	-	-	? auto: generated.tsv
-fn	0x774050	network::fn_774050	-	-	? auto: generated.tsv
-fn	0x7740B0	network::fn_7740B0	-	-	? auto: generated.tsv
+fn	0x773740	text::growNetworkNames	-	-	
+fn	0x773FD0	text::eraseFromNetworkNames	-	-	
+fn	0x774050	text::clearNetworkNames	-	-	
+fn	0x7740B0	text::allocateNetworkName	-	-	
 fn	0x774150	network::fn_774150	-	-	? auto: generated.tsv
 fn	0x774280	network::fn_774280	-	-	? auto: generated.tsv
-fn	0x7745A0	other::fn_7745A0	-	-	? auto: no name
+fn	0x7745A0	text::insertNetworkNames	-	-	
 fn	0x7746F0	network::BSP_Session_ReceiveSessionManager	-	-	? auto: bsp_names
 fn	0x774AB0	network::BSP_Session_OnPeerAdded	-	-	? auto: bsp_names
 fn	0x774CE0	other::fn_774CE0	-	-	? auto: no name
 fn	0x774DC0	sound::BSP_SessionMessage_VOICEDATA_ConstructFromPacket	-	-	? auto: bsp_names
 fn	0x774E30	sound::BSP_Session_SendLocalVoice	-	-	? auto: bsp_names
 fn	0x774F40	network::fn_774F40	-	-	? auto: generated.tsv
-fn	0x7750E0	network::fn_7750E0	-	-	? auto: generated.tsv
+fn	0x7750E0	text::copyNetworkNames	-	-	
 fn	0x7752D0	network::BSP_MMultiPlayer_ServerAddPlayer	-	-	? auto: bsp_names
 fn	0x776050	network::fn_776050	-	-	? auto: generated.tsv
 fn	0x776230	network::BSP_PeerManager_PumpMessageQueues	-	-	? auto: bsp_names
@@ -9805,7 +9996,7 @@ fn	0x84EFE0	other::BSP_Stationary_GetPartScene_0084efe0	-	-	? auto: bsp_names
 fn	0x84F350	other::fn_84F350	-	-	? auto: no name
 fn	0x84F750	other::stationary_apply_class_0084f750	-	-	? auto: bsp_names
 fn	0x84FA30	shared::fn_84FA30	-	-	? auto: generated.tsv
-fn	0x84FC50	scene::fn_84FC50	-	-	? auto: generated.tsv
+fn	0x84FC50	text::constructNumberNode	-	-	node of a std::map string to number
 fn	0x84FE20	other::fn_84FE20	-	-	? auto: no name
 fn	0x8501D0	other::fn_8501D0	-	-	? auto: no name
 fn	0x850860	shared::fn_850860	-	-	? auto: generated.tsv
@@ -9814,11 +10005,11 @@ fn	0x8509F0	app::BSP_Stationary_SEntityInit	-	-	? auto: bsp_names
 fn	0x851580	script::BSP_StationaryClass_ReadLuaFields	-	-	? auto: bsp_names
 fn	0x851B40	other::fn_851B40	-	-	? auto: no name
 fn	0x851CB0	other::BSP_StationaryClass_GetOrCreate	-	-	? auto: bsp_names
-fn	0x851E90	other::BSP_FixedStringBuilder_Construct	-	-	? auto: bsp_names
-fn	0x851EC0	other::BSP_FixedStringBuilder_Destruct	-	-	? auto: bsp_names
-fn	0x851F50	other::BSP_FixedStringBuilder_AppendCString	-	-	? auto: bsp_names
-fn	0x851FA0	other::BSP_FixedStringBuilder_AppendInteger	-	-	? auto: bsp_names
-fn	0x852140	other::BSP_FixedStringBuilder_AppendNativeString	-	-	? auto: bsp_names
+fn	0x851E90	text::constructFixedText	-	-	
+fn	0x851EC0	text::destroyFixedText	-	-	
+fn	0x851F50	text::fixedTextAppend	-	-	
+fn	0x851FA0	text::fixedTextAppendInteger	-	-	
+fn	0x852140	text::fixedTextAppendString	-	-	
 fn	0x852300	other::BSP_Unit_CountDevices25Ready	-	-	? auto: bsp_names
 fn	0x852350	weapons::BSP_Unit_CountBombPlatformChildren	-	-	? auto: bsp_names
 fn	0x853110	ships::BSP_SubmarineUnit_Destruct	-	-	? auto: bsp_names
@@ -10130,19 +10321,19 @@ fn	0x8D4260	other::BSP_Settings_GetUnitLabelKey	-	-	? auto: bsp_names
 fn	0x8D43C0	other::BSP_MemoryBacking_Construct	-	-	? auto: bsp_names
 fn	0x8D4520	other::BSP_Settings_ResetVideoDefaults	-	-	? auto: bsp_names
 fn	0x8D45C0	menu::fn_8D45C0	-	-	? auto: generated.tsv
-fn	0x8D45D0	other::BSP_Settings_RestoreSelectedUserControls	-	-	? auto: bsp_names
+fn	0x8D45D0	settings::restoreUserControls	-	-	
 fn	0x8D46C0	other::BSP_IntPairVector_FindFirst	-	-	? auto: bsp_names
 fn	0x8D4750	other::BSP_IntPairVector_Reserve	-	-	? auto: bsp_names
-fn	0x8D4870	other::BSP_GameSettings_GetLanguageName	-	-	? auto: bsp_names
-fn	0x8D4890	hud::BSP_GameSettings_GetLanguageFontPath	-	-	? auto: bsp_names
+fn	0x8D4870	settings::languageName	-	-	
+fn	0x8D4890	settings::languageFonts	-	-	
 fn	0x8D48C0	other::BSP_Settings_GetLanguageLockitId	-	-	? auto: bsp_names
 fn	0x8D4DF0	other::BSP_NativeIntVector_Assign	-	-	? auto: bsp_names
 fn	0x8D4EA0	other::BSP_NativeIntPairVector_Assign	-	-	? auto: bsp_names
 fn	0x8D4F50	other::BSP_LanguageEntry_Destruct	-	-	? auto: bsp_names
 fn	0x8D5030	other::BSP_Settings_RefreshDownloadedContent	-	-	? auto: bsp_names
-fn	0x8D5340	other::BSP_StringBuilder_CopyConstruct	-	-	? auto: bsp_names
+fn	0x8D5340	text::copyBuilder	-	-	
 fn	0x8D5430	sound::BSP_Settings_ApplyAudio	-	-	? auto: bsp_names
-fn	0x8D56C0	other::BSP_GameSettings_SelectLanguageByName	-	-	? auto: bsp_names
+fn	0x8D56C0	settings::selectLanguage	-	-	
 fn	0x8D57A0	sound::BSP_GameSettings_GetVoiceLanguageName	-	-	? auto: bsp_names
 fn	0x8D59C0	other::BSP_LanguageEntryVector_Reserve	-	-	? auto: bsp_names
 fn	0x8D5AA0	other::BSP_LanguageEntryVector_Resize	-	-	? auto: bsp_names
@@ -10154,22 +10345,22 @@ fn	0x8D78D0	other::BSP_GameSettings_Destroy	-	-	? auto: bsp_names
 fn	0x8D7BC0	other::BSP_GameSettings_BuildLanguageTable	-	-	? auto: bsp_names
 fn	0x8D8190	other::BSP_GameSettings_Load	-	-	? auto: bsp_names
 fn	0x8D88E0	shared::fn_8D88E0	-	-	? auto: generated.tsv
-fn	0x8D8900	other::BSP_SceneTokenizer_PeekByte	-	-	? auto: bsp_names
-fn	0x8D8960	other::BSP_SceneTokenizer_ConsumeToken	-	-	? auto: bsp_names
-fn	0x8D8A50	other::BSP_SceneTokenizer_AdvanceByte	-	-	? auto: bsp_names
-fn	0x8D8A70	other::BSP_SceneTokenizer_PeekToken	-	-	? auto: bsp_names
-fn	0x8D8E50	other::BSP_SceneTokenizer_PeekBool	-	-	? auto: bsp_names
-fn	0x8D8F40	other::BSP_SceneTokenizer_NextTokenIsFloat	-	-	? auto: bsp_names
-fn	0x8D8F70	other::BSP_SceneTokenizer_RecoverWhitespace	-	-	? auto: bsp_names
-fn	0x8D9750	other::BSP_SceneTokenizer_ConvertByUnitToken	-	-	? auto: bsp_names
-fn	0x8D9930	other::BSP_SceneTokenizer_ExpectToken	-	-	? auto: bsp_names
-fn	0x8D9980	other::BSP_SceneTokenizer_ReadToken	-	-	? auto: bsp_names
-fn	0x8D99F0	other::BSP_SceneTokenizer_ReadNonemptyString	-	-	? auto: bsp_names
-fn	0x8D9A80	other::BSP_SceneTokenizer_ReadBool	-	-	? auto: bsp_names
-fn	0x8D9AD0	other::BSP_SceneTokenizer_ReadInt	-	-	? auto: bsp_names
-fn	0x8D9B40	other::BSP_SceneTokenizer_ReadFloat	-	-	? auto: bsp_names
-fn	0x8D9C30	other::BSP_SceneTokenizer_Destroy	-	-	? auto: bsp_names
-fn	0x8D9CF0	other::BSP_SceneTokenizer_Construct	-	-	? auto: bsp_names
+fn	0x8D8900	text::peekCharacter	-	-	
+fn	0x8D8960	text::takeWord	-	-	
+fn	0x8D8A50	text::nextCharacter	-	-	
+fn	0x8D8A70	text::peekWord	-	-	
+fn	0x8D8E50	text::peekBool	-	-	
+fn	0x8D8F40	text::isFloat	-	-	
+fn	0x8D8F70	text::skipBlanks	-	-	
+fn	0x8D9750	text::inUnit	-	-	
+fn	0x8D9930	text::expectWord	-	-	
+fn	0x8D9980	text::readWord	-	-	
+fn	0x8D99F0	text::readText	-	-	
+fn	0x8D9A80	text::readBool	-	-	
+fn	0x8D9AD0	text::readInteger	-	-	
+fn	0x8D9B40	text::readFloat	-	-	
+fn	0x8D9C30	text::destroyTokenizer	-	-	
+fn	0x8D9CF0	text::constructTokenizer	-	-	
 fn	0x8D9F20	files::BSP_SceneTokenizer_ConstructFromStream	-	-	? auto: bsp_names
 fn	0x8DA130	script::BSP_Objective_IsActive	-	-	? auto: bsp_names
 fn	0x8DA140	script::BSP_Objective_IsShownInHud	-	-	? auto: bsp_names
@@ -10327,7 +10518,7 @@ fn	0x8EEB60	other::BSP_PropertyHash64Iterator_NextCopy	-	-	? auto: bsp_names
 fn	0x8EEED0	scene::fn_8EEED0	-	-	? auto: generated.tsv
 fn	0x8EF140	other::BSP_ScenePropertyRecord_ConstructType0	-	-	? auto: bsp_names
 fn	0x8EF170	other::BSP_SceneFloatProperty_Construct	-	-	? auto: bsp_names
-fn	0x8EF1B0	other::BSP_SceneProperty_ConstructType2StringRawStorage	-	-	? auto: bsp_names
+fn	0x8EF1B0	sceneProperty::constructText	-	-	
 fn	0x8EF1F0	other::BSP_ScenePropertyRecord_ConstructType3Byte	-	-	? auto: bsp_names
 fn	0x8EF230	other::BSP_SceneProperty_ConstructType4RawStorage	-	-	? auto: bsp_names
 fn	0x8EF270	other::BSP_SceneProperty_ConstructType7RawStorage	-	-	? auto: bsp_names
@@ -10340,7 +10531,7 @@ fn	0x8EF6A0	other::BSP_HexDigit_Value	-	-	? auto: bsp_names
 fn	0x8EF6D0	other::BSP_SceneProperty_ParseHexByte	-	-	? auto: bsp_names
 fn	0x8EF780	other::BSP_ScenePropertyRecord_Type6ConstructRawStorage	-	-	? auto: bsp_names
 fn	0x8EF7C0	other::BSP_SpawnSpec_SetField0C_Provisional	-	-	? auto: bsp_names
-fn	0x8EF7F0	other::BSP_SceneProperty_ArrayElementCount	-	-	? auto: bsp_names
+fn	0x8EF7F0	sceneProperty::elementCount	-	-	
 fn	0x8EFD40	other::fn_8EFD40	-	-	? auto: no name
 fn	0x8EFD90	other::fn_8EFD90	-	-	? auto: no name
 fn	0x8EFF30	other::fn_8EFF30	-	-	? auto: no name
@@ -10350,20 +10541,20 @@ fn	0x8F03B0	other::BSP_SceneProperty_CopyArrayBlock	-	-	? auto: bsp_names
 fn	0x8F03F0	other::BSP_SceneProperty_ReleaseArrayBlock	-	-	? auto: bsp_names
 fn	0x8F0640	other::BSP_SceneProperty_ReleaseValue	-	-	? auto: bsp_names
 fn	0x8F0700	other::BSP_SceneProperty_AssignValueFrom	-	-	? auto: bsp_names
-fn	0x8F0D80	other::BSP_SceneEnumDecl_FindNameByValue	-	-	? auto: bsp_names
-fn	0x8F0E20	hud::BSP_SceneProperty_GetValueText	-	-	? auto: bsp_names
-fn	0x8F17E0	other::BSP_EnumTable_InsertOrReplaceCEnum	-	-	? auto: bsp_names
+fn	0x8F0D80	sceneEnumeration::nameOf	-	-	
+fn	0x8F0E20	sceneProperty::getValueText	-	-	
+fn	0x8F17E0	namedTable::replaceNode	-	-	
 fn	0x8F18B0	other::BSP_PropertyMap_RenameKey	-	-	? auto: bsp_names
 fn	0x8F23E0	other::BSP_ScenePropertyBag_AssignExistingFrom	-	-	? auto: bsp_names
 fn	0x8F2850	other::BSP_EnumSymbolMap_InsertWord	-	-	? auto: bsp_names
 fn	0x8F28F0	other::BSP_PropertyMap_InsertOrReplaceNode_Provisional	-	-	? auto: bsp_names
 fn	0x8F29A0	other::BSP_SceneNameHash_InsertOrReplace	-	-	? auto: bsp_names
-fn	0x8F2B90	other::BSP_EnumTable_InsertOrReplaceCEnumByName	-	-	? auto: bsp_names
-fn	0x8F2C10	other::BSP_EnumTable_ContainsName	-	-	? auto: bsp_names
+fn	0x8F2B90	namedTable::replaceValue	-	-	
+fn	0x8F2C10	namedTable::contains	-	-	
 fn	0x8F2DB0	other::BSP_SceneNameHash_ContainsName	-	-	? auto: bsp_names
 fn	0x8F2E40	other::BSP_SceneEnum_InsertID	-	-	? auto: bsp_names
 fn	0x8F31A0	other::BSP_SceneEnum_ReadSymbols	-	-	? auto: bsp_names
-fn	0x8F3370	other::BSP_SceneProperty_SetValueFromToken	-	-	? auto: bsp_names
+fn	0x8F3370	sceneProperty::setFromWord	-	-	
 fn	0x8F33F0	other::BSP_ScenePropertyBag_Insert	-	-	? auto: bsp_names
 fn	0x8F3490	other::BSP_ScenePropertyBag_AddByteArrayProperty	-	-	? auto: bsp_names
 fn	0x8F3510	other::BSP_ScenePropertyBag_AddFloatArrayProperty	-	-	? auto: bsp_names
@@ -10688,7 +10879,7 @@ fn	0x93A910	ships::fn_93A910	-	-	? auto: generated.tsv
 fn	0x93A940	ships::fn_93A940	-	-	? auto: generated.tsv
 fn	0x93A9E0	other::named_row_find_iterator_0093a9e0	-	-	? auto: bsp_names
 fn	0x93AA00	ships::BSP_ShipGlobals_FindFailureRowByKind	-	-	? auto: bsp_names
-fn	0x93AC30	other::BSP_NativeString_ReleaseStorage_0093ac30	-	-	? auto: bsp_names
+fn	0x93AC30	text::destroyTextAt4	-	-	
 fn	0x93AD30	other::named_row_copy_construct_0093ad30	-	-	? auto: bsp_names
 fn	0x93AD90	other::named_row_fill_0093ad90	-	-	? auto: bsp_names
 fn	0x93ADF0	other::named_row_copy_0093adf0	-	-	? auto: bsp_names
@@ -10809,7 +11000,7 @@ fn	0x94EA50	shared::fn_94EA50	-	-	? auto: generated.tsv
 fn	0x94EC70	other::split_command_line_0094ec70	-	-	? auto: bsp_names
 fn	0x94EDC0	other::BSP_String_SplitQuoted	-	-	? auto: bsp_names
 fn	0x94FDC0	hud::scene_text_writer_write_indent_0094fdc0	-	-	? auto: bsp_names
-fn	0x950320	models::BSP_SceneTextChunkList_Clear	-	-	? auto: bsp_names
+fn	0x950320	text::clearChunks	-	-	
 fn	0x950FC0	other::fn_950FC0	-	-	? auto: no name
 fn	0x951160	other::BSP_TrafficRecordVector_Clear	-	-	? auto: bsp_names
 fn	0x951220	other::BSP_TrafficRecordVector_CreateRecord	-	-	? auto: bsp_names
@@ -11076,7 +11267,7 @@ fn	0x98E0E0	other::BSP_HardwareInfo_SupportsDisplayMode	-	-	? auto: bsp_names
 fn	0x98E1B0	menu::fn_98E1B0	-	-	? auto: generated.tsv
 fn	0x98E210	scene::fn_98E210	-	-	? auto: generated.tsv
 fn	0x98E250	scene::fn_98E250	-	-	? auto: generated.tsv
-fn	0x98E340	network::fn_98E340	-	-	? auto: generated.tsv
+fn	0x98E340	text::iteratorAt	-	-	of std::string
 fn	0x98E4E0	scene::fn_98E4E0	-	-	? auto: generated.tsv
 fn	0x98E640	scene::fn_98E640	-	-	? auto: generated.tsv
 fn	0x98F0C0	shared::fn_98F0C0	-	-	? auto: generated.tsv
@@ -12035,8 +12226,8 @@ fn	0xA3E440	other::BSP_XenonSystemManager_TakeInviteAccepted	-	-	? auto: bsp_nam
 fn	0xA3E460	other::BSP_XenonSystemManager_GetAcceptedInviteInfo	-	-	? auto: bsp_names
 fn	0xA3E470	other::BSP_XenonSystemManager_FindSlotForInvitee	-	-	? auto: bsp_names
 fn	0xA3E4B0	other::BSP_XenonSystemManager_FindSlotForInviter	-	-	? auto: bsp_names
-fn	0xA3E500	other::TRIV_body_00a3e500	-	-	? auto: bsp_names
-fn	0xA3E510	other::BSP_XenonSystemManager_HasSelectedUser	-	-	? auto: bsp_names
+fn	0xA3E500	users::kindOf	-	-	
+fn	0xA3E510	users::hasSelectedUser	-	-	
 fn	0xA3E520	other::BSP_XenonSystemManager_IsLiveEnabledAccount	-	-	? auto: bsp_names
 fn	0xA3E530	other::BSP_XenonSystemManager_GetSlotState8C	-	-	? auto: bsp_names
 fn	0xA3E540	save::fn_A3E540	-	-	? auto: generated.tsv
@@ -12106,31 +12297,31 @@ fn	0xA44340	network::fn_A44340	-	-	? auto: generated.tsv
 fn	0xA443E0	network::fn_A443E0	-	-	? auto: generated.tsv
 fn	0xA446A0	network::fn_A446A0	-	-	? auto: generated.tsv
 fn	0xA446E0	network::fn_A446E0	-	-	? auto: generated.tsv
-fn	0xA44700	network::fn_A44700	-	-	? auto: generated.tsv
+fn	0xA44700	text::eraseRange	-	-	of std::string
 fn	0xA44920	network::fn_A44920	-	-	? auto: generated.tsv
 fn	0xA449A0	shared::fn_A449A0	-	-	? auto: generated.tsv
-fn	0xA44B60	network::fn_A44B60	-	-	? auto: generated.tsv
+fn	0xA44B60	text::copyNamedId	-	-	
 fn	0xA44C20	network::Heap_Adjust	-	-	? auto: generated.tsv
 fn	0xA44E20	network::fn_A44E20	-	-	? auto: generated.tsv
 fn	0xA450B0	other::fn_A450B0	-	-	? auto: no name
 fn	0xA45150	other::fn_A45150	-	-	? auto: no name
 fn	0xA45240	network::fn_A45240	-	-	? auto: generated.tsv
 fn	0xA453C0	network::fn_A453C0	-	-	? auto: generated.tsv
-fn	0xA45510	network::fn_A45510	-	-	? auto: generated.tsv
-fn	0xA45620	network::fn_A45620	-	-	? auto: generated.tsv
-fn	0xA456D0	network::fn_A456D0	-	-	? auto: generated.tsv
+fn	0xA45510	text::clearNamedIds	-	-	
+fn	0xA45620	text::eraseNamedId	-	-	
+fn	0xA456D0	text::allocateNamedIdNode	-	-	
 fn	0xA45840	network::fn_A45840	-	-	? auto: generated.tsv
 fn	0xA459D0	network::XLiveStatRecords_InsertionSort	-	-	? auto: generated.tsv
 fn	0xA45C60	network::BSP_XLiveSystem_RefreshFriends	-	-	? auto: bsp_names
 fn	0xA45DA0	other::fn_A45DA0	-	-	? auto: no name
 fn	0xA45E70	network::fn_A45E70	-	-	? auto: generated.tsv
-fn	0xA45F70	network::fn_A45F70	-	-	? auto: generated.tsv
-fn	0xA46010	network::fn_A46010	-	-	? auto: generated.tsv
+fn	0xA45F70	text::allocateSessionEntryNode	-	-	
+fn	0xA46010	text::insertNamedIds	-	-	
 fn	0xA460E0	network::fn_A460E0	-	-	? auto: generated.tsv
 fn	0xA46150	other::BSP_StatsListMessage_Construct	-	-	? auto: bsp_names
 fn	0xA46330	sound::BSP_XLiveSystem_SendLocalVoice	-	-	? auto: bsp_names
 fn	0xA46480	sound::BSP_XLiveSystem_UpdateFriendsAndVoice	-	-	? auto: bsp_names
-fn	0xA46760	network::fn_A46760	-	-	? auto: generated.tsv
+fn	0xA46760	text::prependNamedIds	-	-	
 fn	0xA467D0	other::fn_A467D0	-	-	? auto: no name
 fn	0xA46B80	network::fn_A46B80	-	-	? auto: generated.tsv
 fn	0xA46C30	network::fn_A46C30	-	-	? auto: generated.tsv
@@ -12774,13 +12965,13 @@ fn	0xA91570	camera::BSP_NativeInputBackendGroups_Construct	-	-	? auto: bsp_names
 fn	0xA917E0	camera::BSP_InputBackend_ConfigureClass	-	-	? auto: bsp_names
 fn	0xA91E20	camera::BSP_InputAction_Reset	-	-	? auto: bsp_names
 fn	0xA91E80	camera::BSP_InputAction_RebindDeviceReferences	-	-	? auto: bsp_names
-fn	0xA92050	camera::BSP_InputAction_AnyBindingForcesUnitScale	-	-	? auto: bsp_names
+fn	0xA92050	input::hasScaledBinding	-	-	
 fn	0xA92090	camera::BSP_InputAction_HasDeviceQuery1C	-	-	? auto: bsp_names
 fn	0xA92260	camera::BSP_InputManager_IsActionRegistered	-	-	? auto: bsp_names
 fn	0xA92290	camera::BSP_InputManager_GetContextLevel	-	-	? auto: bsp_names
 fn	0xA926F0	camera::BSP_InputAction_ApplyModifierName	-	-	? auto: bsp_names
-fn	0xA92840	ai::BSP_InputActions_RetargetMouseBindings_Provision	-	-	? auto: bsp_names
-fn	0xA92910	camera::BSP_InputManager_ActionsShareBinding	-	-	? auto: bsp_names
+fn	0xA92840	input::bindToMouse	-	-	
+fn	0xA92910	input::shareControl	-	-	
 fn	0xA92B70	camera::BSP_InputAction_ReplaceListener	-	-	? auto: bsp_names
 fn	0xA92D40	camera::BSP_InputAction_ActivateContext	-	-	? auto: bsp_names
 fn	0xA92E70	camera::BSP_NativeInputContextWords_Assign	-	-	? auto: bsp_names
@@ -12890,7 +13081,7 @@ fn	0xA9F080	menu::fn_A9F080	-	-	? auto: generated.tsv
 fn	0xA9F0B0	other::BSP_StringMapNodePool_Allocate	-	-	? auto: bsp_names
 fn	0xA9F400	menu::fn_A9F400	-	-	? auto: generated.tsv
 fn	0xA9F430	menu::fn_A9F430	-	-	? auto: generated.tsv
-fn	0xA9F460	other::BSP_NativeString_CopyConstruct_00a9f460	-	-	? auto: bsp_names
+fn	0xA9F460	text::constructLanguageEntry	-	-	key and an empty wide text
 fn	0xA9FC30	other::BSP_StringMap_InsertOrGet	-	-	? auto: bsp_names
 fn	0xA9FF20	other::fn_A9FF20	-	-	? auto: no name
 fn	0xAA0020	other::BSP_Localization_ParseTableFile	-	-	? auto: bsp_names
@@ -13073,7 +13264,7 @@ fn	0xAC2160	hud::BSP_GuiLinePool_Construct	-	-	? auto: bsp_names
 fn	0xAC2F20	hud::BSP_InGameHudTicker_SetRange	-	-	? auto: bsp_names
 fn	0xAC3400	hud::BSP_FontRegistry_AllocateListSentinel_Provisiona	-	-	? auto: bsp_names
 fn	0xAC3490	script::fn_AC3490	-	-	? auto: generated.tsv
-fn	0xAC3610	hud::BSP_FontRegistry_ReloadPaths	-	-	? auto: bsp_names
+fn	0xAC3610	fonts::replacePaths	-	-	
 fn	0xAC37F0	other::fn_AC37F0	-	-	? auto: no name
 fn	0xAC3910	script::BSP_FontRegistry_LoadLuaDescriptors	-	-	? auto: bsp_names
 fn	0xAC4670	hud::BSP_GuiObjectPool_Destroy	-	-	? auto: bsp_names
@@ -13157,8 +13348,8 @@ fn	0xAD4600	other::STL_Tree_InsertAndRebalance_00ad4600	-	-	? auto: bsp_names
 fn	0xAD4AA0	other::STL_Tree_InsertUnique_00ad4aa0	-	-	? auto: bsp_names
 fn	0xAD4B60	other::fn_AD4B60	-	-	? auto: no name
 fn	0xAD4C30	render::BSP_Font_LoadGlyphDataAndTextures	-	-	? auto: bsp_names
-fn	0xAD51D0	hud::BSP_FontRegistry_ReplacePath	-	-	? auto: bsp_names
-fn	0xAD53A0	hud::BSP_Font_Destroy	-	-	? auto: bsp_names
+fn	0xAD51D0	fonts::replacePath	-	-	
+fn	0xAD53A0	fonts::destroyFont	-	-	
 fn	0xAD55C0	script::BSP_FontDescriptor_Construct_Provisional	-	-	? auto: bsp_names
 fn	0xAD56C0	render::BSP_TerrainRenderObject_SetField3C_Provisional	-	-	? auto: bsp_names
 fn	0xAD56D0	render::BSP_TerrainRenderObject_GetField3C_Provisional	-	-	? auto: bsp_names
@@ -13357,8 +13548,8 @@ fn	0xAF3A20	render::BSP_ParticleTexture_CountFrames	-	-	? auto: bsp_names
 fn	0xAF3B50	render::BSP_ParticleTexture_ConstructFrameName	-	-	? auto: bsp_names
 fn	0xAF3E10	files::ParticleResource_SetUnderWater_00AF3E10	-	-	? auto: bsp_names
 fn	0xAF40E0	effects::BSP_NativeParticleVariant_Prepare	-	-	? auto: bsp_names
-fn	0xAF5660	hud::BSP_NativePooledText_Construct	-	-	? auto: bsp_names
-fn	0xAF56C0	hud::BSP_NativePooledText_Assign	-	-	? auto: bsp_names
+fn	0xAF5660	text::constructPooledText	-	-	
+fn	0xAF56C0	text::assignPooledText	-	-	
 fn	0xAF5FF0	models::BSP_NativeParticleModelPool_Destroy	-	-	? auto: bsp_names
 fn	0xAF6120	effects::BSP_NativeParticleEmitterPointers_Reserve	-	-	? auto: bsp_names
 fn	0xAF6360	models::BSP_NativeParticleModel_UpdateVisibility	-	-	? auto: bsp_names
@@ -13369,7 +13560,7 @@ fn	0xAFEB60	other::TMPL_PointerArray_Reserve_00afeb60	-	-	? auto: bsp_names
 fn	0xAFEC20	other::TMPL_PointerArray_Resize_00afec20	-	-	? auto: bsp_names
 fn	0xAFECE0	other::TMPL_PointerArray_Assign_00afece0	-	-	? auto: bsp_names
 fn	0xAFEE90	other::BSP_NamedPointerList_Destroy	-	-	? auto: bsp_names
-fn	0xAFEF30	other::BSP_NativeString_ConstructFromBuffer_00afef30	-	-	? auto: bsp_names
+fn	0xAFEF30	text::constructNamedValue	-	-	
 fn	0xAFF010	other::BSP_NamedPointerList_CopyConstruct	-	-	? auto: bsp_names
 fn	0xAFF0B0	other::BSP_NamedPointerListArray_Reserve	-	-	? auto: bsp_names
 fn	0xAFF190	other::BSP_NamedPointerListArray_PushBack	-	-	? auto: bsp_names
@@ -13597,7 +13788,7 @@ fn	0xB29430	render::BSP_RenderCache_Construct	-	-	? auto: bsp_names
 fn	0xB29D40	render::BSP_RendererCapabilityHeaders_Reserve	-	-	? auto: bsp_names
 fn	0xB29E60	render::BSP_D3D9Renderer_ChangePresentationMode	-	-	? auto: bsp_names
 fn	0xB2A7C0	render::BSP_D3D9Renderer_CreateRegisteredRenderTarget	-	-	? auto: bsp_names
-fn	0xB2ABB0	other::BSP_PooledString_ReleaseStorage_00b2abb0	-	-	? auto: bsp_names
+fn	0xB2ABB0	text::destroyPooledString	-	-	
 fn	0xB2AE20	render::BSP_RendererCapabilityHeaders_Resize	-	-	? auto: bsp_names
 fn	0xB2C8E0	render::BSP_D3D9Renderer_GatherCapabilities	-	-	? auto: bsp_names
 fn	0xB2D8E0	render::BSP_D3D9Renderer_EndFrameAndPresent	-	-	? auto: bsp_names
@@ -13700,7 +13891,7 @@ fn	0xB3F4E0	render::BSP_NativeSurfaceOwner_Destroy	-	-	? auto: bsp_names
 fn	0xB3F5D0	render::BSP_TextureReloadDiagnostic_Construct	-	-	? auto: bsp_names
 fn	0xB404A0	render::BSP_ShaderConstants_WriteTransposedMatrix	-	-	? auto: bsp_names
 fn	0xB407A0	render::BSP_MaterialEffect_Construct	-	-	? auto: bsp_names
-fn	0xB40860	other::BSP_SystemParameters_PublishSlot	-	-	? auto: bsp_names
+fn	0xB40860	shaders::publishParameter	-	-	
 fn	0xB40980	render::BSP_MaterialPassPool_Destroy	-	-	? auto: bsp_names
 fn	0xB40BE0	render::BSP_MaterialSamplerStates_Reserve	-	-	? auto: bsp_names
 fn	0xB40C80	render::BSP_MaterialPassPairs_Reserve	-	-	? auto: bsp_names
@@ -14476,8 +14667,8 @@ fn	0xBD1A60	other::BSP_StringBuilder_AppendCString	-	-	? auto: bsp_names
 fn	0xBD1BB0	other::BSP_StringBuilder_AppendInt	-	-	? auto: bsp_names
 fn	0xBD1CA0	other::BSP_StringBuilder_AppendUnsignedBits	-	-	? auto: bsp_names
 fn	0xBD1D90	other::BSP_StringBuilder_AppendFloat	-	-	? auto: bsp_names
-fn	0xBD1E80	other::BSP_StringBuilder_AppendPointer	-	-	? auto: bsp_names
-fn	0xBD20A0	other::BSP_String_SplitNonemptyOnByte	-	-	? auto: bsp_names
+fn	0xBD1E80	text::buildPointer	-	-	
+fn	0xBD20A0	text::splitAt	-	-	
 fn	0xBD2E00	other::BSP_RandomState_ConstructDefault	-	-	? auto: bsp_names
 fn	0xBD2E20	app::BSP_RandomThreads_Initialize	-	-	? auto: bsp_names
 fn	0xBD2E60	other::BSP_RandomState_UniformFloatRange	-	-	? auto: bsp_names
@@ -14656,12 +14847,12 @@ fn	0xBEC590	render::BSP_RenderEntryCacheBase_RegisterSingleton	-	-	? auto: bsp_n
 fn	0xBEC630	render::BSP_RenderEntryCacheBase_UnregisterSingleton	-	-	? auto: bsp_names
 fn	0xBEC710	hud::BSP_TextQueue_CreateSentinel	-	-	? auto: bsp_names
 fn	0xBEC730	hud::BSP_TextQueue_Destroy	-	-	? auto: bsp_names
-fn	0xBEC7B0	hud::BSP_TextQueue_CreateNode	-	-	? auto: bsp_names
+fn	0xBEC7B0	text::allocateCharacterNode	-	-	
 fn	0xBEC870	render::BSP_RenderEntryCache_Construct	-	-	? auto: bsp_names
-fn	0xBEC990	hud::BSP_TextQueue_EraseIterator	-	-	? auto: bsp_names
+fn	0xBEC990	text::eraseQueuedCharacter	-	-	
 fn	0xBECDA0	other::BSP_Win32Platform_Construct	-	-	? auto: bsp_names
 fn	0xBED290	hud::BSP_TextQueue_IncreaseCount	-	-	? auto: bsp_names
-fn	0xBED370	hud::BSP_TextQueue_Append	-	-	? auto: bsp_names
+fn	0xBED370	text::queueCharacter	-	-	
 fn	0xBED950	other::BSP_PhysicalDirectoryFactory_Delete	-	-	? auto: bsp_names
 fn	0xBED990	other::BSP_PhysicalDirectoryFactory_Get	-	-	? auto: bsp_names
 fn	0xBEDA60	files::BSP_VFS_ProviderManager_Construct	-	-	? auto: bsp_names
@@ -14670,8 +14861,8 @@ fn	0xBEDFB0	app::BSP_FrameClock_Construct	-	-	? auto: bsp_names
 fn	0xBEE520	other::BSP_Path_JoinCanonicalName	-	-	? auto: bsp_names
 fn	0xBEE780	files::BSP_NativeResourcePath_CopyConstructNormalized	-	-	? auto: bsp_names
 fn	0xBEE840	hud::BSP_TextScanner_PeekByte	-	-	? auto: bsp_names
-fn	0xBEE8C0	hud::BSP_TextScanner_AdvanceByte	-	-	? auto: bsp_names
-fn	0xBEEDB0	hud::BSP_TextScanner_SkipWhitespace	-	-	? auto: bsp_names
+fn	0xBEE8C0	text::nextScannedCharacter	-	-	
+fn	0xBEEDB0	text::skipScannedBlanks	-	-	
 fn	0xBEF6D0	files::BSP_MemoryStream_CreateFromBacking	-	-	? auto: bsp_names
 fn	0xBEF840	files::BSP_Stream_CopyRangeToMemory	-	-	? auto: bsp_names
 fn	0xBF0280	files::BSP_StreamReader_ReadDwordSlot34AndDebit	-	-	? auto: bsp_names
@@ -14716,8 +14907,8 @@ fn	0xBF4C70	other::BSP_PhysicalDirectory_Destroy	-	-	? auto: bsp_names
 fn	0xBF4D30	other::BSP_NativePhysicalProvider_Construct	-	-	? auto: bsp_names
 fn	0xBF52A0	files::BSP_PhysicalStream_Open	-	-	? auto: bsp_names
 fn	0xBF5673	shared::fn_BF5673	-	-	? auto: generated.tsv
-fn	0xBF5695	other::fn_BF5695	-	-	? auto: no name
-fn	0xBF56D4	other::fn_BF56D4	-	-	? auto: no name
+fn	0xBF5695	crt::stringTooLong	-	-	throws std::length_error, does not come back
+fn	0xBF56D4	crt::invalidStringPosition	-	-	throws std::out_of_range, does not come back
 fn	0xBF576A	other::fn_BF576A	-	-	? auto: no name
 fn	0xBF5879	other::Getctype	-	-	? auto: bsp_names
 fn	0xBF58D4	shared::fn_BF58D4	-	-	? auto: generated.tsv
@@ -14747,7 +14938,7 @@ fn	0xBF66EF	other::fn_BF66EF	-	-	? auto: no name
 fn	0xBF672C	other::fn_BF672C	-	-	? auto: no name
 fn	0xBF67A7	other::memmove_s	-	-	? auto: bsp_names
 fn	0xBF6885	other::fn_BF6885	-	-	? auto: no name
-fn	0xBF7289	other::fn_BF7289	-	-	? auto: no name
+fn	0xBF7289	crt::printInto	-	-	
 fn	0xBF7533	other::FID_conflict_sscanf	-	-	? auto: bsp_names
 fn	0xBF75B3	other::fn_BF75B3	-	-	? auto: no name
 fn	0xBF7680	other::memcpy	-	-	? auto: bsp_names
@@ -14816,7 +15007,6 @@ fn	0xBFCFD0	other::fn_BFCFD0	-	-	? auto: no name
 fn	0xBFD012	other::fn_BFD012	-	-	? auto: no name
 fn	0xBFD017	other::fn_BFD017	-	-	? auto: no name
 fn	0xBFD09C	shared::fn_BFD09C	-	-	? auto: generated.tsv
-fn	0xBFD27E	shared::fn_BFD27E	-	-	? auto: generated.tsv
 fn	0xBFD2C7	other::clock	-	-	? auto: bsp_names
 fn	0xBFD737	other::fn_BFD737	-	-	? auto: no name
 fn	0xBFD7B1	other::fn_BFD7B1	-	-	? auto: no name
@@ -14858,7 +15048,7 @@ fn	0xC03570	other::fn_C03570	-	-	? auto: no name
 fn	0xC0373C	other::LIBCRT_unmatched_00c0373c	-	-	? auto: bsp_names
 fn	0xC037F3	other::fn_C037F3	-	-	? auto: no name
 fn	0xC0382C	other::wcscspn	-	-	? auto: bsp_names
-fn	0xC0391C	other::fn_C0391C	-	-	? auto: no name
+fn	0xC0391C	other::upperCaseOfRuntime	-	-	towupper of the CRT
 fn	0xC03BC4	other::fn_C03BC4	-	-	? auto: no name
 fn	0xC03CEE	other::fn_C03CEE	-	-	? auto: no name
 fn	0xC03DE0	other::fn_C03DE0	-	-	? auto: no name
@@ -15804,8 +15994,6 @@ var	0xCE2720	import::xlive_ordinal_69	-	-	? auto: import table
 var	0xCE2724	import::xlive_ordinal_70	-	-	? auto: import table
 var	0xCE2728	import::xlive_ordinal_5276	-	-	? auto: import table
 var	0xCE272C	import::xlive_ordinal_5319	-	-	? auto: import table
-var	0xCE374C	rdata::rdata_CE374C	-	-	? auto: no name
-var	0xCE3784	rdata::rdata_CE3784	-	-	? auto: no name
 var	0xCE37A8	text::time	-	-	? auto: text "time"
 var	0xCE37B0	text::freq	-	-	? auto: text "freq"
 var	0xCE37B8	text::stateIndex	-	-	? auto: text "stateIndex"
@@ -15864,7 +16052,7 @@ var	0xCE39DC	text::us	-	-	? auto: text "us"
 var	0xCE3A20	text::crash_log	-	-	? auto: text "crash.log"
 var	0xCE3A2C	rdata::rdata_CE3A2C	-	-	? auto: no name
 var	0xCE3A30	rdata::rdata_CE3A30	-	-	? auto: no name
-var	0xCE3A34	rdata::rdata_CE3A34	-	-	? auto: no name
+var	0xCE3A34	text::formatOfInteger	-	-	
 var	0xCE3A38	text::auto_log	-	-	? auto: text "_auto_.log"
 var	0xCE3A44	text::cB	-	-	? auto: text " cB"
 var	0xCE3A50	text::MPakScenes_Modes	-	-	? auto: text "MPakScenes.Modes."
@@ -15940,7 +16128,7 @@ var	0xCE4310	text::de	-	-	? auto: text "| |.de |"
 var	0xCE431C	text::spanish	-	-	? auto: text "spanish"
 var	0xCE4324	text::italian	-	-	? auto: text "italian"
 var	0xCE432C	text::french	-	-	? auto: text "french"
-var	0xCE4334	rdata::rdata_CE4334	-	-	? auto: no name
+var	0xCE4334	text::formatOfFloat	-	-	
 var	0xCE4338	text::other_type	-	-	? auto: text " _other_type:_"
 var	0xCE4348	text::function	-	-	? auto: text " _function_"
 var	0xCE4354	text::ptr_x	-	-	? auto: text " _ptr_x_ "
@@ -16053,7 +16241,7 @@ var	0xCE4BB4	text::Dialogues_CE4BB4	-	-	? auto: text "Dialogues"
 var	0xCE4BC0	rdata::rdata_CE4BC0	-	-	? auto: no name
 var	0xCE4BC4	rdata::rdata_CE4BC4	-	-	? auto: no name
 var	0xCE4BC8	rdata::rdata_CE4BC8	-	-	? auto: no name
-var	0xCE4BF8	rdata::rdata_CE4BF8	-	-	? auto: no name
+var	0xCE4BF8	text::formatOfInt	-	-	
 var	0xCE4BFC	rdata::rdata_CE4BFC	-	-	? auto: no name
 var	0xCE4C04	rdata::rdata_CE4C04	-	-	? auto: no name
 var	0xCE4CD4	rdata::rdata_CE4CD4	-	-	? auto: no name
@@ -16064,8 +16252,6 @@ var	0xCE4D88	rdata::rdata_CE4D88	-	-	? auto: no name
 var	0xCE4D90	rdata::rdata_CE4D90	-	-	? auto: no name
 var	0xCE4D94	text::CameraLookat_01	-	-	? auto: text "CameraLookat 01"
 var	0xCE4DA4	text::CameraPosition_01	-	-	? auto: text "CameraPosition 01"
-var	0xCE4DB8	rdata::rdata_CE4DB8	-	-	? auto: no name
-var	0xCE4DCC	rdata::rdata_CE4DCC	-	-	? auto: no name
 var	0xCE4DE0	text::collectgarbage_collect	-	-	? auto: text "collectgarbage( collect )"
 var	0xCE4DFC	rdata::rdata_CE4DFC	-	-	? auto: no name
 var	0xCE4E04	rdata::rdata_CE4E04	-	-	? auto: no name
@@ -16690,7 +16876,7 @@ var	0xCE89B8	text::MovieCamLookat	-	-	? auto: text "MovieCamLookat"
 var	0xCE89C8	rdata::rdata_CE89C8	-	-	? auto: no name
 var	0xCE89CC	rdata::rdata_CE89CC	-	-	? auto: no name
 var	0xCE89D0	rdata::rdata_CE89D0	-	-	? auto: no name
-var	0xCE89D4	text::n0gN	-	-	? auto: text "0gN"
+var	0xCE89D4	text::scenePropertyTable	-	-	
 var	0xCE89DC	rdata::rdata_CE89DC	-	-	? auto: no name
 var	0xCE89F8	text::CommandTarget	-	-	? auto: text "CommandTarget"
 var	0xCE8A08	text::Command	-	-	? auto: text "Command"
@@ -17801,8 +17987,8 @@ var	0xCEF1D8	text::FE_unknown_mapname	-	-	? auto: text "FE.unknown_mapname"
 var	0xCEF22C	text::FE_multi_browser_title	-	-	? auto: text "FE.multi_browser_title"
 var	0xCEF244	text::sessionname	-	-	? auto: text "sessionname"
 var	0xCEF260	rdata::loadingSingletonVtable	-	-	? auto: constant of vendor/bsp_src
-var	0xCEF264	rdata::rdata_CEF264	-	-	? auto: no name
-var	0xCEF28C	rdata::rdata_CEF28C	-	-	? auto: no name
+vtable	0xCEF264	LoadingScreen	-	-	the loading screen
+vtable	0xCEF28C	LoadingScreenLifetime	-	-	its part for the manager of single objects
 var	0xCEF290	rdata::rdata_CEF290	-	-	? auto: no name
 var	0xCEF298	text::loadingLogo_FrameBox	-	-	? auto: text "loadingLogo_FrameBox"
 var	0xCEF2B0	text::frameFlag_Icon	-	-	? auto: text "frameFlag_Icon"
@@ -18166,7 +18352,7 @@ var	0xCF1734	text::multiMissionInfos	-	-	? auto: text "multiMissionInfos"
 var	0xCF1750	text::missionGroups	-	-	? auto: text "missionGroups"
 var	0xCF1760	text::MissionTree	-	-	? auto: text "MissionTree"
 var	0xCF176C	text::Scripts_datatables_MissionTree_lua	-	-	? auto: text "Scripts/datatables/MissionTree.lua"
-var	0xCF17F8	rdata::rdata_CF17F8	-	-	? auto: no name
+vtable	0xCF17F8	BlackBarsMessage	-	-	message of the host: the black bars of a film come or go
 var	0xCF180C	rdata::rdata_CF180C	-	-	? auto: no name
 var	0xCF1810	text::OverviewModeDefaultHeight	-	-	? auto: text "OverviewModeDefaultHeight"
 var	0xCF182C	text::DefaultDeviationFactor	-	-	? auto: text "DefaultDeviationFactor"
@@ -18536,8 +18722,8 @@ var	0xCF48F4	rdata::rdata_CF48F4	-	-	? auto: no name
 var	0xCF490C	rdata::rdata_CF490C	-	-	? auto: no name
 var	0xCF4914	rdata::rdata_CF4914	-	-	? auto: no name
 var	0xCF4930	rdata::rdata_CF4930	-	-	? auto: no name
-var	0xCF4A64	rdata::rdata_CF4A64	-	-	? auto: no name
-var	0xCF4A7C	rdata::rdata_CF4A7C	-	-	? auto: no name
+vtable	0xCF4A64	HudPlaneSpawnObserver	-	-	its observer
+vtable	0xCF4A7C	HudPlaneSpawnScreen	-	-	screen while a plane of the player starts
 var	0xCF4AA8	text::GUI_plane_spawn	-	-	? auto: text "GUI_plane_spawn"
 var	0xCF4AE0	text::Background_Icon	-	-	? auto: text "Background_Icon"
 var	0xCF4AF0	text::PleaseWait	-	-	? auto: text "_PleaseWait"
@@ -18672,8 +18858,8 @@ var	0xCF5648	text::time_value_Text	-	-	? auto: text "time_value_Text"
 var	0xCF5658	text::congrat1_Text	-	-	? auto: text "congrat1_Text"
 var	0xCF5668	text::backgrnd_Icon	-	-	? auto: text "backgrnd_Icon"
 var	0xCF5678	text::RANK_SR	-	-	? auto: text "RANK_SR"
-var	0xCF5684	rdata::rdata_CF5684	-	-	? auto: no name
-var	0xCF569C	rdata::rdata_CF569C	-	-	? auto: no name
+vtable	0xCF5684	HudSceneInitObserver	-	-	its observer
+vtable	0xCF569C	HudSceneInitScreen	-	-	screen before the battle starts
 var	0xCF56D4	text::ingame_init_waitothers	-	-	? auto: text "ingame.init_waitothers"
 var	0xCF56EC	text::FE_pc_init_start	-	-	? auto: text "FE_pc.init_start"
 var	0xCF575C	rdata::hudColourIconSetVtable	-	-	? auto: constant of vendor/bsp_src
@@ -18768,7 +18954,7 @@ var	0xCF6188	text::ingame_repair_water	-	-	? auto: text "ingame.repair_water"
 var	0xCF619C	text::ingame_repair_armament	-	-	? auto: text "ingame.repair_armament"
 var	0xCF61B4	text::REPPERMANENT	-	-	? auto: text "REPPERMANENT"
 var	0xCF61C4	text::REPAIR1STUSE	-	-	? auto: text "REPAIR1STUSE"
-var	0xCF61D4	rdata::rdata_CF61D4	-	-	? auto: no name
+vtable	0xCF61D4	HudSubmarineScreen	-	-	submarine screen
 var	0xCF61FC	rdata::rdata_CF61FC	-	-	? auto: no name
 var	0xCF6218	rdata::rdata_CF6218	-	-	? auto: no name
 var	0xCF6230	rdata::rdata_CF6230	-	-	? auto: no name
@@ -18988,8 +19174,8 @@ var	0xCF7E54	text::LANDING1STGET	-	-	? auto: text "LANDING1STGET"
 var	0xCF7E64	rdata::rdata_CF7E64	-	-	? auto: no name
 var	0xCF7E70	rdata::rdata_CF7E70	-	-	? auto: no name
 var	0xCF7E74	rdata::rdata_CF7E74	-	-	? auto: no name
-var	0xCF7F28	text::X360COMP_false	-	-	? auto: text "X360COMP=false"
-var	0xCF7F38	text::X360COMP_true	-	-	? auto: text "X360COMP=true"
+var	0xCF7F28	script::xboxCompatibleFalse	-	-	
+var	0xCF7F38	script::xboxCompatibleTrue	-	-	
 var	0xCF7F48	rdata::rdata_CF7F48	-	-	? auto: no name
 var	0xCF7F98	rdata::rdata_CF7F98	-	-	? auto: no name
 var	0xCF7FE8	rdata::rdata_CF7FE8	-	-	? auto: no name
@@ -19561,9 +19747,9 @@ var	0xCFE920	text::DEPTHCHARGELAUNCHER	-	-	? auto: text "DEPTHCHARGELAUNCHER"
 var	0xCFE934	text::LIGHTARTILLERYFLAK	-	-	? auto: text "LIGHTARTILLERYFLAK"
 var	0xCFE948	text::PLANEGUN	-	-	? auto: text "PLANEGUN"
 var	0xCFE954	text::Function_CFE954	-	-	? auto: text "Function"
-var	0xCFE960	rdata::rdata_CFE960	-	-	? auto: no name
-var	0xCFE964	rdata::rdata_CFE964	-	-	? auto: no name
-var	0xCFE968	rdata::rdata_CFE968	-	-	? auto: no name
+vtable	0xCFE960	MissionText	-	-	a text that waits, with its script function
+vtable	0xCFE964	MissionTextLengths	-	-	part of the texts of a mission: how long the shown one stays
+vtable	0xCFE968	MissionTextsPart38	-	-	part of the texts of a mission (?)
 var	0xCFE96C	rdata::rdata_CFE96C	-	-	? auto: no name
 var	0xCFE980	text::titleList	-	-	? auto: text "titleList"
 var	0xCFE98C	text::initTime	-	-	? auto: text "initTime"
@@ -19572,7 +19758,7 @@ var	0xCFE9A0	text::fadeOut	-	-	? auto: text "fadeOut"
 var	0xCFE9A8	text::fadeIn	-	-	? auto: text "fadeIn"
 var	0xCFE9B0	text::title	-	-	? auto: text "title"
 var	0xCFE9B8	text::level	-	-	? auto: text "level"
-var	0xCFE9C0	text::Ts	-	-	? auto: text " Ts"
+vtable	0xCFE9C0	MissionTexts	-	-	the texts that a mission tells the player
 var	0xCFE9D4	text::MemSize	-	-	? auto: text "MemSize"
 var	0xCFE9DC	text::GPUDeviceID	-	-	? auto: text "GPUDeviceID"
 var	0xCFE9E8	text::SoundDevice	-	-	? auto: text "SoundDevice"
@@ -21298,7 +21484,7 @@ var	0xD0BE70	text::FakeExplosionGroup	-	-	? auto: text "FakeExplosionGroup"
 var	0xD0BE84	text::ObjectExplosion	-	-	? auto: text "ObjectExplosion"
 var	0xD0BE94	text::HPBlack	-	-	? auto: text "HPBlack"
 var	0xD0BE9C	text::StationaryClass	-	-	? auto: text "StationaryClass"
-var	0xD0BEAC	rdata::rdata_D0BEAC	-	-	? auto: no name
+var	0xD0BEAC	text::fixedTextTable	-	-	
 var	0xD0BEB8	text::sullyesztoEro	-	-	? auto: text "sullyesztoEro"
 var	0xD0BEC8	text::periscopeOut	-	-	? auto: text "periscopeOut"
 var	0xD0BED8	text::periscopeY	-	-	? auto: text "periscopeY"
@@ -21806,7 +21992,7 @@ var	0xD15F34	rdata::rdata_D15F34	-	-	? auto: no name
 var	0xD15F40	text::sec	-	-	? auto: text "sec"
 var	0xD15F48	text::min_	-	-	? auto: text "min"
 var	0xD15FC4	rdata::rdata_D15FC4	-	-	? auto: no name
-var	0xD15FE4	rdata::rdata_D15FE4	-	-	? auto: no name
+var	0xD15FE4	text::sceneTokenizerTable	-	-	
 var	0xD16038	rdata::objectiveVtable	-	-	? auto: constant of vendor/bsp_src
 var	0xD1603C	text::positions	-	-	? auto: text "positions"
 var	0xD16048	text::quiet	-	-	? auto: text "quiet"
@@ -21845,13 +22031,13 @@ var	0xD162B4	text::PUM1STGET	-	-	? auto: text "PUM1STGET"
 var	0xD162CC	rdata::rdata_D162CC	-	-	? auto: no name
 var	0xD162D4	rdata::rdata_D162D4	-	-	? auto: no name
 var	0xD162D8	text::LUA_S	-	-	? auto: text "LUA_S"
-var	0xD162E0	text::vec3array_count_u	-	-	? auto: text "(vec3array count=%u)"
-var	0xD162F8	text::intarray_count_u	-	-	? auto: text "(intarray count=%u)"
-var	0xD1630C	text::floatarray_count_u	-	-	? auto: text "(floatarray count=%u)"
-var	0xD16324	text::bin_u_bytes	-	-	? auto: text "(bin %u bytes)"
-var	0xD16334	text::n2f_2f_2f	-	-	? auto: text "%.2f, %.2f, %.2f"
-var	0xD16348	rdata::rdata_D16348	-	-	? auto: no name
-var	0xD16350	text::none_D16350	-	-	? auto: text "(none)"
+var	0xD162E0	text::formatOfVectors	-	-	
+var	0xD162F8	text::formatOfInts	-	-	
+var	0xD1630C	text::formatOfFloats	-	-	
+var	0xD16324	text::formatOfBinary	-	-	
+var	0xD16334	text::formatOfVector	-	-	
+var	0xD16348	text::formatOfOneFloat	-	-	
+var	0xD16350	text::noneText	-	-	
 var	0xD164E4	text::CEnum_s_Duplicated_ID_s_d	-	-	? auto: text "CEnum %s:Duplicated ID %s (%d)"
 var	0xD16504	rdata::rdata_D16504	-	-	? auto: no name
 var	0xD16508	rdata::rdata_D16508	-	-	? auto: no name
@@ -22122,7 +22308,7 @@ var	0xD199A8	text::groupMembers	-	-	? auto: text "groupMembers"
 var	0xD199B8	text::excludeRadiusOverride	-	-	? auto: text "excludeRadiusOverride"
 var	0xD199D0	text::player	-	-	? auto: text "player"
 var	0xD19B70	rdata::rdata_D19B70	-	-	? auto: no name
-var	0xD19B74	rdata::rdata_D19B74	-	-	? auto: no name
+var	0xD19B74	text::textChunkTable	-	-	
 var	0xD19B80	text::item	-	-	? auto: text "item"
 var	0xD19B88	rdata::rdata_D19B88	-	-	? auto: no name
 var	0xD19B8C	text::used	-	-	? auto: text "used"
@@ -23499,7 +23685,7 @@ var	0xD5BE0C	text::cGuiManager_Re_use_camera_store_0x_x_s	-	-	? auto: text "cGui
 var	0xD5BF54	text::cGuiManager_Deleting_camerastore_0x_x_s	-	-	? auto: text "cGuiManager:Deleting camerastore 0x%x/%s"
 var	0xD5BF80	text::cGuiManager_Removing_camerastore_0x_x	-	-	? auto: text "cGuiManager:Removing camerastore 0x%x"
 var	0xD5BFA8	text::cGuiManager_New_camerastore_0x_x_s	-	-	? auto: text "cGuiManager:New camerastore 0x%x/%s"
-var	0xD5BFCC	rdata::rdata_D5BFCC	-	-	? auto: no name
+vtable	0xD5BFCC	GuiManager	-	-	the manager of the widgets
 var	0xD5C058	text::interface_textures_common_transparent_tg	-	-	? auto: text "interface/textures/common/transparent.tg"
 var	0xD5C124	text::cGuiElement	-	-	? auto: text "cGuiElement"
 var	0xD5C130	rdata::guiWidgetCopyVtable	-	-	? auto: constant of vendor/bsp_src
@@ -23519,7 +23705,7 @@ var	0xD5C2F0	text::extratitles	-	-	? auto: text "extratitles"
 var	0xD5C2FC	text::SubtitlesNormal_Text	-	-	? auto: text "SubtitlesNormal_Text"
 var	0xD5C314	text::SubtitlesWideScreen_Text	-	-	? auto: text "SubtitlesWideScreen_Text"
 var	0xD5C330	text::mws	-	-	? auto: text ".mws"
-var	0xD5C338	rdata::rdata_D5C338	-	-	? auto: no name
+var	0xD5C338	text::filmFileNotFound	-	-	the question for the disc when the file of a film is missing
 var	0xD5C3BC	text::UV_LURB	-	-	? auto: text "UV_LURB"
 var	0xD5C3C4	text::States	-	-	? auto: text "States"
 var	0xD5C3CC	text::ShaderName	-	-	? auto: text "ShaderName"
@@ -24397,7 +24583,6 @@ var	0xD64390	rdata::rdata_D64390	-	-	? auto: no name
 var	0xD643C4	rdata::rdata_D643C4	-	-	? auto: no name
 var	0xD643F0	text::msar	-	-	? auto: text ".msar"
 var	0xD643F8	rdata::rdata_D643F8	-	-	? auto: no name
-var	0xD64400	rdata::rdata_D64400	-	-	? auto: no name
 var	0xD64468	rdata::rdata_D64468	-	-	? auto: no name
 var	0xD64478	rdata::rdata_D64478	-	-	? auto: no name
 var	0xD644F8	rdata::rdata_D644F8	-	-	? auto: no name
@@ -24488,7 +24673,6 @@ var	0xD682F0	rdata::rdata_D682F0	-	-	? auto: no name
 var	0xD68340	rdata::rdata_D68340	-	-	? auto: no name
 var	0xD68350	rdata::rdata_D68350	-	-	? auto: no name
 var	0xD68364	rdata::rdata_D68364	-	-	? auto: no name
-var	0xD68380	rdata::rdata_D68380	-	-	? auto: no name
 var	0xD683A4	rdata::rdata_D683A4	-	-	? auto: no name
 var	0xD683B0	rdata::rdata_D683B0	-	-	? auto: no name
 var	0xD683E8	rdata::rdata_D683E8	-	-	? auto: no name
@@ -24760,8 +24944,8 @@ var	0xE08730	data::data_E08730	-	-	? auto: no name
 var	0xE08738	data::data_E08738	-	-	? auto: no name
 var	0xE0874C	data::data_E0874C	-	-	? auto: no name
 var	0xE08760	data::data_E08760	-	-	? auto: no name
-var	0xE0877C	data::data_E0877C	-	-	? auto: no name
-var	0xE08780	data::nextTip	-	-	? auto: constant of vendor/bsp_src
+var	0xE0877C	menu::loadingHint	-	-	which of the hints of the loading screen is shown
+var	0xE08780	menu::loadingTexts	-	-	LoadingTexts of the mission that is loading: hints, title, flag
 var	0xE08784	data::data_E08784	-	-	? auto: no name
 var	0xE08788	data::data_E08788	-	-	? auto: no name
 var	0xE08790	data::missionTitle	-	-	? auto: constant of vendor/bsp_src
@@ -24920,10 +25104,10 @@ var	0xE0B708	data::data_E0B708	-	-	? auto: no name
 var	0xE0B76C	data::data_E0B76C	-	-	? auto: no name
 var	0xE0B778	data::data_E0B778	-	-	? auto: no name
 var	0xE0B7BC	data::data_E0B7BC	-	-	? auto: no name
-var	0xE0C940	data::data_E0C940	-	-	? auto: no name
-var	0xE0C944	data::data_E0C944	-	-	? auto: no name
-var	0xE0C97C	data::falseText	-	-	? auto: constant of vendor/bsp_src
-var	0xE0C980	data::trueText	-	-	? auto: constant of vendor/bsp_src
+var	0xE0C940	text::blanksOfFiles	-	-	
+var	0xE0C944	text::usualDelimiters	-	-	
+var	0xE0C97C	text::falseWord	-	-	
+var	0xE0C980	text::trueWord	-	-	
 var	0xE0CC68	data::data_E0CC68	-	-	? auto: no name
 var	0xE0CD80	data::data_E0CD80	-	-	? auto: no name
 var	0xE0CF24	data::data_E0CF24	-	-	? auto: no name
@@ -24992,7 +25176,7 @@ var	0xE14734	data::data_E14734	-	-	? auto: no name
 var	0xE14748	data::data_E14748	-	-	? auto: no name
 var	0xE15118	data::data_E15118	-	-	? auto: no name
 var	0xE15120	data::data_E15120	-	-	? auto: no name
-var	0xE15334	data::data_E15334	-	-	? auto: no name
+var	0xE15334	text::blanksOfStreams	-	-	
 var	0xE1536C	data::data_E1536C	-	-	? auto: no name
 var	0xE1540C	data::data_E1540C	-	-	? auto: no name
 var	0xE15870	data::data_E15870	-	-	? auto: no name
@@ -25031,7 +25215,7 @@ var	0xE177D8	data::data_E177D8	-	-	? auto: no name
 var	0xE177DC	data::data_E177DC	-	-	? auto: no name
 var	0xE177E0	data::data_E177E0	-	-	? auto: no name
 var	0xE177E4	data::data_E177E4	-	-	? auto: no name
-var	0xE177E8	data::data_E177E8	-	-	? auto: no name
+var	0xE177E8	text::staticFormatBuffer	-	-	
 var	0xE17BF0	data::data_E17BF0	-	-	? auto: no name
 var	0xE17BF4	data::data_E17BF4	-	-	? auto: no name
 var	0xE17BF8	data::data_E17BF8	-	-	? auto: no name
@@ -25056,7 +25240,7 @@ var	0xE18694	data::data_E18694	-	-	? auto: no name
 var	0xE18698	data::data_E18698	-	-	? auto: no name
 var	0xE1869C	data::data_E1869C	-	-	? auto: no name
 var	0xE186A0	data::data_E186A0	-	-	? auto: no name
-var	0xE186A4	data::data_E186A4	-	-	? auto: no name
+var	0xE186A4	text::emptySceneText	-	-	
 var	0xE186AC	data::data_E186AC	-	-	? auto: no name
 var	0xE186B0	data::data_E186B0	-	-	? auto: no name
 var	0xE186B4	data::data_E186B4	-	-	? auto: no name
@@ -25353,7 +25537,7 @@ var	0xE19530	data::data_E19530	-	-	? auto: no name
 var	0xE19534	data::data_E19534	-	-	? auto: no name
 var	0xE19536	data::data_E19536	-	-	? auto: no name
 var	0xE19538	data::data_E19538	-	-	? auto: no name
-var	0xE1953C	data::data_E1953C	-	-	? auto: no name
+var	0xE1953C	data::paddedMessageText	-	-	the text of padForMessage, a wide string
 var	0xE19540	data::data_E19540	-	-	? auto: no name
 var	0xE19549	data::data_E19549	-	-	? auto: no name
 var	0xE1954A	data::data_E1954A	-	-	? auto: no name
@@ -25544,7 +25728,6 @@ var	0xE19974	data::data_E19974	-	-	? auto: no name
 var	0xE19978	data::data_E19978	-	-	? auto: no name
 var	0xE1997C	data::data_E1997C	-	-	? auto: no name
 var	0xE19982	data::data_E19982	-	-	? auto: no name
-var	0xE19990	data::data_E19990	-	-	? auto: no name
 var	0xE1999C	data::data_E1999C	-	-	? auto: no name
 var	0xE199A8	data::data_E199A8	-	-	? auto: no name
 var	0xE199AC	data::data_E199AC	-	-	? auto: no name
@@ -26021,7 +26204,7 @@ var	0xF88A31	data::data_F88A31	-	-	? auto: no name
 var	0xF88A32	data::data_F88A32	-	-	? auto: no name
 var	0xF88A34	data::data_F88A34	-	-	? auto: no name
 var	0xF88A38	data::data_F88A38	-	-	? auto: no name
-var	0xF88A3C	data::data_F88A3C	-	-	? auto: no name
+var	0xF88A3C	mission::emptyLanguageText	-	-	
 var	0xF88A3D	data::data_F88A3D	-	-	? auto: no name
 var	0xF88A40	data::data_F88A40	-	-	? auto: no name
 var	0xF88A44	data::data_F88A44	-	-	? auto: no name
@@ -26032,9 +26215,9 @@ var	0xF88C1C	data::data_F88C1C	-	-	? auto: no name
 var	0xF88C20	data::data_F88C20	-	-	? auto: no name
 var	0xF88C28	data::data_F88C28	-	-	? auto: no name
 var	0xF88C34	data::data_F88C34	-	-	? auto: no name
-var	0xF88C50	data::data_F88C50	-	-	? auto: no name
+var	0xF88C50	text::decodedText	-	-	
 var	0xF89450	data::emptyPropertyName	-	-	? auto: constant of vendor/bsp_src
-var	0xF89458	data::buffer	-	-	? auto: constant of vendor/bsp_src
+var	0xF89458	text::formatted	-	-	
 var	0xF89658	data::data_F89658	-	-	? auto: no name
 var	0xF89758	data::data_F89758	-	-	? auto: no name
 var	0xF89984	data::data_F89984	-	-	? auto: no name
@@ -26601,10 +26784,10 @@ var	0xF8BC54	data::data_F8BC54	-	-	? auto: no name
 var	0xF8BC58	data::data_F8BC58	-	-	? auto: no name
 var	0xF8BC5C	data::data_F8BC5C	-	-	? auto: no name
 var	0xF8BC60	data::data_F8BC60	-	-	? auto: no name
-var	0xF8BC74	data::data_F8BC74	-	-	? auto: no name
-var	0xF8BC78	data::data_F8BC78	-	-	? auto: no name
+var	0xF8BC74	menu::pointerX	-	-	place of the mouse on the menu page
+var	0xF8BC78	menu::pointerY	-	-	place of the mouse on the menu page
 var	0xF8BC80	data::typeInfoMade	-	-	? auto: constant of vendor/bsp_src
-var	0xF8BC84	data::data_F8BC84	-	-	? auto: no name
+var	0xF8BC84	menu::mouseTakes	-	-	a function: was the button of the mouse pressed that takes a row (696430)
 var	0xF8BC90	data::data_F8BC90	-	-	? auto: no name
 var	0xF8BC94	data::guiWidgetPool	-	-	? auto: constant of vendor/bsp_src
 var	0xF8BCCC	data::data_F8BCCC	-	-	? auto: no name
@@ -26862,7 +27045,7 @@ var	0x108D6F0	data::data_108D6F0	-	-	? auto: no name
 var	0x108D6F1	data::data_108D6F1	-	-	? auto: no name
 var	0x108D6F2	data::data_108D6F2	-	-	? auto: no name
 var	0x108D6F8	data::data_108D6F8	-	-	? auto: no name
-var	0x108FC30	data::data_108FC30	-	-	? auto: no name
+var	0x108FC30	shaders::publishedParameters	-	-	
 var	0x108FC34	data::data_108FC34	-	-	? auto: no name
 var	0x108FC38	data::data_108FC38	-	-	? auto: no name
 var	0x108FC3C	data::data_108FC3C	-	-	? auto: no name
@@ -26886,7 +27069,7 @@ var	0x108FE94	data::data_108FE94	-	-	? auto: no name
 var	0x108FE98	data::data_108FE98	-	-	? auto: no name
 var	0x108FED4	data::data_108FED4	-	-	? auto: no name
 var	0x108FF1C	data::data_108FF1C	-	-	? auto: no name
-var	0x108FF20	data::data_108FF20	-	-	? auto: no name
+var	0x108FF20	mission::isXboxCompatible	-	-	
 var	0x108FF24	data::data_108FF24	-	-	? auto: no name
 var	0x108FF2C	data::data_108FF2C	-	-	? auto: no name
 var	0x108FF30	data::data_108FF30	-	-	? auto: no name
@@ -27274,6 +27457,7 @@ var	0x115B1E4	rsrc::rsrc_115B1E4	-	-	? auto: no name
 var	0x122FC26	ultra::ultra_122FC26	-	-	? auto: no name
 var	0x122FCC0	ultra::ultra_122FCC0	-	-	? auto: no name
 var	0x1230010	ultra::ultra_1230010	-	-	? auto: no name
+var	0x1230040	ultra::altitudeDigits	-	-	the exe patch ALTHUD (tools/mod_tools/scripts/althud_build.py): plane screen, its speed digits, the altitude counter
 var	0x1230100	ultra::ultra_1230100	-	-	? auto: no name
 var	0x1230104	ultra::ultra_1230104	-	-	? auto: no name
 var	0x1230108	ultra::ultra_1230108	-	-	? auto: no name
@@ -27435,7 +27619,7 @@ fn	0x41C7E0	ai::STL_Pod8Range_UninitializedFillN	-	-	? auto: row name
 fn	0x41D150	ai::AvoidZoneGroup_RemoveOwner	-	-	? auto: row name
 fn	0x41DAC0	ai::STL_Pod8Range_CopyBackward	-	-	? auto: row name
 fn	0x41DE70	ai::AvoidZoneGroup_Destruct	-	-	? auto: row name
-fn	0x41E780	mixed::NativeStringAt4_DestroyStorage	-	-	? auto: row name
+fn	0x41E780	text::destroyNameAt4	-	-	
 fn	0x41F0D0	ai::AvoidZoneRegistry_Destruct	-	-	? auto: row name
 fn	0x41F130	scene::TerrainGrid_SaveLayers	-	-	? auto: row name
 fn	0x41F640	ai::function_41F640	-	-	? auto: row name
@@ -27571,7 +27755,7 @@ fn	0x439180	weapons::function_439180	-	-	? auto: row name
 fn	0x4394F0	menu::function_4394F0	-	-	? auto: row name
 fn	0x43A290	planes::Camera_PickWorldPointOnHorizontalPlane	-	-	? auto: row name
 fn	0x43B2C0	mixed::scoped_byte_override_scalar_delete	-	-	? auto: row name
-fn	0x43BBF0	planes::NativeString_ResizeAndFill	-	-	? auto: row name
+fn	0x43BBF0	text::resizeAndFill	-	-	
 fn	0x43D1F0	mixed::function_43D1F0	-	-	? auto: row name
 fn	0x43D260	mixed::function_43D260	-	-	? auto: row name
 fn	0x43D7F0	scene::function_43D7F0	-	-	? auto: row name
@@ -27661,7 +27845,7 @@ fn	0x456290	menu::MovieTrack_Rewind	-	-	? auto: row name
 fn	0x456570	camera_and_input::thunk_STL_List_Tidy	-	-	? auto: row name
 fn	0x4569A0	menu::MovieList_Destroy	-	-	? auto: row name
 fn	0x456C30	mixed::thunk_STL_List_Tidy	-	-	? auto: row name
-fn	0x456D10	scene::NativeStringAt4_DestroyStorage	-	-	? auto: row name
+fn	0x456D10	text::destroyStringAt4	-	-	
 fn	0x458050	menu::MovieRecord38_Assign	-	-	? auto: row name
 fn	0x459CE0	scene::STL_CheckedFloatVector_InsertCount	-	-	? auto: row name
 fn	0x45A320	menu::ShakeList_Add	-	-	? auto: row name
@@ -27974,7 +28158,7 @@ fn	0x4C6B00	scene::Game_SelectNextSceneRecord	-	-	? auto: row name
 fn	0x4C7150	scene::World_SetBorderZoneSide	-	-	? auto: row name
 fn	0x4C7DD0	scene::GamePayloadLists_ClearActualStorage	-	-	? auto: row name
 fn	0x4C8140	shared::STL_GameList0c_ConstructEmpty	-	-	? auto: row name
-fn	0x4C8260	scene::NativeString_ReleaseStorage	-	-	? auto: row name
+fn	0x4C8260	text::destroyWideStringAt8	-	-	
 fn	0x4C8520	mission::function_4C8520	-	-	? auto: row name
 fn	0x4C9A60	mixed::thunk_BSP_GamePointerBlocks_DestroyActualStorage	-	-	? auto: row name
 fn	0x4CB030	scene::World_Construct	-	-	? auto: row name
@@ -27985,7 +28169,7 @@ fn	0x4CECF0	mission::function_4CECF0	-	-	? auto: row name
 fn	0x4CF690	effects::function_4CF690	-	-	? auto: row name
 fn	0x4CF700	effects::EffectManager_Construct	-	-	? auto: row name
 fn	0x4D0950	render::Library_RenderAliasListInsertBefore	-	-	? auto: row name
-fn	0x4D0A10	mixed::PooledStringList_DestroyStorage	-	-	? auto: row name
+fn	0x4D0A10	text::destroyList	-	-	
 fn	0x4D0A90	mixed::function_4D0A90	-	-	? auto: row name
 fn	0x4D0EA0	mixed::CG_adjustor_thunk	-	-	? auto: row name
 fn	0x4D0EB0	mixed::CG_scalar_deleting_dtor_4D0EB0	-	-	? auto: row name
@@ -28140,7 +28324,7 @@ fn	0x505E60	menu::function_505E60	-	-	? auto: row name
 fn	0x506BF0	scene::LoadingQueue_RetireFront	-	-	? auto: row name
 fn	0x506FD0	menu::TMPL_CopyBackward_N2C	-	-	? auto: row name
 fn	0x50A060	menu::function_50A060	-	-	? auto: row name
-fn	0x50A380	menu::AwardTable_CopyStringRecordPair	-	-	? auto: row name
+fn	0x50A380	awards::copyNamedRecord	-	-	
 fn	0x50B2D0	menu::TacticalLibraryScreen_Exit	-	-	? auto: row name
 fn	0x50DF40	menu::function_50DF40	-	-	? auto: row name
 fn	0x50FDB0	menu::TacticalLibraryScreen_Register	-	-	? auto: row name
@@ -28558,8 +28742,8 @@ fn	0x5FA0F0	menu::HudOrderScreen_BindLayout	-	-	? auto: row name
 fn	0x5FAD60	menu::HudOrderScreen_CollectChildren	-	-	? auto: row name
 fn	0x5FAD70	menu::HudOrderScreen_Enter	-	-	? auto: row name
 fn	0x5FDB50	menu::HudPauseScreen_HandleGuiEvent	-	-	? auto: row name
-fn	0x5FE430	menu::NativeStringRecord_CopyConstruct	-	-	? auto: row name
-fn	0x5FF4D0	scene::NativeStringRecord_CopyConstruct	-	-	? auto: row name
+fn	0x5FE430	text::copyNamedHint	-	-	std::pair<String, HintDefinition>
+fn	0x5FF4D0	text::copyNamedList	-	-	
 fn	0x5FFA90	menu::HudPauseScreen_IsSelfManaged	-	-	? auto: row name
 fn	0x6003A0	menu::HudPauseListboxListener_Current08	-	-	? auto: row name
 fn	0x602280	menu::HudPauseScreen_Register	-	-	? auto: row name
@@ -29484,7 +29668,7 @@ fn	0x7071F0	scene::MessageManager_Destruct	-	-	? auto: row name
 fn	0x707480	scene::MessageManager_Construct	-	-	? auto: row name
 fn	0x708120	render::FishSchoolModel_Render	-	-	? auto: row name
 fn	0x708A60	scene::FishSchoolModel_ScalarDelete	-	-	? auto: row name
-fn	0x708A90	scene::NativeString_ReleaseStorage_708A90	-	-	? auto: row name
+fn	0x708A90	text::destroyStringAt54	-	-	
 fn	0x708C00	scene::function_708C00	-	-	? auto: row name
 fn	0x709AC0	menu::Vector3f_Sub	-	-	? auto: row name
 fn	0x70A710	effects::FlagCloth_LockVertexBuffer	-	-	? auto: row name
@@ -31499,13 +31683,13 @@ fn	0x8D2340	script::LuaBinding_RemoveStoredHint	-	-	? auto: row name
 fn	0x8D2BB0	script::LuaBinding_IsHintStored	-	-	? auto: row name
 fn	0x8D2D60	script::LuaBinding_ScoringClearAllMissionsScore	-	-	? auto: row name
 fn	0x8D3E00	network::MultiLobbySettings_Destroy	-	-	? auto: row name
-fn	0x8D4390	menu::TextScanner_AcceptKeyword	-	-	? auto: row name
+fn	0x8D4390	text::acceptScannedWord	-	-	
 fn	0x8D4470	mixed::MemoryBacking_DeleteScalar	-	-	? auto: row name
 fn	0x8D47F0	save::LanguageCatalog_DestroyScannerHolder	-	-	? auto: row name
 fn	0x8D4950	camera_and_input::GameSettings_ReleaseInputSettings	-	-	? auto: row name
 fn	0x8D4E60	render::RendererResolutionPairs_Destroy	-	-	? auto: row name
 fn	0x8D88F0	scene::GameCleanup_NoOp	-	-	? auto: row name
-fn	0x8D8F10	scene::SceneTokenizer_NextTokenIsInt	-	-	? auto: row name
+fn	0x8D8F10	text::isInteger	-	-	
 fn	0x8DA100	script::NavPoint_SEntityInit	-	-	? auto: row name
 fn	0x8DA160	ai::function_8DA160	-	-	? auto: row name
 fn	0x8DADC0	script::ObjectiveSessionMessage_AcceptsType	-	-	? auto: row name
@@ -31560,8 +31744,8 @@ fn	0x8E4990	network::SessionMessage68_Read	-	-	? auto: row name
 fn	0x8E4A60	network::SessionMessage69_Write	-	-	? auto: row name
 fn	0x8E5610	network::function_8E5610	-	-	? auto: row name
 fn	0x8E5AA0	network::STL_List_BuyNode_8E5AA0	-	-	? auto: row name
-fn	0x8E6400	mission::NativeString_ReleaseStorage	-	-	? auto: row name
-fn	0x8E64A0	mission::NativeString_InsertAt	-	-	? auto: row name
+fn	0x8E6400	text::endNamedPart	-	-	
+fn	0x8E64A0	text::insertAt	-	-	
 fn	0x8E6530	mission::function_8E6530	-	-	? auto: row name
 fn	0x8E65E0	scene::function_8E65E0	-	-	? auto: row name
 fn	0x8E7AE0	script::STL_PowerupClassMapValue_CopyConstruct	-	-	? auto: row name
@@ -31573,7 +31757,7 @@ fn	0x8EAC80	planes::PowerUpManager_BindPendingFlights	-	-	? auto: row name
 fn	0x8EB7E0	network::SessionMessage69_Read	-	-	? auto: row name
 fn	0x8ED660	planes::STL_List_CopyConstruct	-	-	? auto: row name
 fn	0x8EDAD0	mission::PowerupConfig_Destruct	-	-	? auto: row name
-fn	0x8EE670	scene::SceneTokenizer_DecodeQuotedStringFragment	-	-	? auto: row name
+fn	0x8EE670	text::decodeEscapes	-	-	
 fn	0x8EEF30	scene::function_8EEF30	-	-	? auto: row name
 fn	0x8EF030	scene::ScenePropertyReader_Destruct	-	-	? auto: row name
 fn	0x8EF080	scene::function_8EF080	-	-	? auto: row name
@@ -31819,10 +32003,10 @@ fn	0x94EBD0	mixed::function_94EBD0	-	-	? auto: row name
 fn	0x94F9E0	effects::SingleEffectEntity_Update	-	-	? auto: row name
 fn	0x94FF10	menu::scene_text_writer_write_string	-	-	? auto: row name
 fn	0x94FFA0	menu::scene_text_writer_manipulator	-	-	? auto: row name
-fn	0x9500A0	menu::SceneTextChunkList_Join	-	-	? auto: row name
+fn	0x9500A0	text::joinChunks	-	-	
 fn	0x950190	mixed::Win32FileWriter_Write	-	-	? auto: row name
 fn	0x950240	scene::scene_text_chunk_list_write	-	-	? auto: row name
-fn	0x9502E0	menu::SceneTextChunkList_AppendChunk	-	-	? auto: row name
+fn	0x9502E0	text::beginChunks	-	-	
 fn	0x950380	mixed::function_950380	-	-	? auto: row name
 fn	0x950C90	scene::function_950C90	-	-	? auto: row name
 fn	0x9514B0	scene::SceneFile_ReadTrafficBlock	-	-	? auto: row name
@@ -31977,7 +32161,7 @@ fn	0x96ACE0	script::KillSubscription_Matches	-	-	? auto: row name
 fn	0x96AE90	effects::ShipNoiseInfo_StopAirRaidEffect	-	-	? auto: row name
 fn	0x96B4C0	ai::STL_WarningRosterList_AllocateCopyNode	-	-	? auto: row name
 fn	0x96C220	scene::function_96C220	-	-	? auto: row name
-fn	0x96CD90	mixed::NativeString_ReleaseStorage	-	-	? auto: row name
+fn	0x96CD90	text::destroySubscriptionName	-	-	
 fn	0x96CDC0	mission::function_96CDC0	-	-	? auto: row name
 fn	0x96D2B0	script::EventSubscription_SaveCallback	-	-	? auto: row name
 fn	0x96D2F0	save::EntityWarning_SaveArchive	-	-	? auto: row name
@@ -32978,7 +33162,7 @@ fn	0xA44490	network::XLiveSystem_Startup	-	-	? auto: row name
 fn	0xA44540	network::XLiveSystem_AddRemoteTalker	-	-	? auto: row name
 fn	0xA44800	network::XLiveSystem_IgnoreString_Slot98	-	-	? auto: row name
 fn	0xA44820	network::XLiveSystem_IgnoreString_Slot9C	-	-	? auto: row name
-fn	0xA44840	network::function_A44840	-	-	? auto: row name
+fn	0xA44840	text::clearString	-	-	of std::string
 fn	0xA45010	network::XLiveSystem_SetVoiceMaskByName	-	-	? auto: row name
 fn	0xA454F0	network::XLiveSystem_SetStringAndRefresh_Slot1C	-	-	? auto: row name
 fn	0xA45D90	network::XLiveSystem_ClearList168	-	-	? auto: row name
@@ -33199,8 +33383,8 @@ fn	0xA911A0	camera_and_input::function_A911A0	-	-	? auto: row name
 fn	0xA919F0	camera_and_input::InputAction_ForceHeld	-	-	? auto: row name
 fn	0xA92150	camera_and_input::InputActionListener_ScalarDelete	-	-	? auto: row name
 fn	0xA92180	camera_and_input::InputManagerBase_Destruct	-	-	? auto: row name
-fn	0xA92790	camera_and_input::InputManager_ReadBindingDescriptor	-	-	? auto: row name
-fn	0xA92820	camera_and_input::InputManager_CountBindings	-	-	? auto: row name
+fn	0xA92790	input::readBinding	-	-	
+fn	0xA92820	input::countBindings	-	-	
 fn	0xA92AA0	camera_and_input::InputAction_ForcePressed	-	-	? auto: row name
 fn	0xA93690	camera_and_input::InputAction_RemoveMatchingBinding	-	-	? auto: row name
 fn	0xA93830	camera_and_input::InputManager_AppendDescriptorBinding	-	-	? auto: row name
@@ -33327,8 +33511,8 @@ fn	0xAC10A0	menu::GuiFrameBox_LayoutBorderIcons	-	-	? auto: row name
 fn	0xAC2430	menu::GuiLine_CreateGeometry	-	-	? auto: row name
 fn	0xAC2DE0	menu::GuiLine_ReadProperties	-	-	? auto: row name
 fn	0xAC2F00	menu::function_AC2F00	-	-	? auto: row name
-fn	0xAC3690	menu::FontRegistry_Construct	-	-	? auto: row name
-fn	0xAC36F0	menu::FontRegistry_Destroy	-	-	? auto: row name
+fn	0xAC3690	fonts::construct	-	-	
+fn	0xAC36F0	fonts::destroy	-	-	
 fn	0xAC53B0	script::function_AC53B0	-	-	? auto: row name
 fn	0xAC5590	script::function_AC5590	-	-	? auto: row name
 fn	0xAC59A0	menu::GuiLayer_AcquireCameraStore	-	-	? auto: row name
@@ -33456,7 +33640,7 @@ fn	0xAEDB50	scene::TerrainBlock_MaxHeight_AEDB50	-	-	? auto: row name
 fn	0xAEDB60	scene::TerrainFloatBlock_Destruct	-	-	? auto: row name
 fn	0xAEDC80	scene::function_AEDC80	-	-	? auto: row name
 fn	0xAEDD00	scene::function_AEDD00	-	-	? auto: row name
-fn	0xAEE1E0	menu::NativePooledText_ReleaseBytes	-	-	? auto: row name
+fn	0xAEE1E0	text::releasePooledText	-	-	
 fn	0xAF0840	mixed::function_AF0840	-	-	? auto: row name
 fn	0xAF0B90	scene::FoliageGroupManager_Destroy	-	-	? auto: row name
 fn	0xAF3440	effects::NativeTraceline_AttachGeometry	-	-	? auto: row name
@@ -33632,7 +33816,7 @@ fn	0xB34010	render::LogicalTextureBase_UnwindNamed	-	-	? auto: row name
 fn	0xB34070	render::NativeTaggedB3_NoopPop08	-	-	? auto: row name
 fn	0xB34080	render::NativeTaggedB3_ZeroPop08	-	-	? auto: row name
 fn	0xB34A50	render::ShaderInterpolatorWordArray_Resize	-	-	? auto: row name
-fn	0xB34CC0	render::PooledStringAt14_ReleaseStorage	-	-	? auto: row name
+fn	0xB34CC0	text::destroyStringAt14	-	-	
 fn	0xB3B1E0	render::NativeShaderReflectionOwner_Destroy_Provisional	-	-	? auto: row name
 fn	0xB3C4F0	render::NativeTaggedB3_noop_B3C4F0	-	-	? auto: row name
 fn	0xB3C500	render::NativeTaggedB3_noop_B3C500	-	-	? auto: row name
@@ -33993,7 +34177,7 @@ fn	0xBD1910	mixed::Event_Signal	-	-	? auto: row name
 fn	0xBD1920	mixed::Event_IsSignaled	-	-	? auto: row name
 fn	0xBD1960	mixed::Event_Reset	-	-	? auto: row name
 fn	0xBD19B0	mixed::Event_DeletingDestruct	-	-	? auto: row name
-fn	0xBD2390	shared::NativeString_CopyConstructInto	-	-	? auto: row name
+fn	0xBD2390	text::copyInto	-	-	
 fn	0xBD23E0	shared::AssertionRecord_FormatContext	-	-	? auto: row name
 fn	0xBD30E0	shared::RefCounted_InvokeDeletingDestructor	-	-	? auto: row name
 fn	0xBD3580	save::StorageOperation_Update	-	-	? auto: row name
@@ -34163,7 +34347,6 @@ fn	0xBF4F90	scene::PhysicalStream_GetSize	-	-	? auto: row name
 fn	0xBF5020	scene::PhysicalStream_IsValid	-	-	? auto: row name
 fn	0xBF50D0	scene::PhysicalStream_Construct	-	-	? auto: row name
 fn	0xBF5590	scene::PhysicalStream_OpenThunk	-	-	? auto: row name
-fn	0xC0680F	shared::function_C0680F	-	-	? auto: row name
 fn	0xC2F670	mixed::function_C2F670	-	-	? auto: row name
 fn	0xC2F9E0	mixed::function_C2F9E0	-	-	? auto: row name
 fn	0xC2FEB0	mixed::function_C2FEB0	-	-	? auto: row name
@@ -35838,7 +36021,6 @@ fn	0xBFA910	other::LIBCRT_unmatched_00bfa910	-	-	? auto: bsp_names
 fn	0xBFC350	other::qsort	-	-	? auto: bsp_names
 fn	0xBFEEEC	other::LIBCRT_unmatched_00bfeeec	-	-	? auto: bsp_names
 fn	0xC11C18	app::LIBCRT_LockInitializer_UnlockLock10_00c11c18	-	-	? auto: bsp_names
-fn	0xC17639	app::BSP_Crt_StoreEncodedCriticalSectionInitializer	-	-	? auto: bsp_names
 fn	0xC2DDE8	other::fn_C2DDE8	-	-	? auto: no name
 fn	0xC2DE12	other::fn_C2DE12	-	-	? auto: no name
 fn	0xC2DE4E	other::fn_C2DE4E	-	-	? auto: no name
@@ -41264,5 +41446,117 @@ var	0x1230000	ultra::luaSlotBlockStats	-	-	LUASLOT_C: lock, blocks taken, failur
 var	0x12530AC	ultra::unitUnreadable	-	-	safepos: set when a unit was not readable
 var	0x12530B0	ultra::readableSeen	-	-	safepos: 64 x (page, tick) of pages found readable this tick
 var	0xCE2070	import::kernel32_VirtualQuery	-	-	import table
+var	0xCE259C	import::xlive_ordinal_18	-	-	import table: xlive!#18
+var	0xCE21DC	import::kernel32_GetCurrentProcessId	-	-	import table: kernel32!GetCurrentProcessId
+var	0xCE22E8	import::powrprof_SetActivePwrScheme	-	-	import table: powrprof!SetActivePwrScheme
+var	0xCE22E4	import::powrprof_ReadPwrScheme	-	-	import table: powrprof!ReadPwrScheme
+var	0xCE22E0	import::powrprof_GetActivePwrScheme	-	-	import table: powrprof!GetActivePwrScheme
+var	0xCE2560	import::fmodex_Channel_isPlaying	-	-	import table: fmodex!?isPlaying@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PA_N@Z
+var	0xCE255C	import::fmodex_FMOD_Memory_GetStats	-	-	import table: fmodex!FMOD_Memory_GetStats
+var	0xCE2558	import::fmodex_Channel_setSpeakerMix	-	-	import table: fmodex!?setSpeakerMix@Channel@FMOD@@QAG?AW4FMOD_RESULT@@MMMMMMMM@Z
+var	0xCE2554	import::fmodex_Channel_setLoopCount	-	-	import table: fmodex!?setLoopCount@Channel@FMOD@@QAG?AW4FMOD_RESULT@@H@Z
+var	0xCE2550	import::fmodex_System_playSound	-	-	import table: fmodex!?playSound@System@FMOD
+var	0xCE254C	import::fmodex_Channel_setLoopPoints	-	-	import table: fmodex!?setLoopPoints@Channel@FMOD@@QAG?AW4FMOD_RESULT@@IIII@Z
+var	0xCE2548	import::fmodex_Channel_stop	-	-	import table: fmodex!?stop@Channel@FMOD@@QAG?AW4FMOD_RESULT@@XZ
+var	0xCE2544	import::fmodex_Channel_isVirtual	-	-	import table: fmodex!?isVirtual@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PA_N@Z
+var	0xCE2540	import::fmodex_Channel_getPosition	-	-	import table: fmodex!?getPosition@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PAII@Z
+var	0xCE253C	import::fmodex_Channel_getAudibility	-	-	import table: fmodex!?getAudibility@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PAM@Z
+var	0xCE2538	import::fmodex_ChannelGroup_release	-	-	import table: fmodex!?release@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@XZ
+var	0xCE2534	import::fmodex_DSP_release	-	-	import table: fmodex!?release@DSP@FMOD@@QAG?AW4FMOD_RESULT@@XZ
+var	0xCE2530	import::fmodex_DSP_remove	-	-	import table: fmodex!?remove@DSP@FMOD@@QAG?AW4FMOD_RESULT@@XZ
+var	0xCE252C	import::fmodex_Channel_setPaused	-	-	import table: fmodex!?setPaused@Channel@FMOD@@QAG?AW4FMOD_RESULT@@_N@Z
+var	0xCE2528	import::fmodex_Channel_set3DPanLevel	-	-	import table: fmodex!?set3DPanLevel@Channel@FMOD@@QAG?AW4FMOD_RESULT@@M@Z
+var	0xCE2524	import::fmodex_Channel_setVolume	-	-	import table: fmodex!?setVolume@Channel@FMOD@@QAG?AW4FMOD_RESULT@@M@Z
+var	0xCE2520	import::fmodex_Channel_setFrequency	-	-	import table: fmodex!?setFrequency@Channel@FMOD@@QAG?AW4FMOD_RESULT@@M@Z
+var	0xCE251C	import::fmodex_DSP_setParameter	-	-	import table: fmodex!?setParameter@DSP@FMOD@@QAG?AW4FMOD_RESULT@@HM@Z
+var	0xCE2518	import::fmodex_System_createDSPByType	-	-	import table: fmodex!?createDSPByType@System@FMOD
+var	0xCE2514	import::fmodex_ChannelGroup_addDSP	-	-	import table: fmodex!?addDSP@ChannelGroup@FMOD
+var	0xCE250C	import::fmodex_ChannelGroup_setPitch	-	-	import table: fmodex!?setPitch@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@M@Z
+var	0xCE2508	import::fmodex_ChannelGroup_setVolume	-	-	import table: fmodex!?setVolume@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@M@Z
+var	0xCE2504	import::fmodex_System_createChannelGroup	-	-	import table: fmodex!?createChannelGroup@System@FMOD
+var	0xCE2500	import::fmodex_System_addDSP	-	-	import table: fmodex!?addDSP@System@FMOD
+var	0xCE24FC	import::fmodex_System_setAdvancedSettings	-	-	import table: fmodex!?setAdvancedSettings@System@FMOD
+var	0xCE24F8	import::fmodex_System_getAdvancedSettings	-	-	import table: fmodex!?getAdvancedSettings@System@FMOD
+var	0xCE24F4	import::fmodex_System_getMasterChannelGroup	-	-	import table: fmodex!?getMasterChannelGroup@System@FMOD
+var	0xCE24F0	import::fmodex_Sound_setMode	-	-	import table: fmodex!?setMode@Sound@FMOD@@QAG?AW4FMOD_RESULT@@I@Z
+var	0xCE24EC	import::fmodex_Sound_setLoopPoints	-	-	import table: fmodex!?setLoopPoints@Sound@FMOD@@QAG?AW4FMOD_RESULT@@IIII@Z
+var	0xCE24E8	import::fmodex_Sound_setVariations	-	-	import table: fmodex!?setVariations@Sound@FMOD@@QAG?AW4FMOD_RESULT@@MMM@Z
+var	0xCE24D4	import::fmodex_Sound_set3DMinMaxDistance	-	-	import table: fmodex!?set3DMinMaxDistance@Sound@FMOD@@QAG?AW4FMOD_RESULT@@MM@Z
+var	0xCE24C8	import::fmodex_Sound_getDefaults	-	-	import table: fmodex!?getDefaults@Sound@FMOD@@QAG?AW4FMOD_RESULT@@PAM00PAH@Z
+var	0xCE24E0	import::fmodex_Sound_getMode	-	-	import table: fmodex!?getMode@Sound@FMOD@@QAG?AW4FMOD_RESULT@@PAI@Z
+var	0xCE24DC	import::fmodex_Sound_getSubSound	-	-	import table: fmodex!?getSubSound@Sound@FMOD@@QAG?AW4FMOD_RESULT@@HPAPAV12@@Z
+var	0xCE24D8	import::fmodex_Sound_getNumSubSounds	-	-	import table: fmodex!?getNumSubSounds@Sound@FMOD@@QAG?AW4FMOD_RESULT@@PAH@Z
+var	0xCE256C	import::fmodex_Sound_getLength	-	-	import table: fmodex!?getLength@Sound@FMOD@@QAG?AW4FMOD_RESULT@@PAII@Z
+var	0xCE24D0	import::fmodex_System_createSound	-	-	import table: fmodex!?createSound@System@FMOD
+var	0xCE24CC	import::fmodex_Sound_release	-	-	import table: fmodex!?release@Sound@FMOD@@QAG?AW4FMOD_RESULT@@XZ
+var	0xCE24C4	import::fmodex_Channel_setSpeakerLevels	-	-	import table: fmodex!?setSpeakerLevels@Channel@FMOD
+var	0xCE24C0	import::fmodex_System_createStream	-	-	import table: fmodex!?createStream@System@FMOD
+var	0xCE24BC	import::fmodex_Sound_getOpenState	-	-	import table: fmodex!?getOpenState@Sound@FMOD
+var	0xCE24B8	import::fmodex_Channel_setPosition	-	-	import table: fmodex!?setPosition@Channel@FMOD@@QAG?AW4FMOD_RESULT@@II@Z
+var	0xCE24B4	import::fmodex_Sound_getFormat	-	-	import table: fmodex!?getFormat@Sound@FMOD
+var	0xCE24B0	import::fmodex_Channel_setPriority	-	-	import table: fmodex!?setPriority@Channel@FMOD@@QAG?AW4FMOD_RESULT@@H@Z
+var	0xCE24AC	import::fmodex_System_getSpeakerMode	-	-	import table: fmodex!?getSpeakerMode@System@FMOD
+var	0xCE24A8	import::fmodex_System_getOutput	-	-	import table: fmodex!?getOutput@System@FMOD
+var	0xCE24A4	import::fmodex_System_getDriver	-	-	import table: fmodex!?getDriver@System@FMOD@@QAG?AW4FMOD_RESULT@@PAH@Z
+var	0xCE24A0	import::fmodex_System_set3DSettings	-	-	import table: fmodex!?set3DSettings@System@FMOD@@QAG?AW4FMOD_RESULT@@MMM@Z
+var	0xCE2484	import::fmodex_System_setFileSystem	-	-	import table: fmodex!?setFileSystem@System@FMOD
+var	0xCE2468	import::fmodex_System_setOutput	-	-	import table: fmodex!?setOutput@System@FMOD
+var	0xCE246C	import::fmodex_System_setSpeakerMode	-	-	import table: fmodex!?setSpeakerMode@System@FMOD
+var	0xCE2470	import::fmodex_System_getDriverCaps	-	-	import table: fmodex!?getDriverCaps@System@FMOD
+var	0xCE2474	import::fmodex_System_getNumDrivers	-	-	import table: fmodex!?getNumDrivers@System@FMOD@@QAG?AW4FMOD_RESULT@@PAH@Z
+var	0xCE2478	import::fmodex_ChannelGroup_getChannel	-	-	import table: fmodex!?getChannel@ChannelGroup@FMOD
+var	0xCE247C	import::fmodex_ChannelGroup_getNumChannels	-	-	import table: fmodex!?getNumChannels@ChannelGroup@FMOD
+var	0xCE2480	import::fmodex_ChannelGroup_getGroup	-	-	import table: fmodex!?getGroup@ChannelGroup@FMOD
+var	0xCE24E4	import::fmodex_ChannelGroup_getNumGroups	-	-	import table: fmodex!?getNumGroups@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@PAH@Z
+var	0xCE2488	import::fmodex_ChannelGroup_addGroup	-	-	import table: fmodex!?addGroup@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@PAV12@@Z
+var	0xCE248C	import::fmodex_Channel_set3DAttributes	-	-	import table: fmodex!?set3DAttributes@Channel@FMOD
+var	0xCE2490	import::fmodex_Channel_setChannelGroup	-	-	import table: fmodex!?setChannelGroup@Channel@FMOD
+var	0xCE2494	import::fmodex_Channel_setMode	-	-	import table: fmodex!?setMode@Channel@FMOD@@QAG?AW4FMOD_RESULT@@I@Z
+var	0xCE2498	import::fmodex_Channel_getMode	-	-	import table: fmodex!?getMode@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PAI@Z
+var	0xCE249C	import::fmodex_Channel_set3DMinMaxDistance	-	-	import table: fmodex!?set3DMinMaxDistance@Channel@FMOD@@QAG?AW4FMOD_RESULT@@MM@Z
+var	0xCE245C	import::fmod_event_EventParameter_getInfo	-	-	import table: fmod_event!?getInfo@EventParameter@FMOD
+var	0xCE2458	import::fmod_event_EventParameter_getRange	-	-	import table: fmod_event!?getRange@EventParameter@FMOD@@QAG?AW4FMOD_RESULT@@PAM0@Z
+var	0xCE2454	import::fmod_event_Event_getParameterByIndex	-	-	import table: fmod_event!?getParameterByIndex@Event@FMOD
+var	0xCE2450	import::fmod_event_Event_getNumParameters	-	-	import table: fmod_event!?getNumParameters@Event@FMOD@@QAG?AW4FMOD_RESULT@@PAH@Z
+var	0xCE244C	import::fmod_event_FMOD_EventSystem_Create	-	-	import table: fmod_event!_FMOD_EventSystem_Create@4
+var	0xCE2448	import::fmod_event_Event_stop	-	-	import table: fmod_event!?stop@Event@FMOD@@QAG?AW4FMOD_RESULT@@_N@Z
+var	0xCE2444	import::fmod_event_EventParameter_keyOff	-	-	import table: fmod_event!?keyOff@EventParameter@FMOD@@QAG?AW4FMOD_RESULT@@XZ
+var	0xCE2440	import::fmod_event_Event_getParameter	-	-	import table: fmod_event!?getParameter@Event@FMOD
+var	0xCE243C	import::fmod_event_Event_setPaused	-	-	import table: fmod_event!?setPaused@Event@FMOD@@QAG?AW4FMOD_RESULT@@_N@Z
+var	0xCE2420	import::fmod_event_Event_getState	-	-	import table: fmod_event!?getState@Event@FMOD@@QAG?AW4FMOD_RESULT@@PAI@Z
+var	0xCE2438	import::fmod_event_Event_start	-	-	import table: fmod_event!?start@Event@FMOD@@QAG?AW4FMOD_RESULT@@XZ
+var	0xCE2434	import::fmod_event_EventParameter_setValue	-	-	import table: fmod_event!?setValue@EventParameter@FMOD@@QAG?AW4FMOD_RESULT@@M@Z
+var	0xCE2430	import::fmod_event_Event_setVolume	-	-	import table: fmod_event!?setVolume@Event@FMOD@@QAG?AW4FMOD_RESULT@@M@Z
+var	0xCE242C	import::fmod_event_Event_setPitch	-	-	import table: fmod_event!?setPitch@Event@FMOD
+var	0xCE2428	import::fmod_event_Event_set3DAttributes	-	-	import table: fmod_event!?set3DAttributes@Event@FMOD
+var	0xCE2424	import::fmod_event_Event_getChannelGroup	-	-	import table: fmod_event!?getChannelGroup@Event@FMOD
+var	0xCE2410	import::d3dx9_40_D3DXFloat32To16Array	-	-	import table: d3dx9_40!D3DXFloat32To16Array
+var	0xCE240C	import::d3dx9_40_D3DXLoadSurfaceFromSurface	-	-	import table: d3dx9_40!D3DXLoadSurfaceFromSurface
+var	0xCE2408	import::d3dx9_40_D3DXCreateVolumeTextureFromFileInMemory	-	-	import table: d3dx9_40!D3DXCreateVolumeTextureFromFileInMemory
+var	0xCE2404	import::d3dx9_40_D3DXCreateCubeTextureFromFileInMemory	-	-	import table: d3dx9_40!D3DXCreateCubeTextureFromFileInMemory
+var	0xCE2400	import::d3dx9_40_D3DXCreateTextureFromFileInMemoryEx	-	-	import table: d3dx9_40!D3DXCreateTextureFromFileInMemoryEx
+var	0xCE23FC	import::d3dx9_40_D3DXGetImageInfoFromFileInMemory	-	-	import table: d3dx9_40!D3DXGetImageInfoFromFileInMemory
+var	0xCE23F8	import::d3dx9_40_D3DXGetShaderConstantTable	-	-	import table: d3dx9_40!D3DXGetShaderConstantTable
+var	0xCE23F4	import::d3dx9_40_D3DXSaveSurfaceToFileA	-	-	import table: d3dx9_40!D3DXSaveSurfaceToFileA
+var	0xCE2418	import::d3dx9_40_D3DXSaveTextureToFileA	-	-	import table: d3dx9_40!D3DXSaveTextureToFileA
+var	0xCE23F0	import::d3dx9_40_D3DXDisassembleShader	-	-	import table: d3dx9_40!D3DXDisassembleShader
+var	0xCE23EC	import::d3dx9_40_D3DXCompileShader	-	-	import table: d3dx9_40!D3DXCompileShader
+var	0xCE2050	import::dinput8_DirectInput8Create	-	-	import table: dinput8!DirectInput8Create
+var	0xCE239C	import::xinput1_3_ordinal_2	-	-	import table: xinput1_3!#2
+var	0xCE2394	import::xinput1_3_ordinal_3	-	-	import table: xinput1_3!#3
+var	0xCE2398	import::xinput1_3_ordinal_5	-	-	import table: xinput1_3!#5
+var	0xCE25A0	import::xlive_ordinal_5	-	-	import table: xlive!#5
+var	0xCE25A4	import::xlive_ordinal_5335	-	-	import table: xlive!#5335
+var	0xCE25B8	import::xlive_ordinal_12	-	-	import table: xlive!#12
+var	0xCE25BC	import::xlive_ordinal_65	-	-	import table: xlive!#65
+var	0xCE25C0	import::xlive_ordinal_66	-	-	import table: xlive!#66
+var	0xCE25C4	import::xlive_ordinal_68	-	-	import table: xlive!#68
+var	0xCE25C8	import::xlive_ordinal_67	-	-	import table: xlive!#67
+var	0xCE25CC	import::xlive_ordinal_58	-	-	import table: xlive!#58
+var	0xCE25D0	import::xlive_ordinal_5005	-	-	import table: xlive!#5005
+var	0xCE25D4	import::xlive_ordinal_5006	-	-	import table: xlive!#5006
+var	0xCE25D8	import::xlive_ordinal_5002	-	-	import table: xlive!#5002
+var	0xCE25DC	import::xlive_ordinal_5030	-	-	import table: xlive!#5030
+var	0xCE21B8	import::kernel32_RtlUnwind	-	-	import table: kernel32!RtlUnwind
 fn	0xA9A600	input_devices::destroyPad	-	-	? auto: row name
 fn	0x9BCF70	ai::BotApproachMoveOnPath_CommandPathCursor	-	-	? auto: row name

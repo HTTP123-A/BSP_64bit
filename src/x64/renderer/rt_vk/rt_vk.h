@@ -1,11 +1,15 @@
-// rt_vk.h - BSP ray-traced side path for the D3D11 renderer (r4) on Linux (DXVK-native). Feasibility prototype 22.12.
+// rt_vk.h - BSP ray-traced side path for the D3D11 renderer (r4). Feasibility prototype 22.12. Two backends behind this one interface:
+//   Linux (DXVK-native): rt_vk.cpp, described below.
+//   Windows (real D3D11): rt_dxr.cpp (23.12), DXR 1.1 inline ray tracing (RayQuery, cs_6_5, rt_shade.hlsl) on a D3D12 device of its own on
+//   the same adapter, D3D11 <-> D3D12 through shared NT-handle textures + a shared fence; d3d12.dll by LoadLibrary. Shadows only (init
+//   returns OFF for REFLECTIONS on Windows).
 // D3D11 has no ray-tracing API. Under DXVK-native our D3D11 device IS a Vulkan device, so this module asks DXVK for its VkDevice/VkQueue
 // (IDXGIVkInteropDevice) and the VkImage behind D3D11 textures (IDXGIVkInteropSurface), builds Vulkan acceleration structures
 // (VK_KHR_acceleration_structure) and runs a ray-query compute pass (VK_KHR_ray_query) on DXVK's own queue. The result lands in a
 // D3D11 texture that the normal D3D11 post pass composes. Needs the patched DXVK (dxvk_rt_patch.py, DXVK_BSP_RT=1 before the device).
 //
-// Availability (owner rule 22.12: check before use, both platforms): rtvk::probe() says whether RT can run and why not. Windows (real
-// D3D11, no Vulkan behind it), stock DXVK, a GPU/driver without the extensions or features, < 6 GB VRAM -> unavailable: the menu greys
+// Availability (owner rule 22.12: check before use, both platforms): rtvk::probe() says whether RT can run and why not. Linux: stock
+// DXVK, a GPU/driver without the extensions or features; Windows: no d3d12 / DXR 1.1 / SM 6.5 / shared fences; both: < 6 GB VRAM -> unavailable: the menu greys
 // the option out, init() logs ONE line and the renderer stays at rt=off. Nothing is created and nothing is tried in that case.
 #pragma once
 #include <cstdint>
@@ -19,8 +23,10 @@ enum Mode { OFF = 0, SHADOWS = 1, REFLECTIONS = 2 };
 // quality 0..2: shadows  0 = hard (1 ray), 1 = soft (4 rays, 1.5 deg sun cone), 2 = soft (8 rays)
 //               reflections 0 = 1 mirror ray, 1 = + shadow ray at the hit, 2 = 4 glossy rays + shadow ray
 
-// code: 0 ok, 1 not a DXVK device (Windows D3D11), 2 no Vulkan loader / function, 3 GPU or driver lacks the extensions, 4 lacks the
-// features, 5 VRAM < 6 GB, 6 the GPU can but this device was made without them (rt was off at start: on after a restart with rt=1)
+// code: 0 ok, 1 not a DXVK device (Linux backend on a non-DXVK D3D11), 2 no Vulkan loader / function, 3 GPU or driver lacks the extensions,
+// 4 lacks the features, 5 VRAM < 6 GB, 6 the GPU can but this device was made without them (rt was off at start: on after a restart with
+// rt=1); Windows (rt_dxr.cpp): 7 no d3d12.dll or D3D12CreateDevice failed on the adapter, 8 GPU/driver lacks DXR 1.1 (raytracing tier
+// < 1.1), 9 missing interop feature (ID3D11Device5 / ID3D11DeviceContext4 shared fences, or shader model < 6.5), 5 as above
 struct Avail { bool ok; char why[200]; int code; };
 Avail probe(ID3D11Device* dev);                       // no side effects; call any time (menu: grey out when !ok)
 
@@ -41,7 +47,7 @@ int addMeshAlpha(const float* xyz, const float* uv, uint32_t vertexCount, const 
 // prev: the same instance's world one frame earlier (same layout; = world for new or static instances): object motion for the RT
 // temporal filter (trace(..., motion) writes each pixel's world-space move since last frame)
 struct Instance { float world[16]; int mesh; uint32_t rgba; float prev[16]; };
-void setInstances(const Instance* inst, uint32_t count);
+void setInstances(const Instance* inst, uint32_t count);   // the list is read by the next trace(), not copied
 // Dynamic geometry (23.12): meshes whose vertices change every frame (the game's dynamic vertex buffers). Each gets a fast-build BLAS in
 // the next trace()'s command buffer, from a per-slot pool (no allocation, no compaction), and one instance (world as above, no motion);
 // gone when that slot is reused. Meshes that do not fit the pool are skipped (stats().dynSkipped).
@@ -52,6 +58,7 @@ void resetDynStats();
 struct Frame {
     float invViewProj[16];   // column-major, column vectors (GLSL / HLSL column_major): world = M * ndc (D3D NDC: z 0..1, y up)
     float cam[3];            // camera position (world)
+    bool camRel;             // invViewProj gives positions relative to cam (in float, world coordinates of some km cost ~0.3 m at 1 km); false: world
     float sunDir[3];         // unit vector TOWARDS the sun
     float waterY;            // sea level (reflections: pixels at this height are water)
     uint32_t frame;          // frame number (noise seed)

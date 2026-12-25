@@ -236,7 +236,7 @@ template <class E> void ship_roll_component_failure(E& e, u32 s, u32 c, float sc
         const u32 own = e.r32(s);
         call_v(e, vfn(e, own, 0x21C), own, {key, c});
         e.w8(s + 0x44, 0);
-        call_v(e, ::game::exe::fn::other::BSP_NativeString_ReleaseStorage_0093ac30, K, {});
+        call_v(e, ::game::exe::fn::text::destroyTextAt4, K, {});
     }
     e.local_release(mk);
 }

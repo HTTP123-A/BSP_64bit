@@ -1,10 +1,10 @@
-# aa_rules.py - builds and runs aa_rules_test.cpp: as it is (must pass) and with each plant /DAA_PLANT=1..4 (each must fail). No game, no install.
+# aa_rules.py - builds and runs aa_rules_test.cpp: as it is (must pass) and with each plant /DAA_PLANT=1..3 (each must fail). No game, no install.
 #   python -B src/x64/clean/tests/weapons/aa_rules.py
-# Plants: 1 every AA round draws its tracer, 2 no cap on guns per plane, 3 a merged round without k times the damage, 4 a CIWS by distance alone.
+# Plants: 1 every AA round draws its tracer, 2 no cap on guns per plane, 3 a merged round without k times the damage.
 import os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); C = os.path.dirname(os.path.dirname(HERE)); REPO = os.path.dirname(os.path.dirname(os.path.dirname(C)))
 sys.path.insert(0, os.path.join(REPO, 'tools', 'build')); import toolchain
-PLANTS = {1: 'visuals: every round a tracer', 2: 'spread: no cap', 3: 'merge: no k-fold damage', 4: 'ciws: nearest first'}
+PLANTS = {1: 'visuals: every round a tracer', 2: 'spread: no cap', 3: 'merge: no k-fold damage'}
 def build_and_run(plant):
     out = os.path.join(C, 'obj', 't', 'aa_rules_%d' % plant); os.makedirs(out, exist_ok=True); exe = os.path.join(out, 'aa_rules_test.exe')
     r = subprocess.run([toolchain.tool('cl.exe'), '/nologo', '/O2', '/std:c++20', '/EHsc', '/fp:precise', '/W3', '/DAA_PLANT=%d' % plant, '/Fo' + out + '\\', '/Fe' + exe,

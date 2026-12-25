@@ -30,7 +30,8 @@ static void bring() {   // a program started by the task scheduler does not get 
     HWND h = nullptr; for (int i = 0; i < 80 && !h; ++i) { EnumWindows(find, (LPARAM)&h); if (!h) Sleep(500); } if (!h) { SAY("no window yet"); return; } key(VK_F15, false); key(VK_F15, true); SetForegroundWindow(h); Sleep(300); who("front"); }
 static BOOL CALLBACK shut_(HWND h, LPARAM p) { DWORD q; GetWindowThreadProcessId(h, &q); if (q == (DWORD)p && IsWindowVisible(h)) PostMessageW(h, WM_CLOSE, 0, 0); return TRUE; }
 static bool ask_end(HANDLE h, DWORD ms) {   // never by force: a game ended in the middle of driver work can stay behind in Windows until the next restart. Stop event of boot.exe, else its window is closed
-    const DWORD id = GetProcessId(h); const HANDLE e = OpenEventW(EVENT_MODIFY_STATE, FALSE, (L"Local\\BSP_x64_stop_" + std::to_wstring(id)).c_str()); if (e) { SetEvent(e); CloseHandle(e); } else EnumWindows(shut_, id); return WaitForSingleObject(h, ms) == WAIT_OBJECT_0;
+    // the game names the event by the start file (G64_FIRST = our g_pid), one started without it by its own number. 24.12: asked by the own number only, a menu walk never ended and wrote no closing lines
+    const DWORD id = GetProcessId(h); HANDLE e = nullptr; for (const DWORD n : {g_pid, id}) if (!e) e = OpenEventW(EVENT_MODIFY_STATE, FALSE, (L"Local\\BSP_x64_stop_" + std::to_wstring(n)).c_str()); if (e) { SetEvent(e); CloseHandle(e); } else EnumWindows(shut_, id); return WaitForSingleObject(h, ms) == WAIT_OBJECT_0;
 }
 // 17/12 (owner): no FPS/CPU/GPU panel in automated pictures. The renderer draws it only while Local\BSP_PERF_HIDE is reset (perf_overlay.h OnPresent):
 // set it, let a few frames pass, grab, reset it. Same name as renderer/src/shared/perf_overlay.h and MOD screen_grab.ps1.

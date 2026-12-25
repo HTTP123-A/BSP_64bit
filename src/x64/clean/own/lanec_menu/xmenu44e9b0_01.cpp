@@ -308,19 +308,6 @@ void SkyBox_SetLuminance(SkyBox* self, float luminance) {
     self->field_30 = luminance;
 }
 
-// BDCFC0
-// to polish: 4 places without a name
-s32* NativeVfsMountRecord_ConstructFromPayload(s32* self, s32* to, String* string) {
-    auto* string2 = as<String>(self + 1);
-    *self = *to;
-    string2->length = 0;
-    string2->characters.address = 0;
-    string2->assign(*string);
-    at<s32>(string2, 8) = at<s32>(string, 8);
-    at<u8>(string2, 12) = at<u8>(string, 12);
-    return self;
-}
-
 // BDF7A0
 void NativePhysicalIndex_DestroySubtree(s32 value, Object_10* object) {
     if (object->field_1D == 0) {
@@ -357,7 +344,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ocean::BSP_Atmosphere_GetSkyBox), "lanec_menu", "Atmosphere_GetSkyBox", GAME_MEMBER(Atmosphere_GetSkyBox)},
     {EXE_ROW(fn::other::BSP_Atmosphere_GetSource), "lanec_menu", "Atmosphere_GetSource", GAME_MEMBER(Atmosphere_GetSource)},
     {EXE_ROW(fn::ocean::BSP_SkyBox_SetLuminance), "lanec_menu", "SkyBox_SetLuminance", GAME_MEMBER(SkyBox_SetLuminance)},
-    {EXE_ROW(fn::weapons::BSP_NativeVfsMountRecord_ConstructFromPayload), "lanec_menu", "NativeVfsMountRecord_ConstructFromPayload", GAME_MEMBER(NativeVfsMountRecord_ConstructFromPayload)},
     {EXE_ROW(fn::other::BSP_NativePhysicalIndex_DestroySubtree_00BDF7A0), "lanec_menu", "NativePhysicalIndex_DestroySubtree", GAME_MEMBER(NativePhysicalIndex_DestroySubtree)},
 };
 extern "C" const x32::Fn k3a_00478B30 = GAME_MEMBER(STL_Tree_ConstructNode); extern "C" void k3_00478B30(x32::Cpu& c) { k3a_00478B30(c); }   // K3 direct target

@@ -1,6 +1,7 @@
 // xscene49f9b0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
+#include "own/scene/traffic_guard.h"
 #include "xscene49f9b0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -238,6 +239,18 @@ SoldierType* SoldierType_ConstructWithAnims(SoldierType* self, s32 arg1, LuaObje
         }
         isNil = exe::LuaObject_Destruct(advance(&luaObject2, 20), exe::LuaObject_Destruct(advance(&luaObject2, 40), isUnbound4));
     }
+    // memreview: one of a list is drawn by lot, and the lot of none divides by 0. The name is no movement of a model: startSoldier (4B0F80) takes the first one then
+    const auto notEmpty = [&](u32 list, u32 key, const char* name) {
+        if (x32::m32(list + 4) != x32::m32(list + 8)) return;
+        x32::glog("landing troops: a class without %s", name);
+        string.construct(pointer<char>(key));
+        exe::STL_CheckedNativeStringVector_Append(list, &string);
+        string.destroy();
+    };
+    notEmpty(addressOf(object), kText_AnimRun, "AnimRun");
+    notEmpty(addressOf(object2), kText_AnimFire, "AnimFire");
+    notEmpty(addressOf(&self->field_5C), kText_AnimDie, "AnimDie");
+    notEmpty(addressOf(object3), kText_AnimIdle, "AnimIdle");
     self->field_38 = 1;
     exe::LuaObject_Destruct(&luaObject2, isNil);
     return self;
@@ -497,6 +510,12 @@ void TrafficManager_BuildRuntime(TrafficManager* self) {
         if (object_412 == object_41) return;
         ::game::checked::checkIterator(addressOf(object_412) < addressOf(object_41));
         const s32 value_0 = object_412->field_0;
+        if (const char* no = pointer<traffic::Record>(value_0)->missing()) {   // memreview: the exe read from address 3Ch, 0Ch or outside the points
+            x32::glog("scene traffic: an item has no %s, it is left out", no);
+            object_412 = advance(object_412, 4);
+            continue;
+        }
+        pointer<traffic::Record>(value_0)->keepOnPath();
         void* p = &self->field_10;
         local.field_0 = value_0;
         auto* result = exe::function_499320(p, &local);

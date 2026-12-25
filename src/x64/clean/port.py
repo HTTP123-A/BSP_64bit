@@ -86,14 +86,14 @@ def port_asm(rel,s):
 def lay(root):                                                           # a check lays gen_src, wrap and obj under root (in out/), not in the source tree (21.12: header_compile and subst_compile left an ignored clean/gen_src in worktrees, fixed_limits then failed)
     global G,B; B=os.path.abspath(root); G=os.path.join(B,'gen_src')
 def gen(rel):                                                            # a path of modules.json ("src", "extra", "inc"): in gen_src, or beside it in clean\ ("../x64/ballistic.cpp")
-    return os.path.normpath(os.path.join(C if rel.startswith('..') else G,'gen_src' if rel.startswith('..') else '',rel.replace('/','\\')))
+    return os.path.normpath(os.path.join(C if rel.startswith('..') else G,'gen_src' if rel.startswith('..') else '',rel.replace('/',os.sep)))
 def overlay():
     n=w=0; left.clear(); seen=set()
-    for top in('modules','shared','dll','entry_x64\\common','logic64\\adapter32'):
-        for dp,dn,fs in os.walk(SRC+'\\'+top):
+    for top in('modules','shared','dll','entry_x64/common','logic64/adapter32'):   # 24.12: / and os.path.join, so that a check lays it on Linux too; the rules (SUBST) name files with \\
+        for dp,dn,fs in os.walk(os.path.join(SRC,*top.split('/'))):
             for f in fs:
                 if not f.endswith(('.h','.hpp','.cpp','.inc','.inl','.def')): continue
-                p=os.path.join(dp,f); rel=os.path.relpath(p,SRC); q=os.path.join(G,rel); seen.add(os.path.normcase(q)); s=port(rel,open(p,encoding='latin1',newline='').read()).encode('latin1'); n+=1
+                p=os.path.join(dp,f); rel=os.path.relpath(p,SRC); q=os.path.join(G,rel); seen.add(os.path.normcase(q)); s=port(rel.replace('/','\\'),open(p,encoding='latin1',newline='').read()).encode('latin1'); n+=1
                 if os.path.exists(q) and open(q,'rb').read()==s: continue
                 os.makedirs(os.path.dirname(q),exist_ok=True); open(q,'wb').write(s); w+=1
     for dp,dn,fs in os.walk(G):                                          # files the source no longer has
@@ -184,7 +184,9 @@ if os.path.exists(C+'/own/shared/k3_wrap.tsv'):
         if l.strip() and not l.startswith('#'): va,mo,cc,q=l.rstrip('\n').split('\t'); K3W.setdefault(mo,[]).append((va,cc,q))
 if __name__=='__main__':
     a=sys.argv[1:]
-    if a[0]=='overlay': overlay()
+    if a[0]=='overlay':                                                  # overlay --lay DIR: gen_src under DIR (in out/), never clean\gen_src of the source tree (train 2: linux_sim.sh)
+        if a[1:2]==['--lay']: lay(a[2])
+        overlay()
     elif a[0]=='changes':                                                # clean\\changes\\*.tsv -> MOD_CHANGES.tsv
         L=sorted({l.rstrip('\r\n') for f in sorted(os.listdir(C+'/changes')) if f.endswith('.tsv') for l in open(C+'/changes/'+f,encoding='utf-8') if l.strip()})
         bad=[l for l in L if l.count('\t') not in (7,8)]; assert not bad,bad[:3]   # 9th column (judge, 21.12): the judge's first differences the line covers, see tools/faultsim/gate/weigh.py

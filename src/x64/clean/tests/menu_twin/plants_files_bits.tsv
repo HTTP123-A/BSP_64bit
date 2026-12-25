@@ -1,0 +1,45 @@
+read bits: the byte is not shifted	own/files/bit_stream_read.cpp	s->at(s->place.address) >> s->bit);\n        ++s	s->at(s->place.address));\n        ++s
+read bits: the next byte is left out	own/files/bit_stream_read.cpp	        if (s->bit > 0) *to |= static_cast<u8>(s->at(s->place.address) << (kBitsOfByte - s->bit));\n	
+read bits: the rest does not reach into the next byte	own/files/bit_stream_read.cpp	 | s->at(s->place.address + 1) << kBitsOfByte;	;
+read bits: one bit too many of the rest	own/files/bit_stream_read.cpp	((1u << rest) - 1)	((2u << rest) - 1)
+read bits: a full byte stays the current one	own/files/bit_stream_read.cpp	if (s->bit >= kBitsOfByte) {	if (s->bit > kBitsOfByte) {
+read numbers: the old value stays above	own/files/bit_stream_read.cpp	    *to = 0;                                                              // the bits above those of the message\n	
+read signed: no sign	own/files/bit_stream_read.cpp	    if (*to & sign) *to |= sign;\n	
+read signed: the sign bit is one too high	own/files/bit_stream_read.cpp	((bits - 1) & 31)	(bits & 31)
+read flag: two bits	own/files/bit_stream_read.cpp	readNumber<u8>(s, 1); }	readNumber<u8>(s, 2); }
+read words: one short	own/files/bit_stream_read.cpp	i < count; ++i) readWord	i + 1 < count; ++i) readWord
+read qword: half of it	own/files/bit_stream_read.cpp	readNumber<u64>(s, 64)	readNumber<u64>(s, 32)
+read qword: does not give the place back	own/files/bit_stream_read.cpp	    return to;\n	    return nullptr;\n
+read text: no end	own/files/bit_stream_read.cpp	    to[length] = 0;\n	
+read new text: a block without room for the end	own/files/bit_stream_read.cpp	allocate(length + 1)	allocate(length)
+read new text: no end	own/files/bit_stream_read.cpp	    to->get()[length] = 0;\n	
+read string: takes the length that was sent	own/files/bit_stream_read.cpp	std::string_view(reinterpret_cast<const char*>(text))	std::string_view(reinterpret_cast<const char*>(text), 3)
+read float: the share is one step too small	own/files/bit_stream_read.cpp	static_cast<double>((1u << bits) - 1)	static_cast<double>(1u << bits)
+read float: signed as unsigned	own/files/bit_stream_read.cpp	if (!isSigned) return	if (true) return
+read float: the zero flag is not taken out	own/files/bit_stream_read.cpp	if (hasZeroFlag && 	if (
+read float: raw floats are not scaled	own/files/bit_stream_read.cpp	    if (range != kNoRange) *to *= range;	    if (range != kNoRange && bits != kBitsOfRawFloat) *to *= range;
+read float: no range is a range	own/files/bit_stream_read.cpp	if (range != kNoRange) *to	*to
+write bits: overwrites what is there	own/files/bit_stream_write.cpp	*s->place.get() |= static_cast<u8>(*from << s->bit);	*s->place.get() = static_cast<u8>(*from << s->bit);
+write bits: the next byte is not cleared	own/files/bit_stream_write.cpp	*s->place.get() = static_cast<u8>(*from >>	*s->place.get() |= static_cast<u8>(*from >>
+write bits: the rest is not cut	own/files/bit_stream_write.cpp	*from & ((1u << rest) - 1)	*from
+write bits: the byte after a full one keeps its old bits	own/files/bit_stream_write.cpp	        *s->place.get() = static_cast<u8>(shifted >> kBitsOfByte);\n	
+write bits: full one bit late	own/files/bit_stream_write.cpp	if (s->bit >= kBitsOfByte) {	if (s->bit > kBitsOfByte) {
+write flag: as two bits	own/files/bit_stream_write.cpp	writeNumber(s, on, 1); }	writeNumber(s, on, 2); }
+write words: one word too far	own/files/bit_stream_write.cpp	from[i], bits); }\nvoid writeQword	from[i + 1], bits); }\nvoid writeQword
+write qword: halves changed over	own/files/bit_stream_write.cpp	writeNumber(s, low, 32);\n    writeNumber(s, high, 32);	writeNumber(s, high, 32);\n    writeNumber(s, low, 32);
+write text: a length of two bytes	own/files/bit_stream_write.cpp	    length &= 0xFF;\n	
+write string: the length byte is missing	own/files/bit_stream_write.cpp	    writeNumber(s, length, kBitsOfByte);\n	
+write float: rounds down	own/files/bit_stream_write.cpp	value + 0.5 : value - 0.5	value : value
+write float: negative numbers round the wrong way	own/files/bit_stream_write.cpp	value + 0.5 : value - 0.5	value + 0.5 : value + 0.5
+write float: calculates with 53 bits	own/files/bit_stream_write.cpp	const WorkingPrecision kept;	const auto kept = [](double v) { return v; };
+write float: the zero is not left out	own/files/bit_stream_write.cpp	        if (value == 0) return;\n	
+write float: no lower limit	own/files/bit_stream_write.cpp	if (value < -1) value = -1;\n        else if	if
+write float: no upper limit	own/files/bit_stream_write.cpp	        else if (value > 1) value = 1;\n	
+write float: the sign takes no bit	own/files/bit_stream_write.cpp	isSigned ? bits - 1 : bits	bits
+write float: a number of 64 bits is refused at 32	own/files/bit_stream_write.cpp	kLimit = 9223372036854775808.0	kLimit = 2147483648.0
+rewind: no borrow	own/files/bit_stream_write.cpp	    if (s->bit < 0) {	    if (s->bit < -8) {
+rewind: the bits are forgotten	own/files/bit_stream_write.cpp	    s->bit -= bits % kBitsOfByte;\n	
+copy out: lowest bit first	own/files/bit_stream_write.cpp	(kHighestBit - from % kBitsOfByte)) & 1	(from % kBitsOfByte)) & 1
+copy out: the target keeps old bits	own/files/bit_stream_write.cpp	        if (i % kBitsOfByte == 0) target = 0;\n	
+append: lowest bit first	own/files/bit_stream_write.cpp	>> (kHighestBit - i % kBitsOfByte), 1)	>> (i % kBitsOfByte), 1)
+short packet: reads behind its end	own/files/bit_stream.h>own/files/bit_stream_read.cpp	address < bytes.address + size ? Ref<u8>{address}.get()[0] : 0	Ref<u8>{address}.get()[0]

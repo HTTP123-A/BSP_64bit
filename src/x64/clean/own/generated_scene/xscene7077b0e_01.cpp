@@ -59,11 +59,6 @@ FishSchoolModel* FishSchoolModel_ScalarDelete(FishSchoolModel* self, u32 arg1) {
     return self;
 }
 
-// 708A90
-void NativeString_ReleaseStorage(String* self) {
-    advance(self, 84)->destroy();
-}
-
 // 708B00
 FishSchoolParams* FishSchoolParams_InitDefaults(FishSchoolParams* self) {
     self->count00 = 2500;
@@ -488,7 +483,6 @@ void enter_709620(Cpu& c) { enterPrivate(c, 0, [&] { return FishSchool_CreateFro
 x32::Rep rows[] = {
     {EXE_ROW(fn::models::BSP_FishSchoolModel_RespawnFish), "auto_scene", "FishSchoolModel_RespawnFish", GAME_MEMBER(FishSchoolModel_RespawnFish)},
     {EXE_ROW(fn::scene::FishSchoolModel_ScalarDelete), "auto_scene", "FishSchoolModel_ScalarDelete", GAME_MEMBER(FishSchoolModel_ScalarDelete)},
-    {EXE_ROW(fn::scene::NativeString_ReleaseStorage_708A90), "auto_scene", "NativeString_ReleaseStorage", GAME_MEMBER(NativeString_ReleaseStorage)},
     {EXE_ROW(fn::app::BSP_FishSchoolParams_InitDefaults), "auto_scene", "FishSchoolParams_InitDefaults", GAME_MEMBER(FishSchoolParams_InitDefaults)},
     {EXE_ROW(fn::scene::function_708C00), "auto_scene", "function_708C00", GAME_MEMBER(function_708C00)},
     {EXE_ROW(fn::models::BSP_FishSchoolModel_BuildGeometry), "auto_scene", "FishSchoolModel_BuildGeometry", GAME_MEMBER(FishSchoolModel_BuildGeometry)},

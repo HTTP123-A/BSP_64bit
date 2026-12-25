@@ -10,21 +10,6 @@ void function_67B390(FrontEndScreen* self) {
     exe::FrontEndScreen_Register(self);
 }
 
-// 67B3F0
-void HudCommonOverlayScreen_Register(HudCommonOverlayScreen* self) {
-    exe::FrontEndScreen_Register(self);
-}
-
-// 67B400
-void HudCommonOverlayScreen_Enter() {
-
-}
-
-// 67B410
-void HudCommonOverlayScreen_Exit() {
-
-}
-
 // 67B780
 void HudCursorScreen_Destruct(HudCursorScreen* self) {
     self->vtable = kTable_HudCursorScreen;
@@ -185,11 +170,6 @@ at68A568:
     c.esp = entry + 8; return;
 }
 
-// 68A5E0
-void HudBinocularsOverlayScreen_CollectChildrenNoOp(u32) {
-
-}
-
 // 68A650
 // to be polished: plain form, because: BUG TypeError("'NoneType' object is not subscriptable")
 void enter_68A650(Cpu& c) {
@@ -209,16 +189,8 @@ at68A668:
     c.esp = entry + 8; return;
 }
 
-// 68A8F0
-s32 HudCommonOverlayScreen_GetScreenId() {
-    return 39;
-}
-
 x32::Rep rows[] = {
     {EXE_ROW(fn::menu::function_67B390), "lanec_menu", "function_67B390", GAME_MEMBER(function_67B390)},
-    {EXE_ROW(fn::menu::HudCommonOverlayScreen_Register), "lanec_menu", "HudCommonOverlayScreen_Register", GAME_MEMBER(HudCommonOverlayScreen_Register)},
-    {EXE_ROW(fn::menu::HudCommonOverlayScreen_Enter), "lanec_menu", "HudCommonOverlayScreen_Enter", GAME_STDCALL(HudCommonOverlayScreen_Enter)},
-    {EXE_ROW(fn::menu::HudCommonOverlayScreen_Exit), "lanec_menu", "HudCommonOverlayScreen_Exit", GAME_STDCALL(HudCommonOverlayScreen_Exit)},
     {EXE_ROW(fn::menu::HudCursorScreen_Destruct), "lanec_menu", "HudCursorScreen_Destruct", GAME_MEMBER(HudCursorScreen_Destruct)},
     {EXE_ROW(fn::menu::HudCursorScreen_Enter), "lanec_menu", "HudCursorScreen_Enter", GAME_MEMBER(HudCursorScreen_Enter)},
     {EXE_ROW(fn::menu::HudCursorScreen_CollectChildren), "lanec_menu", "HudCursorScreen_CollectChildren", GAME_MEMBER(HudCursorScreen_CollectChildren)},
@@ -237,9 +209,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::HudScreenSlot46_CollectChildrenNoOp), "lanec_menu", "HudScreenSlot46_CollectChildrenNoOp", GAME_STDCALL(HudScreenSlot46_CollectChildrenNoOp)},
     {s32(game::exe::fn::shared::fn_68A480), "lanec_menu", "sub_68A480", enter_68A480},
     {s32(game::exe::fn::shared::fn_68A550), "lanec_menu", "sub_68A550", enter_68A550},
-    {EXE_ROW(fn::menu::HudBinocularsOverlayScreen_CollectChildrenNoOp), "lanec_menu", "HudBinocularsOverlayScreen_CollectChildrenNoOp", GAME_STDCALL(HudBinocularsOverlayScreen_CollectChildrenNoOp)},
     {s32(game::exe::fn::shared::fn_68A650), "lanec_menu", "sub_68A650", enter_68A650},
-    {EXE_ROW(fn::menu::HudCommonOverlayScreen_GetScreenId), "lanec_menu", "HudCommonOverlayScreen_GetScreenId", GAME_STDCALL(HudCommonOverlayScreen_GetScreenId)},
 };
 const bool installed = install(rows);
 }  // namespace

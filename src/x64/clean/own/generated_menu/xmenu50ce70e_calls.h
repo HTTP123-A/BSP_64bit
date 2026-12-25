@@ -112,15 +112,15 @@ inline s32 TacticalLibraryEntry_Destruct(Word self) { return callVia<s32>(k3_004
 inline s32 VehicleClassLua_GetType(Word a1, Word a2) { return callVia<s32>(k3_004FD7C0, game::exe::fn::script::BSP_VehicleClassLua_GetType, 0, {a1, a2}); }
 inline s32 TacticalLibraryScreen_ShowUnlocksPage(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::other::BSP_TacticalLibraryScreen_ShowUnlocksPage, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline s32 TacticalLibraryScreen_ShowOrderOfBattlePage(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::other::BSP_TacticalLibraryScreen_ShowOrderOfBattlePage, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
-inline s32 AwardRecord_DestroyActualStorage(Word self) { return callVia<s32>(k3_00501FA0, game::exe::fn::other::BSP_AwardRecord_DestroyActualStorage, self); }
-inline s32 AwardRecord_Destroy(Word self) { return callVia<s32>(k3_005020A0, game::exe::fn::other::BSP_AwardRecord_Destroy, self); }
+inline s32 AwardRecord_DestroyActualStorage(Word self) { return callVia<s32>(k3_00501FA0, game::exe::fn::awards::destroyRecord, self); }
+inline s32 AwardRecord_Destroy(Word self) { return callVia<s32>(k3_005020A0, game::exe::fn::awards::destroyNamedRecord, self); }
 inline s32 TacticalLibraryScreen_ShowCurrentEntry(Word self) { return callVia<s32>(k3_00504C60, game::exe::fn::other::BSP_TacticalLibraryScreen_ShowCurrentEntry, self); }
 inline s32 function_504FF0() { return callVia<s32>(k3_00504FF0, game::exe::fn::menu::fn_504FF0, 0); }
 inline s32 TMPL_Rec2C_DestroyRange(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_005052B0, game::exe::fn::other::TMPL_Rec2C_DestroyRange_005052b0, self, edx_, {a1, a2}); }
 inline Object_15* STL_LibraryEntryVector_At(Word self, Word ebx_, Word ebp_, Word a1) { return callWith<Object_15*>(game::exe::fn::other::STL_LibraryEntryVector_At_005056c0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}, {&Cpu::ebp, ebp_}}, {a1}); }
 inline s32 function_505DE0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00505DE0, game::exe::fn::menu::fn_505DE0, self, {a1, a2, a3, a4, a5}); }
 inline s32 TMPL_Rec2C_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00505F10, game::exe::fn::other::TMPL_Rec2C_CopyConstruct_00505f10, self, {a1}); }
-inline s32 AwardRecord_Construct(Word self) { return callVia<s32>(k3_00506270, game::exe::fn::other::BSP_AwardRecord_Construct, self); }
+inline s32 AwardRecord_Construct(Word self) { return callVia<s32>(k3_00506270, game::exe::fn::awards::constructRecord, self); }
 inline s32 TacticalLibraryScreen_ShowCurrentEntryDetail(Word self) { return callVia<s32>(k3_00506550, game::exe::fn::other::BSP_TacticalLibraryScreen_ShowCurrentEntryDetail, self); }
 inline s32 StringVector_Assign(Word self, Word a1) { return callVia<s32>(k3_00506C80, game::exe::fn::other::BSP_StringVector_Assign, self, {a1}); }
 inline s32 function_507020(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_00507020, game::exe::fn::other::fn_507020, self, edx_, {a1, a2, a3, a4}); }
@@ -130,13 +130,13 @@ inline s32 function_50A1B0(Word a1, Word a2, Word a3) { return callVia<s32>(k3_0
 inline s32 TacticalLibrary_ReadVehicleClassRow(Word ebx_, Word a1, Word a2, Word a3, Word a4) { return callWith<s32>(game::exe::fn::other::BSP_TacticalLibrary_ReadVehicleClassRow, {{&Cpu::ebx, ebx_}}, {a1, a2, a3, a4}); }
 inline s32 function_50AD00(Word self, Word a1) { return callVia<s32>(k3_0050AD00, game::exe::fn::other::fn_50AD00, self, {a1}); }
 inline s32 function_50ADF0(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0050ADF0, game::exe::fn::menu::fn_50ADF0, self, {a1, a2, a3}); }
-inline s32 AwardTable_ConstructStringRecordPair(Word self, Word a1, Word a2) { return callVia<s32>(k3_0050AE60, game::exe::fn::other::BSP_AwardTable_ConstructStringRecordPair, self, {a1, a2}); }
+inline s32 AwardTable_ConstructStringRecordPair(Word self, Word a1, Word a2) { return callVia<s32>(k3_0050AE60, game::exe::fn::awards::constructNamedRecord, self, {a1, a2}); }
 inline s32 TacticalLibraryScreen_RebuildEntryList(Word self) { return callVia<s32>(k3_0050B440, game::exe::fn::other::BSP_TacticalLibraryScreen_RebuildEntryList, self); }
 inline s32 TacticalLibraryScreen_ShowSelectedGroup(Word self) { return callVia<s32>(k3_0050B730, game::exe::fn::other::BSP_TacticalLibraryScreen_ShowSelectedGroup, self); }
 inline s32 function_50D810(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0050D810, game::exe::fn::other::fn_50D810, self, {a1, a2, a3}); }
 inline s32 TMPL_Rec2CVector_InsertN(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_0050DA40, game::exe::fn::other::TMPL_Rec2CVector_InsertN_0050da40, self, {a1, a2, a3, a4}); }
 inline s32 function_50E110(Word self, Word a1) { return callVia<s32>(k3_0050E110, game::exe::fn::other::fn_50E110, self, {a1}); }
-inline Object_28* function_50E1C0(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_28*>(k3_0050E1C0, game::exe::fn::other::fn_50E1C0, self, {a1, a2, a3, a4}); }
+inline Object_28* function_50E1C0(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_28*>(k3_0050E1C0, game::exe::fn::awards::insertRecord, self, {a1, a2, a3, a4}); }
 inline s32 TacticalLibraryScreen_OpenEntryAsUnlocks(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0050E3C0, game::exe::fn::other::BSP_TacticalLibraryScreen_OpenEntryAsUnlocks, self, {a1, a2, a3}); }
 inline s32 TacticalLibraryScreen_RefreshEntryDetail(Word self) { return callVia<s32>(k3_00510C20, game::exe::fn::other::BSP_TacticalLibraryScreen_RefreshEntryDetail, self); }
 inline s32 TacticalLibraryScreen_ToggleView(Word self) { return callVia<s32>(k3_00511B40, game::exe::fn::other::BSP_TacticalLibraryScreen_ToggleView, self); }

@@ -38,7 +38,7 @@ inline float& g_F88C28 = global<float>(game::exe::var::data::data_F88C28);
 inline Ref<XenonSystemManager>& g_F8ABE8 = global<Ref<XenonSystemManager>>(game::exe::var::users);
 inline s32& g_F8D394 = global<s32>(game::exe::var::mission::renderer);
 namespace exe {
-inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, self); }
+inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::users::hasSelectedUser, self); }
 inline s32 function_A4D416(Word a1) { return callVia<s32>(k3_00A4D416, game::exe::fn::network::fn_A4D416, 0, {a1}); }
 inline s32 function_A4D42E(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A4D42E, game::exe::fn::network::fn_A4D42E, 0, {a1, a2, a3}); }
 inline s32 function_A4D46A(Word a1) { return callVia<s32>(k3_00A4D46A, game::exe::fn::menu::revertVideoCall, 0, {a1}); }
@@ -65,7 +65,7 @@ inline s32 FrontEndManager_PushInterfaceRequest(Word self, Word a1, Word a2) { r
 inline u8 FrontEnd_ActionEdgeOrRepeat(Word self, Word a1) { return callVia<u8>(k3_004D92B0, game::exe::fn::input::actionRepeats, self, {a1}); }
 inline s32 FrontEndFrame_Select(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00518D60, game::exe::fn::app::BSP_FrontEndFrame_Select, self, edx_, {a1, a2}); }
 inline s32 ControlLayoutScreen_SetPayload(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00527C80, game::exe::fn::weapons::BSP_ControlLayoutScreen_SetPayload, self, {a1, a2, a3, a4}); }
-inline s32 NativeString_ConstructByte(Word self, Word a1) { return callVia<s32>(k3_00531030, game::exe::fn::other::BSP_NativeString_ConstructByte, self, {a1}); }
+inline s32 NativeString_ConstructByte(Word self, Word a1) { return callVia<s32>(k3_00531030, game::exe::fn::text::constructCharacter, self, {a1}); }
 inline s32 MenuPromptScreen_Raise(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11) { return callVia<s32>(k3_00531B00, game::exe::fn::menuPromptScreen::raise, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11}); }
 inline bool MainMenu_CheckAccountGate(Word self) { return callVia<bool>(k3_00585810, game::exe::fn::hud::BSP_MainMenu_CheckAccountGate, self); }
 inline bool MainMenu_CheckConnectionGate(Word ebx_) { return callWith<bool>(game::exe::fn::hud::BSP_MainMenu_CheckConnectionGate, {{&Cpu::ebx, ebx_}}, {}); }

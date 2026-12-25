@@ -172,12 +172,15 @@ TrafficStringPair* TrafficStringPair_CopyConstruct(TrafficStringPair* self, Stri
 
 // 48E840
 s32 EnumSymbol_ReadWord(EnumSymbol* self, s32 arg1) {
+    if (!self) return 0;                                                  // memreview: the enum itself is missing (EnumTable_ReadWord named it in the log)
     s32 local{};
     local = arg1;
     String string{};
     exe::NativeString_Assign(&string, local);
-    auto* node = exe::EnumSymbol_FindNode(advance(self, 4), &string, &local);
-    const s32 value_8 = node->field_8;
+    auto* node = self ? exe::EnumSymbol_FindNode(advance(self, 4), &string, &local) : nullptr;      // no enum: EnumTable_ReadWord did not know its name
+    // by hand: a word that is in no enum read +8 of a null node, as the exe does. Now the log names it and it counts as 0
+    if (!node) ::x32::glog("scene: '%s' is no word of its enum: taken as 0", string.characters.address ? pointer<const char>(string.characters.address) : "");
+    const s32 value_8 = node ? node->field_8 : 0;
     string.destroy();
     return value_8;
 }
@@ -210,7 +213,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::app::BSP_ClassEntity37_SEntityInitBase), "auto_scene", "ClassEntity37_SEntityInitBase", GAME_MEMBER(ClassEntity37_SEntityInitBase)},
     {EXE_ROW(fn::scene::TrafficStringPair_Construct), "auto_scene", "TrafficStringPair_Construct", GAME_MEMBER(TrafficStringPair_Construct)},
     {EXE_ROW(fn::scene::TrafficStringPair_CopyConstruct), "auto_scene", "TrafficStringPair_CopyConstruct", GAME_MEMBER(TrafficStringPair_CopyConstruct)},
-    {EXE_ROW(fn::other::BSP_EnumSymbol_ReadWord), "auto_scene", "EnumSymbol_ReadWord", GAME_MEMBER(EnumSymbol_ReadWord)},
+    {EXE_ROW(fn::sceneEnumeration::valueOf), "auto_scene", "EnumSymbol_ReadWord", GAME_MEMBER(EnumSymbol_ReadWord)},
     {EXE_ROW(fn::other::BSP_ScenePropertyBag_Contains), "auto_scene", "ScenePropertyBag_Contains", GAME_MEMBER(ScenePropertyBag_Contains)},
 };
 extern "C" const x32::Fn k3a_0048CBB0 = GAME_MEMBER(Manager21D0_IsEntryActiveAndSet); extern "C" void k3_0048CBB0(x32::Cpu& c) { k3a_0048CBB0(c); }   // K3 direct target

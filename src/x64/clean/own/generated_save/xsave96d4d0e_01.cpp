@@ -12,87 +12,6 @@ s32 HitWarning_SaveArchive(HitWarning* self, Object_2* object) {
     return callVirtual<s32>(object, 3, {0, kText_areaexclusion, 3, self->field_84});
 }
 
-// 96E3A0
-void ArchiveWriter_SaveEntitySet(ArchiveWriter* self, Object_4* object, s32 arg1, s32 arg2) {
-    callVirtual(self, 1, {arg1, arg2});
-    auto* child_0 = object->field_4.field_4->field_0.get();
-    auto* object2 = &object->field_4;
-    Object_6 local{};
-    local.field_4.address = addressOf(child_0);
-    local.field_0.address = addressOf(object2);
-    s32 value = 0;
-    for (;;) {
-        local.field_C.address = object2->field_4.address;
-        if (!local.field_0.address || local.field_0.address != addressOf(object2))
-            call(::game::exe::fn::crt::invalidParameter, 0);
-        if (child_0 == local.field_C.get()) {
-            callVirtual(self, 2);
-            return;
-        }
-        if (!local.field_0.address) call(::game::exe::fn::crt::invalidParameter, 0);
-        if (local.field_4.address == at<u32>(local.field_0.address, 4))
-            call(::game::exe::fn::crt::invalidParameter, 0);
-        callVirtual(self, 3, {1, value, 1, child_0->field_C});
-        exe::function_96A070(&local);
-        child_0 = local.field_4.get();
-        ++value;
-    }
-}
-
-// 96E460
-void ArchiveWriter_SaveIntSet(ArchiveWriter* self, Object_8* object, s32 arg1, s32 arg2) {
-    callVirtual(self, 1, {arg1, arg2});
-    auto* child_0 = object->field_4.field_4->field_0.get();
-    auto* object2 = &object->field_4;
-    Object_10 local{};
-    local.field_4.address = addressOf(child_0);
-    local.field_0.address = addressOf(object2);
-    s32 value = 0;
-    for (;;) {
-        local.field_C.address = object2->field_4.address;
-        if (!local.field_0.address || local.field_0.address != addressOf(object2))
-            call(::game::exe::fn::crt::invalidParameter, 0);
-        if (child_0 == local.field_C.get()) {
-            callVirtual(self, 2);
-            return;
-        }
-        if (!local.field_0.address) call(::game::exe::fn::crt::invalidParameter, 0);
-        if (local.field_4.address == at<u32>(local.field_0.address, 4))
-            call(::game::exe::fn::crt::invalidParameter, 0);
-        callVirtual(self, 3, {1, value, 1, child_0->field_C});
-        exe::function_969B50(&local);
-        child_0 = local.field_4.get();
-        ++value;
-    }
-}
-
-// 96E520
-void ArchiveWriter_SaveBoolSet(ArchiveWriter* self, Object_12* object, s32 arg1, s32 arg2) {
-    callVirtual(self, 1, {arg1, arg2});
-    auto* object2 = as<Object_14>(advance(object, 4));
-    auto* child_4 = (*object->field_8.get()).get();
-    Object_13 local{};
-    local.field_4.address = addressOf(child_4);
-    local.field_0.address = addressOf(object2);
-    s32 value = 0;
-    for (;;) {
-        local.field_C.address = object2->field_4.address;
-        if (!local.field_0.address || local.field_0.address != addressOf(object2))
-            call(::game::exe::fn::crt::invalidParameter, 0);
-        if (child_4 == local.field_C.get()) {
-            callVirtual(self, 2);
-            return;
-        }
-        if (!local.field_0.address) call(::game::exe::fn::crt::invalidParameter, 0);
-        if (local.field_4.address == at<u32>(local.field_0.address, 4))
-            call(::game::exe::fn::crt::invalidParameter, 0);
-        callVirtual(self, 3, {1, value, 3, child_4->field_C});
-        exe::function_96A200(&local);
-        child_4 = local.field_4.get();
-        ++value;
-    }
-}
-
 // 96F6A0
 Object_17* function_96F6A0(Length_error_std* self, Object_17* object, u32 arg2, Object_18* object2, u8* to) {
     if (u32(self->field_8) >= u32(-2)) {
@@ -355,9 +274,6 @@ s32 ReconWarning_LoadArchive(ReconWarning* self, Observer* observer) {
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::save::HitWarning_SaveArchive), "auto_save", "HitWarning_SaveArchive", GAME_MEMBER(HitWarning_SaveArchive)},
-    {EXE_ROW(fn::files::BSP_ArchiveWriter_SaveEntitySet), "auto_save", "ArchiveWriter_SaveEntitySet", GAME_REGISTERS(ArchiveWriter_SaveEntitySet)},
-    {EXE_ROW(fn::files::BSP_ArchiveWriter_SaveIntSet), "auto_save", "ArchiveWriter_SaveIntSet", GAME_REGISTERS(ArchiveWriter_SaveIntSet)},
-    {EXE_ROW(fn::files::BSP_ArchiveWriter_SaveBoolSet), "auto_save", "ArchiveWriter_SaveBoolSet", GAME_REGISTERS(ArchiveWriter_SaveBoolSet)},
     {EXE_ROW(fn::save::fn_96F6A0), "auto_save", "function_96F6A0", GAME_MEMBER(function_96F6A0)},
     {EXE_ROW(fn::save::function_970F00), "auto_save", "function_970F00", GAME_STDCALL(function_970F00)},
     {EXE_ROW(fn::save::function_971190), "auto_save", "function_971190", GAME_MEMBER(function_971190)},
@@ -365,9 +281,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::files::BSP_EntityWarning_LoadArchive), "auto_save", "EntityWarning_LoadArchive", GAME_MEMBER(EntityWarning_LoadArchive)},
     {EXE_ROW(fn::save::ReconWarning_LoadArchive), "auto_save", "ReconWarning_LoadArchive", GAME_MEMBER(ReconWarning_LoadArchive)},
 };
-extern "C" const x32::Fn k3a_0096E3A0 = GAME_REGISTERS(ArchiveWriter_SaveEntitySet); extern "C" void k3_0096E3A0(x32::Cpu& c) { k3a_0096E3A0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0096E460 = GAME_REGISTERS(ArchiveWriter_SaveIntSet); extern "C" void k3_0096E460(x32::Cpu& c) { k3a_0096E460(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0096E520 = GAME_REGISTERS(ArchiveWriter_SaveBoolSet); extern "C" void k3_0096E520(x32::Cpu& c) { k3a_0096E520(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0096F6A0 = GAME_MEMBER(function_96F6A0); extern "C" void k3_0096F6A0(x32::Cpu& c) { k3a_0096F6A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00971310 = GAME_MEMBER(function_971310); extern "C" void k3_00971310(x32::Cpu& c) { k3a_00971310(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00976C60 = GAME_MEMBER(EntityWarning_LoadArchive); extern "C" void k3_00976C60(x32::Cpu& c) { k3a_00976C60(c); }   // K3 direct target

@@ -2,7 +2,8 @@
 #   python -B tools/build/exe_names.py          writes the three headers, and src/x64/clean/own/exe/addresses.h (the same names as constants for src/x64)
 #   python -B tools/build/exe_names.py check    fails when a header is old, or when a source file of src/game or src/x64/clean/own has more raw addresses
 #                                               of the game than src/game/exe/raw_baseline.tsv allows (build.py runs this before it compiles; player.py should too)
-#   python -B tools/build/exe_names.py count    writes raw_baseline.tsv anew: do it after addresses went away, never to let new ones in
+#                                               The limits themselves only go down: one above that of the branch main fails too (24.12: 0c0ff907e had raised 30)
+#   python -B tools/build/exe_names.py count    writes the baselines anew: do it after addresses went away. It refuses to raise a limit (that baseline stays as it was)
 #   python -B tools/build/exe_names.py generated  the raw addresses per machine-made folder of own (generated_*, lanec_*): src/game/exe/generated_baseline.tsv,
 #                                               a second ratchet that check and count keep too (tools/build/name_generated.py names them)
 # A raw address = a number 0x401000 .. 0x1260FFF in C++ text, outside comments, outside src/game/exe and outside the rows that say which function
@@ -137,6 +138,27 @@ def value_census():
                 p = d + '/' + f; n = values(p)
                 if any(n): out[p[len(ROOT) + 1:]] = n
     return out
+# ---- the limits (raw_baseline.tsv, value_baseline.tsv, generated_baseline.tsv) only go down
+def limits(text): return {l.split('\t')[-1]: tuple(int(x) for x in l.split('\t')[:-1]) for l in text.splitlines() if l.strip() and not l.startswith('#')}
+def raised(old, new):
+    """[(path, new limit, old limit)] that went up. A path that old does not have (a file that moved) may take over what the paths that are gone had"""
+    if not old: return []
+    zero = (0,) * len(next(iter(old.values()))); up = [(p, n, old[p]) for p, n in sorted(new.items()) if p in old and any(a > b for a, b in zip(n, old[p]))]
+    fresh = [(p, n, zero) for p, n in sorted(new.items()) if p not in old and any(n)]; gone = [n for p, n in old.items() if p not in new]
+    return up + (fresh if any(sum(f[1][i] for f in fresh) > sum(g[i] for g in gone) for i in range(len(zero))) else [])
+def told(up): return ''.join('\n   %s: %s, before %s' % (p, ' '.join(map(str, n)), ' '.join(map(str, o))) for p, n, o in up)
+def read(path): return open(path, encoding='utf-8').read() if os.path.exists(path) else ''
+def ratchet(ref='main'):                                                     # the committed limits against those of the installed release
+    import subprocess
+    for path in (BASELINE, VALUES, GEN_BASELINE):
+        name = path[len(ROOT) + 1:]; r = subprocess.run(['git', 'show', ref + ':' + name], cwd=ROOT, capture_output=True, creationflags=0x08000000 if os.name == 'nt' else 0)
+        if r.returncode: print('exe_names: WARNING: %s not compared with the one of %s: %s' % (name, ref, r.stderr.decode('utf-8', 'replace').strip()[:160])); continue
+        up = raised(limits(r.stdout.decode('utf-8')), limits(read(path)))
+        if up: sys.exit('exe_names: %s has limits above those of %s. They only go down: name the numbers (own/CONVENTIONS.md), do not raise the limit:%s' % (name, ref, told(up)))
+def write_limits(path, head, new):
+    up = raised(limits(read(path)), new)
+    if up: sys.exit('exe_names count: nothing written to %s, it would raise limits, and they only go down. Name the new numbers instead (exe_names.py list PATH):%s' % (path[len(ROOT) + 1:], told(up)))
+    open(path, 'w', encoding='utf-8', newline='\n').write(head + ''.join('%s\t%s\n' % ('\t'.join(map(str, n)), p) for p, n in sorted(new.items())))
 def by_folder(c):
     g = collections.OrderedDict()
     for p, (a, h) in sorted(c.items()):
@@ -152,8 +174,7 @@ def generated():                                                             # m
 def generated_check(write=False):
     c = generated()
     if write:
-        open(GEN_BASELINE, 'w', newline='\n').write('# generated_baseline.tsv - raw addresses of the game per machine-made folder of src/x64/clean/own (exe_names.py count). Only goes down.\n' +
-                                                   ''.join('%d\t%s\n' % (n, d) for d, n in sorted(c.items())))
+        write_limits(GEN_BASELINE, '# generated_baseline.tsv - raw addresses of the game per machine-made folder of src/x64/clean/own (exe_names.py count). Only goes down.\n', {d: (n,) for d, n in c.items()})
         print('%d raw addresses in %d machine-made folders' % (sum(c.values()), len(c))); return
     allowed = {}
     if os.path.exists(GEN_BASELINE):
@@ -199,8 +220,7 @@ def main():
             if not os.path.exists(p) or open(p, encoding='utf-8').read() != text: open(p, 'w', encoding='utf-8', newline='\n').write(text); print('wrote', p)
         return
     if what == 'count':
-        c = census(); open(BASELINE, 'w', newline='\n').write('# raw_baseline.tsv - raw addresses of the game per source file (exe_names.py count). Only goes down.\n' +
-                                                              ''.join('%d\t%s\n' % (n, p) for p, n in sorted(c.items()))); print('%d raw addresses in %d files' % (sum(c.values()), len(c)))
+        c = census(); write_limits(BASELINE, '# raw_baseline.tsv - raw addresses of the game per source file (exe_names.py count). Only goes down.\n', {p: (n,) for p, n in c.items()}); print('%d raw addresses in %d files' % (sum(c.values()), len(c)))
     if what == 'values':                                                     # per folder of own: address definitions, hex values
         for k, (a, h) in by_folder(value_census()).items(): print('%-16s names %4d  hex %5d' % (k, a, h))
         return
@@ -210,8 +230,8 @@ def main():
                 ls = []; values(ROOT + '/' + p, ls); print('%s: %d %d' % ((p,) + values(ROOT + '/' + p))); print(''.join('   %s\n' % l for l in ls), end='')
         return
     if what == 'count':
-        c = value_census(); open(VALUES, 'w', newline='\n').write('# value_baseline.tsv - per file of src/x64/clean/own: address definitions outside exe.tsv, hex numbers that are no flag, address or\n'
-            '# struct layout (exe_names.py count; own/CONVENTIONS.md). Only goes down.\n' + ''.join('%d\t%d\t%s\n' % (a, h, p) for p, (a, h) in sorted(c.items())))
+        c = value_census(); write_limits(VALUES, '# value_baseline.tsv - per file of src/x64/clean/own: address definitions outside exe.tsv, hex numbers that are no flag, address or\n'
+            '# struct layout (exe_names.py count; own/CONVENTIONS.md). Only goes down.\n', c)
         print('values: %d address definitions, %d hex numbers in %d files' % (sum(a for a, h in c.values()), sum(h for a, h in c.values()), len(c))); generated_check(True); return
     if what == 'generated':
         for d, n in sorted(generated().items()): print('%7d  %s' % (n, d))
@@ -229,17 +249,20 @@ def main():
         if os.path.exists(BASELINE):
             for line in open(BASELINE):
                 if line.strip() and not line.startswith('#'): n, p = line.rstrip('\n').split('\t'); allowed[p] = int(n)
+        ratchet()
         c = census(); more = [(p, n, allowed.get(p, 0)) for p, n in sorted(c.items()) if n > allowed.get(p, 0)]
         fewer = [p for p, n in allowed.items() if c.get(p, 0) < n]
         if fewer: print('exe_names: fewer raw addresses than the baseline in %d files: run "python -B tools/build/exe_names.py count" to keep it so' % len(fewer))
-        if more: sys.exit('exe_names: new raw addresses of the game (name them in src/game/exe/exe.tsv):\n' + '\n'.join('   %s: %d, allowed %d' % m for m in more))
-        print('exe_names: %d raw addresses in %d files, none new' % (sum(c.values()), len(c)))
+        bad = ''                                                             # one kind of fault must not hide the other: both are told, then it fails
+        if more: bad = 'exe_names: new raw addresses of the game (name them in src/game/exe/exe.tsv):\n' + '\n'.join('   %s: %d, allowed %d' % m for m in more)
+        else: print('exe_names: %d raw addresses in %d files, none new' % (sum(c.values()), len(c)))
         allowed = {}
         if os.path.exists(VALUES):
             for line in open(VALUES):
                 if line.strip() and not line.startswith('#'): a, h, p = line.rstrip('\n').split('\t'); allowed[p] = (int(a), int(h))
         v = value_census(); worse = [(p, n, allowed.get(p, (0, 0))) for p, n in sorted(v.items()) if n[0] > allowed.get(p, (0, 0))[0] or n[1] > allowed.get(p, (0, 0))[1]]
-        if worse: sys.exit('exe_names: new address definitions or hex numbers in own (see own/CONVENTIONS.md; exe_names.py list PATH):\n' + '\n'.join('   %s: %s, allowed %s' % w for w in worse))
+        if worse: bad += '\n' * bool(bad) + 'exe_names: new address definitions or hex numbers in own (see own/CONVENTIONS.md; exe_names.py list PATH):\n' + '\n'.join('   %s: %s, allowed %s' % w for w in worse)
+        if bad: sys.exit(bad)
         print('exe_names: own has %d address definitions and %d hex numbers outside exe.tsv, none new' % (sum(a for a, h in v.values()), sum(h for a, h in v.values()))); generated_check(); return
     sys.exit(__doc__ if False else 'use: exe_names.py [check|count]')
 if __name__ == '__main__': main()

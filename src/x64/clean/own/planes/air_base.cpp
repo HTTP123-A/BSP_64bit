@@ -1,6 +1,7 @@
 // air_base.cpp - stock and slots of a carrier or an airfield, and the squadrons that wait to leave the hangar.
 #include "../shared/owners.h"
 #include "air_base.h"
+#include "loadout_number.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::planes {
@@ -284,7 +285,7 @@ s32 launch(AirBase* base, s32 kind, s32 planes, s32 ordnance) {              // 
     Slot& s = *base->slot(number);
     auto* cls = call<PlaneClass*>(::game::exe::fn::plane::classOf, kind);
     setClass(&s, cls, planes);
-    s.ordnance = ordnance;
+    s.ordnance = static_cast<s32>(planes_loadout::held(cls, static_cast<u32>(ordnance)));   // memreview
     if (base->starting) {
         call(::game::exe::fn::planes::addStock, base, {cls, planes});
         call(::game::exe::fn::planes::queueSlot, base, {number});

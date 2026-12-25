@@ -8,8 +8,6 @@ namespace game::xscene427eb0 {
 struct Transform;
 struct RandomState;
 struct RandomThreads;
-struct Matrix;
-struct Camera;
 struct GunPlatform;
 struct Object_7;
 struct D3D9Renderer;
@@ -64,18 +62,6 @@ struct RandomThreads {
     u8 unknown_0[0x4];
 };
 static_assert(sizeof(RandomThreads) == 0x4);
-struct Matrix {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Matrix) == 0x4);
-struct Camera {
-    u8 unknown_0[0x5C];
-    u32 flags;
-    Matrix inverseWorld;
-    u8 unknown_64[0x8C];
-    u32 world;
-};
-static_assert(sizeof(Camera) == 0xF4);
 struct GunPlatform {
     u8 unknown_0[0x3C];
     Ref<Object_7> field_3C;

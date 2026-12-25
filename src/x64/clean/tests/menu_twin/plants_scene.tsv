@@ -1,0 +1,122 @@
+make: the time is lost	own/menu/film/scene_actions.cpp	    item->time = time;\n	\n
+make: the name stays as the memory was	own/menu/film/scene_actions.cpp	    item->name.construct();\n	\n
+make: the word stays as the memory was	own/menu/film/scene_actions.cpp	    action->word.construct();\n	\n
+make: the second object stays	own/menu/film/scene_actions.cpp	    action->other.address = 0;\n	\n
+make: offsets not cleared	own/menu/film/scene_actions.cpp	action->offsetX = action->offsetY = action->offsetZ = 0;	action->offsetX = action->offsetY = 0;
+make: pitch not cleared	own/menu/film/scene_actions.cpp	action->number = action->yaw = action->pitch = 0;	action->number = action->yaw = 0;
+make: the kind is not noted	own/menu/film/scene_actions.cpp	    action->kind = KIND;\n	\n
+make: the class table is not set	own/menu/film/scene_actions.cpp	    action->table = TABLE;\n	\n
+make: the effect line has no empty effect	own/menu/film/scene_actions.cpp	KIND == 20) action->effect	KIND == 21) action->effect
+make: two kinds swapped	own/menu/film/scene_actions.cpp	"newSetTarget", GAME_MEMBER((newAction<0, 	"newSetTarget", GAME_MEMBER((newAction<1, 
+make: a wrong table	own/menu/film/scene_actions.cpp	newAction<29, 0xCE5598>	newAction<29, 0xCE5590>
+key: kind 0	own/menu/film/scene_actions.cpp	    key->kind = 1;\n	    key->kind = 0;\n
+key: +18 stays	own/menu/film/scene_actions.cpp	    constructTimed(reinterpret_cast<Timed*>(key), time);\n    key->unknown18 = 0;	    constructTimed(reinterpret_cast<Timed*>(key), time);
+key: another slope	own/menu/film/scene_actions.cpp	kSlope = 50.0f	kSlope = 51.0f
+key: the slope goes up, too	own/menu/film/scene_actions.cpp	{x - kSlope, y, z - kSlope}	{x - kSlope, y - kSlope, z - kSlope}
+key: arriving and leaving swapped	own/menu/film/scene_actions.cpp	key->arriving = {arrivingX, arrivingY, arrivingZ};	key->arriving = {leavingX, leavingY, leavingZ};
+key: the name is not given back	own/menu/film/scene_actions.cpp	    key->unknown18 = unknown18;\n    name.destroy(); 	    key->unknown18 = unknown18;\n    
+key: the name is not taken over	own/menu/film/scene_actions.cpp	    key->name.assign(name);\n	\n
+ride: the parent is looked up as the rider	own/menu/film/scene_actions.cpp	trackOf(action->other.get());	trackOf(who);
+ride: rides without a parent	own/menu/film/scene_actions.cpp	if (!track || !parent) return;	if (!track) return;
+ride: no guard for an object without a track	own/menu/film/scene_actions.cpp	if (!track || !parent) return;	if (!parent) return;
+ride: another time	own/menu/film/scene_actions.cpp	{action->number, parent, &offset, scene->time}	{action->number, parent, &offset, action->time}
+ride: offset with y and z swapped	own/menu/film/scene.h>own/menu/film/scene_actions.cpp	return {offsetX, offsetY, offsetZ};	return {offsetX, offsetZ, offsetY};
+leave: number and time swapped	own/menu/film/scene_actions.cpp	track, {action->number, scene->time}	track, {scene->time, action->number}
+leave: no guard for an object without a track	own/menu/film/scene_actions.cpp	    if (Track* track = call<Track*>(exe::fn::planes::BSP_EngineMovie_FindTrackByEntity, scene, {who})) call(	    Track* track = call<Track*>(exe::fn::planes::BSP_EngineMovie_FindTrackByEntity, scene, {who}); call(
+target: an order without a target	own/menu/film/scene_actions.cpp	    if (!target) return;\n	\n
+target: ships get the order of planes	own/menu/film/scene_actions.cpp	who->isKindOf(kShip) ? exe::var::attackMoveOrder : exe::var::orders	who->isKindOf(kShip) ? exe::var::orders : exe::var::attackMoveOrder
+target: asks the target	own/menu/film/scene_actions.cpp	who->isKindOf(kShip)	target->isKindOf(kShip)
+target: a place, not a unit	own/menu/film/scene_actions.cpp	order{1, 0, target->id	order{0, 1, target->id
+target: the number of the wrong object	own/menu/film/scene_actions.cpp	order{1, 0, target->id	order{1, 0, who->id
+engine: another effect	own/menu/film/scene_actions.cpp	effect("explosion_delayed")	effect("explosion")
+engine: another function	own/menu/film/scene_actions.cpp	callVirtual(unit, 101,	callVirtual(unit, 100,
+bombs: the other step	own/menu/film/scene_actions.cpp	(exe::var::pictureParity) & 1]	(exe::var::pictureParity) ^ 1]
+bombs: always	own/menu/film/scene_actions.cpp	.mayRelease) call	.unknown1[0] || true) call
+periscope: in instead of out	own/menu/film/scene_actions.cpp	action->says("Out")	!action->says("Out")
+stay: another word	own/menu/film/scene_actions.cpp	action->says("Stay")	action->says("Go")
+gear: up and down swapped	own/menu/film/scene_actions.cpp	set(1, 1);\n    else if (action->says("Up")) set(2, 1);	set(2, 1);\n    else if (action->says("Up")) set(1, 1);
+gear: automatic by hand	own/menu/film/scene_actions.cpp	set(0, 0)	set(0, 1)
+climb: the yaw	own/menu/film/scene_actions.cpp	plane->climbAngle = action->number;	plane->climbAngle = action->yaw;
+wings: another word	own/menu/film/scene_actions.cpp	action->says("On")	action->says("Enable")
+points: another place	own/menu/film/scene_actions.cpp	field<u8>(ship, offsetof(Ship, steersForPoints))	field<u8>(ship, 1 + offsetof(Ship, steersForPoints))
+hide: every object	own/menu/film/scene_actions.cpp	if (who->isKindOf(kUnit)) who->isHidden	who->isHidden
+hide: shown	own/menu/film/scene_actions.cpp	action->says("Hide")	!action->says("Hide")
+words: case counts	own/menu/film/scene.h>own/menu/film/scene_actions.cpp	return sameName(word, text);	return word.view() == text;
+shake: both means the place only	own/menu/film/scene_actions.cpp	look = both || 	look = 
+shake: the look only when asked for both	own/menu/film/scene_actions.cpp	place = both || action->says("CameraPos")	place = both
+shake: seconds below 0	own/menu/film/scene_actions.cpp	action->number > 0 ? action->number : 0.0f	action->number
+shake: without a camera	own/menu/film/scene_actions.cpp	    if (!camera) return;\n	\n
+shake: without a scene	own/menu/film/scene_actions.cpp	    if (!scene) return;\n	\n
+shake: look and place swapped	own/menu/film/scene_actions.cpp	if (place) shake(1);\n    if (look) shake(0);	if (place) shake(0);\n    if (look) shake(1);
+binocular: the page is not asked	own/menu/film/scene_actions.cpp	    if (!s->glasses || !s->periscope) return; 	    
+binocular: the periscope stays	own/menu/film/scene_actions.cpp	        show(s->glasses, true);\n        show(s->periscope, false);	        show(s->glasses, true);
+binocular: off takes the frame, too	own/menu/film/scene_actions.cpp	        show(s->glasses, false);\n        show(s->periscope, false);\n	        show(s->frame, false);\n        show(s->glasses, false);\n        show(s->periscope, false);\n
+bars: hidden for shown	own/menu/film/scene_actions.cpp	showBlackBars : exe::fn::hudEngineMovieScreen::hideBlackBars	hideBlackBars : exe::fn::hudEngineMovieScreen::showBlackBars
+black: the numbers swapped	own/menu/film/scene_actions.cpp	{action->number, action->yaw, &noText}	{action->yaw, action->number, &noText}
+effect: longer steps	own/menu/film/scene_actions.cpp	kLongestStep = 0.2f	kLongestStep = 0.25f
+effect: not run ahead	own/menu/film/scene_actions.cpp	ahead > 0; ahead	ahead > 1000; ahead
+effect: the last step is a whole one	own/menu/film/scene_actions.cpp	std::min(ahead, kLongestStep)	kLongestStep
+effect: stays marked as started here	own/menu/film/scene_actions.cpp	    effect->startedHere = 0;\n	\n
+effect: the hold is kept	own/menu/film/scene_actions.cpp	    made.set(nullptr); 	    
+effect: not noted	own/menu/film/scene_actions.cpp	    setRef(action->effect, effect);\n	\n
+effect: the place is old	own/menu/film/scene_actions.cpp	    refreshPlace(who);\n	\n
+effect: ended twice	own/menu/film/scene_actions.cpp	    action->effect.address = 0;\n}	}
+effect: a turned picture	own/menu/film/scene_actions.cpp	{0, 0, 1, 0}, {0, 0, 0, 1}	{0, 0, -1, 0}, {0, 0, 0, 1}
+due: a line acts at its very time	own/menu/film/scene_tracks.cpp	now > next.node->value->time	now >= next.node->value->time
+due: one line at a time	own/menu/film/scene_tracks.cpp	    while (next.node.address != track->actions.head.address && now >	    if (next.node.address != track->actions.head.address && now >
+due: lines of dead objects act	own/menu/film/scene_tracks.cpp	 && !actor->isDead)	)
+due: lines of removed objects act	own/menu/film/scene_tracks.cpp	 && !actor->isRemoved && 	 && 
+stop: the lines act	own/menu/film/scene_tracks.cpp	callVirtual(action, kStop)	callVirtual(action, kAct, {0})
+walk: from the second line	own/menu/film/scene_tracks.cpp	for (at.node = track->actions.head->next;	for (at.node = track->actions.head->next->next;
+rewind: nothing is stopped	own/menu/film/scene_tracks.cpp	    callVirtual(track, kStopActions);\n	\n
+rewind: still rides	own/menu/film/scene_tracks.cpp	    callVirtual(track, kStopActions);\n    track->riding = kOwnPath;	    callVirtual(track, kStopActions);
+rewind: from the end	own/menu/film/scene_tracks.cpp	    track->nextAction.node = track->actions.head->next;	    track->nextAction.node = track->actions.head;
+insert: before lines of the same time	own/menu/film/scene_tracks.cpp	first->value->time > action->time	first->value->time >= action->time
+insert: always first	own/menu/film/scene_tracks.cpp	if (first.address == all.head.address || 	if (true || first.address == all.head.address || 
+insert: before the found one	own/menu/film/scene_tracks.cpp	all.insert(before.node->next.get(), action);	all.insert(before.node.get(), action);
+insert: the track is not wound back	own/menu/film/scene_tracks.cpp	    all.insert(before.node->next.get(), action);\n    callVirtual(track, kRewind);	    all.insert(before.node->next.get(), action);
+off: a longer moment	own/menu/film/scene_tracks.cpp	kMoment = 0.2f	kMoment = 0.21f
+off: the moment is a double	own/menu/film/scene_tracks.cpp	kept(end - kMoment)	kept(end - 0.2)
+off: another speed	own/menu/film/scene_tracks.cpp	kSpeedPerStep = 200.0f	kSpeedPerStep = 5.0f
+off: forwards	own/menu/film/scene_tracks.cpp	(aMomentAgo - key.place) *	(key.place - aMomentAgo) *
+off: the sum keeps all bits	own/menu/film/scene_tracks.cpp	kept(static_cast<double>(seconds) + now)	(static_cast<double>(seconds) + now)
+off: without the offset	own/menu/film/scene_tracks.cpp	placeOnPath(track->parent.get(), now) + track->offset	placeOnPath(track->parent.get(), now)
+off: without a parent	own/menu/film/scene_tracks.cpp	    if (!track->parent) return;\n	\n
+off: the object is not told	own/menu/film/scene_tracks.cpp	    callVirtual(track->actor.get(), 43, {0}); 	    
+off: the offset stays	own/menu/film/scene_tracks.cpp	    track->offset = {};\n	\n
+off: rides on	own/menu/film/scene_tracks.cpp	track->riding = kGettingOff;	track->riding = kGettingOn;
+off: the seconds are not noted	own/menu/film/scene_tracks.cpp	    track->changeSeconds = seconds;\n	\n
+track: lines are due before the first rewind	own/menu/film/scene_tracks.cpp	    track->nextAction.node = track->actions.head; 	    track->nextAction.node = track->actions.head->next; track->nextAction.list.address = 0; 
+track: the roll stays	own/menu/film/scene_tracks.cpp	    track->roll = 0;\n	\n
+track: the directions stay	own/menu/film/scene_tracks.cpp	    for (Vec3& direction : track->directions) direction = {};\n	\n
+track: the cursor stays	own/menu/film/scene_tracks.cpp	    track->keyAt = {};\n	\n
+track: only one key of the change	own/menu/film/scene_tracks.cpp	{&track->changeFrom, &track->changeTo}) call	{&track->changeFrom}) call
+camera: the table of a plain track	own/menu/film/scene_tracks.cpp	    track->table = exe::vtable::FilmCameraTrack;\n	\n
+camera: one list of shakes	own/menu/film/scene_tracks.cpp	    track->lookShakes.construct();\n	\n
+end: a null line is taken down	own/menu/film/scene_tracks.cpp	        if (!action) return;\n	\n
+end: a line is not freed	own/menu/film/scene_tracks.cpp	        release(action);\n	\n
+end: a name is not given back	own/menu/film/scene_tracks.cpp	    track->changeFrom.name.destroy();\n	\n
+end: the names in another order	own/menu/film/scene_tracks.cpp	    track->changeTo.name.destroy();\n    track->changeFrom.name.destroy();	    track->changeFrom.name.destroy();\n    track->changeTo.name.destroy();
+end: the ring of the keys stays	own/menu/film/scene_tracks.cpp	    track->keys.destroy();\n	\n
+end: the names of the keys stay	own/menu/film/scene_tracks.cpp	static void end(menu::scene::Key& key) { key.name.destroy(); }	static void end(menu::scene::Key&) {}
+camera: no shakes	own/menu/film/scene_tracks.cpp	    call(exe::fn::camera::BSP_CameraTrack_UpdateShakes, track);\n	\n
+name: the given one is not given back	own/menu/film/scene_tracks.cpp	    track->actorName.assign(name);\n    name.destroy(); 	    track->actorName.assign(name);\n    
+name: copied by hand	own/menu/film/scene_tracks.cpp	    to->construct(track->actorName);\n	    to->construct(track->actorName.view());\n
+new track: always a plain one	own/menu/film/scene_tracks.cpp	Track* track = isCamera ?	Track* track = false ?
+new track: the name stays	own/menu/film/scene_tracks.cpp	(static_cast<Track*>(allocate(sizeof(Track))));\n    name.destroy();	(static_cast<Track*>(allocate(sizeof(Track))));
+scene: the last track counts	own/menu/film/scene_tracks.cpp	if (track->actor.get() == actor) return track.get();\n    return nullptr;	if (track->actor.get() == actor && track.get() != scene->tracks[0].get()) return track.get();\n    return nullptr;
+scene: another camera	own/menu/film/scene.h>own/menu/film/scene_tracks.cpp	"CameraPosition 01"	"CameraPosition 02"
+scene: one track is left out	own/menu/film/scene_tracks.cpp	for (s32 i = 0; i < scene->tracks.size(); ++i) each	for (s32 i = 0; i + 1 < scene->tracks.size(); ++i) each
+scene: the speed for the time	own/menu/film/scene_tracks.cpp	{ callVirtual(track, kUpdate, {scene->time}); }	{ callVirtual(track, kUpdate, {scene->speed}); }
+scene: rewind keeps the time	own/menu/film/scene_tracks.cpp	    forTracks(scene, [](Track* track) { callVirtual(track, kRewind); });\n    scene->time = 0;	    forTracks(scene, [](Track* track) { callVirtual(track, kRewind); });
+scene: rewind clears too little	own/menu/film/scene_tracks.cpp	0, sizeof scene->unknown08)	0, sizeof scene->unknown08 - 4)
+scene: rewind shows nothing	own/menu/film/scene_tracks.cpp	    updateTracks(scene);\n	\n
+start: not running	own/menu/film/scene_tracks.cpp	    scene->state = 1;\n	\n
+start: the game waits	own/menu/film/scene_tracks.cpp	setCinematic(false, false, true)	setCinematic(true, false, true)
+start: another fade	own/menu/film/scene_tracks.cpp	{0.99f, -0.01f, &noText}	{0.99f, 0.01f, &noText}
+start: the sound stays	own/menu/film/scene_tracks.cpp	{1.0f, 1.0f, &noText}	{1.0f, 0.0f, &noText}
+start: no bars	own/menu/film/scene_tracks.cpp	    call(exe::fn::planes::BSP_HudEngineMovieScreen_ShowBlackBarsImmediate, hudScreen(kHudBlackBars));\n	\n
+clear: a null track is taken down	own/menu/film/scene_tracks.cpp	        if (!track) return;\n	\n
+clear: the tracks stay in the list	own/menu/film/scene_tracks.cpp	    scene->tracks.last = scene->tracks.first;\n	\n
+clear: the memory stays	own/menu/film/scene_tracks.cpp	        release(track);\n	\n
+clear: the time is 0	own/menu/film/scene_tracks.cpp	scene->time = 0.5f	scene->time = 0

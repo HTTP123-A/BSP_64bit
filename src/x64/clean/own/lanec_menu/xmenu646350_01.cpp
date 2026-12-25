@@ -261,11 +261,6 @@ void HudShipViewScreen46_Update(HudShipViewScreen46* self, float x1) {
     }
 }
 
-// 650190
-void HudSubmarineScreen_Enter() {
-
-}
-
 // 650430
 SessionMessage161* SessionMessage161_ScalarDelete(SessionMessage161* self, u32 arg1) {
     self->field_0 = kTable_SessionMessageRoot;
@@ -359,7 +354,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::ShipCaptainCamera_Slot130_GetUnit), "lanec_menu", "ShipCaptainCamera_Slot130_GetUnit", GAME_MEMBER(ShipCaptainCamera_Slot130_GetUnit)},
     {s32(game::exe::fn::shared::fn_64B760), "lanec_menu", "sub_64B760", enter_64B760},
     {EXE_ROW(fn::menu::HudShipViewScreen46_Update), "lanec_menu", "HudShipViewScreen46_Update", GAME_MEMBER(HudShipViewScreen46_Update)},
-    {EXE_ROW(fn::menu::HudSubmarineScreen_Enter), "lanec_menu", "HudSubmarineScreen_Enter", GAME_STDCALL(HudSubmarineScreen_Enter)},
     {EXE_ROW(fn::menu::SessionMessage161_ScalarDelete), "lanec_menu", "SessionMessage161_ScalarDelete", GAME_MEMBER(SessionMessage161_ScalarDelete)},
     {EXE_ROW(fn::menu::HudPeriscopeScreen_Enter), "lanec_menu", "HudPeriscopeScreen_Enter", GAME_MEMBER(HudPeriscopeScreen_Enter)},
     {EXE_ROW(fn::menu::SubmarineCamera_GetViewKind), "lanec_menu", "SubmarineCamera_GetViewKind", GAME_STDCALL(SubmarineCamera_GetViewKind)},

@@ -75,7 +75,7 @@ inline s32 function_BF7CD1(Word a1, Word a2, Word a3, Word a4, Word a5) { return
 inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline char* NativeString_Resize(Word self, Word a1, Word a2) { return callVia<char*>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
-inline s32 LuaMachine_RunString(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_006B8AD0, game::exe::fn::script::BSP_LuaMachine_RunString, self, {a1, a2, a3, a4}); }
+inline s32 LuaMachine_RunString(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_006B8AD0, game::exe::fn::script::runString, self, {a1, a2, a3, a4}); }
 inline s32 EffectComponent_ReadLuaBase(Word self, Word a1) { return callVia<s32>(k3_00868BF0, game::exe::fn::script::BSP_EffectComponent_ReadLuaBase, self, {a1}); }
 inline s32 NativeDwordVector_Reserve(Word self, Word a1) { return callVia<s32>(k3_0086A280, game::exe::fn::other::BSP_NativeDwordVector_Reserve_0086A280, self, {a1}); }
 inline s32 NativeDwordVector_ResizeZeroFill(Word self, Word a1) { return callVia<s32>(k3_0086AA10, game::exe::fn::other::BSP_NativeDwordVector_ResizeZeroFill_0086AA10, self, {a1}); }

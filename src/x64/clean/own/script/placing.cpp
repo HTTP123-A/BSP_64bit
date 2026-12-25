@@ -158,7 +158,7 @@ void getRoleOwner(Call& call) {
 void setBorderZoneParty(Call& call) {
     const Vec3 place = call.vector(0);
     const int32_t side = call.integer(1);
-    if (BorderZone* const zone = borderZoneAt(place)) zone->side = side;
+    if (BorderZone* const zone = borderZoneAt(place)) zone->side = side;   // a place inside the map: the zone behind the nearest border (4C74C0)
 }
 // GetClosestBorderZone(place [, metres behind the border]) -> place
 void getClosestBorderZone(Call& call) {

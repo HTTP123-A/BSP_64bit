@@ -1,0 +1,6 @@
+# started by the test (mission=); until a unit is the player's
+strict
+state 13 300
+unit 200
+mark in the mission
+hints on

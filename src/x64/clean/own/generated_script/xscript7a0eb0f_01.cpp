@@ -417,6 +417,12 @@ void MovieCameraKeyframe_ParseLua(MovieCameraKeyframe* self, Object_4* object, L
             self->field_2C = 3;
             self->field_26 = 0;
             isInteger = exe::LuaObject_GetInteger(advance(&luaObject2, 44));
+            if (!self->startF0.observer_14) {                                // memreview: "deckpos" of a unit that is dead
+                x32::glog("movie camera: deckpos of a unit that is gone, the place stays");
+                exe::LuaObject_Destruct(advance(&luaObject2, 44), isInteger);
+                leave = leave2 = true;
+            }
+            else {
             auto* vehicleCameraArray_BC = self->startF0.observer_14->field_538->vehicleCameraArray_BC.get();
             const s32 value_4 = vehicleCameraArray_BC->field_4;
             EntityHandleTable* entityHandleTable = pointer<EntityHandleTable>(value_4 - 1);
@@ -460,6 +466,7 @@ void MovieCameraKeyframe_ParseLua(MovieCameraKeyframe* self, Object_4* object, L
                     leave = true;
                     leave2 = true;
                 }
+            }
             }
         }
         if (!leave2) {

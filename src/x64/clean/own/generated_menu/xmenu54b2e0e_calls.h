@@ -72,10 +72,10 @@ inline s32 Game_SetGuiLayersVisible(Word self, Word a1) { return callVia<s32>(k3
 inline AwardTracker* AwardTracker_GetSingleton(Word self) { return callVia<AwardTracker*>(k3_004E1CA0, game::exe::fn::hud::awards, self); }
 inline s32 FrontEndScreen_Destruct(Word self) { return callVia<s32>(k3_004F71A0, game::exe::fn::weaponGroups::endScreen, self); }
 inline s32 FrontEndScreen_CommitVisibility(Word self) { return callVia<s32>(k3_004F83B0, game::exe::fn::screen::commitVisibility, self); }
-inline String* NativeString_ConstructByte(Word self, Word a1) { return callVia<String*>(k3_00531030, game::exe::fn::other::BSP_NativeString_ConstructByte, self, {a1}); }
+inline String* NativeString_ConstructByte(Word self, Word a1) { return callVia<String*>(k3_00531030, game::exe::fn::text::constructCharacter, self, {a1}); }
 inline s32 MainMenuCommandBar_HideGlyphWidgets(Word self) { return callVia<s32>(k3_005495A0, game::exe::fn::hud::BSP_MainMenuCommandBar_HideGlyphWidgets, self); }
 inline s32 MainMenuCommandBar_HideAlternateWidgets(Word self) { return callVia<s32>(k3_005495E0, game::exe::fn::hud::BSP_MainMenuCommandBar_HideAlternateWidgets, self); }
-inline String* NativeString_ConcatChar(Word self, Word a1, Word a2) { return callVia<String*>(k3_0054AC10, game::exe::fn::other::BSP_NativeString_ConcatChar_0054ac10, self, {a1, a2}); }
+inline String* NativeString_ConcatChar(Word self, Word a1, Word a2) { return callVia<String*>(k3_0054AC10, game::exe::fn::text::concatCharacter, self, {a1, a2}); }
 inline s32 TMPL_ByteVector_InsertN(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_0054AED0, game::exe::fn::other::TMPL_ByteVector_InsertN_0054aed0, self, {a1, a2, a3, a4}); }
 inline Object_1* TMPL_ByteVector_Insert(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_1*>(k3_0054B2E0, game::exe::fn::other::TMPL_ByteVector_Insert_0054b2e0, self, {a1, a2, a3, a4}); }
 inline s32 function_54B470(Word self, Word a1) { return callVia<s32>(k3_0054B470, game::exe::fn::other::fn_54B470, self, {a1}); }

@@ -1100,9 +1100,9 @@ enum : u32 {
     A_GAME_POLL_SESSION = ::game::exe::fn::network::BSP_Game_PollPlatformSessionEvents,       // thiscall(game)
     A_LOADING_END = ::game::exe::fn::other::BSP_LoadingScreen_End,             // ()
     A_OPTIONS_MENU_CTOR = ::game::exe::fn::hud::BSP_OptionsMenu_Construct, A_MAIN_MENU_CTOR = ::game::exe::fn::hud::BSP_MainMenu_Construct, A_MULTI_MENU_CTOR = ::game::exe::fn::hud::BSP_MultiMenu_Construct,   // thiscall(m) -> eax
-    A_LUA_RUN_STRING = ::game::exe::fn::script::BSP_LuaMachine_RunString,          // thiscall(lm, const char*, 0, 0, 2), ret 10h
+    A_LUA_RUN_STRING = ::game::exe::fn::script::runString,          // thiscall(lm, const char*, 0, 0, 2), ret 10h
     A_MAINMENU_START_MUSIC = ::game::exe::fn::mainMenu::startTitleMusic,    // thiscall(x)
-    A_TREE_FIND_4C8B80 = ::game::exe::fn::shared::fn_4C8B80,        // thiscall(tree, it* out, key*), ret 8 -> eax = it*
+    A_TREE_FIND_4C8B80 = ::game::exe::fn::awards::findCounter,        // thiscall(tree, it* out, key*), ret 8 -> eax = it*
     A_SAVE_MIDWAY_PREEXISTED = ::game::exe::fn::other::BSP_LegacySave_MidwayFolderPreexisted,  // thiscall(save) -> al
     A_AWARD_ACHIEVEMENT_ID = ::game::exe::fn::other::BSP_AwardRegistry_GetAchievementId,    // thiscall(reg, str*), ret 4 -> eax
     A_XENON_LIVE_ENABLED = ::game::exe::fn::other::BSP_XenonSystemManager_IsLiveEnabledAccount,      // thiscall(x) -> al

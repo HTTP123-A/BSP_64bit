@@ -77,13 +77,27 @@ WeatherConfig* WeatherConfig_Construct(WeatherConfig* self) {
 }
 
 // 4E9F80
+void letGoOfBag(BulletClass& argument) {                                    // the bag is an argument by value: this function ends it
+    if (auto* bag = argument.scenePropertyBag_0.get()) letGo(bag);
+    argument.scenePropertyBag_0.address = 0;
+}
 s32 SceneWaterMine_Instantiate(s32 extra, u32, s32 arg2, ScenePropertyBag* scenePropertyBag, s32 arg4) {
     BulletClass& bulletClass = argumentObject<BulletClass>(3);
     auto* scenePropertyBag_0 = bulletClass.scenePropertyBag_0.get();
     auto* find = exe::ScenePropertyBag_Find(scenePropertyBag_0, kText_Type);
+    auto* find2 = exe::ScenePropertyBag_Find(scenePropertyBag_0, kText_Party);
+    if (!find || !find2) {                                                   // memreview
+        x32::glog("scene: a water mine without Type or Party is left out");
+        letGoOfBag(bulletClass);
+        return 0;
+    }
     auto* acquireAndFinalise = exe::BulletClass_AcquireAndFinalise(&bulletClass, find->field_C);
     auto* acquireAndFinalise2 = (*acquireAndFinalise).get();
-    auto* find2 = exe::ScenePropertyBag_Find(scenePropertyBag_0, kText_Party);
+    if (!acquireAndFinalise2) {
+        x32::glog("scene: a water mine of class %d, which does not exist, is left out", find->field_C);
+        letGoOfBag(bulletClass);
+        return 0;
+    }
     auto* result = callVirtual<Object_24*>(acquireAndFinalise2, 8, {0, find2->field_C, arg2 + 48, arg2 + 32, 0, 0, 0});
     const s32 value_CC = result->field_CC;
     auto* scenePropertyBag_02 = bulletClass.scenePropertyBag_0.get();

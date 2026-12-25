@@ -29,7 +29,7 @@ void Settings_RestoreSelectedUserControls(Settings* self) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::other::BSP_Settings_RestoreSelectedUserControls), "menu_settings_restore_selected_user_controls", "Settings_RestoreSelectedUserControls", GAME_MEMBER(Settings_RestoreSelectedUserControls)},
+    {EXE_ROW(fn::settings::restoreUserControls), "menu_settings_restore_selected_user_controls", "Settings_RestoreSelectedUserControls", GAME_MEMBER(Settings_RestoreSelectedUserControls)},
 };
 extern "C" const x32::Fn k3a_008D45D0 = GAME_MEMBER(Settings_RestoreSelectedUserControls); extern "C" void k3_008D45D0(x32::Cpu& c) { k3a_008D45D0(c); }   // K3 direct target
 const bool installed = install(rows);

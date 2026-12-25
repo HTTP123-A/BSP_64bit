@@ -15,8 +15,8 @@ inline s32 function_AD41F0(Word self, Word a1) { return callVia<s32>(k3_00AD41F0
 inline Object_10* STL_Tree_BuyHeadNode() { return callVia<Object_10*>(k3_00AD42C0, game::exe::fn::other::STL_Tree_BuyHeadNode_00ad42c0, 0); }
 inline Object_2* STL_Tree_LboundU16(Word self, Word a1, Word a2) { return callVia<Object_2*>(k3_00AD4370, game::exe::fn::other::STL_Tree_LboundU16_00ad4370, self, {a1, a2}); }
 inline s32 Font_LoadGlyphDataAndTextures(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00AD4C30, game::exe::fn::render::BSP_Font_LoadGlyphDataAndTextures, self, {a1, a2, a3, a4, a5}); }
-inline SizedStoragePool* NativePooledText_Construct(Word self, Word a1) { return callVia<SizedStoragePool*>(k3_00AF5660, game::exe::fn::hud::BSP_NativePooledText_Construct, self, {a1}); }
-inline Ref<SizedStoragePool>* NativePooledText_Assign(Word self, Word a1) { return callVia<Ref<SizedStoragePool>*>(k3_00AF56C0, game::exe::fn::hud::BSP_NativePooledText_Assign, self, {a1}); }
+inline SizedStoragePool* NativePooledText_Construct(Word self, Word a1) { return callVia<SizedStoragePool*>(k3_00AF5660, game::exe::fn::text::constructPooledText, self, {a1}); }
+inline Ref<SizedStoragePool>* NativePooledText_Assign(Word self, Word a1) { return callVia<Ref<SizedStoragePool>*>(k3_00AF56C0, game::exe::fn::text::assignPooledText, self, {a1}); }
 inline s32 RenderCommandQueue_SubmitScene(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00B1F4D0, game::exe::fn::render::submitScene, self, {a1, a2, a3, a4, a5}); }
 inline Object_22* Viewport_GetSize(Word self) { return callVia<Object_22*>(k3_00B1F740, game::exe::fn::render::BSP_Viewport_GetSize, self); }
 inline s32 D3D9Surface_ConstructDefault(Word self) { return callVia<s32>(k3_00B3F450, game::exe::fn::render::BSP_D3D9Surface_ConstructDefault, self); }

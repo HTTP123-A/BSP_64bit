@@ -1,0 +1,24 @@
+construct: grey is off	own/menu/widgets/scroller.cpp	s->takesInput = s->showsLimits = 1;	s->takesInput = 1;
+construct: clears where the mouse was	own/menu/widgets/scroller.cpp	    s->pointerAtStart = pointer;\n	
+content: the slider is not placed	own/menu/widgets/scroller.cpp	    placeContent(s, 0.0f);\n    placeThumb(s);	    placeContent(s, 0.0f);
+content: null forgets the content	own/menu/widgets/scroller.cpp	    if (content) {\n	    setRef(s->content, content);\n    if (content) {\n
+content: goes on by itself	own/menu/widgets/scroller.cpp	s->isDragged = s->runsByItself = 0;	s->isDragged = 0;
+bar: arrows changed over	own/menu/widgets/scroller.cpp	setRef(s->startArrow, startArrow);	setRef(s->startArrow, endArrow);
+bar: way stays	own/menu/widgets/scroller.cpp	s->trackHeight = s->thumbWay = trackHeight;	s->trackHeight = trackHeight;
+bar: width for height	own/menu/widgets/scroller.cpp	s->shortestThumb = s->thumbHeight = thumb->size.y;	s->shortestThumb = s->thumbHeight = thumb->size.x;
+places: only the content	own/menu/widgets/scroller.cpp	    if (s->thumb) s->thumbPlace = placeOf(s->thumb.get());\n	
+height: sum not rounded	own/menu/widgets/scroller.cpp	kept(static_cast<double>(s->trackHeight) + s->shortestThumb)	(static_cast<double>(s->trackHeight) + s->shortestThumb)
+height: 0 can be scrolled	own/menu/widgets/scroller.cpp	if (hidden <= 0) {	if (hidden < 0) {
+height: shorter than the shortest	own/menu/widgets/scroller.cpp	if (length > s->shortestThumb) s->thumbHeight	s->thumbHeight
+height: the way is always the track	own/menu/widgets/scroller.cpp	            s->thumbWay = hidden;\n	
+height: grey arrow as grey slider	own/menu/widgets/scroller.cpp	setAlpha(s->endArrow.get(), s->canScroll ? 1.0f : kGreyArrow)	setAlpha(s->endArrow.get(), s->canScroll ? 1.0f : kGreyThumb)
+height: always grey	own/menu/widgets/scroller.cpp	    if (!s->showsLimits) return;\n	
+alphas: a missing arrow	own/menu/widgets/scroller.cpp	if (s->startArrow) setAlpha(s->startArrow.get(), startArrow);	setAlpha(s->startArrow.get(), startArrow);
+start: goes past it	own/menu/widgets/scroller.cpp	    if (s->scrolled > 0) s->scrolled = 0;\n	
+start: moves without hidden text	own/menu/widgets/scroller.cpp	    if (!(s->hiddenHeight > 0)) return;\n    s->scrolled = by + s->scrolled;	    s->scrolled = by + s->scrolled;
+end: goes past it	own/menu/widgets/scroller.cpp	    if (-s->hiddenHeight > s->scrolled) s->scrolled = -s->hiddenHeight;\n	
+end: other way	own/menu/widgets/scroller.cpp	s->scrolled - by;	s->scrolled + by;
+place: x keeps its sign of 0	own/menu/widgets/scroller.cpp	s->contentPlace.x + 0.0f,	s->contentPlace.x,
+by itself: the step is not kept	own/menu/widgets/scroller.cpp	    s->step = step;\n	
+thumb: place of the page	own/menu/widgets/scroller.cpp	placeOf(s->thumb.get()).y - s->thumbPlace.y	placeOf(s->thumb.get()).y
+thumb: stays held	own/menu/widgets/scroller.cpp	{ s->isDragged = 0; }	{ s->isDragged = 1; }

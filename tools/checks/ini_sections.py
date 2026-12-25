@@ -8,6 +8,7 @@
 #   python -B tools/checks/ini_sections.py [--selftest]      --selftest: the real file passes, then three plants must fail (the broken line of
 #                                                           22.12, a section opened twice, a read key moved to another section)
 import os, re, sys
+from concurrent.futures import ThreadPoolExecutor
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 INI = os.path.join(R, 'config', 'game', 'bsp_ultra.ini')
 SRC = os.path.join(R, 'src', 'x64')
@@ -17,13 +18,15 @@ HEADER = re.compile(r'^\[([A-Za-z0-9_.]+)\]\s*(;.*)?$')
 
 def reads():
     """{(section, key): [places]} of the literal reads in src/x64 (tests and build output left out)"""
-    out = {}
+    out = {}; paths = []
     for d, dn, fs in os.walk(SRC):
         dn[:] = [x for x in dn if x not in ('obj', 'out', 'tests', '_retired', 'gen_src')]
-        for f in fs:
-            if not f.endswith(('.cpp', '.h', '.inc', '.hpp')): continue
-            p = os.path.join(d, f)
-            t = open(p, encoding='latin-1').read()
+        paths += [os.path.join(d, f) for f in fs if f.endswith(('.cpp', '.h', '.inc', '.hpp'))]
+
+    def text(p):
+        with open(p, encoding='latin-1') as f: return f.read()
+    with ThreadPoolExecutor(16) as pool:   # 9500 files; the first read of a fresh checkout waits 10 ms a file for the virus scanner: 92 s one by one
+        for p, t in zip(paths, pool.map(text, paths, chunksize=32)):
             if 'Ini' not in t: continue
             for m in READ.finditer(t):
                 out.setdefault((m[1].lower(), m[2].lower()), []).append('%s:%d' % (os.path.relpath(p, R).replace('\\', '/'), t.count('\n', 0, m.start()) + 1))
@@ -51,7 +54,7 @@ def faults(text, read):
 def main():
     text = open(INI, encoding='latin-1').read()
     read = reads()
-    bad = faults(text, read)
+    bad = faults(text, read) + (['S0 only %d keys found in src/x64: the source is not here (partial checkout?)' % len(read)] if len(read) < 100 else [])
     for b in bad: print('FAIL', b)
     print('ini_sections: %d sections, %d keys read by C++ (%d of them in the ini): %s' % (
         len(re.findall(r'(?m)^\[', text)), len(read), sum(1 for _, k in read if re.search(r'(?m)^%s\s*=' % re.escape(k), text, re.I)), 'FAIL' if bad else 'PASS'))

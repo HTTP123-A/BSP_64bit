@@ -1,0 +1,26 @@
+# from the row of a mission through its pages: briefing, objectives, units, difficulty, until a unit is the player's
+key Return
+w 5
+mark briefing
+key Return
+w 3
+move -3000 -3000 1
+w 0.5
+move 152 422 60
+w 1
+pos 316 630
+w 0.3
+mark objectives, units, difficulty
+click left
+w 4
+click left
+w 4
+key Return
+state 12 120
+w 2
+key Return
+state 13 60
+unit 120
+w 3
+mark in the mission
+hints on

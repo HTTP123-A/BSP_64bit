@@ -1,10 +1,20 @@
 // by hand: fix_scene, 15.12.2026; the judge: weak
+#include "own/scene/property_or_zero.h"
 #include "own/auto/checked_iterators.h"
 #include "h551440_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h551440 {
 namespace {
+// memreview: a key that the group of a scene file has not, and every key of such a group, is an empty property (type 0, text "")
+template <class Key> SceneProperty* findIn(Word bag, const Key& key, const char* name) { return ::scene::orZero(u32(bag) ? exe::ScenePropertyBag_Find(bag, key) : nullptr, name); }
+template <class Key> auto textIn(Word bag, const Key& key, const char* name) {
+    SceneProperty* const found = u32(bag) ? exe::ScenePropertyBag_Find(bag, key) : nullptr;
+    if (found) return exe::SceneProperty_GetStringValue(found);
+    ::scene::orZero(found, name);                                        // the line in the log; that empty one lives outside the game's memory, so no function of the game gets it
+    return pointer<Object_12>(u32(game::exe::var::strings::empty));
+}
+
 // 551440
 // to polish: long
 void IdleCamera_LoadShotPairs(IdleCamera* self) {
@@ -28,21 +38,21 @@ void IdleCamera_LoadShotPairs(IdleCamera* self) {
     } while (s32(addressOf(object)) < 128);
     if (self && self->field_4 == 6) {
         auto* scenePropertyBag_C = self->scenePropertyBag_C.get();
-        auto* find = exe::ScenePropertyBag_Find(scenePropertyBag_C, kText_Capture1);
+        auto* find = findIn(scenePropertyBag_C, kText_Capture1, "Capture1");
         auto* scenePropertyBag_C2 = find->scenePropertyBag_C.get();
-        auto* find2 = exe::ScenePropertyBag_Find(scenePropertyBag_C, kText_Capture2);
+        auto* find2 = findIn(scenePropertyBag_C, kText_Capture2, "Capture2");
         auto* scenePropertyBag_C3 = find2->scenePropertyBag_C.get();
-        auto* find3 = exe::ScenePropertyBag_Find(scenePropertyBag_C, kText_Capture3);
+        auto* find3 = findIn(scenePropertyBag_C, kText_Capture3, "Capture3");
         auto* scenePropertyBag_C4 = find3->scenePropertyBag_C.get();
-        auto* find4 = exe::ScenePropertyBag_Find(scenePropertyBag_C, kText_Capture4);
+        auto* find4 = findIn(scenePropertyBag_C, kText_Capture4, "Capture4");
         auto* scenePropertyBag_C5 = find4->scenePropertyBag_C.get();
-        auto* find5 = exe::ScenePropertyBag_Find(scenePropertyBag_C, kText_Duel);
+        auto* find5 = findIn(scenePropertyBag_C, kText_Duel, "Duel");
         auto* scenePropertyBag_C6 = find5->scenePropertyBag_C.get();
-        auto* find6 = exe::ScenePropertyBag_Find(scenePropertyBag_C, kText_Escort);
+        auto* find6 = findIn(scenePropertyBag_C, kText_Escort, "Escort");
         auto* scenePropertyBag_C7 = find6->scenePropertyBag_C.get();
-        auto* find7 = exe::ScenePropertyBag_Find(scenePropertyBag_C, kText_Siege);
+        auto* find7 = findIn(scenePropertyBag_C, kText_Siege, "Siege");
         auto* scenePropertyBag_C8 = find7->scenePropertyBag_C.get();
-        auto* find8 = exe::ScenePropertyBag_Find(scenePropertyBag_C, kText_Competitive);
+        auto* find8 = findIn(scenePropertyBag_C, kText_Competitive, "Competitive");
         auto* scenePropertyBag_C9 = find8->scenePropertyBag_C.get();
         Object_2 local3{};
         local3.scenePropertyBag_C.address = addressOf(scenePropertyBag_C5);
@@ -113,15 +123,15 @@ void IdleCamera_LoadShotPairs(IdleCamera* self) {
         do {
             auto* scenePropertyBag_0 = object2->scenePropertyBag_0.get();
             (*local).address = addressOf(scenePropertyBag_0);
-            auto* find11 = exe::ScenePropertyBag_Find(scenePropertyBag_0, kText_Allied);
+            auto* find11 = findIn(scenePropertyBag_0, kText_Allied, "Allied");
             auto* scenePropertyBag_C12 = find11->scenePropertyBag_C.get();
             s32 value5 = 1;
             do {
                 exe::sprintf(&idleCameraShot.field_38, kText_Pair_02d, value5);
-                find10 = exe::ScenePropertyBag_Find(scenePropertyBag_C12, &idleCameraShot.field_38);
+                find10 = findIn(scenePropertyBag_C12, &idleCameraShot.field_38, "Pair");
                 scenePropertyBag_C11 = find10->scenePropertyBag_C.get();
                 (*local2).address = addressOf(scenePropertyBag_C11);
-                stringValue3 = exe::SceneProperty_GetStringValue(exe::ScenePropertyBag_Find(scenePropertyBag_C11, kText_From));
+                stringValue3 = textIn(scenePropertyBag_C11, kText_From, "From");
                 if (!stringValue3 || stringValue3->field_0 == 0) break;
                 idleCameraShot.field_24 = 0;
                 idleCameraShot.field_28 = 0;
@@ -169,7 +179,7 @@ void IdleCamera_LoadShotPairs(IdleCamera* self) {
                 }
                 sizedStoragePool_C = object5->sizedStoragePool_C.get();
                 if (sizedStoragePool_C) std::memcpy(sizedStoragePool_C, stringValue3, u32(object5->field_8));
-                stringValue4 = exe::SceneProperty_GetStringValue(exe::ScenePropertyBag_Find(*local2, kText_To));
+                stringValue4 = textIn(*local2, kText_To, "To");
                 if (!stringValue4 || stringValue4->field_0 == 0) break;
                 p6 = &stringValue4->field_1;
                 object9 = stringValue4;
@@ -206,15 +216,15 @@ void IdleCamera_LoadShotPairs(IdleCamera* self) {
                 ++value5;
                 object5->field_18 = 1;
             } while (value5 <= 4);
-            auto* find12 = exe::ScenePropertyBag_Find(*local, kText_Japanese);
+            auto* find12 = findIn(*local, kText_Japanese, "Japanese");
             (*local).address = find12->scenePropertyBag_C.address;
             s32 value6 = 1;
             do {
                 exe::sprintf(local4, kText_Pair_02d, value6);
-                find9 = exe::ScenePropertyBag_Find(*local, local4);
+                find9 = findIn(*local, local4, "Pair");
                 scenePropertyBag_C10 = find9->scenePropertyBag_C.get();
                 (*local2).address = addressOf(scenePropertyBag_C10);
-                stringValue = exe::SceneProperty_GetStringValue(exe::ScenePropertyBag_Find(scenePropertyBag_C10, kText_From));
+                stringValue = textIn(scenePropertyBag_C10, kText_From, "From");
                 if (!stringValue || stringValue->field_0 == 0) break;
                 idleCameraShot.eyeName = 0;
                 idleCameraShot.field_C = 0;
@@ -255,7 +265,7 @@ void IdleCamera_LoadShotPairs(IdleCamera* self) {
                 }
                 characters4 = object4->field_8.characters.get();
                 if (characters4) std::memcpy(characters4, stringValue, u32(object4->field_8.length));
-                stringValue2 = exe::SceneProperty_GetStringValue(exe::ScenePropertyBag_Find(*local2, kText_To));
+                stringValue2 = textIn(*local2, kText_To, "To");
                 if (!stringValue2 || stringValue2->field_0 == 0) break;
                 p4 = &stringValue2->field_1;
                 object8 = stringValue2;

@@ -41,21 +41,21 @@ inline s32 HintDefinition_Destruct(Word self) { return callVia<s32>(k3_004C8F00,
 inline s32 NativeRenderResourceAliasNode_AllocateCopy(Word a1, Word a2, Word a3) { return callVia<s32>(k3_004CE6F0, game::exe::fn::render::BSP_NativeRenderResourceAliasNode_AllocateCopy, 0, {a1, a2, a3}); }
 inline s32 NativeAliasList_GrowCount(Word self, Word a1) { return callVia<s32>(k3_004CE780, game::exe::fn::other::BSP_NativeAliasList_GrowCount, self, {a1}); }
 inline s32 PooledStringList_ClearStorage(Word self) { return callVia<s32>(k3_004D05E0, game::exe::fn::other::BSP_PooledStringList_ClearStorage, self); }
-inline s32 RenderAliasList_EraseNode(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_004D0990, game::exe::fn::render::BSP_RenderAliasList_EraseNode, self, {a1, a2, a3}); }
+inline s32 RenderAliasList_EraseNode(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_004D0990, game::exe::fn::text::eraseFromNameList, self, {a1, a2, a3}); }
 inline s32 RenderAliasList_AppendCopiedString(Word self, Word a1) { return callVia<s32>(k3_004D2660, game::exe::fn::render::BSP_RenderAliasList_AppendCopiedString, self, {a1}); }
 inline s32 RenderAliasList_InsertRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return callVia<s32>(k3_004D26A0, game::exe::fn::render::BSP_RenderAliasList_InsertRange, self, {a1, a2, a3, a4, a5, a6, a7}); }
 inline s32 function_54D3C0(Word self) { return callVia<s32>(k3_0054D3C0, game::exe::fn::script::hintSecondsCall, self); }
 inline s32 HudHintsScreen_ShowHint(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_0054E020, game::exe::fn::hud::BSP_HudHintsScreen_ShowHint, self, {a1, a2, a3, a4}); }
 inline s32 HudHintsScreen_Dismiss(Word self) { return callVia<s32>(k3_0054E610, game::exe::fn::hudHintsScreen::dismiss, self); }
 inline Object_15* function_5FD4B0(Word self, Word a1, Word a2) { return callVia<Object_15*>(k3_005FD4B0, game::exe::fn::menu::fn_5FD4B0, self, {a1, a2}); }
-inline s32 HintDefinition_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_005FE010, game::exe::fn::app::BSP_HintDefinition_CopyConstruct_005fe010, self, {a1}); }
+inline s32 HintDefinition_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_005FE010, game::exe::fn::hints::copyDefinition, self, {a1}); }
 inline s32 function_5FFB20(Word self, Word a1) { return callVia<s32>(k3_005FFB20, game::exe::fn::menu::fn_5FFB20, self, {a1}); }
 inline Length_error_std* STL_StringMapCI_Subscript(Word self, Word a1) { return callVia<Length_error_std*>(k3_006002B0, game::exe::fn::script::STL_StringMapCI_Subscript_006002B0, self, {a1}); }
 inline Object_7* AwardTracker_FindHintDefinition(Word self, Word a1, Word a2) { return callVia<Object_7*>(k3_0068E450, game::exe::fn::app::BSP_AwardTracker_FindHintDefinition, self, {a1, a2}); }
 inline Object_12* AwardTracker_FindCooldown(Word self, Word a1, Word a2) { return callVia<Object_12*>(k3_0068E4C0, game::exe::fn::other::BSP_AwardTracker_FindCooldown, self, {a1, a2}); }
 inline s32 AwardTracker_TouchRecentHint(Word self, Word a1, Word a2) { return callVia<s32>(k3_0068EA70, game::exe::fn::other::BSP_AwardTracker_TouchRecentHint, self, {a1, a2}); }
 inline s32 STL_Deque_NativeString_PushBack(Word self, Word a1) { return callVia<s32>(k3_0068EB90, game::exe::fn::other::STL_Deque_NativeString_PushBack, self, {a1}); }
-inline s32 LuaMachine_RunString(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_006B8AD0, game::exe::fn::script::BSP_LuaMachine_RunString, self, {a1, a2, a3, a4}); }
+inline s32 LuaMachine_RunString(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_006B8AD0, game::exe::fn::script::runString, self, {a1, a2, a3, a4}); }
 inline bool AwardTracker_StoredHintListContains(Word self, Word a1) { return callVia<bool>(k3_007F8E00, game::exe::fn::other::BSP_AwardTracker_StoredHintListContains, self, {a1}); }
 inline s32 AwardTracker_StoredHintList_PushBack(Word self, Word a1) { return callVia<s32>(k3_007FAE20, game::exe::fn::other::BSP_AwardTracker_StoredHintList_PushBack, self, {a1}); }
 }

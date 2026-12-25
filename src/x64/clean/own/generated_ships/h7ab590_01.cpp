@@ -8,6 +8,11 @@ namespace {
 void MParatrooper_LandAndSpawnSoldier(void* part, u32) {
     auto* self = pointer<MParatrooper>(addressOf(part) - 0x3E4);
     if (!self->isLanding) return;
+    if (!self->commandBuilding) {                                         // memreview: a script took the building away since the step that chose it (6D3620)
+        self->isLanding = 0;
+        call(::game::exe::fn::entity::remove, self, {2});
+        return;
+    }
     exe::CommandBuilding_AddGarrisonParatrooper(self->commandBuilding, self);
     exe::SceneNode_SetVisibilityFactor(self->field_464->sceneNode, 0.0f, 1);
     auto* soldier = callVirtual<Soldier*>(self->field_314->field_EC.get(), 2);

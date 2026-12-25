@@ -13,11 +13,6 @@ struct RenderCommandContext;
 struct Object_6;
 struct Object_7;
 struct Object_8;
-struct RenderBatchPool;
-struct Object_10;
-struct Object_11;
-struct RenderBatch;
-struct Object_13;
 
 struct RenderEntries {
     Ref<RenderEntries> renderEntries_0[2];
@@ -58,28 +53,5 @@ struct Object_8 {
     u8 unknown_0[0x4];
 };
 static_assert(sizeof(Object_8) == 0x4);
-struct RenderBatchPool {
-    Ref<Object_13> field_0;
-    s32 field_4;
-};
-static_assert(sizeof(RenderBatchPool) == 0x8);
-struct Object_10 {
-    u8 unknown_0[0x4];
-    Ref<Object_11> field_4;
-};
-static_assert(sizeof(Object_10) == 0x8);
-struct Object_11 {
-    u8 unknown_0[0x18];
-    s32 field_18;
-};
-static_assert(sizeof(Object_11) == 0x1C);
-struct RenderBatch {
-    s32 begin;
-};
-static_assert(sizeof(RenderBatch) == 0x4);
-struct Object_13 {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Object_13) == 0x4);
 #pragma pack(pop)
 }

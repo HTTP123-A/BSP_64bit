@@ -18,26 +18,26 @@ inline s32 NativeString_AssignHeader(Word self, Word a1) { return callVia<s32>(k
 inline s32 TMPL_FreeAndClear(Word self) { return callVia<s32>(k3_004357F0, game::exe::fn::other::TMPL_FreeAndClear_004357f0, self); }
 inline bool NativeString_EqualsInsensitive(Word self, Word a1) { return callVia<bool>(k3_00435C40, game::exe::fn::menu::equalNames, self, {a1}); }
 inline CString* CString_CompareInsensitive(Word self, Word edx_) { return callRegistersVia<CString*>(k3_00438E10, game::exe::fn::cString::compareInsensitive, self, edx_); }
-inline s32 NativeString_Duplicate(Word self) { return callVia<s32>(k3_00438E40, game::exe::fn::other::BSP_NativeString_Duplicate, self); }
+inline s32 NativeString_Duplicate(Word self) { return callVia<s32>(k3_00438E40, game::exe::fn::text::duplicateOnHeap, self); }
 inline s32 PropertyKey_ComputeBucket(Word a1) { return callVia<s32>(k3_0043B760, game::exe::fn::other::BSP_PropertyKey_ComputeBucket, 0, {a1}); }
 inline String* PropertyMap_FindBorrowedKeyNode(Word self, Word a1, Word a2) { return callVia<String*>(k3_0043B8B0, game::exe::fn::other::BSP_PropertyMap_FindBorrowedKeyNode, self, {a1, a2}); }
 inline bool ScenePropertyBag_IteratorNext(Word self) { return callVia<bool>(k3_0047E480, game::exe::fn::other::BSP_ScenePropertyBag_IteratorNext, self); }
 inline s32 ScenePropertyBag_IteratorBegin(Word self) { return callVia<s32>(k3_00480690, game::exe::fn::other::BSP_ScenePropertyBag_IteratorBegin, self); }
 inline s32 ScenePropertyBag_IteratorKeyCString(Word self) { return callVia<s32>(k3_00484D20, game::exe::fn::other::BSP_ScenePropertyBag_IteratorKeyCString, self); }
 inline Object_28* EnumSymbol_FindNode(Word self, Word a1, Word a2) { return callVia<Object_28*>(k3_0048D480, game::exe::fn::other::BSP_EnumSymbol_FindNode, self, {a1, a2}); }
-inline Object_19* EnumTable_FindNode(Word self, Word a1, Word a2) { return callVia<Object_19*>(k3_0048D4E0, game::exe::fn::other::BSP_EnumTable_FindNode, self, {a1, a2}); }
-inline String* EnumNodePool_Allocate14h(Word self) { return callVia<String*>(k3_004E7C00, game::exe::fn::other::BSP_EnumNodePool_Allocate14h, self); }
-inline CString* SceneTokenizer_ConsumeToken(Word self) { return callVia<CString*>(k3_008D8960, game::exe::fn::other::BSP_SceneTokenizer_ConsumeToken, self); }
-inline CString* SceneTokenizer_PeekToken(Word self) { return callVia<CString*>(k3_008D8A70, game::exe::fn::other::BSP_SceneTokenizer_PeekToken, self); }
-inline bool SceneTokenizer_ExpectToken(Word self, Word a1) { return callVia<bool>(k3_008D9930, game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, self, {a1}); }
-inline s32 SceneTokenizer_ReadToken(Word self) { return callVia<s32>(k3_008D9980, game::exe::fn::other::BSP_SceneTokenizer_ReadToken, self); }
+inline Object_19* EnumTable_FindNode(Word self, Word a1, Word a2) { return callVia<Object_19*>(k3_0048D4E0, game::exe::fn::namedTable::findNode, self, {a1, a2}); }
+inline String* EnumNodePool_Allocate14h(Word self) { return callVia<String*>(k3_004E7C00, game::exe::fn::namedTable::allocateNode, self); }
+inline CString* SceneTokenizer_ConsumeToken(Word self) { return callVia<CString*>(k3_008D8960, game::exe::fn::text::takeWord, self); }
+inline CString* SceneTokenizer_PeekToken(Word self) { return callVia<CString*>(k3_008D8A70, game::exe::fn::text::peekWord, self); }
+inline bool SceneTokenizer_ExpectToken(Word self, Word a1) { return callVia<bool>(k3_008D9930, game::exe::fn::text::expectWord, self, {a1}); }
+inline s32 SceneTokenizer_ReadToken(Word self) { return callVia<s32>(k3_008D9980, game::exe::fn::text::readWord, self); }
 inline s32 PropertyHash64Iterator_Begin(Word self) { return callVia<s32>(k3_008EEB10, game::exe::fn::other::BSP_PropertyHash64Iterator_Begin, self); }
 inline bool PropertyHash64Iterator_NextCopy(Word self) { return callVia<bool>(k3_008EEB60, game::exe::fn::other::BSP_PropertyHash64Iterator_NextCopy, self); }
 inline s32 function_8F01E0(Word self, Word edx_, Word a1, Word a2, Word a3) { return callRegistersVia<s32>(k3_008F01E0, game::exe::fn::scene::fn_8F01E0, self, edx_, {a1, a2, a3}); }
 inline s32 ReferencePayload_CopyRawStorage(Word self, Word a1) { return callVia<s32>(k3_008F0340, game::exe::fn::weapons::BSP_ReferencePayload_CopyRawStorage, self, {a1}); }
 inline s32 SceneProperty_CopyArrayBlock(Word self, Word a1) { return callVia<s32>(k3_008F03B0, game::exe::fn::other::BSP_SceneProperty_CopyArrayBlock, self, {a1}); }
 inline SceneProperty* SceneProperty_AssignValueFrom(Word self, Word a1) { return callVia<SceneProperty*>(k3_008F0700, game::exe::fn::other::BSP_SceneProperty_AssignValueFrom, self, {a1}); }
-inline s32 SceneEnumDecl_FindNameByValue(Word self, Word a1) { return callVia<s32>(k3_008F0D80, game::exe::fn::other::BSP_SceneEnumDecl_FindNameByValue, self, {a1}); }
+inline s32 SceneEnumDecl_FindNameByValue(Word self, Word a1) { return callVia<s32>(k3_008F0D80, game::exe::fn::sceneEnumeration::nameOf, self, {a1}); }
 inline String* ScenePropertyBag_Find(Word self, Word a1) { return callVia<String*>(k3_008F2260, game::exe::fn::scenePropertyBag::find, self, {a1}); }
 inline s32 ScenePropertyBag_AssignExistingFrom(Word self, Word a1) { return callVia<s32>(k3_008F23E0, game::exe::fn::other::BSP_ScenePropertyBag_AssignExistingFrom, self, {a1}); }
 }

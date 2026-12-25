@@ -7,19 +7,22 @@ PRIVATE units (t34_85, junk_cn: no licence for sharing) are only staged with --p
 Device ids (classtables/arcade/deviceclasses.lua): planes 95 .50 cal US fighter, 96 20 mm Hispano M2, 2012 37 mm (P-63), 102 20 mm type 99-2 (as the NR-23),
 59 HVAR, 127 multi HVAR, 78 1000 lb bomb; ships 6 twin 4.5in HA (as the twin 4in Mk XVI), 274 twin 76 mm DP (as the AK-726), 395 76 mm single (3in/50),
 302 twin Bofors RN, 301 single Bofors, 40 Oerlikon 20 mm, 43 .50 cal ship MG (as the DShK), 8 Hedgehog (also the RBU-2500), 64 K-gun, 54 DC rack,
-380 USSR torpedo tubes, 67 single torpedo (PT)."""
+65 US five-tube torpedo mount (380 USSR tubes: a row without a model), 67 single torpedo (PT)."""
 
-MMOD_SRC = r'D:\BSP_work\models_1222\mmod'          # converted units (README.md, checks.md)
-MMOD_FIXED = r'D:\BSP_work\pwunits\mmod'             # fix_models.py output (slots on the guns, props at the hull bottom): what the layer installs
+import os as _os
+# built by converter/ (pw_gear 24.12: procedural gear that retracts inside the airframe for MiG-17/MiG-15/F-86F/Sea Fury, junk far LOD in budget; pw_polish 23.12:
+# ship damage/wreck parts, RN grey tone, watertight LOD2; that build is D:\BSP_work\pw_polish\m); env overrides for test runs
+MMOD_SRC = _os.environ.get('PW_MMOD_SRC') or r'D:\BSP_work\pw_gear\m\mmod'     # converted units (converter/README.md)
+MMOD_FIXED = _os.environ.get('PW_MMOD_FIXED') or r'D:\BSP_work\pw_gear\m\fixed' # fix_models.py output (slots on the guns, props at the hull bottom): what the layer installs
 
 PI = 3.141592
-# horizontal firing arcs (radians, 0 = bow, + = starboard as the stock classes)
+# horizontal firing arcs (radians, 0 = bow, + = PORT as the stock classes: their guns "bal" = left have + windows and + rest angles)
 ARCS = {
     'fwd':  [(-2.530727, 0), (0, 2.530727)],                      # +-145 deg
     'aft':  [(0.698132, PI), (-PI, -0.698132)],                   # 40 .. 180 deg both sides
     'all':  [(-PI, 0), (0, PI)],
-    'port': [(-PI, 0)],
-    'stbd': [(0, PI)],
+    'port': [(0, PI)],
+    'stbd': [(-PI, 0)],                              # + is to PORT (own/weapons/turret.h turnModel turns the node by -yaw); the two were mixed up until 25.12
     'fixed': [(0, 0)],
     'stern': [(PI, PI)],                                         # DC racks: astern only (as the stock racks)
 }
@@ -54,11 +57,11 @@ UNITS = [
     dict(unit='mig17f_plaaf', kind='plane', id=1953, enum='MiG17F_PLAAF', template=425, mmod='models/planes/japan/mig17f_plaaf.mmod',
          race=7, en='Mikoyan-Gurevich MiG-17F (PLAAF)', short='MiG-17', unitlib='China - Mikoyan-Gurevich MiG-17F', unitlib_after=5,
          guns={1: 2012, 3: 102, 4: 102}, equip=[], default_equip=0,
-         d='MiG-17F of the Chinese air force over the Taiwan Strait, 1958: one 37 mm and two 23 mm cannon. The model has no landing gear.',
-         tr={'ja': ('ミコヤン・グレヴィッチ MiG-17F (中国空軍)', '1958年台湾海峡上空の中国空軍のMiG-17F。37mm機関砲1門と23mm機関砲2門。モデルには降着装置がない。'),
-             'zh-TW': ('米高揚-格列維奇 MiG-17F (解放軍空軍)', '1958年台海上空的解放軍空軍MiG-17F：一門37毫米與兩門23毫米機砲。此模型沒有起落架。'),
-             'th': ('มิโคยัน-กูเรวิช MiG-17F (กองทัพ|อากาศ|จีน)', 'MiG-17F ของ|กองทัพ|อากาศ|จีน|เหนือ|ช่องแคบ|ไต้หวัน 1958 ปืน|ใหญ่ 37 มม. 1 กระบอก|และ 23 มม. 2 กระบอก โมเดล|นี้|ไม่มี|ล้อ'),
-             'vi': ('Mikoyan-Gurevich MiG-17F (Không quân Trung Quốc)', 'MiG-17F của không quân Trung Quốc trên eo biển Đài Loan, 1958: một pháo 37 mm và hai pháo 23 mm. Mô hình không có càng đáp.')}),
+         d='MiG-17F of the Chinese air force over the Taiwan Strait, 1958: one 37 mm and two 23 mm cannon.',
+         tr={'ja': ('ミコヤン・グレヴィッチ MiG-17F (中国空軍)', '1958年台湾海峡上空の中国空軍のMiG-17F。37mm機関砲1門と23mm機関砲2門。'),
+             'zh-TW': ('米高揚-格列維奇 MiG-17F (解放軍空軍)', '1958年台海上空的解放軍空軍MiG-17F：一門37毫米與兩門23毫米機砲。'),
+             'th': ('มิโคยัน-กูเรวิช MiG-17F (กองทัพ|อากาศ|จีน)', 'MiG-17F ของ|กองทัพ|อากาศ|จีน|เหนือ|ช่องแคบ|ไต้หวัน 1958 ปืน|ใหญ่ 37 มม. 1 กระบอก|และ 23 มม. 2 กระบอก'),
+             'vi': ('Mikoyan-Gurevich MiG-17F (Không quân Trung Quốc)', 'MiG-17F của không quân Trung Quốc trên eo biển Đài Loan, 1958: một pháo 37 mm và hai pháo 23 mm.')}),
     # template AD2.MMOD, class 339 (AD-2 Skyraider): 4 x 20 mm = wing gun slots 1/2 + two new slots 5/6 inboard (fix_models.py)
     dict(unit='seafury_fb11', kind='plane', id=1954, enum='SeaFuryFB11', template=339, mmod='models/planes/raf/seafury_fb11.mmod',
          race=3, en='Hawker Sea Fury FB.11', short='Sea Fury', unitlib='UK - Hawker Sea Fury FB.11', unitlib_after=339, carrier=True,
@@ -76,9 +79,9 @@ UNITS = [
          names=['HMS Black Swan', 'HMS Alacrity', 'HMS Hart', 'HMS Modeste', 'HMS Amethyst', 'HMS Mermaid'],
          slots={1: (0.0, 10.45, 25.6), 2: (0.0, 12.55, -13.4), 21: (2.6, 10.4, 21.8), 22: (-2.6, 10.4, 21.8), 23: (4.6, 13.0, 9.0), 24: (-4.6, 13.0, 9.0),
                 25: (2.8, 13.4, -15.6), 3: (0.0, 9.3, -33.0), 4: (4.4, 9.3, -38.5), 5: (-4.4, 9.3, -38.5), 10: (1.5, 9.25, -44.0), 11: (-1.5, 9.25, -44.0)},
-         platforms={1: (6, 'Mount A', 'fwd', True, 0, 80), 2: (6, 'Mount X', 'aft', True, PI, 80), 21: (302, 'Bofors S', 'stbd', False, 1.57, 85), 22: (302, 'Bofors P', 'port', False, -1.57, 85),
-                    23: (40, 'Oerlikon S', 'stbd', False, 1.57, 85), 24: (40, 'Oerlikon P', 'port', False, -1.57, 85), 25: (40, 'Oerlikon aft', 'all', False, PI, 85),
-                    3: (301, 'Bofors aft', 'aft', False, PI, 85), 4: (64, 'DC thrower S', 'stbd', False, 1.57, 0), 5: (64, 'DC thrower P', 'port', False, -1.57, 0),
+         platforms={1: (6, 'Mount A', 'fwd', True, 0, 80), 2: (6, 'Mount X', 'aft', True, PI, 80), 21: (302, 'Bofors S', 'stbd', False, -1.57, 85), 22: (302, 'Bofors P', 'port', False, 1.57, 85),
+                    23: (40, 'Oerlikon S', 'stbd', False, -1.57, 85), 24: (40, 'Oerlikon P', 'port', False, 1.57, 85), 25: (40, 'Oerlikon aft', 'all', False, PI, 85),
+                    3: (301, 'Bofors aft', 'aft', False, PI, 85), 4: (64, 'DC thrower S', 'stbd', False, -1.57, 0), 5: (64, 'DC thrower P', 'port', False, 1.57, 0),
                     10: (54, 'DC rack A', 'stern', False, PI, 0), 11: (54, 'DC rack B', 'stern', False, PI, 0)},
          d='Royal Navy sloop of 1950: three twin 4-inch HA mounts in the model as two (A and X), twin and single Bofors, Oerlikons and depth charges.',
          tr={'ja': ('ブラック・スワン級スループ 1950', '1950年の英海軍スループ艦。連装4インチ高角砲(モデルではA砲とX砲の2基)、連装・単装ボフォース、エリコン、爆雷。'),
@@ -93,7 +96,7 @@ UNITS = [
                 5: (0.0, 3.0, -14.6), 10: (2.8, 3.3, -39.0), 11: (-2.8, 3.3, -39.0), 23: (0.0, 8.6, 4.0), 24: (0.0, 3.0, -9.0), 25: (0.0, 3.0, -30.0)},
          platforms={1: (274, 'AK-726 fwd', 'fwd', True, 0, 85), 2: (274, 'AK-726 aft', 'aft', True, PI, 85),
                     21: (8, 'RBU-2500 S', 'fwd', False, 0, 0), 22: (8, 'RBU-2500 P', 'fwd', False, 0, 0), 3: (8, 'RBU-2500 aft S', 'aft', False, PI, 0), 4: (8, 'RBU-2500 aft P', 'aft', False, PI, 0),
-                    5: (380, 'Torpedo tubes', 'all', False, 1.57, 0), 10: (54, 'DC rack S', 'stern', False, PI, 0), 11: (54, 'DC rack P', 'stern', False, PI, 0)},
+                    5: (65, 'Torpedo tubes', 'all', False, 1.57, 0), 10: (54, 'DC rack S', 'stern', False, PI, 0), 11: (54, 'DC rack P', 'stern', False, PI, 0)},
          d='Soviet anti-submarine frigate: two twin 76 mm AK-726 mounts, four RBU-2500 rocket launchers, a five-tube torpedo mount and depth charges.',
          tr={'ja': ('ペチャ級フリゲート 1964', 'ソ連の対潜フリゲート。76mm連装砲AK-726を2基、RBU-2500対潜ロケット4基、5連装魚雷発射管、爆雷。'),
              'zh-TW': ('佩佳級巡防艦 1964', '蘇聯反潛巡防艦：兩座AK-726雙聯裝76毫米砲、四具RBU-2500反潛火箭發射器、一座五聯裝魚雷發射管及深水炸彈。'),
@@ -105,9 +108,9 @@ UNITS = [
          names=['USS Pirate', 'USS Pledge', 'USS Incredible', 'USS Admirable', 'USS Partridge'],
          slots={1: (0.0, 5.35, 16.4), 2: (0.0, 11.25, -9.7), 21: (3.6, 8.0, -8.5), 22: (-3.6, 8.0, -8.5), 23: (3.5, 8.6, 5.0), 24: (-3.5, 8.6, 5.0),
                 3: (0.0, 5.3, 20.6), 4: (3.6, 5.2, -21.0), 5: (-3.6, 5.2, -21.0), 10: (1.5, 5.2, -27.3), 11: (-1.5, 5.2, -27.3), 25: (0.0, 5.2, -17.0)},
-         platforms={1: (395, '3in/50', 'fwd', True, 0, 85), 2: (301, 'Bofors', 'all', False, PI, 85), 21: (40, 'Oerlikon S', 'stbd', False, 1.57, 85), 22: (40, 'Oerlikon P', 'port', False, -1.57, 85),
-                    23: (40, 'Oerlikon bridge S', 'stbd', False, 1.57, 85), 24: (40, 'Oerlikon bridge P', 'port', False, -1.57, 85), 3: (8, 'Hedgehog', 'fwd', False, 0, 0),
-                    4: (64, 'K-gun S', 'stbd', False, 1.57, 0), 5: (64, 'K-gun P', 'port', False, -1.57, 0), 10: (54, 'DC rack S', 'stern', False, PI, 0), 11: (54, 'DC rack P', 'stern', False, PI, 0)},
+         platforms={1: (395, '3in/50', 'fwd', True, 0, 85), 2: (301, 'Bofors', 'all', False, PI, 85), 21: (40, 'Oerlikon S', 'stbd', False, -1.57, 85), 22: (40, 'Oerlikon P', 'port', False, 1.57, 85),
+                    23: (40, 'Oerlikon bridge S', 'stbd', False, -1.57, 85), 24: (40, 'Oerlikon bridge P', 'port', False, 1.57, 85), 3: (8, 'Hedgehog', 'fwd', False, 0, 0),
+                    4: (64, 'K-gun S', 'stbd', False, -1.57, 0), 5: (64, 'K-gun P', 'port', False, 1.57, 0), 10: (54, 'DC rack S', 'stern', False, PI, 0), 11: (54, 'DC rack P', 'stern', False, PI, 0)},
          d='US Navy steel-hulled minesweeper, as Pirate and Pledge off Wonsan in 1950: one 3-inch gun, Bofors and Oerlikons, Hedgehog and depth charges.',
          tr={'ja': ('アドミラブル級掃海艇 1950', '1950年元山沖のパイレートやプレッジと同型の米海軍鋼製掃海艇。3インチ砲1門、ボフォース、エリコン、ヘッジホッグ、爆雷。'),
              'zh-TW': ('令人欽佩級掃雷艦 1950', '美國海軍鋼殼掃雷艦，與1950年元山外海的海盜號、誓約號同型：一門3英寸砲、波佛斯砲、厄利孔機砲、刺蝟彈及深水炸彈。'),
@@ -119,9 +122,9 @@ UNITS = [
          names=['PC-461', 'PC-1135', 'PC-1170', 'PC-1546', 'PC-1586'],
          slots={1: (0.0, 4.6, 14.8), 2: (0.0, 3.0, -20.8), 21: (2.8, 5.4, 0.0), 22: (-2.8, 5.4, 0.0), 23: (2.75, 3.5, -9.0), 24: (-2.75, 3.5, -9.0),
                 25: (0.0, 6.3, -8.3), 3: (0.0, 4.45, 18.3), 4: (2.6, 3.0, -13.2), 5: (-2.6, 3.0, -13.2), 10: (1.3, 2.75, -25.8), 11: (-1.3, 2.75, -25.8)},
-         platforms={1: (395, '3in/50', 'fwd', True, 0, 85), 2: (301, 'Bofors', 'aft', False, PI, 85), 21: (40, 'Oerlikon S', 'stbd', False, 1.57, 85), 22: (40, 'Oerlikon P', 'port', False, -1.57, 85),
-                    23: (40, 'Oerlikon aft S', 'stbd', False, 1.57, 85), 24: (40, 'Oerlikon aft P', 'port', False, -1.57, 85), 25: (40, 'Oerlikon', 'all', False, PI, 85),
-                    3: (8, 'Mousetrap', 'fwd', False, 0, 0), 4: (64, 'K-gun S', 'stbd', False, 1.57, 0), 5: (64, 'K-gun P', 'port', False, -1.57, 0),
+         platforms={1: (395, '3in/50', 'fwd', True, 0, 85), 2: (301, 'Bofors', 'aft', False, PI, 85), 21: (40, 'Oerlikon S', 'stbd', False, -1.57, 85), 22: (40, 'Oerlikon P', 'port', False, 1.57, 85),
+                    23: (40, 'Oerlikon aft S', 'stbd', False, -1.57, 85), 24: (40, 'Oerlikon aft P', 'port', False, 1.57, 85), 25: (40, 'Oerlikon', 'all', False, PI, 85),
+                    3: (8, 'Mousetrap', 'fwd', False, 0, 0), 4: (64, 'K-gun S', 'stbd', False, -1.57, 0), 5: (64, 'K-gun P', 'port', False, 1.57, 0),
                     10: (54, 'DC rack S', 'stern', False, PI, 0), 11: (54, 'DC rack P', 'stern', False, PI, 0)},
          d='US Navy 173-foot submarine chaser, also used by Korea and Taiwan after the war: one 3-inch gun, a Bofors, Oerlikons and depth charges.',
          tr={'ja': ('PC-461級駆潜艇', '戦後は韓国や台湾でも使われた米海軍173フィート駆潜艇。3インチ砲1門、ボフォース、エリコン、爆雷。'),

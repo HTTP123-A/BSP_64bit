@@ -104,6 +104,7 @@ inline void launchAlong(TorpedoCrew* crew, float heading) {
 inline bool aimAndLaunch(TorpedoCrew* crew, Actor* target) {                 // false: not now
     Gun* const gun = crew->tube;
     Plan plan;
+    script::feature_hooks::asked(script::feature_hooks::kTorpedoSetting);  // ours: findCourse chooses the setting
     const Found found = findCourse(crew, target, plan);
     if (found != Found::nothing) crew->yaw = plan.yaw;
     if (found != Found::course) return false;

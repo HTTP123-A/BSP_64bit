@@ -304,16 +304,16 @@ template <class E> void blk_idle(E& e, u32 s, u32 T) {
                 const u32 str = call_i(e, GetString, K, {});
                 str_from(e, S, str);
                 u32 cs = e.r32(S + 4);
-                const u32 sym = call_i(e, ::game::exe::fn::other::BSP_EnumTable_ReadWord, e.r32(::game::exe::var::data::data_E1867C), {::game::exe::var::text::LandVehicleclasses});   // EnumTable_ReadWord
+                const u32 sym = call_i(e, ::game::exe::fn::namedTable::valueOf, e.r32(::game::exe::var::data::data_E1867C), {::game::exe::var::text::LandVehicleclasses});   // EnumTable_ReadWord
                 const bool has = b8(call_i(e, ::game::exe::fn::other::BSP_EnumSymbol_Contains, sym, {cs ? cs : ::game::exe::var::data::data_F87538}));   // EnumSymbol_Contains
                 cs = e.r32(S + 4);
                 if (!has) {
-                    const u32 sy2 = call_i(e, ::game::exe::fn::other::BSP_EnumTable_ReadWord, e.r32(::game::exe::var::data::data_E1867C), {::game::exe::var::text::SoldierTypes});
-                    e.w32(key, call_i(e, ::game::exe::fn::other::BSP_EnumSymbol_ReadWord, sy2, {cs ? cs : ::game::exe::var::data::data_F87538}));
+                    const u32 sy2 = call_i(e, ::game::exe::fn::namedTable::valueOf, e.r32(::game::exe::var::data::data_E1867C), {::game::exe::var::text::SoldierTypes});
+                    e.w32(key, call_i(e, ::game::exe::fn::sceneEnumeration::valueOf, sy2, {cs ? cs : ::game::exe::var::data::data_F87538}));
                     call_i(e, ::game::exe::fn::other::SoldierClass_GetOrLoad_004B1400, S, {});
                 } else {
-                    const u32 sy2 = call_i(e, ::game::exe::fn::other::BSP_EnumTable_ReadWord, e.r32(::game::exe::var::data::data_E1867C), {::game::exe::var::text::LandVehicleclasses});
-                    const u32 id = call_i(e, ::game::exe::fn::other::BSP_EnumSymbol_ReadWord, sy2, {cs ? cs : ::game::exe::var::data::data_F87538});
+                    const u32 sy2 = call_i(e, ::game::exe::fn::namedTable::valueOf, e.r32(::game::exe::var::data::data_E1867C), {::game::exe::var::text::LandVehicleclasses});
+                    const u32 id = call_i(e, ::game::exe::fn::sceneEnumeration::valueOf, sy2, {cs ? cs : ::game::exe::var::data::data_F87538});
                     e.w32(key, id);
                     e.call(VehGetOrCreate, id, nullptr, 0, RET_EAX, 1);    // dl = 1 (exe chi dat dl)
                 }
@@ -552,6 +552,7 @@ template <class E> void ship_class_read_lua(E& e, u32 s, u32 t) {
             e.local_release(m2);
         }
         destruct(e, T2);
+        if (i == 1 || (i32)e.r32(s + 0x660) < 0) e.w32(s + 0x660, 0);     // memreview: an empty Effect list (the smoke takes one of them by chance: division by 0) or a number below 0
         e.local_release(mk);
     } else {
         e.w32(s + 0x660, 0);
@@ -682,7 +683,7 @@ template <class E> void ship_class_read_lua(E& e, u32 s, u32 t) {
         destruct(e, o);
         if (n) {
             const u32 cls = e.call(VehGetOrCreate, n, nullptr, 0, RET_EAX, 1).eax;
-            if (b8(call_i(e, vfn(e, cls, 0x18), cls, {0xC}))) e.w32(s + 0x78C, cls);
+            if (cls != 0 && b8(call_i(e, vfn(e, cls, 0x18), cls, {0xC}))) e.w32(s + 0x78C, cls);   // 0: a class whose Type is none (964790 said so in the log)
         }
         r = by_name(e, t, ::game::exe::var::text::LandingShipAmount, &o);
         e.w32(s + 0x790, call_i(e, GetIntOrDef, r, {0}));

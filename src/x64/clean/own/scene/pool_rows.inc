@@ -63,7 +63,7 @@ POOL_GIVE_TO(0xB748D0, ::game::exe::var::scene::nodePool2, ::game::exe::fn::nati
 POOL_GIVE_TO(0xB8EEB0, ::game::exe::var::scene::backValue, ::game::exe::fn::groupPool::returnRawSlot)  // GroupPool_ReturnStaticRawSlot
 POOL_GIVE_TO(0xB91BF0, ::game::exe::var::scene::backValue4, ::game::exe::fn::mit::poolAllocator40432Free)  // QuadTreeNode_FreeThunk
 POOL_GIVE_TO(0xBF3200, ::game::exe::var::physicalProviderPool::pool, ::game::exe::fn::physicalProviderPool::returnSlot)  // PhysicalProviderPool_ReturnGlobalSlot
-CALL_FOR(0x57D0C0, ::game::exe::var::callFor::object, ::game::exe::fn::loadingScreen::publishConfig)
+CALL_FOR(0x57D0C0, ::game::exe::var::menu::nextLoadingTexts, ::game::exe::fn::loadingScreen::publishConfig)
 CALL_FOR(0x70B210, ::game::exe::var::flagPool::pool, ::game::exe::fn::flagPool::allocate)
 CALL_FOR(0xB6ED70, ::game::exe::var::scene::nodePool, ::game::exe::fn::scene::takeNode)  // NativeNode_AllocateRawSlot
 CALL_FOR(0xB74EB0, ::game::exe::var::scene::modelPool, ::game::exe::fn::nativeModelPool::allocateRawSlot)  // NativeModelPool_AllocateCanonicalSlot

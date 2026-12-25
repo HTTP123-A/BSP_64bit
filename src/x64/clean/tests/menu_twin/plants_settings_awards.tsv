@@ -1,0 +1,40 @@
+names: no list	own/settings/awards.cpp	    n->name.construct();\n    n->entries.construct();\n    return n;\n}\nNameList* copyNameList	    n->name.construct();\n    return n;\n}\nNameList* copyNameList
+names: the name stays	own/settings/awards.cpp	    n->name.construct();\n    n->entries.construct();	    n->entries.construct();
+names copy: without the entries	own/settings/awards.cpp	    for (const u32& entry : from->entries) n->entries.append(entry);\n	
+names copy: from the back	own/settings/awards.cpp	n->entries.append(entry);	n->entries.insert(n->entries.head->next.get(), entry);
+names copy: the name	own/settings/awards.cpp	n->name.construct(from->name);\n    n->entries	n->name.construct();\n    n->entries
+record: a text stays	own/settings/awards.cpp	for (String& text : a->texts) text.construct();	a->texts[0].construct(); a->texts[1].construct();
+record: the numbers stay	own/settings/awards.cpp	a->numbers.first.address = a->numbers.last.address = a->numbers.limit.address = 0;	a->numbers.first.address = a->numbers.last.address = 0;
+record: a word is set, too	own/settings/awards.cpp	    a->name.construct();\n    for (String&	    a->name.construct(); a->unknown08 = 0;\n    for (String&
+record copy: the word	own/settings/awards.cpp	    a->unknown08 = from->unknown08;\n	
+record copy: two texts	own/settings/awards.cpp	for (s32 i = 0; i < 3; ++i) a->texts[i].construct(from->texts[i]);	for (s32 i = 0; i < 3; ++i) a->texts[i].construct(from->texts[i ? 1 : 0]);
+record copy: the byte	own/settings/awards.cpp	    a->unknown24 = from->unknown24;\n	
+record copy: without its names	own/settings/awards.cpp	copyNameList(&a->group, &from->group);	constructNameList(&a->group);
+record copy: the first number	own/settings/awards.cpp	    a->unknown3C = from->unknown3C;\n	
+record copy: the second number	own/settings/awards.cpp	a->unknown40 = from->unknown40;	a->unknown40 = from->unknown3C;
+record copy: the same block of numbers	own/settings/awards.cpp	call(exe::fn::other::STL_CheckedDwordVector_CopyConstruct_004F6210, &a->numbers, {&from->numbers});	a->numbers.first = from->numbers.first; a->numbers.last = from->numbers.last; a->numbers.limit = from->numbers.limit;
+named: the name	own/settings/awards.cpp	    n->name.construct(*name);\n    copyRecord(&n->record, record);	    n->name.construct();\n    copyRecord(&n->record, record);
+named copy: the name of the record	own/settings/awards.cpp	constructNamedRecord(n, &from->name, &from->record)	constructNamedRecord(n, &from->record.name, &from->record)
+destroy: the record stays	own/settings/awards.cpp	    destroyRecord(&n->record);\n	
+destroy: the name stays	own/settings/awards.cpp	    n->name.destroy();\n	
+award: the next one is it, too	own/settings/awards.cpp	if (node == awards->endNode() || NameOrder()(*name, node->value.name)) {	if (node == awards->endNode()) {
+award: never at the end	own/settings/awards.cpp	if (node == awards->endNode() || NameOrder()(*name, node->value.name)) {	if (node != awards->endNode() && NameOrder()(*name, node->value.name)) {
+award: put at the end	own/settings/awards.cpp	{&place, awards, node, &entry}	{&place, awards, awards->endNode(), &entry}
+award: the entry stays	own/settings/awards.cpp	        destroyNamedRecord(&entry);\n	
+award: the empty record stays	own/settings/awards.cpp	        destroyRecord(&empty);\n	
+award: no complaint about the end	own/settings/awards.cpp	        if (node == awards->endNode()) complain();\n	
+award: the named record	own/settings/awards.cpp	return &node->value.record;	return reinterpret_cast<AwardRecord*>(&node->value);
+counter: of another table	own/settings/awards.cpp	    if (place.tree.get() != &p->counters) complain();\n	
+counter: made when it is not there	own/settings/awards.cpp	    if (place.node.address == p->counters.head.address) return 0;\n	
+counter: its address	own/settings/awards.cpp	return *call<s32*>(exe::fn::awards::counterFor, &p->counters, {name});	return call<s32>(exe::fn::awards::counterFor, &p->counters, {name});
+fonts: no list	own/text/fonts.cpp	    f->list.construct();\n	
+fonts: no table	own/text/fonts.cpp	Fonts* construct(Fonts* f) {\n    f->table = exe::var::rdata::fontRegistryVtable;	Fonts* construct(Fonts* f) {\n    f->table = 0;
+fonts end: a place without a font	own/text/fonts.cpp	        if (!font) continue;\n	
+fonts end: the font is only ended	own/text/fonts.cpp	        release(font.get());\n	
+fonts end: the font is only given back	own/text/fonts.cpp	        call(exe::fn::fonts::destroyFont, font.get());\n	
+fonts end: the list stays	own/text/fonts.cpp	    f->list.destroy();\n	
+fonts end: the game still knows it	own/text/fonts.cpp	    global<u32>(owners::fontsPlace()) = 0;\n	
+fonts end: the old table	own/text/fonts.cpp	    f->table = exe::vtable::NoTable;\n	
+font: the last of two	own/text/fonts.cpp	for (const Ref<Font>& font : f->list) if (sameName(*name, font->name)) return font.get();\n    return nullptr;	Font* last = nullptr; for (const Ref<Font>& font : f->list) if (sameName(*name, font->name)) last = font.get();\n    return last;
+font: letter for letter	own/text/fonts.cpp	if (sameName(*name, font->name))	if (name->view() == font->name.view())
+paths: the wrong way round	own/text/fonts.cpp	{from, to}	{to, from}

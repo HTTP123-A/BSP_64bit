@@ -18,8 +18,8 @@ inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callV
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline s32 GlobalConfig_GetSingleton(Word self) { return callVia<s32>(k3_00432650, game::exe::fn::score::settings, self); }
 inline s32 function_442190(Word self, Word a1) { return callVia<s32>(k3_00442190, game::exe::fn::other::fn_442190, self, {a1}); }
-inline Object_20* function_4C8B80(Word self, Word a1, Word a2) { return callVia<Object_20*>(k3_004C8B80, game::exe::fn::shared::fn_4C8B80, self, {a1, a2}); }
-inline s32* STL_CaseInsensitiveStringIntMap_Index(Word self, Word a1) { return callVia<s32*>(k3_005070C0, game::exe::fn::other::STL_CaseInsensitiveStringIntMap_Index, self, {a1}); }
+inline Object_20* function_4C8B80(Word self, Word a1, Word a2) { return callVia<Object_20*>(k3_004C8B80, game::exe::fn::awards::findCounter, self, {a1, a2}); }
+inline s32* STL_CaseInsensitiveStringIntMap_Index(Word self, Word a1) { return callVia<s32*>(k3_005070C0, game::exe::fn::awards::counterFor, self, {a1}); }
 inline Object_18* AwardTable_FindRecord(Word self, Word a1) { return callVia<Object_18*>(k3_0050FC30, game::exe::fn::mission::findAward, self, {a1}); }
 inline Object_7* function_582840() { return callVia<Object_7*>(k3_00582840, game::exe::fn::other::fn_582840, 0); }
 inline s32 STL_MissionFloatTree_EraseRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_0058AE10, game::exe::fn::script::STL_MissionFloatTree_EraseRange_0058ae10, self, {a1, a2, a3, a4, a5}); }

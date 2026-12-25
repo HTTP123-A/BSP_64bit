@@ -7,7 +7,10 @@
 #        on the game seen through <dir> (its autoload .lua files and particles over the game's: also an effects.lua staged by
 #        tools/sea/install_spray_fx.py, row 952): tools/checks/kept_effects.py (every effect kept, defined, with its files; its own plants) and
 #        N1-N3 on the RealismSub numbers: every key of sub_realism.h kNumbers is set, inside the bounds the C++ takes (else the C++ default
-#        would be used silently), no key the C++ does not know. --plant: four planted faults must each fail.
+#        would be used silently), no key the C++ does not know; V1-V3 on zz_realism_x_sub_speed.lua (ShipGlobals.RealismSubmergedKnots, [realism]
+#        sub_speed): every submarine class of the game has its knots under water, no other class has, 5 .. 40 kn; W1-W3 the same for the night sizes
+#        (zz_realism_x_sub_night.lua, [realism] night_size); S1-S2 autoload/shipglobals.lua: the mission's Lua state gets ShipGlobals, before every file that
+#        writes into it (without it all these tables were silently missing in the game until 24.12). --plant: thirteen planted faults must each fail.
 # The files are the source (in git), not realism_stage\overlay: realism.py deletes that folder when it runs. Used by scale_release_stage layer 15
 # (sub_layer.py). Nothing in the game or the assets is written.
 import os, re, shutil, sys, tempfile
@@ -18,8 +21,12 @@ import kept_effects
 FX = os.path.join(HERE, 'fx')
 AUTO = 'scripts/datatables/autoload'
 FILES = {AUTO + '/zz_realism_x_sub_fx.lua': 'zz_realism_x_sub_fx.lua', AUTO + '/zz_realism_x_sub_numbers.lua': 'zz_realism_x_sub_numbers.lua',
+         AUTO + '/zz_realism_x_sub_speed.lua': 'zz_realism_x_sub_speed.lua',
+         AUTO + '/zz_realism_x_sub_night.lua': 'zz_realism_x_sub_night.lua', AUTO + '/shipglobals.lua': 'shipglobals.lua', AUTO + '/zz_realism_z_night_fire.lua': 'zz_realism_z_night_fire.lua',
          'particles/suboilslick.pes': 'suboilslick.pes', 'particles/subleakbubbles.pes': 'subleakbubbles.pes'}
-NUMBERS = AUTO + '/zz_realism_x_sub_numbers.lua'
+NUMBERS = AUTO + '/zz_realism_x_sub_numbers.lua'; SPEEDS = AUTO + '/zz_realism_x_sub_speed.lua'; NIGHTS = AUTO + '/zz_realism_x_sub_night.lua'
+NO_SPEED = {996}                                                            # a decoy: no history, SubmarineDepthSpeedMul
+MODERN = {974, 986, 987}                                                    # no night size: not hunted by lookouts of 1943
 HEADER = os.path.join(REPO, 'src', 'x64', 'clean', 'own', 'ships', 'sub_realism.h')
 ROWS = {950: 'SubOilSlick', 951: 'SubLeakBubbles'}
 
@@ -74,6 +81,49 @@ def number_faults(text, known):
     return bad
 
 
+def submarines(over, game):
+    """the Class.ID of every submarine of the class table"""
+    p = next(q for q in (os.path.join(r, AUTO, 'vehicleclasses.lua') for r in (over, game)) if os.path.isfile(q))
+    parts = re.split(r'(?m)^\s*VehicleClass\[(\d+)\]\s*=', open(p, encoding='latin-1').read())
+    return {int(i) for i, b in zip(parts[1::2], parts[2::2]) if re.search(r'\["Type"\]\s*=\s*"Submarine"', b)}
+
+
+def speed_faults(text, subs):
+    code = kept_effects.lua_code(text)
+    got = {int(i): float(v) for i, v in re.findall(r'(?m)^\s*\[(\d+)\]\s*=\s*([\d.]+)\s*,', code)}
+    bad = [] if 'ShipGlobals["RealismSubmergedKnots"] = {' in code else ['V0 %s does not set ShipGlobals.RealismSubmergedKnots' % SPEEDS]
+    bad += ['V1 submarine class %d has no speed under water (it would keep SubmarineDepthSpeedMul)' % i for i in sorted(subs - set(got) - NO_SPEED)]
+    bad += ['V2 class %d is no submarine' % i for i in sorted(set(got) - subs)]
+    return bad + ['V3 class %d: %g kn under water, not in knots?' % (i, v) for i, v in sorted(got.items()) if not 5 <= v <= 40]
+
+
+def night_faults(text, subs):
+    code = kept_effects.lua_code(text)
+    got = {int(i): float(v) for i, v in re.findall(r'(?m)^\s*\[(\d+)\]\s*=\s*([\d.]+)\s*,', code)}
+    bad = [] if 'ShipGlobals["RealismNightSize"] = {' in code else ['W0 %s does not set ShipGlobals.RealismNightSize' % NIGHTS]
+    bad += ['W1 submarine class %d has no night size (an eye would see it at 5.6-7.1 km)' % i for i in sorted(subs - set(got) - NO_SPEED - MODERN)]
+    bad += ['W2 class %d is no submarine' % i for i in sorted(set(got) - subs)]
+    return bad + ['W3 class %d: night size %g, want a share 0.2 .. 0.9' % (i, v) for i, v in sorted(got.items()) if not 0.2 <= v <= 0.9]
+
+
+def autoload_of(over, game):
+    """{lower-case name: text without comments} of the autoload folder as the mission's Lua state runs it, <over> on top of the game"""
+    out = {}
+    for root in (game, over):
+        d = os.path.join(root, AUTO)
+        for f in (os.listdir(d) if os.path.isdir(d) else []):
+            if f.lower().endswith('.lua'): out[f.lower()] = kept_effects.lua_code(open(os.path.join(d, f), encoding='latin-1').read())
+    return out
+
+
+def state_faults(files):
+    """the mission's Lua state never ran ShipGlobals.lua: one autoload file must, before the first file that uses the table"""
+    makes = sorted(f for f, t in files.items() if re.search(r'(?i)^\s*DoFile\(\s*"scripts/datatables/shipglobals\.lua"\s*\)', t, re.M))
+    users = sorted(f for f, t in files.items() if re.search(r'\bShipGlobals\b', re.sub(r'"[^"\n]*"', '""', t)))
+    if not makes: return ['S1 no autoload file runs ShipGlobals.lua: %d files write into a table the mission does not have' % len(users)]
+    return ['S2 %s uses ShipGlobals but runs before %s' % (u, makes[0]) for u in users if u < makes[0]] + ([] if len(users) >= 4 else ['S2 only %d files use ShipGlobals' % len(users)])
+
+
 # ---- the effects through kept_effects.py
 def view_of(game, over, tmp):
     """a folder holding gamemode.lua and the autoload .lua files of the game with those of <over> on top (what definitions() reads)"""
@@ -106,16 +156,29 @@ def check(over, game, plant):
     text = open(np, encoding='latin-1').read() if os.path.isfile(np) else ''
     d = kept_effects.load(game)
     v = dict(d)   # the game seen through the overlay: the selftest's plants (J2's 953 AP row among them) must start from a clean judge
-    bad = number_faults(text, known) + effect_faults(game, over, v)
+    sp = os.path.join(over, SPEEDS); speed = open(sp, encoding='latin-1').read() if os.path.isfile(sp) else ''; subs = submarines(over, game)
+    wp = os.path.join(over, NIGHTS); night = open(wp, encoding='latin-1').read() if os.path.isfile(wp) else ''
+    if len(subs) < 10: sys.exit('install_sub_fx: %d submarine classes read from vehicleclasses.lua' % len(subs))
+    bad = number_faults(text, known) + speed_faults(speed, subs) + night_faults(night, subs) + effect_faults(game, over, v)
+    auto = autoload_of(over, game); bad += state_faults(auto)
     for b in bad: print('install_sub_fx (staged):', b)
     if not bad and not kept_effects.selftest(v): bad = ['kept_effects selftest']
-    print('install_sub_fx: %d RealismSub numbers set within the C++ bounds, Effects 950 / 951 kept, defined and with their files: %s'
-          % (len(known), 'FAIL (%d)' % len(bad) if bad else 'PASS'))
+    print('install_sub_fx: %d RealismSub numbers set within the C++ bounds, knots under water for %d submarine classes, Effects 950 / 951 kept, defined and with their files: %s'
+          % (len(known), len(subs), 'FAIL (%d)' % len(bad) if bad else 'PASS'))
     if bad or not plant: return 1 if bad else 0
     plants = {
         'key_missing': lambda: number_faults(re.sub(r'(?m)^\s*t\["HuntKn"\][^\n]*\n', '', text), known),
         'out_of_bounds': lambda: number_faults(text.replace('t["CreepShare"] = 1 / 3', 't["CreepShare"] = 3', 1), known),
         'unknown_key': lambda: number_faults(text.replace('t["ShellDepth"] =', 't["ShellDepths"] =', 1), known),
+        'class_missing': lambda: speed_faults(re.sub(r'(?m)^\s*\[30\] =[^\n]*\n', '', speed), subs),
+        'not_a_boat': lambda: speed_faults(speed.replace('[30] =', '[2] =', 1), subs),
+        'share_not_knots': lambda: speed_faults(speed.replace('[986] = 35', '[986] = 3.5', 1), subs),
+        'night_class_missing': lambda: night_faults(re.sub(r'(?m)^\s*\[93\] =[^\n]*\n', '', night), subs),
+        'night_not_a_boat': lambda: night_faults(night.replace('[30] =', '[2] =', 1), subs),
+        'night_percent': lambda: night_faults(night.replace('[30] = 0.5', '[30] = 50', 1), subs),
+        'no_shipglobals': lambda: state_faults({f: t for f, t in auto.items() if f != 'shipglobals.lua'}),
+        'shipglobals_late': lambda: state_faults({('zz_zz.lua' if f == 'shipglobals.lua' else f): t for f, t in auto.items()}),
+        'shipglobals_comment': lambda: state_faults(dict(auto, **{'shipglobals.lua': kept_effects.lua_code('-- ' + 'DoFile("Scripts/datatables/ShipGlobals.lua")')})),
         'no_oil_pes': None,
     }
     missed = []
@@ -127,7 +190,8 @@ def check(over, game, plant):
                 os.makedirs(os.path.join(tmp, 'particles'))
                 for p in os.listdir(os.path.join(over, 'particles')):
                     if p.lower() != 'suboilslick.pes' and os.path.isfile(os.path.join(over, 'particles', p)): shutil.copyfile(os.path.join(over, 'particles', p), os.path.join(tmp, 'particles', p))
-                caught = bool(effect_faults(game, tmp.replace('\\', '/'), dict(kept_effects.load(game))))
+                g = dict(kept_effects.load(game)); g['have'] = set(g['have']) - {'particles/suboilslick.pes'}   # a release has installed it already
+                caught = bool(effect_faults(game, tmp.replace('\\', '/'), g))
             finally: shutil.rmtree(tmp, ignore_errors=True)
         else: caught = bool(f())
         print('install_sub_fx: plant %-14s -> %s' % (name, 'caught' if caught else 'NOT CAUGHT')); missed += [] if caught else [name]

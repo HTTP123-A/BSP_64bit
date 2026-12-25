@@ -189,6 +189,27 @@ inline Pose poseOf(bool isDead, Fate fate, const Attitude& now, const Attitude& 
     return sinkingPose(fate, atDeath, deadSeconds, s);
 }
 
+// sinkfix (23.12, flight SINKPROOF1): heel2 stands a flooded hull by a push alone ([heel] fb=0: ownStiffness x sin(commanded), the game's
+// buoyancy gives the rest, nothing reads the roll). Past ~60 deg the game's buoyancy fades: a wreck going over to its capsize pose (85 deg) ran past
+// the commanded angle, past 90 deg, and the push stayed on: the hull spun round its long axis as it sank (DeRuyter, IJN04: -73, -126, -179, +129,
+// +106 deg every 6 s). For a command beyond kFarRoll the push now fades out and turns round over kFadeRoll past the commanded angle, the roll measured
+// over the full turn (atan2 of right.y and up.y: asin(right.y) reads 100 deg as 80). Commands up to kFarRoll (every live ship, its list held below
+// 0.95 x capsize <= 38 deg; turns; the sea) keep the push unchanged (share 1).
+constexpr float kFarRoll = 0.9f, kFadeRoll = 0.1f;
+inline float fullRollOf(float rightY, float upY) {                           // radians in [-pi, pi], > 0 right side up (as heel2's lean)
+    if (!isNumber(rightY) || !isNumber(upY)) return 0.0f;
+    if (absOf(upY) < 1e-6f) return rightY < 0.0f ? -0.5f * kPi : 0.5f * kPi;
+    const float a = atanOf(rightY / upY);
+    if (upY > 0.0f) return a;
+    return rightY < 0.0f ? a - kPi : a + kPi;
+}
+inline float standShare(float roll, float commanded) {                       // what part of heel2's push to give: 1 .. -1
+    const float size = absOf(commanded);
+    if (!(size > kFarRoll) || !isNumber(roll)) return 1.0f;
+    const float past = (commanded < 0.0f ? -roll : roll) - size;             // how far beyond the commanded angle, on its side
+    return 1.0f - 2.0f * clampTo(past / kFadeRoll, 0.0f, 1.0f);
+}
+
 // damage control of one step: counter-flooding into the zone opposite the heaviest and pumping the heaviest. room = how much more water the game
 // allows (its cap by health) - the water now; water is changed in place
 inline Control damageControl(const Hull& hull, float* water, const float* side, const float* along, int count, float room, float crewSpeed,

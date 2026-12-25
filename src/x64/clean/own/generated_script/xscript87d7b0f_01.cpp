@@ -129,6 +129,13 @@ void GlobalConfig_LoadFromLuaGlobals(GlobalConfig* self) {
         at<u8>(&string, 35) = !isNil2;
         exe::LuaObject_Destruct(advance(&string, 36), isNil2);
     }
+    for (void* list : {static_cast<void*>(&self->field_1C), static_cast<void*>(&self->field_2C), static_cast<void*>(&self->field_3C), static_cast<void*>(&self->field_4C)}) {   // memreview: one number for each difficulty
+        while (s32(at<s32>(list, 8) - at<s32>(list, 4)) / 4 < 3) {
+            x32::glog("Globals.Difficulty: a list of multipliers has fewer than 3 numbers, 1 is taken");
+            at<float>(&string, 8) = 1.0f;
+            exe::STL_CheckedFloatVector_InsertOne(list, advance(&string, 332), list, at<s32>(list, 8), advance(&string, 8));
+        }
+    }
     self->field_5C = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(advance(&string, 56), advance(&string, 36), kText_LockRadiusZoomModifier), s32(floatBits(0.8f)));
     exe::LuaObject_Destruct(advance(&string, 36), 0);
     exe::LuaObject_Destruct(advance(&string, 36), exe::LuaObject_Assign(advance(&string, 56), exe::LuaObject_GetByName(advance(&string, 76), advance(&string, 36), kText_Damage)));

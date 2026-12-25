@@ -167,7 +167,7 @@ struct EntityPose {
     s32 field_1AC;
     u8 unknown_1B0[0x240];
     Ref<Object_26> field_3F0;
-    u8 unknown_3F4[0x4];
+    s32 field_3F4;                                                          // by hand: its DeviceClass ([ddshore] trace)
     s32 field_3F8;
     u8 unknown_3FC[0xC];
     Vec3 field_408;

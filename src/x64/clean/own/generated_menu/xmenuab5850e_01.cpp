@@ -336,32 +336,6 @@ void TextContext_ClearGlyphChildren(TextContext* self) {
     self->field_19C.address = addressOf(object3);
 }
 
-// AB81C0
-// to polish: 4 places without a name
-WideString* WideString_ConstructCodeUnit(WideString* self, s32 arg1) {
-    self->length = 0;
-    self->text.address = 0;
-    auto* allocateBlock = exe::SizedStoragePool_AllocateBlock(exe::SizedStoragePool_GetSingleton(self), 4, 1);
-    const s32 length2 = self->length;
-    if (length2 == 0) {
-        std::memcpy(allocateBlock, self->text.get(), u32(length2 * 2));
-    }
-    else {
-        at<u16>(allocateBlock, 0) = at<u16>(self->text.get(), 0);
-    }
-    auto* text2 = self->text.get();
-    if (text2) {
-        char* p = pointer<char>(self->length * 2 + 2);
-        auto* singleton = exe::SizedStoragePool_GetSingleton(p);
-        exe::SizedStoragePool_ReturnBlock(singleton, singleton, text2, p, 1);
-    }
-    self->text.address = addressOf(allocateBlock);
-    self->length = 1;
-    at<u16>(allocateBlock, 2) = 0;
-    at<u16>(self->text.get(), 0) = u16(arg1);
-    return self;
-}
-
 // AB87D0
 void GuiText_PropagateStateToArrowIcons(GuiText* self, s32 arg1) {
     String string{};
@@ -427,7 +401,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::GuiText_ConstructMainGeometry), "auto_menu", "GuiText_ConstructMainGeometry", GAME_MEMBER(GuiText_ConstructMainGeometry)},
     {EXE_ROW(fn::menu::GuiText_RegisterClipParameters), "auto_menu", "GuiText_RegisterClipParameters", GAME_MEMBER(GuiText_RegisterClipParameters)},
     {EXE_ROW(fn::menu::removeButtons), "auto_menu", "TextContext_ClearGlyphChildren", GAME_MEMBER(TextContext_ClearGlyphChildren)},
-    {EXE_ROW(fn::menu::WideString_ConstructCodeUnit), "auto_menu", "WideString_ConstructCodeUnit", GAME_MEMBER(WideString_ConstructCodeUnit)},
     {EXE_ROW(fn::menu::GuiText_PropagateStateToArrowIcons), "auto_menu", "GuiText_PropagateStateToArrowIcons", GAME_MEMBER(GuiText_PropagateStateToArrowIcons)},
     {EXE_ROW(fn::menu::ownShader), "auto_menu", "TextContext_EnsureFontShader", GAME_MEMBER(TextContext_EnsureFontShader)},
 };

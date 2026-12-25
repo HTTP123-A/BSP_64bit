@@ -97,7 +97,7 @@ at927133:
     if (edi == 0) goto at9271B7;
     if (memory<u32>(edi + 4) != 5) goto at9271B7;
     ecx = edi;
-    enter(c, entry - 0xBC, game::exe::fn::hud::BSP_SceneProperty_GetValueText, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor + 0x136);  // SceneProperty_GetValueText
+    enter(c, entry - 0xBC, game::exe::fn::sceneProperty::getValueText, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor + 0x136);  // SceneProperty_GetValueText
     edx = eax + 1;
 at927190:
     setLow(ecx, memory<u8>(eax));
@@ -106,7 +106,7 @@ at927190:
     eax -= edx;
     if (eax == 0) goto at9271B7;
     ecx = edi;
-    enter(c, entry - 0xBC, game::exe::fn::hud::BSP_SceneProperty_GetValueText, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor + 0x154);  // SceneProperty_GetValueText
+    enter(c, entry - 0xBC, game::exe::fn::sceneProperty::getValueText, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor + 0x154);  // SceneProperty_GetValueText
     wordC0 = eax;
     eax = memory<u32>(game::exe::var::theGame);
     ecx = memory<u32>(eax + 0x19CC);

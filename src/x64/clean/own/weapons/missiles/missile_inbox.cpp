@@ -7,6 +7,7 @@
 #include "../../exe/addresses.h"
 #include "missile_flight.h"
 #include "missile_inbox.h"
+#include "missile_look_game.h"
 #include "rocket_object.h"
 #include "../missile_kind.h"
 
@@ -16,9 +17,16 @@ MissileInbox& missileInbox() {
     static MissileInbox inbox;
     return inbox;
 }
+std::atomic<void (*)(uint32_t)> endedInList{nullptr};
+// the destructor of a rocket (80ACF0: a hit, a fuze, the end of the mission): the list and the inbox keep addresses, no watcher
+void ended(uint32_t rocket) {
+    look::ended(rocket);
+    missileInbox().forget(rocket, rocket + static_cast<uint32_t>(offsetof(Rocket, flight)));
+    if (void (*const list)(uint32_t) = endedInList.load(std::memory_order_acquire)) list(rocket);
+}
 // gun fire, a plane's rack: any thread (a FrameJobPool worker too)
-void launched(uint32_t flight, int32_t ownerNumber, int32_t targetNumber, bool outOfRange, bool ordered, bool sam, int32_t side) {
-    missileInbox().announce(flight, ownerNumber, targetNumber, outOfRange, ordered, sam, side);
+void launched(uint32_t flight, int32_t ownerNumber, int32_t targetNumber, bool outOfRange, bool ordered, bool sam, int32_t side, int32_t plane, const RailDrawn& rail) {
+    missileInbox().announce(flight, ownerNumber, targetNumber, outOfRange, ordered, sam, side, plane, rail);
 }
 // the rocket's air step on its worker: only "this Missile shot wants its guidance in this fixed step"
 void afterAirStep(uint32_t rocket, float seconds) {

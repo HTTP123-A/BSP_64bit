@@ -1,6 +1,7 @@
 // particle_draw.cpp - streaks and pictures on the water: four corners each in the vertex buffer of the model. Standing pictures are drawn by the module effect_cpp.
 #include "particle_model.h"
 #include "../exe/addresses.h"
+#include "../shared/owners.h"
 
 namespace effects { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace effects {
@@ -16,12 +17,39 @@ u32 packed(Vec3 colour, float opacity, bool isAdditive) {
 const Picture* pictureOf(const ParticleKind& kind, float number) {
     return &kind.pictures[std::clamp(kind.pictureNumber(static_cast<s32>(std::floor(number))), 0, kind.pictures.count - 1)];
 }
+// ---- water in the light of the scene ("Param SceneLight 1" of a particle file; 25.12). The game's particles have no light: the shader takes the colour of the file as
+// it is, by day, in a storm and in a flash. Thrown water was therefore as white under a black sky as at noon, brighter than the foam it fell on, and looked
+// like smoke. The sea lights its foam as a matt white surface under the sun and the sky (ocean_v5_game.hlsl v5FoamLight); so is this: the share of the file's
+// colour that a white surface has in the scene's light, 1 at the most (a clear day).
+struct SceneLights {                                                      // of the game object; as generated_effects/h8023b0_types.h, where the rain takes them from
+    struct Ambient { u8 unknown00[0x18]; float colour[4]; };
+    struct Sun { u8 unknown00[0x184]; float diffuse[4]; };
+    u8 unknown0000[0x19F4];
+    Ref<Ambient> ambient;
+    Ref<Sun> sun;
+};
+static_assert(offsetof(SceneLights, ambient) == 0x19F4 && offsetof(SceneLights, sun) == 0x19F8);
+constexpr float kOfAmbient = 1.0f, kOfSun = 0.35f;                        // measured against the foam beside it (tools/visuals/bow_judge.py)
+Vec3 sceneLight() {
+    const SceneLights* const scene = owners::game<Ref<SceneLights>>().get();
+    if (!scene || !scene->ambient) return {1.0f, 1.0f, 1.0f};
+    const auto part = [scene](int i) {
+        const float light = kOfAmbient * scene->ambient->colour[i] + (scene->sun ? kOfSun * scene->sun->diffuse[i] : 0.0f);
+        return std::isfinite(light) ? std::clamp(light, 0.0f, 1.0f) : 1.0f;
+    };
+    return {part(0), part(1), part(2)};
+}
 bool findLook(const ParticleKind& kind, Particle& p, float share, Look& look) {                                              // false: not to be seen
     if (kind.isAnimated) callFloat(exe::fn::effects::nextPictures, &p);
     const float opacity = kind.opacity->at(share) * p.opacityShare * p.layer->opacity;
     if (opacity < kFaintest || kind.pictures.isEmpty()) return false;
     look.isAdditive = kind.isAdditive == 1;
-    look.colour = packed({kind.red->at(share), kind.green->at(share), kind.blue->at(share)}, opacity, look.isAdditive);
+    Vec3 colour{kind.red->at(share), kind.green->at(share), kind.blue->at(share)};
+    if (kind.system->takesSceneLight) {
+        const Vec3 light = sceneLight();
+        colour = {colour.x * light.x, colour.y * light.y, colour.z * light.z};
+    }
+    look.colour = packed(colour, opacity, look.isAdditive);
     look.now = pictureOf(kind, p.picture);
     look.next = pictureOf(kind, p.nextPicture);
     look.pictureMix = std::fmod(p.picture, 1.0f);

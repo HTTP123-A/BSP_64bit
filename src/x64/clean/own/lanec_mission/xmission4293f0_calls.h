@@ -44,12 +44,12 @@ inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041D
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline bool BitCursor_ReadBits(Word self, Word a1, Word a2) { return callVia<bool>(k3_00428BB0, game::exe::fn::other::BSP_BitCursor_ReadBits, self, {a1, a2}); }
 inline s32 BitCursor_WriteBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428F50, game::exe::fn::other::BSP_BitCursor_WriteBits, self, {a1, a2}); }
-inline s32 NativeString_ConstructCopy(Word self, Word edx_) { return callRegistersVia<s32>(k3_0044BCB0, game::exe::fn::other::BSP_NativeString_ConstructCopy, self, edx_); }
+inline s32 NativeString_ConstructCopy(Word self, Word edx_) { return callRegistersVia<s32>(k3_0044BCB0, game::exe::fn::text::constructStringCopy, self, edx_); }
 inline s32 EngineMovie_UpdateTracks(Word self) { return callVia<s32>(k3_0045C560, game::exe::fn::planes::BSP_EngineMovie_UpdateTracks, self); }
 inline s32 EngineMovie_Stop(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::planes::BSP_EngineMovie_Stop, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline bool XenonSystemManager_IsSignedIntoLive(Word self) { return callVia<bool>(k3_004B44F0, game::exe::fn::other::BSP_XenonSystemManager_IsSignedIntoLive, self); }
 inline s32 GameplayEffectManager_GetSingleton(Word self) { return callVia<s32>(k3_004C1650, game::exe::fn::effects::effectKinds, self); }
-inline Object_34* function_4C8B80(Word self, Word a1, Word a2) { return callVia<Object_34*>(k3_004C8B80, game::exe::fn::shared::fn_4C8B80, self, {a1, a2}); }
+inline Object_34* function_4C8B80(Word self, Word a1, Word a2) { return callVia<Object_34*>(k3_004C8B80, game::exe::fn::awards::findCounter, self, {a1, a2}); }
 inline s32 FrontEndManager_PushInterfaceRequest(Word self, Word a1, Word a2) { return callVia<s32>(k3_004CC460, game::exe::fn::screen::open, self, {a1, a2}); }
 inline s32 Game_ClearPendingMissionName(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::script::BSP_Game_ClearPendingMissionName, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline s32 Game_PollPlatformSessionEvents(Word self) { return callVia<s32>(k3_004DB290, game::exe::fn::network::BSP_Game_PollPlatformSessionEvents, self); }
@@ -63,7 +63,7 @@ inline s32 MainMenu_StartTitleMusic(Word ebx_) { return callWith<s32>(game::exe:
 inline FrontEndManager* MainMenu_Construct(Word self) { return callVia<FrontEndManager*>(k3_00686170, game::exe::fn::hud::BSP_MainMenu_Construct, self); }
 inline Object_31* MultiMenu_Construct(Word self) { return callVia<Object_31*>(k3_006887E0, game::exe::fn::hud::BSP_MultiMenu_Construct, self); }
 inline Object_29* OptionsMenu_Construct(Word self) { return callVia<Object_29*>(k3_00689800, game::exe::fn::hud::BSP_OptionsMenu_Construct, self); }
-inline s32 LuaMachine_RunString(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_006B8AD0, game::exe::fn::script::BSP_LuaMachine_RunString, self, {a1, a2, a3, a4}); }
+inline s32 LuaMachine_RunString(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_006B8AD0, game::exe::fn::script::runString, self, {a1, a2, a3, a4}); }
 inline s32 AwardRegistry_GetAchievementId(Word self, Word a1) { return callVia<s32>(k3_006B8DA0, game::exe::fn::other::BSP_AwardRegistry_GetAchievementId, self, {a1}); }
 inline s32 STL_allocator_allocate(Word self) { return callVia<s32>(k3_00750F90, game::exe::fn::other::STL_allocator_allocate_00750f90, self); }
 inline MetricStringData* MetricStringData_Construct(Word self, Word a1) { return callVia<MetricStringData*>(k3_00751800, game::exe::fn::other::BSP_MetricStringData_Construct, self, {a1}); }

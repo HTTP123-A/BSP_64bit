@@ -92,7 +92,7 @@ void makeWorld(Random& r) {
     // the list is a widget with children and fades as well
     auto* list = reinterpret_cast<ListBox*>(w.list);
     list->rows.construct();
-    list->unknown14C.construct();
+    list->allRows.construct();
     Ref<Widget> place;
     const int rows = r.below(kRows + 1);
     for (int i = 0; i < rows; ++i) { setRef(place, reinterpret_cast<Widget*>(w.rows[i])); list->rows.append(place); if (r.chance(60)) list->children.append(place); }
@@ -107,14 +107,14 @@ void makeWorld(Random& r) {
     if (r.chance(85)) list->listener.address = addressOf(&w.listener);
     if (r.chance(85)) list->rowListener.address = addressOf(&w.rowListener);
     list->highlightNumber = 1 + r.below(2);
-    list->staysActive = r.chance(50); list->hasOwnHighlight = r.chance(50); list->highlightIsHigh = r.chance(50);
-    list->unknown124 = r.number(0, 1); list->highlightHeight = r.number(0, 1); list->unknown168 = r.number(-1, 1);
+    list->staysActive = r.chance(50); list->hasOwnHighlight = r.chance(50); list->hasPages = r.chance(50);
+    list->rowWidth = r.number(0, 1); list->highlightHeight = r.number(0, 1); list->arrowWait = r.number(-1, 1);
     list->highlightOffset = {r.number(0, 1), r.number(0, 1), r.number(0, 1)};
     if (r.chance(50)) list->inputFilter = filter;
 }
 std::string sayList() {
     auto* list = reinterpret_cast<ListBox*>(world->list);
-    std::string text = say("clock %.3f press %.3f over %d left %.3f chosen %d at ", static_cast<double>(list->clock), static_cast<double>(list->pressTime), list->hovered, static_cast<double>(list->unknown168), chosenRow(list) ? 1 + static_cast<int>((chosenRow(list) - reinterpret_cast<Widget*>(world->rows[0])) ) : 0) + about(list->highlightPlace);
+    std::string text = say("clock %.3f press %.3f over %d left %.3f chosen %d at ", static_cast<double>(list->clock), static_cast<double>(list->pressTime), list->hovered, static_cast<double>(list->arrowWait), chosenRow(list) ? 1 + static_cast<int>((chosenRow(list) - reinterpret_cast<Widget*>(world->rows[0])) ) : 0) + about(list->highlightPlace);
     for (u32 e : world->entryPlaces) text += nameOf(e) + " ";
     return text + notes;
 }

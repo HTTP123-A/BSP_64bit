@@ -12,6 +12,6 @@ namespace exe {
 inline s32 CString_CompareInsensitive(Word self, Word edx_) { return callRegistersVia<s32>(k3_00438E10, game::exe::fn::cString::compareInsensitive, self, edx_); }
 inline Object_14* function_456D30(Word self, Word a1) { return callVia<Object_14*>(k3_00456D30, game::exe::fn::scene::fn_456D30, self, {a1}); }
 inline Object_14* function_457FF0(Word self, Word a1) { return callVia<Object_14*>(k3_00457FF0, game::exe::fn::scene::fn_457FF0, self, {a1}); }
-inline CString* SceneTokenizer_PeekToken(Word self) { return callVia<CString*>(k3_008D8A70, game::exe::fn::other::BSP_SceneTokenizer_PeekToken, self); }
+inline CString* SceneTokenizer_PeekToken(Word self) { return callVia<CString*>(k3_008D8A70, game::exe::fn::text::peekWord, self); }
 }
 }

@@ -164,7 +164,7 @@ struct Starts {
     int endCount = 0, releaseCount = 0;
     void add(int row, const V3& at, int slot) { if (count < kMostStarts) items[count++] = {row, at, slot}; }
     void end(uint32_t h) { if (h && endCount < kMostPuffs) ends[endCount++] = h; }
-    void release(uint32_t h) { if (h && releaseCount < kMostPuffs) releases[releaseCount++] = h; }
+    void toLetGo(uint32_t h) { if (h && releaseCount < kMostPuffs) releases[releaseCount++] = h; }   // fire_fx.cpp letGo()s it (our list, no game heap)
 };
 
 // ---- an oil patch
@@ -235,7 +235,7 @@ inline void forget(State& s, float now, Starts& out) {               // puffs pa
         if (!p.live) continue;
         const Look* l = lookOf(p.row);
         if (l && now - p.born < l->lifeS && now >= p.born) { ++s.puffCount; continue; }
-        out.release(p.handle);
+        out.toLetGo(p.handle);
         p = Puff{};
     }
 }
@@ -350,13 +350,17 @@ inline void columnPuffs(State& s, const Settings& set, const Caps& caps, const N
     }
 }
 
+// the mission is over (mission_end.h): its effects go, nothing of it stays
+inline void forgetAll(State& s, Starts& out) {
+    out.count = out.endCount = out.releaseCount = 0;
+    for (const Puff& p : s.puffs) if (p.live) out.toLetGo(p.handle);
+    s = State{};
+}
+
 // the whole plan of one moment: ships (with or without fire), the camera, the wind. Returns the effects to start (at most kMostStarts)
 inline void plan(State& s, const Settings& set, const ShipView* ships, int count, const V3& eye, const Wind& w, float now, Starts& out) {
     out.count = out.endCount = out.releaseCount = 0;
-    if (now < s.lastNow - 1.0f) {                                      // a new mission (the clock went back): nothing of the old one stays
-        for (const Puff& p : s.puffs) if (p.live) out.release(p.handle);
-        s = State{};
-    }
+    if (now < s.lastNow - 1.0f) forgetAll(s, out);                     // the clock went back without a mission's end (its own forgetAll has emptied the state then)
     const float dt = s.lastNow > -1e8f ? std::clamp(now - s.lastNow, 0.0f, 5.0f) : 0.0f;
     s.lastNow = now;
     if (now - s.lastPlan < kPlanEveryS) return;

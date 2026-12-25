@@ -120,7 +120,7 @@ at7F4C30:
     if (edi == 0) goto at7F4C8C;
     if (memory<u32>(edi + 4) != 5) goto at7F4C8C;
     ecx = edi;
-    enter(c, entry - 0x68, game::exe::fn::hud::BSP_SceneProperty_GetValueText, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0xC2);  // SceneProperty_GetValueText
+    enter(c, entry - 0x68, game::exe::fn::sceneProperty::getValueText, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0xC2);  // SceneProperty_GetValueText
     edx = eax + 1;
 at7F4C65:
     setLow(ecx, memory<u8>(eax));
@@ -129,7 +129,7 @@ at7F4C65:
     eax -= edx;
     if (eax == 0) goto at7F4C8C;
     ecx = edi;
-    enter(c, entry - 0x68, game::exe::fn::hud::BSP_SceneProperty_GetValueText, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0xD9);  // SceneProperty_GetValueText
+    enter(c, entry - 0x68, game::exe::fn::sceneProperty::getValueText, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0xD9);  // SceneProperty_GetValueText
     word6C = eax;
     eax = memory<u32>(game::exe::var::theGame);
     ecx = memory<u32>(eax + 0x19CC);
@@ -144,7 +144,7 @@ at7F4C8C:
     if (edi == 0) goto at7F4CF2;
     if (memory<u32>(edi + 4) != 5) goto at7F4CF2;
     ecx = edi;
-    enter(c, entry - 0x68, game::exe::fn::hud::BSP_SceneProperty_GetValueText, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x112);  // SceneProperty_GetValueText
+    enter(c, entry - 0x68, game::exe::fn::sceneProperty::getValueText, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x112);  // SceneProperty_GetValueText
     edx = eax + 1;
 at7F4CB5:
     setLow(ecx, memory<u8>(eax));
@@ -153,11 +153,12 @@ at7F4CB5:
     eax -= edx;
     if (eax == 0) goto at7F4CF2;
     ecx = edi;
-    enter(c, entry - 0x68, game::exe::fn::hud::BSP_SceneProperty_GetValueText, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x129);  // SceneProperty_GetValueText
+    enter(c, entry - 0x68, game::exe::fn::sceneProperty::getValueText, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x129);  // SceneProperty_GetValueText
     edx = memory<u32>(game::exe::var::theGame);
     ecx = memory<u32>(edx + 0x19CC);
     word6C = eax;
     enter(c, entry - 0x6C, game::exe::fn::other::BSP_EntityRegistry_FindEntityByName, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x13B);  // EntityRegistry_FindEntityByName
+    if (eax == 0) { x32::glog("scene: a squadron has a SpawnPoint that is not in the scene"); goto at7F4CF2; }   // memreview
     edi = memory<u32>(eax + 0x3C);
     setLow(edx, 0);
     ecx = edi;
@@ -579,7 +580,7 @@ at7F5157:
     word4 = 2;
     enter(c, entry - 0x68, game::exe::fn::script::BSP_LuaObjectVector_Tidy, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x7DF);  // LuaObjectVector_Tidy
     word4 = 0xFFFFFFFFu;
-    word38 = game::exe::var::rdata::rdata_CE374C;
+    word38 = game::exe::vtable::ReadArchive;
 at7F538F:
     edi = memory<u32>(esi + 0x404);
     if (edi == 0) goto at7F540C;

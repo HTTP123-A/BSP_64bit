@@ -100,7 +100,7 @@ void addMesh(WaveField* self, Node* owner, Model* model) {
     for (Counted<Section>& section : damping) {
         Coverage area = areaOf(owner, *section.get());
         const Material& material = *section->material.get();
-        if (readMask(material.textureCount > 0 ? material.firstTexture.get() : nullptr, &area)) self->coverage.append(area);
+        if (readMask(material.textureCount > 0 ? material.textures[0].get() : nullptr, &area)) self->coverage.append(area);
         call(::game::exe::fn::menu::appendSection, geometry, {section});
         section.set(nullptr);
         Element<Coverage>::end(area);

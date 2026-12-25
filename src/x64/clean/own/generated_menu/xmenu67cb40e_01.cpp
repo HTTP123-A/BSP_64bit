@@ -831,17 +831,6 @@ void UnitLibraryScreen_Update(UnitLibraryScreen* self, u32) {
     exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_Destruct(&luaObject, unitModel));
 }
 
-// 681EF0
-void HudWarningScreen_ResetWidgets(HudWarningScreen* self) {
-    if (self->keepWidgets == 0) {
-        callVirtual(self->sign.get(), 13, {0});
-        callVirtual(self->field_50.get(), 19, {1.0f});
-        callVirtual(self->field_54.get(), 19, {1.0f});
-        callVirtual(self->field_58.get(), 19, {1.0f});
-    }
-}
-
-// ---- functions whose arguments come in registers
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::menu::PressStartScreen_Enter), "auto_menu", "PressStartScreen_Enter", GAME_MEMBER(PressStartScreen_Enter)},
@@ -854,7 +843,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::UnitLibraryScreen_Register), "auto_menu", "UnitLibraryScreen_Register", GAME_MEMBER(UnitLibraryScreen_Register)},
     {EXE_ROW(fn::models::BSP_UnitLibraryScreen_LoadUnitModel), "auto_menu", "UnitLibraryScreen_LoadUnitModel", GAME_MEMBER(UnitLibraryScreen_LoadUnitModel)},
     {EXE_ROW(fn::menu::UnitLibraryScreen_Update), "auto_menu", "UnitLibraryScreen_Update", GAME_MEMBER(UnitLibraryScreen_Update)},
-    {EXE_ROW(fn::menu::HudWarningScreen_ResetWidgets), "auto_menu", "HudWarningScreen_ResetWidgets", GAME_MEMBER(HudWarningScreen_ResetWidgets)},
 };
 extern "C" const x32::Fn k3a_00680DB0 = GAME_MEMBER(UnitLibraryScreen_LoadUnitModel); extern "C" void k3_00680DB0(x32::Cpu& c) { k3a_00680DB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0067D870 = GAME_REGISTERS(GuiText_SetSourceRange); extern "C" void k3_0067D870(x32::Cpu& c) { k3a_0067D870(c); }   // K3 direct target

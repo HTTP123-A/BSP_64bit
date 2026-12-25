@@ -1,6 +1,7 @@
 // marker_drawing.cpp - puts the widgets of one marker into their places: four corners around a unit in view, or an arrow with texts beside it.
 #include "../../shared/owners.h"
 #include "marker_types.h"
+#include "../aids/aa_hooks.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace menu {
@@ -24,6 +25,9 @@ bool isNear(const Unit* unit) { return owners::playerObject<hot::Ref<Unit>>().ge
 s32 iconOf(const Unit* unit) { return callRegisters<s32>(exe::fn::hud::iconOfUnit, partyOf(unit), 0); }
 bool isOut(const Unit* unit) { return is(unit, kCanBeOut) && unit->isOut; }                               // drawn in grey
 bool sameSize(const Vec2& a, const Vec2& b) { return a.x == b.x && a.y == b.y; }
+
+// ours [aa_aids] label: the distance and altitude of an enemy plane, bright when the AA guns in hand reach it, dark when not
+void colourByReach(Widget* text, const Unit* unit) { if (float c[3]; ::aa_aids::hooks.colour && ::aa_aids::hooks.colour(unit, c)) setColour(text, {c[0], c[1], c[2], 1}); }
 
 // ---- a box
 void hideCorners(Marker* m, Vec2* corners) {                              // and the corners come back to the size and the places they may have
@@ -56,6 +60,7 @@ void drawDetails(Marker* m, const Unit* unit, const String* distance, float heal
     show(m->distance, true);
     call(exe::fn::widget::setTextSource, m->distance, {distance, 1});
     setColour(m->distance.get(), near ? Colour{1, 1, 1, 0.9f} : Colour{0.9f, 0.9f, 0.9f, 0.7f});
+    colourByReach(m->distance.get(), unit);
     const Vec3 name = placeOf(m->device.get());
     const float halfName = widthOfText(m->device.get()) * 0.5f;
     setPlace(m->distance.get(), {name.x, name.y, -3});
@@ -153,6 +158,7 @@ void drawPointer(Marker* m, const Unit* unit, float x, float y, float angle, s32
     show(distanceText, true);
     { const OwnedString text(distance.view()); call(exe::fn::widget::setTextSource, distanceText, {&text, 1}); }
     setColour(distanceText, isNear(unit) ? kWhite : kGrey);
+    colourByReach(distanceText, unit);
     setTextAt(nameText, name);
     setColour(nameText, kWhite);
     show(type, !isBuilding);

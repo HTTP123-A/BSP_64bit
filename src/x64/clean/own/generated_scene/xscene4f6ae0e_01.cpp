@@ -80,38 +80,6 @@ s32 PointGroup_CountPoints(PointGroup* self) {
     return value;
 }
 
-// 4FC150
-s32 FileStoreFactory_GetSingleton() {
-    const s32 global_109DB68 = g_109DB68;
-    if (global_109DB68 != 0) return global_109DB68;
-    auto* manager = exe::SingletonLifetime_GetManager();
-    auto* child_10 = manager->field_10.get();
-    if (child_10) {
-        call(imported(kImport_EnterCriticalSection), 0, {child_10});
-        ++child_10->field_18;
-    }
-    if (g_109DB68 == 0) {
-        auto* allocate2 = as<FileStoreFactory>(allocate(12u));
-        s32 construct{};
-        if (!allocate2) {
-            construct = 0;
-        }
-        else {
-            construct = exe::FileStoreFactory_Construct(allocate2);
-        }
-        g_109DB68 = construct;
-        const s32 global_109DB682 = g_109DB68;
-        const s32 value = global_109DB682 == 0 ? 0 : global_109DB682 + 4;
-        exe::SingletonLifetime_Register(exe::SingletonLifetime_GetManager(), value);
-    }
-    if (child_10) {
-        --child_10->field_18;
-        call(imported(kImport_LeaveCriticalSection), 0, {child_10});
-    }
-    const s32 global_109DB683 = g_109DB68;
-    return global_109DB683;
-}
-
 // 4FE700
 LoadingWork* LoadingWork_ConstructByValue(LoadingWork* self, s32 arg1, SizedStoragePool* sizedStoragePool, s32 arg3) {
     LoadingWork& loadingWork = argumentObject<LoadingWork>(1);
@@ -240,7 +208,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::fn_4F6AE0), "auto_scene", "function_4F6AE0", GAME_MEMBER(function_4F6AE0)},
     {EXE_ROW(fn::scene::function_4F6B80), "auto_scene", "function_4F6B80", GAME_MEMBER(function_4F6B80)},
     {EXE_ROW(fn::other::BSP_PointGroup_CountPoints), "auto_scene", "PointGroup_CountPoints", GAME_MEMBER(PointGroup_CountPoints)},
-    {EXE_ROW(fn::menu::files), "auto_scene", "FileStoreFactory_GetSingleton", GAME_STDCALL(FileStoreFactory_GetSingleton)},
     {EXE_ROW(fn::other::BSP_LoadingWork_ConstructByValue), "auto_scene", "LoadingWork_ConstructByValue", GAME_MEMBER(LoadingWork_ConstructByValue)},
     {EXE_ROW(fn::scene::LoadingQueue_StartWork), "auto_scene", "LoadingQueue_StartWork", GAME_MEMBER(LoadingQueue_StartWork)},
     {EXE_ROW(fn::scene::LoadingWorkItems_Erase), "auto_scene", "LoadingWorkItems_Erase", GAME_MEMBER(LoadingWorkItems_Erase)},
@@ -250,7 +217,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::LoadingQueue_OnFileStoreReady), "auto_scene", "LoadingQueue_OnFileStoreReady", GAME_MEMBER(LoadingQueue_OnFileStoreReady)},
 };
 extern "C" const x32::Fn k3a_004F6AE0 = GAME_MEMBER(function_4F6AE0); extern "C" void k3_004F6AE0(x32::Cpu& c) { k3a_004F6AE0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_004FC150 = GAME_STDCALL(FileStoreFactory_GetSingleton); extern "C" void k3_004FC150(x32::Cpu& c) { k3a_004FC150(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004FE700 = GAME_MEMBER(LoadingWork_ConstructByValue); extern "C" void k3_004FE700(x32::Cpu& c) { k3a_004FE700(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00501720 = GAME_MEMBER(LoadingWork_CopyConstruct); extern "C" void k3_00501720(x32::Cpu& c) { k3a_00501720(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005018A0 = GAME_MEMBER(ReserveNativeLoadingWorkItems); extern "C" void k3_005018A0(x32::Cpu& c) { k3a_005018A0(c); }   // K3 direct target

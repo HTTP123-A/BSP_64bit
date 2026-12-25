@@ -64,6 +64,19 @@ constexpr float kFaintTrailSeconds = 2.5f;                                // the
 inline bool keepsTrail(Drive d, float runSeconds) {
     return d == Drive::kSteam || (d == Drive::kFaint && runSeconds < kFaintTrailSeconds);
 }
+// The strips of a wake that shall leave none, called in every frame of the run. An effect makes an Autostart strip again at each update that finds its
+// place empty (src/game effects point_effect.h updateAllParts), and a stopped strip stays a part until its StopTime (1.5 s) is over. Up to 24.12 all of
+// them were stopped in every frame: 2 new strips a frame for each torpedo, ~160 dead ones at 56 frames/s, and without end while the clock stands. IJN06
+// with 75 oxygen torpedoes filled the frame's job pool (10,000 places) and the game ended in FrameJobPool_Enqueue. So a strip that still waits for its
+// start keeps its place and its start is held back; only one that draws is stopped, once.
+template <class Places, class Stop> void leaveNoTrail(Places& places, int32_t count, Stop&& stop) {
+    for (int32_t i = 0; i < count; ++i) {
+        auto* const strip = places(i);
+        if (!strip) continue;
+        if (strip->isWaiting) strip->startTime = 0.0f;
+        else stop(strip);
+    }
+}
 
 // ---- 2. who detects a torpedo (machine metres)
 constexpr float kMachine = 0.31f;                                         // machine metres per real metre (realism pass)
@@ -99,8 +112,17 @@ inline Lookouts lookoutsOf(int32_t classId) {
 }
 // IJN night lookouts (Savo, Tassafaronga: big night glasses, trained crews) saw farther at night than their foes; side 1 = Axis
 constexpr float kNightLookouts[3] = {1.0f, 1.3f, 1.0f};
-constexpr float kNightBelow = 0.7f;                                       // daylight under this counts as night for kNightLookouts
-struct Light { float daylight = 1.0f, weather = 1.0f, waveHeight = 0.0f; };   // realism::daylight, WeatherReconModifiers, the scene's WaveHeight
+struct Light { float daylight = 1.0f, weather = 1.0f, waveHeight = 0.0f; bool night = false; };   // realism::daylight, the weather's cut beyond it, the scene's WaveHeight, realism::atNight
+// of the mission's clock. A rain or storm is the script's cut (+74h; the engine's weather is always 1): as for the eyes that look for ships, the stronger of it
+// and the dark counts, not both, so `weather` is what it takes beyond the dark
+inline Light lightOf(const realism::DayClock& c) {
+    Light l;
+    l.daylight = realism::daylight(c);
+    const float share = l.daylight * realism::sane(c.weather), cut = realism::sane(c.sensorCut);
+    l.weather = (cut < share ? cut : share) / l.daylight;                  // daylight is never 0 (sane)
+    l.night = realism::atNight(c);
+    return l;
+}
 // a rough sea breaks a wake up: the scenes have WaveHeight 50..250 (three at 500)
 inline float seaShare(float waveHeight) {
     const float s = 1.15f - waveHeight / 600.0f;
@@ -115,7 +137,7 @@ inline float sightRange(const Observer& o, Drive d, const Light& l) {
     float eye = std::sqrt(k.eye / kReferenceEye);
     eye = eye < kLeastEyeShare ? kLeastEyeShare : eye > kMostEyeShare ? kMostEyeShare : eye;
     const float day = realism::sane(l.daylight);
-    const float night = day < kNightBelow && o.side >= 0 && o.side < 3 ? kNightLookouts[o.side] : 1.0f;
+    const float night = l.night && o.side >= 0 && o.side < 3 ? kNightLookouts[o.side] : 1.0f;
     const float light = day * night > 1.0f ? 1.0f : day * night;
     return kWakeSightReal[static_cast<int>(d)] * kMachine * eye * k.vigilance * light * realism::sane(l.weather) * seaShare(l.waveHeight);
 }
@@ -142,6 +164,7 @@ struct Store {
 inline Store& store() { static Store s; return s; }
 inline uint8_t sideBit(int32_t side) { return side >= 0 && side < kSides ? static_cast<uint8_t>(1u << side) : 0; }
 inline void rememberClass(const void* cls, int32_t bullet) { std::lock_guard g(store().lock); store().classes[cls] = driveOfBullet(bullet); }
+inline void forgetClasses() { std::lock_guard g(store().lock); store().classes.clear(); }
 inline Drive driveOfClass(const void* cls) {
     std::lock_guard g(store().lock);
     const auto it = store().classes.find(cls);

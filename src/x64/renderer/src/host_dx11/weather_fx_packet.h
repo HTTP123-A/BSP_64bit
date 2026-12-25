@@ -40,6 +40,15 @@ struct Flash {
     uint32_t count = 0, steps = 0;              // flashes so far; steps = stepStorm calls (ring.cpp: no new step for 30 frames = no storm)
 };
 inline Flash g_flash;
+// how heavy the scene's rain is, 0..1: the weather's percent says only whether it rains, the scene file how much (RainDropNum: 1400 = a storm, 50 = drizzle).
+// Written by generated_effects/h8023b0_01.cpp when the rain is made; ring.cpp sends percent x this, so the sea gets the rain that is seen falling.
+inline float sceneRain(float drops) {
+    if (!(drops > 0.f)) return 0.f;
+    float x = drops / 1400.f; if (x >= 1.f) return 1.f;
+    float r = 0.5f * (1.f + x); for (int i = 0; i < 8; ++i) r = 0.5f * (r + x / r);   // sqrt without <cmath>
+    return r < 0.15f ? 0.15f : r;
+}
+inline float g_sceneRain = 1.f;
 // level of a flash `age` seconds old with brightness `peak`: the one formula of both sides (and of tools/checks/weather_fx_check.py)
 inline float flashLevel(float peak, float age) {
     if (!(age >= 0.f) || age >= kFlashGone) return 0.f;

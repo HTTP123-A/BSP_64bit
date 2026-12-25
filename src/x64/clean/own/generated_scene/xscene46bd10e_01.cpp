@@ -2,6 +2,7 @@
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
 #include "xscene46bd10e_calls.h"
+#include "own/scene/property_or_zero.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene46bd10e {
@@ -143,11 +144,11 @@ void SceneEntity_RegisterMultiplayerStock(SceneEntity* self, ScenePropertyBag* s
             if (find && find->field_4 == 6) {
                 auto* scenePropertyBag_C = find->scenePropertyBag_C.get();
                 if (scenePropertyBag_C) {
-                    auto* find2 = exe::ScenePropertyBag_Find(scenePropertyBag_C, kText_Type);
+                    auto* find2 = ::scene::orZero(exe::ScenePropertyBag_Find(scenePropertyBag_C, kText_Type), "Type");
                     auto* scenePropertyBag_C2 = find2->scenePropertyBag_C.get();
-                    auto* find3 = exe::ScenePropertyBag_Find(scenePropertyBag_C, kText_Count);
+                    auto* find3 = ::scene::orZero(exe::ScenePropertyBag_Find(scenePropertyBag_C, kText_Count), "Count");
                     if (find3->scenePropertyBag_C) {
-                        auto* find4 = exe::ScenePropertyBag_Find(scenePropertyBag, kText_Hidden);
+                        auto* find4 = ::scene::orZero(exe::ScenePropertyBag_Find(scenePropertyBag, kText_Hidden), "Hidden");
                         if (part<u8>(find4->scenePropertyBag_C, 0) == 0) {
                             exe::VehicleClassStockQueue_Append(scenePropertyBag_C2);
                         }
@@ -159,7 +160,7 @@ void SceneEntity_RegisterMultiplayerStock(SceneEntity* self, ScenePropertyBag* s
             }
             ++value3;
         } while (value3 <= 12);
-        auto* find5 = exe::ScenePropertyBag_Find(scenePropertyBag, kText_NumSlots);
+        auto* find5 = ::scene::orZero(exe::ScenePropertyBag_Find(scenePropertyBag, kText_NumSlots), "NumSlots");
         auto* scenePropertyBag_C3 = find5->scenePropertyBag_C.get();
         s32 value4 = 0;
         while (value4 < s32(addressOf(scenePropertyBag_C3))) {
@@ -169,11 +170,11 @@ void SceneEntity_RegisterMultiplayerStock(SceneEntity* self, ScenePropertyBag* s
             if (find6 && find6->field_4 == 6) {
                 auto* scenePropertyBag_C4 = find6->scenePropertyBag_C.get();
                 if (scenePropertyBag_C4) {
-                    auto* find7 = exe::ScenePropertyBag_Find(scenePropertyBag_C4, kText_Type);
+                    auto* find7 = ::scene::orZero(exe::ScenePropertyBag_Find(scenePropertyBag_C4, kText_Type), "Type");
                     auto* scenePropertyBag_C5 = find7->scenePropertyBag_C.get();
-                    auto* find8 = exe::ScenePropertyBag_Find(scenePropertyBag_C4, kText_Count);
+                    auto* find8 = ::scene::orZero(exe::ScenePropertyBag_Find(scenePropertyBag_C4, kText_Count), "Count");
                     if (find8->scenePropertyBag_C) {
-                        auto* find9 = exe::ScenePropertyBag_Find(scenePropertyBag, kText_Hidden);
+                        auto* find9 = ::scene::orZero(exe::ScenePropertyBag_Find(scenePropertyBag, kText_Hidden), "Hidden");
                         if (part<u8>(find9->scenePropertyBag_C, 0) == 0) {
                             exe::VehicleClassStockQueue_Append(scenePropertyBag_C5);
                         }
@@ -203,11 +204,11 @@ void SceneEntity_RegisterMultiplayerStock(SceneEntity* self, ScenePropertyBag* s
                 if (find10 && find10->field_4 == 6) {
                     auto* scenePropertyBag_C6 = find10->scenePropertyBag_C.get();
                     if (scenePropertyBag_C6) {
-                        auto* find11 = exe::ScenePropertyBag_Find(scenePropertyBag_C6, kText_Type);
+                        auto* find11 = ::scene::orZero(exe::ScenePropertyBag_Find(scenePropertyBag_C6, kText_Type), "Type");
                         if (s32(find11->scenePropertyBag_C.address) > 0) {
-                            auto* find12 = exe::ScenePropertyBag_Find(scenePropertyBag_C6, kText_Type);
+                            auto* find12 = ::scene::orZero(exe::ScenePropertyBag_Find(scenePropertyBag_C6, kText_Type), "Type");
                             auto* scenePropertyBag_C7 = find12->scenePropertyBag_C.get();
-                            auto* find13 = exe::ScenePropertyBag_Find(scenePropertyBag, kText_Hidden);
+                            auto* find13 = ::scene::orZero(exe::ScenePropertyBag_Find(scenePropertyBag, kText_Hidden), "Hidden");
                             if (part<u8>(find13->scenePropertyBag_C, 0) == 0) {
                                 exe::VehicleClassStockQueue_Append(scenePropertyBag_C7);
                             }
@@ -238,13 +239,13 @@ void SceneEntity_RegisterMultiplayerStock(SceneEntity* self, ScenePropertyBag* s
             u32 local[8]{};
             for (;;) {
                 exe::FormatToBuffer32(local, kText_Stock_d, value8);
-                auto* find15 = exe::ScenePropertyBag_Find(scenePropertyBag2, local);
+                auto* find15 = scenePropertyBag2 ? exe::ScenePropertyBag_Find(scenePropertyBag2, local) : nullptr;
                 if (!find15 || find15->field_4 != 6) break;
                 auto* scenePropertyBag_C8 = find15->scenePropertyBag_C.get();
                 if (!scenePropertyBag_C8) break;
-                auto* find16 = exe::ScenePropertyBag_Find(scenePropertyBag_C8, kText_Count);
+                auto* find16 = ::scene::orZero(exe::ScenePropertyBag_Find(scenePropertyBag_C8, kText_Count), "Count");
                 if (find16->scenePropertyBag_C) {
-                    auto* find17 = exe::ScenePropertyBag_Find(scenePropertyBag_C8, kText_Type);
+                    auto* find17 = ::scene::orZero(exe::ScenePropertyBag_Find(scenePropertyBag_C8, kText_Type), "Type");
                     auto* scenePropertyBag_C9 = find17->scenePropertyBag_C.get();
                     if (exe::Game_GetEffectiveGameMode(g_E188A8) != 4) exe::VehicleClassStockQueue_Append(scenePropertyBag_C9);
                 }
@@ -254,13 +255,13 @@ void SceneEntity_RegisterMultiplayerStock(SceneEntity* self, ScenePropertyBag* s
             auto* scenePropertyBag3 = find18 && find18->field_4 == 6 ? find18->scenePropertyBag_C.get() : nullptr;
             for (;;) {
                 exe::FormatToBuffer32(local, kText_Stock_d, value8);
-                auto* find19 = exe::ScenePropertyBag_Find(scenePropertyBag3, local);
+                auto* find19 = scenePropertyBag3 ? exe::ScenePropertyBag_Find(scenePropertyBag3, local) : nullptr;
                 if (!find19 || find19->field_4 != 6) break;
                 auto* scenePropertyBag_C10 = find19->scenePropertyBag_C.get();
                 if (!scenePropertyBag_C10) break;
-                auto* find20 = exe::ScenePropertyBag_Find(scenePropertyBag_C10, kText_Count);
+                auto* find20 = ::scene::orZero(exe::ScenePropertyBag_Find(scenePropertyBag_C10, kText_Count), "Count");
                 if (find20->scenePropertyBag_C) {
-                    auto* find21 = exe::ScenePropertyBag_Find(scenePropertyBag_C10, kText_Type);
+                    auto* find21 = ::scene::orZero(exe::ScenePropertyBag_Find(scenePropertyBag_C10, kText_Type), "Type");
                     auto* scenePropertyBag_C11 = find21->scenePropertyBag_C.get();
                     if (exe::Game_GetEffectiveGameMode(g_E188A8) != 4) exe::VehicleClassStockQueue_Append(scenePropertyBag_C11);
                 }
@@ -284,7 +285,7 @@ u8 SceneEntity_ShouldGenerate(SceneEntity* self, EntityPose* entityPose, char* t
     local.field_8 = matrix_4->place;
     local.field_10 = matrix_4->field_38;
     if (!exe::ScenePropertyBag_Find(scenePropertyBag_8, kText_MultiType)) {
-        auto* find = exe::ScenePropertyBag_Find(scenePropertyBag_8, kText_Party);
+        auto* find = ::scene::orZero(exe::ScenePropertyBag_Find(scenePropertyBag_8, kText_Party), "Party");   // memreview: no template need bring it
         auto* entityPose_0 = local3.entityPose_0.get();
         auto* scenePropertyBag_C = find->scenePropertyBag_C.get();
         EntityPose* result{};
@@ -451,7 +452,7 @@ u8 SceneEntity_ShouldGenerate(SceneEntity* self, EntityPose* entityPose, char* t
     case 9: {
         auto* find12 = exe::ScenePropertyBag_Find(scenePropertyBag_8, kText_GenerateInGame);
         if (part<u8>(find12->scenePropertyBag_C, 0) != 0) {
-            auto* find13 = exe::ScenePropertyBag_Find(scenePropertyBag_8, kText_Party);
+            auto* find13 = ::scene::orZero(exe::ScenePropertyBag_Find(scenePropertyBag_8, kText_Party), "Party");
             auto* scenePropertyBag_C2 = find13->scenePropertyBag_C.get();
             EntityPose* result3{};
             if (!entityPose_02) {
@@ -559,6 +560,7 @@ Object_29* SceneDatabase_CreateEntityByName(SceneDatabase* self, EntityPose* ent
         const s32 value_3C = local.field_3C;
         if (exe::SceneEntity_ShouldGenerate(self, classIdToName, characters, length2, matrix, scenePropertyBag_4, 0, entityPose_0, sizedStoragePool_43, sceneDatabase_8, value_C, value_10, value_14, value_18, value_1C, value_20, value_24, value_28, value_2C, value_30, value_34, value_38, value_3C, 0)) {
             auto* result = callRegisters<Object_29*>(u32(child_8->field_4), child_8->scenePropertyBag_0, characters, {string2.length, &object2->field_14, object2->scenePropertyBag_4, 0});
+            if (!result) return nullptr;                                  // memreview: its class makes no unit
             SceneDatabase* sceneDatabase2 = pointer<SceneDatabase>(at<s32>(&string2, 8));
             if (!sceneDatabase2) {
                 auto* allocate2 = as<EntityPose>(allocate(12u));
@@ -679,6 +681,7 @@ Object_32* SceneDatabase_CreateHiddenEntityAt(SceneDatabase* self, EntityPose* e
         const s32 value_40 = local.field_40;
         if (exe::SceneEntity_ShouldGenerate(sceneDatabase, classIdToName, to, length2, &matrix, scenePropertyBag_4, 0, entityPose_0, sizedStoragePool_42, sceneDatabase_8, value_C, value_10, value_14, value_18, value_1C, value_20, value_24, value_28, value_2C, value_30, value_34, value_38, value_3C, value_40)) {
             auto* result = callRegisters<Object_32*>(u32(child_8->field_4), child_8->scenePropertyBag_0, to, {string.length, &matrix, object2->scenePropertyBag_4, 0});
+            if (!result) return nullptr;                                  // memreview: its class makes no unit
             auto* allocate2 = as<SceneDatabase>(allocate(12u));
             at<s32>(&string2, 8) = addressOf(allocate2);
             s32 construct{};

@@ -19,6 +19,13 @@ struct ZoneSearch {
 };
 enum ZoneUse : s32 { kZonesNear, kZonesAhead, kZonesOfGroup, kZoneUses };    // round the ship; on its heading; for the depth of the whole formation
 struct ZoneQuery { Point centre, half; s32 depth; };
+struct BearingQuery {                                                        // free_bearing.cpp: which way is free for a ship that wants to go there
+    Point from, direction;
+    float roomLeft, roomRight, reach;                                        // metres: that it needs on its sides, and how far ahead
+    float bearing;                                                           // the answer
+    s32 layer;
+};
+static_assert(sizeof(BearingQuery) == 0x24);
 
 ZoneSearchShell* zoneShellOf(const void* navigation, ZoneUse use);
 ZoneSearch& zoneSearchOf(const void* shell);

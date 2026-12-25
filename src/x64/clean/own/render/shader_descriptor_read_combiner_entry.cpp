@@ -25,7 +25,9 @@ void ShaderDescriptor_ReadCombinerEntry(String* names, LuaObject* entry) {
             }
             exe::LuaObject_IterateNext(entry, &key, &value);
         }
-        if (&names[number] != &name) names[number].assign(name);
+        constexpr s32 kCombiners = 14;                                    // memreview: ReadShaderTable's list at +48h; the number is the first word of the entry in the .mshd
+        if (number >= 0 && number < kCombiners) names[number].assign(name);
+        else x32::glog("shader description: there is no combiner %d (\"%s\")", number, name.text());
     }
     exe::LuaObject_Destruct(&value);
     exe::LuaObject_Destruct(&key);

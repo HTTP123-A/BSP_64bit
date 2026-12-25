@@ -5,7 +5,6 @@
 #include "xeffects822560e_types.h"
 
 namespace game::xeffects822560e {
-constexpr u32 kImport_InterlockedDecrement = game::exe::var::imports::interlockedDecrement;   // import
 constexpr u32 kTable_Node = game::exe::var::rdata::rdata_D0C8C8;   // table of functions
 constexpr u32 kTable_RainDescriptor = game::exe::var::rdata::rdata_D0D3AC;   // table of functions
 constexpr u32 kText_PeriszkopSullyesztoDolog = game::exe::var::text::PeriszkopSullyesztoDolog;   // "PeriszkopSullyesztoDolog:"
@@ -31,9 +30,6 @@ inline s32 HitRecord_SetShot(Word self, Word a1) { return callVia<s32>(k3_004703
 inline s32 HitRecord_Destroy(Word self) { return callVia<s32>(k3_004704B0, game::exe::fn::hit::letGo, self); }
 inline s32 NativeNode_SetHierarchyMask(Word self, Word a1) { return callVia<s32>(k3_007099C0, game::exe::fn::models::BSP_NativeNode_SetHierarchyMask, self, {a1}); }
 inline s32 ShipUnit_StopWreckEffects(Word self) { return callVia<s32>(k3_00818970, game::exe::fn::ships::BSP_ShipUnit_StopWreckEffects, self); }
-inline u32 function_81DBD0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<u32>(k3_0081DBD0, game::exe::fn::effects::fn_81DBD0, self, {a1, a2, a3, a4, a5}); }
-inline u32 STL_Vector_InsertN(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<u32>(k3_0081E8C0, game::exe::fn::other::STL_Vector_InsertN_0081E8C0, self, {a1, a2, a3, a4}); }
-inline u32 function_822560(Word self, Word a1, Word a2, Word a3) { return callVia<u32>(k3_00822560, game::exe::fn::effects::fn_822560, self, {a1, a2, a3}); }
 inline s32 Matrix_RotateBasisAboutAxis(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_0085E880, game::exe::fn::other::BSP_Matrix_RotateBasisAboutAxis, self, edx_, {a1, a2}); }
 inline s32 PointEffect_StopChildren(Word self) { return callVia<s32>(k3_00867B10, game::exe::fn::pointEffect::stopAllParts, self); }
 inline s32 Explosion_GatherHitRecords(Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<s32>(k3_00904470, game::exe::fn::effects::BSP_Explosion_GatherHitRecords, 0, {a1, a2, a3, a4, a5, a6}); }

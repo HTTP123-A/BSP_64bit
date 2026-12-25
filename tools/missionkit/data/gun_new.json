@@ -1,0 +1,977 @@
+{
+"_about": "gun_new (engine m) per ShipClasses enum name: snapshot of MOD/docs/proposals/scale_ranges/world/cache/classes.json (wlib.classes(), new scale = historical x 0.31 engine m, one_mode_stage k=0.62), copied 2026-12-23. gun_old = range in the game tables at that time.",
+"classes": {
+"8000tn": {
+"gun_new": 5921.0,
+"gun_old": 1700.0
+},
+"ASWFletcher": {
+"gun_new": 5158.0,
+"gun_old": 1500.0
+},
+"Adatara": {
+"gun_new": 13029.0,
+"gun_old": 3300.0
+},
+"AdmirableAM": {
+"gun_new": 4123.0,
+"gun_old": 1500.0
+},
+"Agano": {
+"gun_new": 6510.0,
+"gun_old": 1900.0
+},
+"AganoKai": {
+"gun_new": 6510.0,
+"gun_old": 1900.0
+},
+"Akagi": {
+"gun_new": 7130.0,
+"gun_old": 1900.0
+},
+"Akagi2CR": {
+"gun_new": 4588.0,
+"gun_old": 1500.0
+},
+"Akatsuki": {
+"gun_new": 5704.0,
+"gun_old": 1500.0
+},
+"Aki1945": {
+"gun_new": 13029.0,
+"gun_old": 3300.0
+},
+"Akizuki": {
+"gun_new": 6045.0,
+"gun_old": 1500.0
+},
+"Alaska": {
+"gun_new": 10205.0,
+"gun_old": 2300.0
+},
+"AllenMSumner": {
+"gun_new": 5158.0,
+"gun_old": 1500.0
+},
+"Anson1944CR": {
+"gun_new": 9213.0,
+"gun_old": 3000.0
+},
+"Arkansas": {
+"gun_new": 11036.0,
+"gun_old": 3000.0
+},
+"Asashio": {
+"gun_new": 5704.0,
+"gun_old": 1500.0
+},
+"Atlanta": {
+"gun_new": 5158.0,
+"gun_old": 1500.0
+},
+"Austin": {
+"gun_new": 7347.0,
+"gun_old": 1500.0
+},
+"Azuma": {
+"gun_new": 10205.0,
+"gun_old": 2300.0
+},
+"Baltimore": {
+"gun_new": 8990.0,
+"gun_old": 2300.0
+},
+"Benham": {
+"gun_new": 5158.0,
+"gun_old": 1500.0
+},
+"Benson": {
+"gun_new": 5158.0,
+"gun_old": 1500.0
+},
+"Bismarck1942": {
+"gun_new": 11036.0,
+"gun_old": 3000.0
+},
+"BlackSwan": {
+"gun_new": 5881.0,
+"gun_old": 1500.0
+},
+"Bogue": {
+"gun_new": 4371.0,
+"gun_old": 1500.0
+},
+"Brooklyn": {
+"gun_new": 7130.0,
+"gun_old": 1900.0
+},
+"BuffaloCruiser": {
+"gun_new": 8990.0,
+"gun_old": 2300.0
+},
+"BurkeMissileTest": {
+"gun_new": 7170.0,
+"gun_old": 2500.0
+},
+"BurkeUltra": {
+"gun_new": 7170.0,
+"gun_old": 2500.0
+},
+"CargoTransJ": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"CargoTransUS": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"CharlesFAdams": {
+"gun_new": 10000.0,
+"gun_old": 10000.0
+},
+"Chokai": {
+"gun_new": 9114.0,
+"gun_old": 2200.0
+},
+"Clausewitz": {
+"gun_new": 10205.0,
+"gun_old": 2300.0
+},
+"Clemson": {
+"gun_new": 4253.0,
+"gun_old": 1500.0
+},
+"Cleveland": {
+"gun_new": 7130.0,
+"gun_old": 1900.0
+},
+"ConquerorCR": {
+"gun_new": 12005.0,
+"gun_old": 3000.0
+},
+"Daihatsu": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"Daring": {
+"gun_new": 5158.0,
+"gun_old": 1500.0
+},
+"DeRuyter": {
+"gun_new": 8494.0,
+"gun_old": 1900.0
+},
+"DesMoines": {
+"gun_new": 8990.0,
+"gun_old": 2300.0
+},
+"Elco": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"EnterpriseAA": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"Essex": {
+"gun_new": 5158.0,
+"gun_old": 1500.0
+},
+"Farragut": {
+"gun_new": 5158.0,
+"gun_old": 1500.0
+},
+"Fishingboat": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"FleetOilerJ": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"FleetOilerUS": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"Fletcher": {
+"gun_new": 5158.0,
+"gun_old": 1500.0
+},
+"FriedrichDG": {
+"gun_new": 7130.0,
+"gun_old": 1900.0
+},
+"Fubuki": {
+"gun_new": 5704.0,
+"gun_old": 1500.0
+},
+"Fuso": {
+"gun_new": 10990.0,
+"gun_old": 3000.0
+},
+"G5_MTB": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"GIFT_Furutaka": {
+"gun_new": 9114.0,
+"gun_old": 2200.0
+},
+"GIFT_Warspite": {
+"gun_new": 9213.0,
+"gun_old": 3000.0
+},
+"GIFT_Zao": {
+"gun_new": 10205.0,
+"gun_old": 2300.0
+},
+"Gato": {
+"gun_new": 4135.0,
+"gun_old": 1500.0
+},
+"Gearing": {
+"gun_new": 5158.0,
+"gun_old": 1500.0
+},
+"GeorgHoffmann": {
+"gun_new": 7130.0,
+"gun_old": 1900.0
+},
+"Georgia": {
+"gun_new": 13029.0,
+"gun_old": 3300.0
+},
+"GermanType7": {
+"gun_new": 4960.0,
+"gun_old": 1500.0
+},
+"Gleaves": {
+"gun_new": 5158.0,
+"gun_old": 1500.0
+},
+"Gneisenau": {
+"gun_new": 12679.0,
+"gun_old": 2300.0
+},
+"GrafSpee": {
+"gun_new": 11315.0,
+"gun_old": 2300.0
+},
+"GrafZeppelin": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"GrafZeppelinCV": {
+"gun_new": 7130.0,
+"gun_old": 1900.0
+},
+"GrosserKurfuerst": {
+"gun_new": 11408.0,
+"gun_old": 3300.0
+},
+"Hakuryu_1942": {
+"gun_new": 6944.0,
+"gun_old": 1500.0
+},
+"Hannover": {
+"gun_new": 13029.0,
+"gun_old": 3300.0
+},
+"Harugumo": {
+"gun_new": 6045.0,
+"gun_old": 1500.0
+},
+"Haruna": {
+"gun_new": 10990.0,
+"gun_old": 3000.0
+},
+"Haruna1944CR": {
+"gun_new": 10990.0,
+"gun_old": 3000.0
+},
+"Hayate": {
+"gun_new": 5487.0,
+"gun_old": 1700.0
+},
+"HenriIV1957": {
+"gun_new": 10205.0,
+"gun_old": 2300.0
+},
+"Hermes": {
+"gun_new": 4371.0,
+"gun_old": 1500.0
+},
+"Higgins": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"Hindenburg": {
+"gun_new": 10205.0,
+"gun_old": 2300.0
+},
+"Hiryu": {
+"gun_new": 4588.0,
+"gun_old": 1500.0
+},
+"Hizen": {
+"gun_new": 12005.0,
+"gun_old": 3000.0
+},
+"Hood_1941": {
+"gun_new": 8215.0,
+"gun_old": 3000.0
+},
+"Hornet1942": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"HoshoCR": {
+"gun_new": 5487.0,
+"gun_old": 1700.0
+},
+"Hospitalship": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"Hyuga": {
+"gun_new": 10990.0,
+"gun_old": 3000.0
+},
+"I400": {
+"gun_new": 4960.0,
+"gun_old": 1500.0
+},
+"Ibuki": {
+"gun_new": 9114.0,
+"gun_old": 2200.0
+},
+"Illustrious": {
+"gun_new": 5881.0,
+"gun_old": 1500.0
+},
+"Independence": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"Iowa": {
+"gun_new": 12003.0,
+"gun_old": 3300.0
+},
+"Iowa1945": {
+"gun_new": 12003.0,
+"gun_old": 3300.0
+},
+"Ise_1945": {
+"gun_new": 10990.0,
+"gun_old": 3000.0
+},
+"Ishizuchi": {
+"gun_new": 10205.0,
+"gun_old": 2300.0
+},
+"Izumo": {
+"gun_new": 12005.0,
+"gun_old": 3000.0
+},
+"JPASW": {
+"gun_new": 6045.0,
+"gun_old": 1500.0
+},
+"JapPT": {
+"gun_new": 4588.0,
+"gun_old": 1500.0
+},
+"JavaCR": {
+"gun_new": 6169.0,
+"gun_old": 1900.0
+},
+"JeanBart": {
+"gun_new": 12927.0,
+"gun_old": 3000.0
+},
+"Junk": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"Junk_little": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"Kaga": {
+"gun_new": 7130.0,
+"gun_old": 1900.0
+},
+"Kagero": {
+"gun_new": 5704.0,
+"gun_old": 1500.0
+},
+"Kaiten": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"Kamikazeboat": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"Kano": {
+"gun_new": 8494.0,
+"gun_old": 1800.0
+},
+"Karasawa": {
+"gun_new": 9114.0,
+"gun_old": 2500.0
+},
+"KatoriCR": {
+"gun_new": 5921.0,
+"gun_old": 1700.0
+},
+"Kidd": {
+"gun_new": 5158.0,
+"gun_old": 1500.0
+},
+"Kii": {
+"gun_new": 11036.0,
+"gun_old": 3000.0
+},
+"KingGeorge": {
+"gun_new": 10931.0,
+"gun_old": 3000.0
+},
+"Kitakaze": {
+"gun_new": 6045.0,
+"gun_old": 1500.0
+},
+"Kiyokaze": {
+"gun_new": 6045.0,
+"gun_old": 1500.0
+},
+"Kongo": {
+"gun_new": 10990.0,
+"gun_old": 3000.0
+},
+"Kontener": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"Kuma": {
+"gun_new": 5487.0,
+"gun_old": 1700.0
+},
+"KumaTorpedo": {
+"gun_new": 5487.0,
+"gun_old": 1700.0
+},
+"Kurama": {
+"gun_new": 8060.0,
+"gun_old": 2300.0
+},
+"LSM": {
+"gun_new": 5158.0,
+"gun_old": 4000.0
+},
+"LST": {
+"gun_new": 4135.0,
+"gun_old": 1500.0
+},
+"LST_Strafeable": {
+"gun_new": 4135.0,
+"gun_old": 1500.0
+},
+"LeberechtMaass": {
+"gun_new": 5394.0,
+"gun_old": 1900.0
+},
+"Lex_BB": {
+"gun_new": 13029.0,
+"gun_old": 3300.0
+},
+"Lexington": {
+"gun_new": 5158.0,
+"gun_old": 1500.0
+},
+"LibertyTanker": {
+"gun_new": 4253.0,
+"gun_old": 1500.0
+},
+"LibertyTroop": {
+"gun_new": 4253.0,
+"gun_old": 1500.0
+},
+"LibertyUltra": {
+"gun_new": 4253.0,
+"gun_old": 1500.0
+},
+"Littorio": {
+"gun_new": 13020.0,
+"gun_old": 3000.0
+},
+"Lothringen": {
+"gun_new": 12005.0,
+"gun_old": 3000.0
+},
+"Louisiana": {
+"gun_new": 13029.0,
+"gun_old": 3300.0
+},
+"LouisianaCV": {
+"gun_new": 12003.0,
+"gun_old": 6500.0
+},
+"Luppis": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"Mahan": {
+"gun_new": 5158.0,
+"gun_old": 1500.0
+},
+"Maine": {
+"gun_new": 12003.0,
+"gun_old": 10000.0
+},
+"MaltaCR": {
+"gun_new": 5890.0,
+"gun_old": 1700.0
+},
+"Maya": {
+"gun_new": 9114.0,
+"gun_old": 2200.0
+},
+"Midway": {
+"gun_new": 7347.0,
+"gun_old": 1500.0
+},
+"Minekaze": {
+"gun_new": 4650.0,
+"gun_old": 1500.0
+},
+"Minisub": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"Miya": {
+"gun_new": 6045.0,
+"gun_old": 1500.0
+},
+"Mogami": {
+"gun_new": 9114.0,
+"gun_old": 2200.0
+},
+"MogamiEarly": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"Montana": {
+"gun_new": 12003.0,
+"gun_old": 3300.0
+},
+"Moskva": {
+"gun_new": 13020.0,
+"gun_old": 2300.0
+},
+"Motorboat": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"Mutsuki": {
+"gun_new": 4588.0,
+"gun_old": 1500.0
+},
+"Myogi": {
+"gun_new": 10990.0,
+"gun_old": 3000.0
+},
+"Myoko": {
+"gun_new": 9114.0,
+"gun_old": 2200.0
+},
+"Nagara": {
+"gun_new": 4588.0,
+"gun_old": 1500.0
+},
+"Nagato": {
+"gun_new": 12005.0,
+"gun_old": 3000.0
+},
+"Narwhal": {
+"gun_new": 4123.0,
+"gun_old": 1500.0
+},
+"NewOrleans": {
+"gun_new": 8990.0,
+"gun_old": 2300.0
+},
+"NewYork": {
+"gun_new": 6510.0,
+"gun_old": 3000.0
+},
+"NorthCarolina": {
+"gun_new": 10447.0,
+"gun_old": 3000.0
+},
+"Northampton": {
+"gun_new": 8990.0,
+"gun_old": 2300.0
+},
+"Nurnberg": {
+"gun_new": 7967.0,
+"gun_old": 1800.0
+},
+"Omaha": {
+"gun_new": 7130.0,
+"gun_old": 1900.0
+},
+"Otenjo": {
+"gun_new": 10205.0,
+"gun_old": 2300.0
+},
+"Oyodo": {
+"gun_new": 8494.0,
+"gun_old": 1800.0
+},
+"PACK3_Aoba": {
+"gun_new": 9114.0,
+"gun_old": 2200.0
+},
+"PACK3_Belfast": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"PACK3_Colorado": {
+"gun_new": 9920.0,
+"gun_old": 3000.0
+},
+"PACK3_Fiji": {
+"gun_new": 7130.0,
+"gun_old": 1900.0
+},
+"PACK3_Icarus": {
+"gun_new": 4836.0,
+"gun_old": 1700.0
+},
+"PACK3_NewMexico": {
+"gun_new": 10931.0,
+"gun_old": 3000.0
+},
+"PACK3_Pennsylvania": {
+"gun_new": 9734.0,
+"gun_old": 3000.0
+},
+"PC461": {
+"gun_new": 4123.0,
+"gun_old": 1500.0
+},
+"PHCargo": {
+"gun_new": 5487.0,
+"gun_old": 1700.0
+},
+"Pensacola": {
+"gun_new": 8990.0,
+"gun_old": 2300.0
+},
+"PerryUltra": {
+"gun_new": 5704.0,
+"gun_old": 2500.0
+},
+"PetyaFF": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"Piemonte": {
+"gun_new": 10205.0,
+"gun_old": 2300.0
+},
+"Porter": {
+"gun_new": 5158.0,
+"gun_old": 1500.0
+},
+"Portland": {
+"gun_new": 8990.0,
+"gun_old": 2300.0
+},
+"Pringle": {
+"gun_new": 5158.0,
+"gun_old": 1500.0
+},
+"PrinzEugen1945": {
+"gun_new": 10385.0,
+"gun_old": 2300.0
+},
+"PuertoRicoCR": {
+"gun_new": 10205.0,
+"gun_old": 2300.0
+},
+"Raiju": {
+"gun_new": 12003.0,
+"gun_old": 3300.0
+},
+"Renown": {
+"gun_new": 9213.0,
+"gun_old": 3000.0
+},
+"Rescue": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"Richelieu": {
+"gun_new": 12927.0,
+"gun_old": 3000.0
+},
+"Ryujo": {
+"gun_new": 4588.0,
+"gun_old": 1500.0
+},
+"SakojoHime": {
+"gun_new": 12003.0,
+"gun_old": 10000.0
+},
+"Scharnhorst": {
+"gun_new": 12679.0,
+"gun_old": 2300.0
+},
+"SenToku": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"Sendai": {
+"gun_new": 5487.0,
+"gun_old": 1700.0
+},
+"Shimakaze": {
+"gun_new": 5704.0,
+"gun_old": 1500.0
+},
+"Shimotsuke": {
+"gun_new": 13029.0,
+"gun_old": 3300.0
+},
+"Shinano": {
+"gun_new": 13029.0,
+"gun_old": 3300.0
+},
+"ShinanoCV": {
+"gun_new": 4588.0,
+"gun_old": 1500.0
+},
+"Shiratsuyu": {
+"gun_new": 5704.0,
+"gun_old": 1500.0
+},
+"Siegfried": {
+"gun_new": 11036.0,
+"gun_old": 3000.0
+},
+"Sims": {
+"gun_new": 5158.0,
+"gun_old": 1500.0
+},
+"SmallFisher": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"SoDak1920": {
+"gun_new": 12005.0,
+"gun_old": 3000.0
+},
+"Somers": {
+"gun_new": 4929.0,
+"gun_old": 1500.0
+},
+"Soryu": {
+"gun_new": 4588.0,
+"gun_old": 1500.0
+},
+"SouthDakota": {
+"gun_new": 10447.0,
+"gun_old": 3000.0
+},
+"SovetskySoyuz": {
+"gun_new": 13020.0,
+"gun_old": 3300.0
+},
+"SuperYamato": {
+"gun_new": 13029.0,
+"gun_old": 3300.0
+},
+"Surcouf": {
+"gun_new": 8370.0,
+"gun_old": 2500.0
+},
+"Taiho": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"Taiho_1945": {
+"gun_new": 6045.0,
+"gun_old": 1500.0
+},
+"Tajima": {
+"gun_new": 12005.0,
+"gun_old": 3000.0
+},
+"Takao": {
+"gun_new": 9114.0,
+"gun_old": 2200.0
+},
+"Tilman": {
+"gun_new": 13029.0,
+"gun_old": 3300.0
+},
+"Tirpitz": {
+"gun_new": 11036.0,
+"gun_old": 3000.0
+},
+"Tone": {
+"gun_new": 9114.0,
+"gun_old": 2200.0
+},
+"Tosa": {
+"gun_new": 11036.0,
+"gun_old": 3000.0
+},
+"Trawler": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"TroopTransJ_light": {
+"gun_new": 4588.0,
+"gun_old": 1500.0
+},
+"TroopTransUS_light": {
+"gun_new": 5158.0,
+"gun_old": 1500.0
+},
+"Type1": {
+"gun_new": 4960.0,
+"gun_old": 1500.0
+},
+"TypeB": {
+"gun_new": 4960.0,
+"gun_old": 1500.0
+},
+"TypeB_Jake": {
+"gun_new": 4960.0,
+"gun_old": 1500.0
+},
+"TypeB_NoJake": {
+"gun_new": 4960.0,
+"gun_old": 1500.0
+},
+"TypeKD": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"TypeXXI": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"TyphoonUltra": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"UnitedStates1955": {
+"gun_new": 10000.0,
+"gun_old": 10000.0
+},
+"Unryu": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"Ushakov": {
+"gun_new": 13029.0,
+"gun_old": 3300.0
+},
+"VampireCR": {
+"gun_new": 4253.0,
+"gun_old": 1500.0
+},
+"WeserCV": {
+"gun_new": 5487.0,
+"gun_old": 1700.0
+},
+"Wichita": {
+"gun_new": 8990.0,
+"gun_old": 2300.0
+},
+"WyomingCR": {
+"gun_new": 6758.0,
+"gun_old": 2300.0
+},
+"Yacht": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"Yamato": {
+"gun_new": 13029.0,
+"gun_old": 3300.0
+},
+"Yamato1945": {
+"gun_new": 13029.0,
+"gun_old": 3300.0
+},
+"York": {
+"gun_new": 8990.0,
+"gun_old": 2300.0
+},
+"Yorktown": {
+"gun_new": 0.0,
+"gun_old": 0.0
+},
+"Yorktown_1941": {
+"gun_new": 9920.0,
+"gun_old": 3000.0
+},
+"Yoshino": {
+"gun_new": 10990.0,
+"gun_old": 3000.0
+},
+"YubariCR": {
+"gun_new": 5921.0,
+"gun_old": 1700.0
+},
+"Yugumo": {
+"gun_new": 5704.0,
+"gun_old": 1500.0
+},
+"Yunagi": {
+"gun_new": 4650.0,
+"gun_old": 1500.0
+},
+"Z39": {
+"gun_new": 7130.0,
+"gun_old": 1900.0
+},
+"Z46": {
+"gun_new": 6820.0,
+"gun_old": 1500.0
+},
+"Zuiho": {
+"gun_new": 4588.0,
+"gun_old": 1500.0
+},
+"Zuikaku": {
+"gun_new": 4588.0,
+"gun_old": 1500.0
+},
+"amagi": {
+"gun_new": 11036.0,
+"gun_old": 3000.0
+},
+"ariake": {
+"gun_new": 5704.0,
+"gun_old": 1500.0
+},
+"colorado": {
+"gun_new": 9920.0,
+"gun_old": 3000.0
+},
+"nevada": {
+"gun_new": 9734.0,
+"gun_old": 3000.0
+},
+"virginia": {
+"gun_new": 9920.0,
+"gun_old": 3000.0
+}
+}
+}

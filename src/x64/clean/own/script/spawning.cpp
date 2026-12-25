@@ -64,7 +64,7 @@ private:
         const Vec3 &a = line_.from, &b = line_.to;
         const float nearest = ((b.x - a.x) * (middle.x - a.x) + (b.z - a.z) * (middle.z - a.z) + (b.y - a.y) * (middle.y - a.y)) / length_;       // metres from the start
         const float off = distance(between(a, b, nearest / length_), middle);
-        if (off >= radius) return;
+        if (!(off < radius)) return;                                      // also a place that is not a number
         const float half = std::sqrt(radius * radius - off * off);
         const auto step = [&](float metres) { return static_cast<int32_t>(std::clamp(metres, 0.0f, length_) / length_ * (kSteps - 1)); };
         std::fill(isFree_ + step(nearest - half), isFree_ + step(nearest + half) + 1, false);

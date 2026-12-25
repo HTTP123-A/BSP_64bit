@@ -20,6 +20,7 @@ local.json
 !/tools/mod/validate/
 !/tools/mod/flaps/
 !/tools/mod/fire_team/
+!/tools/mod/crew/
 
 # ---- added for the first local commit (see docs/git_scan.md) ----
 # private: machine names, IPs, ssh, owner's notes and agent prompts; backups of local settings
@@ -81,3 +82,4 @@ obj/
 
 # machine file with host names (a .example may be tracked)
 /tools/win4060/machines/lenovo.env
+tools/ops/log_hosts.json

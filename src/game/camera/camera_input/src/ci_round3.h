@@ -163,7 +163,9 @@ template <class E> void WarningPumpInputChannel_982540(E& e, u32 self) {
         while (e.r32(itI + 4) != e.r32(V + 0x14)) {
             const u32 a = e.r32(e.r32(itI + 4) + 0xC);
             e.w32(idx, a);
-            const u32 act = e.r32(e.call(kInputMgrGet, 0) + 4) + a * 0x30;
+            const u32 mgr = e.call(kInputMgrGet, 0);
+            if (a >= e.r32(mgr + 8)) { e.call(kSetIterNext, itI); continue; }   // memreview: AddListener("input") takes any number for an action
+            const u32 act = e.r32(mgr + 4) + a * 0x30;
             if (e.r8(act + 0x28) && !e.r8(act + 0x20)) {
                 e.call(kStrVecAppend, vs, {V + 4});
                 e.call(kDwordVecAppend, vi, {idx});

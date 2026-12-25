@@ -85,23 +85,10 @@ void function_BCF720(Object_1* self, s32 extra, s32 arg1, s32 arg2) {
     if (arg2 != 0) exe::bi_windup(self);
 }
 
-// BDAB20
-Object_2* VFSFactoryNode_Allocate(s32 arg1, s32 arg2, s32* to) {
-    auto* allocate2 = as<Object_2>(allocate(12u));
-    if (allocate2) allocate2->field_0 = arg1;
-    auto* p = &allocate2->field_4;
-    if (p) *p = arg2;
-    auto* p2 = &allocate2->field_8;
-    if (p2) *p2 = *to;
-    return allocate2;
-}
-
 x32::Rep rows[] = {
     {EXE_ROW(fn::shared::fn_BCF720), "lanec_shared", "function_BCF720", GAME_REGISTERS(function_BCF720)},
-    {EXE_ROW(fn::files::BSP_VFSFactoryNode_Allocate), "lanec_shared", "VFSFactoryNode_Allocate", GAME_STDCALL(VFSFactoryNode_Allocate)},
 };
 extern "C" const x32::Fn k3a_00BCF720 = GAME_REGISTERS(function_BCF720); extern "C" void k3_00BCF720(x32::Cpu& c) { k3a_00BCF720(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00BDAB20 = GAME_STDCALL(VFSFactoryNode_Allocate); extern "C" void k3_00BDAB20(x32::Cpu& c) { k3a_00BDAB20(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

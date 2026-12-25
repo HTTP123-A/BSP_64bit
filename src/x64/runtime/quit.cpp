@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <tlhelp32.h>
 #include "quit.h"
+#include "async_log.h"
 #include "../clean/lowstack.h"
 #include <cstdio>
 extern "C" void home_call(void (*fn)());                             // clean/lowstack.asm: leaves the low stack for good, fn runs on the thread's own stack
@@ -19,7 +20,7 @@ u64 run_low(void* base, u64 size, u64 (*fn)(void*), void* arg) {
     InterlockedIncrement(&g_low); t_low = true; const u64 r = run_on_stack(base, size, fn, arg); t_low = false; InterlockedDecrement(&g_low); return r;
 }
 static DWORD WINAPI one(void* k) { g_stop[(size_t)k].fn(); return 0; }
-static DWORD WINAPI last_resort(void*) { Sleep(20000); glog("QUIT: not finished after 20 s: TerminateProcess"); TerminateProcess(GetCurrentProcess(), g_code ? g_code : 97); return 0; }
+static DWORD WINAPI last_resort(void*) { Sleep(20000); glog("QUIT: not finished after 20 s: TerminateProcess"); if (const HANDLE h = CreateThread(nullptr, 0, [](void*) -> DWORD { alog::flush(); return 0; }, nullptr, 0, nullptr)) WaitForSingleObject(h, 5000);   /* a dead disk must not keep the program */ TerminateProcess(GetCurrentProcess(), g_code ? g_code : 97); return 0; }
 // every thread of the process to normal priority: the game has threads at idle, and the last one of them kept the ended process for 45 s while compilers used all processors
 static void all_normal() {
     const HANDLE s = CreateToolhelp32Snapshot(TH32CS_SNAPTHREAD, 0); if (s == INVALID_HANDLE_VALUE) return;
@@ -35,10 +36,10 @@ static DWORD WINAPI lead(void*) {
     glog("QUIT: setting a guard page moved the caller's StackLimit %ld times (last to %llX; put back each time)", low_stack_moved, low_stack_moved_to);
     for (LONG k = (g_stops < 16 ? g_stops : 16); k--;) { const ULONGLONG a = GetTickCount64(); const HANDLE h = CreateThread(nullptr, 0, one, (void*)(size_t)k, 0, nullptr);
         const bool ok = h && WaitForSingleObject(h, g_stop[k].ms) == WAIT_OBJECT_0; glog("QUIT: %s %s, %llu ms", g_stop[k].name, ok ? "closed" : "NOT closed in time", GetTickCount64() - a); }
-    all_normal(); glog("QUIT: ExitProcess(%u)", g_code); fflush(nullptr); ExitProcess(g_code);
+    all_normal(); { char s[300]; alog::summary(s, sizeof s); glog("%s", s); } glog("QUIT: ExitProcess(%u)", g_code); alog::flush(); fflush(nullptr); ExitProcess(g_code);
 }
 [[noreturn]] void quit_all(u32 code, const char* why) {
-    if (!InterlockedExchange(&g_first, 1)) { g_code = code; glog("QUIT: code %u, %s", code, why); const HANDLE h = CreateThread(nullptr, 0, lead, nullptr, 0, nullptr); if (!h) ExitProcess(code); CloseHandle(h); }
+    if (!InterlockedExchange(&g_first, 1)) { g_code = code; glog("QUIT: code %u, %s", code, why); const HANDLE h = CreateThread(nullptr, 0, lead, nullptr, 0, nullptr); if (!h) { alog::flush(); ExitProcess(code); } CloseHandle(h); }
     quit_park();
 }
 DWORD quit_wait(u32 n, const HANDLE* h, bool all, DWORD ms) {

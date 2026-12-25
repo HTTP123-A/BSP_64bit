@@ -103,6 +103,25 @@ inline int plan(uint32_t nearCount, uint32_t farCount, Draw out[2]) {
     return n;
 }
 
+// ---- coverage (flaggpu2 24/12): flags the renderer put on the picture against the flags the game had in its main view.
+// B20.10 - B20.12 drew 0.05 - 0.43 flags a frame of ~4 in view: the records held a world matrix nobody had brought up to date, so the flags stood at the
+// origin of the map and were left out by distance. No record was bad and no draw failed; only this number shows it.
+// vp: rows as the vertex shader uses them, clip[i] = dot(p, vp[i])
+inline bool onScreen(const float vp[4][4], const flagpk::Inst& in) {
+    const V3 c{in.hoist[0] + 0.5f * (in.fly[0] + in.down[0]), in.hoist[1] + 0.5f * (in.fly[1] + in.down[1]), in.hoist[2] + 0.5f * (in.fly[2] + in.down[2])};
+    const float r = 0.5f * (len({in.fly[0], in.fly[1], in.fly[2]}) + len({in.down[0], in.down[1], in.down[2]}));
+    auto clip = [&](int i) { return c.x * vp[i][0] + c.y * vp[i][1] + c.z * vp[i][2] + vp[i][3]; };
+    auto reach = [&](int i) { return r * len({vp[i][0], vp[i][1], vp[i][2]}); };
+    const float w = clip(3) + reach(3);
+    return w > 0.0f && std::fabs(clip(0)) <= w + reach(0) && std::fabs(clip(1)) <= w + reach(1);
+}
+constexpr uint32_t kCoverageLeast = 300;                                                   // flags x frames in view before a window is judged
+constexpr double kCoverageRatio = 0.8;
+enum class Coverage { tooFew, ok, fail };
+inline Coverage judgeCoverage(uint64_t shown, uint64_t inView) {
+    return inView < kCoverageLeast ? Coverage::tooFew : double(shown) < kCoverageRatio * double(inView) ? Coverage::fail : Coverage::ok;
+}
+
 // the shader the renderer compiles (D3DCompile vs_5_0 / ps_5_0). b0 = Cb below, t0 (VS) = instances, t1 (PS) = flag texture array.
 // Lighting, fog and the HDR output are those of the game's flag0F3 shaders (registers copied from the last world draw of the frame).
 static const char kHlsl[] = R"HLSL(

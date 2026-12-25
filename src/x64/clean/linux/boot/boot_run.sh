@@ -5,6 +5,7 @@
 #   bash src/x64/clean/linux/boot/boot_run.sh        (LB_GEN=.../game_core/gen to send a new translation; last made from w/b205 B20.5, 22.12)
 H="$(cd "$(dirname "$0")" && pwd)"; X64="$(cd "$H/../../.." && pwd)"
 MOD="${MOD:-/c/BSP/Battlestation Pacifics/MOD}"; NAME="${LB_NAME:-linux_p_boot}"
+. "$H/play_guard.sh" || exit 75   # 23.12: nothing starts on big while the owner plays on its desktop (play_guard.sh)
 S="$(mktemp -d)"; mkdir -p "$S/stage_x64/clean/linux"
 cp -r "$X64/runtime" "$X64/eh" "$S/stage_x64/"; mkdir -p "$S/stage_x64/boot" "$S/stage_x64/patches"; cp "$X64/boot/hooks.cpp" "$S/stage_x64/boot/"; cp "$X64/patches/check.cpp" "$X64/patches/image_id.h" "$X64/patches/image_sites.inc" "$S/stage_x64/patches/"; cp "$X64/PATCHES.tsv" "$S/stage_x64/"; cp "$X64/clean/lowstack.h" "$S/stage_x64/clean/"; cp -r "$X64/clean/linux/boot" "$X64/clean/linux/native" "$S/stage_x64/clean/linux/"
 # the staged copy replaces x64/ but keeps its objects (x64/o) and test programs, so make rebuilds only what changed

@@ -173,10 +173,6 @@ void refreshWorld(Cpu& c) {
     refreshWorld(node, (c.cw & 0x300) == 0);
     leave(c, 0);
 }
-void invertAffine(Cpu& c) {                                               // of rows at right angles, each with a length of its own
-    store(*self<Matrix>(c), invertedAffine(load(*x32::gp<Matrix>(c.edx))));
-    leave(c, 0);
-}
 void length(Cpu& c) {                                                     // the exe keeps x*x+y*y at the x87 precision of the thread (53 bits on workers)
     const Vec3& v = *self<Vec3>(c);
     const float xx = v.x * v.x, yy = v.y * v.y, zz = v.z * v.z;           // each square is stored as a float
@@ -304,7 +300,6 @@ x32::Rep replaced[] = {
     {0x7BB620, "hot_math", "longestRow", longestRow},
     {0xB6D4D0, "hot_math", "composeAffine", composeAffine},
     {0xB6DB70, "hot_math", "refreshWorld", refreshWorld},
-    {0xB63D50, "hot_math", "invertAffine", invertAffine},
     {0x419440, "hot_math", "length", length},
     {0x419510, "hot_math", "normalize", normalize},
     {0x42B260, "hot_math", "normalizeInPlace", normalizeInPlace},

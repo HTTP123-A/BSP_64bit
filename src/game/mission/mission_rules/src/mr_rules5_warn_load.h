@@ -148,7 +148,7 @@ void wl_escape_section_979990(E& e, u32 s, u32 sec, u32 tbl) {
 
 // 0097E360 WarningManager_ParseEventBlock: __fastcall(ecx = NativeString* event name, edx = arg of vt+4) -> eax =
 // new subscription. "recon" is tested with _stricmp on the raw ptr (skipped when ptr == 0), the 22 others with 425850
-// in this order. new(size) == 0 -> obj 0; no match -> obj 0 (the exe then dereferences null: kept). obj->vt4(arg).
+// in this order. new(size) == 0 -> obj 0; no match -> obj 0 and a line in the log (the exe read address 0). obj->vt4(arg).
 struct WlEventKind {
     u32 name, size, ctor;
 };
@@ -194,6 +194,10 @@ u32 wl_parse_event_97e360(E& e, u32 name, u32 arg) {
                 break;
             }
         }
+    }
+    if (obj == 0) {
+        x32::glog("AddListener: there is no event \"%s\"", p ? reinterpret_cast<const char*>(uintptr_t(p)) : "");
+        return 0;
     }
     call_v(e, vfn(e, obj, 4), obj, {arg});
     return obj;

@@ -110,3 +110,30 @@ Right Ctrl	DIK_RCONTROL
 Right Shift	DIK_RSHIFT
 Right Alt	DIK_RMENU
 Right GUI	DIK_RWIN
+# keys of other keyboards and media keys (lxparity): Windows gives scan code + 0x80 for the E0 keys (imp_live.cpp code())
+sc:133	DIK_ABNT_C2
+sc:135	DIK_ABNT_C1
+sc:136	DIK_KANA
+sc:137	DIK_YEN
+sc:138	DIK_CONVERT
+sc:139	DIK_NOCONVERT
+Mute	DIK_MUTE
+VolumeUp	DIK_VOLUMEUP
+VolumeDown	DIK_VOLUMEDOWN
+AudioNext	DIK_NEXTTRACK
+AudioPrev	DIK_PREVTRACK
+AudioStop	DIK_MEDIASTOP
+AudioPlay	DIK_PLAYPAUSE
+AudioMute	DIK_MUTE
+MediaSelect	DIK_MEDIASELECT
+Mail	DIK_MAIL
+Calculator	DIK_CALCULATOR
+Computer	DIK_MYCOMPUTER
+AC Search	DIK_WEBSEARCH
+AC Home	DIK_WEBHOME
+AC Back	DIK_WEBBACK
+AC Forward	DIK_WEBFORWARD
+AC Stop	DIK_WEBSTOP
+AC Refresh	DIK_WEBREFRESH
+AC Bookmarks	DIK_WEBFAVORITES
+Sleep	DIK_SLEEP

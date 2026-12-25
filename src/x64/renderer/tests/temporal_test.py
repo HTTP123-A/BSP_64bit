@@ -10,7 +10,7 @@ fxc=sorted(glob.glob('C:/Program Files (x86)/Windows Kits/10/bin/*/x64/fxc.exe')
 def run(c):
     r=subprocess.run(c,env=env,capture_output=True)
     if r.returncode: sys.exit(' '.join(c)[:300]+'\n'+(r.stdout+r.stderr).decode('mbcs','replace')[-4000:])
-for e,t,v in (('VS_Full','vs_5_0','g_tmpVsFull'),('PS_CameraMV','ps_5_0','g_tmpPsCameraMv'),('PS_Reactive','ps_5_0','g_tmpPsReactive'),('PS_TAA','ps_5_0','g_tmpPsTaa'),('PS_SeaMask','ps_5_0','g_tmpPsSeaMask')):   # same commands as renderer/build.py
+for e,t,v in (('VS_Full','vs_5_0','g_tmpVsFull'),('PS_CameraMV','ps_5_0','g_tmpPsCameraMv'),('PS_Reactive','ps_5_0','g_tmpPsReactive'),('PS_TAA','ps_5_0','g_tmpPsTaa'),('PS_SeaMask','ps_5_0','g_tmpPsSeaMask'),('PS_RigidVel','ps_5_0','g_tmpPsRigidVel')):   # same commands as renderer/build.py
     run([fxc,'/nologo','/T',t,'/O3','/E',e,'/Vn',v,'/Fh',G+'/'+v+'.h',th])
 run([sys.executable,'-B',X+'/renderer/src/host_dx11/temporal/fsr2_gen.py',fxc,X+'/renderer/src/fsr2/shaders',O+'/gen/fsr2'])   # FSR2 passes, as renderer/build.py
 exe=O+'/temporal_test.exe'

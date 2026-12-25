@@ -1,6 +1,7 @@
 // xscripta38a50m_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
+#include "own/script/dead_unit.h"
 #include "xscripta38a50m_calls.h"
 
 namespace game::xscripta38a50m {
@@ -65,6 +66,10 @@ Ref<Object_6>* LuaBinding_AICreateGroup(LuaBinding* self) {
         auto* child_42 = local.field_4.get();
         if (!child_42 || value2 >= u32(s32(local.field_8.address - addressOf(child_42)) >> 2)) break;
         auto* child_422 = advance(child_42, s32(value2 << 2))->get();
+        if (::script::gone(child_422, "AICreateGroup")) {
+            ++value2;
+            continue;
+        }
         auto* aiGroup_16C = child_422->aiGroup_16C.get();
         if (aiGroup_16C) exe::AiGroup_RemoveEntity(aiGroup_16C, child_422, 1);
         if (!construct) {
@@ -84,7 +89,7 @@ Ref<Object_6>* LuaBinding_AICreateGroup(LuaBinding* self) {
             ++value2;
         }
     }
-    construct->field_5648 = 0;
+    if (!::script::gone(construct, "AICreateGroup", "the list has no living unit")) construct->field_5648 = 0;
     auto* resultCount = exe::LuaObject_ResultCount(&local.field_2C);
     exe::LuaObject_Destruct(&luaObject, exe::LuaObject_Destruct(&luaObject2, resultCount));
     auto* child_43 = local.field_4.get();

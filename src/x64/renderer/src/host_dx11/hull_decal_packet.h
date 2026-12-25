@@ -1,11 +1,11 @@
 // hull_decal_packet.h - hull damage decals (idea 4 of MOD/docs/proposals/ideas_other_games_1222.md): shell holes, scorch, soot streaks and
 // torpedo ruptures that build up where hits really land on a ship, and stay there in the ship's own frame while it rolls, pitches and turns.
 // Game side: clean/own/fx/hull_decals.cpp ([damage_fx] hull_decals=1 of bsp_ultra.ini): ships/hits.cpp takeHit reports each hit, the module
-//   keeps up to kMostPerShip decals per ship (merging, oldest merged into its neighbour when full) in SHIP-LOCAL metres of the physics body
-//   (body + 8: rows right, up, forward, position) and sends OP_HULL_DECALS after every game update while the renderer sets kHostCapHullDecals.
+//   keeps up to kMostPerShip decals per ship (merging, oldest merged into its neighbour when full) in SHIP-LOCAL metres of the ship's model node
+//   (rows right, up, forward, position) and sends OP_HULL_DECALS before the game draws a picture (0x4CA440) while the renderer sets kHostCapHullDecals.
 // Renderer: renderer/src/host_dx11/bsp_r4host_hulldecal.inl: after a ship's colour draw the same geometry is drawn once more with the same VS
 //   and the decal PS (hull_decal_ps.hlsl): depth EQUAL, no depth write, colour multiplied (darkening only: lit the same way as the hull, so it is
-//   right with any shadow path, RT on or off). The PS rebuilds the pixel's position from SV_Position through inverse(viewProj) and the ship's
+//   right with any shadow path, RT on or off). The VS hands on each vertex's place from the camera (hull_decal_vs.h), the PS takes it into the ship's
 //   frame (no UVs: the game's hull UVs are not reliable across models) and tests it against the ship's decal boxes.
 // Everything here is plain data and arithmetic: the game module, the renderer and the offline test (clean/tests/hull_decals) use the same code.
 // Fixed-width fields only, no pointers (same rule as frame_packet.h / ship_wake_packet.h).
@@ -15,26 +15,28 @@
 #include <cstring>
 
 namespace hulldecal {
-constexpr uint16_t OP_HULL_DECALS = 0x1BA;         // Head + ShipPose[ships] + (ListHead + Decal[count])[lists], once per game update in a mission
+constexpr uint16_t OP_HULL_DECALS = 0x1BA;         // Head + ShipPose[ships] + (ListHead + Decal[count])[lists], once per picture in a mission, before its draws
 constexpr uint32_t kHostCapHullDecals = 0x20000;   // R4Header::reserved[r7s::kHostCapsIndex] (1 2 16 32 64 128 256 512 1024 0x4000 are taken)
 constexpr int kMaxShips = 32;                      // ships with decals at once (the nearest to a new hit wins a slot; the oldest ship leaves)
 constexpr int kMostPerShip = 48;                   // the cap per ship ([damage_fx] cap may lower it)
-constexpr uint32_t kVersion = 1;
+constexpr uint32_t kVersion = 2;
 constexpr float kMinCalibreMm = 20.f;              // machine-gun and 20 mm rounds leave no decal (they would be dust on a hull)
-constexpr float kSootRate = 0.6f;                  // m of soot streak per second of fire
+constexpr float kSootRate = 1.6f;                  // m of soot streak per second of fire (a shell's fire lasts 5 s: 8 m, from a scorch at the waterline to the deck)
 constexpr uint32_t kResendFrames = 300;            // each ship's list is sent again this often (a renderer that missed one catches up)
 constexpr uint32_t kStaleUpdates = 120;            // the renderer drops a ship not in the packet for this many packets
 constexpr int kListsPerRecord = 3;                 // decal lists in one record (the rest next update): a record stays under 7 KB
 constexpr float kMostRadius = 8.f, kMostRadiusTorpedo = 12.f;   // merged marks grow up to this (m)
 
-enum Kind : uint8_t { kNone = 0, kAP = 1, kHE = 2, kTorpedo = 3, kBomb = 4, kKindMask = 7, kFire = 0x80 };
+constexpr float kTorpedoLift = 0.f;                // m above the sea at the hull: a torpedo mark's centre is at most that low (it ran 3-5 m deep, the plates are torn up past the waterline)
+
+enum Kind : uint8_t { kNone = 0, kAP = 1, kHE = 2, kTorpedo = 3, kBomb = 4, kKindMask = 7, kHitsMask = 0x78, kOneHit = 8, kFire = 0x80 };   // kHitsMask: counts the hits merged into the mark, round and round (the renderer tells a new hit from a mark that only changed: hull_decal_parts.h)
 
 #pragma pack(push, 4)
 struct Decal {                                     // 32 bytes, ship-local metres: x across (starboard +), y up, z forward
     float x, y, z;                                 // centre: where the shell landed
     float radius;                                  // m: the whole mark (hole + soot ring, or scorch), by kind and calibre
     int8_t nx, ny, nz;                             // projection axis, snorm8: the way back toward where the shell came from (torpedo: out of the side)
-    uint8_t kind;                                  // Kind, | kFire when the hit started a fire
+    uint8_t kind;                                  // Kind | hits merged (kHitsMask) | kFire when the hit started a fire
     float soot;                                    // m: height of the soot streak above the mark (fire decals, grows while the ship burns)
     float strength;                                // 0..1: how dark (merged hits make it darker)
     uint32_t seed;                                 // pattern of the ragged edge
@@ -43,7 +45,7 @@ struct Head { uint32_t version, ships, lists, quality; };          // quality 1.
 struct ShipPose {                                  // 64 bytes: one per ship with decals, every packet
     uint32_t key;                                  // the unit's address (bit copy), the ship's key in the renderer
     uint32_t gen;                                  // its list generation (a new list follows when it changes, or every kResendFrames)
-    float m[12];                                   // physics body rows: right xyz, up xyz, forward xyz, position xyz (world metres)
+    float m[12];                                   // the ship's model node as drawn in this picture: right xyz, up xyz, forward xyz, position xyz (world metres)
     float length;                                  // class +A0h (m): the reach used to match the ship's draws
     float lodM;                                    // [damage_fx] lod_m: beyond it the ship's decals are not drawn
 };
@@ -63,6 +65,7 @@ struct Hit {
     float damage;                                  // the hull damage of the hit (only for the unknown calibre)
     bool fire;                                     // it started a fire
     float beam;                                    // class beam (m): a torpedo's mark sits on the side
+    float sea;                                     // ship-local height of the sea (world y 0) under the hit: the hull's waterline, whatever the model's origin is
 };
 struct Settings {
     bool enabled = false;
@@ -111,6 +114,9 @@ inline bool decalOf(const Hit& h, const Settings& s, Decal* out) {
     if (kind == kTorpedo) {                                        // out of the side it hit, at the waterline (ship-local y 0 = the body's origin)
         a[0] = h.local[0] >= 0.f ? 1.f : -1.f; a[1] = 0.f; a[2] = 0.f;
         if (h.beam > 0.f) d.x = a[0] * 0.5f * h.beam;
+#if HULL_DECALS_PLANT != 9                                             // plant 9: left at its running depth (3-5 m down: only soot at the water's edge)
+        if (d.y < h.sea + kTorpedoLift) d.y = h.sea + kTorpedoLift;                // the plates are torn up to the waterline and above: that is what one sees
+#endif
     }
     float l = std::sqrt(a[0] * a[0] + a[1] * a[1] + a[2] * a[2]);
     if (!(l > 1e-6f)) { a[0] = h.local[0] >= 0.f ? 1.f : -1.f; a[1] = a[2] = 0.f; l = 1.f; }   // no way known: out of the side
@@ -134,6 +140,7 @@ inline Hit hitOf(const float m[12], const float place[3], const float way[3], ui
 #endif
     dirToLocal(m, way, h.way);
     h.kind = kind; h.calibreMm = calibreMm; h.damage = damage; h.fire = fire; h.beam = beam;
+    if (m[4] > 0.5f) { h.sea = -(m[10] + h.local[0] * m[1] + h.local[2] * m[7]) / m[4]; h.sea = std::fmax(-6.f, std::fmin(6.f, h.sea)); }   // world y of a local point = 0; not for a ship on her side
     return h;
 }
 
@@ -158,7 +165,7 @@ inline void mergeInto(Decal& a, const Decal& b) {
     a.x = (a.x * wa + b.x * wb) / w; a.y = (a.y * wa + b.y * wb) / w; a.z = (a.z * wa + b.z * wb) / w;
     a.radius = std::fmin(std::fmin(std::fmax(big, 0.5f * (apart + a.radius + b.radius)), 1.25f * big), std::fmax(most, big));   // covers both as far as it can, a quarter bigger at most
     a.strength = std::fmin(1.f, std::fmax(a.strength, b.strength) + 0.15f);
-    if ((b.kind & kKindMask) > (a.kind & kKindMask) && (b.kind & kKindMask) != kAP) a.kind = static_cast<uint8_t>((a.kind & kFire) | (b.kind & kKindMask));
+    if ((b.kind & kKindMask) > (a.kind & kKindMask) && (b.kind & kKindMask) != kAP) a.kind = static_cast<uint8_t>((a.kind & ~kKindMask) | (b.kind & kKindMask));
     a.kind |= b.kind & kFire;
     a.soot = std::fmax(a.soot, b.soot);
 }
@@ -173,7 +180,7 @@ inline void add(ShipDecals& s, const Decal& nd, int cap) {
     for (int i = 0; i < s.count; ++i) {
         Decal& o = s.d[i];
         const float reach = 0.6f * (o.radius + nd.radius) * 0.5f;
-        if (((o.kind ^ nd.kind) & kKindMask) == 0 && dist2(o, nd) < reach * reach) { mergeInto(o, nd); s.born[i] = s.stamp; ++s.merges; ++s.gen; return; }
+        if (((o.kind ^ nd.kind) & kKindMask) == 0 && dist2(o, nd) < reach * reach) { mergeInto(o, nd); o.kind = static_cast<uint8_t>((o.kind & ~kHitsMask) | ((o.kind + kOneHit) & kHitsMask)); s.born[i] = s.stamp; ++s.merges; ++s.gen; return; }
     }
     if (s.count >= cap) {
         int old = 0; for (int i = 1; i < s.count; ++i) if (s.born[i] < s.born[old]) old = i;
@@ -193,7 +200,18 @@ inline void growSoot(ShipDecals& s, float dt, bool burning, bool sootOn) {
 #if HULL_DECALS_PLANT == 5
     burning = true;                                                        // plant: soot grows whether the ship burns or not
 #endif
-    if (!sootOn || !burning || !(dt > 0.f)) return;
+    if (!sootOn || !burning || !(dt > 0.f) || !s.count) return;
+#if HULL_DECALS_PLANT != 10                                             // plant 10: soot only over a shell that rolled the fire itself
+    // The ship burns but none of her marks started it: a 5 in shell sets a fire once in a hundred hits, most fires come from a failing section, and such
+    // ships never showed soot (24.12, ammo flight: 0 streaks). The fire then breathes out of the largest scorch (a clean AP hole only when there is no other).
+    int from = -1; bool any = false;
+    for (int i = 0; i < s.count && !any; ++i) {
+        any = (s.d[i].kind & kFire) != 0;
+        const auto rank = [&s](int k) { const int kind = s.d[k].kind & kKindMask; return s.d[k].radius + (kind == kHE || kind == kBomb ? 100.f : 0.f); };
+        if (from < 0 || rank(i) > rank(from)) from = i;
+    }
+    if (!any) { s.d[from].kind |= kFire; ++s.gen; }
+#endif
     for (int i = 0; i < s.count; ++i) {
         Decal& d = s.d[i];
         if (!(d.kind & kFire)) continue;
@@ -234,22 +252,47 @@ inline bool invert(const M4& m, M4* out) {
     for (int i = 0; i < 4; ++i) for (int j = 0; j < 4; ++j) out->a[i][j] = a[i][j + 4];
     return true;
 }
-// the ship frame as a 4x4 that takes ship-local to world (columns = axes, last column = position + offset along the axes)
-inline M4 frameOf(const float m[12], const float off[3]) {
+// the ship frame as a 4x4 that takes ship-local to world (columns = axes, last column = position)
+inline M4 frameOf(const float m[12]) {
     M4 f{};
 #if HULL_DECALS_PLANT == 3
-    (void)m; (void)off; for (int i = 0; i < 4; ++i) f.a[i][i] = 1.0; return f;   // plant: the marks drawn in world space (not in the ship's frame)
+    (void)m; for (int i = 0; i < 4; ++i) f.a[i][i] = 1.0; return f;   // plant: the marks drawn in world space (not in the ship's frame)
 #endif
-    for (int i = 0; i < 3; ++i) { f.a[i][0] = m[i]; f.a[i][1] = m[3 + i]; f.a[i][2] = m[6 + i]; f.a[i][3] = m[9 + i] + off[0] * m[i] + off[1] * m[3 + i] + off[2] * m[6 + i]; }
+    for (int i = 0; i < 3; ++i) { f.a[i][0] = m[i]; f.a[i][1] = m[3 + i]; f.a[i][2] = m[6 + i]; f.a[i][3] = m[9 + i]; }
     f.a[3][3] = 1.0;
     return f;
 }
-// ndc (x, y, z, 1) of the draw -> ship-local (homogeneous): inverse(viewProj x frame). vp: the draw's 4 rows of cViewProjMat. False: singular
-inline bool localFromNdc(const float vp[4][4], const M4& frame, float out[4][4]) {
-    M4 v{}; for (int i = 0; i < 4; ++i) for (int j = 0; j < 4; ++j) v.a[i][j] = vp[i][j];
-    M4 inv; if (!invert(mul(v, frame), &inv)) return false;
-    for (int i = 0; i < 4; ++i) for (int j = 0; j < 4; ++j) out[i][j] = static_cast<float>(inv.a[i][j]);
+// The marks' way from the vertex to the ship. The vertex shader hands on the place from the camera (hull_decal_vs.h): these are its numbers, in float as there.
+inline void placeFromCamera(const float w[3][4], const float eye[3], const float p[3], float out[3]) {
+#if HULL_DECALS_PLANT == 18
+    (void)eye; for (int i = 0; i < 3; ++i) out[i] = w[i][0] * p[0] + w[i][1] * p[1] + w[i][2] * p[2] + w[i][3];   // plant: the place from the map's centre, a big float (until 25.12)
+#else
+    for (int i = 0; i < 3; ++i) out[i] = (w[i][0] * p[0] + w[i][1] * p[1] + w[i][2] * p[2]) + (w[i][3] - eye[i]);
+#endif
+}
+// place from the camera -> ship-local: inverse(frame) x (t + eye), the big numbers taken from each other here, in double. eye: the draw's own c6, the one the
+// shader subtracts. False: singular
+inline bool placeToLocal(const M4& frame, const float eye[3], float out[3][4]) {
+    M4 inv; if (!invert(frame, &inv)) return false;
+#if HULL_DECALS_PLANT == 18
+    const double e[3] = {0, 0, 0}; (void)eye;
+#else
+    const double e[3] = {eye[0], eye[1], eye[2]};
+#endif
+    for (int i = 0; i < 3; ++i) { double t = inv.a[i][3]; for (int j = 0; j < 3; ++j) { out[i][j] = static_cast<float>(inv.a[i][j]); t += inv.a[i][j] * e[j]; } out[i][3] = static_cast<float>(t); }
     return true;
+}
+inline void apply(const float m[3][4], const float p[3], float out[3]) { for (int i = 0; i < 3; ++i) out[i] = m[i][0] * p[0] + m[i][1] * p[1] + m[i][2] * p[2] + m[i][3]; }   // as the pixel shader does it
+// How far the hull as drawn may be from the physics body for this frame's offset: a step or two of lag (30 m/s x 0.2 s) and the model's own small offset.
+// A draw with the ship's axes farther off is not its hull (a part of it seen while the hull is not drawn, a scenery object that lies parallel): taken
+// as the hull it moved every mark of the ship by that much for a frame and leaned on the still-standing mean (24.12, ammo flight: 78 m, mean 0.05 m).
+constexpr float kMostHullOffset = 12.f;
+inline float hullReach(float length) {
+#if HULL_DECALS_PLANT == 7
+    return 0.5f * length + 5.f;                                       // plant: the old reach, half the ship
+#endif
+    const float half = 0.5f * length + 5.f;
+    return half < kMostHullOffset ? half : kMostHullOffset;
 }
 // does a draw's object-to-world matrix (3 rows of 4: world_i = dot(row_i, (p, 1))) belong to this ship: same axes, origin within reach
 inline bool sameFrame(const float rows[3][4], const float m[12], float reach, float* apart) {
@@ -274,10 +317,17 @@ inline float coverage(const Decal& d, const float p[3], const float n[3], bool s
     const float along = v[0] * ax + v[1] * ay + v[2] * az;
     const float face = n[0] * ax + n[1] * ay + n[2] * az;
     float best = 0.f;
-    if (std::fabs(along) < 0.75f * d.radius + 0.5f && face > 0.1f) {          // the box: as deep as three quarters of the mark, surfaces that face the shot
-        const float q[3] = {v[0] - along * ax, v[1] - along * ay, v[2] - along * az};
+    const bool side = (d.kind & kKindMask) == kTorpedo;                       // a torpedo's mark goes by the side view (its centre stands off the hull)
+#if HULL_DECALS_PLANT == 8
+    if (std::fabs(along) < 0.75f * d.radius + 0.5f && face > 0.1f) {          // plant: the old flat box, an oblique mark cut off in straight lines
+        const float facing = 1.f, across = 1.f;
+#else
+    if (std::fabs(along) < (side ? 2.f : 1.5f) * d.radius && face > 0.05f) {  // surfaces that face the shot, as far as the mark reaches
+        const float g = std::fmin(1.f, (face - 0.05f) / 0.15f), facing = g * g * (3.f - 2.f * g), across = side ? 1.f : 0.f;   // 0: distance on the plate itself
+#endif
+        const float q[3] = {v[0] - across * along * ax, v[1] - across * along * ay, v[2] - across * along * az};
         const float r = std::sqrt(q[0] * q[0] + q[1] * q[1] + q[2] * q[2]) / d.radius;
-        if (r < 1.f) { const float f = 1.f - r; best = d.strength * (f * f * (3.f - 2.f * f)); }
+        if (r < 1.f) { const float f = 1.f - r; best = facing * d.strength * (f * f * (3.f - 2.f * f)); }
     }
     if (sootOn && (d.kind & kFire) && d.soot > 0.f) {                         // the streak: above the mark, as wide as it, fading with height
         const float up = p[1] - d.y, w = d.radius * (0.8f + 0.25f * up / (d.soot + 1e-3f));
@@ -289,5 +339,37 @@ inline float coverage(const Decal& d, const float p[3], const float n[3], bool s
         }
     }
     return best;
+}
+
+// ---------------------------------------------------------------- the decal draw on the game's pipeline (renderer; offline test: pass_state_test.cpp)
+// The pass runs right after a game draw, on that draw's VS, layout, buffers, targets and raster state, and changes only the pixel shader, PS
+// cbuffers b8 / b9, the blend and the depth-stencil state. The host's binding cache (bsp_r4host.cpp g_b) holds what the game's draw left bound,
+// and bindState re-binds blend / depth / raster only when the game's render states change (the lean path memo). So the pass must leave the
+// pipeline exactly as it found it: after its own draw the game's PS, blend (+ factor) and depth-stencil (+ stencil ref) go back from the cache,
+// b8 / b9 are unbound, and the cache itself is not touched (it stays the truth about the device).
+// (shipproof row 13, B20: the pass used to write ITS states into the cache as the bound ones; the next draw with unchanged render states skipped
+//  the re-bind and drew with depth EQUAL, no depth write and an RT0-only multiply -> every hit ship became a see-through white / cyan ghost.)
+// Ctx: ID3D11DeviceContext (or the test's recorder); Bound: the cache (fields ps, bs, bf[4], dss, sref).
+template <class Ctx, class Bound, class PS, class BS, class DSS, class CB>
+inline void drawPassRestoring(Ctx& c, Bound& b, PS* ps, BS* bs, DSS* dss, CB* const cbs[2], unsigned indexCount, unsigned startIndex, int baseVertex) {
+    c.PSSetShader(ps, nullptr, 0); c.PSSetConstantBuffers(8, 2, cbs);
+    c.OMSetBlendState(bs, nullptr, 0xFFFFFFFFu); c.OMSetDepthStencilState(dss, 0);
+    c.DrawIndexed(indexCount, startIndex, baseVertex);
+#if HULL_DECALS_PLANT == 6
+    b.ps = ps; b.bs = bs; b.dss = dss; return;   // plant: the B20 leak (the pass's states marked as the bound ones, the game's never re-bound)
+#endif
+    CB* const none[2] = {nullptr, nullptr}; c.PSSetConstantBuffers(8, 2, none);
+    c.PSSetShader(b.ps, nullptr, 0); c.OMSetBlendState(b.bs, b.bf, 0xFFFFFFFFu); c.OMSetDepthStencilState(b.dss, b.sref);
+}
+// the same for a draw with parts that have moved against the ship (hull_decal_parts.h): also b10 (PartsCb). Nothing else of the host uses it; it is empty again after.
+constexpr unsigned kPartsCbSlot = 10;
+template <class Ctx, class Bound, class PS, class BS, class DSS, class CB>
+inline void drawPartsPassRestoring(Ctx& c, Bound& b, PS* ps, BS* bs, DSS* dss, CB* const cbs[2], CB* parts, unsigned indexCount, unsigned startIndex, int baseVertex) {
+    c.PSSetConstantBuffers(kPartsCbSlot, 1, &parts);
+    drawPassRestoring(c, b, ps, bs, dss, cbs, indexCount, startIndex, baseVertex);
+#if HULL_DECALS_PLANT == 16
+    return;                                                                // plant: b10 stays bound
+#endif
+    CB* const noCb = nullptr; c.PSSetConstantBuffers(kPartsCbSlot, 1, &noCb);
 }
 }  // namespace hulldecal

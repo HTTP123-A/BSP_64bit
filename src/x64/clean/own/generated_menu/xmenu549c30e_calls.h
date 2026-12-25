@@ -37,7 +37,7 @@ inline Object_20* function_54A570(Word a1, Word a2, Word a3) { return callVia<Ob
 inline s32 function_54A590(Word a1, Word a2, Word a3) { return callVia<s32>(k3_0054A590, game::exe::fn::menu::fn_54A590, 0, {a1, a2, a3}); }
 inline s32 function_54A5C0(Word a1, Word a2, Word a3) { return callVia<s32>(k3_0054A5C0, game::exe::fn::other::fn_54A5C0, 0, {a1, a2, a3}); }
 inline s32 function_54A810(Word a1, Word a2, Word a3) { return callVia<s32>(k3_0054A810, game::exe::fn::menu::fn_54A810, 0, {a1, a2, a3}); }
-inline s32 NativeString_AppendByte(Word self, Word a1) { return callVia<s32>(k3_0054AA70, game::exe::fn::other::BSP_NativeString_AppendByte, self, {a1}); }
+inline s32 NativeString_AppendByte(Word self, Word a1) { return callVia<s32>(k3_0054AA70, game::exe::fn::text::appendCharacter, self, {a1}); }
 inline s32 function_54AB10(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0054AB10, game::exe::fn::other::fn_54AB10, self, {a1, a2, a3}); }
 inline Object_20* function_54AB90(Word a1, Word a2, Word a3) { return callVia<Object_20*>(k3_0054AB90, game::exe::fn::menu::fn_54AB90, 0, {a1, a2, a3}); }
 inline Object_20* function_54ACA0(Word a1, Word a2, Word a3) { return callVia<Object_20*>(k3_0054ACA0, game::exe::fn::menu::fn_54ACA0, 0, {a1, a2, a3}); }

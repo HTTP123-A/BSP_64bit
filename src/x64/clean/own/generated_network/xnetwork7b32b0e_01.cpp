@@ -5,19 +5,6 @@
 
 namespace game::xlayout7b32b0e {
 namespace {
-// 7B3960
-void NetPath_SendCreateMessage(NetPath* self, s32 arg1) {
-    SessionMessage sessionMessage{};
-    exe::Entity_SendMessageToPeer(self, arg1, exe::SessionMessage_PATH_CREATE_Construct(&sessionMessage, self));
-    const s32 value_114 = sessionMessage.field_114;
-    sessionMessage.vtable = kTable_SessionMessage;
-    if (value_114 != 0) exe::free(value_114);
-    sessionMessage.field_114 = 0;
-    sessionMessage.field_118 = 0;
-    sessionMessage.field_11C = 0;
-    exe::NetEntityCreateMessage_Destruct(&sessionMessage);
-}
-
 // 7B3A00
 s32 SessionMessage_PATH_CREATE_CreateEntity(SessionMessage* self) {
     auto* new_ = exe::operator_new(828);
@@ -100,7 +87,6 @@ SessionMessage* SessionMessage_PLANE_HIT_Construct(SessionMessage* self, s32 arg
 
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::network::NetPath_SendCreateMessage), "auto_network", "NetPath_SendCreateMessage", GAME_MEMBER(NetPath_SendCreateMessage)},
     {EXE_ROW(fn::network::SessionMessage_PATH_CREATE_CreateEntity), "auto_network", "SessionMessage_PATH_CREATE_CreateEntity", GAME_MEMBER(SessionMessage_PATH_CREATE_CreateEntity)},
     {EXE_ROW(fn::planes::BSP_SessionMessage_ENGINEFIREFAILURE_Construct), "auto_network", "SessionMessage_ENGINEFIREFAILURE_Construct", GAME_MEMBER(SessionMessage_ENGINEFIREFAILURE_Construct)},
     {EXE_ROW(fn::planes::BSP_SessionMessage_ENGINESLOSTFAILURE_Construct), "auto_network", "SessionMessage_ENGINESLOSTFAILURE_Construct", GAME_MEMBER(SessionMessage_ENGINESLOSTFAILURE_Construct)},

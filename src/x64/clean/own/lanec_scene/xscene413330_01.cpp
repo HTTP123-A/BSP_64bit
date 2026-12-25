@@ -508,11 +508,6 @@ Object_24* function_96C220(Object_23* self, Object_24* object, s32 arg2, Object_
     return object;
 }
 
-// A4C760
-bool MovieDecoder_ReturnFalse() {
-    return false;
-}
-
 // A86540
 // to polish: 6 places without a name
 void SoundStreamControls_Reserve(SoundStreamControls* self, s32 capacity) {
@@ -594,7 +589,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::STL_robot_registry_lower_bound_008fe420), "lanec_scene", "STL_robot_registry_lower_bound", GAME_MEMBER(STL_robot_registry_lower_bound)},
     {EXE_ROW(fn::ai::STL_robot_registry_find_00900a30), "lanec_scene", "STL_robot_registry_find", GAME_MEMBER(STL_robot_registry_find)},
     {EXE_ROW(fn::scene::function_96C220), "lanec_scene", "function_96C220", GAME_MEMBER(function_96C220)},
-    {EXE_ROW(fn::other::BSP_MovieDecoder_ReturnFalse), "lanec_scene", "MovieDecoder_ReturnFalse", GAME_STDCALL(MovieDecoder_ReturnFalse)},
     {EXE_ROW(fn::files::BSP_SoundStreamControls_Reserve), "lanec_scene", "SoundStreamControls_Reserve", GAME_MEMBER(SoundStreamControls_Reserve)},
     {EXE_ROW(fn::menu::fn_A9AF90), "lanec_scene", "function_A9AF90", GAME_MEMBER(function_A9AF90)},
     {EXE_ROW(fn::scene::parserFind), "lanec_scene", "ResourceParserMap_Find", GAME_MEMBER(ResourceParserMap_Find)},
@@ -613,7 +607,6 @@ extern "C" const x32::Fn k3a_0082F160 = GAME_REGISTERS(STL_UninitializedFillNTra
 extern "C" const x32::Fn k3a_0082FA00 = GAME_MEMBER(STL_Vector_InsertN_82FA00); extern "C" void k3_0082FA00(x32::Cpu& c) { k3a_0082FA00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0083AE40 = GAME_MEMBER(STL_Vector_InsertN_83AE40); extern "C" void k3_0083AE40(x32::Cpu& c) { k3a_0083AE40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008FE420 = GAME_MEMBER(STL_robot_registry_lower_bound); extern "C" void k3_008FE420(x32::Cpu& c) { k3a_008FE420(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00A4C760 = GAME_STDCALL(MovieDecoder_ReturnFalse); extern "C" void k3_00A4C760(x32::Cpu& c) { k3a_00A4C760(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A86540 = GAME_MEMBER(SoundStreamControls_Reserve); extern "C" void k3_00A86540(x32::Cpu& c) { k3a_00A86540(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A9AF90 = GAME_MEMBER(function_A9AF90); extern "C" void k3_00A9AF90(x32::Cpu& c) { k3a_00A9AF90(c); }   // K3 direct target
 const bool installed = install(rows);

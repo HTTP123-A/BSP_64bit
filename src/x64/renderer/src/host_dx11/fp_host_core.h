@@ -52,9 +52,6 @@ struct StateRef {
     Stream* stream; uint32_t* freq; uint32_t* rt; uint32_t* ds;
     float* vp; int32_t* scissor;
 };
-inline StateRef RefOf(Mirror& m) {
-    return StateRef{m.rs, m.ss, m.tex, m.vsc, m.psc, m.clip, &m.vs, &m.ps, &m.decl, &m.fvf, &m.ib, m.stream, m.freq, m.rt, &m.ds, m.vp, m.scissor};
-}
 inline void Capture(const StateRef& s, Mirror& m) {
     memcpy(m.rs, s.rs, sizeof m.rs); memcpy(m.ss, s.ss, sizeof m.ss); memcpy(m.tex, s.tex, sizeof m.tex);
     memcpy(m.vsc, s.vsc, sizeof m.vsc); memcpy(m.psc, s.psc, sizeof m.psc); memcpy(m.clip, s.clip, sizeof m.clip);

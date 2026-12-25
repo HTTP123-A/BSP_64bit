@@ -27,13 +27,15 @@ REF = REPO + '/out/prebuilt/game_core.lib'
 REF_K2 = os.environ.get('REF_K2', r'C:/BSP/Battlestation Pacifics/MOD/agents/sub/autotrain_k2/game_core/game_core.lib')   # B10.16 / B10.17
 K2SRC = REPO + '/out/k2gen'
 WATCH = os.environ.get('BSP_WORD_WATCH') == '1'                 # player.py --word-watch
-W = (REPO + ('/out/core_w_' if WATCH else '/out/core_c_') + 'w' * 52)[:52] + '/'               # len('C:\BSP\Battlestation Pacifics\MOD\agents\sub\guest64') = 52
+MEMCHK = os.environ.get('BSP_MEM_CHECK') == '1'                 # player.py --checked (memguard): every load and store of the translated code checked (tools/native64/mem_check.py)
+W = (REPO + ('/out/core_w_' if WATCH else '/out/core_m_' if MEMCHK else '/out/core_c_') + 'w' * 52)[:52] + '/'               # len('C:\BSP\Battlestation Pacifics\MOD\agents\sub\guest64') = 52
 assert len(W) == 53
 args = sys.argv[1:]; J = int(args[args.index('--jobs') + 1]) if '--jobs' in args else 6
 STEPS = [a for a in args if not a.startswith('--') and not a.isdigit()] or ['gen', 'k2', 'compile', 'lib', 'compare']
 SRC = REPO + ('/out/k2gen' if 'k2' in STEPS or ('gen' not in STEPS and os.path.exists(REPO + '/out/k2gen/STAMP')) else '/out/gen')   # what compile/lib take
 LIB = W + 'game_core/game_core.lib'
 IDLE = 0x40 | 0x08000000
+ONE_THREAD = (0x20 if os.environ.get('BSP_BUILD_KIND') == 'product' else 0x4000) | 0x08000000   # 23.12: the generators (gen, k2): Normal / BelowNormal, never Idle
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 env = dict(l.rstrip('\n').split('=', 1) for l in open(REPO + '/out/prebuilt/env64.txt', errors='replace') if '=' in l)
 PATH = env[next(x for x in env if x.upper() == 'PATH')].split(';')
@@ -44,10 +46,12 @@ from core_d16f import members
 
 def mask_obj(b):
     """core_d16f.mask_obj for any g_*.obj: COFF time stamp, the object path, the .chks64 section"""
-    b = bytearray(b); b[4:8] = b'\0' * 4
+    b = bytearray(b); big = b[:4] == b'\0\0\xff\xff'                      # 23.12: /bigobj header (g_k2dead): time stamp at 8, 32-bit section count at 44
+    if big: b[8:12] = b'\0' * 4
+    else: b[4:8] = b'\0' * 4
     for m in re.finditer(rb'[A-Za-z]:\\[ -~]*?\\game_core\\obj\\g_\w+\.obj\0', b): b[m.start():m.end() - 1] = b'#' * (m.end() - 1 - m.start())
-    for i in range(int.from_bytes(b[2:4], 'little')):
-        s = 20 + 40 * i
+    for i in range(int.from_bytes(b[44:48], 'little') if big else int.from_bytes(b[2:4], 'little')):
+        s = (56 if big else 20) + 40 * i
         if b[s:s + 8].rstrip(b'\0') == b'.chks64':
             size, ptr = int.from_bytes(b[s + 16:s + 20], 'little'), int.from_bytes(b[s + 20:s + 24], 'little'); b[ptr:ptr + size] = b'\0' * size
     return bytes(b)
@@ -55,7 +59,7 @@ def mask_obj(b):
 
 def gen():
     for cmd, extra in ((['tools/lifter/gen_all.py', 'out/gen'], {'X32LIFT_BF7420': 'ftol2'}), (['tools/lifter/gen_more.py'], {})):
-        r = subprocess.run([sys.executable, '-B'] + cmd, cwd=REPO, env=dict(os.environ, **extra), capture_output=True, creationflags=IDLE)
+        r = subprocess.run([sys.executable, '-B'] + cmd, cwd=REPO, env=dict(os.environ, **extra), capture_output=True, creationflags=ONE_THREAD)
         print(cmd[0], r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip().split('\n')[-1][:300], flush=True)
         if r.returncode: sys.exit(1)
     print('g_900.cpp sha', sha(REPO + '/out/gen/g_900.cpp')[:16], '(d16f: 113463905502e2c5)')
@@ -78,7 +82,7 @@ def k2():
              K2_GUEST_OFF=X + 'guest_off.tsv',   # G1: the bodies of rows that always run (tools/checks/guest_off.py)
              K2_GUEST_CASCADE=X + 'guest_off_cascade.tsv')   # G1 cascade: the bodies only cut bodies call (k2gen.py proves the graph, guest_off.py R7 the C++)
     if os.path.exists(K2SRC + '/STAMP'): os.remove(K2SRC + '/STAMP')
-    r = subprocess.run([sys.executable, '-B', X + 'k2gen.py'], cwd=REPO, env=e, capture_output=True, creationflags=IDLE)
+    r = subprocess.run([sys.executable, '-B', X + 'k2gen.py'], cwd=REPO, env=e, capture_output=True, creationflags=ONE_THREAD)
     out = (r.stdout + r.stderr).decode('mbcs', 'replace'); print(out.strip()[-1500:]); r.returncode and sys.exit('k2gen failed')
     a, b = open(REPO + '/out/k2report/dead.txt').read(), open(X + 'dead.txt').read()
     if a != b: sys.exit('k2: written dead list differs from src/x64/k2/dead.txt')
@@ -98,20 +102,59 @@ def compile_():
     GEN = ['-O1', '-GS-', '-EHsc', '-std:c++20', '-Iruntime', '-w']
     if WATCH:
         sys.path.insert(0, REPO + '/tools/native64'); import word_watch; GEN += word_watch.flags('g.cpp')
+    if MEMCHK:
+        sys.path.insert(0, REPO + '/tools/native64'); import mem_check; GEN += mem_check.flags('g.cpp')
     def one(f):
         o = 'game_core/obj/' + os.path.basename(f)[:-4] + '.obj'; c = [tool('cl.exe'), '/nologo', '/c', 'game_core/gen/' + os.path.basename(f), '/Fo' + o] + (['-Od'] + GEN[1:] if f.endswith('g_table.cpp') else GEN) + (['/bigobj'] if f.endswith('g_k2dead.cpp') else [])
         key = hashlib.sha1(('\0'.join(c) + head + sha(f)).encode()).hexdigest()
         if os.path.exists(W + o) and os.path.exists(W + o + '.key') and open(W + o + '.key').read() == key: return f, 0, 'kept'
-        r = subprocess.run(c, cwd=W, env=env, capture_output=True, creationflags=IDLE)
+        h = farm.pick(LOCAL) if CFG else None                              # 23.12: a helper PC compiles it (same command, same paths), or here (LOCAL held)
+        got = h.run(c, W[:-1], 'game_core/gen/' + os.path.basename(f)) if h else None
+        if got == 'ok':
+            open(W + o + '.key', 'w').write(key); farm.STATS['remote'] = farm.STATS.get('remote', 0) + 1; return f, 0, 'remote ' + h.name
+        if h or not CFG: LOCAL.acquire()                                  # at most J compiles here (the pool is bigger with helpers)
+        try: r = subprocess.run(c, cwd=W, env=env, capture_output=True, creationflags=IDLE)
+        finally: LOCAL.release()
+        if got == 'check': check(h, W + o)
         if not r.returncode: open(W + o + '.key', 'w').write(key)
         return f, r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace')[-600:]
+    if '--helpers' in args: helpers(W + 'game_core/gen', [W + 'runtime/x32lift.h'])
     fs = sorted(glob.glob(W + 'game_core/gen/*.cpp')); bad = kept = 0
-    with F.ThreadPoolExecutor(J) as p:
+    with F.ThreadPoolExecutor(J + sum(c.get('jobs', 8) for c in CFG)) as p:
         for i, (f, code, text) in enumerate(p.map(one, fs[::-1])):     # the big g_table.cpp first
             kept += text == 'kept'
             if code: bad += 1; print('FAILED', f, text, flush=True)
             if i % 50 == 0: print('compiled', i + 1, 'of', len(fs), flush=True)
+    if farm.HELPERS or farm.STATS.get('remote'): print('helpers: %d units compiled remotely, %d spot checks equal' % (farm.STATS.get('remote', 0), farm.STATS.get('checked', 0)), flush=True)
+    farm.drop_helpers('core compile done')
+    if farm.FATAL: sys.exit('core: a helper object differs from main (fail closed): ' + farm.FATAL[0])
     print('compile done, %d units, %d kept, failed %d' % (len(fs), kept, bad)); bad and sys.exit(1)
+
+
+# ---- 23.12: helper PCs (tools/build/farm.py, local.json "helpers") for the compile step: player.py passes --helpers. The g_*.obj carry a COFF time
+# stamp (no /Brepro in GEN), so a spot check compares them as compare() does: time stamp, object path and .chks64 masked (mask_obj); anything else
+# different = FATAL (the build stops).
+import farm, threading
+LOCAL = threading.Semaphore(J); CFG = []
+def helpers(gen, extra):
+    import subprocess as sp
+    farm.log = lambda *a: print(*a, flush=True); farm.KIND = os.environ.get('BSP_BUILD_KIND', 'experiment'); farm.REPO = REPO
+    farm.MAIN = os.path.dirname(sp.run(['git', 'rev-parse', '--path-format=absolute', '--git-common-dir'], cwd=REPO, capture_output=True, text=True).stdout.strip() or REPO + '/.git').replace('\\', '/')
+    cfg = [c for c in farm.helper_config() if c.get('os') == 'win' or c.get('core')]   # Linux: only with a remote_cl.py that returns relative outputs (23.12), "core": true
+    if not cfg: return
+    if not os.environ.get('COMPUTERNAME'): print('helpers NOT used: no COMPUTERNAME'); return
+    CFG.extend(cfg)
+    d = os.path.dirname(tool('cl.exe')); md5 = {d + '\\' + f: hashlib.md5(open(d + '\\' + f, 'rb').read()).hexdigest() for f in ('cl.exe', 'c1.dll', 'c1xx.dll', 'c2.dll')}
+    files = glob.glob(gen + '/*.cpp') + extra
+    tree = {os.path.normpath(f): hashlib.sha1(open(f, 'rb').read()).hexdigest() for f in files}
+    farm.connect(cfg, {k: v for k, v in env.items() if k.upper() in ('INCLUDE', 'LIB')}, md5, tree)
+def check(h, o):
+    """spot check of a helper object (o.remote) against the one compiled here"""
+    a = open(o, 'rb').read() if os.path.exists(o) else None; b = open(o + '.remote', 'rb').read() if os.path.exists(o + '.remote') else None
+    farm.STATS['checked'] = farm.STATS.get('checked', 0) + 1
+    if a is None or b is None or mask_obj(a) != mask_obj(b):
+        farm.FATAL.append('%s: %s differs from main (sizes %s/%s)' % (h.name, os.path.basename(o), len(a or b''), len(b or b''))); farm.HELPERS.clear()
+    else: os.remove(o + '.remote')
 
 
 def lib():

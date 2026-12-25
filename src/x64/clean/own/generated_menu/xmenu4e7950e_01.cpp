@@ -357,50 +357,6 @@ Object_9* function_4F81D0(Object_9* self, Object_9* object) {
     return self;
 }
 
-// 4F8A20
-void MoviePlayer_Play(MoviePlayer* self, float x1, s32 arg2, float x3, s32 arg4) {
-    self->allowSkip = 0;
-    callVirtual(self->shrinkWideMovie.get(), 13 /* SetVisible */, {0});
-    callVirtual(self->normalMovie.get(), 13 /* SetVisible */, {0});
-    GuiMovie* shrinkWideMovie{};
-    if (u8(arg2) != 0 && g_109CF04->field_D == 0) {
-        shrinkWideMovie = self->shrinkWideMovie.get();
-    }
-    else {
-        shrinkWideMovie = self->normalMovie.get();
-    }
-    self->selectedMovie.address = addressOf(shrinkWideMovie);
-    exe::GuiMovie_SetSource(shrinkWideMovie, x1, arg4);
-    exe::GuiWidget_SetLocalZ(self->selectedMovie, x3);
-    callVirtual(self->selectedMovie.get(), 13 /* SetVisible */, {1});
-    callVirtual(self->blackBackdrop.get(), 13 /* SetVisible */, {1});
-    exe::GuiWidget_SetLocalZ(self->blackBackdrop, x3 + 1.0f);
-    self->visibility = 1;
-}
-
-// 4F8BE0
-void MoviePlayer_Destruct(MoviePlayer* self) {
-    auto* callbackOwner = &self->secondVtable;
-    self->vtable = kTable_MoviePlayer;
-    callbackOwner->field_0 = kTable_MoviePlayer_;
-    auto* orCreate = exe::GuiManager_GetOrCreate(self);
-    exe::GuiManager_RemoveAndDestroyPage(orCreate, self->page);
-    exe::CallbackOwner_Destroy(callbackOwner);
-    exe::FrontEndScreen_Destruct(self);
-}
-
-// 4F8C60
-void MoviePlayer_Update(MoviePlayer* self, u32) {
-    if (self->selectedMovie) {
-        if ((g_E198C4 != 0 || self->allowSkip != 0) && (exe::InputAction_WasPressedThisFrame(3) != 0 || exe::InputAction_WasPressedThisFrame(1) != 0)) {
-            exe::InputAction_WasPressedThisFrame(1);
-            exe::InputAction_WasPressedThisFrame(3);
-            exe::GuiMovie_Skip(self->selectedMovie);
-        }
-        exe::AutoTest_Step(exe::ProfileHintsOwner_GetSingleton(0), 13);
-    }
-}
-
 x32::Rep rows[] = {
     {EXE_ROW(fn::menu::MovieCamPos_UnregisterFromWorldLists), "auto_menu", "MovieCamPos_UnregisterFromWorldLists", GAME_MEMBER(MovieCamPos_UnregisterFromWorldLists)},
     {EXE_ROW(fn::menu::MovieCamLookat_RegisterInWorldLists), "auto_menu", "MovieCamLookat_RegisterInWorldLists", GAME_MEMBER(MovieCamLookat_RegisterInWorldLists)},
@@ -411,14 +367,10 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::fn_4F7F30), "auto_menu", "function_4F7F30", GAME_MEMBER(function_4F7F30)},
     {EXE_ROW(fn::menu::function_4F7F80), "auto_menu", "function_4F7F80", GAME_MEMBER(function_4F7F80)},
     {EXE_ROW(fn::screenList::assign), "auto_menu", "function_4F81D0", GAME_MEMBER(function_4F81D0)},
-    {EXE_ROW(fn::mission::playFilm), "auto_menu", "MoviePlayer_Play", GAME_MEMBER(MoviePlayer_Play)},
-    {EXE_ROW(fn::menu::MoviePlayer_Destruct), "auto_menu", "MoviePlayer_Destruct", GAME_MEMBER(MoviePlayer_Destruct)},
-    {EXE_ROW(fn::menu::MoviePlayer_Update), "auto_menu", "MoviePlayer_Update", GAME_MEMBER(MoviePlayer_Update)},
 };
 extern "C" const x32::Fn k3a_004F7EC0 = GAME_STDCALL(function_4F7EC0); extern "C" void k3_004F7EC0(x32::Cpu& c) { k3a_004F7EC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004F7F30 = GAME_MEMBER(function_4F7F30); extern "C" void k3_004F7F30(x32::Cpu& c) { k3a_004F7F30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004F81D0 = GAME_MEMBER(function_4F81D0); extern "C" void k3_004F81D0(x32::Cpu& c) { k3a_004F81D0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_004F8A20 = GAME_MEMBER(MoviePlayer_Play); extern "C" void k3_004F8A20(x32::Cpu& c) { k3a_004F8A20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004F7230 = GAME_MEMBER(PointerVector_IsEmpty); extern "C" void k3_004F7230(x32::Cpu& c) { k3a_004F7230(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

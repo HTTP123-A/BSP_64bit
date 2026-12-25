@@ -48,7 +48,7 @@ void Settings_ApplyAll(Settings* self) {
     }
     else {
         value = at<s32>(object_10, groups * 32 + 28);
-        if (value == 0) value = game::exe::var::data::data_F88A3C;
+        if (value == 0) value = game::exe::var::mission::emptyLanguageText;
     }
     exe::NativeString_Assign(&string, value);
     advance(&string, 8)->construct(pointer<char>(kText_Fonts));
@@ -56,7 +56,7 @@ void Settings_ApplyAll(Settings* self) {
     advance(&string, 8)->destroy();
     string.destroy();
     s32 value2 = at<s32>(g_F88974, self->groups * 32 + 4);
-    if (value2 == 0) value2 = game::exe::var::data::data_F88A3C;
+    if (value2 == 0) value2 = game::exe::var::mission::emptyLanguageText;
     exe::NativeString_Assign(advance(&string, 8), value2);
     exe::Localization_SetLanguage(g_F8BC4C, advance(&string, 8));
     advance(&string, 8)->destroy();

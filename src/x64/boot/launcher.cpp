@@ -12,10 +12,12 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <algorithm>
+#include <cctype>
 #include <cstdio>
 #include <cstdlib>
 #include <map>
 #include <string>
+#include "options_start.h"
 namespace {
 using S = std::wstring;
 static S root; static HANDLE child, only; static bool box = true;   // only: one start program at a time; box=0 in boot.ini (tests): what went wrong goes to logs\\start.txt, no window waits for a click
@@ -67,7 +69,11 @@ int launcher_main() {
     SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
     wchar_t me[2048]; GetModuleFileNameW(nullptr, me, 2048); root = me; root.resize(root.rfind(L'\\') + 1);
     box = ini(read(root + L"boot.ini"))["box"] != "0"; DeleteFileW((root + L"logs\\start.txt").c_str());
-    only = CreateMutexW(nullptr, TRUE, L"Local\\BSP_x64_package"); if (GetLastError() == ERROR_ALREADY_EXISTS) fail(L"The game is already running.");
+    // slots 24.12: boot.ini instance=NAME (test harness only, tools/win4060 hidden_run.ps1 -Slot: two hidden flights on one PC, each in its own package copy)
+    // gives the one-start lock a name of its own; without the line it is the player's lock as before (a second start of any package is refused)
+    const std::string inst = [] { std::string s = ini(read(root + L"boot.ini"))["instance"], r; for (char c : s) if (isalnum((unsigned char)c) || c == '_') r += c; return r.substr(0, 40); }();
+    const S lock = inst.empty() ? S(L"Local\\BSP_x64_package") : L"Local\\BSP_x64_package_instance_" + wide(inst);   // a name of its own: a temporary string freed after CreateMutexW may change the last error before it is read
+    only = CreateMutexW(nullptr, TRUE, lock.c_str()); if (GetLastError() == ERROR_ALREADY_EXISTS) fail(inst.empty() ? S(L"The game is already running.") : L"The game is already running (instance " + wide(inst) + L").");
     if (plain(root).empty()) fail(L"The path of this folder has accented or non-English characters:\n" + root + L"\n\nMove it to a path with plain English letters only, for example C:\\Games\\BSP64.");
     const S need[] = {L"boot.ini", L"bin\\imports\\films\\bink64\\bink64.dll", L"bin\\renderer\\analysis\\shfx_report.csv"};
     for (const S& f : need) if (!file(root + f)) fail(L"File missing:\n" + root + f + L"\n\nThe game was not copied completely; copy the whole folder again.");
@@ -81,11 +87,12 @@ int launcher_main() {
     const S docs = root + L"user\\user_folders\\csidl_5\\Battlestations-Pacific"; DEVMODEW m{}; m.dmSize = sizeof m;
     if (EnumDisplaySettingsW(nullptr, ENUM_CURRENT_SETTINGS, &m)) {
         for (size_t a = root.size(); (a = docs.find(L'\\', a + 1)) != docs.npos;) CreateDirectoryW(docs.substr(0, a).c_str(), nullptr); CreateDirectoryW(docs.c_str(), nullptr);
-        std::string o = read(docs + L"\\options.txt"); const std::string line = "Resolution " + std::to_string(m.dmPelsWidth) + " " + std::to_string(m.dmPelsHeight);
-        const auto set = [&](const char* key, const std::string& l) { size_t a = o.compare(0, strlen(key), key) ? o.find(std::string("\n") + key) : 0; if (a == o.npos) { if (!o.empty() && o.back() != '\n') o += "\r\n"; o += l + "\r\n"; return; } if (a || o[0] == '\n') ++a; size_t e = o.find_first_of("\r\n", a); if (e == o.npos) e = o.size(); o.replace(a, e - a, l); };
-        set("Resolution ", line); set("Fullscreen ", "Fullscreen 1"); write(docs + L"\\options.txt", o);
+        const std::string old = read(docs + L"\\options.txt"), o = bsp::options_start::text(old, m.dmPelsWidth, m.dmPelsHeight, file(root + L"user\\antialias_by_player"));
+        if (o != old) write(docs + L"\\options.txt", o);   // an unchanged file is not opened for writing: nothing of it can get lost
+        if (!file(root + L"user\\antialias_by_player")) write(root + L"user\\antialias_by_player", "");
     }
     const std::string r = plain(root), g = plain(game); std::string live = "own_folders=1\r\n"; for (const char* n : {"window", "input", "pad", "sound", "films", "posted"}) { std::string v = get(n, strcmp(n, "posted") ? "1" : "0"); if (!strcmp(n, "sound") && v == "0") v = "2"; live += std::string(n) + "=" + v + "\r\n"; }   // sound=0: the game needs its sound data to start, so it is loaded and mixed without a sound card
+    if (k.count("sound_log")) live += "sound_log=" + k["sound_log"] + "\r\n";   // GUNSOUND 24.12: event lines / wav of the mix, off unless boot.ini has the line
     write(root + L"bin\\boot\\live.ini", live);
     std::string p = "base=" + g + "\r\noverlay=" + r + "user\r\nargs=" + get("args", "") + "\r\n"; for (const char* n : {"limit"}) if (k.count(n)) p += std::string(n) + "=" + k[n] + "\r\n"; write(root + L"bin\\boot\\paths.txt", p);
     write(root + L"bin\\boot\\d3d9.ini", "[d3d9]\r\nrenderer=" + get("renderer", "2") + "\r\nsync=" + std::string(get("vsync", get("sync", "1").c_str()) == "0" ? "0" : "1") + "\r\nmsaa=" + get("msaa", "4") + "\r\nrender_thread=" + get("render_thread", "1") + "\r\noverlay=" + get("perf_overlay", "0") + "\r\n" + "packet=" + get("packet", "0") + "\r\nshort_path=" + get("short_path", "1") + "\r\nshort_many=" + get("short_many", "5") + "\r\n" + [&] { std::string t; for (const char* n : {"same_sets", "options", "lose_frame", "upscaler", "upscaler_quality", "post_sun", "sun_glare", "sun_rays", "sun_sea"}) if (k.count(n)) t += std::string(n) + "=" + k[n] + "\r\n"; return t; }()

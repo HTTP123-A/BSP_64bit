@@ -6,11 +6,17 @@
 #include "muzzle_flame.h"
 #include "shell_fire.h"
 #include "dispersion.h"
+#include "gunnery_log.h"
+#include "gunners.h"
+#include "own/script/feature_hooks.h"
 #include "missiles/missile_flight.h"
 #include "missiles/cell_launch.h"
 #include "missiles/launch_style.h"
 #include "missiles/player_shot.h"
+#include "missiles/rail_arm_nodes.h"
+#include "director/state/settings.h"
 #include "aa/aa_gun.h"
+#include "aa/ciws_state.h"
 #include "../fx/night_light.h"   // ours [night]: AA at a plane in a searchlight beam (scatterOf)
 #if __has_include("gen_src/shared/salvo_plan.h")
 #include "gen_src/shared/salvo_plan.h"
@@ -95,17 +101,31 @@ inline void throwBack(Gun* gun) {                                            // 
     Barrel& barrel = gun->barrels.first[gun->barrel];
     if (barrel.speed == 0.0f) barrel.speed = gun->cls->recoilSpeed;
 }
+// attack_trace=1 (test driver only): each round with the angles of its mount, the muzzle and the line of the barrel in the ship's own frame.
+// tools/linuxfly/gunarcs/ga_judge.py lays that line against the model of the ship.
+inline void traceShot(const Gun* gun, const Matrix& muzzle, const Vec3& place) {
+    if (!attack_trace::listener || asShip(gun->unit) == nullptr) return;
+    const Unit* const unit = gun->unit;
+    const Matrix& ship = unit->world;
+    const Vec3 at = place - ship.place, way = muzzle.forward;
+    const auto own = [&ship](const Vec3& v) { return Vec3{dot(v, ship.right), dot(v, ship.up), dot(v, ship.forward)}; };
+    const Vec3 from = own(at), to = own(way);
+    attack_trace::listener->event(addressOf(unit), "event=shot unit=%d class=%d mount=%d yaw=%.2f pitch=%.2f from=%.2f,%.2f,%.2f way=%.4f,%.4f,%.4f", static_cast<int>(unit->networkId),
+                                  unit->cls != nullptr ? *reinterpret_cast<const int32_t*>(reinterpret_cast<const uint8_t*>(static_cast<const UnitClass*>(unit->cls)) + weapons::missile::kVehicleIdAt) : 0,
+                                  gun->mountIndex, gun->now.yaw / kDegree, gun->now.pitch / kDegree, from.x, from.y, from.z, to.x, to.y, to.z);
+}
 inline bool isInMenu() { const InputState* const s = input()->state; return s->menuOpen != 0 && s->menuTime > 0.0f; }       // ?
 
 // ours (missiles/cell_launch.h): a Missile shot fired steeply upward starts at its cell on the deck, and the device's launch effect stands there
 inline bool isCellLaunch(const Gun* gun, const Vec3& direction) {
     const ShotClass* const shot = gun->ammunition->shot;
-    return shot != nullptr && shot->kind == weapons::missile::kMissileShot && weapons::missile::cell::isCellLaunch(direction.y);
+    return shot != nullptr && shot->kind == weapons::missile::kMissileShot && !rail_arms::isReleasing(gun) && weapons::missile::cell::isCellLaunch(direction.y);
 }
 // ours (missiles/launch_style.h): the missile of a ship launcher leaves by its launcher kind (cell, canister, arm), not flat along the aim
 inline void shipMissileDirection(Gun* gun, Vec3& direction) {                 // not const: positionOf refreshes the ship
     const ShotClass* const shot = gun->ammunition->shot;
     if (shot == nullptr || shot->kind != weapons::missile::kMissileShot || asShip(gun->unit) == nullptr) return;
+    if (rail_arms::isReleasing(gun)) { direction = rail_arms::release().direction; return; }   // along the rail as it stands (missiles/rail_arm.h)
     namespace launch = weapons::missile::launch;
     positionOf(gun->unit);                                                   // its world matrix up to date
     const Vec3 bow = gun->unit->world.forward;
@@ -119,19 +139,77 @@ inline bool isPlayersTrigger(const Gun* gun) { return weapons::missile::playerSh
 // and 2 SAMs guided at once, and an anti-ship missile only while some target in its reach still needs one (missile_flight.cpp
 // shipHasRoom: W - C over the targets, less the side's missiles still in their cells). Otherwise it holds: nothing is launched just
 // to be redirected. The player's own trigger never holds.
+inline Actor* missileTargetOf(Gun* gun);
+// what this shot goes at: the target of the order an arm launcher carries out, the player's own, else what the launcher, its crew or the ship aims at
+inline Actor* shotTargetOf(Gun* gun) {
+    if (rail_arms::isReleasing(gun) && rail_arms::release().target != nullptr) return rail_arms::release().target;
+    if (isPlayersTrigger(gun) && weapons::missile::playerShot().target != 0) return reinterpret_cast<Actor*>(static_cast<uintptr_t>(weapons::missile::playerShot().target));
+    return missileTargetOf(gun);
+}
+inline bool hasChosenTarget(const Unit* unit) {                           // the player gave this ship a target (T, right click) and it is still there
+    const Ship* const ship = asShip(unit);
+    return ship != nullptr && ship->director != nullptr && directorTarget(ship->director) != nullptr && weapons::director::targetRuleOf(addressOf(static_cast<const void*>(ship->director))).isPrimary != 0;
+}
+// ours (missiles/player_shot.h crewMayTake): the crew of the ship he steers leaves him one loaded cell of a SAM the ship has several cells of
+inline bool leavesOneBack(const Gun* gun, int32_t vehicle) {
+    int loaded = 0, all = 0;
+    const auto partAt = [](uint32_t address) { return reinterpret_cast<const Entity*>(static_cast<uintptr_t>(address)); };
+    const auto fields = [](const Entity* e) { return reinterpret_cast<const exe_fields::Entity*>(e); };
+    for (const Entity* part = partAt(fields(gun->unit)->firstPart); part != nullptr; part = partAt(fields(part)->nextPart)) {
+        if (!isKind(part, weapons::kinds::kGun)) continue;
+        const Gun* const one = static_cast<const Gun*>(part);
+        const ShotClass* const shot = one->ammunition != nullptr ? static_cast<const ShotClass*>(one->ammunition->shot) : nullptr;
+        if (shot == nullptr || shot->kind != weapons::missile::kMissileShot || gun::missileVehicleOf(shot) != vehicle || !gun::isOperational(one, {})) continue;
+        for (int32_t b = 0; b < one->barrelCount; ++b) {
+            if (one->reloadLeft[b] >= gun::kNeverLoaded) continue;           // nothing left to load
+            ++all;
+            if (one->reloadLeft[b] <= 0.0f) ++loaded;
+        }
+    }
+    return !weapons::missile::crewMayTake(loaded, all);
+}
+inline uint32_t playerObject() { return addressOf(static_cast<const void*>(static_cast<Actor*>(owners::playerObject<Ptr32<Actor>>()))); }
 inline bool shipHolds(Gun* gun, const ShotClass* shot) {
     if (asShip(gun->unit) == nullptr || isPlayersTrigger(gun)) return false;
     const int32_t vehicle = gun::missileVehicleOf(shot);
     const bool sam = msl::salvo::isSam(vehicle);
+    if (sam) {                                                            // ours: no aircraft or missile to fire at (missiles/target_rule.h), or one behind a hill it cannot get over
+        Actor* const target = shotTargetOf(gun);
+        if (target == nullptr || !gun::missileClearsGround(gun, shot, target) || gun::hasEnoughSams(gun, shot, target)) return true;
+        if (gun::isSteered(gun->unit) && leavesOneBack(gun, vehicle)) return true;
+    }
     const int32_t owner = gun->unit->networkId;
+    if (!sam && gun::isSteered(gun->unit) && weapons::missile::keepsAntiShip(addressOf(gun->unit), true, hasChosenTarget(gun->unit), gameTime())) return true;
     if (!sam && weapons::missile::guidedBy(owner, false) >= msl::salvo::kAntiShipPerShip) return true;
     return !weapons::missile::shipHasRoom(owner, vehicle);                // SAMs: SmartFc midcourse of its class; others: a target with room
 }
+// ours: may the player's own missile go, and at what? One rule (missiles/target_rule.h playersTarget): a kind this missile hits, a SAM only within its
+// reach, no land in the way. Without a target of his an anti-ship missile stays; a SAM takes the first aircraft in reach its launcher, crew or ship
+// aims at, and createShot is given the same one. Not fired: he is told why.
+inline Actor* missilePicks(Gun* gun, int which);
+inline weapons::missile::rule::Refusal playersShotRefused(Gun* gun, const ShotClass* shot) {
+    weapons::missile::PlayerShot& order = weapons::missile::playerShot();
+    Actor* const chosen = reinterpret_cast<Actor*>(static_cast<uintptr_t>(order.target));
+    Actor* const picks[] = {missilePicks(gun, 0), missilePicks(gun, 1), missilePicks(gun, 2)};
+    const auto aimed = weapons::missile::rule::playersTarget(gun::missileVehicleOf(shot), chosen, picks,
+        [shot](Actor* target) { return gun::missileAcceptsThing(shot, target); }, [gun, shot](Actor* target) { return gun::missileCanHit(gun, shot, target); },
+        [gun, shot](Actor* target) { return gun::missileClearsGround(gun, shot, target); });
+    if (aimed.refused == weapons::missile::rule::Refusal::None) order.target = addressOf(aimed.target);
+    return aimed.refused;
+}
 inline void __fastcall fire(Gun* gun, Edx, bool isGiven, float turn, float out) {
     if (isInMenu() || gun->dead != 0 || (gun->failure > 0 && !isGuest())) return;
+    if (const ShotClass* const shot = gun->ammunition->shot; shot != nullptr && shot->kind == weapons::missile::kMissileShot && isPlayersTrigger(gun)) {
+        weapons::missile::PlayerShot& order = weapons::missile::playerShot();
+        order.refused = playersShotRefused(gun, shot);
+        if (order.refused != weapons::missile::rule::Refusal::None) return;   // fireMissile (parts/weapon_groups.h) tells him
+    }
     if (const ShotClass* const shot = gun->ammunition->shot; shot != nullptr && shot->kind == weapons::missile::kMissileShot &&
-        (weapons::missile::heldFromOthers(addressOf(gun), addressOf(gun->unit), gun::missileVehicleOf(shot), gameTime()) ||   // kept for the player's press
+        (weapons::missile::heldFromOthers(addressOf(gun), addressOf(gun->unit), gun::missileVehicleOf(shot), gameTime(), playerObject()) ||   // the player's: group 6 / 7 chosen, or a press waits
          shipHolds(gun, shot))) return;
+    if (const ShotClass* const shot = gun->ammunition->shot; isMissile(shot) && rail_arms::takes(gun, shot, shotTargetOf(gun))) return;   // ours: an arm launcher turns first (missiles/rail_arm_nodes.h)
+    const bool byArm = rail_arms::isReleasing(gun);                           // the arm is there: this is the shot of its order
+    if (byArm) rail_arms::release().hasLeft = true;
     const Matrix muzzle = muzzleMatrix(gun);
     chooseBarrel(gun);
     const int32_t barrel = gun->barrel;
@@ -149,10 +227,12 @@ inline void __fastcall fire(Gun* gun, Edx, bool isGiven, float turn, float out) 
 
     const Vec3 inGun = hasMuzzles ? gun->cls->muzzles.first[barrel] : Vec3{0, 0, 0};
     Vec3 place = hasMuzzles ? placed(inGun, muzzle) : worldOf(gun->yawNode).place;
+    if (byArm) place = rail_arms::release().place;                           // where the missile on the rail is drawn
     const bool isCell = isCellLaunch(gun, direction);
     if (isCell) place.y = weapons::missile::cell::cellHeight(worldOf(gun->yawNode).place.y);   // ours: out of its deck cell (missiles/cell_launch.h)
-    if (const ShotClass* const shot = gun->ammunition->shot; shot != nullptr && shot->kind == weapons::missile::kMissileShot && asShip(gun->unit) != nullptr)
+    if (const ShotClass* const shot = gun->ammunition->shot; shot != nullptr && shot->kind == weapons::missile::kMissileShot && !byArm && asShip(gun->unit) != nullptr)
         vls_lids::openFor(gun, place, direction, gun::missileVehicleOf(shot), isCell);   // ours: its cell's lid / tube's cover opens first (missiles/vls_lid.h)
+    traceShot(gun, muzzle, place);
     const int32_t magazine = hasMuzzles ? barrel : 0;
     const bool isLast = takeRound(gun, magazine);
     weapon_cpp::spawnShot(gun, &place, &inGun, &direction, isLast);
@@ -237,7 +317,11 @@ struct AaRound { bool isAa = false, flash = true, flies = true, tracer = true; f
 inline AaRound aaRound(Gun* gun) {
     AaRound r;
     const aafire::Settings& s = aafire::settings();
-    if (!isAaBullet(gun)) return r;                                            // rounds of every AA bullet count (balance: damage_*)
+    if (!isAaBullet(gun)) {                                                    // rounds of every AA bullet count (balance: damage_*)
+        const ShotClass* const heavy = gun->ammunition != nullptr ? static_cast<const ShotClass*>(gun->ammunition->shot) : nullptr;
+        if (heavy != nullptr && heavy->kind == kFlakShot) { aafire::count(aafire::state().fired, aafire::kHeavy); aafire::maybeLog(gameTime()); }
+        return r;
+    }
     r.isAa = true;
     const aafire::Band band = bandOf(gun);
     const uint32_t count = aafire::nextRound(gun);
@@ -246,6 +330,7 @@ inline AaRound aaRound(Gun* gun) {
     r.flies = aafire::flies(count, k);
     r.damage = aafire::damageFactor(s, band) * static_cast<float>(r.flies ? k : 1);
     aafire::count(aafire::state().fired, band);
+    if (band == aafire::kCiws) aafire::ciws::spend(gun);                       // its magazine (gunners.h ciwsStep)
     if (s.visuals) {
         const int every = aafire::tracerEvery(s, band, camera);
         const int everyFlying = k > 1 ? (every + k / 2) / k : every;
@@ -283,10 +368,12 @@ inline void createAll(Gun* gun, const Vec3* place, const Vec3& direction, bool t
         weapon_cpp::createShot(gun, place, &one, tracer);
     }
 }
+// how late the fuse of a flak shell is (flakOrder starts with 0). No order: a script fires a gun nobody has aimed yet (GunForceFire)
+inline float fuseOf(const ShotOrder* order) { return order != nullptr ? order->value : 0.0f; }
 inline void sendShot(const Gun* gun) {
     const bool hasFuse = gun->cls->kind == kFlak || (gun->cls->kind == kDualPurpose && gun->ammunitionIndex == 1);
     ShotMessage m;
-    shotMessage(&m, gun, gun->barrelFromHost, gun->scatterTurn, gun->scatterOut, hasFuse, hasFuse ? gun->shotOrder->value : 0.0f);
+    shotMessage(&m, gun, gun->barrelFromHost, gun->scatterTurn, gun->scatterOut, hasFuse, hasFuse ? fuseOf(gun->shotOrder) : 0.0f);
     sendToAll(gun, &m.base);
 }
 inline void __fastcall spawnShot(Gun* gun, Edx, const Vec3* place, const Vec3* inGun, const Vec3* wanted, bool isLast) {
@@ -298,7 +385,7 @@ inline void __fastcall spawnShot(Gun* gun, Edx, const Vec3* place, const Vec3* i
         feelSteadyFire(gun, isOwn);
     }
     const AaRound round = aaRound(gun);
-    if (isCellLaunch(gun, *wanted)) startCellFire(gun, *place);
+    if (isCellLaunch(gun, *wanted) || rail_arms::isReleasing(gun)) startCellFire(gun, *place);
     else if (round.flash) startMuzzleFire(gun, muzzle);
     else tellFireEffect(gun->unit, gun, nullptr);                           // ours: not drawn, still heard of
     holdOthersBack(gun);
@@ -332,26 +419,60 @@ inline bool isNearPlayersShip(const Gun* gun) {
     if (gun->ammunitionIndex != 0 || player == nullptr || !isKind(player, kShip)) return false;
     return length2(gun->shotPlace - positionOf(player)) < 150.0f * 150.0f && gun->unit != player;
 }
-inline Actor* missileTargetOf(Gun* gun) {
-    if (gun->target.object != nullptr) return gun->target.object;
-    if (const Crew* const crew = gun::missileCrewFor(gun); crew != nullptr)
-        if (Actor* const crewTarget = targetOf(crew); crewTarget != nullptr) return crewTarget;
-    if (const Ship* const ship = asShip(gun->unit); ship != nullptr && ship->director != nullptr) {
-        if (Entity* const ordered = directorTarget(ship->director); ordered != nullptr && isKind(ordered, kUnit))
-            return static_cast<Actor*>(ordered);
-    }
+inline Actor* missilePicks(Gun* gun, int which) {                            // what aims for a launcher: itself, its crew, its ship
+    if (which == 0) return gun->target.object;
+    if (which == 1) { const Crew* const crew = gun::missileCrewFor(gun); return crew != nullptr ? targetOf(crew) : nullptr; }
+    const Ship* const ship = asShip(gun->unit);
+    Entity* const ordered = ship != nullptr && ship->director != nullptr ? directorTarget(ship->director) : nullptr;
+    return ordered != nullptr && isKind(ordered, kUnit) ? static_cast<Actor*>(ordered) : nullptr;
+}
+inline Actor* missileTargetOf(Gun* gun) {                                    // only what this missile hits (missiles/target_rule.h): a SAM never takes a ship
+    const ShotClass* const shot = gun->ammunition->shot;
+    for (int which = 0; which < 3; ++which)
+        if (Actor* const target = missilePicks(gun, which); target != nullptr && (shot == nullptr || shot->kind != weapons::missile::kMissileShot || gun::missileAcceptsThing(shot, target)))
+            return target;
     return nullptr;
+}
+// ours (script/feature_hooks.h): the computer's ships fire, so the rules of its gun and torpedo crews must have been asked
+inline void checkHooks(Gun* gun, const Shot* shot) {
+    namespace hooks = script::feature_hooks;
+    const Unit* const unit = gun->unit;
+    if (unit == nullptr || !isKind(unit, kShip) || !isComputerPlayer(gun->controllingPlayer)) return;
+    if (shot->cls->kind == kTorpedoShot) { if (realism::settings().torpedoSettings && gun->torpedoCrew != nullptr) hooks::happened(hooks::kTorpedoSetting); return; }
+    if (!realism::settings().openFire || !isShell(shot->cls->kind)) return;
+    const Actor* const target = shell_fire::shellTargetOf(gun);
+    if (target == nullptr || !isKind(target, kShip)) return;
+    hooks::happened(hooks::kOpenFire);
+    if (night_fire::isOn() && gunners::isNightNow()) hooks::happened(hooks::kNightFire);
+}
+// ours [realism] gunnery_log (gunnery_log.h): a ship's shell at a ship is counted
+inline void logGunnery(Gun* gun, const Shot* shot) {
+    const Unit* const unit = gun->unit;
+    if (!gunnery_log::isOn() || !isShell(shot->cls->kind) || unit == nullptr || !isKind(unit, kShip)) return;
+    Actor* const target = shell_fire::shellTargetOf(gun);
+    if (target == nullptr || !isKind(target, kShip)) return;
+    const auto& cls = gunnery_log::seenAs<gunnery_log::ClassOfShip>(static_cast<const UnitClass*>(unit->cls));
+    const bool cruiser = isKind(unit, realism::kCruiserKind);
+    const gunnery_log::Shooter by{unit->side, realism::typeOf(isKind(unit, realism::kDestroyerKind), cruiser, cruiser && cls.isHeavyCruiser != 0, isKind(unit, realism::kBattleShipKind)), unit->networkId, cls.id};
+    const float longest = gunnery_log::seenAs<gunnery_log::GunsOfUnit>(unit).artilleryRange;
+    if (!gunnery_log::shell(by, gameTime(), lengthOf(positionOf(target) - positionOf(gun)), shot->cls->range, realism::mainBattery(shot->cls->range, longest)) || !gunners::isNightNow()) return;
+    const void* const director = gunners::directorOfShip(unit);
+    gunnery_log::atNight(by, detection::sightMetres(unit, target, true), detection::sightMetres(unit, target, false), detection::holds(unit, target, 1u << realism::kRadar) == 1,
+                         radar_date::firesByRadarNow(cls.id), director != nullptr && ::weapons::director::targetRuleOf(director).isPrimary,
+                         static_cast<const Unit*>(target)->networkId, lengthOf(flat(gun->shotPlace - positionOf(target))), director != nullptr ? &::weapons::director::settingsOf(director).nightLook : nullptr);
 }
 inline void __fastcall createShot(Gun* gun, Edx, const Vec3* place, const Vec3* direction, bool tracer) {
     Unit* const unit = gun->unit;
     Vec3 line = *direction;
-    ShotClass* const fired = shell_fire::shotFor(gun, line);              // ours [scale_fire]: the loaded kind of shell, flat fire held within its range
+    float launchSpeed = 0.0f;
+    ShotClass* const fired = shell_fire::shotFor(gun, line, launchSpeed);              // ours [scale_fire]: the loaded kind of shell, flat fire held within its range
     Shot* const shot = makeShot(fired, unit->side, place, &line, tracer, isNearPlayersShip(gun), gun->shotOrder);
     if (shot == nullptr) return;
     shot->body->id = gun->id;
     shot->body->side = unit->side;
     gunReceivesShot(gun, shot);
     gun->lastShotTime = gameTime();
+    if (launchSpeed > 0.0f && fired->speed > 0.0f) shot->velocity = shot->velocity * (launchSpeed / fired->speed);   // ours: thrown over a slope (gun_path.h)
     if (isShell(shot->cls->kind))                                             // ours: the muzzle speed error of a shell (dispersion.h), the same on every computer
         shot->velocity = shot->velocity * weapons::dispersion::shellSpeedFactor(weapons::dispersion::settings(), weapons::dispersion::bitsOf(gun->scatterTurn),
                                                                                weapons::dispersion::bitsOf(gun->scatterOut) ^ static_cast<uint32_t>(gun->barrel));
@@ -365,15 +486,15 @@ inline void __fastcall createShot(Gun* gun, Edx, const Vec3* place, const Vec3* 
     shot->shooterPlayer = static_cast<uint32_t>(gun->controllingPlayer);
     if (gun->controllingPlayer == kNobody && isKind(gun, kPlaneGun)) shot->shooterPlayer = static_cast<uint32_t>(shooterOf(unit, asPlane(unit))->gunPlayer);
     addShot(unit, shot);
+    logGunnery(gun, shot);
+    checkHooks(gun, shot);
     shell_fire::spoilCourse(gun, shot);                                     // ours [realism] sub_flinch: the player's torpedo from a shaken boat
     if (shot->cls->kind == weapons::missile::kMissileShot) {                   // ours: its guidance knows who fired it at what (missiles/missile_flight.cpp)
-        const weapons::missile::PlayerShot& order = weapons::missile::playerShot();   // fire in group 6 / 7 (parts/weapon_groups.h fireMissile)
-        const bool byPlayer = order.gun == addressOf(gun);
-        Actor* const target = byPlayer && order.target != 0 ? reinterpret_cast<Actor*>(static_cast<uintptr_t>(order.target)) : missileTargetOf(gun);
+        Actor* const target = shotTargetOf(gun);                               // the player's: fire in group 6 / 7 (parts/weapon_groups.h fireMissile)
         const bool isOwn = isPlayersTrigger(gun);
         const bool outOfRange = isOwn && target != nullptr && !gun::missileCanHit(gun, shot->cls, target);        // warned, still fired
         weapons::missile::launched(addressOf(shot), unit->networkId, target ? target->networkId : 0, outOfRange, isOwn,
-                                   msl::salvo::isSam(gun::missileVehicleOf(shot->cls)), unit->side);
+                                   msl::salvo::isSam(gun::missileVehicleOf(shot->cls)), unit->side, target ? gun::nearestPlaneOf(gun, target)->networkId : 0, rail_arms::drawnFor(gun));
     }
 }
 

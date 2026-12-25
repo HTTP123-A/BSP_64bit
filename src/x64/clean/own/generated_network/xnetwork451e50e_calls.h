@@ -3,7 +3,7 @@
 
 namespace game::xlayout451e50e::exe {
 inline s32 PanelOwner_StartDialogFromLua_placed(Word self, Word a1, Word a2, const void* arguments) { return callPlaced<s32>(game::exe::fn::panelOwner::startDialogFromLua, {{&Cpu::ecx, self}}, {a1, a2}, arguments); }
-inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, self); }
+inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::users::hasSelectedUser, self); }
 inline s32 XenonSystemManager_GetSelectedSignInState(Word self) { return callVia<s32>(k3_00A3EAD0, game::exe::fn::other::BSP_XenonSystemManager_GetSelectedSignInState, self); }
 inline s32 LuaStateOwner_DoBuffer(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B65EC0, game::exe::fn::script::BSP_LuaStateOwner_DoBuffer, self, {a1, a2}); }
 inline s32 LuaStateOwner_Close(Word self) { return callVia<s32>(k3_00B669A0, game::exe::fn::mission::endScripts, self); }

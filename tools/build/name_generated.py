@@ -609,8 +609,23 @@ def dedupe():
         for p in files(d):
             t = open(p, encoding='utf-8', errors='replace', newline='').read(); u = pat.sub(lambda m: swap[m[0]], t)
             if u != t: open(p, 'w', encoding='utf-8', newline='').write(u); n += 1
+    # the hand-written code and the tests' plants use the auto name too (25.12: rdata_CE3784 went, disk_streams.cpp and pcore_port.h still had it): the same names
+    # there, written as short as each file writes them (exe::var::.., ::game::exe::var::..); an auto name some file still has in another form keeps its row
+    short = {k[len(PREFIX):]: v[len(PREFIX):] for k, v in swap.items()}
+    pat = re.compile(r'(\bexe::)(' + '|'.join(re.escape(k) for k in sorted(short, key=len, reverse=True)) + r')(?![\w:])')
+    last = {k.split('::')[-1]: k for k in short}; bare = re.compile(r'\b(?:' + '|'.join(re.escape(k) for k in last) + r')\b'); left = {}
+    import subprocess
+    for x in subprocess.run(['git', 'grep', '-lwE', '|'.join(last), '--', 'src', 'tools/checks', ':!*/_retired/*', ':!src/game/exe', ':!*/addresses.h'], cwd=ROOT, capture_output=True, text=True).stdout.split('\n'):
+        p = ROOT + '/' + x
+        if not x.endswith(('.cpp', '.h', '.inl', '.inc', '.tsv', '.py')): continue
+        t = open(p, encoding='utf-8', errors='surrogateescape', newline='').read(); u = pat.sub(lambda m: m[1] + short[m[2]], t)
+        if u != t: open(p, 'w', encoding='utf-8', errors='surrogateescape', newline='').write(u); n += 1
+        for m in bare.findall(u): left.setdefault(last[m], p)
+    if left:
+        keep = [l for l in lines[i + 1:] if l in set(keep) or len(l.split('\t')) > 2 and {'fn': 'fn::', 'var': 'var::', 'vtable': 'vtable::'}[l.split('\t')[0]] + l.split('\t')[2] in left]
+        print('name_generated: %d auto rows stay, their name is used in another form: %s' % (len(left), ', '.join('%s in %s' % (k, v[len(ROOT) + 1:]) for k, v in sorted(left.items()))[:600]))
     open(TSV, 'w', encoding='utf-8', newline='\n').write('\n'.join(lines[:i + 1] + keep))
-    print('name_generated: %d auto rows gave way to hand names, %d files rewritten' % (len(swap), n))
+    print('name_generated: %d auto rows gave way to hand names, %d files rewritten' % (len(swap) - len(left), n))
 
 if __name__ == '__main__':
     a = sys.argv[1:]

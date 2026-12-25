@@ -1,6 +1,7 @@
 // xscript700e40e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript700e40e_calls.h"
+#include "own/script/dead_unit.h"
 
 namespace game::xscript700e40e {
 namespace {
@@ -78,6 +79,7 @@ void DummyTargetBulletClass_ReadLuaFields(DummyTargetClass* self, LuaObject* lua
     exe::LuaObject_Destruct(&luaObject3, integer);
     const s32 orCreate = exe::VehicleClass_GetOrCreate(integer, 1, p);
     self->field_E0 = orCreate;
+    if (::script::gone(pointer<void>(orCreate), "device classes", "DummyTargetVehicleClass is no class")) return;
     String* string = pointer<String>(orCreate + 56);
     auto* string2 = &self->field_A0;
     string2->assign(*string);

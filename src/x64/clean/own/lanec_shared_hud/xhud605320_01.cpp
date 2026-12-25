@@ -45,16 +45,6 @@ Object_9* HudScreenSlot40_Exit(HudScreenSlot40* self) {
     return unregisterPair;
 }
 
-// 60D2C0
-bool PleaseWaitScreen_IsSelfManaged() {
-    return true;
-}
-
-// 60D560
-s32 PleaseWaitScreen_CollectChildren(PleaseWaitScreen* self, s32 arg1) {
-    return exe::function_4D6790(arg1, &self->background0c);
-}
-
 // 60D9F0
 s32 HudScoringScreen_OnWidgetFocus0C(Object_11* object) {
     const s32 result = callVirtual<s32>(object, 23);
@@ -71,8 +61,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::HudScreenSlot40_UpdateNoOp), "lanec_shared_hud", "HudScreenSlot40_UpdateNoOp", GAME_STDCALL(HudScreenSlot40_UpdateNoOp)},
     {EXE_ROW(fn::network::HudScreenSlot40_EnterNoOp), "lanec_shared_hud", "HudScreenSlot40_EnterNoOp", GAME_STDCALL(HudScreenSlot40_EnterNoOp)},
     {EXE_ROW(fn::network::HudScreenSlot40_Exit), "lanec_shared_hud", "HudScreenSlot40_Exit", GAME_MEMBER(HudScreenSlot40_Exit)},
-    {EXE_ROW(fn::network::PleaseWaitScreen_IsSelfManaged), "lanec_shared_hud", "PleaseWaitScreen_IsSelfManaged", GAME_STDCALL(PleaseWaitScreen_IsSelfManaged)},
-    {EXE_ROW(fn::network::PleaseWaitScreen_CollectChildren), "lanec_shared_hud", "PleaseWaitScreen_CollectChildren", GAME_MEMBER(PleaseWaitScreen_CollectChildren)},
     {EXE_ROW(fn::network::HudScoringScreen_OnWidgetFocus0C), "lanec_shared_hud", "HudScoringScreen_OnWidgetFocus0C", GAME_STDCALL(HudScoringScreen_OnWidgetFocus0C)},
 };
 const bool installed = install(rows);

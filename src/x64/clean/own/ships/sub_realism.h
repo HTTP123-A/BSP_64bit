@@ -7,7 +7,7 @@
 //                          (Gato 600 s at 8.75 kn, ~1,650 s at 4.4 kn, ~3,100 s at 2 kn; history 1 h / ~8 h / 48 h x 0.31, compressed).
 //   sub_battery_floor=0.15 the share of the loss at a stop (hotel load, air for the crew; also the cap of the compression)
 //   sub_battery_power=2    how fast the loss grows with speed (history ~2.5-3: power goes with the cube, a part is fixed)
-//   sub_sensors=1          finding a boat (lanec_planes Recon_EvaluateSensors 8048A0): a ship above SonarMaxShipKn hears nothing, a boat nearer than
+//   sub_sensors=1          finding a boat (ships/detection.cpp, row "sensor" of 8048A0): a ship above SonarMaxShipKn hears nothing, a boat nearer than
 //                          SonarBlind is lost, sonar range x (0.7 + 0.5 x share of the submerged top speed), a raised periscope is seen at
 //                          PeriscopeSeen, sight x OilSlickSpot while an oil slick is fresh
 //   sub_flinch=1           a hit or a burst within PeriscopeNear of a boat spoils its periscope attack for PeriscopeFlinch seconds: the torpedo
@@ -92,6 +92,7 @@ inline Boat boatAt(const void* unit, float now) {                            // 
     const auto it = boats().of.find(unit);
     return it != boats().of.end() && now >= it->second.seen ? it->second : Boat{};
 }
+inline void forgetUnits() { std::lock_guard g(boats().lock); boats().of.clear(); }
 template <class Change> void changeBoat(const void* unit, float now, Change change) {
     std::lock_guard g(boats().lock);
     Boat& b = boats().of[unit];
@@ -180,7 +181,7 @@ inline float boatDistSq(int raw, float distSq, const Hunt& h, const Numbers& n) 
     return h.slick ? distSq * n.oilSpot * n.oilSpot : distSq;
 }
 
-// the event line of one sonar entry against a submerged boat (lanec_planes Recon_EvaluateSensors): distSq from boatDistSq, inRange = it holds the boat
+// the event line of one sonar entry against a submerged boat (ships/detection.cpp): distSq from boatDistSq, inRange = it holds the boat
 inline void tellSonar(int raw, float distSq, bool inRange, const Hunt& h, const Numbers& n) {
     if (raw != kSound || h.state == kBoatSurfaced) return;
     const float metres = std::sqrt(h.metresSq > 0.0f ? h.metresSq : 0.0f);

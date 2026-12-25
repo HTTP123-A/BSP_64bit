@@ -107,9 +107,9 @@ inline s32 function_441F30(Word self, Word a1, Word a2, Word a3, Word a4) { retu
 inline s32 function_442190(Word self, Word a1) { return callVia<s32>(k3_00442190, game::exe::fn::other::fn_442190, self, {a1}); }
 inline float* WeatherFloatMap_LookupOrInsert(Word self, Word a1) { return callVia<float*>(k3_00444BE0, game::exe::fn::ocean::BSP_WeatherFloatMap_LookupOrInsert, self, {a1}); }
 inline s32 PodPointerArray_Reserve(Word self, Word a1) { return callVia<s32>(k3_004674F0, game::exe::fn::other::BSP_PodPointerArray_Reserve, self, {a1}); }
-inline VehicleClass* EnumSymbol_ReadWord(Word self, Word ebx_, Word a1) { return callWith<VehicleClass*>(game::exe::fn::other::BSP_EnumSymbol_ReadWord, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
+inline VehicleClass* EnumSymbol_ReadWord(Word self, Word ebx_, Word a1) { return callWith<VehicleClass*>(game::exe::fn::sceneEnumeration::valueOf, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
 inline bool EnumSymbol_Contains(Word self, Word ebx_, Word a1) { return callWith<bool>(game::exe::fn::other::BSP_EnumSymbol_Contains, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
-inline EnumSymbol* EnumTable_ReadWord(Word self, Word ebx_, Word a1) { return callWith<EnumSymbol*>(game::exe::fn::other::BSP_EnumTable_ReadWord, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
+inline EnumSymbol* EnumTable_ReadWord(Word self, Word ebx_, Word a1) { return callWith<EnumSymbol*>(game::exe::fn::namedTable::valueOf, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
 inline float* function_499030(Word self, Word a1) { return callVia<float*>(k3_00499030, game::exe::fn::shared::fn_499030, self, {a1}); }
 inline s32 TrafficRecord_ApplyFromLua(Word self, Word a1) { return callVia<s32>(k3_0049D4C0, game::exe::fn::script::BSP_TrafficRecord_ApplyFromLua, self, {a1}); }
 inline s32 TrafficRecord_Construct(Word self) { return callVia<s32>(k3_0049F9B0, game::exe::fn::other::BSP_TrafficRecord_Construct, self); }

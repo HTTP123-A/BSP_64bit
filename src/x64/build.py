@@ -8,7 +8,7 @@ sys.path.insert(0,'boot'); import run_lock
 env=dict(l.rstrip('\n').split('=',1) for l in open('proto/env64.txt',errors='replace') if '=' in l); P=env[next(x for x in env if x.upper()=='PATH')].split(';')
 def tool(n): return next(p+'\\'+n for p in P if os.path.exists(p+'\\'+n))
 mt=lambda p:os.path.getmtime(p) if os.path.exists(p) else 0
-GEN=['-O1','-GS-','-EHsc','-std:c++20','-Iruntime','-w']; HOST=['-I.','-FIclean/own/exe/addresses.h','-O2','-GS-','-EHsc','-std:c++20','-W3','-Iruntime','/Brepro']   # /Brepro (buildfarm 17/12): no time stamp in the object, so an unchanged unit gives the same bytes on any PC
+GEN=['-O1','-GS-','-EHsc','-std:c++20','-Iruntime','-w']; HOST=['-I.','-Iclean','-FIclean/own/exe/addresses.h','-O2','-GS-','-EHsc','-std:c++20','-W3','-Iruntime','/Brepro']   # /Brepro (buildfarm 17/12): no time stamp in the object, so an unchanged unit gives the same bytes on any PC
 OWN='obj/only' if '--only' in sys.argv else 'obj/rt'   # test compiles of the helpers never touch the objects of the full build
 hg=mt('runtime/x32lift.h'); hh=max(mt(h) for h in ['clean/lowstack.h']+glob.glob('runtime/*.h')+glob.glob('eh/*.h')+glob.glob('imports/*.h')+glob.glob('d3d9/*.h')+glob.glob('imports/films/*.h'))
 def unit(f):

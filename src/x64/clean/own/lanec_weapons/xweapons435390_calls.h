@@ -6,7 +6,7 @@
 
 namespace game::xweapons435390 {
 constexpr u32 kTable_DialogCommandHidePanel = game::exe::var::rdata::rdata_CE4940;   // table of functions
-constexpr u32 kTable_PlayerProfile = game::exe::var::rdata::rdata_CE3784;   // table of functions
+constexpr u32 kTable_PlayerProfile = game::exe::vtable::WriteArchive;   // table of functions
 constexpr u32 kTable_bad_alloc_std = game::exe::var::rdata::rdata_D6923C;   // table of functions
 constexpr u32 kTable_length_error_std = game::exe::var::rdata::rdata_D69260;   // table of functions
 constexpr u32 kTable_logic_error_std = game::exe::var::rdata::rdata_D69248;   // table of functions

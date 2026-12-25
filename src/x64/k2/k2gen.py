@@ -30,6 +30,13 @@ STRICT = '--strict-tables' in sys.argv
 CPP_ROOT = os.environ.get('K2_CPP_ROOT', W).replace('\\', '/')   # B10.16: the tree whose C++ is linked (gunbot_c holds the generated gen_src/wrap)
 CPP_DIRS = ['clean', 'runtime', 'eh', 'imports', 'd3d9', 'patches', 'boot']
 CPP_SKIP = ('/clean/tests/', '/clean/changes/', '/.git/')
+# 24.12 (train 2): a clean/gen_src in the SOURCE tree is a leftover of a port.py overlay run without port.lay() (port.py: generated, never in src/x64; the
+# build lays and compiles its own in the staged tree). Its text is src/game's, which tools/checks/guest_off.py R7 judges (N1 6d second-lift rule). Read
+# here it made the cut depend on a stray ignored folder: 17 cascade funclets 'named in C++' only through it, K2 STOP. B10.16 (K2_CPP_ROOT = gunbot_c,
+# a tree whose gen_src IS the linked overlay) still reads it.
+if os.path.normcase(os.path.abspath(CPP_ROOT)) == os.path.normcase(os.path.abspath(W)):
+    CPP_SKIP += ('/clean/gen_src/',)
+    if os.path.isdir(CPP_ROOT + '/clean/gen_src'): print('K2 note: %s/clean/gen_src is a stray port.py overlay (ignored, not linked): not read' % CPP_ROOT)
 
 # ---- 1. the lifted bodies: (file, start line, end line) per f_/b_
 fn_re = re.compile(r'^(static )?void ([fb])_([0-9A-F]{8})\(Cpu& c')

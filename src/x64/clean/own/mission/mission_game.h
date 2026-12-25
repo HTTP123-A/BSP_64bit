@@ -55,7 +55,7 @@ struct UnitNumbers {                                                     // numb
     s32 first, end;
     u8 unknown0C[0x4C - 0xC];
     Ref<Entry> entries;
-    Unit* at(s32 number) const { return entries.get()[number - first].unit.get(); }
+    Unit* at(s32 number) const { return number >= first && number < end ? entries.get()[number - first].unit.get() : nullptr; }   // memreview: a checkpoint names units by number
 };
 AT(UnitNumbers, entries, 0x4C);
 inline Unit* unitOf(u16 number) {

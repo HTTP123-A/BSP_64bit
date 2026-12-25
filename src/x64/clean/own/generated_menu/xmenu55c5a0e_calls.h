@@ -77,7 +77,7 @@ inline s32 FrontEndManager_PushInterfaceRequest(Word self, Word a1, Word a2) { r
 inline s32 FrontEndScreen_Register(Word self) { return callVia<s32>(k3_004F71D0, game::exe::fn::weaponGroups::beginScreen, self); }
 inline s32 MenuPromptScreen_Raise(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11) { return callVia<s32>(k3_00531B00, game::exe::fn::menuPromptScreen::raise, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11}); }
 inline s32 ControlBindingScreen_PositionMarker(Word self, Word a1) { return callVia<s32>(k3_00553B00, game::exe::fn::camera::BSP_ControlBindingScreen_PositionMarker, self, {a1}); }
-inline bool NativeString_HasPrefixAt(Word self, Word a1, Word a2) { return callVia<bool>(k3_00553C80, game::exe::fn::other::BSP_NativeString_HasPrefixAt, self, {a1, a2}); }
+inline bool NativeString_HasPrefixAt(Word self, Word a1, Word a2) { return callVia<bool>(k3_00553C80, game::exe::fn::text::hasPrefixAt, self, {a1, a2}); }
 inline InputSettings* InputSettings_GetSingleton(Word self) { return callVia<InputSettings*>(k3_005547D0, game::exe::fn::mission::inputSettings, self); }
 inline Object_10* STL_WordVectorMap_LowerBound(Word self, Word a1) { return callVia<Object_10*>(k3_005548C0, game::exe::fn::other::STL_WordVectorMap_LowerBound_005548C0, self, {a1}); }
 inline s32* STL_Tree_MapIndex_StringSensitivity_N2C(Word self, Word a1) { return callVia<s32*>(k3_0055A9A0, game::exe::fn::other::STL_Tree_MapIndex_StringSensitivity_N2C_0055A9A0, self, {a1}); }

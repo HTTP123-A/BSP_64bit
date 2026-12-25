@@ -2,7 +2,7 @@
 //   1. craft_mg: the machine guns of a landing craft fire at the shore (forts, gun pits, the headquarters, coast guns) first; at a plane only
 //      when it is close and low (inside plane_close m, under plane_low m: one that swoops on the craft). The game gives every AA machine gun
 //      (Function AAMACHINEGUN, category 1) planes, torpedo boats, landing ships, cargo and submarines only (rank table 0xE092C8): a craft never
-//      fired at the beach. Used by UnitGunneryAi_ScoreCandidate 863990 (generated_ai/xai862820e_01.cpp).
+//      fired at the beach. Used by 863990 (ai/gunnery_rules.cpp isInReach).
 //   2. losses: machine-gun fire from the shore at a landing craft. Each gun on the shore (the unit that fired) is, for each craft it hits,
 //      either deadly (probability q x its health 0..1) or not; a deadly one's hits take at least deadly_hit (two hits sink a 200 HP craft),
 //      the others' hits only scratch (x scratch of the damage through the armour). The share of craft lost on the run-in is then
@@ -68,7 +68,8 @@ inline CraftAim craftAim(const Settings& s, const TargetFacts& t) {
 
 // ---- 2. losses on the run-in
 inline uint64_t mix(uint64_t x) {                                           // splitmix64
-    x += 0x9E3779B97F4A7C15ull;
+    constexpr uint64_t kGoldenStep = 11400714819323198485ull;               // 2^64 / the golden ratio
+    x += kGoldenStep;
     x = (x ^ (x >> 30)) * 0xBF58476D1CE4E5B9ull;
     x = (x ^ (x >> 27)) * 0x94D049BB133111EBull;
     return x ^ (x >> 31);

@@ -1,0 +1,84 @@
+en	use	avoid
+aircraft carrier	航空母艦 (short: 航艦)	航母
+escort carrier	護航航艦	護航航母
+light carrier	輕型航艦	
+battleship	戰艦	戰列艦
+battlecruiser	戰鬥巡洋艦	戰列巡洋艦
+heavy cruiser	重巡洋艦	
+light cruiser	輕巡洋艦	
+cruiser	巡洋艦	
+destroyer	驅逐艦	
+submarine	潛艦	潛艇 / 潛水艇
+warship	軍艦	
+transport (ship)	運輸艦	運輸船
+troop transport	運兵船	運兵艦
+cargo ship	貨船	貨輪
+tanker / oiler	油輪	
+landing ship	登陸艦	
+landing craft / boat	登陸艇	
+PT boat	PT 艇	
+torpedo boat	魚雷艇	
+convoy	船團	
+fleet	艦隊	
+task force	特遣艦隊	
+fighter	戰鬥機	
+dive bomber	俯衝轟炸機	
+torpedo bomber	魚雷轟炸機	魚雷機
+bomber	轟炸機	
+level bomber	水平轟炸機	
+reconnaissance plane	偵察機	
+kamikaze	神風特攻機	
+air cover / air support	空中掩護 / 空中支援	
+airfield	機場	
+headquarters (HQ)	司令部	
+shipyard	造船廠	
+fortress / fort	要塞	
+coastal gun / shore battery	岸防砲	海岸炮
+gun (naval)	砲	炮
+depth charge	深水炸彈	深彈
+torpedo	魚雷	
+sink	擊沉	
+destroy	摧毀	
+survive / stay afloat	存活 / 不沉	
+escort	護航	
+invasion / landing	登陸	
+Allied / the Allies	盟軍	
+American / U.S. Navy	美軍 / 美國海軍	
+Japanese / IJN	日軍 / 日本海軍	
+British / Royal Navy	英軍 / 英國皇家海軍	
+primary / secondary / hidden objective	主要 / 次要 / 隱藏目標	
+Mission Complete! / Mission Failed!	任務完成！ / 任務失敗！	
+hull (points left)	耐久	
+command points	指揮點數	
+reinforcements	增援	
+Force Z / Force H	Z 艦隊 / H 艦隊	
+km	公里	
+Pearl Harbor	珍珠港	
+Midway	中途島	
+Guadalcanal	瓜達康納爾島	瓜島
+Henderson Field	亨德森機場	
+Solomon Islands	所羅門群島	索羅門
+Rabaul	拉包爾	
+Truk	特魯克	
+Leyte Gulf	雷伊泰灣	萊特灣
+Surigao Strait	蘇里高海峽	
+Philippine Sea / the Philippines	菲律賓海 / 菲律賓	
+Luzon	呂宋島	
+Okinawa	沖繩	
+Iwo Jima	硫磺島	
+Marianas / Saipan	馬里亞納群島 / 塞班島	
+Marshall / Gilbert Islands	馬紹爾群島 / 吉爾伯特群島	
+Tarawa	塔拉瓦	
+Coral Sea	珊瑚海	
+Java / Java Sea	爪哇 / 爪哇海	
+Ceylon	錫蘭	
+Port Moresby	莫士比港	摩斯比港
+New Guinea	新幾內亞	
+Wake Island	威克島	
+Hawaii / Oahu	夏威夷 / 歐胡島	
+Aleutian Islands	阿留申群島	
+Panama Canal	巴拿馬運河	
+Tokyo Express	東京特快	
+ship names, Allied and German	Latin letters	
+ship names, Japanese	kanji of data/loc/shipnames.tsv	
+aircraft names	as in English	

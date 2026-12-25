@@ -6,53 +6,6 @@
 
 namespace game::xshared425b80e {
 namespace {
-// 427110
-// to polish: 2 places without a name
-void NativeStringVector_Resize(Object_1* self, s32 count) {
-    if (count > self->field_8) exe::NativeStringVector_Reserve(self, count);
-    for (s32 i = self->field_4; i < count; ++i) {
-        auto* object = as<Object_3>(self->field_0.get() + i);
-        if (object) {
-            object->field_0 = 0;
-            object->field_4 = 0;
-        }
-    }
-    while (count < self->field_4) {
-        --self->field_4;
-        const s32 value_4 = self->field_4;
-        auto* child_0 = self->field_0.get();
-        SizedStoragePool* sizedStoragePool = pointer<SizedStoragePool>(at<s32>(child_0, value_4 * 8 + 4));
-        auto* p = as<s32>(child_0 + value_4);
-        if (sizedStoragePool) {
-            const s32 value = *p + 1;
-            auto* singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool);
-            exe::SizedStoragePool_ReturnBlock(singleton, singleton, sizedStoragePool, value, 1);
-        }
-    }
-    self->field_4 = count;
-}
-
-// 427AC0
-s32 NativeStringVector_Size(Object_5* self) {
-    const s32 value_4 = self->field_4;
-    if (value_4 != 0) return self->field_8 - value_4 >> 3;
-    return 0;
-}
-
-// 428D10
-void BitCursor_ReadUnsignedDword(BitCursor* self, Object_7* outValue, s32 bitCount) {
-    at<s32>(outValue, 0) = 0;
-    exe::BitCursor_ReadBits(self, outValue, bitCount);
-}
-
-// 428D70
-void BitCursor_ReadBoolean(BitCursor* self, u8* to) {
-    Object_8 local{};
-    local.field_3.field_0 = 0;
-    exe::BitCursor_ReadBits(self, &local.field_3, 1);
-    *to = local.field_3.field_0 == 1;
-}
-
 // 42AC00
 void GlobalConfigOwner_DestructSingletonBase(GlobalConfigOwner* self) {
     g_F878E4 = 0;
@@ -94,10 +47,6 @@ Matrix* Matrix_SetRotationYNegated(Matrix* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::stringArray::resize), "auto_mixed", "NativeStringVector_Resize", GAME_MEMBER(NativeStringVector_Resize)},
-    {EXE_ROW(fn::other::BSP_NativeStringVector_Size), "auto_mixed", "NativeStringVector_Size", GAME_MEMBER(NativeStringVector_Size)},
-    {EXE_ROW(fn::other::BSP_BitCursor_ReadUnsignedDword), "auto_mixed", "BitCursor_ReadUnsignedDword", GAME_MEMBER(BitCursor_ReadUnsignedDword)},
-    {EXE_ROW(fn::other::BSP_BitCursor_ReadBoolean), "auto_mixed", "BitCursor_ReadBoolean", GAME_MEMBER(BitCursor_ReadBoolean)},
     {EXE_ROW(fn::mixed::GlobalConfigOwner_DestructSingletonBase), "auto_mixed", "GlobalConfigOwner_DestructSingletonBase", GAME_MEMBER(GlobalConfigOwner_DestructSingletonBase)},
     {EXE_ROW(fn::other::BSP_Vector3f_DivideByScalarInPlace), "auto_mixed", "Vector3f_DivideByScalarInPlace", GAME_MEMBER(Vector3f_DivideByScalarInPlace)},
     {EXE_ROW(fn::mixed::function_42B0D0), "auto_mixed", "function_42B0D0", GAME_MEMBER(function_42B0D0)},
@@ -105,11 +54,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mixed::function_42B0F0), "auto_mixed", "function_42B0F0", GAME_MEMBER(function_42B0F0)},
     {EXE_ROW(fn::other::BSP_Matrix_SetRotationYNegated), "auto_mixed", "Matrix_SetRotationYNegated", GAME_MEMBER(Matrix_SetRotationYNegated)},
 };
-extern "C" const x32::Fn k3a_00427110 = GAME_MEMBER(NativeStringVector_Resize); extern "C" void k3_00427110(x32::Cpu& c) { k3a_00427110(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00428D10 = GAME_MEMBER(BitCursor_ReadUnsignedDword); extern "C" void k3_00428D10(x32::Cpu& c) { k3a_00428D10(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00428D70 = GAME_MEMBER(BitCursor_ReadBoolean); extern "C" void k3_00428D70(x32::Cpu& c) { k3a_00428D70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0042B490 = GAME_MEMBER(Matrix_SetRotationYNegated); extern "C" void k3_0042B490(x32::Cpu& c) { k3a_0042B490(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00427AC0 = GAME_MEMBER(NativeStringVector_Size); extern "C" void k3_00427AC0(x32::Cpu& c) { k3a_00427AC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0042AE80 = GAME_MEMBER(Vector3f_DivideByScalarInPlace); extern "C" void k3_0042AE80(x32::Cpu& c) { k3a_0042AE80(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

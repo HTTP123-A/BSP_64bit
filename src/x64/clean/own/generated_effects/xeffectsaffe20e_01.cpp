@@ -157,16 +157,6 @@ void ParticleContainer_BuildGeometry(ParticleContainer* self, Object_8* object, 
     }
 }
 
-// B0D020
-void RenderService_SetLensEffect(RenderService* self, s32 enabled, float a, float b, float c, float d, float e) {
-    self->field_258 = a;
-    self->field_25C = b;
-    self->field_260 = c;
-    self->field_264 = d;
-    self->field_21A = u8(enabled);
-    self->field_268 = e;
-}
-
 // B0D080
 void RenderService_SetFilmEffect(RenderService* self, s32 value) {
     self->field_220 = value;
@@ -257,7 +247,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::effects::ParticlePolynomial_QuadraticRoots), "auto_effects", "ParticlePolynomial_QuadraticRoots", GAME_REGISTERS(ParticlePolynomial_QuadraticRoots)},
     {EXE_ROW(fn::effects::BSP_particle_group_collect_percentages_00b05210), "auto_effects", "particle_group_collect_percentages", enter_B05210},
     {EXE_ROW(fn::effects::ParticleContainer_BuildGeometry), "auto_effects", "ParticleContainer_BuildGeometry", GAME_MEMBER(ParticleContainer_BuildGeometry)},
-    {EXE_ROW(fn::render::BSP_RenderService_SetLensEffect), "auto_effects", "RenderService_SetLensEffect", GAME_MEMBER(RenderService_SetLensEffect)},
     {EXE_ROW(fn::render::BSP_RenderService_SetFilmEffect), "auto_effects", "RenderService_SetFilmEffect", GAME_MEMBER(RenderService_SetFilmEffect)},
     {EXE_ROW(fn::render::BSP_RenderEffectBase_Destroy_D5E140), "auto_effects", "RenderEffectBase_Destroy_D5E140", GAME_MEMBER(RenderEffectBase_Destroy_D5E140)},
     {EXE_ROW(fn::render::BSP_MaterialPass_SetEffectOwner), "auto_effects", "MaterialPass_SetEffectOwner", GAME_MEMBER(MaterialPass_SetEffectOwner)},
@@ -271,7 +260,6 @@ extern "C" const x32::Fn k3a_00B05210 = enter_B05210; extern "C" void k3_00B0521
 extern "C" const x32::Fn k3a_00B0F5E0 = GAME_MEMBER(RenderEffectBase_Destroy_D5E140); extern "C" void k3_00B0F5E0(x32::Cpu& c) { k3a_00B0F5E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B17DD0 = GAME_MEMBER(MaterialEffect_RetainFinalizedPass); extern "C" void k3_00B17DD0(x32::Cpu& c) { k3a_00B17DD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B187A0 = GAME_MEMBER(MaterialEffectBase_ReleaseOwners); extern "C" void k3_00B187A0(x32::Cpu& c) { k3a_00B187A0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00B0D020 = GAME_MEMBER(RenderService_SetLensEffect); extern "C" void k3_00B0D020(x32::Cpu& c) { k3a_00B0D020(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B0D080 = GAME_MEMBER(RenderService_SetFilmEffect); extern "C" void k3_00B0D080(x32::Cpu& c) { k3a_00B0D080(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B172B0 = GAME_MEMBER(MaterialPass_SetEffectOwner); extern "C" void k3_00B172B0(x32::Cpu& c) { k3a_00B172B0(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -1,0 +1,12 @@
+# Options > Video: full screen the other way round, ACCEPT, "keep it?" YES
+row options 2
+key Return
+screen options 3
+row page 1
+key Right
+w 0.6
+mark ACCEPT, keep the new screen
+key Return
+prompt yes
+screen options 0 30
+w 3

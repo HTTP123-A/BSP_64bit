@@ -4,28 +4,69 @@
 // Now such a text is first looked up as the key L.<16 hex digits of FNV-1a 64 of its bytes>: the loc layer (tools/loc, stage layer 22) writes these
 // records into lockit/<language>.lan (translations) and lockit/englishauthentic.lan0 (polished English, the fallback of every language). No record:
 // the text itself, as before. tools/loc/strings.py literal_id() makes the same keys.
+// locleft (23/12): a text put together at run time comes as "format \2 value \2 value" (src/shared/player_text.h): the format is looked up the same
+// way, the values (texts or keys themselves) go where its %1 .. %9 stand.
 #include "own/auto/checked_iterators.h"
 #include "own/generated_menu/xmenua9da60e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "own/auto/plain_support.h"
+#include "../shared/player_text.h"
 #include <cstdint>
 #include <cstdio>
+#include <cstring>
+#include <string>
 
 namespace game::xmenua9da60e {
 namespace {
-// FNV-1a 64 of the bytes of a text (tools/loc/strings.py fnv64)
-std::uint64_t literalKey(const char* text, s32 length) {
-    std::uint64_t h = 0xCBF29CE484222325ull;
-    for (s32 i = 0; i < length; ++i) h = (h ^ static_cast<u8>(text[i])) * 0x100000001B3ull;
-    return h;
-}
 // the node of L.<hash> in the table of texts, 0 = none (the text at node + 8, as the game's own find)
 s32 literalText(Localization* self, s32 length, s32 characters) {
     if (!self || length <= 0 || characters == 0) return 0;
     char name[24];
-    std::snprintf(name, sizeof name, "L.%016llx", static_cast<unsigned long long>(literalKey(pointer<char>(characters), length)));
+    std::snprintf(name, sizeof name, "L.%016llx", static_cast<unsigned long long>(::text::literalKey(pointer<char>(characters), static_cast<size_t>(length))));
     OwnedString key(name);
     return exe::StringMap_Find(&self->field_14, &key, &key);
+}
+// a wide string of the game as host characters
+std::u16string charactersOf(s32 wide) {
+    const auto* s = pointer<WideString>(wide);
+    const auto* from = reinterpret_cast<const char16_t*>(s->text.get());
+    return from ? std::u16string(from, static_cast<size_t>(s->length.address)) : std::u16string();
+}
+// a "format \2 value .." text (player_text.h) appended to `out`; false = `bytes` is a plain text
+bool appendFormatted(Localization* self, WideString* out, const char* bytes, s32 length) {
+    const ::text::Pieces p = ::text::piecesOf(bytes, static_cast<size_t>(length));
+    if (p.count == 0) return false;
+    const std::string all(bytes, static_cast<size_t>(length));              // the lookups below may move the game's own buffers
+    std::u16string format;
+    if (const s32 found = literalText(self, static_cast<s32>(p.formatLength), addressOf(bytes))) format = charactersOf(found + 8);
+    else {
+        const OwnedString english(std::string_view(all).substr(0, p.formatLength));
+        WideString wide{};
+        exe::WideString_ConstructFromCString(&wide, english.text());
+        format = charactersOf(addressOf(&wide));
+        exe::WideString_Destruct(&wide);
+    }
+    std::u16string values[::text::kMostValues];
+    for (size_t k = 0; k < p.count; ++k) {
+        std::string value = all.substr(p.from[k], p.length[k]);
+        for (char& c : value) if (c == ::text::kBarInValue) c = '|';
+        const OwnedString key(value);
+        WideString wide{};
+        exe::Localization_ResolveKeyList(self, &wide, &key);
+        values[k] = charactersOf(addressOf(&wide));
+        exe::WideString_Destruct(&wide);
+    }
+    std::u16string whole;
+    ::text::expand(format.data(), format.size(), p.count, [&](char16_t c) { whole += c; }, [&](size_t k) { whole += values[k]; });
+    if (whole.empty()) return true;
+    WideString wide{};
+    call(game::exe::fn::menu::resizeWide, &wide, {static_cast<s32>(whole.size()), 1});
+    if (auto* to = wide.text.get()) {
+        std::memcpy(to, whole.c_str(), (whole.size() + 1) * sizeof(char16_t));   // the terminator too
+        exe::WideString_Append(out, &wide);
+    }
+    exe::WideString_Destruct(&wide);
+    return true;
 }
 
 // A9F4B0
@@ -48,7 +89,9 @@ void Localization_ResolveKey(Localization* self, WideString* wideString, String*
             if (yes2) ++value2;
             if (u32(length2) > value2) {
                 const s32 substring = exe::NativeString_Substring(string, advance(&string2, 8), value2, 0x7fffffff);
-                if (!yes2) {
+                if (!yes2 && appendFormatted(wideString3.localization_8.get(), wideString, pointer<char>(at<s32>(&string2, 12)), at<s32>(&string2, 8))) {
+                }
+                else if (!yes2) {
                     const s32 find = exe::StringMap_Find(&wideString3.localization_8->field_14, substring, advance(&string2, 8));
                     const s32 literal = find == 0 ? literalText(wideString3.localization_8.get(), at<s32>(&string2, 8), at<s32>(&string2, 12)) : 0;
                     if (literal != 0) {

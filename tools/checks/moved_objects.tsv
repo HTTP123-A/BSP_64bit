@@ -1,0 +1,47 @@
+# moved_objects.py: whose words are copied on after a game call got the address, and why nobody keeps that address
+# *	the function that makes the object	why         or         file	function	local	why
+*	ArchiveReaderRef_Open	a counted reference on the stream: the stream counts it and does not know where it lies
+*	BSP_ArchiveReaderRef_Open	the same, called from src/game
+*	B5_ARCHIVE_READER_OPEN	the same, by its name in the weapon module
+*	ArchiveWriterRef_Open	a counted reference on the stream, as the reader
+*	B5_ARCHIVE_WRITER_OPEN	the same, by its name in the weapon module
+*	STL_BitIterator_Advance	a place in a vector<bool>: plain words, the vector keeps no list of them
+*	STL_CheckedBitIterator_CopyAdvance	a place in a vector<bool>: plain words, the vector keeps no list of them
+*	function_440490	position and turn out of a matrix: plain numbers
+*	Interface_GetSoundListener	the place of the ear: three floats
+src/game/camera/camera_input/src/ci_round4_iset.h	InputSettingsPreserveDefaultBindings_6AB820	desc	a key binding: plain words that the function filled
+src/game/core/audio_port/src/aup_sound5.h	warning_resolve_keys_97d650	O	a text and a vector, copied for a receiver that ends both: their words own the blocks, nothing knows where they lie
+src/game/core/platform_core/src/pcore_port.h	profile_save_checkpoint_438020	R	the record stays where it is; only the texts it owns are given back
+src/game/core/vfs_asset/src/vfsa_r4_6_sound.h	inplace_out	blk	only in the test harness: on x64 the block runs as x32::asm_call_object, in place (asm_manual.txt)
+src/game/features/last46_g4.h	__declspec	b	a key binding: plain words that the function filled
+src/game/features/src/phy_port6_b81f980.h	saved_lua_reader	T	only in the test harness: on x64 the block runs as x32::asm_call_object, in place (asm_manual.txt)
+src/game/hard_lift/src/ai_zone/ai_zone.h	turn_c2c_80c060	out	numbers of a turn
+src/game/mission/mission_rules/src/mr_rules5_msgrecon.h	mrc_globals_reader	blk	only in the test harness: on x64 the block runs as x32::asm_call_object, in place (asm_manual.txt)
+src/game/physics/physics_port/src/phy_port6_a831840.h	blk_idle	rec	a record of plain words without links
+src/game/physics/physics_port/src/phy_port6_a831840.h	blk_traffic	rec	a record of plain words without links
+src/game/physics/physics_port/src/phy_port6_i9e6e80.h	ship_in_shipyard_hangar	O1	plain numbers (a point or a speed) that the function filled
+src/game/physics/physics_port/src/phy_port6_i9e6e80.h	ship_in_shipyard_hangar	O2	plain numbers (a point or a speed) that the function filled
+src/game/ui/gui/hud_frame/unit_markers.h	markObjectives	place	plain numbers (a point or a speed) that the function filled
+src/game/units/unit_entity/src/ue_l3_e.h	l3e_saved_lua_reader	obj	only in the test harness: on x64 the block runs as x32::asm_call_object, in place (asm_manual.txt)
+src/game/units/unit_entity/src/ue_more2.h	airops_site_queue_origin_local_6cf520	R	plain numbers (a point or a speed) that the function filled
+src/game/weapons/weapon/src/weapon_more3.h	lua_reader_open	tmp	only in the test harness: on x64 the block runs as x32::asm_call_object, in place (asm_manual.txt)
+src/game/weapons/weapon/src/weapon_more5_e.h	rocket_goaway_tick_t	out	plain numbers (a point or a speed) that the function filled
+src/game/world/game_world/src/gw_world4.h	repl_lua_reader	T	only in the test harness: on x64 the block runs as x32::asm_call_object, in place (asm_manual.txt)
+src/game/world/scene_data/src/scd_port3.h	bag_parse_8f5a00	V3	plain numbers (a point or a speed) that the function filled
+src/x64/clean/own/generated_camera_and_input/xcamera_and_input7954a0e_01.cpp	CameraPosition_ApplyRecordMode	vector3f	plain numbers (a point or a speed) that the function filled
+src/x64/clean/own/generated_menu/h503510_01.cpp	FrontEndPreview_Draw	target	plain numbers (a point or a speed) that the function filled
+src/x64/clean/own/generated_menu/h503510_01.cpp	turnRotors	place	plain numbers (a point or a speed) that the function filled
+src/x64/clean/own/generated_menu/h5ab190_01.cpp	HudMapScreen_Register	local3	the colour of a quad: floats, in the slot that held an iterator before
+src/x64/clean/own/generated_menu/xmenu603120e_01.cpp	PleaseWaitScreen_RenderFrameNow	local	a vector copied for a receiver that ends it: its words own the block, nothing knows where the vector lies
+src/x64/clean/own/generated_menu/xmenu614600e_01.cpp	HudPowerupManagerScreen_RebuildLists	local	a vector copied for a receiver that ends it: its words own the block, nothing knows where the vector lies
+src/x64/clean/own/generated_menu/xmenu63ee50e_01.cpp	InGameHudMarkers_AddCommandUnitMarker	local	the box of a marker on the screen: plain numbers
+src/x64/clean/own/generated_mission/xmission947900e_01.cpp	SpawnRequest_RunCompletion	local	a vector copied for a receiver that ends it: its words own the block, nothing knows where the vector lies
+src/x64/clean/own/generated_mixed/xshared48dfd0e_01.cpp	function_499AC0	local2	a place in a vector<bool>: plain words
+src/x64/clean/own/generated_script/xscript88d6e0e_01.cpp	LuaBinding_GameCameraLookAtTarget	luaObject	three floats kept in the frame behind the Lua object, not the object itself
+src/x64/clean/own/generated_script/xscript8d2d60e_01.cpp	PowerupFaction_LoadLua	local2	a default value for the reader: plain words
+src/x64/clean/own/lanec_ai/xai7b3dd0_01.cpp	BotStateRocketGoAway_Tick	local	plain numbers (a point or a speed) that the function filled
+src/x64/clean/own/net/replication_build_sync_delta.cpp	Replication_BuildSyncDelta	local	plain numbers of the packet
+src/x64/clean/own/render/directional_shadow_fit_cascade.cpp	DirectionalShadow_FitCascade	light	plain numbers (a point or a speed) that the function filled
+src/x64/clean/own/script/calls_setup.h	placeListener	speed	plain numbers (a point or a speed) that the function filled
+src/x64/clean/own/shared/function_94e990.cpp	function_94E990	iIterator_V__TOrderedMapElement_PBDVZString_iostdnet	an iterator of a map: plain words, the map keeps no list of them
+src/x64/clean/own/ships/repair.cpp	setSectionEffect	args	the parameters of an effect: plain words, read during the call

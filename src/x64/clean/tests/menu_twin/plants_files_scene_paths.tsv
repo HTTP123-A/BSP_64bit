@@ -1,0 +1,49 @@
+point: the fourth number is 0	own/files/scene_paths.cpp	point.z, 1.0f};	point.z, 0.0f};
+point: not divided by the fourth number	own/files/scene_paths.cpp	const float share = 1.0f / moved[3];	const float share = 1.0f;
+point: z is not divided	own/files/scene_paths.cpp	moved[2] * share};	moved[2]};
+point beside: in the world	own/files/scene_paths.cpp	path->owner->place, to);	path->owner->worldPlace, to);
+point in the world: the place is not made fresh	own/files/scene_paths.cpp	    if (!owner->poseIsFresh) refresh(owner);\n	
+point in the world: always made fresh	own/files/scene_paths.cpp	    if (!owner->poseIsFresh) refresh(owner);	    refresh(owner);
+nearest: the inverse stays old	own/files/scene_paths.cpp	        callRegisters(exe::fn::math::invertAffine, hot::guestField(addressOf(owner), offsetof(PathOwner, inverse)), hot::guestField(addressOf(owner), offsetof(PathOwner, worldPlace)), {});\n	
+nearest: it is not marked fresh	own/files/scene_paths.cpp	        owner->inverseIsFresh = true;\n	
+nearest: how is lost	own/files/scene_paths.cpp	path, {&local, how}	path, {&local, 0}
+knot: 7 numbers	own/files/scene_paths.cpp	kBytes = 8 * sizeof(float)	kBytes = 7 * sizeof(float)
+source: nobody has it	own/files/scene_paths.cpp	    source->users = 1;	    source->users = 0;
+source: without the path	own/files/scene_paths.cpp	    source->path.address = addressOf(path);\n	    source->path.address = 0;\n
+last point: the first one	own/files/scene_paths.cpp	static_cast<u32>(countPoints(source) - 1)	0
+source saved: the path itself	own/files/scene_paths.cpp	source->path ? source->path->owner.address : 0	source->path.address
+source saved: the kind is not written	own/files/scene_paths.cpp	    callVirtual(archive, kWrite, {kTextValue, exe::var::strings::type, kTextValue, exe::var::text::entity});\n	
+start: with one point he goes on	own/files/scene_paths.cpp	count < 2 ||	count < 1 ||
+start: behind the last point	own/files/scene_paths.cpp	nearest >= count - 1	nearest >= count
+start: before the first point	own/files/scene_paths.cpp	nearest <= 0	nearest < 0
+start: always forward	own/files/scene_paths.cpp	forward ? nearest + 1 : nearest - 1	nearest + 1
+start: the height counts	own/files/scene_paths.cpp	return Flat{point->x, point->z};	return Flat{point->x, point->y};
+start: the next one when it is behind him	own/files/scene_paths.cpp	> 0.0f ? next : nearest	< 0.0f ? next : nearest
+start: only x counts	own/files/scene_paths.cpp	kept(double(direction.z) * gone.z) + kept(double(direction.x) * gone.x)	kept(double(direction.x) * gone.x)
+start: the products are not rounded apart	own/files/scene_paths.cpp	kept(double(direction.z) * gone.z) + kept(double(direction.x) * gone.x)	kept(double(direction.z) * gone.z + double(direction.x) * gone.x)
+load: the group is 1 if there is none	own/files/scene_paths.cpp	number("Group", 0)	number("Group", 1)
+load: a point of any type	own/files/scene_paths.cpp	if (!point || point->type != Property::kList) break;	if (!point) break;
+load: names begin with 1	own/files/scene_paths.cpp	exe::var::text::Point_002i, path->points.size()}	exe::var::text::Point_002i, path->points.size() + 1}
+load: ready points without the last	own/files/scene_paths.cpp	i < points.size(); ++i) append	i < points.size() - 1; ++i) append
+load: the saved value is not ended	own/files/scene_paths.cpp	        call(exe::fn::lua::end, saved);\n	
+load: the key stays entered	own/files/scene_paths.cpp	        call(exe::fn::saved::leaveKey, reader);\n	
+load: the reader has a table already	own/files/scene_paths.cpp	reader[2] = reader[3] = reader[4] = 0;	reader[2] = reader[4] = 0; reader[3] = 4;
+load: a curve is not made	own/files/scene_paths.cpp	    if (!path->isStraight) call(exe::fn::camera::BSP_CameraPath_DeriveKnots, path);\n	
+load: a curve is made of a straight path	own/files/scene_paths.cpp	if (!path->isStraight)	if (path->isStraight)
+path: the wrong kind	own/files/scene_paths.cpp	path->exactKind = kPath;	path->exactKind = kNetPath;
+path: the scene is lost	own/files/scene_paths.cpp	constructEntity, path, {0, scene}	constructEntity, path, {0, 0}
+path ends: the points stay	own/files/scene_paths.cpp	    endPoints(pointsOf(path));\n    call(exe::fn::units::endEntity, path);	    call(exe::fn::units::endEntity, path);
+path begins: without its side	own/files/scene_paths.cpp	path->side = ::scene::orZero(static_cast<const Properties*>(source->content.get())->find("Party"), "Party")->number;	;
+path begins: the side of ready points, too	own/files/scene_paths.cpp	    if (source && source->kind == Source::kMissionFile) path->side	    if (source && source->kind != Source::kSavedGame && source->kind != 0) path->side
+path saved: the part stays open	own/files/scene_paths.cpp	    callVirtual(archive, kClosePart);\n	
+entity path: the table of a path	own/files/scene_paths.cpp	path->path.table = exe::var::rdata::rdata_D093D0;	path->path.table = exe::var::rdata::rdata_CE63E8;
+entity path ends as an entity	own/files/scene_paths.cpp	call(exe::fn::ship::destructProp, path)	call(exe::fn::units::endEntity, path)
+entity path begins without its points	own/files/scene_paths.cpp	    call(exe::fn::physics::wakeThing, path);\n    loadPoints(pointsOf(path), path->source.get());	    call(exe::fn::physics::wakeThing, path);
+net path: the changes are not sent	own/files/scene_paths.cpp	    path->path.table = exe::var::rdata::rdata_D0546C;                     // every change of a point is sent\n	
+net path: 17 messages	own/files/scene_paths.cpp	return 18; }	return 17; }
+net path enters only one list	own/files/scene_paths.cpp	    call(exe::fn::list::append, hot::guestField(path->world, offsetof(World, unknown384)), {path});\n	
+net path leaves only one list	own/files/scene_paths.cpp	{offsetof(World, unknown30), offsetof(World, unknown384)}	{offsetof(World, unknown30)}
+net path leaves: the first one goes	own/files/scene_paths.cpp	while (node && node->entity.address != addressOf(path)) node = node->next.get();	
+message: the points are lost	own/files/scene_paths.cpp	    if (message.points.first) release(message.points.first.get());\n	
+message: the table stays	own/files/scene_paths.cpp	    message.table = exe::var::rdata::rdata_D0377C;\n	
+message: the ends of the points stay	own/files/scene_paths.cpp	message.points.first.address = message.points.last.address = message.points.limit.address = 0;	message.points.first.address = 0;

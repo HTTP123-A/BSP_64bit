@@ -1,0 +1,31 @@
+the last copy closes at 1	own/save/archive_parts.cpp	if (--*part->users.get() == 0) {	if (--*part->users.get() <= 1) {
+the count is not given back	own/save/archive_parts.cpp	        release(part->users.get());\n	
+the part stays open	own/save/archive_parts.cpp	        part->archive->close();\n	
+the table of a part stays	own/save/archive_parts.cpp	    part->table = kBareTable;\n	
+tables of reading and writing changed over	own/save/archive_parts.cpp	ReadPart, exe::vtable::ReadArchive>	ReadPart, exe::vtable::WriteArchive>
+open: key and kind changed over	own/save/archive_parts.cpp	kOpen, {keyKind, key}	kOpen, {key, keyKind}
+close opens	own/save/archive_parts.cpp	void close(SharedPart* part) { callVirtual(part->archive.get(), kClose); }	void close(SharedPart* part) { callVirtual(part->archive.get(), kOpen, {0, 0}); }
+read forgets the kind	own/save/archive_parts.cpp	kRead, {keyKind, key, kind, to}	kRead, {keyKind, key, 0, to}
+has asks for the kind	own/save/archive_parts.cpp	kHas, {keyKind, key}	kHas, {keyKind, keyKind}
+list of another object	own/save/archive_parts.cpp	callVirtual(part->archive.get(), kList, {names})	callVirtual(part->archive.get(), kList, {part})
+write: value and kind changed over	own/save/archive_parts.cpp	kWrite, {keyKind, key, kind, value}	kWrite, {keyKind, key, value, kind}
+the archive is always given back	own/save/archive_parts.cpp	if (how & kFreeToo) release(archive);	release(archive);
+lines count from 1	own/save/archive_sets.cpp	s32 line = 0;	s32 line = 1;
+a line is not counted	own/save/archive_sets.cpp	archive->write(line++,	archive->write(line,
+a yes / no is made 1	own/save/archive_sets.cpp	archive->writeByte(line++, member);	archive->writeByte(line++, member != 0);
+units as signed numbers	own/save/archive_sets.cpp	archive->write(line++, static_cast<s32>(member));	archive->write(line++, sizeof(T) == 2 ? static_cast<s32>(static_cast<s16>(member)) : static_cast<s32>(member));
+the member goes into the head of the set	own/save/archive_sets.cpp	call(kInsert, &set->members,	call(kInsert, set,
+the part is not opened	own/save/archive_sets.cpp	    const ArchivePart part(*archive, {keyKind, key});\n    T member = 0;\n	    T member = 0;\n
+read before write	own/save/archive_sets.cpp	        archive->read(line.key(), member);\n        call(kInsert, &set->members, {&place, &member});\n	        call(kInsert, &set->members, {&place, &member});\n        archive->read(line.key(), member);\n
+no is ok	own/save/storage_prompt.cpp	button == kNoButton ? kNo : kOk	kOk
+yes is every button	own/save/storage_prompt.cpp	button == kYesButton ?	button >= kYesButton ?
+the next step is lost	own/save/storage_prompt.cpp	global<u32>(exe::var::data::data_E198F8)	0
+the step ends at once	own/save/storage_prompt.cpp	if (!isStepping()) isStepping() = 1;	isStepping() = 1;
+the step does not end	own/save/storage_prompt.cpp	if (isStepping()) isStepping() = 0;	if (isStepping() > 1) isStepping() = 0;
+update by the slot before	own/save/storage_prompt.cpp	kUpdateSlot = 17	kUpdateSlot = 16
+another polynomial	own/files/checksum.cpp	0xEDB88320	0xEDB88321
+seven bits of a byte	own/files/checksum.cpp	kBitsOfByte = 8	kBitsOfByte = 7
+one entry is missing	own/files/checksum.cpp	kValuesOfByte = 256	kValuesOfByte = 255
+the sum is not moved down	own/files/checksum.cpp	*sum >> 8 ^ table	*sum ^ table
+the byte is not mixed in	own/files/checksum.cpp	(*sum ^ bytes[i]) & 0xFF	*sum & 0xFF
+loadSet: only the lines with a name	own/save/archive_sets.cpp	Archive::Names(*archive, true)	Archive::Names(*archive)

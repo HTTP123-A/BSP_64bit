@@ -3,6 +3,7 @@
 #include "xshared540c80_lc5_calls.h"
 #include "own/ships/unit_state.h"
 #include "../auto/plain_support.h"
+#include "own/shared/stock.h"
 
 namespace game::xshared540c80_lc5 {
 namespace {
@@ -899,6 +900,7 @@ at5491DB:
 x32::Rep rows[] = {
     {s32(game::exe::fn::weaponGroups::update), "lanec_weapons", "HudWeaponGroupScreen_Update", enter_5484F0},
 };
+extern "C" const x32::Fn stock_005484F0 = enter_5484F0;   // for the extension that owns the address (own/shared/stock.h)
 const bool installed = install(rows);
 }  // namespace
 }

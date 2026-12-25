@@ -18,6 +18,7 @@
 #include "../game_types.h"   // weapon_cpp::Actor::networkId (Actor+174h)
 #include "../missile_kind.h"
 #include "aam_lock.h"
+#include "own/shared/mission_end.h"
 
 namespace x32 { void glog(const char* format, ...); }
 namespace effects { bool loadedEffect(void* kindSlot, int number); }   // own/effects/part_kinds.cpp: Effects[number] if this mission loaded it
@@ -70,7 +71,8 @@ const Spec* aamOf(const Gun* rack) {
 }
 // the AAM of the selected weapon (jets with weapon groups), else of any rack; carries = some rack holds an AAM
 const Spec* aamInHand(const Plane* plane, bool& carries) {
-    const u32 selected = global<u32>(exe::var::ultra::ultra_1255000) == addressOf(plane) ? global<u32>(exe::var::ultra::ultra_125500C) : 0;
+    const JetSelection& jet = global<JetSelection>(exe::var::ultra::ultra_1255000);   // the asm's jet selection (missile_kind.h)
+    const u32 selected = jet.plane == addressOf(plane) ? jet.rackClass : 0;
     const Spec* any = nullptr;
     carries = false;
     for (s32 i = 0; i < game::planes::bayOf(plane).count && i < game::limits::kRacksPerPlane; ++i) {
@@ -120,6 +122,8 @@ Box g_box;
 Lock g_lock;
 int g_logged = 0;
 constexpr int kLogLines = 200;
+// the page goes with its mission and the next one may stand at its address: the test of updateHud would then keep the freed box
+const game::mission_end::Registered kMissionEnd("aam lock", +[] { g_box = Box{}; g_lock = Lock{}; });
 
 void showReticle(const PlaneHudView* hud, const Colour& c) { for (Cross k : kReticleCrosses) setColour(hud->crosses[kCrossRocket][k], c); }
 void hideBox() { setVisible(g_box.widget, false); }
@@ -189,6 +193,7 @@ void instruments(x32::Cpu& c) {
     c.edx = edx;
 }
 }  // namespace
+void forgetBox() { g_box = Box{}; }                                       // the mission's screens go: missile_map.cpp forgetWidgets
 // the same start for an effect of another feature (ships/heel.cpp bow spray, [heel] spray=1); false: this mission did not load it
 bool playEffect(s32 effect, const ::game::Vec3& where, const ::game::Vec3& along) { return play(effect, where, along); }
 }  // namespace weapons::missile::aam

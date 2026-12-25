@@ -269,8 +269,7 @@ void Landscape_LoadTerrain(Landscape* self, String* string) {
                     s32 value6 = 0;
                     do {
                         value7 = terrainHeightField->field_40.get()[terrainHeightField->field_38 * value6 + at<s32>(&string3, 28)];
-                        if (value7 != 0) {
-                            result5 = exe::function_ADEA70(value7);
+                        if (value7 != 0 && (result5 = exe::function_ADEA70(value7))) {   // memreview: a tile without heights in the file has no ground
                             at<float>(&string3, 132) = 1e+01f;
                             at<float>(&string3, 136) = 1e+01f;
                             at<s32>(&string3, 72) = 5;

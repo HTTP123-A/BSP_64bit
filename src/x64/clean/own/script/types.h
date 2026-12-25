@@ -227,6 +227,7 @@ struct Plane : Unit {
         MORE(0x9B0, int8_t, gunFire);                                        // 1 = fires, -1 = does not, 0 = decides itself
         MORE(0x9C0, BombBay, bombBays[1]);                                   // one per simulation step, see currentStep()
         MORE(0x9D4, Ref<struct Squadron>, squadron);
+        MORE(0x538, Ref<struct VehicleClass>, planeClass);                  // its class (script/orders.cpp bombsLevel)
     };
 };
 enum Avoidance : uint32_t { kAvoidsTerrain = 1, kAvoidsVehicles = 2, kAvoidsGunfire = 4 };
@@ -290,7 +291,7 @@ struct AirBase {
     union {
         FIELD(0x20, int32_t, planeSize);                                     // ? 1 = small planes, 2 = any
         FIELD(0x4C, Ref<HangarSlot>, slots);
-        FIELD(0x50, int32_t, slotCount);                                     // ?
+        FIELD(0x50, int32_t, slotCount);
         FIELD(0x58, int32_t, planeLimit);
         FIELD(0x7C, Ref<Unit>, owner);
         FIELD(0xE0, uint8_t, orderA);                                        // ? the two switches and the number of SetAirbaseOrders
@@ -338,6 +339,7 @@ struct Scoring {
         FIELD(0x0004, ScoreRecord, players[1]);
         FIELD(0x1424, int32_t, player);                                      // ? whose mission it is
         FIELD(0x14A0, float, playTime);                                      // seconds
+        FIELD(0x14A4, uint8_t, playTimeRuns);
         FIELD(0x14B0, uint8_t, isChanged[1]);                                // one per player
     };
 };

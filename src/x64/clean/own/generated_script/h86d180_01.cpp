@@ -78,7 +78,7 @@ void EffectWaterTracer_ReadLua(EffectWaterTracer* self, LuaObject* from) {
     self->widthScaler = numberOr(kText_WidthScaler, 1.0f);
     self->widthOffset = numberOr(kText_WidthOffset, 0.0f);
     self->boneLength = numberOr(kText_BoneLength, 6.0f);
-    self->boneCount = s32(numberOr(kText_BoneCount, 25.0f));
+    self->boneCount = std::max(s32(numberOr(kText_BoneCount, 25.0f)), 2);  // memreview: BADC70 makes 2 * bones - 2 points
     self->length = numberOr(kText_Length, 8.0f);
     self->heightScale = numberOr(kText_HeightScale, 1.0f);
     readCurve(self->alpha, kText_Alpha, kText_Alpha);

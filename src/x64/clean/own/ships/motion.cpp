@@ -2,14 +2,19 @@
 #include "lever_rates.h"
 // motion.cpp - one step of a ship: timers, helm, engine, sinking, and the water it stands in; a submarine looks at the ground around it besides.
 #include "site_types.h"
-#include "own/weapons/realism.h"
+#include "own/ships/depth_speed.h"
 #include "own/ships/sub_realism.h"
-#include "own/weapons/missile_kind.h"
 #include "own/ships/sub_oxygen.h"
+#include "own/shared/mission_end.h"
+#include "../shared/exe_fields.h"
 
 namespace ships {
 namespace {
-constexpr u32 kVehiclePart = 0x310;
+// a boat of the next mission at an old one's address would start with its used air: the clock runs on over RESTART MISSION
+const ::game::mission_end::Registered kMissionEnd("sub_oxygen", nullptr, +[] { auto& st = ::sub_oxygen::store(); std::lock_guard<std::mutex> g(st.lock); st.boats.clear(); });
+constexpr u32 kVehiclePart = offsetof(exe_fields::Unit, vehiclePart);
+constexpr u32 kRunOutAt = offsetof(exe_fields::ShipClass, airRunOutTime), kReloadAt = offsetof(exe_fields::ShipClass, airReloadTime);
+constexpr u32 kAirNeededAt = offsetof(exe_fields::SettingsOfLua, submarineAirNeeded), kAirEnoughAt = offsetof(exe_fields::SettingsOfLua, submarineAirEnough);
 constexpr Kind kFastBoat{14};                                               // a torpedo boat
 Ship* shipOf(u8* vehiclePart) { return reinterpret_cast<Ship*>(vehiclePart - kVehiclePart); }
 
@@ -80,18 +85,13 @@ void boost(FastBoat* ship, float& speed, float seconds) {                    // 
         ship->boostSeconds -= seconds;
     }
 }
-int classIdOf(const Ship* ship) {                                            // Class.ID of its class (VehicleClass +70h, missile_kind.h kVehicleIdAt)
-    const auto* cls = reinterpret_cast<const u8*>(ship->shipClass.get());
-    return cls != nullptr ? *reinterpret_cast<const s32*>(cls + ::weapons::missile::kVehicleIdAt) : 0;
-}
 void drive(Ship* ship, float seconds) {
-    constexpr float kSubmerged = -3.0f;
     const bool engineRuns = !ship->engineIsJammed && ship->enginePower != 0.0f;
     ship->mass = ship->shipClass->mass;
     forgetPose(ship);
     const bool isInWater = sternIsInWater(ship);
     float throttle = isInWater ? controlsOf(ship).throttle : 0.0f;
-    if (ship->kind == static_cast<s32>(Kind::Submarine) && ship->place().y < kSubmerged) throttle *= realism::submergedFactor(classIdOf(ship), settings().submergedSpeed);   // ours [realism] sub_speed: by class
+    if (isSubmerged(ship)) throttle *= submergedShareOf(ship);   // ours [realism] sub_speed
     if (ship->isDead) throttle = 0.0f;
     float speed = ship->topSpeed * modifier(kShipSpeedModifier, ship) * throttle * (engineRuns ? 1.0f : 0.0f);
     HullBody* const body = bodyOf(ship);
@@ -123,6 +123,7 @@ void stepShip(u8* vehiclePart, float seconds) {
     vcall<void, exe::slot::unit::familyStep>(ship, seconds);                                       // what its family does besides
     const float* const forward = ship->matrix().forward;
     ship->heading = std::atan2(forward[0], forward[2]);
+    thiscall<void, ::game::exe::fn::network::BSP_UnitController_ApplyNetworkCorrection>(bodyOf(ship), 0);   // only a body that follows a network state (+60h)
     const float turn = yawRateNow(ship, controlsOf(ship).rudder);
     const Vec3& place = ship->place();
     thiscall<void, ::game::exe::fn::unitWake::appendSample>(&ship->wake, &place, vcall<float, exe::slot::unit::heading>(ship), turn);
@@ -170,8 +171,8 @@ void stepOxygen(Submarine* s, float height, float seconds) {
     const float now = gameTime();
     sub_oxygen::Boat before, after;
     const bool known = sub_oxygen::read(unit, now, before);
-    if (sub_oxygen::stepBoat(unit, now, under, s->airIsUnlimited != 0, global<float>(cls + 0x838),
-                             global<float>(cls + 0x83C), global<float>(settingsAt + 0x4BC), global<float>(settingsAt + 0x4C0), seconds))
+    if (sub_oxygen::stepBoat(unit, now, under, s->airIsUnlimited != 0, global<float>(cls + kRunOutAt),
+                             global<float>(cls + kReloadAt), global<float>(settingsAt + kAirNeededAt), global<float>(settingsAt + kAirEnoughAt), seconds))
         s->needsAir = 1;
     if (known && sub_oxygen::read(unit, now, after))                         // B20.8 event lines: O2 below 0.5, 0.25, 0.1
         if (const float level = sub_realism::levelCrossed(before.o2, after.o2))
@@ -220,7 +221,7 @@ void stepSubmarine(u8* vehiclePart, float seconds) {
     const float airBefore = s->air;
     thiscall<void, ::game::exe::fn::submarineUnit::stepAirSupply>(s, seconds);                                    // air
     if (sub_realism::settings().battery) {                                   // ours [realism] sub_battery: the loss goes with the speed
-        const float top = s->topSpeed * realism::submergedFactor(classIdOf(s), settings().submergedSpeed);
+        const float top = s->topSpeed * submergedShareOf(s);
         s->air = sub_realism::airAfter(airBefore, s->air, sub_realism::shareOf(speed, top), s->airIsUnlimited != 0);
         if (const float level = sub_realism::levelCrossed(airBefore, s->air))
             sub_realism::tell(sub_realism::kEvBattery, gameTime(), "boat %08X below %.2f (speed %.0f %% of its submerged top)", sub_realism::addressBits(s), level,
@@ -232,7 +233,7 @@ void stepSubmarine(u8* vehiclePart, float seconds) {
 }
 
 float horizontalSpeed(const Unit* unit) { const Vec3 v = ::script::velocity(unit); return std::sqrt(v.x * v.x + v.z * v.z); }
-// ours [realism] sub_sensors (sub_realism.h section 1): one observer and one submerged boat, for Recon_EvaluateSensors (lanec_planes)
+// ours [realism] sub_sensors (sub_realism.h section 1): one observer and one submerged boat, for ships/detection.cpp
 sub_realism::Hunt huntOfBoat(const void* observerUnit, const void* boatUnit, int state, float metresSq, float signature) {
     sub_realism::Hunt h;
     h.state = state;
@@ -242,7 +243,7 @@ sub_realism::Hunt huntOfBoat(const void* observerUnit, const void* boatUnit, int
     h.byShip = observer->is(::script::Kind::Ship) && !observer->is(::script::Kind::Submarine);
     if (h.byShip) h.observerSpeed = horizontalSpeed(observer);
     const auto* boat = static_cast<const Submarine*>(boatUnit);              // the caller asked IsKindOf(8)
-    const float top = boat->topSpeed * realism::submergedFactor(classIdOf(boat), settings().submergedSpeed);   // as stepSubmarine
+    const float top = boat->topSpeed * submergedShareOf(boat);   // as stepSubmarine
     h.share = ::sub_realism::shareOf(horizontalSpeed(boat), top);
     const float now = gameTime();
     h.slick = ::sub_realism::slickIsFresh(now, ::sub_realism::boatAt(boatUnit, now).slickAt, ::sub_realism::numbers());

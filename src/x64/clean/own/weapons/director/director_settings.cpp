@@ -105,7 +105,7 @@ void addShot(Entity* shooter, Shot* shot) {
         const float now = gameTime();
         state.lastShot[group] = now;
         constexpr int kindShip = 6;
-        if (::realism::settings().gunFlash && group >= 4 && group <= 7 && isKind(kindShip) &&
+        if ((::realism::settings().gunFlash || ::realism::settings().openFire) && group >= 4 && group <= 7 && isKind(kindShip) &&
             ::realism::mainBattery(shot->shotClass->range, shooter->artilleryRange)) state.lastMainShot = now;
     }
 }

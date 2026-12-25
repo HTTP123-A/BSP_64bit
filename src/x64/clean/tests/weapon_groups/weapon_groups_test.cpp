@@ -70,6 +70,7 @@ struct World {
     std::vector<Call> calls;
     std::map<u32, u32> answer;                    // fake functions (vtable slots, game functions) -> eax
     std::vector<u32> edx;                         // the edx of every call, in order
+    bool playersChoice = true;                    // WeaponDirector TargetRule::isPrimary: the player chose the fireTarget
     std::map<u32, bool> ready, broken;            // launchers: Gun_CanFire(now) 729A80 / not Gun_IsOperational 729F10
     struct Fired { u32 gun, orderGun, orderTarget; };
     std::vector<Fired> fired;                     // Gun vcall +1D8h (fire), with the player's order seen during the call
@@ -89,6 +90,7 @@ struct FakeEnv {
     void w16(u32 a, guns::u16 v) { w8(a, u8(v)); w8(a + 1, u8(v >> 8)); }
     void w32(u32 a, u32 v) { w->w32(a, v); }
     void wf(u32 a, float v) { u32 b; std::memcpy(&b, &v, 4); w32(a, b); }
+    bool isPlayersChoice(u32) { return w->playersChoice; }
     CallRet call(u32 target, u32 ecx, const u32* args, int n, int kind, u32 second = 0) {
         w->calls.push_back({target, ecx, (u32)kind, std::vector<u32>(args, args + n)});
         w->edx.push_back(second);
@@ -268,7 +270,8 @@ int main(int argc, char** argv) {
     namespace wg = weapon_groups;
     namespace wm = weapons::missile;
     std::mt19937 rng(20261216);
-    for (int seed = 0; seed < 4000; ++seed) {
+    const int seeds = argc > 2 && std::strcmp(argv[2], "quick") == 0 ? 20 : 4000;   // quick: the planted faults of run.py --plant
+    for (int seed = 0; seed < seeds; ++seed) {
         const Built world = build(rng);
         for (u32 g = 0; g < 8; ++g) {
             if (g < 6) for (u32 u : world.units)   // 6, 7: the old port said "no" without a call; the new one looks (test below)
@@ -362,7 +365,10 @@ int main(int argc, char** argv) {
         expect(wg::chosenType(e, ship, 6) == 972, "cycle wraps, the second Harpoon launcher is no new type", 0, 6);
         wg::cycleType(e, screen, 7);
         expect(wg::chosenType(e, ship, 7) == 973, "one SAM type stays", 0, 7);
-        expect(std::string(wg::missileLine(e, ship, 6)) == "^ANTI-SHIP  BGM-109 Tomahawk", "HUD line", 0, 6);
+        for (u32 g = w.r32(ship + 0x48); g; g = w.r32(g + 0x44)) w.ready[g] = true;
+        expect(text::inEnglish(wg::missileLine(e, ship, 6)) == "^ANTI-SHIP  BGM-109 Tomahawk", "HUD line", 0, 6);
+        for (u32 g = w.r32(ship + 0x48); g; g = w.r32(g + 0x44)) w.ready[g] = false;
+        expect(text::inEnglish(wg::missileLine(e, ship, 6)) == "^ANTI-SHIP  BGM-109 Tomahawk  NONE LEFT", "HUD line: nothing left to load", 0, 6);
         {   // the step key in a missile group (B10.47 owner: torpedoes, AA, guns came round in the missile cycle): 6 <-> 7 only
             World& m = w;
             for (u32 g = 1; g < 8; ++g) m.hasGroup[{screen, g}] = g != 5;        // AA, both flak groups, guns, torpedo, ASM, SAM
@@ -380,12 +386,52 @@ int main(int argc, char** argv) {
         // 954210: a missile launcher answers no stock group; other guns go on with the game's rule
         expect(wg::missileAccepts(e, gunAt[0]) == 0 && wg::missileAccepts(e, gunAt[1]) == 0 && wg::missileAccepts(e, gunAt[2]) == 0 &&
                wg::missileAccepts(e, gunAt[3]) == -1 && wg::missileAccepts(e, gunAt[5]) == -1, "954210: launchers refuse stock groups", 0, -1);
+        {   // GUNDOTS 23.12: script parts (SUBDOORS torpedo doors, missile hatches, Iowa 1984 decorations) are LIGHTARTILLERY copies of device 698: no gun of
+            // a stock group. The Type B I-111 (owner photo 23.12): one 14 cm gun + 6 doors in the artillery group = 1 + 6 sight icons; the AA mount stays AA
+            const u32 sub = object();
+            for (u32 f : {0x194u, 0x198u, 0x19Cu, 0x1A4u}) w.w32(sub + f, 9);
+            struct P { u32 function; bool aa, art; const char* name; };
+            const P parts[] = {{2, false, true, "14cm deck gun"}, {1, true, false, "25mm AA"}, {2, false, true, "Cruise missiles"}, {2, false, true, "Torpedo door"},
+                               {2, false, true, "Missile hatch"}, {2, false, true, "Mk 143 ABL (Tomahawk)"}, {2, false, true, "Mk 141 Harpoon"},
+                               {2, false, true, "Torpedo doors"}, {2, false, true, "Torpedo do"}, {7, false, false, "Torpedo door"}};
+            u32 at = sub + 0x48;
+            std::vector<u32> part;
+            for (const P& p : parts) {
+                const u32 gun = object(), cls = object(), name = object();
+                w.w32(at, gun); at = gun + 0x44; part.push_back(gun);
+                w.kinds[gun].push_back(0x20);
+                w.aa[gun] = p.aa; w.art[gun] = p.art;
+                w.w32(gun + 0x3F4, cls); w.w32(cls + 0x80, p.function); w.w32(cls + 0x54, name);   // no ammunition: no missile
+                for (u32 i = 0; p.name[i]; ++i) w.mem[name + i] = (u8)p.name[i];
+            }
+            const wg::GroupRow& art = wg::kGroups[3];
+            int arty = 0;
+            for (u32 g : part) arty += wg::gunMatches(e, g, art) ? 1 : 0;
+            expect(arty == 4, "GUNDOTS: artillery = deck gun, cruise-missile gun and the two names that only look like a door (not the 4 script parts)", arty, 4);
+            expect(wg::gunMatches(e, part[0], art) && wg::gunMatches(e, part[2], art) && !wg::gunMatches(e, part[3], art) && !wg::gunMatches(e, part[4], art) &&
+                   !wg::gunMatches(e, part[5], art) && !wg::gunMatches(e, part[6], art) && wg::gunMatches(e, part[7], art) && wg::gunMatches(e, part[8], art),
+                   "GUNDOTS: whole names only", 0, 3);
+            expect(wg::gunMatches(e, part[1], wg::kGroups[2]) && !wg::gunMatches(e, part[9], wg::kGroups[4]), "GUNDOTS: AA stays AA; a door of Function 7 is no tube", 0, 2);
+            expect(wg::missileAccepts(e, part[3]) == 0 && wg::missileAccepts(e, part[6]) == 0 && wg::missileAccepts(e, part[0]) == -1 && wg::missileAccepts(e, part[1]) == -1 &&
+                   wg::missileAccepts(e, part[2]) == -1, "GUNDOTS 954210: a script part refuses the stock aim message, guns keep the game's rule", 0, -1);
+            expect(wg::hasGroup(e, sub, 3) && wg::hasGroup(e, sub, 2), "GUNDOTS: the boat keeps its gun and AA groups", 0, 3);
+            const u32 doorsOnly = object();                                     // a boat whose only "artillery" is its doors (Type XXI 885) has no gun group
+            for (u32 f : {0x194u, 0x198u, 0x19Cu, 0x1A4u}) w.w32(doorsOnly + f, 9);
+            w.w32(doorsOnly + 0x48, part[3]);
+            const u32 keep = e.r32(part[3] + 0x44);
+            w.w32(part[3] + 0x44, part[4]); w.w32(part[4] + 0x44, 0);
+            expect(!wg::hasGroup(e, doorsOnly, 3), "GUNDOTS: doors alone make no artillery group", 0, 3);
+            w.w32(part[3] + 0x44, keep); w.w32(part[4] + 0x44, part[5]);
+        }
         // 959C20 for 6 / 7 (B10.47: SAM fire did nothing, Tomahawk only in the ship's own salvos): one missile per press of fire, from a ready
         // launcher of the chosen type, no stock aim rule (no gun-aim pass, no trigger)
         w.w32(vt + 0x1D8, kFireFn);
         wg::cycleType(e, screen, 6);   // Harpoon
         const u32 message = object();
         w.w32(message + 0x1C, 6);
+        const u32 view0 = object(), pick0 = object(), enemy0 = object();        // he points at an enemy ship
+        w.w32(ship + 0x54, 1); w.w32(enemy0 + 0x54, 2); w.kinds[enemy0] = {5, 6};
+        w.w32(game::exe::var::view, view0); w.w32(view0 + 0xCC, pick0); w.w32(pick0 + 0x4C, enemy0);
         auto fire = [&](u32 group, u8 pressed) { w.mem[message + 0x35] = pressed; w.fired.clear(); w.calls.clear(); return wg::fireMissile(e, ship, message, group); };
         bool triggered = false;
         expect(fire(6, 0) == 0 && w.fired.empty(), "6: no press, no missile", 0, 6);
@@ -418,23 +464,24 @@ int main(int argc, char** argv) {
         w.w32(message + 0x1C, 7);
         setTime(100.0f);
         w.ready[gunAt[2]] = false;
-        expect(fire(7, 1) == 0 && w.fired.empty() && msl::isHeld(ship, 973, 100.0f), "7: press with the cell empty: held for the player", 0, 7);
-        expect(msl::heldFromOthers(gunAt[2], ship, 973, 101.0f) && !msl::heldFromOthers(gunAt[2], ship, 972, 101.0f) &&
-               !msl::heldFromOthers(gunAt[2], ship + 1, 973, 101.0f), "7: gun fire of others refused for that missile on that unit only", 0, 7);
-        setTime(104.0f);
-        expect(fire(7, 0) == 0 && w.fired.empty() && msl::isHeld(ship, 973, 104.0f), "7: still reloading: no shot, still held", 0, 7);
+        expect(fire(7, 1) == 0 && w.fired.empty() && msl::isHeld(ship, 973, 100.0f), "7: press with the cell empty: the press waits", 0, 7);
+        expect(msl::heldFromOthers(gunAt[2], ship, 973, 101.0f, 0) && !msl::heldFromOthers(gunAt[2], ship, 972, 101.0f, 0) &&
+               !msl::heldFromOthers(gunAt[2], ship + 1, 973, 101.0f, 0), "7: gun fire of others refused for that missile on that unit only", 0, 7);
+        setTime(101.0f);
+        expect(fire(7, 0) == 0 && w.fired.empty() && msl::isHeld(ship, 973, 101.0f), "7: still reloading: no shot, the press still waits", 0, 7);
         w.ready[gunAt[2]] = true;
-        setTime(108.0f);
-        expect(fire(7, 0) == gunAt[2] && w.fired.size() == 1 && w.fired[0].orderGun == gunAt[2] && !msl::isHeld(ship, 973, 108.0f),
+        setTime(101.5f);
+        expect(fire(7, 0) == gunAt[2] && w.fired.size() == 1 && w.fired[0].orderGun == gunAt[2] && !msl::isHeld(ship, 973, 101.5f),
                "7: cell loaded: the player's SAM leaves without a new press, hold released", (int)w.fired.size(), 7);
-        expect(!msl::heldFromOthers(gunAt[2], ship, 973, 108.0f), "7: crews fire again after the player's shot", 0, 7);
+        expect(!msl::heldFromOthers(gunAt[2], ship, 973, 101.6f, 0), "7: crews fire again after the player's shot", 0, 7);
         expect(fire(7, 0) == 0 && w.fired.empty(), "7: no press, no hold: no second shot", 0, 7);
         w.ready[gunAt[2]] = false;
         setTime(200.0f);
         fire(7, 1);
         w.ready[gunAt[2]] = true;
+        setTime(202.1f);
+        expect(fire(7, 0) == 0 && w.fired.empty() && msl::playerHold().unit.load() == 0, "7: a press is forgotten after 2 s, no missile leaves unexpectedly", 0, 7);
         setTime(210.5f);
-        expect(fire(7, 0) == 0 && w.fired.empty() && msl::playerHold().unit.load() == 0, "7: the hold runs out after kHoldSeconds", 0, 7);
         w.ready[gunAt[2]] = false;
         fire(7, 1);
         wg::leaveMissileGroups(e, ship);
@@ -444,17 +491,66 @@ int main(int argc, char** argv) {
         w.ready[gunAt[0]] = false;
         fire(6, 0);                                                   // group 6, Tomahawk chosen: the SAM hold is not this type
         expect(!msl::isHeld(ship, 973, 211.0f), "another type chosen: the hold ends", 0, 6);
+        // owner 25.12 (Marshall): while the missile group is chosen nobody else fires a missile launcher of the ship, with or without a press
+        {
+            const u32 player = ship, other = object();
+            msl::releaseHold();
+            msl::selectMissiles(player, 1, [&](int) { return ship; });
+            expect(msl::heldFromOthers(gunAt[2], ship, 973, 300.0f, player) && msl::heldFromOthers(gunAt[2], ship, 973, 9000.0f, player), "chosen: the crew's SAM is held as long as the group is chosen", 0, 7);
+            expect(msl::heldFromOthers(gunAt[4], ship, 970, 300.0f, player), "chosen: the other missile of the ship is held too (one launcher)", 0, 7);
+            expect(!msl::heldFromOthers(gunAt[2], other, 973, 300.0f, player), "chosen: other ships fire", 0, 7);
+            msl::playerShot() = {gunAt[2], 0, msl::rule::Refusal::None};
+            expect(!msl::heldFromOthers(gunAt[2], ship, 973, 300.0f, player), "chosen: the player's own shot goes", 0, 7);
+            msl::playerShot() = {};
+            expect(!msl::heldFromOthers(gunAt[2], ship, 973, 300.0f, other), "he steers another unit now: nothing stays held (no release seen)", 0, 7);
+            msl::selectNoMissiles();
+            expect(!msl::heldFromOthers(gunAt[2], ship, 973, 300.0f, player), "group left: the crew fires again", 0, 7);
+            expect(msl::crewMayTake(2, 2) && !msl::crewMayTake(1, 2) && !msl::crewMayTake(0, 2) && msl::crewMayTake(1, 1) && msl::crewMayTake(1, 0), "the crew leaves one loaded cell, not on a ship with one cell", 0, 7);
+        }
+        // the HUD line while loading: the least time of the working launchers of that missile
+        {
+            auto setFloat = [&](u32 a, float v) { u32 b; std::memcpy(&b, &v, 4); w.w32(a, b); };
+            const u32 left = object();
+            const u32 oldLeft = w.r32(gunAt[2] + 0x414), oldCount = w.r32(gunAt[2] + 0x448);
+            w.w32(gunAt[2] + 0x414, left); w.w32(gunAt[2] + 0x448, 2); setFloat(left, 7.4f); setFloat(left + 4, 4.2f);
+            w.ready[gunAt[2]] = false; w.broken[gunAt[2]] = false;
+            expect(std::fabs(wg::secondsToReady(e, ship, 973) - 4.2f) < 1e-5f, "HUD: seconds of the barrel that is ready first", 0, 7);
+            w.ready[gunAt[2]] = true;
+            expect(wg::secondsToReady(e, ship, 973) == 0.0f, "HUD: loaded = no seconds", 0, 7);
+            w.ready[gunAt[2]] = false; setFloat(left, 3.40282347e+38f); setFloat(left + 4, 3.40282347e+38f);
+            expect(wg::secondsToReady(e, ship, 973) == wg::kNoneLeft, "HUD: every barrel without ammunition = none left", 0, 7);
+            w.broken[gunAt[2]] = true;
+            expect(wg::secondsToReady(e, ship, 973) == wg::kBroken, "HUD: no working launcher = out of action", 0, 7);
+            w.broken[gunAt[2]] = false;
+            // how many are left (owner 25.12: only a true number): the torpedo stock for a launcher of the Function TORPEDO, nothing for the others
+            const auto oldKinds = w.kinds[ship];
+            const u32 cls = w.r32(gunAt[2] + 0x3F4), oldFunction = w.r32(cls + 0x80);
+            w.kinds[ship] = {5, 6};
+            setFloat(left, 7.4f); setFloat(left + 4, 3.40282347e+38f); w.w32(ship + 0x104C, 12);
+            w.w32(cls + 0x80, 5);
+            expect(wg::missilesLeft(e, ship, 973) == wg::kNoNumber, "HUD: a launcher refilled for ever has no number", wg::missilesLeft(e, ship, 973), 7);
+            w.w32(cls + 0x80, 7);
+            expect(wg::missilesLeft(e, ship, 973) == 13, "HUD: left = the stock and what is in the launcher, an empty barrel not", wg::missilesLeft(e, ship, 973), 6);
+            w.w32(ship + 0x104C, 0);
+            expect(wg::missilesLeft(e, ship, 973) == 1, "HUD: the last one is in the launcher", wg::missilesLeft(e, ship, 973), 6);
+            w.w32(ship + 0x104C, 0xFFFFFFFFu);
+            expect(wg::missilesLeft(e, ship, 973) == wg::kNoNumber, "HUD: a stock without end has no number", wg::missilesLeft(e, ship, 973), 6);
+            w.w32(ship + 0x104C, 12); w.broken[gunAt[2]] = true;
+            expect(wg::missilesLeft(e, ship, 973) == wg::kNoNumber, "HUD: no working launcher: no number", wg::missilesLeft(e, ship, 973), 6);
+            w.broken[gunAt[2]] = false; w.w32(cls + 0x80, oldFunction); w.kinds[ship] = oldKinds;
+            w.ready[gunAt[2]] = true; w.w32(gunAt[2] + 0x414, oldLeft); w.w32(gunAt[2] + 0x448, oldCount);
+        }
         // SAM target without an order: the aircraft under the crosshair (pick screen +4Ch); not a ship, not for group 6
         {
             const u32 view = object(), pick = object(), plane = object(), enemyShip = object();
-            w.w32(game::exe::var::view, view); w.w32(view + 0xCC, pick);
+            w.w32(game::exe::var::view, view); w.w32(view + 0xCC, pick); w.w32(plane + 0x54, 2); w.w32(enemyShip + 0x54, 2);
             w.kinds[plane] = {5, 15}; w.kinds[enemyShip] = {5, 6};
             w.w32(pick + 0x4C, plane);
-            expect(wg::missileTarget(e, ship, 7) == plane && wg::missileTarget(e, ship, 6) == 0, "7: the aircraft under the crosshair is the SAM's target", 0, 7);
+            expect(wg::playersAim(e, ship, 973).target == plane && wg::playersAim(e, ship, 970).target == 0, "7: the aircraft under the crosshair is the SAM's target", 0, 7);
             w.w32(pick + 0x4C, enemyShip);
-            expect(wg::missileTarget(e, ship, 7) == 0, "7: a ship under the crosshair is no SAM target", 0, 7);
+            expect(wg::playersAim(e, ship, 973).target == 0, "7: a ship under the crosshair is no SAM target", 0, 7);
             w.w32(pick + 0x4C, plane); w.mem[plane + 0x5D] = 1;
-            expect(wg::missileTarget(e, ship, 7) == 0, "7: a dead aircraft is no target", 0, 7);
+            expect(wg::playersAim(e, ship, 973).target == 0, "7: a dead aircraft is no target", 0, 7);
             w.w32(game::exe::var::view, 0);
         }
         w.w32(message + 0x1C, 6);
@@ -504,7 +600,14 @@ int main(int argc, char** argv) {
             gun(harpoon, false, false, 7);                               // TORPEDO = function 7
             gun(harpoon, false, false, 7);
             gun(standard, true, false, 5);                               // FLAK
-            gun(nullptr, true, false, 5);                                // CIWS
+            const u32 ciws = gun(nullptr, true, false, 1), light = gun(nullptr, true, false, 1);   // Phalanx and a 20 mm: both device Function AAMACHINEGUN
+            for (const auto& [mount, bullet] : {std::pair{ciws, "CIWS"}, std::pair{light, "20mm/70 Oerlikon AA"}}) {
+                const u32 name = object();
+                w.w32(w.r32(w.r32(w.r32(mount + 0x3F4) + 0x74) + 0x34) + 20, name);
+                for (u32 i = 0; bullet[i]; ++i) w.mem[name + i] = (u8)bullet[i];
+            }
+            expect(wg::missileAccepts(e, ciws) == 0, "a CIWS answers no aim message: it does not turn with the mouse (owner 25.12)", wg::missileAccepts(e, ciws), 2);
+            expect(wg::missileAccepts(e, light) == -1, "a 20 mm of the same Function stays the player's", wg::missileAccepts(e, light), 2);
             expect(wg::hasGroup(e, ship, 2) && wg::hasGroup(e, ship, 3), "Burke: guns keep 2 and 3", 0, 2);
             expect(!wg::hasGroup(e, ship, 4), "Burke: Harpoon left group 4", 0, 4);
             expect(wg::hasGroup(e, ship, 6) && wg::hasGroup(e, ship, 7), "Burke: groups 6 and 7", 0, 6);
@@ -514,7 +617,9 @@ int main(int argc, char** argv) {
             const s32 second = wg::chosenType(e, ship, 6);
             wg::cycleType(e, screen, 6);
             expect(first == tomahawk->vehicle && second == harpoon->vehicle && wg::chosenType(e, ship, 6) == first, "Burke: G cycles Tomahawk, Harpoon", 0, 6);
-            expect(std::string(wg::missileLine(e, ship, 6)) == std::string("^ANTI-SHIP  ") + tomahawk->name, "Burke: HUD line", 0, 6);
+            for (u32 g = w.r32(ship + 0x48); g; g = w.r32(g + 0x44)) w.ready[g] = true;
+            expect(text::inEnglish(wg::missileLine(e, ship, 6)) == std::string("^ANTI-SHIP  ") + tomahawk->name, "Burke: HUD line", 0, 6);
+            for (u32 g = w.r32(ship + 0x48); g; g = w.r32(g + 0x44)) w.ready[g] = false;
             expect(wg::missileAccepts(e, radar) == -1, "a part that is no gun is left to the game", 0, -1);
             expect(w.wild == 0, "no read through a part that is no gun (Lenovo crash 38FD86B4)", (int)w.wild, 6);
             // M1: who fires each launcher when the shot is a Missile: the one crew of its Function (crewFor, gun.h)
@@ -776,7 +881,7 @@ int main(int argc, char** argv) {
                 ++s->kills; MockLua::pushboolean(s, 1); MockLua::setfield(s, a, "Dead"); return 0;
             }}};
             G["MissionNarrative"] = Val{Fn{[](MockState* s, int a) {
-                ++s->narratives; if (const char* n = MockLua::tostr(s, a)) s->lastNarrative = n; return 0;
+                ++s->narratives; if (const char* n = MockLua::tostr(s, a)) s->lastNarrative = text::inEnglish(n); return 0;
             }}};
             G["SmartAamFlightLog"] = Val{Fn{[](MockState*, int) { return 0; }}};
             G["SmartAamTraceWrite"] = Val{Fn{[](MockState*, int) { return 0; }}};
@@ -874,6 +979,7 @@ int main(int argc, char** argv) {
             wm::Launch launch{973.0, 1e7, ownerIdx, targetIdx};
             bool ok = wm::stepShot<MockLua>(&L, guideFor, body, "s10000000", &launch);
             expect(ok && std::fabs(body.v - 144.0) < 1e-3 && !body.ended, "M5 SAM 973: launch tick locks plane at 144 m/s", 0, 973);
+            expect(launch.targetId == 20.0 && launch.planeId == 21.0, "SAM 973 at a squadron counts for the one plane it flies at", static_cast<int>(launch.planeId), 973);
             MockLua::settop(&L, 0);
             for (int k = 1; k <= 80 && !body.ended; ++k) {
                 L.now += 0.1; body.fly(0.1);
@@ -881,6 +987,56 @@ int main(int argc, char** argv) {
                 if (!ok) break;
             }
             expect(ok && body.ended && L.impacts == 1 && MockLua::gettop(&L) == 0 && body.why && std::string(body.why) == "hit", "M5 SAM 973: guides via SamStepBody to proximity impact (end: hit)", L.impacts, 973);
+        }
+        // 1b) owner 25.12: the SM-1 went at PT boats. A boat as the launcher's target or as the ship's own: no lock, whatever luaStandardGetPlane says
+        for (const char* type : {"TorpedoBoat", "Destroyer", "LandFort", "Submarine", "Cargo"})
+            for (int fromCarrier = 0; fromCarrier < 2; ++fromCarrier) {
+                MockState L; initLua(L);
+                auto ship = mkUnit(10, "Burke", 0, 0, 10, 0);
+                auto boat = mkUnit(23, "Boat", 1, 0, 5, 900);
+                std::get<TablePtr>(boat->fields["Class"].v)->fields["Type"] = Val{std::string(type)};
+                std::get<TablePtr>(L.globals->fields["thisTable"].v)->items[23] = Val{boat};
+                if (fromCarrier) ship->fields["_attack"] = Val{boat};
+                ShotBody body{{0, 15, 0}, {0, 0, 1}, 0, false};
+                L.stack.push_back(Val{ship}); const int oIdx = MockLua::gettop(&L);
+                int tIdx = 0;
+                if (!fromCarrier) { L.stack.push_back(Val{boat}); tIdx = MockLua::gettop(&L); }
+                wm::Launch launch{973.0, 1e7 + 60, oIdx, tIdx};
+                const bool ok = wm::stepShot<MockLua>(&L, guideFor, body, "s10000060", &launch);
+                MockLua::settop(&L, 0);
+                expect(ok && launch.targetId == 0.0 && launch.planeId == 0.0, "SAM 973 at a boat / a fort: no lock (owner 25.12)", static_cast<int>(launch.targetId), 973);
+                expect(ok && flyOut(L, body, "s10000060", 80) && body.ended && L.impacts == 0, "SAM 973 without an aircraft hits nothing", L.impacts, 973);
+            }
+        // 1c) owner 25.12: a hill between the launcher and the aircraft: over it first, then onto the aircraft (msl_sam.h, msl_terrain.h SamSteer)
+        {
+            struct HillBody : ShotBody {
+                bool looks = true;
+                static double height(double z) { return 500 - 0.5 * std::fabs(z - 1500); }                // a ridge 500 m high, 1.5 km off
+                bool groundAt(double, double z, double& h) const { h = height(z); return h > 0; }
+                bool samTerrainCfg(msl::TerrainCfg& c) const { c.on = looks, c.clearance = 30, c.step = 100, c.climbDeg = 75; return looks; }
+            };
+            for (const bool looks : {true, false}) {
+                MockState L; initLua(L);
+                auto ship = mkUnit(10, "Perry", 0, 0, 10, 0);
+                auto plane = mkUnit(24, "Zero_2", 1, 0, 150, 3500);
+                std::get<TablePtr>(L.globals->fields["thisTable"].v)->items[24] = Val{plane};
+                HillBody body{};
+                static_cast<ShotBody&>(body) = ShotBody{{0, 15, 0}, {0, 0, 1}, 0, false};
+                body.looks = looks;
+                L.stack.push_back(Val{ship}); const int oIdx = MockLua::gettop(&L);
+                L.stack.push_back(Val{plane}); const int tIdx = MockLua::gettop(&L);
+                wm::Launch launch{973.0, 1e7 + 61, oIdx, tIdx};
+                bool ok = wm::stepShot<MockLua>(&L, guideFor, body, "s10000061", &launch);
+                MockLua::settop(&L, 0);
+                double least = 1e9;
+                for (int k = 0; ok && k < 300 && !body.ended; ++k) {
+                    L.now += 0.05; body.fly(0.05);
+                    if (HillBody::height(body.p.z) > 0) least = std::min(least, body.p.y - HillBody::height(body.p.z));
+                    ok = wm::stepShot<MockLua>(&L, guideFor, body, "s10000061", nullptr);
+                }
+                if (looks) expect(ok && body.ended && L.impacts == 1 && least > 1, "SAM 973 with a hill in the way: over it, then onto the aircraft", static_cast<int>(least), 973);
+                else expect(least < 0, "SAM 973 without the look at the ground flies into the hill (the fault of before)", static_cast<int>(least), 973);
+            }
         }
         // 2) Ship SAM 997 without lock: airbursts cleanly; SAM 973 past flightTime enters fuel-cutoff coast (MoveTo ignored on shot) and ends at water
         {
@@ -1060,9 +1216,98 @@ int main(int argc, char** argv) {
                 }
                 expect(stackOk && got[35] == 3 && got[34] == 1 && got[37] == 0 && fifth == 36, "salvo plan: cruiser 3, destroyer 1, none out of reach, 5th to its launcher's target",
                        got[35] * 100 + got[34] * 10 + fifth, 972);
+                {   // the player's shot whose target is gone at the launch tick: the plan gives it no other one
+                    MockState L; initLua(L); addTomahawk(L);
+                    flying.clear();
+                    auto ship = mkUnit(15, "Burke5", 0, 0, 10, 0);
+                    addWorld(L, {{"cruiser", mkUnit(35, "Myoko", 1, 500, 0, 9000)}});
+                    ShotBody body{{0, 35, 0}, {0, 1, 0}, 40, false};
+                    L.stack.push_back(Val{ship});
+                    wm::Launch launch{972.0, 1e7 + 80, MockLua::gettop(&L), 0};
+                    launch.ordered = true;
+                    expect(wm::stepShot<MockLua>(&L, guideFor, body, "s10000080", &launch) && launch.targetId == 0.0, "the player's shot whose target is gone gets no other from the plan",
+                           static_cast<int>(launch.targetId), 972);
+                }
+                {   // the player's Harpoon: its target sinks in flight, another enemy is near: it takes no other ship, it climbs and bursts
+                    MockState L; initLua(L); addTomahawk(L);
+                    auto& specs = std::get<TablePtr>(L.globals->fields["SmartMissile"].v)->items;
+                    auto harpoon = std::make_shared<MockTable>(*std::get<TablePtr>(specs[972].v));
+                    harpoon->fields["name"] = Val{std::string("Harpoon")}; harpoon->fields["range"] = Val{9000.0}; harpoon->fields.erase("land");
+                    specs[970] = Val{harpoon};
+                    flying.clear();
+                    auto ship = mkUnit(15, "Perry", 0, 0, 10, 0);
+                    auto chosen = mkUnit(36, "Kongo", 1, 0, 0, 6000), near_ = mkUnit(35, "Myoko", 1, 300, 0, 5000);
+                    addWorld(L, {{"cruiser", near_}, {"battleship", chosen}});
+                    auto& table = std::get<TablePtr>(L.globals->fields["thisTable"].v)->items;
+                    table[36] = Val{chosen}; table[35] = Val{near_};
+                    ShotBody body{{0, 35, 0}, {0, 0.5, 0.86}, 40, false};
+                    L.stack.push_back(Val{ship}); const int oIdx = MockLua::gettop(&L);
+                    L.stack.push_back(Val{chosen}); const int tIdx = MockLua::gettop(&L);
+                    wm::Launch launch{970.0, 1e7 + 70, oIdx, tIdx};
+                    launch.ordered = true;
+                    bool ok = wm::stepShot<MockLua>(&L, guideFor, body, "s10000070", &launch) && launch.targetId == 36.0;
+                    ok = ok && flyOut(L, body, "s10000070", 100) && !body.ended;      // 10 s on its way
+                    const double before = std::hypot(body.p.x, body.p.z - 6000.0);
+                    chosen->fields["Dead"] = Val{true}; table.erase(36);
+                    double nearest = 1e9;
+                    for (int k = 0; ok && k < 600 && !body.ended; ++k) { ok = flyOut(L, body, "s10000070", 1); nearest = std::min(nearest, std::hypot(body.p.x - 300.0, body.p.z - 5000.0)); }
+                    expect(ok && before < 5500 && body.ended && L.impacts == 0 && nearest > 300.0 && body.p.y >= msl::kBurstHeight,
+                           "the player's Harpoon whose target is gone takes no other ship", static_cast<int>(nearest), 970);
+                }
                 expect(ordered, "salvo plan: a cruiser at 40 % wants 2; the player's shot keeps his target", 0, 972);
                 expect(!planLines.empty() && planLines[0] == "AUTO Burke5 plan Myoko id 35 (ca hp 100%): wants 3, flying/queued 0, now 1",
                        "salvo plan: the gate's plan line (ship, target, id, kind code, hp, W, C, K)", static_cast<int>(planLines.size()), 972);
+            }
+            {   // owner 25.12: every missile of the player's order goes to his target: five at a destroyer the plan gives one, richer targets beside it
+                MockState L; initLua(L); addTomahawk(L);
+                flying.clear();
+                auto ship = mkUnit(15, "Burke5", 0, 0, 10, 0), chosen = mkUnit(34, "Fubuki", 1, 0, 0, 6000);
+                addWorld(L, {{"destroyer", chosen}, {"cruiser", mkUnit(35, "Myoko", 1, 500, 0, 7000)}, {"battleship", mkUnit(36, "Kongo", 1, -500, 0, 7000)}});
+                int onHis = 0;
+                for (int k = 0; k < 5; ++k) {
+                    ShotBody body{{0, 35, 0}, {0, 1, 0}, 40, false};
+                    L.stack.push_back(Val{ship}); const int oIdx = MockLua::gettop(&L);
+                    L.stack.push_back(Val{chosen}); const int tIdx = MockLua::gettop(&L);
+                    wm::Launch launch{972.0, 1e7 + 100 + k, oIdx, tIdx};
+                    launch.ordered = true;
+                    onHis += wm::stepShot<MockLua>(&L, guideFor, body, ("s1000010" + std::to_string(k)).c_str(), &launch) && launch.targetId == 34.0;
+                    MockLua::settop(&L, 0);
+                    ++flying[static_cast<int>(launch.targetId)];
+                }
+                expect(onHis == 5, "salvo plan: all five missiles of the player's order go to his destroyer", onHis, 972);
+            }
+            {   // owner 25.12: no Harpoon at PT boats and landing craft while a gun of the AI ship reaches them (gun.h gunReaches: here all inside 5 km)
+                static std::map<int32_t, double> away;
+                wm::planEnv().gunReaches = [](int32_t ship, int32_t target) { return ship != 17 && away[target] < 5000; };
+                const auto plan = [&](int shipId, std::vector<std::pair<std::string, double>> world, bool ordered, s32 orderedAt) {   // room (sum of W - C), target of one launch
+                    MockState L; initLua(L); addTomahawk(L);
+                    flying.clear(); away.clear();
+                    std::vector<std::pair<std::string, TablePtr>> units;
+                    int id = 50;
+                    for (const auto& [kind, z] : world) { away[id] = z; units.push_back({kind, mkUnit(id, kind.c_str(), 1, 0, 0, z)}); ++id; }
+                    addWorld(L, units);
+                    auto ship = mkUnit(shipId, "Kongo", 0, 0, 10, 0);
+                    L.stack.push_back(Val{ship}); const int oIdx = MockLua::gettop(&L);
+                    msl::LuaHost<MockLua> h{};
+                    h.L = &L;
+                    wm::PlanResult r;
+                    wm::planTargets<MockLua>(h, oIdx, 972, msl::Vec3{0, 30, 0}, r);
+                    int tIdx = 0;
+                    if (ordered) { L.stack.push_back(Val{units[orderedAt].second}); tIdx = MockLua::gettop(&L); }
+                    ShotBody body{{0, 35, 0}, {0, 1, 0}, 40, false};
+                    wm::Launch launch{972.0, 1e7 + 90, oIdx, tIdx};
+                    launch.ordered = ordered;
+                    const bool ok = wm::stepShot<MockLua>(&L, guideFor, body, "s10000090", &launch);
+                    return std::pair<int, int>{ok ? r.room : -1, static_cast<int>(launch.targetId)};
+                };
+                using P = std::pair<int, int>;
+                expect(plan(16, {{"torpedoboat", 4000}, {"landingship", 4500}}, false, 0) == P{0, 0}, "salvo plan: PT boat and landing craft in gun range: no missile", 0, 972);
+                expect(plan(16, {{"torpedoboat", 4000}, {"destroyer", 9000}}, false, 0) == P{1, 51}, "salvo plan: PT boat in gun range, a destroyer behind it: the destroyer", 0, 972);
+                expect(plan(16, {{"torpedoboat", 7000}}, false, 0) == P{1, 50}, "salvo plan: a PT boat no gun reaches: one missile", 0, 972);
+                expect(plan(16, {{"cargo", 4000}, {"cruiser", 4500}}, false, 0).first == 4, "salvo plan: cargo and cruiser stay targets in gun range", 0, 972);
+                expect(plan(16, {{"torpedoboat", 4000}, {"destroyer", 9000}}, true, 0).second == 50, "salvo plan: the player's ordered shot at a PT boat is his", 0, 972);
+                expect(plan(17, {{"torpedoboat", 4000}}, false, 0) == P{1, 50}, "salvo plan: the ship he steers never asks for the guns (its salvos stay as before)", 0, 972);
+                wm::planEnv().gunReaches = nullptr;
             }
             {   // a ship's SAM cap = SmartFc.ships[class].midcourse when FC is on (one number for FcCan and gun_fire.h's gate), else 2
                 int caps[3] = {};
@@ -1405,13 +1650,81 @@ int main(int argc, char** argv) {
         w.w32(vt + 0x5C, kKindOfFn);
         u32 next = 0x31000000;
         auto unit = [&](std::vector<u32> kinds, s32 id) { const u32 u = next, c = next + 0x800; next += 0x1000; w.w32(u, vt); w.kinds[u] = kinds; w.w32(u + 0x538, c); w.w32(c + 0x70, (u32)id); return u; };
-        const u32 harpoon = unit({5, 24, 15, 23}, 970), sm = unit({5, 24, 15, 23}, 973), aam = unit({5, 24, 15, 23}, 1010), ohka = unit({5, 24, 15, 23}, 156),
-                  zero = unit({5, 24, 15}, 100), ship = unit({5, 6}, 969), shell = unit({41, 42}, 0);
+        const u32 harpoon = unit({5, 15, 23}, 970), sm = unit({5, 15, 23}, 973), aam = unit({5, 15, 23}, 1010), ohka = unit({5, 15, 23}, 156),
+                  zero = unit({5, 15}, 100), ship = unit({5, 6}, 969), shell = unit({41, 42}, 0);
         expect(wg::samTarget(e, harpoon) == wg::SamTarget::Missile && wg::samTarget(e, ohka) == wg::SamTarget::Missile, "SAM: anti-ship missile / kamikaze first", 0, 7);
         expect(wg::samTarget(e, zero) == wg::SamTarget::Plane, "SAM: then planes", 0, 7);
         expect(wg::samTarget(e, sm) == wg::SamTarget::No && wg::samTarget(e, aam) == wg::SamTarget::No, "SAM: not at SAMs / AAMs", 0, 7);
         expect(wg::samTarget(e, ship) == wg::SamTarget::No && wg::samTarget(e, shell) == wg::SamTarget::No && wg::samTarget(e, 0) == wg::SamTarget::No, "SAM: not ships / shots", 0, 7);
+        auto squadronOf = [&](u32 plane) { const u32 q = unit({24, 2, 1, 0}, -1); w.w32(q + 0x3D0, plane); return q; };   // 007EFB00: no unit, no plane
+        expect(wg::samTarget(e, squadronOf(zero)) == wg::SamTarget::Plane && wg::samTarget(e, squadronOf(harpoon)) == wg::SamTarget::Missile && wg::samTarget(e, squadronOf(sm)) == wg::SamTarget::No,
+               "SAM: a squadron is what its first plane is", 0, 7);
         expect(w.wild == 0, "SAM: no wild reads", 0, 7);
+    }
+    // ---- owner 25.12: what each ship missile may be fired at (missiles/target_rule.h)
+    {
+        namespace rule = weapons::missile::rule;
+        using rule::Thing;
+        for (const AssetMissile& d : kAssetMissiles) {
+            const u32 group = wg::missileGroupOfClass(d.vehicle);
+            expect((group == (u32)wg::WeaponGroup::Sam) == rule::isSam(d.vehicle), "rule: the SAMs are the missiles of group 7", d.vehicle, 7);
+            expect((group == (u32)wg::WeaponGroup::AntiShip) == rule::isAntiShip(d.vehicle), "rule: the others of the ship are group 6", d.vehicle, 6);
+            expect(wg::isOtherMissile(d.vehicle) == rule::has(rule::kNoSamTarget, d.vehicle), "rule: SAMs and planes' missiles are no SAM target", d.vehicle, 7);
+        }
+        World w;
+        FakeEnv e{&w};
+        const u32 vt = 0x30000000;
+        w.w32(vt + 0x5C, kKindOfFn);
+        u32 next = 0x31000000;
+        auto unit = [&](std::vector<u32> kinds, s32 id, float height) {
+            const u32 u = next, c = next + 0x800; next += 0x1000;
+            u32 h; std::memcpy(&h, &height, 4);
+            w.w32(u, vt); w.kinds[u] = kinds; w.w32(u + 0x538, c); w.w32(c + 0x70, (u32)id); w.w32(u + 0x100, h);
+            return u;
+        };
+        auto squadronOf = [&](u32 plane) { const u32 q = unit({24, 2, 1, 0}, -1, 0); w.w32(q + 0x3D0, plane); return q; };   // what an order on aircraft is on
+        struct Row { const char* name; u32 target; bool sam, harpoon, tomahawk; };
+        const Row rows[] = {
+            {"plane", unit({5, 15}, 100, 300), true, false, false},       {"incoming Harpoon", unit({5, 15, 23}, 970, 8), true, false, false},
+            {"SAM in flight", unit({5, 15, 23}, 973, 500), false, false, false},
+            {"squadron of planes", squadronOf(unit({5, 15}, 100, 300)), true, false, false}, {"squadron of an incoming Harpoon", squadronOf(unit({5, 15, 23}, 970, 8)), true, false, false},
+            {"squadron of a SAM", squadronOf(unit({5, 15, 23}, 973, 500)), false, false, false}, {"squadron without a plane", squadronOf(0), false, false, false},
+            {"PT boat", unit({5, 6}, 75, 0), false, true, true},              {"surfaced submarine", unit({5, 6, 8}, 885, -1), false, true, true},
+            {"submerged submarine", unit({5, 6, 8}, 885, -20), false, false, false},
+            {"fort", unit({5}, 500, 12), false, false, true},                 {"nothing", 0, false, false, false}};
+        for (const Row& r : rows) {
+            const Thing t = wg::thingOf(e, r.target);
+            for (s32 sam : {973, 997, 998}) expect(rule::accepts(sam, t) == r.sam, r.name, sam, 7);
+            for (s32 asm_ : {970, 980, 981, 983}) expect(rule::accepts(asm_, t) == r.harpoon, r.name, asm_, 6);
+            for (s32 land : {972, 1000, 1015}) expect(rule::accepts(land, t) == r.tomahawk, r.name, land, 6);
+        }
+        // the player presses with a SAM (owner 25.12): only at what the missile can get to (missile_reach.h); an anti-ship missile is not held back
+        {
+            namespace reach = weapons::missile::reach;
+            struct Air { u32 id; float metres, away; bool isPlane, hidden; };   // away: m/s it flies away
+            const Air all[] = {{0, 0, 0, false, false}, {1, 5000, 0, true, false}, {2, 6400, 0, true, false}, {3, 6600, 0, true, false}, {4, 6400, 150, true, false},
+                               {5, 9000, 0, true, false}, {6, 3000, 0, true, true}, {7, 3000, 0, false, false}, {8, 12000, 0, false, false}};
+            const auto press = [&](s32 vehicle, u32 chosen, u32 a, u32 b, u32 c) {
+                const u32 picks[] = {a, b, c};
+                return rule::playersTarget(vehicle, chosen, picks, [&](u32 i) { return rule::isSam(vehicle) == all[i].isPlane; },
+                    [&](u32 i) { return reach::canHit(vehicle, reach::V{0, 10, 0}, reach::V{all[i].metres, 10, 0}, reach::V{all[i].away, 0, 0}); }, [&](u32 i) { return !all[i].hidden; });
+            };
+            const auto is = [](const rule::Aimed<u32>& a, u32 target, rule::Refusal why) { return a.target == target && a.refused == why; };
+            using enum rule::Refusal;
+            expect(wm::rule::flies(false, false, 91) && !wm::rule::flies(true, false, 91) && !wm::rule::flies(false, true, 91) && !wm::rule::flies(false, false, 0),
+                   "press: a falling wreck is no plane of the squadron", 973, 7);
+            expect(is(press(973, 1, 0, 0, 0), 1, None) && is(press(973, 2, 0, 0, 0), 2, None), "press: SAM at an aircraft in reach goes", 973, 7);
+            expect(is(press(973, 3, 0, 0, 0), 0, OutOfReach) && is(press(973, 5, 1, 1, 1), 0, OutOfReach), "press: SAM, the chosen aircraft out of reach: no shot, told, not swapped", 973, 7);
+            expect(is(press(973, 4, 0, 0, 0), 0, OutOfReach), "press: SAM, an aircraft flying out of reach: no shot", 973, 7);
+            expect(is(press(973, 0, 0, 0, 0), 0, NoAircraftInReach) && is(press(973, 0, 5, 3, 7), 0, NoAircraftInReach), "press: SAM, no aircraft in reach: no shot, told", 973, 7);
+            expect(is(press(973, 0, 5, 1, 0), 1, None) && is(press(973, 0, 6, 0, 2), 2, None), "press: SAM, none chosen: the first pick in reach", 973, 7);
+            expect(is(press(973, 0, 6, 5, 0), 0, LandInTheWay) && is(press(973, 6, 1, 0, 0), 0, LandInTheWay), "press: SAM, land in the way: told so", 973, 7);
+            expect(is(press(997, 5, 0, 0, 0), 0, OutOfReach) && is(press(997, 3, 0, 0, 0), 3, None), "press: 5V55R reaches farther (9000 m, fired at 8125)", 997, 7);
+            expect(is(press(970, 8, 0, 0, 0), 8, None), "press: Harpoon at a ship too far away: fired as before, with a warning", 970, 6);
+            expect(is(press(970, 0, 7, 7, 7), 0, NoTarget) && is(press(970, 1, 7, 0, 0), 0, ShipsOnly), "press: Harpoon without a ship of his: no shot", 970, 6);
+            expect(rule::textOf(OutOfReach) != nullptr && rule::textOf(NoAircraftInReach) != nullptr, "press: both have a line on the HUD", 0, 7);
+        }
+        expect(rule::textOf(rule::Refusal::None) == nullptr && rule::takeNotice() == rule::Refusal::None, "rule: nothing to say", 0, 0);
     }
     // ---- key X (target_pick.h): the attack order on the unit under the crosshair, as right click (526720) gives it
     {
@@ -1450,6 +1763,55 @@ int main(int argc, char** argv) {
             for (const Call& c : calls) if (c.target == 0x00200364 && c.args.size() == 2 && c.args[0] == 3 && c.args[1] == 0x31001000u) asked = true;
             expect(asked, "X: the player's unit is asked (kind, target) first", 0, -1);
         }
+        // the wider look of the key (owner 25.12: 17 of 27 presses found nothing): the enemy nearest the middle, never what he could not see
+        {
+            struct Thing { float degrees; u32 side; bool dead, known, sensed, seen; };
+            auto wide = [&](std::vector<Thing> things, float zoom, tp::Why* why) {
+                World w;
+                FakeEnv e{&w};
+                const u32 vt = 0x30000000, vtOrder = 0x30000800, game = 0x30001000, view = 0x30002000, pick = 0x30003000, camera = 0x30004000, player = 0x30005000, zoomPart = 0x30006000;
+                const u32 me = 0x31000000, record = 0x31002000;
+                w.w32(me, vt); w.w32(me + 0x54, 1); w.kinds[me] = {5, 6, 24};
+                w.w32(vt + 0x5C, kKindOfFn); w.w32(vt + 91 * 4, 0x00200091); w.w32(vt + 364, 0x00200364);
+                w.w32(tp::calls::attackOrder, vtOrder); w.w32(vtOrder + 4, 0x00200004);
+                w.answer[tp::calls::directorAllows] = 1; w.answer[0x00200004] = 3; w.answer[0x00200364] = 1;
+                w.w32(tp::calls::player, me); w.w32(tp::calls::game, game); w.w32(tp::calls::view, view);
+                w.w32(view + 0xCC, pick); w.w32(view + 0x4C, zoomPart);
+                w.w32(game + 0x18CC, player); w.w32(player + 0x28, 1); w.w32(game + 0x19FC, camera);
+                e.wf(zoomPart + 0x38, zoom); e.wf(camera + 0x118, 1.0f);      // looks along z
+                u32 link = game + 0x19BC, at = 0x32000000;
+                int asked = 0;
+                for (const Thing& t : things) {
+                    const u32 u = at, node = at + 0x800; at += 0x1000;
+                    w.w32(u, vt); w.kinds[u] = {5, 6}; w.w32(u + 0x54, t.side); w.mem[u + 0x5C] = 1; w.mem[u + 0x5D] = t.dead;
+                    e.wf(u + 0xFC, 8000.0f * std::sin(t.degrees * 0.0174533f)); e.wf(u + 0x104, 8000.0f * std::cos(t.degrees * 0.0174533f));
+                    w.w32(u + 0x1E8 + 0x34 + 4, t.known ? 2 : 1);
+                    w.w32(link, node); w.w32(node + 8, u); link = node + 4;
+                    (void)asked;
+                }
+                struct Env : FakeEnv {
+                    const std::vector<Thing>* things;
+                    CallRet call(u32 target, u32 ecx, const u32* args, int n, int kind, u32 second = 0) {
+                        if (target == tp::calls::fn::other::BSP_Unit_SensorsDetectUnit) return CallRet{0xABCD0000u | ((*things)[(second - 0x32000000) / 0x1000].sensed ? 1u : 0u), 0.0};
+                        if (target == tp::calls::fn::entity::isInSight) return CallRet{0xABCD0000u | ((*things)[(args[0] - 0x32000000) / 0x1000].seen ? 1u : 0u), 0.0};
+                        return FakeEnv::call(target, ecx, args, n, kind, second);
+                    }
+                } env;
+                env.w = &w; env.things = &things;
+                const u32 got = tp::pickUnderCrosshair(env, record, why);
+                return got ? static_cast<int>((got - 0x32000000) / 0x1000) : -1;
+            };
+            tp::Why why{};
+            const Thing good{3, 2, false, true, true, true}, nearer{1, 2, false, true, true, true};
+            expect(wide({good}, 1, &why) == 0 && why == tp::Why::PickedNear, "T: an enemy 3 degrees off the crosshair is taken", 0, -1);
+            expect(wide({good, nearer}, 1, &why) == 1 && wide({nearer, good}, 1, &why) == 0, "T: the one nearest the crosshair", 0, -1);
+            expect(wide({{8, 2, false, true, true, true}}, 1, &why) == -1 && why == tp::Why::NothingThere, "T: not one 8 degrees off", 0, -1);
+            expect(wide({good}, 4, &why) == -1, "T: the circle is smaller in the binoculars", 0, -1);
+            expect(wide({{1, 1, false, true, true, true}, good}, 1, &why) == 1, "T: a friend nearer the crosshair is passed over", 0, -1);
+            expect(wide({{1, 2, true, true, true, true}, good}, 1, &why) == 1, "T: not a dead one", 0, -1);
+            expect(wide({{1, 2, false, false, true, true}, good}, 1, &why) == 1 && wide({{1, 2, false, true, false, true}, good}, 1, &why) == 1, "T: not one his side has not found", 0, -1);
+            expect(wide({{1, 2, false, true, true, false}, good}, 1, &why) == 1, "T: not one behind land", 0, -1);
+        }
         for (int v = 1; v <= 4; ++v) {
             auto [got, calls, edx, r0, r4, r8, r14, given] = run(v);
             bool ordered = false;
@@ -1472,11 +1834,56 @@ int main(int argc, char** argv) {
         w.w32(g + 0x3F4, cls); w.w32(cls + 0x74, ammo); w.w32(ammo + 0x34, shot); w.w32(shot + 8, 0xD); w.w32(shot + 0xDC, vehicle); w.w32(vehicle + 0x70, 970);
         wg::chosenTypes(6).clear();
         w.w32(message + 0x1C, 6); w.w32(message + 0x34, 0x00000101u); w.w32(message + 0x38, 0x77770042u);
+        namespace rule = weapons::missile::rule;
+        w.w32(target, vt);
+        w.kinds[target] = {5, 15};                                    // an aircraft ordered, Harpoon chosen: not fired, and he is told
+        expect(wg::fireMissile(e, unit, message, 6) == 0 && w.fired.empty() && rule::takeNotice() == rule::Refusal::ShipsOnly, "6: Harpoon at an aircraft: no shot, told", 0, 6);
+        w.kinds[target] = {5, 6};
+        w.w32(vehicle + 0x70, 973);                                   // a ship ordered, SM-1 chosen: not fired, and he is told (owner 25.12)
+        wg::chosenTypes(7).clear();
+        expect(wg::fireMissile(e, unit, message, 7) == 0 && w.fired.empty() && rule::takeNotice() == rule::Refusal::AircraftOnly, "7: SM-1 at a ship: no shot, told", 0, 7);
+        w.w32(vehicle + 0x70, 970);
         expect(wg::fireMissile(e, unit, message, 6) == g && w.fired.size() == 1 && w.fired[0].orderTarget == target, "6/7: the player's target goes with the shot", 0, 6);
         expect(w.r32(message + 0x34) == 0x00000101u && w.r32(message + 0x38) == 0x77770042u && w.r32(message + 0x1C) == 6, "6/7: message not changed", 0, 6);
-        w.mem[target + 0x5D] = 1;                                     // dead: no target, the missile picks its own
-        w.fired.clear();
-        expect(wg::fireMissile(e, unit, message, 6) == g && w.fired.size() == 1 && w.fired[0].orderTarget == 0, "6/7: a dead target is not used", 0, 6);
+        // owner 25.12: the shot goes to the chosen target; another one only when that is gone; nothing: no shot, and he is told
+        const u32 other = 0x3100A000, plane = 0x3100B000, own = 0x3100C000, view = 0x3100D000, pick = 0x3100E000;
+        w.w32(unit + 0x54, 1); w.w32(own + 0x54, 1);
+        for (u32 u : {other, plane, own}) w.w32(u, vt);
+        for (u32 u : {target, other, plane}) w.w32(u + 0x54, 2);
+        w.kinds[other] = {5, 6}; w.kinds[own] = {5, 6}; w.kinds[plane] = {5, 15};
+        w.w32(game::exe::var::view, view); w.w32(view + 0xCC, pick);
+        struct Shot { u32 target; rule::Refusal told; };
+        auto shoot = [&](u32 pointedAt) {
+            w.w32(pick + 0x4C, pointedAt);
+            w.fired.clear();
+            weapons::missile::releaseHold();
+            wg::fireMissile(e, unit, message, 6);
+            return Shot{w.fired.empty() ? 0 : w.fired[0].orderTarget, rule::takeNotice()};
+        };
+        auto is = [](const Shot& s, u32 t, rule::Refusal r) { return s.target == t && s.told == r; };
+        expect(is(shoot(other), target, rule::Refusal::None), "aim: the chosen target, not the ship he points at", 0, 6);
+        expect(is(shoot(plane), target, rule::Refusal::None), "aim: the chosen target, whatever he points at", 0, 6);
+        w.kinds[target] = {5, 15};
+        expect(is(shoot(other), 0, rule::Refusal::ShipsOnly), "aim: an aircraft chosen is not swapped for a ship", 0, 6);
+        w.kinds[target] = {5, 6};
+        w.playersChoice = false;                                      // the ship's automatic search put the target there
+        expect(is(shoot(0), 0, rule::Refusal::NoTarget), "aim: the ship's own automatic target is not the player's", 0, 6);
+        expect(is(shoot(other), other, rule::Refusal::None), "aim: none chosen: the enemy he points at", 0, 6);
+        expect(is(shoot(own), 0, rule::Refusal::NoTarget) && is(shoot(plane), 0, rule::Refusal::ShipsOnly), "aim: not at his own side, not at a plane", 0, 6);
+        w.playersChoice = true;
+        w.mem[target + 0x5D] = 1;                                     // gone before the launch
+        expect(is(shoot(0), 0, rule::Refusal::NoTarget), "aim: the chosen target is gone and he points at nothing: no shot", 0, 6);
+        expect(is(shoot(other), other, rule::Refusal::None), "aim: the chosen target is gone: the enemy he points at", 0, 6);
+        w.w32(vehicle + 0x70, 973);                                   // the SAM without a target of his: the ship's own pick, aircraft only
+        w.w32(pick + 0x4C, other); w.fired.clear();
+        expect(wg::fireMissile(e, unit, message, 7) == g && w.fired.size() == 1 && w.fired[0].orderTarget == 0, "aim: SAM, none chosen: the ship's pick, not the boat he points at", 0, 7);
+        w.w32(vehicle + 0x70, 970);
+        w.w32(game::exe::var::view, 0);
+        // the steered ship's own launches wait for him
+        namespace msl = weapons::missile;
+        msl::noteFiredByHand(unit, 100.0f);
+        expect(msl::keepsAntiShip(unit, true, true, 500.0f) && msl::keepsAntiShip(unit, true, false, 119.0f) && !msl::keepsAntiShip(unit, true, false, 121.0f) &&
+               !msl::keepsAntiShip(unit + 1, true, false, 110.0f) && !msl::keepsAntiShip(unit, false, true, 110.0f), "salvos of the steered ship wait while he has a target / 20 s after his shot", 0, 6);
     }
     // the names against the game's own strings
     if (argc > 1) {
@@ -1619,6 +2026,56 @@ int main(int argc, char** argv) {
             expect(launched == 1, "plan: crew fire at a lone DD stops after 1 missile (also while the first is still in its cell)", launched, 6);
             expect(!sp::mayLaunch(false, 0, 0, 0) && !sp::mayLaunch(false, 4, 6, 0) && sp::mayLaunch(false, 3, 1, 0), "plan: no room or 4 guided = hold", 0, 6);
             expect(sp::mayLaunch(true, 1, 0, 0) && !sp::mayLaunch(true, 2, 5, 0), "plan: SAMs only by the per-ship cap", 0, 7);
+            {   // the room is worked out every 0.25 s: what was allowed since is taken off at once (missile_flight.cpp shipHasRoom)
+                unsigned granted = 7;
+                const sp::Share first{1, granted}, second{1, granted};      // two ships asked in one refresh, one destroyer wants 1
+                const bool a = sp::take(first, granted), b = sp::take(second, granted), c = sp::take(first, granted);
+                expect(a && !b && !c && granted == 8, "plan: two launchers between two counts: the last place goes once", a * 100 + b * 10 + c, 6);
+                const sp::Share cruiser{3, granted};
+                int n = 0;
+                for (int i = 0; i < 9; ++i) n += sp::take(cruiser, granted) ? 1 : 0;
+                expect(n == 3 && !sp::take(sp::Share{-1, granted}, granted), "plan: never more than the target needs in one salvo", n, 6);
+                expect(sp::isSmall("torpedoboat") && sp::isSmall("landingship") && !sp::isSmall("destroyer") && !sp::isSmall("cargo") && !sp::isSmall(nullptr), "plan: small = torpedo boat, landing ship", 0, 6);
+            }
+            // SAMs in the air (owner 25.12): the count of missile_flight.cpp committedOn (list + inbox) and the crew's choice (gun.h hasEnoughSams)
+            {
+                namespace wm = weapons::missile;
+                struct Fight {
+                    std::vector<sp::Flying> list;
+                    wm::ShotInbox<32> inbox;
+                    int on(int plane, int side) { int n = inbox.waitingAt(plane, side); for (const auto& f : list) n += sp::countsOn(f, plane, side, true) ? 1 : 0; return n; }
+                    void step() {                                         // the fixed step takes the launches, one launch tick later each has its plane
+                        wm::LaunchRequest r[32];
+                        for (int i = 0, n = inbox.takeLaunches(r); i < n; ++i) list.push_back({r[i].sam, true, r[i].target, r[i].plane, r[i].side, 0, 20});
+                    }
+                    int fire(int ship, int side, std::initializer_list<int> best) {   // the crew's list, best first; 1000 and up = an incoming missile
+                        for (int p : best) if (on(p, side) < sp::wantedInAir(p >= 1000)) { inbox.announce(static_cast<uint32_t>(ship), ship, p, false, false, true, side, p); return p; }
+                        return 0;
+                    }
+                };
+                Fight f;
+                const int a = f.fire(1, 0, {5, 6}), b = f.fire(2, 0, {5, 6});    // two ships in one step: the inbox counts
+                f.step();
+                const int c = f.fire(1, 0, {5, 6}), d = f.fire(1, 0, {5, 6, 7});
+                expect(a == 5 && b == 6, "plan: a second SAM goes at the next aircraft, not at the one already served", a * 10 + b, 7);
+                expect(c == 0 && d == 7, "plan: every aircraft served: the crew keeps its SAM; a third one gets it", c * 10 + d, 7);
+                expect(f.fire(3, 1, {5}) == 5, "plan: the other side counts its own SAMs", 0, 7);
+                Fight g;
+                expect(g.fire(1, 0, {1000}) == 1000 && g.fire(1, 0, {1000}) == 1000 && g.fire(2, 0, {1000, 5}) == 5, "plan: an incoming missile gets 2, then the next target", 0, 7);
+                Fight k;
+                k.fire(1, 0, {5}); k.step();
+                k.list[0].age = 19.9; const int during = k.fire(1, 0, {5});
+                k.list[0].age = 20.1; const int after = k.fire(1, 0, {5});
+                expect(during == 0 && after == 5, "plan: a SAM out of fuel no longer counts", during * 10 + after, 7);
+                k.step(); k.list.clear();
+                expect(k.fire(1, 0, {5}) == 5, "plan: missed: the aircraft gets the next SAM", 0, 7);
+                Fight q;                                                  // the player's SAM at squadron 40, whose nearest plane is 41: it counts for 41 only
+                q.inbox.announce(9, 9, 40, false, true, true, 0, 41);
+                expect(q.fire(1, 0, {41, 42}) == 42, "plan: the player's own SAM counts, for the plane it flies at", 0, 7);
+                const sp::Flying harpoon{false, true, 30, 0, 0, 5, 0}, inCell{false, false, 30, 0, 0, 0, 0};
+                expect(sp::countsOn(harpoon, 30, 0, false) && !sp::countsOn(harpoon, 30, 0, true) && !sp::countsOn(harpoon, 30, 1, false) && !sp::countsOn(inCell, 30, 0, false) &&
+                       !sp::countsOn(harpoon, 0, 0, false), "plan: anti-ship missiles count as before (target chosen, same side), not among the SAMs", 0, 6);
+            }
             committed = 0;
             for (int tick = 0; tick < 10; ++tick)
                 if (sp::mayLaunch(false, 0, sp::wanted("cruiser", 1.0) - committed, 0)) ++committed;

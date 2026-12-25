@@ -5,9 +5,9 @@
 #include "xmenu733bb0e_types.h"
 
 namespace game::xmenu733bb0e {
-constexpr u32 kTable_CountdownCallbackHolder = game::exe::var::rdata::rdata_CFE964;   // table of functions
-constexpr u32 kTable_NarrativeCallbackHolder = game::exe::var::rdata::rdata_CFE968;   // table of functions
-constexpr u32 kTable_NarrativeList = game::exe::var::rdata::rdata_CFE960;   // table of functions
+constexpr u32 kTable_CountdownCallbackHolder = game::exe::vtable::MissionTextLengths;   // table of functions
+constexpr u32 kTable_NarrativeCallbackHolder = game::exe::vtable::MissionTextsPart38;   // table of functions
+constexpr u32 kTable_NarrativeList = game::exe::vtable::MissionText;   // table of functions
 inline Ref<Object_8>& g_E188A8 = global<Ref<Object_8>>(game::exe::var::theGame);
 inline Ref<Object_4>& g_E198C4 = global<Ref<Object_4>>(game::exe::var::view);
 namespace exe {

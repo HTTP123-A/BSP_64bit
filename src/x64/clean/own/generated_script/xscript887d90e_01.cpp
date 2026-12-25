@@ -27,6 +27,11 @@ void MissionLuaCallQueue_Clear(MissionLuaCallQueue* self) {
 
 // 887E50
 void MissionLuaHost_CallNamedThreadSafe(MissionLuaHost* self, Object_6* object, String* string, Object_8* object2, s32 arg4, s32 arg5) {
+    const char* name = string->characters ? as<char>(string->characters.get()) : "";
+    if (name[std::strspn(name, ".")] == 0) {                                 // memreview: no piece of a name: the game read the first one at address 4
+        x32::glog("script: a callback without a name (\"%s\") is not called", name);
+        return;
+    }
     if (g_E188A8->field_1FE4 != 2) {
         auto* singleton = exe::FrameJobPool_GetSingleton(self);
         VfsFileBlockScope vfsFileBlockScope{};

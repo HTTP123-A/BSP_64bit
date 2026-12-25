@@ -28,7 +28,7 @@ PLATES = {
     'plane_alt_plate': [('plane_alt_num%d_Icon' % i, None) for i in range(1, 5)] + [('plane_alt_unit_Text', ['m'])],
     'plane_vs_plate': [('plane_climb_Text', ['+120 m/s', '-120 m/s'])],
     'plane_speed_plate': [('plane_speed_unit_Text', ['km/h', 'mph', 'STALL'])],
-    'ship_info_plate': [('ship_shell_Text', ['APHE', 'SAP', 'AP', 'HE']), ('ship_range_Text', ['12.4 km', '99 km', '99 nm', '9.9 nm'])],
+    'ship_info_plate': [('ship_shell_Text', ['APHE', 'SAP', 'AP', 'HE']), ('ship_range_Text', ['12.4 km', '99 km', '99 nm', '9.9 nm', '/\\ 45 s', '/\\ 118 s'])],
 }
 # parts of the game's HUD a plate must not cover: (file, widget)
 GAME_PARTS = [('gui_unit.lua', 'unit_frame_Icon'), ('gui_unit.lua', 'unit_command_Icon'), ('gui_ship.lua', 'ship_frame_Icon'), ('gui_ship.lua', 'ship_relation_Icon'),

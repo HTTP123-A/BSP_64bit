@@ -12,6 +12,7 @@ namespace scd {
 // Recursion: the exe calls its own entry; the port recurses directly (like 8F08E0 / 8F5A00).
 template <class E>
 void bag_merge_from_8f54f0(E& e, u32 s, u32 a0, u32 a1) {
+    if (a0 == 0) return;                                              // memreview: a scene names a template that no .props file has (469B60 answers 0)
     const u32 mk = e.local_mark();
     const u32 STR = e.local(8), OUT = e.local(4);
     u32 it = call_i(e, kOperatorNew, 0, {0xC});

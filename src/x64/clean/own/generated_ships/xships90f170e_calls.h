@@ -7,6 +7,6 @@
 namespace game::xships90f170e {
 inline Ref<Object_2>& g_E198C4 = global<Ref<Object_2>>(game::exe::var::view);
 namespace exe {
-inline s32* STL_CaseInsensitiveStringIntMap_Index(Word self, Word a1) { return callVia<s32*>(k3_005070C0, game::exe::fn::other::STL_CaseInsensitiveStringIntMap_Index, self, {a1}); }
+inline s32* STL_CaseInsensitiveStringIntMap_Index(Word self, Word a1) { return callVia<s32*>(k3_005070C0, game::exe::fn::awards::counterFor, self, {a1}); }
 }
 }

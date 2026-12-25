@@ -111,25 +111,30 @@ void setParameters(Draw& d) {
         }
     }
 }
+// memreview: a bone takes three of the 256 registers of the block, a model file may have more bones than fit behind the first one; the rest would go over the data behind the block
+s32 bonesThatFit(u32 first, s32 count) { return std::min(count, static_cast<s32>((256 - std::min(first, 256u)) / 3)); }
 void setBones(Draw& d) {
     if (d.vertexMap.bones == kNone) return;
     const Ref<Node>* bones = x32::gp<Ref<Node>>(d.model.bones);
-    for (s32 i = 0; i < d.model.boneCount; ++i) {
-        refreshWorld(*bones[i].get());
-        d.vertex.setMatrix(d.vertexMap.bones + 3 * i, bones[i]->world, 3);
+    const s32 count = bonesThatFit(d.vertexMap.bones, d.model.boneCount);
+    for (s32 i = 0; i < count; ++i) {
+        Node& bone = bones[i] ? *bones[i].get() : d.model;                // memreview: a name that the file or the parent of a copy has not: the part stays with the model
+        refreshWorld(bone);
+        d.vertex.setMatrix(d.vertexMap.bones + 3 * i, bone.world, 3);
     }
 }
 void setSkin(Draw& d) {
     if (d.vertexMap.skin == kNone) return;
     const Animator* animator = d.model.animator();
     if (animator && static_cast<u8>(callVirtual(d.c, animator, kIsKindSlot, {global<u32>(::game::exe::var::hotDraw::skinnedAnimator)}))) {
-        if (d.model.skin) std::memcpy(d.vertex.r[d.vertexMap.skin], d.model.skin.get(), x32::m32(animator->skeleton + 8) * 3 * sizeof(Register));
+        if (d.model.skin) std::memcpy(d.vertex.r[d.vertexMap.skin], d.model.skin.get(), static_cast<size_t>(std::max(bonesThatFit(d.vertexMap.skin, static_cast<s32>(x32::m32(animator->skeleton + 8))), 0)) * 3 * sizeof(Register));
         return;
     }
     if (d.model.boneCount <= 0) return;
     const Matrix& toModel = inverseOf(d.c, d.model);
     const SkinBone* bones = x32::gp<SkinBone>(d.model.bones);
-    for (s32 i = 0; i < d.model.boneCount; ++i) {
+    const s32 count = bonesThatFit(d.vertexMap.skin, d.model.boneCount);
+    for (s32 i = 0; i < count; ++i) {
         refreshWorld(*bones[i].node.get());
         Matrix inWorld, inModel;
         composeAffine(inWorld, bones[i].fromModel, bones[i].node->world);

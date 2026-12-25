@@ -8,7 +8,8 @@ script_placing	off	no unexplained difference in the repaired Linux test, sweep r
 script_mission	off	no unexplained difference in the repaired Linux test, sweep read (STATE.txt), not all functions judged, 29 functions
 script_camera	off	no unexplained difference in the repaired Linux test, sweep read (STATE.txt), not all functions judged, 21 functions
 script_scoring	off	no unexplained difference in the repaired Linux test, sweep read (STATE.txt), not all functions judged, 28 functions
-script_objectives	off	no unexplained difference in the repaired Linux test, sweep read (STATE.txt), not all functions judged, 13 functions
+script_objectives	off	no unexplained difference in the repaired Linux test, sweep read (STATE.txt), not all functions judged, 10 functions
+script_objective_targets	on	LuaObjectives_Add, AddUnit, RemoveUnit, DisplayUnitHP: a unit that has ended is no target (USN04 stops at 1C and 174, 24.12); tests/lua_handles/objective_targets_test.cpp, USN04 flights
 script_devices	off	no unexplained difference in the repaired Linux test, sweep read (STATE.txt), not all functions judged, 27 functions
 script_screens	off	no unexplained difference in the repaired Linux test, sweep read (STATE.txt), not all functions judged, 41 functions
 script_setup	off	no unexplained difference in the repaired Linux test, sweep read (STATE.txt), not all functions judged, 37 functions

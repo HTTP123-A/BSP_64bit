@@ -79,12 +79,14 @@ void window(HWND h) {   // the guest's main window came up
     CloseHandle(CreateThread(nullptr, 0, listener, nullptr, 0, nullptr));
 }
 // posted=1 with window=0 (hidden test runs, tools/win4060): no OS input at all; a test driver in the same session posts WM_KEYDOWN/WM_KEYUP (wParam = virtual key),
-// WM_LBUTTONDOWN/UP, WM_RBUTTONDOWN/UP and WM_APP+1 (wParam, lParam = mouse dx, dy) to the message-only window "guest64_keys" of this process. They go into the same
+// WM_LBUTTONDOWN/UP, WM_RBUTTONDOWN/UP, WM_MBUTTONDOWN/UP, WM_MOUSEWHEEL and WM_APP+1 (wParam, lParam = mouse dx, dy) to the message-only window "guest64_keys" of this process. They go into the same
 // latches as Raw Input, so the game reads them through DirectInput exactly as real keys. The hidden window is always "in front" (the guest is told it is active).
 namespace {
 LRESULT CALLBACK posted_proc(HWND h, UINT m, WPARAM w, LPARAM l) {
     if (m == WM_KEYDOWN || m == WM_KEYUP) { RAWKEYBOARD k{}; k.VKey = (USHORT)w; k.Flags = m == WM_KEYUP ? RI_KEY_BREAK : 0; std::lock_guard g(g_mx); active(true); ++g_events; if (const u32 c = code(k)) g_key[c].set(m == WM_KEYDOWN); return 0; }
     if (m >= WM_LBUTTONDOWN && m <= WM_RBUTTONUP) { const int b = m <= WM_LBUTTONUP ? 0 : 1; std::lock_guard g(g_mx); active(true); ++g_events; g_btn[b].set(m == WM_LBUTTONDOWN || m == WM_RBUTTONDOWN); return 0; }
+    if (m == WM_MBUTTONDOWN || m == WM_MBUTTONUP) { std::lock_guard g(g_mx); active(true); ++g_events; g_btn[2].set(m == WM_MBUTTONDOWN); return 0; }   // 23.12 binoc flight: the zoom toggle (stock key: mouse button 3)
+    if (m == WM_MOUSEWHEEL) { std::lock_guard g(g_mx); active(true); ++g_events; g_wheel += (SHORT)HIWORD(w); return 0; }                                  // +-120 per notch, as Raw Input
     if (m == WM_APP + 1) { std::lock_guard g(g_mx); active(true); ++g_events; g_x += (s32)w; g_y += (s32)l; return 0; }
     return DefWindowProcW(h, m, w, l);
 }

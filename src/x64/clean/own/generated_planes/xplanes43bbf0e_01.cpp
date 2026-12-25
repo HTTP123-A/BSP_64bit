@@ -6,14 +6,6 @@
 
 namespace game::xplanes43bbf0e {
 namespace {
-// 43BBF0
-void NativeString_ResizeAndFill(String* self, s32 arg1, s32 arg2) {
-    const s32 length2 = self->length;
-    exe::NativeString_Resize(self, arg1, 1);
-    const s32 length3 = self->length;
-    if (u32(length2) < u32(length3)) std::memset(self->characters.get() + length2, s8(arg2), u32(length3 - length2));
-}
-
 // 444D20
 // to polish: 118 places without a name
 void WeatherConfig_LoadGlobals(WeatherConfig* self) {
@@ -215,12 +207,6 @@ void Renderer_AppendClipPlane(Renderer* self, Object_4* object) {
     exe::Renderer_SetClipPlane(self, self->field_19EC, object);
     ++self->field_19EC;
     exe::D3D9Renderer_SetRenderStateCached(self, 152, (1u << s32(self->field_19EC & 0x1Fu)) - 1);
-}
-
-// B25080
-void Renderer_RestorePendingClipPlanes(Renderer* self) {
-    exe::D3D9Renderer_SetRenderStateCached(self, 152, (1u << s32(self->field_19F0 & 0x1Fu)) - 1);
-    self->field_19EC = self->field_19F0;
 }
 
 // B26C60
@@ -863,14 +849,12 @@ void ObjectHandle_InstallResolvers(ObjectHandle* self, s32 extra, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::planes::NativeString_ResizeAndFill), "auto_planes", "NativeString_ResizeAndFill", GAME_MEMBER(NativeString_ResizeAndFill)},
     {EXE_ROW(fn::planes::WeatherConfig_LoadGlobals), "auto_planes", "WeatherConfig_LoadGlobals", GAME_MEMBER(WeatherConfig_LoadGlobals)},
     {EXE_ROW(fn::planes::WeatherConfig_Destroy), "auto_planes", "WeatherConfig_Destroy", GAME_MEMBER(WeatherConfig_Destroy)},
     {EXE_ROW(fn::weatherConfig::setCurrentWeather), "auto_planes", "WeatherConfig_SetCurrentWeather", GAME_MEMBER(WeatherConfig_SetCurrentWeather)},
     {EXE_ROW(fn::planes::Entity_IsPlaneOrSquadron), "auto_planes", "Entity_IsPlaneOrSquadron", GAME_MEMBER(Entity_IsPlaneOrSquadron)},
     {EXE_ROW(fn::render::BSP_Renderer_SetClipPlane), "auto_planes", "Renderer_SetClipPlane", GAME_MEMBER(Renderer_SetClipPlane)},
     {EXE_ROW(fn::planes::Renderer_AppendClipPlane), "auto_planes", "Renderer_AppendClipPlane", GAME_MEMBER(Renderer_AppendClipPlane)},
-    {EXE_ROW(fn::planes::Renderer_RestorePendingClipPlanes), "auto_planes", "Renderer_RestorePendingClipPlanes", GAME_MEMBER(Renderer_RestorePendingClipPlanes)},
     {EXE_ROW(fn::planes::D3D9Renderer_DrawDebugPlaneNormals), "auto_planes", "D3D9Renderer_DrawDebugPlaneNormals", enter_B26C60},
     {EXE_ROW(fn::scene::boxInPlanes), "auto_planes", "PlaneSet_ClassifyAabb", GAME_MEMBER(PlaneSet_ClassifyAabb)},
     {EXE_ROW(fn::planes::BSP_Camera_ClearExtraClipPlane), "auto_planes", "Camera_ClearExtraClipPlane", GAME_MEMBER(Camera_ClearExtraClipPlane)},

@@ -53,85 +53,6 @@ Vec3* PointList_LastPoint(EntityPathSource* self, Vec3* to) {
     return to;
 }
 
-// 7B1030
-s32 AuthoredPathSource_PointCount(EntityPathSource* self) {
-    auto* scenePath_8 = self->scenePath_8.get();
-    const s32 value_4 = scenePath_8->pointers.field_4;
-    auto* object = &scenePath_8->pointers;
-    if (value_4 != 0) return object->field_8 - value_4 >> 2;
-    return 0;
-}
-
-// 7B10A0
-s32 AuthoredPathSource_GetPoint(EntityPathSource* self, s32 arg1, s32 arg2) {
-    exe::ScenePath_TransformPointToWorld(self->scenePath_8, arg1, arg2);
-    return arg1;
-}
-
-// 7B10C0
-s32 AuthoredPathSource_LastPoint(EntityPathSource* self, s32 arg1) {
-    auto* scenePath_8 = self->scenePath_8.get();
-    const s32 value_4 = scenePath_8->pointers.field_4;
-    if (value_4 != 0) {
-        exe::ScenePath_TransformPointToWorld(scenePath_8, arg1, (scenePath_8->pointers.field_8 - value_4 >> 2) - 1);
-        return arg1;
-    }
-    exe::ScenePath_TransformPointToWorld(scenePath_8, arg1, -1);
-    return arg1;
-}
-
-// 7B1100
-void AuthoredPathSource_NearestIndex(EntityPathSource* self, s32 arg1) {
-    exe::ScenePath_NearestPointIndexWorld(self->scenePath_8, arg1, 0);
-}
-
-// 7B1170
-s32 AuthoredPathSource_Save(EntityPathSource* self, Object_8* archive) {
-    callVirtual(archive, 3, {0, kText_type, 0, kText_entity});
-    auto* scenePath_8 = self->scenePath_8.get();
-    const s32 value = scenePath_8 ? scenePath_8->field_14 : 0;
-    return callVirtual<s32>(archive, 3, {0, kText_pathID, 4, value});
-}
-
-// 7B11F0
-s32 EntityPathSource_StartIndexForPosition(OwnedPointsPathSource* self, Vec3* to, u32, s32 arg3) {
-    const s32 result = callVirtual<s32>(self, 3);
-    const s32 result2 = callVirtual<s32>(self, 5 /* NearestIndex */, {to});
-    if (result < 2) return result2;
-    s32 value{};
-    if (u8(arg3) == 0) {
-        if (result2 <= 0) return result2;
-        value = result2 - 1;
-    }
-    else {
-        if (result2 >= result - 1) return result2;
-        value = result2 + 1;
-    }
-    struct { Object_11 part; u8 rest[4]; } local_{};
-    Object_11& local = local_.part;
-    auto* result3 = callVirtual<Vec3*>(self, 2, {&local, result2});
-    Vector2f vector2f{};
-    vector2f.field_8 = result3->x;
-    vector2f.field_C = result3->z;
-    auto* result4 = callVirtual<Vec3*>(self, 2, {&local, value});
-    vector2f.field_10 = result4->x;
-    const float x = to->x;
-    vector2f.field_14 = result4->z;
-    vector2f.field_0 = x;
-    vector2f.field_4 = to->z;
-    const float x_8 = vector2f.field_8;
-    local.field_0 = vector2f.field_0 - x_8;
-    const float x_C = vector2f.field_C;
-    local.field_4 = vector2f.field_4 - x_C;
-    vector2f.field_0 = vector2f.field_10 - x_8;
-    vector2f.field_4 = vector2f.field_14 - x_C;
-    const float reciprocalLength = exe::Vector2f_ReciprocalLength(&vector2f);
-    vector2f.field_10 = vector2f.field_0 * reciprocalLength;
-    vector2f.field_14 = reciprocalLength * vector2f.field_4;
-    if (vector2f.field_14 * local.field_4 + vector2f.field_10 * local.field_0 > 0.0f) return value;
-    return result2;
-}
-
 // 7B1350
 Object_13* PathCursor_FollowModeLastPoint(PathCursor* self, Object_13* out) {
     if (self->forward10 == 1) {
@@ -168,12 +89,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::function_7B0DD0), "auto_scene", "function_7B0DD0", GAME_MEMBER(function_7B0DD0)},
     {EXE_ROW(fn::scene::SimplePathSource_PointCount), "auto_scene", "SimplePathSource_PointCount", GAME_MEMBER(SimplePathSource_PointCount)},
     {EXE_ROW(fn::scene::PointList_LastPoint), "auto_scene", "PointList_LastPoint", GAME_MEMBER(PointList_LastPoint)},
-    {EXE_ROW(fn::scene::AuthoredPathSource_PointCount), "auto_scene", "AuthoredPathSource_PointCount", GAME_MEMBER(AuthoredPathSource_PointCount)},
-    {EXE_ROW(fn::scene::AuthoredPathSource_GetPoint), "auto_scene", "AuthoredPathSource_GetPoint", GAME_MEMBER(AuthoredPathSource_GetPoint)},
-    {EXE_ROW(fn::scene::AuthoredPathSource_LastPoint), "auto_scene", "AuthoredPathSource_LastPoint", GAME_MEMBER(AuthoredPathSource_LastPoint)},
-    {EXE_ROW(fn::scene::AuthoredPathSource_NearestIndex), "auto_scene", "AuthoredPathSource_NearestIndex", GAME_MEMBER(AuthoredPathSource_NearestIndex)},
-    {EXE_ROW(fn::scene::AuthoredPathSource_Save), "auto_scene", "AuthoredPathSource_Save", GAME_MEMBER(AuthoredPathSource_Save)},
-    {EXE_ROW(fn::scene::EntityPathSource_StartIndexForPosition), "auto_scene", "EntityPathSource_StartIndexForPosition", GAME_MEMBER(EntityPathSource_StartIndexForPosition)},
     {EXE_ROW(fn::path::lastPoint), "auto_scene", "PathCursor_FollowModeLastPoint", GAME_MEMBER(PathCursor_FollowModeLastPoint)},
     {EXE_ROW(fn::scene::fn_7B1560), "auto_scene", "function_7B1560", GAME_REGISTERS(function_7B1560)},
 };

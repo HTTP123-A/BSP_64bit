@@ -298,27 +298,6 @@ void function_AAFB20(Object_5* self, u32, s32 arg2, u32 arg3, s32 arg4) {
     as<String>(&guiStringRecord24)->destroy();
 }
 
-// AAFE20
-GuiMovie* GuiMovie_Construct(GuiMovie* self) {
-    exe::UIContext_Construct(self, 10);
-    self->local = kTable_GuiMovie;
-    self->field_EC = 0;
-    self->source = 0;
-    self->field_F8 = 0;
-    self->button = 0;
-    self->secondPair = 0;
-    self->subtitlesRunning = 0;
-    self->field_105 = 0;
-    self->subtitleText = 0;
-    self->vector10c = 0;
-    self->field_114 = 0;
-    self->field_118 = 0;
-    self->vector11c = 0;
-    self->field_128 = 0;
-    self->field_12C = 0;
-    return self;
-}
-
 x32::Rep rows[] = {
     {EXE_ROW(fn::menu::fn_AAEBD0), "auto_menu", "function_AAEBD0", GAME_STDCALL(function_AAEBD0)},
     {EXE_ROW(fn::menu::fn_AAEC40), "auto_menu", "function_AAEC40", GAME_CDECL(function_AAEC40)},
@@ -331,7 +310,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::fn_AAF620), "auto_menu", "function_AAF620", GAME_MEMBER(function_AAF620)},
     {EXE_ROW(fn::menu::fn_AAF820), "auto_menu", "function_AAF820", GAME_MEMBER(function_AAF820)},
     {EXE_ROW(fn::menu::fn_AAFB20), "auto_menu", "function_AAFB20", GAME_MEMBER(function_AAFB20)},
-    {EXE_ROW(fn::menu::GuiMovie_Construct), "auto_menu", "GuiMovie_Construct", GAME_MEMBER(GuiMovie_Construct)},
 };
 extern "C" const x32::Fn k3a_00AAEBD0 = GAME_STDCALL(function_AAEBD0); extern "C" void k3_00AAEBD0(x32::Cpu& c) { k3a_00AAEBD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AAEC40 = GAME_CDECL(function_AAEC40); extern "C" void k3_00AAEC40(x32::Cpu& c) { k3a_00AAEC40(c); }   // K3 direct target

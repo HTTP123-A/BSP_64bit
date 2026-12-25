@@ -15,9 +15,6 @@ struct Object_7;
 struct RefCountedRecord;
 struct RefCountedBase;
 struct SingletonLifetime;
-struct Object_12;
-struct GameAllocator;
-struct Object_13;
 
 struct ProceduralFactorySlot {
     Ref<Object_2> field_0;
@@ -61,30 +58,8 @@ static_assert(sizeof(RefCountedBase) == 0x4);
 struct SingletonLifetime {
     u8 unknown_0[0x4];
     Ref<s32> field_4;
-    u8 unknown_8[0x8];
-    Ref<Object_13> field_10;
+    u8 unknown_8[0xC];
 };
 static_assert(sizeof(SingletonLifetime) == 0x14);
-struct Object_12 {
-    u8 unknown_0[0x18];
-    s32 field_18;
-};
-static_assert(sizeof(Object_12) == 0x1C);
-struct GameAllocator {
-    s32 items_0[4096];
-    u8 unknown_4000[0x1FC000];
-    s32 items_200000[129];
-    s32 items_200204[132];
-    u8 items_200414[4096];
-    u8 unknown_201414[0x988680];
-    s32 field_B89A94;
-    Object_12 field_B89A98;
-};
-static_assert(sizeof(GameAllocator) == 0xB89AB4);
-struct Object_13 {
-    u8 unknown_0[0x18];
-    s32 field_18;
-};
-static_assert(sizeof(Object_13) == 0x1C);
 #pragma pack(pop)
 }

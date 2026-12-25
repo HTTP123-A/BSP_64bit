@@ -6,32 +6,6 @@
 
 namespace game::xmenu407290e {
 namespace {
-// 407290
-LegacySboString* LegacySboString_ConstructFromCString(LegacySboString* self, u8* to) {
-    self->field_18 = 15;
-    self->field_14 = 0;
-    self->field_4 = 0;
-    const s32 value = addressOf(to + 1);
-    auto* p = to;
-    for (;;) {
-        auto* p2 = p + 1;
-        if (*p == 0) {
-            exe::CharacterString_AssignCounted(self, to, s32(addressOf(p2)) - value);
-            return self;
-        }
-        p = p2;
-    }
-}
-
-// 4116A0
-LegacySboString* LegacySboString_CopyConstruct(LegacySboString* self, s32 arg1) {
-    self->field_14 = 0;
-    self->field_18 = 15;
-    self->field_4 = 0;
-    exe::LegacySboString_AssignSubstring(self, arg1, 0, -1);
-    return self;
-}
-
 // 41E7A0
 // to polish: 3 places without a name
 void CountedRecord_Destruct(CountedRecord* self) {
@@ -248,8 +222,6 @@ void enter_CE0A80(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::other::BSP_LegacySboString_ConstructFromCString), "auto_menu", "LegacySboString_ConstructFromCString", GAME_MEMBER(LegacySboString_ConstructFromCString)},
-    {EXE_ROW(fn::other::BSP_LegacySboString_CopyConstruct), "auto_menu", "LegacySboString_CopyConstruct", GAME_MEMBER(LegacySboString_CopyConstruct)},
     {EXE_ROW(fn::other::BSP_CountedRecord_Destruct), "auto_menu", "CountedRecord_Destruct", GAME_MEMBER(CountedRecord_Destruct)},
     {EXE_ROW(fn::other::BSP_CountedPtrArray_Resize), "auto_menu", "CountedPtrArray_Resize", enter_41F370},
     {EXE_ROW(fn::other::BSP_AutoTest_ParseTestName), "auto_menu", "AutoTest_ParseTestName", GAME_MEMBER(AutoTest_ParseTestName)},
@@ -261,8 +233,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::DialogCommandPause_Read), "auto_menu", "DialogCommandPause_Read", GAME_MEMBER(DialogCommandPause_Read)},
     {EXE_ROW(fn::hud::BSP_GuiTextPool_DestroyGlobal), "auto_menu", "GuiTextPool_DestroyGlobal", enter_CE0A80},
 };
-extern "C" const x32::Fn k3a_00407290 = GAME_MEMBER(LegacySboString_ConstructFromCString); extern "C" void k3_00407290(x32::Cpu& c) { k3a_00407290(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_004116A0 = GAME_MEMBER(LegacySboString_CopyConstruct); extern "C" void k3_004116A0(x32::Cpu& c) { k3a_004116A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0041E7A0 = GAME_MEMBER(CountedRecord_Destruct); extern "C" void k3_0041E7A0(x32::Cpu& c) { k3a_0041E7A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0041F370 = enter_41F370; extern "C" void k3_0041F370(x32::Cpu& c) { k3a_0041F370(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004278A0 = GAME_MEMBER(AutoTest_ParseTestName); extern "C" void k3_004278A0(x32::Cpu& c) { k3a_004278A0(c); }   // K3 direct target

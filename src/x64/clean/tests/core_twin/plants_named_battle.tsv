@@ -1,0 +1,56 @@
+collect: the group list is not made longer	own/scene/scene_walk.cpp	if (kind.number >= renderer.groups.count) game::call	if (kind.number > renderer.groups.count) game::call
+collect: the kind is not kept	own/scene/scene_walk.cpp	    game::callRegisters(exe::fn::render::InstanceBinding_AssignRetained, &group, &entry.surface->instances);	
+collect: the name the other way round	own/scene/scene_walk.cpp	join(&effectPart, whole, nameOf())	join(nameOf(), whole, &effectPart)
+collect: another name for the model	own/scene/scene_walk.cpp	prefix("instanced - ")	prefix("instance - ")
+collect: the colours of six	own/scene/scene_walk.cpp	kFirstRoom = 8, kColours = 5;	kFirstRoom = 8, kColours = 6;
+collect: less room at first	own/scene/scene_walk.cpp	kFirstRoom = 8,	kFirstRoom = 4,
+collect: only the solid side gets a model	own/scene/scene_walk.cpp	for (int side = 0; side < 2; ++side) {	for (int side = 0; side < 1; ++side) {
+collect: the group is not in the list of the made ones	own/scene/scene_walk.cpp	made.items[made.count++].address = addressOf(&group);	made.items[made.count].address = addressOf(&group);
+collect: a new group is made before the fade is asked	own/scene/scene_walk.cpp	if (entry.opacity < kInvisible) return;	if (entry.opacity < 0.0f) return;
+collect: faded things among the solid ones	own/scene/scene_walk.cpp	++(solid ? group->solid : group->faded);	++(solid ? group->faded : group->solid);
+accepts: a broken gun counts	own/lanec_weapons/xweapons431f70_01.cpp	if (!tests || !exe::Gun_IsOperational(tests)) return false;	if (!tests) return false;
+accepts: torpedoes in group 1	own/lanec_weapons/xweapons431f70_01.cpp	        if (kind == 2) {	        if (kind == 1) {
+accepts: guns of kind 6 in the depth charges	own/lanec_weapons/xweapons431f70_01.cpp	if (tests->gunClass->field_80 != 7) return false;	if (tests->gunClass->field_80 != 6) return false;
+actuator: does not stop at the end	own/lanec_weapons/xweapons431f70_01.cpp	if ((value == 1.0f && self->target != 0)	if ((value == 2.0f && self->target != 0)
+actuator: runs past the end	own/lanec_weapons/xweapons431f70_01.cpp	else if (value2 > 1.0f) value2 = 1.0f;	else if (value2 > 2.0f) value2 = 1.0f;
+actuator: the time of the step is lost	own/lanec_weapons/xweapons431f70_01.cpp	    self->field_18 = g_F876A4;	
+aim: the target of the message is not looked up	own/lanec_weapons/xweapons431f70_01.cpp	if (value_36 != 0) local3.field_0	if (value_36 == 77) local3.field_0
+aim: a gun turned away stays with the player	own/lanec_weapons/xweapons431f70_01.cpp	exe::Gun_ReleasePlayerControl(firstChild);	
+aim: fires a little outside of its line	own/lanec_weapons/xweapons431f70_01.cpp	!(0.05235988f > floatOf(local3.field_C))	!(0.06f > floatOf(local3.field_C))
+aim: the other hand on the trigger	own/lanec_weapons/xweapons431f70_01.cpp	const s32 value_2C = object->field_2C;	const s32 value_2C = object->field_30;
+aim: artillery takes the place of another player	own/lanec_weapons/xweapons431f70_01.cpp	{0, self->field_1BC}	{0, self->partySlot}
+aim: the shot point keeps its height	own/lanec_weapons/xweapons431f70_01.cpp	firstChild2->shotY = local4.field_10;	firstChild2->shotY = local4.field_14;
+aim: torpedoes leave all at once	own/lanec_weapons/xweapons431f70_01.cpp	value4 = (value4 & 0xFFFFFF00u) | 1;	
+aim: depth of the torpedo	own/lanec_weapons/xweapons431f70_01.cpp	construct2 = exe::TorpedoShotCommand_Construct(allocate4, value_2C,	construct2 = exe::TorpedoShotCommand_Construct(allocate4, value_30,
+aim: rockets are not aimed	own/lanec_weapons/xweapons431f70_01.cpp	if (firstChild4->gunClass->field_80 == 9)	if (firstChild4->gunClass->field_80 == 8)
+screen: the key of another group	own/lanec_weapons/xshared540c80_lc5_01.cpp	wordA0 = 0x9Cu;	wordA0 = 0x9Du;
+screen: the spread is not the unit's	own/lanec_weapons/xshared540c80_lc5_01.cpp	edi = memory<u32>(eax + 0x3D0);	
+screen: the time of the shot is not kept	own/lanec_weapons/xshared540c80_lc5_01.cpp	memory<u32>(esi + 0x104) = x0.u[0];	
+screen: the sight of a friend	own/lanec_weapons/xshared540c80_lc5_01.cpp	if (eax != 0) goto at5488FE;	if (eax == 0) goto at5488FE;
+screen: the message has no target	own/lanec_weapons/xshared540c80_lc5_01.cpp	ebp = memory<u16>(eax + 0x174);	ebp = memory<u16>(eax + 0x176);
+screen: torpedo cameras of shots that are done	own/lanec_weapons/xshared540c80_lc5_01.cpp	if (memory<u8>(edi + 0x468) != 0) goto	if (memory<u8>(edi + 0x469) != 0) goto
+screen: the shown row is not kept	own/lanec_weapons/xshared540c80_lc5_01.cpp	memory<u32>(esi + 0xD0) = edi;	memory<u32>(esi + 0xD0) = 0;
+shadows: the third reaches further	own/generated_render/xrendera8dde0e_01.cpp	888) = 3e+02f	888) = 4e+02f
+shadows: the clip plane also above the water	own/generated_render/xrendera8dde0e_01.cpp	-5.0f > transform_10->field_124	0.0f > transform_10->field_124
+shadows: three pictures	own/generated_render/xrendera8dde0e_01.cpp	if (value == 1) {	if (value == 2) {
+shadows: the workers do not start	own/generated_render/xrendera8dde0e_01.cpp	            call(u32(singleton2->field_4->field_8), &singleton2->field_4, {0});	
+shadows: the second picture is left out	own/generated_render/xrendera8dde0e_01.cpp	object = advance(object, 4);	object = advance(object, 8);
+class: no mark that the table was read	own/lanec_menu/xmenu443090_01.cpp	exe::LuaObject_SetBoolean(&luaObject, &string, 1);	exe::LuaObject_SetBoolean(&luaObject, &string, 0);
+class: does not know its number	own/lanec_menu/xmenu443090_01.cpp	constructCatapultClass->deviceClass_6C.address = addressOf(self);	
+class: less room for a catapult	own/lanec_menu/xmenu443090_01.cpp	allocate(236u)	allocate(232u)
+class: never held	own/lanec_menu/xmenu443090_01.cpp	else if (u8(value) != 0) {	else if (u8(value) == 77) {
+class: not in the list	own/lanec_menu/xmenu443090_01.cpp	at<s32>(deviceClassRegistry2->bsp_0[0], s32(addressOf(self)) * 4) = addressOf(constructCatapultClass);	
+class: a turning gun with the table of the fixed one	own/lanec_menu/xmenu443090_01.cpp	at<s32>(constructCatapultClass, 0) = kTable_BSP;	at<s32>(constructCatapultClass, 0) = kTable_BSP_;
+apart: counts itself	own/planes/neighbours.cpp	if (other == plane) return;	
+apart: planes out of reach count	own/planes/neighbours.cpp	if (!(reach->*axis > std::abs(way.*axis))) return;	if (reach->*axis < 0.0f) return;
+apart: one more metre of room	own/planes/neighbours.cpp	 * gap->*axis) + 1.0))	 * gap->*axis) + 2.0))
+apart: up and down as the other axes	own/planes/neighbours.cpp	const bool isHeight = axis == &Vec3::y;	const bool isHeight = false;
+apart: the last one counts, not the nearest	own/planes/neighbours.cpp	nearest = std::min(nearest, std::abs(way.*axis));	nearest = std::abs(way.*axis);
+apart: pushes from below only	own/planes/neighbours.cpp	const float fromAbove = edge > above.*axis	const float fromAbove = edge < above.*axis
+apart: the strongest with a sign	own/planes/neighbours.cpp	fromAbove > -fromBelow ? fromAbove : -fromBelow	fromAbove > -fromBelow ? fromAbove : fromBelow
+apart: ships near by count, too	own/planes/neighbours.cpp	if (one && isKind(one.get(), kWarPlane)) meet	if (one) meet
+apart: always the squadron	own/planes/neighbours.cpp	everybody && around) {	around && !around) {
+apart: old pushes stay	own/planes/neighbours.cpp	*both = *strongest = {};	
+apart: too exact on the main thread	own/planes/neighbours.cpp	const double level = kept(kept(double(place.x) * axes.right.v.*axis) + kept(double(place.y) * axes.up.v.*axis));	const double level = double(place.x) * axes.right.v.*axis + double(place.y) * axes.up.v.*axis;
+collect: the part has no number (a chance word of the stack)	own/scene/scene_walk.cpp	exe::fn::effects::part, mesh, {0});	exe::fn::effects::part, mesh);
+collect: both numbers to the first call	own/scene/scene_walk.cpp	group.models[side].get(), {0});	group.models[side].get(), {0, 0});

@@ -5,11 +5,7 @@
 
 namespace game::xocean834cc0e {
 #pragma pack(push, 1)
-struct UnitInstance;
-struct Object_2;
-struct Vector3f;
 struct PointEffect;
-struct Object_5;
 struct GameWorld;
 struct Projectile;
 struct Object_9;
@@ -27,32 +23,6 @@ struct BSP;
 struct CG;
 struct BombProjectile;
 
-struct UnitInstance {
-    u8 unknown_0[0xC8];
-    u8 poseIsFresh;
-    u8 unknown_C9[0x3];
-    u32 field_CC;
-    u8 unknown_D0[0x468];
-    Ref<Object_5> field_538;
-    u8 unknown_53C[0x4B0];
-    Ref<PointEffect> pointEffect_9EC;
-    u8 unknown_9F0[0xC];
-    float field_9FC;
-};
-static_assert(sizeof(UnitInstance) == 0xA00);
-struct Object_2 {
-    double field_0;
-};
-static_assert(sizeof(Object_2) == 0x8);
-struct Vector3f {
-    float field_0;
-    float field_4;
-    float field_8;
-    float field_C;
-    float field_10;
-    float field_14;
-};
-static_assert(sizeof(Vector3f) == 0x18);
 struct PointEffect {
     float field_0;
     u8 unknown_4[0x4C];
@@ -60,11 +30,6 @@ struct PointEffect {
     float field_54;
 };
 static_assert(sizeof(PointEffect) == 0x58);
-struct Object_5 {
-    u8 unknown_0[0x500];
-    float field_500;
-};
-static_assert(sizeof(Object_5) == 0x504);
 struct GameWorld {
     u8 unknown_0[0x4];
 };

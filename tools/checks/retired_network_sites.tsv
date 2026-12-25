@@ -1,6 +1,6 @@
 caller	site	target	reason
-0073D410	0073DCC4	00A3D060	Application_Initialize runs translated (boot Mark): only when the 0x3F0-byte online manager could not be allocated does it build the console inline; it stops by name there now
-0073D410	0073DD60	0078C400	Application_Initialize runs translated (boot Mark): the same allocation-failure branch builds the packet statistics; it stops by name there now
+0073D410	0073DCC4	00A3D060	translation behind the auto_mixed row, which builds no console (N1 5d); only a switched-off row reaches it
+0073D410	0073DD60	0078C400	translation behind the auto_mixed row, which builds no statistics (N1 5d); only a switched-off row reaches it
 0073DC70	0073DCC4	00A3D060	translation behind the lanef_plain row, which builds no console (N1 5d); only a switched-off row reaches it
 0073DC70	0073DD60	0078C400	translation behind the lanef_plain row, which builds no statistics (N1 5d); only a switched-off row reaches it
 00737F30	00737FDF	00A3B6E0	translation behind the Application_Shutdown row, which stops no console threads (N1 5d); only a switched-off row reaches it

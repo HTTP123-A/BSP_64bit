@@ -104,6 +104,7 @@ s32 EntityCommand_PathCursorNextIndex(EntityCommand* self) {
             return value2;
         }
         if (value_8 == 0) {
+            if (callVirtual<s32>(self->field_4.get(), 3) < 2) return 0;   // memreview: a path of one point has no other end
             self->field_10 = 1;
             return 1;
         }
@@ -428,6 +429,10 @@ at7AECFA:
 
 // 7AED10
 s32 Point3PtrArray_NearestPointIndex(Point3PtrArray* self, Vector4f* vector4f, float* to) {
+    if (exe::function_415870(self) < 1) {                                 // memreview: a path without points
+        if (to) *to = 0.0f;
+        return 0;
+    }
     ::game::checked::checkIndex<4>(advance(self, 4), 0);
     auto* child_0 = self->field_8->items_0[0].get();
     const float x = vector4f->field_0 - child_0->x;
@@ -468,92 +473,6 @@ s32 PathComponent_SavePoints(Path* self, Object_14* archive) {
     return callVirtual<s32>(archive, 2);
 }
 
-// 7AF740
-Vec3* ScenePath_PointToWorldCached(ScenePath* self, Vec3* to, s32 arg2) {
-    auto* matrix = as<Matrix>(advance(self->entityPose_14.get(), 116));
-    ::game::checked::checkIndex<4>(advance(self, 4), arg2);
-    auto* p = advance(self->slots.get(), s32(u32(arg2) * 4))->get();
-    const float y = p->y;
-    const float z = p->z;
-    Vector4f vector4f{};
-    vector4f.field_0 = p->x;
-    vector4f.field_4 = y;
-    vector4f.field_8 = z;
-    vector4f.field_C = 1.0f;
-    u32 local[4]{};
-    auto* transform = exe::Vector4f_Transform(&vector4f, local, matrix);
-    const float x_4 = transform->field_4;
-    const float x_8 = transform->field_8;
-    const float x = 1.0f / transform->field_C;
-    to->x = transform->field_0 * x;
-    to->y = x_4 * x;
-    to->z = x * x_8;
-    return to;
-}
-
-// 7AF800
-Vec3* ScenePath_TransformPointToWorld(ScenePath* self, s32 extra, Vec3* to, s32 arg2) {
-    auto* entityPose_14 = self->entityPose_14.get();
-    if (entityPose_14->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose_14, extra);
-    auto* matrix = &entityPose_14->world;
-    ::game::checked::checkIndex<4>(advance(self, 4), arg2);
-    auto* p = advance(self->slots.get(), s32(u32(arg2) * 4))->get();
-    const float y = p->y;
-    const float z = p->z;
-    Vector4f vector4f{};
-    vector4f.field_0 = p->x;
-    vector4f.field_4 = y;
-    vector4f.field_8 = z;
-    vector4f.field_C = 1.0f;
-    u32 local[4]{};
-    auto* transform = exe::Vector4f_Transform(&vector4f, local, matrix);
-    const float x_4 = transform->field_4;
-    const float x_8 = transform->field_8;
-    const float x = 1.0f / transform->field_C;
-    to->x = transform->field_0 * x;
-    to->y = x_4 * x;
-    to->z = x * x_8;
-    return to;
-}
-
-// 7B0900
-void ScenePath_NearestPointIndexWorld(ScenePath* self, s32 extra, Vec3* to, float* to2) {
-    auto* entityPose_14 = self->entityPose_14.get();
-    if (entityPose_14->clearedOnRefresh == 0) {
-        exe::EntityPose_RefreshWorld(entityPose_14, extra);
-        entityPose_14->clearedOnRefresh = 1;
-        exe::Matrix_BuildOrthogonalScaledAffineInverse(&entityPose_14->field_110, &entityPose_14->world);
-    }
-    Vector4f vector4f{};
-    vector4f.field_0 = to->x;
-    vector4f.field_4 = to->y;
-    vector4f.field_8 = to->z;
-    vector4f.field_C = 1.0f;
-    u32 local[4]{};
-    auto* transform = exe::Vector4f_Transform(&vector4f, local, &entityPose_14->field_110);
-    vector4f.field_10 = transform->field_0;
-    vector4f.field_14 = transform->field_4;
-    vector4f.field_18 = transform->field_8;
-    vector4f.field_1C = transform->field_C;
-    const float x = 1.0f / vector4f.field_1C;
-    vector4f.field_0 = vector4f.field_10 * x;
-    vector4f.field_4 = vector4f.field_14 * x;
-    vector4f.field_8 = x * vector4f.field_18;
-    exe::Point3PtrArray_NearestPointIndex(self, &vector4f, to2);
-}
-
-// 7B0B40
-s32 Path_SaveEntityAndPoints(Path* self, Object_14* archive) {
-    exe::GameEntity_SaveThinkTimingRoles(self, archive);
-    callVirtual(archive, 1, {0, kText_pathBaseEntity});
-    exe::Point3PtrArray_SaveToArchive(&self->field_1E4, archive);
-    return callVirtual<s32>(archive, 2);
-}
-
-// ---- functions whose arguments come in registers
-void enter_7AF800(Cpu& c) { enterPrivate(c, 2, [&] { return ScenePath_TransformPointToWorld(incoming<ScenePath*>(c.ecx), incoming<s32>(c.eax), incomingArgument<Vec3*>(c, 0), incomingArgument<s32>(c, 1)); }); }
-void enter_7B0900(Cpu& c) { enterPrivate(c, 2, [&] { return ScenePath_NearestPointIndexWorld(incoming<ScenePath*>(c.ecx), incoming<s32>(c.eax), incomingArgument<Vec3*>(c, 0), incomingArgument<float*>(c, 1)); }); }
-
 x32::Rep rows[] = {
     {EXE_ROW(fn::scene::PathSource_NearestIndex), "auto_scene", "PathSource_NearestIndex", GAME_MEMBER(PathSource_NearestIndex)},
     {EXE_ROW(fn::other::BSP_PathCursor_PointAtIndex), "auto_scene", "PathCursor_PointAtIndex", GAME_MEMBER(PathCursor_PointAtIndex)},
@@ -563,18 +482,11 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::Point3PtrArray_DistanceToLine), "auto_scene", "Point3PtrArray_DistanceToLine", enter_7AE930},
     {EXE_ROW(fn::other::BSP_Point3PtrArray_NearestPointIndex), "auto_scene", "Point3PtrArray_NearestPointIndex", GAME_MEMBER(Point3PtrArray_NearestPointIndex)},
     {EXE_ROW(fn::scene::PathComponent_SavePoints), "auto_scene", "PathComponent_SavePoints", GAME_MEMBER(PathComponent_SavePoints)},
-    {EXE_ROW(fn::other::BSP_ScenePath_PointToWorldCached), "auto_scene", "ScenePath_PointToWorldCached", GAME_MEMBER(ScenePath_PointToWorldCached)},
-    {s32(game::exe::fn::planes::pointOfPath), "auto_scene", "ScenePath_TransformPointToWorld", enter_7AF800},
-    {s32(game::exe::fn::other::BSP_ScenePath_NearestPointIndexWorld), "auto_scene", "ScenePath_NearestPointIndexWorld", enter_7B0900},
-    {EXE_ROW(fn::path::saveEntityAndPoints), "auto_scene", "Path_SaveEntityAndPoints", GAME_MEMBER(Path_SaveEntityAndPoints)},
 };
 extern "C" const x32::Fn k3a_007ADB90 = GAME_MEMBER(PathCursor_PointAtIndex); extern "C" void k3_007ADB90(x32::Cpu& c) { k3a_007ADB90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007ADC30 = GAME_MEMBER(EntityCommand_SlotHasNoLegs); extern "C" void k3_007ADC30(x32::Cpu& c) { k3a_007ADC30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007ADC60 = GAME_MEMBER(EntityCommand_IsOnFinalLeg); extern "C" void k3_007ADC60(x32::Cpu& c) { k3a_007ADC60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007AED10 = GAME_MEMBER(Point3PtrArray_NearestPointIndex); extern "C" void k3_007AED10(x32::Cpu& c) { k3a_007AED10(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_007AF740 = GAME_MEMBER(ScenePath_PointToWorldCached); extern "C" void k3_007AF740(x32::Cpu& c) { k3a_007AF740(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }
-extern "C" const x32::Fn k3a_007AF800 = &::game::xscene7ada60e::enter_7AF800; extern "C" void k3_007AF800(x32::Cpu& c) { k3a_007AF800(c); }   // K3 direct target (batch 6: adapter of this module)
-extern "C" const x32::Fn k3a_007B0900 = &::game::xscene7ada60e::enter_7B0900; extern "C" void k3_007B0900(x32::Cpu& c) { k3a_007B0900(c); }   // K3 direct target (batch 6: adapter of this module)

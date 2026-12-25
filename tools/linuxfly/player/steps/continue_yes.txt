@@ -1,0 +1,13 @@
+# the same mission again: "continue from the checkpoint?" YES
+key Return
+prompt yes 30
+mark asked: YES
+state 12 240
+w 2
+key Return
+state 13 60
+unit 120
+hints on
+w 25
+meter
+mark continued from the checkpoint

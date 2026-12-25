@@ -45,9 +45,10 @@ int bsr_evaluate(const BsrIn* in, const BsrEntry* entries, int n, BsrAtan2Fn ata
 // ---- replace mode (claude2 replace_act_sensor 09/12). The exe calls observer->vt[50h]() once per entry that reaches the
 // arc test (0x804AE4), just before atan2. heading != NULL: the cores call it there, in the exe's order (in->obsHeading unused).
 typedef float (*BsrHeadingFn)(void* ctx);
+// held (may be NULL): |= 1 << kindBit of every entry that holds the target (detection.h: which sense has it).
 // x87 PC24 core: the same float arithmetic as bsr_evaluate (bsr_evaluate = bsr_evaluate_ex with heading NULL).
 int bsr_evaluate_ex(const BsrIn* in, const BsrEntry* entries, int n, BsrAtan2Fn atan2f_, BsrHeadingFn heading, void* ctx,
-                    float* outBest);
+                    float* outBest, uint32_t* held);
 // 1 = for these inputs the float core above gives the bits of the exe at x87 PC24. 0 when an input it uses is NaN / inf,
 // a product or quotient lands in the float denormal range (the exe rounds to 24 bits first, then denormalizes on fstp),
 // or slot+r-cap overflows float in the exe's register (0x804B6D keeps it finite). Then use bsr_evaluate_x87(.., 24).
@@ -56,10 +57,10 @@ int bsr_plain_exact(const BsrIn* in, const BsrEntry* entries, int n);
 // and rounded to pc bits with an unbounded exponent (as the x87 register), every fstp is a float conversion, and two NaN
 // operands pick the x87 way (larger significand, tie -> positive; a signaling NaN memory operand -> the register NaN).
 int bsr_evaluate_x87(const BsrIn* in, const BsrEntry* entries, int n, BsrAtan2Fn atan2f_, BsrHeadingFn heading, void* ctx,
-                     float* outBest, int pc);
+                     float* outBest, int pc, uint32_t* held);
 // x87 PC53 core (CW 027F) = bsr_evaluate_x87(.., 53).
 int bsr_evaluate_pc53(const BsrIn* in, const BsrEntry* entries, int n, BsrAtan2Fn atan2f_, BsrHeadingFn heading, void* ctx,
-                      float* outBest);
+                      float* outBest, uint32_t* held);
 
 #ifdef __cplusplus
 }

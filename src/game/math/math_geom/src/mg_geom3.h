@@ -1,5 +1,5 @@
 // mg_geom3.h - Env adapters of mgf_geom3.h (job stage11_wire_1412, agent D, 14/12/2026). CHUA THU trong game.
-// NOT hooked yet (rest_lift rl_game32.cpp sites 11 / 17 / 41 / 47 and b8 fB63F10 still own these addresses).
+// NOT hooked yet (rest_lift rl_game32.cpp sites 11 / 17 / 41 / 47 still own these addresses).
 // Each adapter: raw-bit loads (a signalling NaN stays signalling until the mgf:: code), child / virtual calls through
 // the Env in the exe's order, store. R = float (PC24) | double (PC53).
 #pragma once
@@ -7,15 +7,6 @@
 #include "mgf_geom3.h"
 
 namespace mg {
-
-// 00B63F10 BSP_Matrix_BuildLookAt (ecx = out, edx = eye, [4] = target, [8..10] = up by value; ret 10h) -> eax = out
-template <class R, class E> inline u32 look_at_b63f10(E& e, u32 out, u32 eye, u32 target, u32 ux, u32 uy, u32 uz) {
-    const u32 w[3] = {ux, uy, uz};
-    mgf::Vec3f up;
-    std::memcpy(&up, w, 12);
-    stm(e, out, mgf::look_at<R>(ld_raw<mgf::Vec3f>(e, eye), ld_raw<mgf::Vec3f>(e, target), up));
-    return out;
-}
 
 // 0085E4D0 BSP_Matrix_RotateByAngularVelocity (ecx = out, edx = in, [4..C] = w.x, w.y, w.z, [10] = dt; ret 10h).
 // The look-at eye is the exe global vec3 at 0xF87574 (always zero, see mgf_geom3.h); out is untouched when |w| ~ 0.

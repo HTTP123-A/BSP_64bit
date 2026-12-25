@@ -8,6 +8,7 @@
 #include <sched.h>
 #include <sys/mman.h>
 #include <sys/syscall.h>
+#include <pthread.h>
 #include <climits>
 #include <type_traits>
 #include <cwctype>
@@ -58,7 +59,14 @@ template <size_t N> inline int wcscpy_s(wchar_t (&d)[N], const wchar_t* s) { wcs
 #endif
 
 // ---- threads
-inline DWORD GetCurrentThreadId() { return (DWORD)syscall(SYS_gettid); }
+// mthread (23.12): gettid was a system call on every call; gfx::Lock (each D3D9 facade call), packet tid() and cs_enter ask it all the time
+// (Linux profile, big: 25-38 % of the game thread). The answer is fixed for the life of a thread: kept per thread, read once. A fork child
+// keeps the parent's thread_local but is a new thread: pthread_atfork clears the cache of the forking thread (the only one in the child).
+inline DWORD& tidCache() { thread_local DWORD t = 0; return t; }
+inline DWORD GetCurrentThreadId() {
+    static const bool forkReset = (pthread_atfork(nullptr, nullptr, [] { tidCache() = 0; }), true); (void)forkReset;
+    DWORD& t = tidCache(); if (!t) t = static_cast<DWORD>(syscall(SYS_gettid)); return t;
+}
 inline BOOL SwitchToThread() { sched_yield(); return TRUE; }
 inline HANDLE CreateEventA(void*, BOOL manual, BOOL initial, const char*) { return CreateEventW(nullptr, manual, initial, nullptr); }
 #define QS_SENDMESSAGE 0x0040
@@ -86,6 +94,12 @@ struct DEVMODEW { WORD dmSize; DWORD dmBitsPerPel, dmPelsWidth, dmPelsHeight, dm
 // fix2010 (23.12, review_b2010 item 9): SDL is dlopen'ed (user_sdl.cpp, RTLD_GLOBAL; the native player RTLD_LOCAL), so weak names stayed null for
 // good: every screen looked like 3840x2160@60 (B20.8b 1920x1080). Now the names are looked up at the call (dlopen NOLOAD of the loaded SDL, then
 // the global scope); a program without SDL (d3d9_replay) still gets the usual sizes only. A list without SDL's modes is not kept (SDL may come later).
+// A window on a monitor gets only sizes the monitor can show (d3d9p_fitMonitor, set by facade.cpp modes() unless off screen): 3840x2160 was offered on
+// every screen. An options.txt that names such a size gets the monitor's own (clean/own/mission/stored_size.h). Without SDL's modes nothing is cut.
+// Scaling 25.12: the sizes of the monitor in use = live.ini monitor= (x32::screen_index, imports/linux/imp_user32_sdl.inc); a number that is not there = the first one, as in user_sdl.cpp.
+namespace x32 { int screen_index() __attribute__((weak)); }   // a program without the window side (d3d9_replay) has none
+inline int& d3d9p_wanted() { static int n = 0; return n; }
+inline bool& d3d9p_fitMonitor() { static bool fit = false; return fit; }
 struct D3d9pSdlMode { unsigned format; int w, h, refresh_rate; void* driverdata; };
 template <class F> inline F d3d9p_sdl(const char* name) {
     void* lib = dlopen("libSDL2-2.0.so.0", RTLD_LAZY | RTLD_NOLOAD);
@@ -93,27 +107,30 @@ template <class F> inline F d3d9p_sdl(const char* name) {
     if (!f) f = dlsym(RTLD_DEFAULT, name);
     return reinterpret_cast<F>(f);
 }
+inline int d3d9p_screen() { const auto n = d3d9p_sdl<int (*)()>("SDL_GetNumVideoDisplays"); return n && d3d9p_wanted() > 0 && d3d9p_wanted() < n() ? d3d9p_wanted() : 0; }
 inline std::vector<D3d9pSdlMode> d3d9p_read_modes(bool& fromSdl) {
     std::vector<D3d9pSdlMode> r;
     const auto count = d3d9p_sdl<int (*)(int)>("SDL_GetNumDisplayModes");
     const auto get = d3d9p_sdl<int (*)(int, int, D3d9pSdlMode*)>("SDL_GetDisplayMode");
-    const int n = count && get ? count(0) : -1;
-    for (int i = 0; i < n; ++i) { D3d9pSdlMode m{}; if (get(0, i, &m) == 0 && m.w > 0 && m.h > 0) r.push_back(m); }
+    const int at = d3d9p_screen(), n = count && get ? count(at) : -1; int mostW = 0, mostH = 0;
+    for (int i = 0; i < n; ++i) { D3d9pSdlMode m{}; if (get(at, i, &m) == 0 && m.w > 0 && m.h > 0) { r.push_back(m); mostW = std::max(mostW, m.w); mostH = std::max(mostH, m.h); } }
     fromSdl = !r.empty();
     for (auto s : std::initializer_list<std::pair<int, int>>{{800, 600}, {1024, 768}, {1280, 720}, {1280, 1024}, {1366, 768}, {1600, 900}, {1920, 1080}, {1920, 1200}, {2560, 1080}, {2560, 1440}, {3440, 1440}, {3840, 2160}})
-        if (std::none_of(r.begin(), r.end(), [&](const D3d9pSdlMode& m) { return m.w == s.first && m.h == s.second; })) r.push_back({0, s.first, s.second, 60, nullptr});
+        if ((!d3d9p_fitMonitor() || !fromSdl || (s.first <= mostW && s.second <= mostH)) && std::none_of(r.begin(), r.end(), [&](const D3d9pSdlMode& m) { return m.w == s.first && m.h == s.second; })) r.push_back({0, s.first, s.second, 60, nullptr});
     return r;
 }
+inline bool& d3d9p_keptFromSdl() { static bool kept = false; return kept; }
 inline const std::vector<D3d9pSdlMode>& d3d9p_modes() {
     static std::vector<D3d9pSdlMode> kept;
-    static bool keptFromSdl = false;
+    bool& keptFromSdl = d3d9p_keptFromSdl();
     if (!keptFromSdl) { bool fromSdl = false; std::vector<D3d9pSdlMode> v = d3d9p_read_modes(fromSdl); if (fromSdl || kept.empty()) { kept = std::move(v); keptFromSdl = fromSdl; } }
     return kept;
 }
+inline bool d3d9p_monitorRead() { return d3d9p_fitMonitor() && d3d9p_keptFromSdl(); }   // the sizes are those of the monitor the game stands on
 inline BOOL EnumDisplaySettingsW(const wchar_t*, DWORD i, DEVMODEW* m) {
     const auto& v = d3d9p_modes(); D3d9pSdlMode d{};
     const auto current = d3d9p_sdl<int (*)(int, D3d9pSdlMode*)>("SDL_GetCurrentDisplayMode");
-    if (i == ENUM_CURRENT_SETTINGS) { if (!(current && current(0, &d) == 0 && d.w > 0)) d = *std::max_element(v.begin(), v.end(), [](auto& a, auto& b) { return a.w * a.h < b.w * b.h; }); }
+    if (i == ENUM_CURRENT_SETTINGS) { if (!(current && current(d3d9p_screen(), &d) == 0 && d.w > 0)) d = *std::max_element(v.begin(), v.end(), [](auto& a, auto& b) { return a.w * a.h < b.w * b.h; }); }
     else if (i < v.size()) d = v[i]; else return FALSE;
     m->dmBitsPerPel = 32; m->dmPelsWidth = (DWORD)d.w; m->dmPelsHeight = (DWORD)d.h; m->dmDisplayFlags = 0; m->dmDisplayFrequency = d.refresh_rate > 0 ? (DWORD)d.refresh_rate : 60; return TRUE;
 }

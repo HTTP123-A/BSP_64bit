@@ -58,14 +58,6 @@ Object_6* AllocatorListElement_UnlinkBase(AllocatorListElement* self) {
     return child_8;
 }
 
-// 4072D0
-void LegacySboString_Destroy(LegacySboString* self) {
-    if (self->field_18 >= 16u) exe::free(at<s32>(&self->field_4, 0));
-    self->field_18 = 15u;
-    self->field_14 = 0;
-    self->field_4.items_0[0] = 0;
-}
-
 // 407590
 s32 Mit_PoolAllocator_36_128_Construct() {
     auto* object_6 = g_E188B4.get();
@@ -163,59 +155,6 @@ s32 Mit_0IA_0CE_cPoolAllocator_vslot0(Mit* self) {
     }
 }
 
-// 408120
-// to polish: 5 places without a name
-LegacySboString* LegacySboString_AssignSubstring(LegacySboString* self, LegacySboString* legacySboString, s32 arg2, s32 arg3) {
-    if (u32(legacySboString->field_14) < u32(arg2)) exe::function_BF56D4(arg2);
-    const s32 value = legacySboString->field_14 - arg2;
-    const s32 value2 = u32(arg3) < u32(value) ? arg3 : value;
-    if (self == legacySboString) {
-        exe::LegacySboString_Erase(self, value2 + arg2, -1);
-        exe::LegacySboString_Erase(self, 0, arg2);
-        return self;
-    }
-    if (u32(value2) > u32(-2)) exe::function_BF5695(arg2);
-    const u32 value_18 = self->field_18;
-    if (value_18 >= u32(value2)) {
-        if (value2 == 0) {
-            self->field_14 = value2;
-            if (value_18 < 16u) {
-                self->field_4.items_0[0] = 0;
-                return self;
-            }
-            *pointer<u8>(at<s32>(&self->field_4, 0)) = 0;
-            return self;
-        }
-    }
-    else {
-        exe::LegacySboString_GrowAllocation(self, value2, self->field_14);
-    }
-    if (value2 == 0) return self;
-    auto* object = legacySboString->field_18 < 16u ? &legacySboString->field_4 : pointer<Object_8>(at<s32>(&legacySboString->field_4, 0));
-    const u32 value_182 = self->field_18;
-    auto* object2 = &self->field_4;
-    auto* object3 = value_182 < 16u ? object2 : pointer<Object_8>(at<s32>(object2, 0));
-    exe::function_BF672C(object3, value_182, &object->items_0[arg2], value2);
-    self->field_14 = value2;
-    if (self->field_18 >= 16u) object2 = pointer<Object_8>(at<s32>(object2, 0));
-    object2->items_0[value2] = 0;
-    return self;
-}
-
-// 408230
-// to polish: 2 places without a name
-void LegacySboString_Tidy(LegacySboString* self, s32 arg1, s32 arg2) {
-    if (u8(arg1) != 0 && self->field_18 >= 16u) {
-        auto* object = &self->field_4;
-        Object_8* object2 = pointer<Object_8>(at<s32>(object, 0));
-        if (arg2 != 0) exe::function_BF672C(object, 16, object2, arg2);
-        exe::free(object2);
-    }
-    self->field_14 = arg2;
-    self->field_18 = 15u;
-    self->field_4.items_0[arg2] = 0;
-}
-
 x32::Rep rows[] = {
     {EXE_ROW(fn::mixed::Unwind_004010e0), "auto_mixed", "Unwind_004010e0", GAME_MEMBER(Unwind_004010e0)},
     {EXE_ROW(fn::mixed::function_4010F0), "auto_mixed", "function_4010F0", GAME_MEMBER(function_4010F0)},
@@ -223,17 +162,12 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mixed::RecursiveCriticalSection_Destroy), "auto_mixed", "RecursiveCriticalSection_Destroy", GAME_MEMBER(RecursiveCriticalSection_Destroy)},
     {EXE_ROW(fn::mixed::function_403610), "auto_mixed", "function_403610", GAME_MEMBER(function_403610)},
     {EXE_ROW(fn::mixed::AllocatorListElement_UnlinkBase), "auto_mixed", "AllocatorListElement_UnlinkBase", GAME_MEMBER(AllocatorListElement_UnlinkBase)},
-    {EXE_ROW(fn::other::BSP_LegacySboString_Destroy), "auto_mixed", "LegacySboString_Destroy", GAME_MEMBER(LegacySboString_Destroy)},
     {EXE_ROW(fn::other::Mit_PoolAllocator_36_128_Construct_00407590), "auto_mixed", "Mit_PoolAllocator_36_128_Construct", GAME_STDCALL(Mit_PoolAllocator_36_128_Construct)},
     {EXE_ROW(fn::other::Mit_PoolAllocator_36_128_DestroyGlobal_00407690), "auto_mixed", "Mit_PoolAllocator_36_128_DestroyGlobal", GAME_STDCALL(Mit_PoolAllocator_36_128_DestroyGlobal)},
     {EXE_ROW(fn::mixed::Mit_0IA_0CE_cPoolAllocator_vslot0), "auto_mixed", "Mit_0IA_0CE_cPoolAllocator_vslot0", GAME_MEMBER(Mit_0IA_0CE_cPoolAllocator_vslot0)},
-    {EXE_ROW(fn::other::BSP_LegacySboString_AssignSubstring), "auto_mixed", "LegacySboString_AssignSubstring", GAME_MEMBER(LegacySboString_AssignSubstring)},
-    {EXE_ROW(fn::mixed::LegacySboString_Tidy), "auto_mixed", "LegacySboString_Tidy", GAME_MEMBER(LegacySboString_Tidy)},
 };
-extern "C" const x32::Fn k3a_004072D0 = GAME_MEMBER(LegacySboString_Destroy); extern "C" void k3_004072D0(x32::Cpu& c) { k3a_004072D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00407590 = GAME_STDCALL(Mit_PoolAllocator_36_128_Construct); extern "C" void k3_00407590(x32::Cpu& c) { k3a_00407590(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00407690 = GAME_STDCALL(Mit_PoolAllocator_36_128_DestroyGlobal); extern "C" void k3_00407690(x32::Cpu& c) { k3a_00407690(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00408120 = GAME_MEMBER(LegacySboString_AssignSubstring); extern "C" void k3_00408120(x32::Cpu& c) { k3a_00408120(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

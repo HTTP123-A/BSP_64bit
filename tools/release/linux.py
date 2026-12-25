@@ -10,18 +10,20 @@
                                       linked with other core / rows, is refused.
   release.py fly L20.x --linux        on big, through the frozen package's bsp.sh only, hidden (Xvfb, 3080 off screen, SDL audio dummy), game folder "linux_game" (home-relative on big): m1 (main
                                       menu), m5 (IJN11 60 s), m3 (input scenario), m4 (sound on without a sound card); then the package's selftest
-                                      on pctest (Ubuntu 22.04) and the same four flights there (pc_m1 .. pc_m4, RTX 2080 Ti, its copy of the game folder). Flies only what has no PASS for this package on the present game data id.
+                                      on pctest (Ubuntu 22.04) and the same four flights there (pc_m1 .. pc_m4, RTX 2080 Ti, its copy of the game folder), and pc_rtflicker = the ray-traced shadow flicker gate there (renderer/rt_vk/rt_flicker_game.sh: ships at rest, RT Low / Medium / High no more flicker than RT off, plant). Flies only what has no PASS for this package on the present game data id.
   release.py install L20.x --linux --note "..."   copies the frozen package to ~/bsp_release/N on big, verify there, `current` -> N, `previous` ->
                                       the one before (rollback: release.py rollback L20.x --linux). Never touches the game data.
   release.py status L20.x --linux
 Same rules as the Windows lane: a name is never reused (a frozen or installed N is never written over), a stopped command goes on where it
 stopped (<tree>/out/release/N.json), flights count only for this package on this game data (data id = hash of the game folder's file list,
-sizes and times on big), --dry checks without building, flying or installing. Nothing is ever pushed."""
+sizes and times on big), --dry checks without building, flying or installing. Nothing is ever pushed.
+While the owner plays the game on big's desktop (tools/build/bigplay.py: big's playing_linux.py, no clean answer = playing) build, fly, install
+and rollback refuse (--dry: REFUSED and exit 1)."""
 import json, os, re, time
 import kit
 from kit import cfg, refuse
 
-KINDS = ('m1', 'm5', 'm3', 'm4', 'pctest', 'pc_m1', 'pc_m5', 'pc_m3', 'pc_m4')   # pc_*: the same flights on pctest (Ubuntu 22.04, RTX 2080 Ti)
+KINDS = ('m1', 'm5', 'm3', 'm4', 'look', 'pctest', 'pc_m1', 'pc_m5', 'pc_m3', 'pc_m4', 'pc_rtflicker')   # pc_*: the same flights on pctest (Ubuntu 22.04, RTX 2080 Ti)
 FLY_FILES = 'rel_fly.sh m5_check.py m3_check.py m3_scenario.txt m4_meter.txt m4_check.py'
 NAME = re.compile(r'L\d+\.\d+[a-z]?\w*')
 
@@ -92,6 +94,17 @@ def lane_run(cmd):
     r = kit.run([kit.bash(), boot() + '/m1_run.sh', 'export LB_NAME=%s BSP_GAME_DIR=$HOME/%s; %s' % (lane(), game_big(), cmd)], env={'LB_NAME': lane(), 'M1_EXTRA': 'd3d9 test renderer/linux/dxvk_bsp'}); return r.returncode, r.stdout or ''
 
 
+def owner_free(a, what):
+    """23.12: nothing starts on big while the owner plays the game on its desktop (tools/build/bigplay.py asks big's playing_linux.py; no clean
+    answer counts as playing). True = go on; with --dry the refusal is printed and False returned, else refused"""
+    import sys
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'build')); import bigplay
+    why = bigplay.refusal(what)
+    if not why: return True
+    if a.dry: print('REFUSED, ' + why); return False
+    refuse(why + ' Nothing was started on big; run it again when the play has ended.')
+
+
 def lgit(*a, ok=False): return kit.git(*a, cwd=tree(), ok=ok)
 
 
@@ -105,6 +118,7 @@ def check_tree():
 
 
 def build(a):
+    if not owner_free(a, 'release.py build %s --linux' % a.n): return 1
     n = a.n; S = kit.State(n, a.dry); D = S.setdefault('steps', {}); S['lane'] = 'linux'
     head, branch, bad = check_tree(); print('linux tree %s at %s (%s), lane %s on big' % (tree(), head[:9], branch or 'no branch', lane()))
     if D.get('tree') and D['tree'] != head: bad.append('the branch moved from %s to %s since this build began: a new name' % (D['tree'][:9], head[:9]))
@@ -163,6 +177,14 @@ def meant(n):
     return f['id']
 
 
+def copy_problem(n, pkg):
+    """'' or why pctest's copy of package n is not the package (lxverify 24.12: pctest has bad RAM; a manifest that travelled along proves nothing, so the
+    id is the one `freeze` recorded; bsppkg.py verify reads every file)"""
+    rc, out = ssh('ssh -o BatchMode=yes pctest "sha256sum bsp_release_test/%s/MANIFEST.tsv; python3 -B bsp_release_test/%s/check/bsppkg.py verify bsp_release_test/%s"' % (n, n, n))
+    if pkg in out and 'PKG PASS' in out: return ''
+    return 'pctest\'s copy is not the package %s (damaged, or not readable): %s' % (pkg[:12], ' | '.join([x for x in out.split('\n') if x.startswith('FAIL')][:3]) or out.strip()[-150:])
+
+
 def data_id():
     rc, out = lane_run('bash clean/linux/boot/rel_fly.sh /dev/null /tmp/bsp_rel_data data'); m = re.search(r'DATA ([0-9a-f]{16})', out)
     if not m: refuse('the game data id on big could not be read: ' + out.strip()[-200:])
@@ -185,7 +207,24 @@ def grade_selftest(text):
     return 'PASS', 'package OK on Ubuntu 22.04' + ('; the machine needs: ' + '; '.join(l[5:80] for l in fails) if fails else '')
 
 
+def rtflicker_run(n):
+    """the RT flicker gate on the package pctest already has (pc_* / pctest put it into ~/bsp_release_test/N); ~25 min, its own game data and wait for a free GPU"""
+    import subprocess
+    e = dict(os.environ, RF_PKG='~/bsp_release_test/' + n); bash = conf('git_bash', 'C:/Program Files/Git/bin/bash.exe')
+    r = subprocess.run([bash, tree() + '/src/x64/renderer/rt_vk/rt_flicker_game.sh', 'go', 'ww2', 'rel_' + n, 'base_1', 'base_2', 'base_3', 'rt_1', 'rtq1_1', 'rtq2_1'], env=e, stdin=subprocess.DEVNULL, capture_output=True, text=True, errors='replace', creationflags=0x08000000)
+    return r.stdout + r.stderr
+
+
+def grade_rtflicker(text):
+    """PASS only when the verdict is PASS and the planted flicker was caught"""
+    v = re.findall(r'^RT FLICKER GAME (PASS|FAIL)(.*)$', text, re.M); p = re.findall(r'^RT FLICKER GAME PLANT (CAUGHT|MISSED)', text, re.M)
+    if not v: return 'FAIL', 'no verdict: ' + text.strip()[-150:]
+    if p != ['CAUGHT']: return 'FAIL', 'plant ' + (p[0] if p else 'not run')
+    return v[-1][0], ('RT flicker gate' + v[-1][1])[:200]
+
+
 def fly(a):
+    if not owner_free(a, 'release.py fly %s --linux' % a.n): return 1
     n = a.n; S = kit.State(n, a.dry); pkg = meant(n); data = data_id(); todo = list(KINDS) if a.again else missing(S, pkg, data)
     print('%s package %s, game data %s, to fly: %s' % (n, pkg[:12], data, ' '.join(todo) or 'nothing, all passed'))
     if a.dry: print('DRY: nothing flown'); return 0
@@ -196,25 +235,29 @@ def fly(a):
         rc, out = lane_run('bash clean/linux/boot/rel_fly.sh $HOME/%s $HOME/bsp_ci/agents/%s/relfly/%s %s' % (frozen(n), lane(), n, ' '.join(big)))
         for k in big:
             m = re.search(r'^FLY %s (?:M\d )?(PASS|FAIL)\b.*$' % k, out, re.M); keep(k, m[1] if m else 'FAIL', m[0][4:].strip() if m else 'no summary line: ' + out.strip()[-150:])
-    pc = [k[3:] for k in todo if k.startswith('pc_')]
+    pc = [k[3:] for k in todo if k.startswith('pc_') and k != 'pc_rtflicker']
     if pc:   # the package and the flight scripts of the tree copied from big to pctest, flown there the same way (its own game folder copy)
         D = 'bsp_release_test'
         rc, out = lane_run('set -e; ssh -o BatchMode=yes pctest "mkdir -p ~/%s/fly/clean/linux/boot"; (cd clean/linux/boot && scp -q %s pctest:%s/fly/clean/linux/boot/); '
                            '(cd $HOME/%s/.. && tar -czf - %s) | ssh -o BatchMode=yes pctest "rm -rf ~/%s/%s && tar -C ~/%s -xzf -"; '
                            'ssh -o BatchMode=yes pctest "cd ~/%s/fly && BSP_GAME_DIR=~/%s bash clean/linux/boot/rel_fly.sh ~/%s/%s ~/%s/relfly_%s %s"'
                            % (D, FLY_FILES, D, frozen(n), n, D, n, D, D, game_big(), D, n, D, n, 'data ' + ' '.join(pc)))
-        pd = re.search(r'DATA ([0-9a-f]{16})', out)
+        pd = re.search(r'DATA ([0-9a-f]{16})', out); why = copy_problem(n, pkg)
         for k in pc:
+            if why: keep('pc_' + k, 'FAIL', why); continue
             if not pd or pd[1] != data: keep('pc_' + k, 'FAIL', 'pctest\'s game folder %s is not big\'s %s (sync it: rsync -a from big)' % (pd[1] if pd else 'unread', data)); continue
             m = re.search(r'^FLY %s (?:M\d )?(PASS|FAIL)\b.*$' % k, out, re.M); keep('pc_' + k, m[1] if m else 'FAIL', (m[0][4:].strip() if m else 'no summary line: ' + out.strip()[-150:]) + ' (pctest)')
     if 'pctest' in todo:
         rc, out = ssh('cd %s/.. && tar -czf - %s | ssh -o BatchMode=yes pctest "rm -rf ~/bsp_release_test/%s && mkdir -p ~/bsp_release_test && tar -C ~/bsp_release_test -xzf - && '
                       'XDG_DATA_HOME=~/bsp_release_test/state_%s DISPLAY= ~/bsp_release_test/%s/bsp.sh --selftest"' % (frozen(n), n, n, n, n))
-        v, line = grade_selftest(out); keep('pctest', v, line)
+        v, line = grade_selftest(out); why = copy_problem(n, pkg); keep('pctest', 'FAIL' if why else v, why or line)
+    if 'pc_rtflicker' in todo:
+        keep('pc_rtflicker', *grade_rtflicker(rtflicker_run(n)))
     left = missing(S, pkg, data); print('%s: %s' % (n, 'all %d flights PASS' % len(KINDS) if not left else 'NOT passed: ' + ' '.join(left))); return 1 if left else 0
 
 
 def install(a):
+    if not owner_free(a, 'release.py install %s --linux (it moves ~/bsp_release/current under the running game)' % a.n): return 1
     n = a.n; S = kit.State(n, a.dry); D = S.setdefault('install', {}); bad = []; pkg = meant(n); data = data_id()
     if not D.get('copied'):
         m = missing(S, pkg, data)
@@ -228,9 +271,9 @@ def install(a):
         refuse('nothing installed:\n  ' + '\n  '.join(bad))
     if a.dry: print('DRY: %s would go to ~/bsp_release/%s on big, current -> %s' % (n, n, n)); return 0
     if not D.get('copied'):
-        rc, out = ssh('set -e; mkdir -p bsp_release; cd bsp_release; test ! -e %s; cp -a ~/%s %s.part; python3 -B %s.part/check/bsppkg.py verify %s.part | tail -1; mv %s.part %s; '
+        rc, out = ssh('set -e; mkdir -p bsp_release; cd bsp_release; test ! -e %s; cp -a ~/%s %s.part; echo "%s  %s.part/MANIFEST.tsv" | sha256sum -c --quiet; python3 -B %s.part/check/bsppkg.py verify %s.part; mv %s.part %s; '   # a failed check stops here (set -e; `| tail -1` hid it until `current` had moved)
                       'P=$(readlink current || true); ln -sfn %s current.new; mv -Tf current.new current; [ -n "$P" ] && [ "$P" != %s ] && ln -sfn "$P" previous; '
-                      'echo "current $(readlink current) previous $(readlink previous || echo none)"' % ((n, frozen(n)) + (n,) * 7))
+                      'echo "current $(readlink current) previous $(readlink previous || echo none)"' % ((n, frozen(n), n, pkg) + (n,) * 7))
         if rc or 'PKG PASS' not in out or 'current %s' % n not in out: refuse('INSTALL NOT COMPLETE on big (the previous `current` is kept unless the line below says otherwise): ' + out.strip()[-400:])
         D['copied'] = kit.stamp(); D['line'] = out.strip().split('\n')[-1]; D['note'] = a.note; S.save(); print(D['line'])
     if 'handoff' not in D:
@@ -242,6 +285,7 @@ def install(a):
 
 def rollback(a):
     """current -> previous (the package before), current's target kept as it is"""
+    if not owner_free(a, 'release.py rollback %s --linux (it moves ~/bsp_release/current under the running game)' % a.n): return 1
     S = kit.State(a.n, a.dry)
     if not S.get('install', {}).get('copied'): refuse('%s was not installed by release.py' % a.n)
     if a.dry: print('DRY: current would go back to previous'); return 0

@@ -6,8 +6,8 @@
 
 namespace game::xplanes60c7d0e {
 constexpr u32 kTable_EntityWarning = game::exe::vtable::Observer;   // table of functions
-constexpr u32 kTable_HudPlaneSpawnScreen = game::exe::var::rdata::rdata_CF4A7C;   // table of functions
-constexpr u32 kTable_HudPlaneSpawnScreen_ = game::exe::var::rdata::rdata_CF4A64;   // table of functions
+constexpr u32 kTable_HudPlaneSpawnScreen = game::exe::vtable::HudPlaneSpawnScreen;   // table of functions
+constexpr u32 kTable_HudPlaneSpawnScreen_ = game::exe::vtable::HudPlaneSpawnObserver;   // table of functions
 constexpr u32 kText_GUI_plane_spawn = game::exe::var::text::GUI_plane_spawn;   // "GUI_plane_spawn"
 inline Ref<Object_5>& g_E198C4 = global<Ref<Object_5>>(game::exe::var::view);
 namespace exe {

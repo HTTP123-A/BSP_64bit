@@ -16,14 +16,10 @@ struct Object_9;
 struct ShipAi;
 struct Vector3f;
 struct EntityPose;
-struct CollisionNode;
 struct AvoidZoneSegmentList;
 struct Unknown;
-struct CallbackOwner;
 struct ShipClass;
 struct Object_17;
-struct Object_18;
-struct Object_19;
 struct UnitController;
 struct Object_21;
 struct Object_22;
@@ -283,10 +279,6 @@ struct EntityPose {
     Ref<UnitController> unitController_1018;
 };
 static_assert(sizeof(EntityPose) == 0x101C);
-struct CollisionNode {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(CollisionNode) == 0x4);
 struct AvoidZoneSegmentList {
     u8 unknown_0[0x4];
 };
@@ -309,13 +301,6 @@ struct Unknown {
     AvoidZoneSegmentList field_A7C;
 };
 static_assert(sizeof(Unknown) == 0xA80);
-struct CallbackOwner {
-    s32 field_0;
-    u8 field_4;
-    u8 unknown_5[0xF];
-    s32 field_14;
-};
-static_assert(sizeof(CallbackOwner) == 0x18);
 struct ShipClass {
     u8 unknown_0[0xA0];
     float length;
@@ -369,52 +354,6 @@ struct Object_17 {
     u32 field_108;
 };
 static_assert(sizeof(Object_17) == 0x10C);
-struct Object_18 {
-    float field_0;
-    float field_4;
-    float field_8;
-    float field_C;
-    float field_10;
-    float field_14;
-    float field_18;
-    float field_1C;
-    float field_20;
-    float field_24;
-};
-static_assert(sizeof(Object_18) == 0x28);
-struct Object_19 {
-    float field_0;
-    s32 field_4;
-    s32 field_8;
-    float field_C;
-    float field_10;
-    s32 field_14;
-    float field_18;
-    s32 field_1C;
-    float field_20;
-    float field_24;
-    float field_28;
-    float field_2C;
-    float field_30;
-    float field_34;
-    float field_38;
-    float field_3C;
-    float field_40;
-    float field_44;
-    float field_48;
-    float field_4C;
-    float field_50;
-    float field_54;
-    float field_58;
-    float field_5C;
-    float field_60;
-    float field_64;
-    float field_68;
-    float field_6C;
-    Math field_70;
-    float field_78;
-};
-static_assert(sizeof(Object_19) == 0x7C);
 struct UnitController {
     u8 unknown_0[0x4];
 };

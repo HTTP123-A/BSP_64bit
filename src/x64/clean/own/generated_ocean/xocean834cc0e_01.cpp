@@ -5,58 +5,6 @@
 
 namespace game::xocean834cc0e {
 namespace {
-// 834CC0
-void UnitInstance_UpdateSternWave(UnitInstance* self, float x1) {
-    auto* pointEffect_9EC = self->pointEffect_9EC.get();
-    auto* child_538 = self->field_538.get();
-    Vec3* p = pointer<Vec3>(pointEffect_9EC ? -1 : 0);
-    if (!(addressOf(p) & 0xE186ECu) || !pointEffect_9EC) return;
-    if (self->poseIsFresh == 0) exe::EntityPose_RefreshWorld(self, p);
-    void* p2 = &self->field_CC;
-    Vector3f vector3f{};
-    auto* transformProjectPoint = exe::Vector3f_TransformProjectPoint(&vector3f, advance(child_538, 1592), p2, 0);
-    if (self->poseIsFresh == 0) exe::EntityPose_RefreshWorld(self, transformProjectPoint);
-    Vector3f vector3f2{};
-    exe::Vector3f_TransformProjectPoint(&vector3f2, advance(child_538, 1604), p2, 0);
-    GameWorld* gameWorld = pointer<GameWorld>(at<s32>(pointer<u8>(g_E188A8), 6640));
-    Object_2 local{};
-    local.field_0 = double(vector3f2.field_4) - vector3f.field_4;
-    const double sampleWaterHeight = exe::GameWorld_SampleWaterHeight(gameWorld, vector3f.field_0, vector3f.field_8);
-    const double value_4 = vector3f.field_4;
-    const double value_0 = local.field_0;
-    part<float>(local.field_0, 0) = float((sampleWaterHeight - value_4) / value_0);
-    const double value_02 = vector3f.field_0;
-    vector3f.field_C = float(vector3f2.field_0 - value_02);
-    vector3f.field_10 = float(value_0);
-    const double value_8 = vector3f.field_8;
-    vector3f.field_14 = float(vector3f2.field_8 - value_8);
-    const double value = part<float>(local.field_0, 0);
-    vector3f.field_0 = float(vector3f.field_C * value);
-    vector3f.field_4 = float(vector3f.field_10 * value);
-    vector3f.field_8 = float(value * vector3f.field_14);
-    Vec3 place{};
-    place.x = float(value_02 + vector3f.field_0);
-    place.y = float(vector3f.field_4 + value_4);
-    place.z = float(value_8 + vector3f.field_8);
-    const double value_42 = vector3f2.field_4;
-    const double y = place.y;
-    if ((!(y > value_42) || !(value_4 > y)) && (!(value_42 > y) || !(y > value_4))) {
-        const double value2 = float(double(self->field_9FC) + x1);
-        self->field_9FC = float(value2);
-        if (value2 > 0.800000011920929) {
-            exe::PointEffect_StopChildren(pointEffect_9EC);
-            return;
-        }
-    }
-    else {
-        self->field_9FC = float(0.0);
-    }
-    exe::EffectHandle_RequestStop(pointEffect_9EC);
-    pointEffect_9EC->field_54 = callVirtualFloat(self, 14 /* GetBodyAxisSpeed */);
-    pointEffect_9EC->field_50 = float(1.0 / child_538->field_500);
-    exe::PointEffect_SetWorldPoint(pointEffect_9EC, &place);
-}
-
 // 84B4B0
 // to polish: 15 places without a name
 Projectile* Projectile_TraceWaterSurfaceExit(Projectile* self, Object_8* list) {
@@ -292,7 +240,6 @@ BombProjectile* CG_scalar_delete_adjustor_85EB10(CG* self, u32 arg1) {
 void enter_855F00(Cpu& c) { enterPrivate(c, 0, [&] { return TorpedoProjectileShot_IsInWater(incoming<TorpedoProjectile*>(c.ecx), incoming<Vec3*>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::ocean::UnitInstance_UpdateSternWave), "auto_ocean", "UnitInstance_UpdateSternWave", GAME_MEMBER(UnitInstance_UpdateSternWave)},
     {EXE_ROW(fn::hit::meetSeaFloor), "auto_ocean", "Projectile_TraceWaterSurfaceExit", GAME_REGISTERS(Projectile_TraceWaterSurfaceExit)},
     {s32(game::exe::fn::weapons::BSP_TorpedoProjectileShot_IsInWater), "auto_ocean", "TorpedoProjectileShot_IsInWater", enter_855F00},
     {EXE_ROW(fn::ocean::TorpedoProjectileShot_EnterWater), "auto_ocean", "TorpedoProjectileShot_EnterWater", GAME_MEMBER(TorpedoProjectileShot_EnterWater)},

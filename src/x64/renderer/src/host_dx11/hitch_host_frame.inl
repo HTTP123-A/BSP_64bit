@@ -4,7 +4,7 @@
 //   "hitch: frame <host frame> <ms> ms (game frame <n>) create <ms> (shaders a, layouts b, variants c, prewarm hits d)
 //    cpu <ms> top op<k> <ms>/<so lan> [op.. ] | game behind <so khung>"
 // - create = thoi gian tao lan dau trong khung (H3, hitch_host_pre.inl)
-// - cpu    = tong thoi gian dispatch cac ban ghi trong khung (chenh lech g_opTime tu khung truoc)
+// - cpu    = tong thoi gian dispatch cac ban ghi trong khung (chenh lech g_opTime tu khung truoc); "waiting for the screen" = time inside IDXGISwapChain::Present
 // Gioi han: max_lines dong / phien. Doc [hitch] hitch_ms (mac dinh 50) va host_lines (mac dinh 400) tu bsp_ultra.ini.
 #pragma once
 namespace hh {
@@ -33,12 +33,12 @@ static void onFrame(float ms) {
             n += sprintf_s(ops + n, sizeof ops - n, " op%d %.1f/%u", top[k], 1000.0 * topv[k] / fq.QuadPart, c);
         }
         const double create = 1000.0 * g_createQ / fq.QuadPart;
-        Log("hitch: frame %u %.1f ms (game frame %u) create %.1f ms (shaders %u, layouts %u, variants %u, prewarm hits %u) cpu %.1f ms top%s | game behind %d",
+        Log("hitch: frame %u %.1f ms (game frame %u) create %.1f ms (shaders %u, layouts %u, variants %u, prewarm hits %u) cpu %.1f ms top%s | game behind %d | waited %.1f ms for the screen",
             g_frame, ms, (unsigned)H->framesProduced, create, g_createShaders, g_createLayouts, g_createVariants, g_prewarmHits,
-            1000.0 * tot / fq.QuadPart, ops, (int)(H->framesProduced - H->framesConsumed));
+            1000.0 * tot / fq.QuadPart, ops, (int)(H->framesProduced - H->framesConsumed), 1000.0 * g_presentQ / fq.QuadPart);
         if (!g_createNames.empty()) Log("hitch names: frame %u created in the draw:%s", g_frame, g_createNames.c_str());
     }
     memcpy(g_opPrev, g_opTime, sizeof g_opPrev); memcpy(g_cntPrev, g_opCount, sizeof g_cntPrev);
-    g_createQ = 0; g_createShaders = g_createLayouts = g_createVariants = g_prewarmHits = 0; g_createNames.clear();
+    g_presentQ = 0; g_createQ = 0; g_createShaders = g_createLayouts = g_createVariants = g_prewarmHits = 0; g_createNames.clear();
 }
 }  // namespace hh

@@ -1,0 +1,88 @@
+trails: the pose of last time is used	own/planes/plane_trails.cpp	    if (!p->poseIsFresh) callVia	    if (false) callVia
+trails: start of a trail beside the plane	own/planes/plane_trails.cpp	&trail.place, {&at, &world}	&trail.place, {&at, &p->world.up}
+trails: the kind's count is not raised	own/planes/plane_trails.cpp	    lent.set(kind);	    lent.address = addressOf(kind);
+trails: the call's own count stays	own/planes/plane_trails.cpp	    made.set(nullptr);	
+trails: an ended effect is not released	own/planes/plane_trails.cpp	    effect->isReleased = 1;	
+trails: the parts of an ended effect go on	own/planes/plane_trails.cpp	    callVia<u32>(k3_00867B10, fn::pointEffect::stopAllParts, effect);	
+trails: the line is not let go	own/planes/plane_trails.cpp	~HeldLine() { line.set(nullptr); }	~HeldLine() {}
+trails: opacity oversteps its goal	own/planes/plane_trails.cpp	if (step > std::fabs(now - goal)) return goal;	
+trails: opacity goes away from its goal	own/planes/plane_trails.cpp	return goal > now ? now + step	return goal < now ? now + step
+contrails: drawn at the lowest height, too	own/planes/plane_trails.cpp	worldOf(p).place.v.y > lowest	worldOf(p).place.v.y >= lowest
+contrails: stay when the plane comes down	own/planes/plane_trails.cpp	            if (trail.effect) end(trail);	
+contrails: full strength over twice the band	own/planes/plane_trails.cpp	const float full = band + lowest;	const float full = band + band + lowest;
+contrails: stronger than full	own/planes/plane_trails.cpp	share > 1.0f ? 1.0f : share	share
+contrails: below unseen	own/planes/plane_trails.cpp	share < 0.0f ? 0.0f : 	
+contrails: one too few	own/planes/plane_trails.cpp	i < p->cls->contrailCount	i < p->cls->contrailCount - 1
+tips: the film is not heard	own/planes/plane_trails.cpp	    if (p->isInMovie && p->movieShowsTipTrails) return true;	
+tips: at any speed	own/planes/plane_trails.cpp	p->speed < kLeastTipSpeedMps || 	
+tips: only when pulling, not when pushing	own/planes/plane_trails.cpp	std::fabs(p->elevator)	p->elevator
+tips: a dead plane draws them	own/planes/plane_trails.cpp	return !p->isDead;	return true;
+tips: 200 km/h is not enough	own/planes/plane_trails.cpp	p->speed < kLeastTipSpeedMps	p->speed <= kLeastTipSpeedMps
+tips: a class with too few kinds is not reported	own/planes/plane_trails.cpp	if (i >= static_cast<u32>(cls->tips.exactSize())) call	if (false) call
+tips: grow to full strength	own/planes/plane_trails.cpp	kMostTipOpacity = 0.5f	kMostTipOpacity = 1.0f
+tips: a new trail is seen at once	own/planes/plane_trails.cpp	line.setOpacity(0.0f);	line.setOpacity(kMostTipOpacity);
+tips: an effect without a line stays	own/planes/plane_trails.cpp	        else end(trail);	
+tips: a trail that has faded stays	own/planes/plane_trails.cpp	if (opacity != 0.0f) return;	return;
+follow: contrails stay where they were	own/planes/plane_trails.cpp	for (const Trail& trail : p->contrails) follow(trail);	
+follow: tip trails stay where they were	own/planes/plane_trails.cpp	    p->tipTrails.walkChecked(follow);	
+tips: always the first kind	own/planes/plane_trails.cpp	cls->tips[static_cast<s32>(i)]	cls->tips[0]
+contrails: a running trail is not kept	own/planes/plane_trails.cpp	        if (!trail.effect) continue;	        if (!trail.effect) continue; if (i == 0)
+kinds: a wreck is a target	own/ai/gunnery_rules.cpp	!target->inWorld || target->dead ||	!target->inWorld ||
+kinds: the captain's list does not count	own/ai/gunnery_rules.cpp	!self->mayFireAt[category][target->classId] ||	
+kinds: a kind without a rank is taken	own/ai/gunnery_rules.cpp	 || rankOf(category, target) == 0) return false;	) return false;
+kinds: torpedoes at torpedo boats	own/ai/gunnery_rules.cpp	(!isKind(target, kShip) || isKind(target, kTorpedoBoat))	(!isKind(target, kShip))
+kinds: guns at divers, depth charges at the surface	own/ai/gunnery_rules.cpp	isUnderWater(target) == takesDivers	isUnderWater(target) != takesDivers
+kinds: only the first category of depth charges	own/ai/gunnery_rules.cpp	category == kDepthCharges || category == kDepthChargeThrowers	category == kDepthCharges
+reach: at the very range	own/ai/gunnery_rules.cpp	*distance >= unit->range[category]	*distance > unit->range[category]
+reach: the leader first	own/ai/gunnery_rules.cpp	*distance += kLeaderHandicapM	*distance -= kLeaderHandicapM
+reach: a unit that is no vehicle	own/ai/gunnery_rules.cpp	!unit || !isKind(unit, kVehicle)	!unit
+reach: the category is not asked	own/ai/gunnery_rules.cpp	craft != CraftGuns::kShore && 	craft == CraftGuns::kShore && 
+step: a dead unit goes on	own/ai/gunnery_step.cpp	!unit || unit->dead) {	!unit) {
+step: too early	own/ai/gunnery_step.cpp	->gunneryInterval > self->sinceStep	->gunneryInterval >= self->sinceStep
+step: "ordered only" stays after the film	own/ai/gunnery_step.cpp	if (!unit->isInMovie()) self	if (unit->isInMovie()) self
+step: the time runs on	own/ai/gunnery_step.cpp	    self->sinceStep = 0.0f;	    self->sinceStep -= 0.001f;
+records: kept when the shooter is gone	own/ai/gunnery_step.cpp	record->target && record->shooter	record->target
+records: a dead record is not deleted	own/ai/gunnery_step.cpp	        callVirtual(record, 0, {1});	
+sighted: also while only ordered targets count	own/ai/gunnery_step.cpp	 && !self->firesAtOrderedOnly && category	 && category
+sighted: torpedo tubes look for themselves	own/ai/gunnery_step.cpp	 && category != kTorpedoTubes;	;
+sighted: a category that fires at nothing looks	own/ai/gunnery_step.cpp	 && self->firesAt[category] != 0	
+sighted: a protected base	own/ai/gunnery_step.cpp	 && !isSpared(target)	
+sighted: what it does not see	own/ai/gunnery_step.cpp	 && sees(self, target))	)
+sighted: ranks of another category	own/ai/gunnery_step.cpp	return rankOf(category, one); });	return rankOf(0, one); });
+orders: the attacked target after the pointed one	own/ai/gunnery_step.cpp	orders.attacked && orders.attacked != orders.ordered	orders.attacked
+orders: out of reach	own/ai/gunnery_step.cpp	if (orders.isInReach) orders.partsSeen	if (orders.ordered) orders.partsSeen
+orders: hidden parts	own/ai/gunnery_step.cpp	if (!sees(self, part.get())) return;	
+orders: distance from the pose of last time	own/ai/gunnery_step.cpp	distanceBetween(from, positionOf(part.get()))	distanceBetween(from, part->place)
+orders: a part has no director	own/ai/gunnery_step.cpp	!wholeUnit() || !director(wholeUnit())	!director(unit)
+guns: the worst target first	own/ai/gunnery_step.cpp	        while (place >= 0 && !takes(c.candidates[place])) --place;	        for (s32 other = 0; other < place; ++other) if (takes(c.candidates[other])) { place = other; break; } while (place >= 0 && !takes(c.candidates[place])) --place;
+guns: a missile at a plane too near	own/ai/gunnery_step.cpp	 > candidate.distance;	 > candidate.distance + 1000.0f;
+guns: tubes at the ordered target	own/ai/gunnery_step.cpp	leavesOrdered = c.number == kTorpedoTubes && !c.self->tubesTakeOrdered	leavesOrdered = false
+guns: the ordered target is not told	own/ai/gunnery_step.cpp	{target, target == c.orders.ordered}	{target, false}
+guns: light artillery is not spotted	own/ai/gunnery_step.cpp	kind == kLightArtillery || 	
+guns: the old target stays	own/ai/gunnery_step.cpp	        if (place < 0) rest(gun);	        if (place < 0) continue;
+guns: a category that cannot fire takes targets	own/ai/gunnery_step.cpp	if (canFireNow(self, number)) c.orders	if (canFireNow(self, number) || true) c.orders
+crew: told again what it knows	own/weapons/crews/crew_orders.cpp	    if (addressOf(ordered.resolve()) == addressOf(target)) return;	
+crew: the old target is not forgotten	own/weapons/crews/crew_orders.cpp	    callVirtual(crew, kForgetTarget);	
+crew: without the number of the target	own/weapons/crews/crew_orders.cpp	    ordered.id = target->id;	
+crew: does not hear when the target goes	own/weapons/crews/crew_orders.cpp	    callRegisters(fn::entity::watch, target, crew->observer);	
+crew: a target known by its number only is not found	own/weapons/crews/crew_orders.cpp	return crewTargetOf(crew).resolve();	return crewTargetOf(crew).entity.get();
+crew: a target although it has none	own/weapons/crews/crew_orders.cpp	{ return crewTargetOf(crew).resolve(); }	{ OrderTarget t = crewTargetOf(crew); t.isEntity = 1; return t.resolve(); }
+flak: nobody is not the computer	own/weapons/crews/crew_orders.cpp	player == kNobody || call	call
+flak: also for a player	own/weapons/crews/crew_orders.cpp	!target || !isComputer(crew->unit->player)	!target
+flak: every gun changes its shells	own/weapons/crews/crew_orders.cpp	if (crew->gun->type->category == kDualPurpose) callVia	callVia
+flak: shells for ships	own/weapons/crews/crew_orders.cpp	kFlakShells = 1	kFlakShells = 0
+flak: the old error stays	own/weapons/crews/crew_orders.cpp	    callVia<u32>(k3_008FDBE0, fn::crew::newError, crew);	
+health: alive at 0	own/units/without_health.cpp	thing->health <= 0.0f	thing->health < 0.0f
+health: dies without a number	own/units/without_health.cpp	thing->health <= 0.0f	!(thing->health > 0.0f)
+health: the others are not told	own/units/without_health.cpp	kDestroy, {1}	kDestroy, {0}
+bomb: moves in the rack	own/weapons/shots/bomb_picture.h>tests/core_twin/gunnery_bomb_row.cpp	bomb->waitsInRack >= 0.0f	bomb->waitsInRack >= -0.2f
+bomb: at 0 it still waits	own/weapons/shots/bomb_picture.h>tests/core_twin/gunnery_bomb_row.cpp	bomb->waitsInRack >= 0.0f	bomb->waitsInRack > 0.0f
+bomb: water and air changed	own/weapons/shots/bomb_picture.h>tests/core_twin/gunnery_bomb_row.cpp	kMoveInAir = 101, kMoveInWater = 102	kMoveInAir = 102, kMoveInWater = 101
+bomb: time of its class not used	own/weapons/shots/bomb_picture.h>tests/core_twin/gunnery_bomb_row.cpp	{seconds * flight.cls->timeScale}	{seconds}
+bomb: bubbles at its middle	own/weapons/shots/bomb_picture.h>tests/core_twin/gunnery_bomb_row.cpp	turned(flight.trailPlace, world) + world.place	world.place
+bomb: the trail turns without a way	own/weapons/shots/bomb_picture.h>tests/core_twin/gunnery_bomb_row.cpp	    if (!(dot(way, way) > kLeastWaySquared)) return;	
+bomb: the trail turns when the way is no number	own/weapons/shots/bomb_picture.h>tests/core_twin/gunnery_bomb_row.cpp	!(dot(way, way) > kLeastWaySquared)	dot(way, way) <= kLeastWaySquared
+bomb: the trail lies along the shot	own/weapons/shots/bomb_picture.h>tests/core_twin/gunnery_bomb_row.cpp	    along.forward = way;	
+bomb: the trail is not squared	own/weapons/shots/bomb_picture.h>tests/core_twin/gunnery_bomb_row.cpp	    callVia<u32>(k3_0085DC80, exe::fn::math::makeSquare, &along);	
+bomb: its model in the rack, too	own/weapons/shots/bomb_picture.h>tests/core_twin/gunnery_bomb_row.cpp	!bomb->hasLeftRack || !model	!model
+bomb: the last column is not cleared	own/weapons/shots/bomb_picture.h>tests/core_twin/gunnery_bomb_row.cpp	    world.w3 = 1.0f;	    world.w3 = 0.0f;

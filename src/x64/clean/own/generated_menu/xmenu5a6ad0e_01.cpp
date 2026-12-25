@@ -440,7 +440,7 @@ void HudMapArrowWidget_SetWaypointPath(u32 value, Object_25* object, Vec3* to, O
             const s32 value11 = (msvc.field_8 - value_4) / 12;
             value10 = value11;
         }
-        if (u32(value6) >= u32(value10 - 1)) break;
+        if (u32(value6) >= u32(value10 - 1) || value6 >= 8) break;         // memreview: the widget has 8 lines
         do {
             if (value_4 != 0) {
                 value8 = (msvc.field_8 - value_4) / 12;

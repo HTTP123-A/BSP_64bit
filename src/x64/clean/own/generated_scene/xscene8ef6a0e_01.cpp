@@ -227,7 +227,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_HexDigit_Value), "auto_scene", "HexDigit_Value", GAME_MEMBER(HexDigit_Value)},
     {EXE_ROW(fn::scene::ByteBuffer_Assign), "auto_scene", "ByteBuffer_Assign", GAME_MEMBER(ByteBuffer_Assign)},
     {EXE_ROW(fn::other::BSP_ScenePropertyRecord_Type6ConstructRawStorage), "auto_scene", "ScenePropertyRecord_Type6ConstructRawStorage", GAME_MEMBER(ScenePropertyRecord_Type6ConstructRawStorage)},
-    {EXE_ROW(fn::other::BSP_SceneProperty_ArrayElementCount), "auto_scene", "SceneProperty_ArrayElementCount", GAME_MEMBER(SceneProperty_ArrayElementCount)},
+    {EXE_ROW(fn::sceneProperty::elementCount), "auto_scene", "SceneProperty_ArrayElementCount", GAME_MEMBER(SceneProperty_ArrayElementCount)},
     {EXE_ROW(fn::scene::fn_8F01E0), "auto_scene", "function_8F01E0", GAME_REGISTERS(function_8F01E0)},
     {EXE_ROW(fn::scene::ScenePropertyDecl_IsEnumLetter), "auto_scene", "ScenePropertyDecl_IsEnumLetter", GAME_MEMBER(ScenePropertyDecl_IsEnumLetter)},
     {EXE_ROW(fn::other::BSP_SceneProperty_CopyArrayBlock), "auto_scene", "SceneProperty_CopyArrayBlock", GAME_MEMBER(SceneProperty_CopyArrayBlock)},

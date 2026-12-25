@@ -11,6 +11,7 @@
 #include <string>
 #include "msl_sam.h"
 #include "msl_step.h"
+#include "player_text.h"
 
 namespace msl {
 
@@ -47,7 +48,7 @@ template <class H> bool AamStepBody(H& h, Ent unit, Ent spec, double now, int la
         if (lost) {
             if (!h.AamFlightLog(unit, spec, "target lost")) return false;
             h.AamTraceWrite(now, "TARGET_LOST id=" + h.Str(unit, "ID") + " lock=" + h.Str(shot, "id"));
-            if (!h.Narrative(name + " TARGET LOST")) return false;
+            if (!h.Narrative(text::playerText("%1 TARGET LOST", {name}))) return false;
             h.SetNil(shot, "plane");
             h.SetNil(shot, "group");
             h.SetNil(shot, "id");
@@ -70,7 +71,7 @@ template <class H> bool AamStepBody(H& h, Ent unit, Ent spec, double now, int la
         char b[160];
         std::snprintf(b, sizeof b, " min_exit=%.1f min_armed=%.1f", early, armedMin);
         h.AamTraceWrite(now, "TIMEOUT id=" + h.Str(unit, "ID") + " p=" + h.TracePoint(&pos) + b);
-        if (!h.Narrative(name + " MISS")) return false;
+        if (!h.Narrative(text::playerText("%1 MISS", {name}))) return false;
         h.Kill(unit);
         return true;
     }
@@ -166,8 +167,8 @@ template <class H> bool AamStepBody(H& h, Ent unit, Ent spec, double now, int la
             char b[64];
             std::snprintf(b, sizeof b, " closest=%.1f", distance);
             h.AamTraceWrite(now, "HIT id=" + h.Str(unit, "ID") + " lock=" + h.Str(shot, "id") + b);
-            if (!h.Narrative(name + " HIT")) return false;
-            h.Kill(plane);
+            if (!h.Narrative(text::playerText("%1 HIT", {name}))) return false;
+            h.DownPlane(plane);   // SAMFX 23.12: the plane's own death (explosion, debris), not Kill (gone at once); Lua luaMslDownPlane(shot.plane)
             h.Kill(unit);
             return true;
         }

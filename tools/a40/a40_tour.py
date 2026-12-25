@@ -31,7 +31,7 @@ def remote(script, stdin=None, out=None):
 def ship(src, dst):
     """tar of the folder BSP64 in src -> ~/bsp_farm/bspgame/<dst>/BSP64 on the A40 (old copy replaced)"""
     tar = subprocess.Popen([TAR, '-cf', '-', '-C', src, 'BSP64'], stdout=subprocess.PIPE)
-    r = subprocess.run(['ssh', '-o', 'BatchMode=yes', JUMP, "ssh -o BatchMode=yes %s 'cd ~/bsp_farm/bspgame && rm -rf %s/BSP64 && mkdir -p %s && tar -xf - -C %s && echo SHIPPED'" % (A40, dst, dst, dst)],
+    r = subprocess.run(['ssh', '-o', 'BatchMode=yes', JUMP, "ssh -o BatchMode=yes %s 'bash ~/bsp_farm/bin/disk_guard.sh fly && cd ~/bsp_farm/bspgame && rm -rf %s/BSP64 && mkdir -p %s && tar -xf - -C %s && echo SHIPPED'" % (A40, dst, dst, dst)],
                        stdin=tar.stdout, capture_output=True, text=True)
     tar.wait()
     if 'SHIPPED' not in r.stdout:

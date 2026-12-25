@@ -1,6 +1,6 @@
 # Where this code differs from the exe on purpose
 - Pool of small blocks: when its 7 MB are used up a block comes from the heap; the exe wrote past the end.
-- String: a negative length counts as 0. Replacing an empty text in a text does nothing; the exe never came back. Appending or assigning a part of the string to itself works.
+- String and WideString: a length below -1 counts as 0 (the exe asked for 2 to 4 GB and ended); -1 is kept as the exe keeps it. A part with a count below 0 in the middle of a text is empty (the exe wrote zeros until it ended). Array<String>: a count below 0 is 0. Replacing an empty text in a text does nothing; the exe never came back. Appending or assigning a part of the string to itself works.
 - Numbers as text: an exact tie (32.2890625 with six digits) is rounded to the even digit, the exe rounded up.
 - std::map: erasing the end node does nothing, the exe threw an exception nobody caught. A hint for the place of a new element is ignored, the result is the same.
 - std::vector, std::list: the checks for "too long" and for iterators of another container are gone.

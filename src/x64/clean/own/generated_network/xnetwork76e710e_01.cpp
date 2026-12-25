@@ -28,24 +28,6 @@ void Session_BroadcastMovCamAddInterpolator(Session* self, Object_3* p) {
     exe::SessionTransport_BroadcastExcept(self->transport, &sessionMessage, 0);
 }
 
-// 76E7F0
-bool WideString_MatchesAt(WideString* self, Object_6* needle, u32 pos) {
-    auto* child_4 = needle->field_4.get();
-    if (!child_4) child_4 = pointer<Object_7>(game::exe::var::data::data_F1B040);
-    const s32 text2 = self->text;
-    if (text2 == 0 || !child_4 || pos > self->length) return false;
-    Object_8* object = pointer<Object_8>(text2 + s32(pos * 2));
-    s32 value_0 = object->field_0;
-    while (u16(value_0) != 0) {
-        const s32 value_02 = child_4->field_0;
-        if (u16(value_02) == 0 || u16(value_0) != u16(value_02)) break;
-        value_0 = object->field_2;
-        object = advance(object, 2);
-        child_4 = advance(child_4, 2);
-    }
-    return child_4->field_0 == 0;
-}
-
 // 76F0E0
 // to polish: block left with break
 void Session_RefreshFromOnlineSession(Session* self) {
@@ -204,7 +186,6 @@ void enter_76E710(Cpu& c) { enterPrivate(c, 2, [&] { return Session_ReceiveScene
 x32::Rep rows[] = {
     {s32(game::exe::fn::network::BSP_Session_ReceiveSceneName), "auto_network", "Session_ReceiveSceneName", enter_76E710},
     {EXE_ROW(fn::network::Session_BroadcastMovCamAddInterpolator), "auto_network", "Session_BroadcastMovCamAddInterpolator", GAME_MEMBER(Session_BroadcastMovCamAddInterpolator)},
-    {EXE_ROW(fn::other::BSP_WideString_MatchesAt), "auto_network", "WideString_MatchesAt", GAME_MEMBER(WideString_MatchesAt)},
     {EXE_ROW(fn::network::BSP_Session_RefreshFromOnlineSession), "auto_network", "Session_RefreshFromOnlineSession", GAME_MEMBER(Session_RefreshFromOnlineSession)},
     {EXE_ROW(fn::network::BSP_Session_StepEntityReplication), "auto_network", "Session_StepEntityReplication", GAME_MEMBER(Session_StepEntityReplication)},
     {EXE_ROW(fn::network::BSP_Session_ReassignPeerUnits), "auto_network", "Session_ReassignPeerUnits", GAME_STDCALL(Session_ReassignPeerUnits)},

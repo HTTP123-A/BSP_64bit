@@ -1,0 +1,13 @@
+# good: the crew fires by itself; plants: ..N no attack order (torpedoes off), ..F the launch and water effects taken out of the data (torp_plant_nofx.lua)
+W=1920; HH=1080
+mk TORP_LXG Alden Yukikaze crew "50, 10, -10" "8, 1, -20" target
+mk TORP_LXN Alden Yukikaze none "50, 10, -10" "8, 1, -20" target
+mk TORP_LXF Alden Yukikaze crew "50, 10, -10" "8, 1, -20" target; nofx TORP_LXF
+# Windows: fewer pictures come back over the link (TRAIN.md rule 16); the plants in 1280x720
+AT=22; SECS=4; EV=8
+mk TORP_WNG Alden Yukikaze crew "50, 10, -10" "8, 1, -20" target
+W=1280; HH=720; EV=4
+mk TORP_WNN Alden Yukikaze none "50, 10, -10" "8, 1, -20" target
+mk TORP_WNF Alden Yukikaze crew "50, 10, -10" "8, 1, -20" target; nofx TORP_WNF
+W=1920; HH=1080; AT=21; SECS=9; EV=4
+mk TORP_JP1 Yukikaze Alden crew "50, 10, -10" "8, 1, -20" shooter

@@ -9,9 +9,11 @@
 // and one user of ours on it. The pool lets go of that user at the end of the row's Life; a recycled one is ended first (8673B0 Effect::end:
 // every running and fading part is let go, the effect is gone from the picture at once and the live list drops it at its next update).
 #include "../shared/owners.h"
+#include "../shared/exe_fields.h"
 #include "../shared/game.h"
 #include "../shared/containers.h"
 #include "../shared/memory.h"
+#include "../shared/mission_end.h"
 #include "../exe/addresses.h"
 #include "../weapons/clock.h"
 #include "flak_splash_ini.h"
@@ -25,9 +27,8 @@ namespace flak_splash {
 namespace {
 using namespace ::game;
 namespace exe = ::game::exe;
-constexpr u32 kCameraAt = 0x19FC;                                         // Game: the scene camera node (render/debug_lines.cpp, mission/game_flow.cpp)
-constexpr u32 kNodeWorldPlace = 0xF0 + 0x30;                              // Node::world (0xF0, render_types.h), its place row
-constexpr u32 kEndEffect = exe::fn::other::BSP_WreckEffectItem_ClearOwnedReferences;   // 8673B0, own effects/live_effects.cpp Effect::end
+constexpr u32 kCameraAt = offsetof(exe_fields::Game, sceneCamera);
+constexpr u32 kNodeWorldPlace = offsetof(exe_fields::Node, world.place);
 
 // machine metres from the camera; 0 (near) while there is no camera. The camera's world is read as the last frame left it (no refresh here:
 // any thread may show a burst)
@@ -58,7 +59,7 @@ void letGoAll(const Released& out, u32 victim) {
     const Guard guard(effectsLock());
     for (int i = 0; i < out.count; ++i) letGo(out.handles[i]);
     if (victim) {
-        call(kEndEffect, victim);                                         // the oldest goes from the picture now
+        call(exe::fn::other::BSP_WreckEffectItem_ClearOwnedReferences, victim);                                         // the oldest goes from the picture now
         letGo(victim);
     }
 }
@@ -136,6 +137,17 @@ bool show(Kind kind, u32 cls, const float* place, const float* along) {
     if (kind == kSplash && s.foam && e.foam > 0.0f) fx::splash_foam::push(place[0], place[2], e.radiusM, e.foam);
     return true;
 }
+// the effects of the last bursts and splashes would outlive their mission by our user (as fire_fx.cpp missionEnds)
+void missionEnds() {
+    for (const Kind kind : {kFlak, kSplash}) {
+        static Released out;
+        out.count = out.restart = 0;
+        forgetPool(kind, out);
+        if (out.count) ultra::Log("flak splash: %d %s effects let go, the mission ends", out.count, kind == kFlak ? "burst" : "splash");
+        letGoAll(out, 0);
+    }
+}
+const ::game::mission_end::Registered kMissionEnd("flak_splash", &missionEnds);
 }  // namespace
 
 bool showBurst(uint32_t cls, const float* place) { return show(kFlak, cls, place, nullptr); }

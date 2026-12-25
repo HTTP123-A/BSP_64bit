@@ -1,0 +1,36 @@
+constants: counted wrongly	draw_calls.cpp	m32(self + calls) += 1; m32(self + bytes) += n * 16;	m32(self + calls) += 1; m32(self + bytes) += n * 4;
+constants: none are sent all the same	draw_calls.cpp	c.esp += 16; if (!n) return; Guard g(c, self); {	c.esp += 16; Guard g(c, self); {
+constants: vertex and pixel mixed up	draw_calls.cpp	constants(c, gfx::psc, 0x1BDC	constants(c, gfx::vsc, 0x1BDC
+state: an unknown one counts as known	draw_calls.cpp	m32(self + 0x114 + 4 * s); if (known && old == v) return;	m32(self + 0x114 + 4 * s); if (old == v) return;
+state: always sent	draw_calls.cpp	m32(self + 0x114 + 4 * s); if (known && old == v) return;	m32(self + 0x114 + 4 * s);
+state: not remembered as known	draw_calls.cpp	u32& old = m32(self + 0x114 + 4 * s); if (known && old == v) return; known = 1;	u32& old = m32(self + 0x114 + 4 * s); if (known && old == v) return;
+sampler: the number of a vertex sampler	draw_calls.cpp	return i >= 16 ? i + 0xF1 : i;	return i > 16 ? i + 0xF1 : i;
+sampler: one place further	draw_calls.cpp	u8& known = m8(e + 0x11CC + t);	u8& known = m8(e + 0x11CD + t);
+sampler: not counted	draw_calls.cpp	} m32(self + 0x1BA4) += 1;	}
+retain: the new one is not counted	draw_calls.cpp	m32(slot) = obj; if (obj) _Interlocked	m32(slot) = obj; if (false) _Interlocked
+retain: the old one is freed too early	draw_calls.cpp	if (old && !_InterlockedDecrement(	if (old && 1 >= _InterlockedDecrement(
+retain: the old one is never freed	draw_calls.cpp	method(c, old, 0);	;
+texture: eax when nothing changes	draw_calls.cpp	if (m32(slot) == t) { c.eax = slot; return; }	if (m32(slot) == t) return;
+texture: the native one is asked before the retain	draw_calls.cpp	retain(c, slot, t); const u32 native = t ? method(c, t, 0x1C) : 0;	const u32 native = t ? method(c, t, 0x1C) : 0; retain(c, slot, t);
+texture: the result is lost	draw_calls.cpp	c.eax = (u32)gfx::set_tex	gfx::set_tex
+layout: none is sent as well	draw_calls.cpp	if (d) { const u32 native = method(c, d, 8);	{ const u32 native = d ? method(c, d, 8) : 0;
+layout: the lock is taken before the comparison	draw_calls.cpp	c.esp += 8; if (m32(self + 0x17B4) == d) return; Guard g(c, self);	c.esp += 8; Guard g(c, self); if (m32(self + 0x17B4) == d) return;
+stream: same bytes, eax	draw_calls.cpp	{ retain(c, e, s); c.eax = e; return; }	{ retain(c, e, s); return; }
+stream: the same bytes at another offset	draw_calls.cpp	if (before == vb && m32(e + 4) == stride && m32(e + 8) == offset)	if (before == vb && m32(e + 4) == stride)
+stream: the same bytes with another stride	draw_calls.cpp	if (before == vb && m32(e + 4) == stride && m32(e + 8) == offset)	if (before == vb && m32(e + 8) == offset)
+stream: same bytes are sent again	draw_calls.cpp	if (before == vb && m32(e + 4) == stride && m32(e + 8) == offset)	if (false)
+stream: offset and stride mixed up	draw_calls.cpp	m32(e + 8) = offset; m32(e + 4) = stride;	m32(e + 4) = offset; m32(e + 8) = stride;
+stream: the usual class is not asked directly	draw_calls.cpp	== plain ? method(c, m32(stream + at), 0x1C)	== plain ? method(c, stream, 0x1C)
+indices: the base vertex only with a new stream	draw_calls.cpp	const bool same = m32(self + 0x17B8) == s; m32(self + 0x17BC) = base; if (same) { c.eax = base; return; }	const bool same = m32(self + 0x17B8) == s; if (same) { c.eax = base; return; } m32(self + 0x17BC) = base;
+indices: eax of the same stream	draw_calls.cpp	if (same) { c.eax = base; return; }	if (same) return;
+draw: silent is forgotten	draw_calls.cpp	return m32(self + 0x1D90) || m8(self + 0x1D8A);	return m32(self + 0x1D90);
+draw: nothing is drawn all the same	draw_calls.cpp	if (silent(self) || !n) return; Guard	if (silent(self)) return; Guard
+draw indexed: a stream that is just long enough is refused	draw_calls.cpp	nv > method(c, s, 0x20)	nv >= method(c, s, 0x20)
+draw indexed: every short stream is refused	draw_calls.cpp	 && m32(m32(self + 0x1774) + 0x54) == 0x40000001) return;	) return;
+draw indexed: without the base vertex	draw_calls.cpp	(s32)m32(self + 0x17BC), mi, nv	0, mi, nv
+draw indexed: the lock is not taken when there is nothing to draw	draw_calls.cpp	if (silent(self)) return; Guard g(c, self); if (!nv || !n) return;	if (silent(self) || !nv || !n) return; Guard g(c, self);
+lock: never taken	draw_calls.cpp	in(m8(SYNC) != 0)	in(false)
+lock: always taken	draw_calls.cpp	in(m8(SYNC) != 0)	in(true)
+lock: the token is not given back	draw_calls.cpp	gcall(c, 0x00B33B00, {token}, self)	gcall(c, 0x00B33B00, {0}, self)
+lock: eax of the unlock	draw_calls.cpp	~Guard() { if (in) c.eax = gcall	~Guard() { if (in) gcall
+device: called without the facade's lock	draw_calls.cpp	Guard g(c, self); gfx::Lock l; gfx::draw(	Guard g(c, self); gfx::draw(

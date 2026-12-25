@@ -1,0 +1,2 @@
+# a game controller is there from the start
+pad attach

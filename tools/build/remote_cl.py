@@ -52,6 +52,13 @@ try: first = json.loads(sys.stdin.readline() or '{}')
 except ValueError: first = {}
 if 'tree' not in first or 'host' not in first:          # 18/12: an old player.py (before the tree delta) or not a player at all
     say({'ok': False, 'why': ['old or unknown player.py protocol (merge main: tools/build/player.py)']}); sys.exit(0)
+PLAYGUARD = os.path.join(HERE, 'playguard', 'playing_linux.py')   # 23.12: big is the owner's desktop: no compile while the owner plays there (tools/build/playing_linux.py)
+def owner_plays(plants=True):
+    """None = no play guard on this helper (a40, pctest); else True unless playing_linux.py answers exit 1 (free). A test plant counts only for a new start"""
+    if not os.path.exists(PLAYGUARD): return None
+    try: return subprocess.run([sys.executable, '-B', PLAYGUARD, '--quiet'] + ([] if plants else ['--ignore-plants']), capture_output=True, timeout=60).returncode != 1
+    except (OSError, subprocess.TimeoutExpired): return True
+if owner_plays(): say({'ok': False, 'why': ['owner playing on this helper\'s desktop: not used while the game runs (play guard)']}); sys.exit(0)   # old and new player.py: helper NOT used, compiles elsewhere
 _lock = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'remote_cl.lock'), 'w')
 try: fcntl.flock(_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
 except OSError: say({'ok': False, 'why': ['helper busy: another build uses it']}); sys.exit(0)
@@ -74,17 +81,28 @@ def stage_out():
     e = dict(os.environ, WINEPREFIX=SHM + '/prefix'); subprocess.run([WINEBIN + '/wineserver', '-k'], env=e, capture_output=True)
     subprocess.run(['rsync', '-a'] + NOOBJ + ['--exclude=notes/', SHM + '/c/BSP/', DISK_ROOT + '/BSP/'], capture_output=True)   # the tree delta, kept for the next build
     shutil.rmtree(SHM, ignore_errors=True)
+def build_roots():
+    """the worktrees this build's file list names, below C:\\ ('BSP/w/train', 'BSP/g2d_wt'): only their mirrors go to RAM (24.12: the A40 keeps
+    40+ mirrors of old worktrees; all of them = 8 GB, 600,000 files, more than 4 minutes from the disk - and over the cap, so builds ran on disk)"""
+    out = set()
+    for w in first['tree']:
+        q = w[3:].replace('\\', '/').split('/'); n = 3 if q[0].lower() == 'bsp' and q[1:2] == ['w'] else 2
+        if len(q) > n and '..' not in q: out.add('/'.join(q[:n]))
+    return sorted(out)
 def stage_in():
-    """copy sources + toolchain + prefix to SHM; returns why not, or None"""
+    """copy the mirrors of this build's worktrees + toolchain + prefix to SHM; returns why not, or None"""
     global ROOT, PREFIX
     if game_uses_shm(): return 'a game run uses /dev/shm'
-    need = du(DISK_ROOT + '/BSP') + sum(du(x, False) for x in (DISK_ROOT + '/Program Files (x86)', DISK_ROOT + '/users', DISK_PREFIX))
+    roots = [r for r in build_roots() if os.path.isdir(DISK_ROOT + '/' + r)]
+    need = sum(du(DISK_ROOT + '/' + r) for r in roots) + sum(du(x, False) for x in (DISK_ROOT + '/Program Files (x86)', DISK_ROOT + '/users', DISK_PREFIX))
     ours = du(os.path.dirname(SHM)) if os.path.isdir(os.path.dirname(SHM)) else 0
     if (ours + need) * 1.4 > SHM_CAP * 2**30: return 'RAM folder would pass %.1f GB (ours %.1f GB + %.1f GB)' % (SHM_CAP, ours / 2**30, need / 2**30)   # x1.4: objects of the build
     shutil.rmtree(SHM, ignore_errors=True); os.makedirs(SHM + '/c')
     staged.append(1)
-    for a, b in ((DISK_ROOT + '/BSP/', SHM + '/c/BSP/'), (DISK_ROOT + '/Program Files (x86)/', SHM + '/c/Program Files (x86)/'), (DISK_ROOT + '/users/', SHM + '/c/users/'), (DISK_PREFIX + '/', SHM + '/prefix/')):
-        r = subprocess.run(['rsync', '-a'] + (NOOBJ + ['--exclude=notes/'] if a.endswith('/BSP/') else []) + ['--exclude=/dosdevices/', os.path.realpath(a) + '/', b], capture_output=True)   # links as links, no drive links; objects only left out of the tree
+    os.makedirs(SHM + '/c/BSP')
+    for r in roots: os.makedirs(SHM + '/c/' + r)
+    for a, b in [(DISK_ROOT + '/%s/' % r, SHM + '/c/%s/' % r) for r in roots] + [(DISK_ROOT + '/Program Files (x86)/', SHM + '/c/Program Files (x86)/'), (DISK_ROOT + '/users/', SHM + '/c/users/'), (DISK_PREFIX + '/', SHM + '/prefix/')]:
+        r = subprocess.run(['rsync', '-a'] + (NOOBJ + ['--exclude=notes/'] if a.startswith(DISK_ROOT + '/BSP/') else []) + ['--exclude=/dosdevices/', os.path.realpath(a) + '/', b], capture_output=True)   # links as links, no drive links; objects only left out of the tree
         if r.returncode: return 'rsync %s: %s' % (a, r.stderr.decode('latin1')[-200:])
     for x in ('windows', 'ProgramData', 'Program Files'): os.symlink(SHM + '/prefix/drive_c/' + x, SHM + '/c/' + x)
     os.makedirs(SHM + '/prefix/dosdevices'); os.symlink(SHM + '/c', SHM + '/prefix/dosdevices/c:')   # only c: (no z: -> /)
@@ -106,6 +124,23 @@ if not bad:
         if r.returncode: bad.append('gcc fakehost.so: ' + r.stderr.decode('latin1')[-200:])
 if bad: say({'ok': False, 'why': bad[:5]}); sys.exit(0)
 tree = first.get('tree', {})
+IDX, MAP = os.path.join(HERE, 'sha_index.json'), lambda w: ci(unix(w))
+# 24.12: content reuse. A new worktree (or a new tree folder) used to send all ~12,000 files (first sync of 6 helpers > 600 s): the worker keeps
+# sha_index.json {sha1: path of main} of the trees it had, and copies a needed file from another tree folder when its content is the same.
+try: index = json.load(open(IDX))
+except (OSError, ValueError): index = {}
+reused = 0
+for w, s in tree.items():
+    p = MAP(w)
+    if sha1(p) == s: continue
+    o = index.get(s); src = next((x for x in (MAP(o), ci(DISK_ROOT + '/' + o[3:].replace('\\', '/'))) if sha1(x) == s), None) if o and o != w else None   # on the disk too: RAM has only this build's mirrors
+    if src:
+        try: os.makedirs(os.path.dirname(p), exist_ok=True); shutil.copyfile(src, p); reused += 1
+        except OSError: pass
+def save_index():
+    index.update({s: w for w, s in tree.items()})
+    try: json.dump(index, open(IDX + '.tmp', 'w')); os.replace(IDX + '.tmp', IDX)
+    except OSError: pass
 need = [w for w, s in tree.items() if sha1(unix(w)) != s]
 say({'need': need})
 if need:
@@ -118,14 +153,23 @@ subprocess.run(['wineserver', '-k'], env=env, capture_output=True); time.sleep(1
 subprocess.run(['wineboot', '-i'], env=env, capture_output=True)
 probe = subprocess.run(['wine', 'cmd', '/c', 'echo', '%COMPUTERNAME%'], env=env, capture_output=True).stdout.decode('latin1').strip().splitlines()
 if not probe or probe[-1].strip().upper() != first['host'].upper(): say({'ok': False, 'why': ["the Wine computer name is not main's"]}); sys.exit(0)
-say({'ok': True, 'why': [], 'sent': len(need), 'ram': None if why_disk else '%.0f s' % staged_s, 'disk_why': why_disk})
+save_index()
+say({'ok': True, 'why': [], 'sent': len(need), 'reused': reused, 'ram': None if why_disk else '%.0f s' % staged_s, 'disk_why': why_disk})
+def play_watch():
+    """23.12: the owner starts to play during a build: this worker ends (its Wine processes too); player.py compiles every waiting unit at home (Helper.reader)"""
+    while True:
+        time.sleep(20)
+        if owner_plays(plants=False):
+            subprocess.run(['wineserver', '-k'], env=env, capture_output=True); stage_out(); os._exit(0)
+if os.path.exists(PLAYGUARD): threading.Thread(target=play_watch, daemon=True).start()
 def one(job):
     for w, b in job['files'].items():
         p = unix(w); os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'wb').write(base64.b64decode(b))
     outs = [c[3:] for c in job['cmd'] if c[:3] == '/Fo'] + [job['cmd'][i + 1] for i, c in enumerate(job['cmd']) if c == '/sourceDependencies']
-    for w in outs: os.makedirs(os.path.dirname(unix(w)), exist_ok=True)
+    for w in outs: os.makedirs(os.path.dirname(os.path.join(unix(job['cwd']) if job.get('cwd') else ROOT, unix(w))), exist_ok=True)
     r = subprocess.run(['nice', '-n', '19', 'wine'] + job['cmd'], env=env, capture_output=True, cwd=unix(job['cwd']) if job.get('cwd') else ROOT)
-    files = {w: base64.b64encode(open(unix(w), 'rb').read()).decode() for w in outs if os.path.exists(unix(w))} if not r.returncode else {}
+    at = lambda w: os.path.join(unix(job['cwd']) if job.get('cwd') else ROOT, unix(w))   # 23.12: a relative output (core_c.py) is below the job's folder
+    files = {w: base64.b64encode(open(at(w), 'rb').read()).decode() for w in outs if os.path.exists(at(w))} if not r.returncode else {}
     say({'id': job['id'], 'rc': r.returncode, 'out': (r.stdout + r.stderr).decode('latin1')[-1500:], 'files': files})
 with F.ThreadPoolExecutor(JOBS) as pool:
     for line in sys.stdin:

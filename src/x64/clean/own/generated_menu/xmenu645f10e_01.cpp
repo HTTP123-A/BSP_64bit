@@ -138,20 +138,6 @@ char* InGameHudRootScreen_Exit(InGameHudRootScreen* self) {
     return s;
 }
 
-// 646E20
-// to polish: 2 places without a name
-String* NativeStringPair_CopyConstruct(String* self, String* string) {
-    self->length = 0;
-    self->characters.address = 0;
-    self->assign(*string);
-    auto* string2 = advance(string, 8);
-    auto* string3 = advance(self, 8);
-    string3->length = 0;
-    string3->characters.address = 0;
-    string3->assign(*string2);
-    return self;
-}
-
 // 647080
 void InGameHudRootScreen_ToggleClosedRows(InGameHudRootScreen* self) {
     const s32 value_1C = self->field_1C;
@@ -321,7 +307,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::InGameHudRootScreen_Register), "auto_menu", "InGameHudRootScreen_Register", GAME_MEMBER(InGameHudRootScreen_Register)},
     {EXE_ROW(fn::menu::InGameHudRootScreen_LoadLayout), "auto_menu", "InGameHudRootScreen_LoadLayout", GAME_MEMBER(InGameHudRootScreen_LoadLayout)},
     {EXE_ROW(fn::menu::InGameHudRootScreen_Exit), "auto_menu", "InGameHudRootScreen_Exit", GAME_MEMBER(InGameHudRootScreen_Exit)},
-    {EXE_ROW(fn::other::BSP_NativeStringPair_CopyConstruct_00646E20), "auto_menu", "NativeStringPair_CopyConstruct", GAME_MEMBER(NativeStringPair_CopyConstruct)},
     {EXE_ROW(fn::menu::InGameHudRootScreen_ToggleClosedRows), "auto_menu", "InGameHudRootScreen_ToggleClosedRows", GAME_MEMBER(InGameHudRootScreen_ToggleClosedRows)},
     {EXE_ROW(fn::unit::show), "auto_menu", "InGameHudRoot_SetSpectatedUnit", GAME_MEMBER(InGameHudRoot_SetSpectatedUnit)},
     {EXE_ROW(fn::menu::fn_6473E0), "auto_menu", "function_6473E0", GAME_STDCALL(function_6473E0)},
@@ -331,7 +316,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::fn_647B20), "auto_menu", "function_647B20", GAME_MEMBER(function_647B20)},
     {EXE_ROW(fn::hud::BSP_InGameHudRootScreen_Destruct), "auto_menu", "InGameHudRootScreen_Destruct", GAME_MEMBER(InGameHudRootScreen_Destruct)},
 };
-extern "C" const x32::Fn k3a_00646E20 = GAME_MEMBER(NativeStringPair_CopyConstruct); extern "C" void k3_00646E20(x32::Cpu& c) { k3a_00646E20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00647300 = GAME_MEMBER(InGameHudRoot_SetSpectatedUnit); extern "C" void k3_00647300(x32::Cpu& c) { k3a_00647300(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006473E0 = GAME_STDCALL(function_6473E0); extern "C" void k3_006473E0(x32::Cpu& c) { k3a_006473E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00647AA0 = GAME_STDCALL(function_647AA0); extern "C" void k3_00647AA0(x32::Cpu& c) { k3a_00647AA0(c); }   // K3 direct target

@@ -6,6 +6,7 @@
 B=$HOME/bsp_farm/bspgame; cd $B || exit 2
 NAME=${1:?name}; TINI=$2; BINI=$3; shift 3
 exec 9>$B/flight.lock; flock -w ${A40_LOCK_WAIT:-3600} 9 || { echo "INFRA: flight lock busy"; exit 2; }
+bash $HOME/bsp_farm/bin/disk_guard.sh fly 2>&1 9>&- || { echo "INFRA: disk guard refused the flight (tools/a40/disk_guard.sh: >= 40 GB free on the shared /E)"; exit 2; }   # 23.12: runs/ untouched 2 days go first
 . $B/env.sh
 pgrep -f "Xvfb :${XDISP:-77}" >/dev/null || { nohup nice -n19 Xvfb :${XDISP:-77} -screen 0 1920x1080x24 -nolisten tcp > $B/xvfb.log 2>&1 & sleep 2; }
 read IDX BUS FREE < <(nvidia-smi --query-gpu=index,pci.bus_id,memory.free --format=csv,noheader,nounits | tr -d ',' | sort -k3 -n -r | head -1)

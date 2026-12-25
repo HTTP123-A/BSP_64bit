@@ -9,7 +9,7 @@ constexpr u32 kText_FE_pc_xsm_requiresmultiprivilege = game::exe::var::text::FE_
 constexpr u32 kText_FE_xbox_xsm_requiresprofile = game::exe::var::text::FE_xbox_xsm_requiresprofile;   // "FE_xbox.xsm_requiresprofile"
 inline Ref<XenonSystemManager>& g_F8ABE8 = global<Ref<XenonSystemManager>>(game::exe::var::users);
 namespace exe {
-inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, self); }
+inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::users::hasSelectedUser, self); }
 inline bool XenonSystemManager_IsLiveEnabledAccount(Word self) { return callVia<bool>(k3_00A3E520, game::exe::fn::other::BSP_XenonSystemManager_IsLiveEnabledAccount, self); }
 inline s32 XenonSystemManager_GetSelectedSignInState(Word self) { return callVia<s32>(k3_00A3EAD0, game::exe::fn::other::BSP_XenonSystemManager_GetSelectedSignInState, self); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00BD1510, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, self, {a1, a2, a3}); }

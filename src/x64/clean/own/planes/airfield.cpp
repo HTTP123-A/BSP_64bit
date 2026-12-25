@@ -84,6 +84,7 @@ void step(u8* part, float seconds) {                                         // 
     call(::game::exe::fn::ship::stepShip, part, {seconds});
     callVirtual(a, 106);                                                     // is anything left?
     if (!a->dead) call(::game::exe::fn::airBase::move, &a->airSide, {seconds});
+    else call(::game::exe::fn::other::BSP_AirOpsBlock_CompactQueueRecords, &a->airSide);   // memreview: a dead field still forgets lost planes: its squadrons let go of it later (6C7680)
 }
 float healthOf(const Airfield* a) {
     if (a->dead) return 0.0f;

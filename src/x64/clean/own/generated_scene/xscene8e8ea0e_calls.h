@@ -15,7 +15,7 @@ constexpr u32 kText_x = game::exe::var::strings::bar;   // " |"
 inline u8& g_E0C978 = global<u8>(game::exe::var::modifiersOn);
 inline Ref<Object_13>& g_E188A8 = global<Ref<Object_13>>(game::exe::var::theGame);
 inline Ref<PowerUpManager>& g_F88C30 = global<Ref<PowerUpManager>>(game::exe::var::modifiers);
-inline u8& g_F88C50 = global<u8>(game::exe::var::data::data_F88C50);
+inline u8& g_F88C50 = global<u8>(game::exe::var::text::decodedText);
 inline Ref<WarningManager>& g_F8A0C4 = global<Ref<WarningManager>>(game::exe::var::missionEvents);
 namespace exe {
 inline u32 Unit_LossCountingSlot(Word self) { return callVia<u32>(k3_009FFD20, game::exe::fn::mission::lossSlot, self); }

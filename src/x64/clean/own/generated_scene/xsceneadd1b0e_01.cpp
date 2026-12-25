@@ -119,6 +119,7 @@ atADDAB3:
     wordC0 = eax;
     enter(c, entry - 0xC0, edx, game::exe::fn::ocean::BSP_TerrainHeightField_LoadTdt + 0x6A);
     esi = eax;
+    if (esi == 0) { x32::glog("terrain: the file of the heights is missing, the island has no ground"); goto atADDE25; }   // memreview: opened without asking whether it is there; eax = 0 is the answer
     ecx = esi;
     enter(c, entry - 0xB8, game::exe::fn::scene::toMemory, game::exe::fn::ocean::BSP_TerrainHeightField_LoadTdt + 0x73);  // Stream_ConvertToMemory
     ebx = memory<u32>(game::exe::var::imports::interlockedDecrement);
@@ -212,6 +213,7 @@ atADDC13:
     enter(c, entry - 0xB8, game::exe::fn::scene::fileReadCount, game::exe::fn::ocean::BSP_TerrainHeightField_LoadTdt + 0x1CB);  // StructuredNode_ReadDwordSlot38
     edx = entry - 0xA8;
     edi = eax;
+    if (esi > 1024u || edi > 1024u || esi == 0 || edi == 0) { x32::glog("terrain: %u x %u tiles in the file of the heights, 1 to 1024 are possible: 1 x 1 is used", esi, edi); esi = 1; edi = 1; word98 = 1; }   // memreview
     wordBC = edx;
     wordC0 = edi;
     ebx = ebp + 0x38;
@@ -247,6 +249,7 @@ atADDC50:
     ecx = memory<u32>(ebp + 0x2C);
     { const u8 result = u8(memory<u8>(ecx + 0x5C) & 2); zero = result == 0; }
     edi = eax;
+    if (esi >= memory<u32>(ebx) || edi >= memory<u32>(ebx + 4)) { x32::glog("terrain: a tile %u, %u outside of %u x %u, it is left out", esi, edi, memory<u32>(ebx), memory<u32>(ebx + 4)); edi = wordA4; esi = word98; goto atADDD1B; }   // memreview: its place in the table comes from the file
     if (!zero) goto atADDCC6;
     enter(c, entry - 0xB8, game::exe::fn::node::refreshWorld, game::exe::fn::ocean::BSP_TerrainHeightField_LoadTdt + 0x266);  // Transform_RefreshWorldMatrix
 atADDCC6:

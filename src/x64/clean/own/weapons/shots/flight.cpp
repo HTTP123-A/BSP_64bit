@@ -5,7 +5,7 @@
 #include <atomic>
 #include <cstring>
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
-#include "shots_types.h"
+#include "bomb_picture.h"
 #include "../projectile/projectile.h"
 #include "flat_fire.h"
 #include "../scale_fire.h"
@@ -15,9 +15,6 @@ namespace effects { bool loadedEffect(void* kindSlot, int number); }   // own/ef
 
 namespace weapons::shots {
 namespace {
-struct StepPart { u32 table; };                                           // gets the fixed steps and the pictures; those functions are called with its address
-struct Model { u8 unknown00[0xC]; Ref<Node> node; };
-
 // ---- bullets: from the place of the last step along the speed, the gravity is added in between
 struct Bullet : Entity {
     u8 unknown150[0x20];
@@ -52,21 +49,7 @@ void showBullet(StepPart* step, float seconds) {                          // in 
     if (const Model* model = bullet->model.get()) callVirtual(model->node.get(), 13, {&worldOf(bullet)});
 }
 
-// ---- bombs, depth charges, torpedoes, rockets
-struct Bomb : Entity {
-    u8 unknown150[0x310 - 0x150];
-    Flight flight;
-    StepPart step;
-    u8 unknown3E8[0x410 - 0x3E8];
-    float waitsInRack;                                                    // ? below 0: does not move yet
-    u32 unknown414;
-    Matrix settled;                                                       // at the end of the last fixed step
-    u8 hasLeftRack, isVisible, unknown45A[0xA];                           // ?
-    Ref<Model> model;
-};
-FIELD_AT(Bomb, flight, 0x310); FIELD_AT(Bomb, step, 0x3E4); FIELD_AT(Bomb, waitsInRack, 0x410); FIELD_AT(Bomb, settled, 0x418); FIELD_AT(Bomb, hasLeftRack, 0x458); FIELD_AT(Bomb, model, 0x464);
-Bomb* bombOf(StepPart* step) { return reinterpret_cast<Bomb*>(reinterpret_cast<u8*>(step) - 0x3E4); }
-
+// ---- bombs, depth charges, torpedoes, rockets (their picture: bomb_picture.h)
 void setVisible(Bomb* bomb, u8 visible) {
     bomb->isVisible = visible;
     if (const Model* model = bomb->model.get()) call(exe::fn::node::setVisibility, model->node.get(), {visible ? 1.0f : 0.0f, 0});
@@ -106,43 +89,7 @@ void launch(Bomb* bomb, const LaunchMessage* message) {                   // fro
     callVirtual(&bomb->step, 1, {global<float>(exe::var::stepSeconds)});
 }
 
-struct TrailNode { u8 unknown00[0x110]; Ref<Node> end; };
-Vec3* trailEnd(const TrailNode* trail, Vec3* out) { *out = positionOf(trail->end.get()); return out; }
-void showTrails(Bomb* bomb) {
-    Flight& flight = bomb->flight;
-    if (flight.swims()) {
-        Effect* trail = flight.waterTrail.get();
-        if (!trail) return;
-        const Matrix& world = worldOf(flight.entity.get());
-        const Vec3 place = turned(flight.trailPlace, world) + world.place;
-        call(exe::fn::shot::touchWater, trail, {&place});
-        return;
-    }
-    Effect* trail = flight.airTrail.get();
-    if (!trail) return;
-    Vec3 end;
-    trailEnd(reinterpret_cast<const TrailNode*>(trail), &end);
-    Matrix m = worldOf(bomb);
-    const Vec3 place = m.place, way = place - end;
-    call(exe::fn::shot::touchWater, trail, {&place});
-    if (dot(way, way) <= 1e-4f) return;
-    m.forward = way;                                                      // the puffs lie along the way
-    call(exe::fn::math::makeSquare, &m);
-    call(exe::fn::shot::splash, trail, {&m});
-}
-void showBomb(StepPart* step, float seconds) {
-    Bomb* bomb = bombOf(step);
-    if (bomb->waitsInRack >= 0.0f) {
-        if (bomb->hasLeftRack) callVirtual(bomb, bomb->flight.swims() ? 102 : 101, {seconds * bomb->flight.cls->timeScale});
-        showTrails(bomb);
-    }
-    const Model* model = bomb->model.get();
-    if (!bomb->hasLeftRack || !model) return;
-    Matrix m = worldOf(bomb);
-    m.w0 = m.w1 = m.w2 = 0.0f;
-    m.w3 = 1.0f;
-    callVirtual(model->node.get(), 13, {&m});
-}
+Vec3* trailEndOut(const Effect* trail, Vec3* out) { *out = trailEnd(trail); return out; }
 
 // ---- trails and motors
 Entity* entityOf(Flight* flight) { return reinterpret_cast<Entity*>(reinterpret_cast<u8*>(flight) - 0x310); }
@@ -173,6 +120,21 @@ void leaveWater(Flight* flight, u32) {
 void ageOwner(Flight* flight, float seconds) {                            // after a while a shot can hit the one who fired it
     if (projectile::of(flight).graceExpired(seconds)) watch(&flight->owner, nullptr);
 }
+
+}  // namespace
+// ours (missiles/missile_look.cpp): another fire for a shot in the air. The old one makes nothing new and is let go when its last smoke is gone, as the fire of a
+// gun (guns/gun_state.cpp stopFiringEffects); the new one begins as at the start of the motor (809F20). `effect::stop` is the game's 866B70: it asks a
+// stopped effect to start. From the jobs that step the shots only: both take the effect lock themselves
+void changeAirTrail(Flight* flight, Effect* description) {
+    if (Effect* const old = flight->airTrail.get()) {
+        call(exe::fn::pointEffect::stopAllParts, old);
+        old->isEnding = 1;
+        flight->airTrail.set(nullptr);
+    }
+    startEffect(flight->airTrail, description, worldOf(entityOf(flight)).place);
+    if (flight->airTrail) call(exe::fn::effect::stop, flight->airTrail.get());
+}
+namespace {
 
 // ---- torpedoes
 constexpr float kPropellerTurns = 26.1799393f;                            // radians per second: 250 turns a minute
@@ -261,7 +223,7 @@ s32 isShorterThan(const Vec3* v, float most) { return std::fabs(v->x) < most && 
 
 x32::Rep rows[] = {
     {0x6E0B40, "weapon_flight", "setVisible", GAME_MEMBER(setVisible)},
-    {0x6E0CD0, "weapon_flight", "trailEnd", GAME_MEMBER(trailEnd)},
+    {0x6E0CD0, "weapon_flight", "trailEnd", GAME_MEMBER(trailEndOut)},
     {0x6E1010, "weapon_flight", "settleBomb", GAME_MEMBER(settleBomb)},
     {0x6E1060, "weapon_flight", "showBomb", GAME_MEMBER(showBomb)},
     {0x6E1510, "weapon_flight", "fall", GAME_MEMBER(fall)},
@@ -287,8 +249,9 @@ x32::Rep rows[] = {
     {0x855C20, "weapon_flight", "isShorterThan", GAME_MEMBER(isShorterThan)},
 };
 extern "C" const x32::Fn k3a_006E0B40 = GAME_MEMBER(setVisible); extern "C" void k3_006E0B40(x32::Cpu& c) { k3a_006E0B40(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_006E0CD0 = GAME_MEMBER(trailEnd); extern "C" void k3_006E0CD0(x32::Cpu& c) { k3a_006E0CD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006E0CD0 = GAME_MEMBER(trailEndOut); extern "C" void k3_006E0CD0(x32::Cpu& c) { k3a_006E0CD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006E1010 = GAME_MEMBER(settleBomb); extern "C" void k3_006E1010(x32::Cpu& c) { k3a_006E1010(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006E1060 = GAME_MEMBER(showBomb); extern "C" void k3_006E1060(x32::Cpu& c) { k3a_006E1060(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006E1CD0 = GAME_MEMBER(startMotor); extern "C" void k3_006E1CD0(x32::Cpu& c) { k3a_006E1CD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006E2220 = GAME_MEMBER(placeBomb); extern "C" void k3_006E2220(x32::Cpu& c) { k3a_006E2220(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006E6410 = GAME_MEMBER(leaveWater); extern "C" void k3_006E6410(x32::Cpu& c) { k3a_006E6410(c); }   // K3 direct target

@@ -239,6 +239,8 @@ void InputSettings_ReadKeyboardArchive(InputSettings* self, Object_17* reader) {
                             object3->field_4 = local3.field_4;
                             callVirtual(child_02, 4, {0, kText_key, 1, &local3.field_8});
                             object3->field_C = local3.field_8;
+                            // memreview: a damaged or edited profile ("keyboardSetup"): what is no device or no key of the keyboard is not bound
+                            if (u32(object3->field_0) > 2u || (object3->field_0 == 0 && u32(object3->field_C) > 255u)) { object3->field_0 = -1; object3->field_C = -1; }
                             callVirtual(child_02, 3, {0, kText_slider, 3, &object3->field_10, 3, 0});
                             callVirtual(child_02, 3, {0, kText_reverse, 3, &local4, 3, 0});
                             checked::checkIterator(addressOf(child_03) != at<u32>(local3.field_10.field_0.address, 4));

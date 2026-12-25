@@ -10,13 +10,6 @@ struct Object_2;
 struct PlaneSet;
 struct D3D9Renderer;
 struct Camera;
-struct Color;
-struct Object_7;
-struct Matrix;
-struct Object_8;
-struct Matrix4f;
-struct Object_11;
-struct Plane;
 struct AmbientLight;
 struct PointerArray;
 struct ShaderBuilder;
@@ -27,19 +20,7 @@ struct Object_20;
 struct Object_21;
 struct Object_22;
 struct LogicalTextureBase;
-struct DestroyNativeInstanceGeneratorBinding_2;
-struct Object_25;
-struct InstanceGeneratorBinding;
-struct Object_27;
-struct PixelShader;
-struct Object_29;
-struct Object_30;
-struct Object_31;
-struct Object_32;
-struct Object_33;
-struct Object_34;
 struct Object_35;
-struct Object_36;
 struct TypeInfo;
 struct Object_38;
 struct TypeId;
@@ -85,50 +66,6 @@ struct Camera {
     s32 shows;
 };
 static_assert(sizeof(Camera) == 0x1A0);
-struct Color {
-    u32 field_0;
-};
-static_assert(sizeof(Color) == 0x4);
-struct Object_7 {
-    u8 unknown_0[0x4];
-    float field_4;
-    float field_8;
-    float field_C;
-    float field_10;
-    u8 unknown_14[0x4];
-    float field_18;
-    float field_1C;
-    float field_20;
-    float field_24;
-    u8 unknown_28[0x4];
-    float field_2C;
-    float field_30;
-    float field_34;
-    float field_38;
-};
-static_assert(sizeof(Object_7) == 0x3C);
-struct Matrix {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Matrix) == 0x4);
-struct Object_8 {
-    u8 unknown_0[0x10];
-    Matrix field_10;
-};
-static_assert(sizeof(Object_8) == 0x14);
-struct Matrix4f {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Matrix4f) == 0x4);
-struct Object_11 {
-    u8 unknown_0[0x140];
-    s32 field_140;
-};
-static_assert(sizeof(Object_11) == 0x144);
-struct Plane {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Plane) == 0x4);
 struct AmbientLight {
     u8 unknown_0[0x4];
 };
@@ -188,81 +125,10 @@ struct LogicalTextureBase {
     s32 field_C;
 };
 static_assert(sizeof(LogicalTextureBase) == 0x10);
-struct DestroyNativeInstanceGeneratorBinding_2 {
-    s32 field_0;
-    u8 unknown_4[0x8];
-    Ref<Object_25> field_C;
-};
-static_assert(sizeof(DestroyNativeInstanceGeneratorBinding_2) == 0x10);
-struct Object_25 {
-    u8 unknown_0[0x4];
-    s32 field_4;
-};
-static_assert(sizeof(Object_25) == 0x8);
-struct InstanceGeneratorBinding {
-    u8 unknown_0[0xC];
-    Ref<Object_27> field_C;
-};
-static_assert(sizeof(InstanceGeneratorBinding) == 0x10);
-struct Object_27 {
-    u8 unknown_0[0x4];
-    s32 field_4;
-};
-static_assert(sizeof(Object_27) == 0x8);
-struct PixelShader {
-    u8 unknown_0[0x4];
-    s32 field_4;
-};
-static_assert(sizeof(PixelShader) == 0x8);
-struct Object_29 {
-    u8 field_0;
-    u32 field_1;
-    u8 unknown_5[0x3];
-};
-static_assert(sizeof(Object_29) == 0x8);
-struct Object_30 {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Object_30) == 0x4);
-struct Object_31 {
-    Ref<Object_33> field_0;
-    String field_4;
-    Ref<Object_36> field_C;
-    s32 field_10;
-    String field_14;
-    String field_1C;
-    String field_24;
-    String field_2C;
-    String field_34;
-    String field_3C;
-    String field_44;
-    String field_4C;
-    String field_54;
-};
-static_assert(sizeof(Object_31) == 0x5C);
-struct Object_32 {
-    Ref<Object_30> field_0;
-    Ref<s32> field_4;
-    Ref<u32> field_8;
-};
-static_assert(sizeof(Object_32) == 0xC);
-struct Object_33 {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Object_33) == 0x4);
-struct Object_34 {
-    u8 unknown_0[0x4];
-    s32 field_4;
-};
-static_assert(sizeof(Object_34) == 0x8);
 struct Object_35 {
     u8 unknown_0[0x4];
 };
 static_assert(sizeof(Object_35) == 0x4);
-struct Object_36 {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Object_36) == 0x4);
 struct TypeInfo {
     Ref<TypeId> id;
     Ref<TypeId> rootId;

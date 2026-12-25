@@ -471,10 +471,10 @@ template <class E> void InputSettingsPreserveDefaultBindings_6AB820(E& e, u32 st
     const u32 mp = st + 0x54;
     for (u32 k : {0x4Au, 0x4Bu, 0x46u, 0x47u, 0x4Cu, 0x4Du, 1u}) { e.w32(key, k); e.call(::game::exe::fn::script::STL_Tree_MapIndex_IntKey_N18B, mp, {key}); }
     for (u32 n = e.r32(e.r32(mp + 4)); n != e.r32(st + 0x58); ) {
-        e.w32(n + 0x10, e.call(::game::exe::fn::camera_and_input::InputManager_CountBindings, mgr, {e.r32(n + 0xC)}));
+        e.w32(n + 0x10, e.call(::game::exe::fn::input::countBindings, mgr, {e.r32(n + 0xC)}));
         for (u32 i = 0; i32(i) < i32(e.r32(n + 0x10)); ++i) {
             e.w32(desc, 0xFFFFFFFFu); e.w32(desc + 4, 0); e.w32(desc + 8, 0); e.w32(desc + 0xC, 0); e.w8(desc + 0x10, 0);
-            e.call(::game::exe::fn::camera_and_input::InputManager_ReadBindingDescriptor, mgr, {e.r32(n + 0xC), i, desc, key});
+            e.call(::game::exe::fn::input::readBinding, mgr, {e.r32(n + 0xC), i, desc, key});
             const u32 fv = k::FldCopy(e.r32(key));
             e.call(::game::exe::fn::planes::BSP_InputManager_InstallActionBinding, mgr, {e.r32(n + 0xC), i + 4, e.r32(desc), e.r32(desc + 4), e.r32(desc + 8), e.r32(desc + 0xC), e.r32(desc + 0x10), fv});
             e.call(::game::exe::fn::planes::BSP_InputManager_InstallActionBinding, mgr, {e.r32(n + 0xC), i, 0xFFFFFFFFu, 0, 0, 0xFFFFFFFFu, 0, 0});
@@ -530,7 +530,7 @@ template <class E> void InputSettingsCollectActionBindingTexts_6A33F0(E& e, u32 
         for (u32 j = 0; j < 2; ++j) {
             const u32 idx = (j ? 2u : 0u) + s;
             e.w32(desc, 0xFFFFFFFFu); e.w32(desc + 4, 0); e.w32(desc + 8, 0); e.w32(desc + 0xC, 0); e.w8(desc + 0x10, 0);
-            e.call(::game::exe::fn::camera_and_input::InputManager_ReadBindingDescriptor, e.call(::game::exe::fn::input::get, 0), {action, idx, desc, sc});
+            e.call(::game::exe::fn::input::readBinding, e.call(::game::exe::fn::input::get, 0), {action, idx, desc, sc});
             if (e.r32(desc) == 0xFFFFFFFFu) continue;
             e.w32(txt, 0); e.w32(txt + 4, 0);
             e.call(::game::exe::fn::camera::BSP_InputSettings_AppendBindingDisplayText, st, {txt, desc});
@@ -594,7 +594,7 @@ template <class E> void InputConfigurationLoad_698A10(E& e, u32 cfg) {
     e.call(::game::exe::fn::camera::BSP_InputConfiguration_Clear, cfg);
     if (!e.r8(cfg + 0x4C8)) e.call(L4_OPEN, cfg, {1});
     const u32 s28 = L(0x28);
-    e.call(I4_STR_ASSIGN, s28, {e.r8(int(::game::exe::var::data::gamepadPresent)) ? ::game::exe::var::text::X360COMP_true : ::game::exe::var::text::X360COMP_false});   // "X360COMP=true" / "X360COMP=false"
+    e.call(I4_STR_ASSIGN, s28, {e.r8(int(::game::exe::var::data::gamepadPresent)) ? ::game::exe::var::script::xboxCompatibleTrue : ::game::exe::var::script::xboxCompatibleFalse});   // "X360COMP=true" / "X360COMP=false"
     e.call(::game::exe::fn::script::BSP_LuaStateOwner_ExecuteString, cfg, {s28});
     Iset4StrFree(e, e.r32(s28 + 4), e.r32(s28));
     e.w32(s28, 0); e.w32(s28 + 4, 0);

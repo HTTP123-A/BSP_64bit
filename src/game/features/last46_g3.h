@@ -98,7 +98,7 @@ void __fastcall l46_b46a70(l46::u32 ctx, l46::u32 cam) {
     Transpose<true>(c + 60, ExeThis<u32>(int(::game::exe::fn::planes::viewOfCamera), cam));                              // c15..c18
     Transpose<true>(c + 92, ExeThis<u32>(int(::game::exe::fn::render::projection), cam));                              // c23..c26
     Transpose<true>(c + 76, ExeThis<u32>(int(::game::exe::fn::camera::BSP_Camera_GetInverseViewProjection), cam));                              // c19..c22
-    for (int i = 0; i < 16; i += 4) Copy4(c + 108 + i, int(::game::exe::var::data::data_108FC30) + 4 * i);                // c27..c30 (globals)
+    for (int i = 0; i < 16; i += 4) Copy4(c + 108 + i, int(::game::exe::var::shaders::publishedParameters) + 4 * i);                // c27..c30 (globals)
     u32 p = ExeThis<u32>(int(::game::exe::fn::effects::rightOfCamera), cam);
     c[124] = M<u32>(p); c[125] = M<u32>(p + 4); c[126] = M<u32>(p + 8);                       // c31.xyz
     p = ExeThis<u32>(int(::game::exe::fn::render::up), cam);

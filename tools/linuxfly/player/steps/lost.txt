@@ -1,0 +1,16 @@
+# the mission is lost (player_tail.lua, PLAYER_FLIGHT=lose, 60 s): the game asks "restart mission?", YES, and it runs again
+clock 59 300
+hints off
+prompt yes 180
+mark the lost mission once more
+w 5
+state 12 120
+w 2
+key Return
+state 13 60
+unit 120
+w 3
+mark the mission runs again
+hints on
+w 8
+meter

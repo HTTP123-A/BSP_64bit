@@ -1,0 +1,13 @@
+# the same and no answer: the question goes away by itself, the old screen comes back
+row options 2
+key Return
+screen options 3
+row page 1
+key Right
+w 0.6
+mark ACCEPT, no answer
+key Return
+w 3
+prompt gone 60
+w 4
+back main 1

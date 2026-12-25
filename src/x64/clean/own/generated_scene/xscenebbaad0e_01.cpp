@@ -346,152 +346,6 @@ atBBBA8D:
     c.esp = esp + 4; return;
 }
 
-// BBBDD0
-u64 RawInflateStream_GetLength(RawInflateStream* self) {
-    return u64(self->field_18);
-}
-
-// BBBE10
-void RawInflateStream_ResetDecoderAndCounters(RawInflateStream* self) {
-    exe::inflateReset(self->field_28);
-    callVirtual(self->field_C.get(), 7, {self->field_10, 0, 0});
-    self->field_24 = 0u;
-    self->field_2C = self->field_14;
-    self->field_30 = self->field_18;
-}
-
-// BBBE50
-u64 RawInflateStream_GetPosition(RawInflateStream* self) {
-    return u64(self->field_24);
-}
-
-// BBC060
-void RawInflateStream_Seek(RawInflateStream* self, s32 arg1, u32, u32 arg3) {
-    if (arg3 != 0u) arg3 = arg3 != 1u ? self->field_18 : self->field_24;
-    const u32 value = arg1 + s32(arg3);
-    u32 value_24 = self->field_24;
-    if (value != value_24) {
-        if (value < value_24) {
-            auto* child_20 = self->field_20.get();
-            const u32 value2 = value - value_24 + child_20->field_C;
-            if (child_20->field_0 <= value2 && value2 <= child_20->field_4) {
-                child_20->field_C = value2;
-                self->field_24 = value;
-                return;
-            }
-            exe::RawInflateStream_ResetDecoderAndCounters(self);
-            value_24 = self->field_24;
-            if (value == value_24) return;
-        }
-        if (value_24 >= value) return;
-        for (;;) {
-            auto* child_202 = self->field_20.get();
-            const u32 value_4 = child_202->field_4;
-            const u32 value_C = child_202->field_C;
-            const u32 value3 = value_4 - value_C;
-            if (value_4 == value_C) {
-                if (self->field_30 == value3) return;
-                exe::RawInflateStream_RefillOutput(self);
-            }
-            auto* child_203 = self->field_20.get();
-            const u32 value_242 = self->field_24;
-            const u32 value4 = value - value_242;
-            if (value4 <= child_203->field_4 - child_203->field_C) {
-                const u32 value5 = child_203->field_C + value4;
-                if (child_203->field_0 <= value5 && value5 <= child_203->field_4) child_203->field_C = value5;
-                self->field_24 += value4;
-            }
-            else {
-                self->field_24 = child_203->field_4 - child_203->field_C + value_242;
-                child_203->field_C = child_203->field_4;
-            }
-            if (self->field_24 >= value) return;
-        }
-    }
-}
-
-// BBC140
-s32* RawInflateStream_Read(RawInflateStream* self, s32 arg1, u32 arg2, s32* to) {
-    s32 value{};
-    if (arg2 == 0u) {
-        value = arg1;
-    }
-    else {
-        value = arg1;
-        do {
-            auto* child_20 = self->field_20.get();
-            const u32 value_4 = child_20->field_4;
-            const u32 value_C = child_20->field_C;
-            const u32 value2 = value_4 - value_C;
-            if (value_4 == value_C) {
-                if (self->field_30 == value2) break;
-                exe::RawInflateStream_RefillOutput(self);
-            }
-            auto* child_202 = self->field_20.get();
-            const u32 value_C2 = child_202->field_C;
-            u32 value3 = child_202->field_4 - value_C2;
-            if (arg2 < value3) value3 = arg2;
-            std::memcpy(pointer<void>(value), pointer<void>(value_C2), value3);
-            child_202->field_C += value3;
-            value += s32(value3);
-            self->field_24 += value3;
-            arg2 -= value3;
-        } while (arg2 != 0u);
-    }
-    if (to) *to = value - arg1;
-    return to;
-}
-
-// BBC1D0
-RawInflateStream* RawInflateStream_Construct(RawInflateStream* self, Object_23* object, Object_24* object2, u32, u32) {
-    self->field_0 = kTable_LogicalTextureBase;
-    self->field_4 = 1;
-    self->field_C.address = addressOf(object);
-    self->field_0 = kTable_RawInflateStream;
-    self->field_9 = 1;
-    self->field_10 = object2->field_0;
-    self->field_14 = object2->field_4;
-    self->field_18 = object2->field_8;
-    auto* allocate2 = as<Object_25>(allocate(16u));
-    if (!allocate2) {
-        allocate2 = nullptr;
-    }
-    else {
-        const s32 new_ = exe::operator_new(16384);
-        allocate2->field_0 = new_;
-        allocate2->field_4 = new_;
-        allocate2->field_8 = new_ + 16384;
-        allocate2->field_C = new_;
-    }
-    self->field_1C.address = addressOf(allocate2);
-    auto* allocate3 = as<Object_22>(allocate(16u));
-    if (!allocate3) {
-        allocate3 = nullptr;
-    }
-    else {
-        const u32 new_2 = exe::operator_new(65536);
-        allocate3->field_0 = new_2;
-        allocate3->field_4 = new_2;
-        allocate3->field_8 = new_2 + 65536;
-        allocate3->field_C = new_2;
-    }
-    self->field_20.address = addressOf(allocate3);
-    auto* allocate4 = as<Object_26>(allocate(56u));
-    allocate4->field_20 = 0;
-    allocate4->field_24 = 0;
-    allocate4->field_28 = 0;
-    allocate4->field_0 = 0;
-    allocate4->field_4 = 0;
-    exe::inflateInit2(allocate4, -15, kText__1_2_1, 56);
-    self->field_28.address = addressOf(allocate4);
-    hold(self->field_C.get());
-    callVirtual(self->field_C.get(), 7, {self->field_10, 0, 0});
-    self->field_2C = self->field_14;
-    self->field_24 = 0u;
-    self->field_30 = self->field_18;
-    return self;
-}
-
 x32::Rep rows[] = {
     {EXE_ROW(fn::scene::fn_BBAAD0), "auto_scene", "function_BBAAD0", GAME_STDCALL(function_BBAAD0)},
     {EXE_ROW(fn::scene::fn_BBAC80), "auto_scene", "function_BBAC80", GAME_REGISTERS(function_BBAC80)},
@@ -499,19 +353,11 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::fn_BBB170), "auto_scene", "function_BBB170", GAME_MEMBER(function_BBB170)},
     {EXE_ROW(fn::scene::function_BBB2B0), "auto_scene", "function_BBB2B0", GAME_MEMBER(function_BBB2B0)},
     {EXE_ROW(fn::other::BSP_MsarProvider_ReadToc), "auto_scene", "MsarProvider_ReadToc", enter_BBB890},
-    {EXE_ROW(fn::scene::RawInflateStream_GetLength), "auto_scene", "RawInflateStream_GetLength", GAME_MEMBER(RawInflateStream_GetLength)},
-    {EXE_ROW(fn::files::BSP_RawInflateStream_ResetDecoderAndCounters), "auto_scene", "RawInflateStream_ResetDecoderAndCounters", GAME_MEMBER(RawInflateStream_ResetDecoderAndCounters)},
-    {EXE_ROW(fn::scene::RawInflateStream_GetPosition), "auto_scene", "RawInflateStream_GetPosition", GAME_MEMBER(RawInflateStream_GetPosition)},
-    {EXE_ROW(fn::scene::RawInflateStream_Seek), "auto_scene", "RawInflateStream_Seek", GAME_MEMBER(RawInflateStream_Seek)},
-    {EXE_ROW(fn::scene::RawInflateStream_Read), "auto_scene", "RawInflateStream_Read", GAME_MEMBER(RawInflateStream_Read)},
-    {EXE_ROW(fn::files::BSP_RawInflateStream_Construct), "auto_scene", "RawInflateStream_Construct", GAME_MEMBER(RawInflateStream_Construct)},
 };
 extern "C" const x32::Fn k3a_00BBAAD0 = GAME_STDCALL(function_BBAAD0); extern "C" void k3_00BBAAD0(x32::Cpu& c) { k3a_00BBAAD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BBAC80 = GAME_REGISTERS(function_BBAC80); extern "C" void k3_00BBAC80(x32::Cpu& c) { k3a_00BBAC80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BBAF40 = GAME_REGISTERS(function_BBAF40); extern "C" void k3_00BBAF40(x32::Cpu& c) { k3a_00BBAF40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BBB170 = GAME_MEMBER(function_BBB170); extern "C" void k3_00BBB170(x32::Cpu& c) { k3a_00BBB170(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00BBBE10 = GAME_MEMBER(RawInflateStream_ResetDecoderAndCounters); extern "C" void k3_00BBBE10(x32::Cpu& c) { k3a_00BBBE10(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00BBC1D0 = GAME_MEMBER(RawInflateStream_Construct); extern "C" void k3_00BBC1D0(x32::Cpu& c) { k3a_00BBC1D0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

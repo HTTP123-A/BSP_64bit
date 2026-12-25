@@ -3,27 +3,10 @@
 #include "own/camera_input/lens.h"
 #include "xscene428d30_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
-#include "../weapons/parts/weapon_groups.h"   // HUD-DOTS: weapon_groups::isMissileLauncher
+#include "../weapons/parts/weapon_groups.h"   // HUD-DOTS / GUNDOTS: weapon_groups::leavesStockGroups
 
 namespace game::xscene428d30 {
 namespace {
-// 428D30
-void BitCursor_ReadSignedDword(BitCursor* self, u32* out, s32 bits) {
-    *out = 0u;
-    exe::BitCursor_ReadBits(self, out, bits);
-    if (bits < 32) {
-        const u32 value = 0xFFFFFFFFu << s32((bits - 1) & 0x1Fu);
-        const u32 out2 = *out;
-        if (value & out2) *out = out2 | value;
-    }
-}
-
-// 429090
-void BitCursor_WriteSignedDwordBits(BitCursor* self, s32 value, s32 bits) {
-    Object_61& local = argumentObject<Object_61>(1);
-    exe::BitCursor_WriteBits(self, &local, local.field_4);
-}
-
 // 4552C0
 s32 function_4552C0(Object_62* self) {
     if (at<u32>(self, 0) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
@@ -357,8 +340,9 @@ void HudWeaponGroup_LayoutSightsForKind(HudWeaponGroup* self, s32 kind) {
                                     }
                                     }
                                     // MOD (HUD-DOTS 20/12): a missile launcher of the mod is no gun of a stock group (its Function puts it in one, the player fires it from
-                                    // the missile groups 6 / 7): no icon, like the row 00547A20 of the weapon module that runs in the game (weapon_more4.h hud_layout_sights_t)
-                                    if (!leave && weapon_groups::isMissileLauncher(addressOf(gun_48))) {
+                                    // the missile groups 6 / 7): no icon, like the row 00547A20 of the weapon module that runs in the game (weapon_more4.h hud_layout_sights_t).
+                                    // GUNDOTS 23.12: nor a script part (torpedo tube door, missile hatch, launcher decoration: weapon_groups.h kScriptParts)
+                                    if (!leave && weapon_groups::leavesStockGroups(addressOf(gun_48))) {
                                         gun_48 = gun_48->next.get();
                                         if (gun_48) continue;
                                         leave = true;
@@ -790,8 +774,6 @@ void enter_547480(Cpu& c) { enterPrivate(c, 6, [&] { return HudWeaponGroup_GunSi
 void enter_548300(Cpu& c) { enterPrivate(c, 0, [&] { return HudWeaponGroupScreen_UpdateGroupSight(incoming<HudWeaponGroupScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::reader::word), "lanec_scene", "BitCursor_ReadSignedDword", GAME_MEMBER(BitCursor_ReadSignedDword)},
-    {EXE_ROW(fn::other::BSP_BitCursor_WriteSignedDwordBits), "lanec_scene", "BitCursor_WriteSignedDwordBits", GAME_MEMBER(BitCursor_WriteSignedDwordBits)},
     {EXE_ROW(fn::scene::function_4552C0), "lanec_scene", "function_4552C0", GAME_MEMBER(function_4552C0)},
     {EXE_ROW(fn::other::BSP_SceneClassMap_FindNode), "lanec_scene", "SceneClassMap_FindNode", GAME_MEMBER(SceneClassMap_FindNode)},
     {EXE_ROW(fn::other::STL_CheckedBitVector_End_0048F290), "lanec_scene", "STL_CheckedBitVector_End", GAME_MEMBER(STL_CheckedBitVector_End)},
@@ -814,8 +796,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::weapons::BSP_GunAimMessage79_Construct), "lanec_scene", "GunAimMessage79_Construct", GAME_MEMBER(GunAimMessage79_Construct)},
     {EXE_ROW(fn::render::BSP_NativeShaderConstantRecord_GetSourceSemantic), "lanec_scene", "NativeShaderConstantRecord_GetSourceSemantic_Provisional", GAME_MEMBER(NativeShaderConstantRecord_GetSourceSemantic_Provisional)},
 };
-extern "C" const x32::Fn k3a_00428D30 = GAME_MEMBER(BitCursor_ReadSignedDword); extern "C" void k3_00428D30(x32::Cpu& c) { k3a_00428D30(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00429090 = GAME_MEMBER(BitCursor_WriteSignedDwordBits); extern "C" void k3_00429090(x32::Cpu& c) { k3a_00429090(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00468FB0 = GAME_MEMBER(SceneClassMap_FindNode); extern "C" void k3_00468FB0(x32::Cpu& c) { k3a_00468FB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0048F290 = GAME_MEMBER(STL_CheckedBitVector_End); extern "C" void k3_0048F290(x32::Cpu& c) { k3a_0048F290(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00712B80 = GAME_MEMBER(STL_PartGroupRows_EraseChecked); extern "C" void k3_00712B80(x32::Cpu& c) { k3a_00712B80(c); }   // K3 direct target

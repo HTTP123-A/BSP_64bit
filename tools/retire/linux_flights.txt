@@ -1,0 +1,35 @@
+# linux_flights.txt - the flights of the count census on the native Linux build (docs/roadmap/RETIRE_GUEST.md section 2); flown by linux_fly.sh, judged by linux_verdict.py.
+# NAME | kind | G64_TEST keys | input script | arguments | time limit in s (G64_LIMIT) | what it is there for
+# kind: release = the flights of src/x64/clean/linux/boot/rel_fly.sh with the same variables; census = the two battles of the 23.12 census; mission; menu; save / load (m6_saveload.sh)
+# Left out because t3prep itself falls there: CHG06, JM08, USN04, BSM02.
+R_m1 | release | | | skipLogos skipTitle | 60 | boot to the main menu
+R_m3 | release | | m3_scenario.txt | skipLogos | 240 | campaign menus, briefing, Pearl Harbor, flying and firing by input
+R_m4 | release | mission=IJN11;play=120;end=1 | m4_meter.txt | skipLogos skipTitle | 360 | mission with the sound mixer on (no sound card)
+R_m5 | release | mission=IJN11;play=60;end=1 | | skipLogos skipTitle | 300 | short mission
+C_USN10 | census | mission=USN10;play=180;end=1 | | skipLogos | 1500 | First naval battle of Guadalcanal, night
+C_USN15 | census | mission=USN15;play=180;end=1 | | skipLogos | 1500 | Surigao Strait, night, torpedo boats
+M_BSM03 | mission | mission=BSM03;play=180;end=1 | | skipLogos | 1500 | US campaign, submarine
+M_USN08 | mission | mission=USN08;play=180;end=1 | | skipLogos | 1500 | US campaign, Cape Esperance, night gun battle
+M_USN13 | mission | mission=USN13;play=180;end=1 | | skipLogos | 1500 | US campaign, raid on Truk, carriers and port
+M_USN18 | mission | mission=USN18;play=180;end=1 | | skipLogos | 1500 | US campaign, Iwo Jima, landing
+M_USN19 | mission | mission=USN19;play=180;end=1 | | skipLogos | 1500 | US campaign, Okinawa, landing and kamikaze
+M_IJN05 | mission | mission=IJN05;play=180;end=1 | | skipLogos | 1500 | Japanese campaign, Andamans, shipyard
+M_IJN07 | mission | mission=IJN07;play=180;end=1 | | skipLogos | 1500 | Japanese campaign, German submarine
+M_IJN12 | mission | mission=IJN12;play=180;end=1 | | skipLogos | 1500 | Japanese campaign, Panama canal, submarine carriers
+M_IJN15 | mission | mission=IJN15;play=180;end=1 | | skipLogos | 1500 | Japanese campaign, Midway, carriers, shipyard
+M_IJN20 | mission | mission=IJN20;play=180;end=1 | | skipLogos | 1500 | Japanese campaign, Fiji, landing, many units
+M_ESMP10 | mission | mission=ESMP10;play=180;end=1 | | skipLogos | 1500 | Japanese side campaign, shipyard
+M_JM16 | mission | mission=JM16;play=180;end=1 | | skipLogos | 2400 | Japanese side campaign, invasion of Hawaii, big fleet
+M_WW2SAVO | mission | mission=WW2SAVO;play=180;end=1 | | skipLogos | 1500 | side mission, Savo Island, night
+M_LOMP07 | mission | mission=LOMP07;play=180;end=1 | | skipLogos | 1500 | US side campaign, Komandorski, bad weather
+M_USNAS | mission | mission=USNAS;play=180;end=1 | | skipLogos | 1500 | US side campaign, submarine hunt
+M_PRCP07 | mission | mission=PRCP07;play=180;end=1 | | skipLogos | 1500 | US side campaign, Black Cats, night flying boats
+M_FINAL | mission | mission=FINAL;play=180;end=1 | | skipLogos | 2400 | US side campaign, biggest fleet battle
+M_PW02 | mission | mission=PW02;play=180;end=1 | | skipLogos | 1500 | post-war: jets and missiles
+M_TRN1 | mission | mission=TRN1;play=180;end=1 | | skipLogos | 1500 | training range, planes
+M_TRN9 | mission | mission=TRN9;play=180;end=1 | | skipLogos | 1500 | training range, community ships
+X_OPTIONS | menu | | census_menu_options.txt | skipLogos | 420 | the Options pages
+X_SINGLE | menu | | census_menu_single.txt | skipLogos | 420 | all eight lists of SINGLE PLAYER, then the pause menu of the post-war mission
+X_LIBRARY | menu | | census_menu_library.txt | skipLogos | 300 | the other entries of the main menu
+S_SAVE | save | mission=JM05;play=110;end=1 | | skipLogos | 900 | saves a checkpoint at 45 s
+S_LOAD | load | mission=JM05;play=100;end=1;resume=1 | | skipLogos | 900 | a new process on the profile of S_SAVE loads it

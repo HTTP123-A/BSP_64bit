@@ -26,12 +26,12 @@ inline s32 function_76F280(Word self) { return callVia<s32>(k3_0076F280, game::e
 inline s32 function_76F6F0(Word self, Word a1) { return callVia<s32>(k3_0076F6F0, game::exe::fn::network::fn_76F6F0, self, {a1}); }
 inline s32 Session_SendMessageToSecondaryFirstPeer(Word self, Word a1) { return callVia<s32>(k3_00770AF0, game::exe::fn::planes::sendBySecondWay, self, {a1}); }
 inline s32 Session_SendMessageToNonlocalPeer(Word self, Word a1, Word a2) { return callVia<s32>(k3_00770B50, game::exe::fn::mission::sendToPeer, self, {a1, a2}); }
-inline s32 LanHostRecord_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00770FA0, game::exe::fn::other::BSP_LanHostRecord_CopyConstruct, self, {a1}); }
+inline s32 LanHostRecord_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00770FA0, game::exe::fn::text::constructNetworkName, self, {a1}); }
 inline SessionMessage* SessionMessage_COUNTDOWN_ConstructText(Word self, Word a1, Word a2, Word a3) { return callVia<SessionMessage*>(k3_00771240, game::exe::fn::hud::BSP_SessionMessage_COUNTDOWN_ConstructText, self, {a1, a2, a3}); }
 inline s32 Session_RequestPlayerReady(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00771DD0, game::exe::fn::network::BSP_Session_RequestPlayerReady, self, {a1, a2, a3}); }
 inline s32 Session_ClientSendLocalScore(Word self) { return callVia<s32>(k3_00772A40, game::exe::fn::network::BSP_Session_ClientSendLocalScore, self); }
 inline s32 Session_SetRemoteVoice(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00772BB0, game::exe::fn::sound::BSP_Session_SetRemoteVoice, self, {a1, a2, a3}); }
-inline Object_27* function_773FD0(Word self, Word a1, Word a2, Word a3) { return callVia<Object_27*>(k3_00773FD0, game::exe::fn::network::fn_773FD0, self, {a1, a2, a3}); }
+inline Object_27* function_773FD0(Word self, Word a1, Word a2, Word a3) { return callVia<Object_27*>(k3_00773FD0, game::exe::fn::text::eraseFromNetworkNames, self, {a1, a2, a3}); }
 inline s32 VoiceMuteTable_Remove(Word self, Word a1, Word a2) { return callVia<s32>(k3_00778690, game::exe::fn::sound::BSP_VoiceMuteTable_Remove, self, {a1, a2}); }
 inline s32 SessionTransport_BroadcastExcept(Word self, Word a1, Word a2) { return callVia<s32>(k3_00784790, game::exe::fn::network::BSP_SessionTransport_BroadcastExcept, self, {a1, a2}); }
 inline s32 SessionTransport_FlushPeerBuffers(Word self) { return callVia<s32>(k3_007848F0, game::exe::fn::network::BSP_SessionTransport_FlushPeerBuffers, self); }

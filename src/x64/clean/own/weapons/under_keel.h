@@ -98,6 +98,7 @@ struct Settings {
     int log = 20;                              // torpedo_underkeel_log: the first under-keel bursts written to bsp_ultra.log
     bool terrain = false;                      // missile_terrain
     double clearCruise = 30.0, clearSkim = 20.0, lookahead = 3000.0, step = 100.0, climbDeg = 35.0;
+    double clearSam = 30.0, climbSam = 75.0;   // missile_terrain_clearance_sam, missile_terrain_climb_sam (msl_terrain.h SamSteer)
 };
 inline const Settings& settings() {
     static const Settings s = [] {
@@ -122,9 +123,17 @@ inline const Settings& settings() {
         v.lookahead = in("missile_terrain_lookahead", v.lookahead, 500.0, 10000.0);
         v.step = in("missile_terrain_step", v.step, 20.0, 500.0);
         v.climbDeg = in("missile_terrain_climb", v.climbDeg, 5.0, 60.0);
+        v.clearSam = in("missile_terrain_clearance_sam", v.clearSam, 5.0, 300.0);
+        v.climbSam = in("missile_terrain_climb_sam", v.climbSam, 20.0, 85.0);
         return v;
     }();
     return s;
+}
+// the ground rules of a ship SAM (msl::TerrainCfg of msl_terrain.h: in flight and before the launch); false = missile_terrain is off
+template <class TerrainCfg> inline bool samTerrain(TerrainCfg& c) {
+    const Settings& s = settings();
+    c.on = s.terrain, c.clearance = s.clearSam, c.step = s.step, c.climbDeg = s.climbSam;
+    return s.terrain;
 }
 // the model with the switches' numbers
 inline const Model& tuned() {

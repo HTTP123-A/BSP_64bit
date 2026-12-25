@@ -32,6 +32,8 @@ static void* lua64_alloc(u32,void*,void*p,unsigned a,unsigned b){
  free(p);live+=b-a;peak=std::max(peak,live);return q;
 }
 [[noreturn]] static void lua64_stop(const char*){abort();}
+static void lua64_unprotected(lua_State*,int){}
+static const char* lua64_unprotected_text="Lua error outside of a protected call";
 [[noreturn]] static void lua64_throw(lua_State*,int code){throw code;}
 #define crt2008_pow(a,b,c) pow(a,b)
 #define LUA_CORE

@@ -1,0 +1,14 @@
+# Options > Game: subtitles and units the other way round, ACCEPT (Return on any row)
+row options 0
+key Return
+screen options 1
+row page 1
+key Right
+w 0.6
+row page 2
+key Right
+w 0.6
+mark ACCEPT on Game
+key Return
+screen options 0 30
+w 1

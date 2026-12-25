@@ -65,7 +65,7 @@ inline String* NativeString_ConcatInt(Word self, Word a1, Word a2) { return call
 inline s32 AutoTest_NextMpakScene(Word self) { return callVia<s32>(k3_00426650, game::exe::fn::files::BSP_AutoTest_NextMpakScene, self); }
 inline s32 AutoLog_Memory() { return callVia<s32>(k3_00427040, game::exe::fn::other::BSP_AutoLog_Memory, 0); }
 inline s32 ProfileManager_RefreshCheckpointState(Word self) { return callVia<s32>(k3_004374F0, game::exe::fn::mission::refreshCheckpoint, self); }
-inline s32 NativeString_ConstructCopy(Word self, Word edx_) { return callRegistersVia<s32>(k3_0044BCB0, game::exe::fn::other::BSP_NativeString_ConstructCopy, self, edx_); }
+inline s32 NativeString_ConstructCopy(Word self, Word edx_) { return callRegistersVia<s32>(k3_0044BCB0, game::exe::fn::text::constructStringCopy, self, edx_); }
 inline s32 EngineMovie_Stop(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::planes::BSP_EngineMovie_Stop, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline s32 Game_SelectSceneRecord(Word self, Word a1) { return callVia<s32>(k3_004C6890, game::exe::fn::other::BSP_Game_SelectSceneRecord, self, {a1}); }
 inline s32 Game_EnterMissionState(Word self) { return callVia<s32>(k3_004DA6C0, game::exe::fn::script::BSP_Game_EnterMissionState, self); }
@@ -88,7 +88,7 @@ inline s32 MultiGameLobby_ApplySelectedMap(Word self) { return callVia<s32>(k3_0
 inline s32 MultiGameLobby_StepSetting(Word self, Word a1) { return callVia<s32>(k3_005E1CF0, game::exe::fn::network::BSP_MultiGameLobby_StepSetting, self, {a1}); }
 inline s32 MultiModeSelectorScreen_GoBack(Word self) { return callVia<s32>(k3_005ECA90, game::exe::fn::other::BSP_MultiModeSelectorScreen_GoBack, self); }
 inline s32 TitleScreen_Skip() { return callVia<s32>(k3_0068D8A0, game::exe::fn::other::BSP_TitleScreen_Skip, 0); }
-inline s32 LuaMachine_RunString(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_006B8AD0, game::exe::fn::script::BSP_LuaMachine_RunString, self, {a1, a2, a3, a4}); }
+inline s32 LuaMachine_RunString(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_006B8AD0, game::exe::fn::script::runString, self, {a1, a2, a3, a4}); }
 inline s32 MissionLuaResultSink_Construct(Word self) { return callVia<s32>(k3_008875D0, game::exe::fn::ships::BSP_MissionLuaResultSink_Construct, self); }
 inline s32 LuaVariantVector_Tidy(Word self) { return callVia<s32>(k3_00887670, game::exe::fn::luaVariantVector::tidy, self); }
 }

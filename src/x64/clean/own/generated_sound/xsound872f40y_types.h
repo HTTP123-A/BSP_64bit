@@ -5,10 +5,6 @@
 
 namespace game::xsound872f40y {
 #pragma pack(push, 1)
-struct EffectSoundInstance;
-struct Object_2;
-struct Object_3;
-struct Transform;
 struct Object_6;
 struct UnitTickableEntity;
 struct Object_8;
@@ -20,35 +16,6 @@ struct Object_12;
 struct ScenePropertyBag;
 struct Object_14;
 
-struct EffectSoundInstance {
-    u8 unknown_0[0x10];
-    Ref<Object_3> field_10;
-    u8 unknown_14[0x8];
-    Ref<Object_2> field_1C;
-};
-static_assert(sizeof(EffectSoundInstance) == 0x20);
-struct Object_2 {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Object_2) == 0x4);
-struct Object_3 {
-    u8 unknown_0[0x5C];
-    float field_5C;
-    float field_60;
-    float field_64;
-    u8 unknown_68[0xA8];
-    Ref<Transform> transform_110;
-};
-static_assert(sizeof(Object_3) == 0x114);
-struct Transform {
-    u8 unknown_0[0x5C];
-    u8 flags;
-    u8 unknown_5D[0xC3];
-    float field_120;
-    float field_124;
-    float field_128;
-};
-static_assert(sizeof(Transform) == 0x12C);
 struct Object_6 {
     u8 unknown_0[0x4];
     Ref<s32> field_4;

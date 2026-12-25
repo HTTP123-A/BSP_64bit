@@ -2,11 +2,13 @@
 // Projection, radar clamping, heading rotation and widget-pool reuse live in missile_map.h; this file adapts them to the game's
 // HudMapScreen, HudMinimapScreen and GuiWidget calls. Module: missile_flight (same module as rocket_step.cpp).
 #include "../../shared/owners.h"
+#include "../../shared/exe_fields.h"
 #include <cmath>
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../../shared/game.h"
 #include "../../exe/addresses.h"
 #include "missile_map.h"
+#include "own/shared/mission_end.h"
 #include "../torpedo_sight.h"
 
 
@@ -99,7 +101,7 @@ constexpr s32 kTorpedoIcon = 17;
 u32 controlledUnit() { return ::game::callVia<u32>(k3_004B4B00, game::exe::fn::hud::playerUnit, 0); }   // Game_GetControlledVehicle (one place)
 s32 playerSide() {
     const u32 unit = controlledUnit();
-    return unit ? *reinterpret_cast<const s32*>(static_cast<uintptr_t>(unit) + 0x54) : -1;
+    return unit ? *reinterpret_cast<const s32*>(static_cast<uintptr_t>(unit) + offsetof(exe_fields::Entity, side)) : -1;
 }
 int withTorpedoes(ShotView* views, int count, int most) {
     if (!torpedo_sight::settings().detect || count >= most) return count;
@@ -116,6 +118,8 @@ int withTorpedoes(ShotView* views, int count, int most) {
 
 map::WidgetPool g_tacticalPool{};
 map::WidgetPool g_minimapPool{};
+// the pages go with their mission and the next ones may stand at their addresses: bind() would then keep the freed icons
+const game::mission_end::Registered kMissionEnd("missile map", +[] { g_tacticalPool = {}; g_minimapPool = {}; });
 
 // ---- tactical map draw (after HudMapScreen_Update)
 struct TacticalMapOps {
@@ -243,6 +247,13 @@ void updateMinimap(x32::Cpu& c) {
     c.edx = edx;
 }
 }  // namespace
+namespace aam { void forgetBox(); }                                       // aam_lock.cpp
+// the mission's screens go (68B630) and the clones with them: the next mission can get its screens at the same addresses, bind() would not see it
+void forgetWidgets() {
+    g_tacticalPool = {};
+    g_minimapPool = {};
+    aam::forgetBox();
+}
 }  // namespace weapons::missile
 
 namespace x32 {

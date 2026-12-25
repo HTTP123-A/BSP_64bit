@@ -9,43 +9,6 @@ s32 PhysicalVertexBuffer_GetCapacity(D3D9VertexBuffer* self) {
     return self->field_18;
 }
 
-// B4B9D0
-Object_3* D3D9VertexBuffer_Unlock(D3D9VertexBuffer* self) {
-    auto* child_28 = self->field_28.get();
-    if (!child_28) return child_28;
-    auto* result = callInterface<Object_3*>(child_28, 12, {});
-    --self->field_20;
-    return result;
-}
-
-// B4BA00
-s32 D3D9VertexBuffer_Lock(D3D9VertexBuffer* self, s32 arg1, s32 arg2, s32 arg3, s32* to, s32 arg5) {
-    Object_4& local = argumentObject<Object_4>(2);
-    const s32 value_0 = local.field_0;
-    if (self->field_1C + value_0 > self->field_18) exe::DiagnosticSink_GetOrCreate(self);
-    local.field_0 = 0;
-    s32 value = local.field_C == 0 ? 2048 : 2064;
-    if (self->field_14 & 0x1000u) {
-        value = self->field_1C != 0 ? 4096 : 8192;
-        if (value_0 != 0) exe::DiagnosticSink_GetOrCreate(0);
-        ++self->field_24;
-    }
-    auto* child_28 = self->field_28.get();
-    s32 value_02{};
-    if (!child_28) {
-        self->field_1C = 0;
-        value_02 = game::exe::var::render::nowhere;
-    }
-    else {
-        callInterface(child_28, 11, {self->field_1C + value_0, arg1, &local, value});
-        value_02 = local.field_0;
-    }
-    *local.field_8.get() = self->field_1C;
-    if (self->field_14 & 0x1000u) self->field_1C = self->field_1C + arg1 + value_0;
-    ++self->field_20;
-    return value_02;
-}
-
 // B4EC40
 void PostEffectOwner_NoOpSlot0C() {
 
@@ -85,8 +48,6 @@ void NativeTaggedB5_NoOp() {
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::render::PhysicalVertexBuffer_GetCapacity), "lanec_render", "PhysicalVertexBuffer_GetCapacity", GAME_MEMBER(PhysicalVertexBuffer_GetCapacity)},
-    {EXE_ROW(fn::render::D3D9VertexBuffer_Unlock), "lanec_render", "D3D9VertexBuffer_Unlock", GAME_MEMBER(D3D9VertexBuffer_Unlock)},
-    {EXE_ROW(fn::render::D3D9VertexBuffer_Lock), "lanec_render", "D3D9VertexBuffer_Lock", GAME_MEMBER(D3D9VertexBuffer_Lock)},
     {EXE_ROW(fn::render::PostEffectOwner_NoOpSlot0C), "lanec_render", "PostEffectOwner_NoOpSlot0C", GAME_STDCALL(PostEffectOwner_NoOpSlot0C)},
     {EXE_ROW(fn::render::function_B4FFD0), "lanec_render", "function_B4FFD0", GAME_STDCALL(function_B4FFD0)},
     {EXE_ROW(fn::render::vector4_add), "lanec_render", "vector4_add", GAME_MEMBER(vector4_add)},

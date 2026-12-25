@@ -570,12 +570,6 @@ void STL_UninitializedFillN24(Object_43* self, s32 i, Object_44* object, u32, u3
     }
 }
 
-// BE9A10
-s32 StructuredNodeHandle_SkipU32(StructuredNodeHandle* self) {
-    auto* child_0 = self->field_0.get();
-    return exe::StreamReader_ReadDwordAndDebit(child_0->streamReader_8, &child_0->field_20);
-}
-
 // ---- functions whose arguments come in registers
 void enter_4080D0(Cpu& c) { enterPrivate(c, 0, [&] { return DYN_EdgeHashMap_CopyKeyValue(incoming<DYN*>(c.ecx), incoming<Object_3*>(c.eax)); }); }
 void enter_408470(Cpu& c) { enterPrivate(c, 0, [&] { return DYN_EdgeHashMap_CopyValue(incoming<DYN*>(c.ecx), incoming<Object_8*>(c.eax)); }); }
@@ -604,7 +598,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::physics::STL_UninitCopy8), "lanec_physics", "STL_UninitCopy8", GAME_REGISTERS(STL_UninitCopy8)},
     {EXE_ROW(fn::physics::STL_CopyBackward8), "lanec_physics", "STL_CopyBackward8", GAME_CDECL(STL_CopyBackward8)},
     {EXE_ROW(fn::app::STL_UninitializedFillN24_0082A280), "lanec_physics", "STL_UninitializedFillN24", GAME_REGISTERS(STL_UninitializedFillN24)},
-    {EXE_ROW(fn::other::BSP_StructuredNodeHandle_SkipU32), "lanec_physics", "StructuredNodeHandle_SkipU32", GAME_MEMBER(StructuredNodeHandle_SkipU32)},
 };
 extern "C" const x32::Fn k3a_00408340 = GAME_STDCALL(DYN_EdgeHashMap_Clear); extern "C" void k3_00408340(x32::Cpu& c) { k3a_00408340(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004857F0 = GAME_STDCALL(function_4857F0); extern "C" void k3_004857F0(x32::Cpu& c) { k3a_004857F0(c); }   // K3 direct target
@@ -621,7 +614,6 @@ extern "C" const x32::Fn k3a_00697440 = GAME_CDECL(STL_CopyBackward); extern "C"
 extern "C" const x32::Fn k3a_006A1A20 = GAME_MEMBER(STL_StringWordVectorPair_Construct); extern "C" void k3_006A1A20(x32::Cpu& c) { k3a_006A1A20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006A44B0 = GAME_MEMBER(STL_WordVectorMap_Index_N28); extern "C" void k3_006A44B0(x32::Cpu& c) { k3a_006A44B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0082A280 = GAME_REGISTERS(STL_UninitializedFillN24); extern "C" void k3_0082A280(x32::Cpu& c) { k3a_0082A280(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00BE9A10 = GAME_MEMBER(StructuredNodeHandle_SkipU32); extern "C" void k3_00BE9A10(x32::Cpu& c) { k3a_00BE9A10(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -8,9 +8,9 @@ namespace game::xmenu734e50e {
 constexpr u32 kImport_EnterCriticalSection = game::exe::var::imports::enterCriticalSection;   // import
 constexpr u32 kImport_LeaveCriticalSection = game::exe::var::imports::leaveCriticalSection;   // import
 constexpr u32 kImport_MessageBoxW = game::exe::var::import::user32_MessageBoxW;   // import
-constexpr u32 kTable_CountdownCallbackHolder = game::exe::var::rdata::rdata_CFE964;   // table of functions
-constexpr u32 kTable_NarrativeCallbackHolder = game::exe::var::rdata::rdata_CFE968;   // table of functions
-constexpr u32 kTable_NarrativeList = game::exe::var::rdata::rdata_CFE960;   // table of functions
+constexpr u32 kTable_CountdownCallbackHolder = game::exe::vtable::MissionTextLengths;   // table of functions
+constexpr u32 kTable_NarrativeCallbackHolder = game::exe::vtable::MissionTextsPart38;   // table of functions
+constexpr u32 kTable_NarrativeList = game::exe::vtable::MissionText;   // table of functions
 constexpr u32 kTable_length_error_std = game::exe::var::rdata::rdata_D69260;   // table of functions
 constexpr u32 kText_CPUSpeed = game::exe::var::text::CPUSpeed;   // "CPUSpeed"
 constexpr u32 kText_Fonts = game::exe::var::text::Fonts;   // "Fonts\"
@@ -18,7 +18,7 @@ constexpr u32 kText_Fonts_Fonts_lua = game::exe::var::text::Fonts_Fonts_lua;   /
 constexpr u32 kText_GPUDeviceID = game::exe::var::text::GPUDeviceID;   // "GPUDeviceID"
 constexpr u32 kText_MemSize = game::exe::var::text::MemSize;   // "MemSize"
 constexpr u32 kText_SoundDevice = game::exe::var::text::SoundDevice;   // "SoundDevice"
-constexpr u32 kText_Ts = game::exe::var::text::Ts;   // " Ts"
+constexpr u32 kText_Ts = game::exe::vtable::MissionTexts;   // " Ts"
 constexpr u32 kText_options_txt = game::exe::var::text::options_txt;   // "options.txt"
 constexpr u32 kText_vector_T_too_long = game::exe::var::text::vector_T_too_long;   // "vector<T> too long"
 inline s32& g_CE2268 = global<s32>(game::exe::var::import::kernel32_MultiByteToWideChar);
@@ -79,6 +79,6 @@ inline s32 function_734D20(Word self, Word a1, Word a2, Word a3) { return callVi
 inline s32 LocalizedMessage_Format(Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00735450, game::exe::fn::other::BSP_LocalizedMessage_Format, 0, edx_, {a1, a2}); }
 inline FontRegistry* FontSystem_GetRegistry(Word self) { return callVia<FontRegistry*>(k3_007371D0, game::exe::fn::menu::fonts, self); }
 inline s32 MissionLuaHost_CallNamedThreadSafe(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00887E50, game::exe::fn::menu::callLua, self, {a1, a2, a3, a4, a5}); }
-inline u8* GameSettings_GetLanguageFontPath(Word self) { return callVia<u8*>(k3_008D4890, game::exe::fn::hud::BSP_GameSettings_GetLanguageFontPath, self); }
+inline u8* GameSettings_GetLanguageFontPath(Word self) { return callVia<u8*>(k3_008D4890, game::exe::fn::settings::languageFonts, self); }
 }
 }

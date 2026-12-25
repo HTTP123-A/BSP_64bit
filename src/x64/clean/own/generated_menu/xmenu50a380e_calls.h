@@ -102,7 +102,7 @@ inline s32 EnqueueNativeLoadingJob(Word self, Word a1) { return callVia<s32>(k3_
 inline s32 function_505DE0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00505DE0, game::exe::fn::menu::fn_505DE0, self, {a1, a2, a3, a4, a5}); }
 inline s32 LoadingQueue_StopAndWait(Word self) { return callVia<s32>(k3_005092E0, game::exe::fn::other::BSP_LoadingQueue_StopAndWait, self); }
 inline s32 function_5096E0(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_005096E0, game::exe::fn::other::fn_5096E0, self, edx_, {a1, a2, a3, a4}); }
-inline s32 AwardRecord_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_0050A210, game::exe::fn::other::BSP_AwardRecord_CopyConstruct, self, {a1}); }
+inline s32 AwardRecord_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_0050A210, game::exe::fn::awards::copyRecord, self, {a1}); }
 inline s32 TacticalLibraryPreview_ClearRotors(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::other::BSP_TacticalLibraryPreview_ClearRotors, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline s32 function_50AD00(Word self, Word a1) { return callVia<s32>(k3_0050AD00, game::exe::fn::other::fn_50AD00, self, {a1}); }
 inline s32 GuiScroller_AttachContent(Word self, Word a1) { return callVia<s32>(k3_00683790, game::exe::fn::hud::BSP_GuiScroller_AttachContent, self, {a1}); }

@@ -6,6 +6,7 @@
 // Users: racks/launch.cpp (the class row), parts/shot_values.cpp (the name), parts/kinds.cpp (isKindOf kinds::kMissile), shots/flight.cpp (range),
 //        gun.h (crewFor), parts/weapon_groups.h (groups 6 / 7 read the vehicle).
 #pragma once
+#include <cstddef>
 #include <cstdint>
 #include "../shared/limits.h"
 
@@ -58,6 +59,23 @@ constexpr bool isSwitchedMissile(int32_t vehicleId) {
     for (int32_t id : kSwitchedShipMissiles) if (id == vehicleId) return true;
     return isSwitchedAirMissile(vehicleId);
 }
+
+// ---- the jet weapon selection of the asm (bsp_ultra's block at exe.tsv ultra::ultra_1255000): the plane it last met (its first HUD frame
+// sets it), the rack class chosen, its first automatic choice (1 = still to come), "EMPTY" said, the asm category of the choice.
+// parts/weapon_groups.cpp planeMissileKeys writes it (keys 5 / 6 / G), missiles/aam_lock.cpp reads the choice of the player's jet.
+struct JetSelection {
+    uint32_t plane;
+    uint8_t unknown04[8];
+    uint32_t rackClass;
+    uint8_t unknown10[8];
+    uint32_t firstAutoChoice;
+    uint8_t unknown1C[0x20];
+    uint32_t emptySaid;
+    uint8_t unknown40[0x74];
+    uint32_t category;
+};
+static_assert(offsetof(JetSelection, rackClass) == 0x0C && offsetof(JetSelection, firstAutoChoice) == 0x18 &&
+              offsetof(JetSelection, emptySaid) == 0x3C && offsetof(JetSelection, category) == 0xB4);
 
 // ---- who fires it. A launcher (Gun) has the crews the game made for its Function (DeviceClass Function, GunClass+80h), 72C6A0:
 //   1 AAMACHINEGUN -> bullet crew +390h; 5 FLAK, 6 LIGHTARTILLERYFLAK -> flak crew +394h; 2, 3, 4 (artillery), 6 -> shell crew +398h;

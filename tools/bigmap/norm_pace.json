@@ -1,0 +1,84 @@
+{
+ "id": "WW2NORM",
+ "log_id": "ww2_normandy",
+ "holds": true,
+ "what": "The planned pacing curve of 'Normandy: Omaha Beach' for pace_judge.py. planned_min = the PLAYER's minutes; the figures come from the mock and from tests/estimate_normandy.py, not from a flight; tolerances are first proposals.",
+ "stages": [
+  {
+   "n": 1,
+   "name": "Bombers",
+   "pace": "battle",
+   "planned_min": 2.5,
+   "tol": 0.6
+  },
+  {
+   "n": 2,
+   "name": "Bombardment",
+   "pace": "battle",
+   "planned_min": 6,
+   "tol": 0.6
+  },
+  {
+   "n": 3,
+   "name": "Fighter-bombers",
+   "pace": "battle",
+   "planned_min": 4.5,
+   "tol": 0.6
+  },
+  {
+   "n": 4,
+   "name": "The landing",
+   "pace": "battle",
+   "planned_min": 7,
+   "tol": 0.6
+  },
+  {
+   "n": 5,
+   "name": "The lane",
+   "pace": "quiet",
+   "planned_min": 1.5,
+   "tol": 0.6
+  },
+  {
+   "n": 6,
+   "name": "Counter-attack",
+   "pace": "battle",
+   "planned_min": 6.5,
+   "tol": 0.6
+  },
+  {
+   "n": 7,
+   "name": "Dusk",
+   "pace": "quiet",
+   "planned_min": 1.5,
+   "tol": 0.6
+  },
+  {
+   "n": 8,
+   "name": "Night from the sea",
+   "pace": "battle",
+   "planned_min": 4,
+   "tol": 0.6
+  }
+ ],
+ "total_min": 32,
+ "total_tol": 0.25,
+ "min_compressed_share": 0.4,
+ "contact_delay_s": 5,
+ "min_rate_gain": 1.3,
+ "checkpoints": {
+  "1": 2,
+  "2": 3,
+  "3": 4,
+  "4": 5,
+  "5": 6,
+  "6": 7,
+  "7": 8
+ },
+ "effects": [
+  "hoc"
+ ],
+ "courses": [],
+ "ms_mean_max": 16.7,
+ "ms_worst10_max": 20.0
+}

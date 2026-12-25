@@ -809,6 +809,7 @@ at5C763C:
     ecx = esi;
     enter(c, esp, edx, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0xC02);
     eax = memory<u32>(esp + 0x28);
+    if (eax > 3) eax = 3;                                             // memreview: 0..2, 3 = as the player chose; it is the place in the best scores and the damage factors
     memory<u32>(edi + 0xB4) = eax;
     esp -= 8;
     eax = esp;

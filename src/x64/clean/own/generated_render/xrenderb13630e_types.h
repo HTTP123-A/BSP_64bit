@@ -19,14 +19,9 @@ struct Object_12;
 struct SceneRenderer;
 struct LightingRecord;
 struct MaterialPassRoot;
-struct Object_17;
-struct Material;
-struct Object_18;
-struct Object_19;
 struct ShaderOwner;
 struct Object_21;
 struct ShaderConstants;
-struct Object_23;
 struct D3D9Renderer;
 
 struct RendererRecord {
@@ -232,29 +227,6 @@ struct MaterialPassRoot {
     s32 field_14;
 };
 static_assert(sizeof(MaterialPassRoot) == 0x18);
-struct Object_17 {
-    Ref<Object_19> field_0;
-    u32 field_4;
-    u8 unknown_8[0x78];
-    s32 field_80;
-};
-static_assert(sizeof(Object_17) == 0x84);
-struct Material {
-    u8 unknown_0[0x7C];
-    Ref<Object_23> shader;
-    Object_17 parameters;
-};
-static_assert(sizeof(Material) == 0x104);
-struct Object_18 {
-    s32 field_0;
-    s32 field_4;
-};
-static_assert(sizeof(Object_18) == 0x8);
-struct Object_19 {
-    s32 field_0;
-    s32 field_4;
-};
-static_assert(sizeof(Object_19) == 0x8);
 struct ShaderOwner {
     u8 unknown_0[0xC];
     Ref<Object_21> items_C[1];
@@ -272,10 +244,6 @@ struct ShaderConstants {
     u8 unknown_0[0x4];
 };
 static_assert(sizeof(ShaderConstants) == 0x4);
-struct Object_23 {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Object_23) == 0x4);
 struct D3D9Renderer {
     u8 unknown_0[0x4];
 };

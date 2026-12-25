@@ -206,11 +206,11 @@ __declspec(safebuffers) u32 __fastcall l46_6ab820(u32 self) {
     G4Iter it{set, M<u32>(M<u32>(set + 4))};                 // leftmost node
     while (it.node != M<u32>(self + 0x58)) {
         const u32 node = it.node;
-        M<int>(node + 0x10) = l46::ExeThis<int>(int(::game::exe::fn::camera_and_input::InputManager_CountBindings), mgr, M<int>(node + 0xC));
+        M<int>(node + 0x10) = l46::ExeThis<int>(int(::game::exe::fn::input::countBindings), mgr, M<int>(node + 0xC));
         for (int i = 0; i < M<int>(node + 0x10); ++i) {
             G4Bind b{0xFFFFFFFFu, 0, 0, 0, 0};
             u32 f;                                            // float bits (fld / fstp in the exe)
-            l46::ExeThis<void>(int(::game::exe::fn::camera_and_input::InputManager_ReadBindingDescriptor), mgr, M<int>(node + 0xC), i, A(&b), A(&f));
+            l46::ExeThis<void>(int(::game::exe::fn::input::readBinding), mgr, M<int>(node + 0xC), i, A(&b), A(&f));
             // A93750(id, slot, binding words, float): 6 words by value; copy to slot i + 4, then clear slot i
             l46::ExeThis<void>(int(::game::exe::fn::planes::BSP_InputManager_InstallActionBinding), mgr, M<int>(node + 0xC), i + 4, b.a, b.b, b.c, b.d, b.e, f);
             l46::ExeThis<void>(int(::game::exe::fn::planes::BSP_InputManager_InstallActionBinding), mgr, M<int>(node + 0xC), i, 0xFFFFFFFFu, 0u, 0u, 0xFFFFFFFFu, 0u, 0u);

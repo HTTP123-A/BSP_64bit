@@ -222,6 +222,7 @@ template <class Inner> struct DryHost {
     // commands -> list
     bool Turn(Ent u, const Vec3& v) { Record(kCmdTurn, u, v.x, v.y, v.z); return true; }
     void Kill(Ent u) { Record(kCmdKill, u); }
+    void DownPlane(Ent u) { Record(kCmdKill, u); }   // the Lua records luaMslDownPlane as "kill" too (luaMslRecord, SAMFX 23.12)
     void PilotSetTarget(Ent, Ent t) { Record(kCmdPilot, t); }
     void TravelAlt(Ent, double v) { Record(kCmdTravelAlt, 0, v); }
     void AttackAlt(Ent, double v) { Record(kCmdAttackAlt, 0, v); }
@@ -368,5 +369,6 @@ inline StepDiff CompareStep(const std::vector<Cmd>& c, const std::vector<Cmd>& l
     }
     return r;
 }
+inline bool StepDiffAny(const StepDiff& d) { return d.cmdCount || d.cmdKind || d.cmdNum || d.logText || d.field; }   // used by MOD native/test/msl/step/step_diff.cpp (outside the tree; the Linux lane host builds it)
 
 }  // namespace msl

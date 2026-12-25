@@ -51,7 +51,7 @@ inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041
 inline s32 STL_inst(Word self) { return callVia<s32>(k3_00425E50, game::exe::fn::other::STL_inst_00425e50, self); }
 inline s32 NativeString_AssignHeader(Word self, Word a1) { return callVia<s32>(k3_00425F40, game::exe::fn::other::BSP_NativeString_AssignHeader, self, {a1}); }
 inline bool AutoTest_Step(Word self, Word a1) { return callVia<bool>(k3_00427190, game::exe::fn::autoTest::step, self, {a1}); }
-inline Object_15* function_427AE0(Word self, Word a1) { return callVia<Object_15*>(k3_00427AE0, game::exe::fn::menu::fn_427AE0, self, {a1}); }
+inline Object_15* function_427AE0(Word self, Word a1) { return callVia<Object_15*>(k3_00427AE0, game::exe::fn::text::bindingAt, self, {a1}); }
 inline bool XenonSystemManager_IsSignedIntoLive(Word self) { return callVia<bool>(k3_004B44F0, game::exe::fn::other::BSP_XenonSystemManager_IsSignedIntoLive, self); }
 inline bool NetworkSession_CountsMissionStart(Word self) { return callVia<bool>(k3_004B6260, game::exe::fn::script::BSP_NetworkSession_CountsMissionStart, self); }
 inline Object_23* InputBackend_GetDeviceByClassAndIndex_Provisional(Word self, Word a1, Word a2) { return callVia<Object_23*>(k3_004BA6D0, game::exe::fn::menu::device, self, {a1, a2}); }

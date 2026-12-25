@@ -342,7 +342,7 @@ own/generated_menu/xmenu4c53e0e_calls.h	26	00B72030	GAME_MEMBER(buildQuadTrees)	
 own/generated_menu/xmenu4c53e0e_calls.h	45	004C12B0	game::entryOf<x32::CC_STDCALL, &getSingleton<::game::exe::var::data::data_F8BC5C, 0x88, ::game::exe::fn::menu::GuiManager_Construct>>()	EXPR	own/shared/library_objects.cpp	shared_library	9
 own/generated_menu/xmenu4c53e0e_calls.h	54	004F83B0	game::entryOf<x32::CC_THISCALL, &commitPages>()	EXPR	own/menu/screens/screen_base.cpp	menu_screens	379
 own/generated_menu/xmenu4c53e0e_calls.h	57	00518D60	game::entryOf<x32::CC_FASTCALL, &frameSelectWithTitle>()	EXPR	own/menu/screens/menu_screens.cpp	menu_menu_screens	454
-own/generated_menu/xmenu4c53e0e_calls.h	59	00636D90	game::entryOf<x32::CC_THISCALL, &constructWatching<::game::exe::var::rdata::rdata_CF569C, ::game::exe::var::rdata::rdata_CF5684>>()	EXPR	own/menu/screens/screen_base.cpp	menu_screens	379
+own/generated_menu/xmenu4c53e0e_calls.h	59	00636D90	game::entryOf<x32::CC_THISCALL, &constructWatching<::game::exe::vtable::HudSceneInitScreen, ::game::exe::vtable::HudSceneInitObserver>>()	EXPR	own/menu/screens/screen_base.cpp	menu_screens	379
 own/generated_menu/xmenu4cedc0e_calls.h	24	00443E20	game::entryOf<x32::CC_THISCALL, &makeEndNode<0x18>>()	EXPR	own/shared/library_trees.cpp	shared_library	9
 own/generated_menu/xmenu4cedc0e_calls.h	26	004B7A20	game::entryOf<x32::CC_THISCALL, &rotateLeft<0x13C>>()	EXPR	own/shared/library_trees.cpp	shared_library	9
 own/generated_menu/xmenu4cedc0e_calls.h	28	004B7AA0	game::entryOf<x32::CC_THISCALL, &leftmost<0x13C>>()	EXPR	own/shared/library_trees.cpp	shared_library	9
@@ -822,7 +822,7 @@ own/generated_menu/xmenu68ab30e_calls.h	79	005CB0A0	game::entryOf<x32::CC_THISCA
 own/generated_menu/xmenu68ab30e_calls.h	80	005CC120	game::entryOf<x32::CC_THISCALL, &constructMovie>()	EXPR	own/menu/screens/screen_base.cpp	menu_screens	379
 own/generated_menu/xmenu68ab30e_calls.h	82	005D3540	game::entryOf<x32::CC_THISCALL, &constructListening<::game::exe::vtable::DestroyPauseOfNetworkGameTable, ::game::exe::var::menu::destroyPauseOfNetworkGameValue, ::game::exe::var::menu::destroyPauseOfNetworkGameValue2, 0x24>>()	EXPR	own/menu/screens/screen_base.cpp	menu_screens	379
 own/generated_menu/xmenu68ab30e_calls.h	94	0060FD90	game::entryOf<x32::CC_THISCALL, &constructListening<::game::exe::var::rdata::hudScoringScreenVtableCF4B98, ::game::exe::var::rdata::hudScoringScreenVtableCF4B84, ::game::exe::var::rdata::hudScoringScreenVtable, 0x20, 0x24, 0x28, 0x30, 0x34, 0x38>>()	EXPR	own/menu/screens/screen_base.cpp	menu_screens	379
-own/generated_menu/xmenu68ab30e_calls.h	96	00636D90	game::entryOf<x32::CC_THISCALL, &constructWatching<::game::exe::var::rdata::rdata_CF569C, ::game::exe::var::rdata::rdata_CF5684>>()	EXPR	own/menu/screens/screen_base.cpp	menu_screens	379
+own/generated_menu/xmenu68ab30e_calls.h	96	00636D90	game::entryOf<x32::CC_THISCALL, &constructWatching<::game::exe::vtable::HudSceneInitScreen, ::game::exe::vtable::HudSceneInitObserver>>()	EXPR	own/menu/screens/screen_base.cpp	menu_screens	379
 own/generated_menu/xmenu68ab30e_calls.h	98	00643DA0	game::entryOf<x32::CC_THISCALL, &constructSpectator>()	EXPR	own/menu/screens/screen_base.cpp	menu_screens	379
 own/generated_menu/xmenu68ab30e_calls.h	100	00644230	game::entryOf<x32::CC_THISCALL, &controlled>()	EXPR	own/menu/screens/hud_screens.cpp	menu_hud_screens	435
 own/generated_menu/xmenu68ab30e_calls.h	101	00646040	game::entryOf<x32::CC_THISCALL, &rootSetInterface>()	EXPR	own/menu/screens/hud_screens.cpp	menu_hud_screens	435

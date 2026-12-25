@@ -19,7 +19,7 @@ inline s32 NativeStringVector_Reserve(Word self, Word a1) { return callVia<s32>(
 inline bool NativeString_LessCaseInsensitive(Word a1, Word a2) { return callVia<bool>(k3_00443D00, game::exe::fn::other::BSP_NativeString_LessCaseInsensitive, 0, {a1, a2}); }
 inline s32 STL_CaseInsensitiveStringIntMap_LowerBound(Word self, Word a1) { return callVia<s32>(k3_004BF370, game::exe::fn::other::STL_CaseInsensitiveStringIntMap_LowerBound, self, {a1}); }
 inline s32 GamePointerBlocks_DestroyActualStorage(Word self) { return callVia<s32>(k3_004C4A50, game::exe::fn::other::BSP_GamePointerBlocks_DestroyActualStorage, self); }
-inline LocalisedEntry* LocalisedEntry_Construct(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<LocalisedEntry*>(k3_004C95D0, game::exe::fn::other::BSP_LocalisedEntry_Construct, self, {a1, a2, a3, a4, a5}); }
+inline LocalisedEntry* LocalisedEntry_Construct(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<LocalisedEntry*>(k3_004C95D0, game::exe::fn::text::constructNameNode, self, {a1, a2, a3, a4, a5}); }
 inline s32 ReferencePointerRange_Release(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_004CC760, game::exe::fn::other::BSP_ReferencePointerRange_Release, self, edx_, {a1, a2}); }
 inline s32 PooledStringList_ClearStorage(Word self) { return callVia<s32>(k3_004D05E0, game::exe::fn::other::BSP_PooledStringList_ClearStorage, self); }
 inline s32 EnumTable_ClearCEnums(Word self) { return callVia<s32>(k3_004D0760, game::exe::fn::other::BSP_EnumTable_ClearCEnums, self); }

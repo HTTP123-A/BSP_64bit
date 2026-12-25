@@ -10,13 +10,6 @@ s32 BombViewCamera_GetTarget(BombViewCamera* self) {
     return self->field_398;
 }
 
-// 435640
-BombViewCamera* ArchiveWriter_ScalarDeletingDestructor(BombViewCamera* self, u32 arg1) {
-    self->field_0 = kTable_PlayerProfile;
-    if (arg1 & 1) exe::free(self);
-    return self;
-}
-
 // 4357F0
 void TMPL_FreeAndClear(s32* self) {
     const s32 value = *self;
@@ -144,11 +137,6 @@ void function_43F0B0(u32) {
 s32* function_43F620(s32* self) {
     *self = 0;
     return self;
-}
-
-// 43F7D0
-void Unit_DieIfHealthDepleted(GunBase* self) {
-    if (0.0f >= self->field_370) callVirtual(self, 28 /* DestroyAndBroadcast */, {1});
 }
 
 // 4412F0
@@ -329,17 +317,11 @@ bool function_45BD80() {
     return true;
 }
 
-// 464390
-void MovieAction_ForceArtilleryAngle_Run(u32) {
-
-}
-
 // ---- functions whose arguments come in registers
 void enter_43E840(Cpu& c) { enterPrivate(c, 2, [&] { return DownloadManager_SetEnabledByName(incoming<ContentPackageList*>(c.ecx), incoming<s32>(c.eax), incomingArgument<Object_9*>(c, 0), incomingArgument<s32>(c, 1)); }); }
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::weapons::BombViewCamera_GetTarget), "lanec_weapons", "BombViewCamera_GetTarget", GAME_MEMBER(BombViewCamera_GetTarget)},
-    {EXE_ROW(fn::weapons::ArchiveWriter_ScalarDeletingDestructor), "lanec_weapons", "ArchiveWriter_ScalarDeletingDestructor", GAME_MEMBER(ArchiveWriter_ScalarDeletingDestructor)},
     {EXE_ROW(fn::other::TMPL_FreeAndClear_004357f0), "lanec_weapons", "TMPL_FreeAndClear", GAME_MEMBER(TMPL_FreeAndClear)},
     {EXE_ROW(fn::weapons::LocaleNodePool_TrimFullyFreeBlocks), "lanec_weapons", "LocaleNodePool_TrimFullyFreeBlocks", GAME_MEMBER(LocaleNodePool_TrimFullyFreeBlocks)},
     {EXE_ROW(fn::other::STL_Pod8Range_Copy_0043B920), "lanec_weapons", "STL_Pod8Range_Copy", GAME_CDECL(STL_Pod8Range_Copy)},
@@ -347,7 +329,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::weapons::function_43EC50), "lanec_weapons", "function_43EC50", GAME_MEMBER(function_43EC50)},
     {EXE_ROW(fn::weapons::function_43F0B0), "lanec_weapons", "function_43F0B0", GAME_STDCALL(function_43F0B0)},
     {EXE_ROW(fn::weapons::function_43F620), "lanec_weapons", "function_43F620", GAME_MEMBER(function_43F620)},
-    {EXE_ROW(fn::weapons::Unit_DieIfHealthDepleted), "lanec_weapons", "Unit_DieIfHealthDepleted", GAME_MEMBER(Unit_DieIfHealthDepleted)},
     {EXE_ROW(fn::weapons::function_4412F0), "lanec_weapons", "function_4412F0", GAME_MEMBER(function_4412F0)},
     {EXE_ROW(fn::physics::fn_446080), "lanec_weapons", "function_446080", GAME_MEMBER(function_446080)},
     {EXE_ROW(fn::app::STL_Pod32Range_UninitializedCopy_00446860), "lanec_weapons", "STL_Pod32Range_UninitializedCopy", GAME_REGISTERS(STL_Pod32Range_UninitializedCopy)},
@@ -362,7 +343,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::STL_PanelSequenceSlotRange_Copy), "lanec_weapons", "STL_PanelSequenceSlotRange_Copy", GAME_CDECL(STL_PanelSequenceSlotRange_Copy)},
     {EXE_ROW(fn::weapons::STL_PanelSequenceSlotRange_CopyBackward), "lanec_weapons", "STL_PanelSequenceSlotRange_CopyBackward", GAME_CDECL(STL_PanelSequenceSlotRange_CopyBackward)},
     {EXE_ROW(fn::weapons::function_45BD80), "lanec_weapons", "function_45BD80", GAME_STDCALL(function_45BD80)},
-    {EXE_ROW(fn::weapons::MovieAction_ForceArtilleryAngle_Run), "lanec_weapons", "MovieAction_ForceArtilleryAngle_Run", GAME_STDCALL(MovieAction_ForceArtilleryAngle_Run)},
 };
 extern "C" const x32::Fn k3a_004357F0 = GAME_MEMBER(TMPL_FreeAndClear); extern "C" void k3_004357F0(x32::Cpu& c) { k3a_004357F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0043B920 = GAME_CDECL(STL_Pod8Range_Copy); extern "C" void k3_0043B920(x32::Cpu& c) { k3a_0043B920(c); }   // K3 direct target

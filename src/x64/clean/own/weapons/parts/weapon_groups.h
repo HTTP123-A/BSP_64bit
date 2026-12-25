@@ -13,13 +13,22 @@
 // (weapon_groups.cpp: GameMemory) and in the offline test (a fake world that records every call).
 #pragma once
 #include "../../shared/owners.h"
+#include "../../shared/player_text.h"
+#include "../../shared/exe_fields.h"
+#include <algorithm>
+#include <cmath>
+#include <cstddef>
 #include <cstdint>
+#include <cstdio>
 #include <initializer_list>
 #include <iterator>
 #include <map>
+#include <string>
 #include "weapon_group_ids.h"
 #include "../../exe/addresses.h"
+#include "../aa/aa_settings.h"
 #include "../missile_kind.h"
+#include "../../mission/worlds_ended.h"
 #include "../missiles/player_shot.h"
 
 namespace weapon_groups {
@@ -79,8 +88,6 @@ constexpr GroupRow kGroups[kWeaponGroupCount] = {
 
 constexpr const GroupRow* rowOf(s32 group) { return group >= 0 && group < kWeaponGroupCount ? &kGroups[group] : nullptr; }
 
-constexpr Crosshair crosshairOf(u32 group) { const GroupRow* r = rowOf((s32)group); return r ? r->crosshair : Crosshair::Plain; }
-constexpr FireExtra fireExtraOf(u32 group) { const GroupRow* r = rowOf((s32)group); return r ? r->fireExtra : FireExtra::None; }
 constexpr bool isNone(u32 group) { return group == (u32)WeaponGroup::None; }
 constexpr bool isMissileGroup(u32 group) { return group == (u32)WeaponGroup::AntiShip || group == (u32)WeaponGroup::Sam; }
 
@@ -128,7 +135,8 @@ template <class E> inline s32 missileClassOf(E& e, u32 gun) { const u32 vehicle 
 // planes; other missiles (SAMs, AAMs) are no targets. The game's own AA rank table already puts kind 23 first (targetOrders 0xE092C8).
 enum class SamTarget : u8 { No = 0, Plane = 1, Missile = 2 };            // the number = the priority
 namespace at {
-constexpr u32 unitClass = 0x538, kindUnit = 5, kindPlane = 15, kindKamikaze = 23, kindSquadron = 24;
+constexpr u32 unitClass = 0x538, kindUnit = 5, kindShip = 6, kindPlane = 15, kindKamikaze = 23, kindSquadron = 24;
+constexpr u32 squadronLeader = 0x3D0;   // Squadron: planes[0] (ai/units.h)
 }  // namespace at
 constexpr bool isListed(const s32* first, const s32* last, s32 id) { for (; first != last; ++first) if (*first == id) return true; return false; }
 constexpr bool isOtherMissile(s32 id) {
@@ -251,14 +259,22 @@ template <class E> inline bool isKindOf(E& e, u32 object, u32 kind) { return cal
 // the parts list of a unit (+48h, next +44h) holds more than guns (radars, ...): only a gun has a GunClass at +3F4h (Lenovo 16/12: crash in
 // nextType reading 38FD86B4 through a non-gun part). Every walk over the parts asks this first, as 9542B0 does.
 template <class E> inline bool isGun(E& e, u32 part) { return part != 0 && isKindOf(e, part, at::kindGun); }
+// a squadron answers to the kinds 24, 2, 1, 0 only (007EFB00): it is no unit (5) and no plane (15), its planes are. An order on aircraft (T, right click)
+// is on the squadron, a missile in flight is a squadron of one: what it is, its first plane says. No plane left: the squadron itself.
+template <class E> inline u32 firstPlaneOf(E& e, u32 target) {
+    if (!target || !isKindOf(e, target, at::kindSquadron)) return target;
+    const u32 leader = e.r32(target + at::squadronLeader);
+    return leader ? leader : target;
+}
 template <class E> inline SamTarget samTarget(E& e, u32 target) {
+    target = firstPlaneOf(e, target);
     if (!target || !isKindOf(e, target, at::kindUnit)) return SamTarget::No;
     if (isKindOf(e, target, at::kindKamikaze)) {
         const u32 cls = e.r32(target + at::unitClass);
         const s32 id = cls ? (s32)e.r32(cls + at::vehicleClassId) : -1;
         return isOtherMissile(id) ? SamTarget::No : SamTarget::Missile;
     }
-    return isKindOf(e, target, at::kindPlane) || isKindOf(e, target, at::kindSquadron) ? SamTarget::Plane : SamTarget::No;
+    return isKindOf(e, target, at::kindPlane) ? SamTarget::Plane : SamTarget::No;
 }
 template <class E> inline u32 localSlot(E& e) { return e.r32(e.r32(calls::gameSession) + at::sessionLocalSlot); }
 
@@ -270,12 +286,49 @@ template <class E> inline bool ownerAllows(E& e, u32 unit, const GroupRow& r) {
     if (owner == slot) return true;
     return r.openRole != 0 && callAl(e, calls::roleOpenToSlot, unit, {r.openRole, slot}) != 0;
 }
+// ---- parts of the mod that are guns only in form (GUNDOTS 23.12). A part a script swings (the torpedo tube doors of SUBDOORS 29.11, the missile
+// hatches of the Typhoon) must be a Single_Turning_Gun, the only thing GunForceFireWithAngle (4th argument: turn only) can turn; the static decorations
+// of the Iowa 1984 (Mk 143 / Mk 141 launchers) are the same copies of device 698. They kept 698's Function LIGHTARTILLERY, so the game took each for
+// a gun of the artillery group: one sight icon per door (owner photo 23.12: the Type B I-111 showed 1 + 6 icons for its one 14 cm gun, the Gato
+// 1 + 10), the player's crosshair turned them and fire pulled their trigger. They are known by the DeviceClass Name (+54h): the names below are
+// the ones the data gives them. tools/checks/hud_group_dots.py keeps every device of the data that fires the script's harmless bullet in this list
+// or in its list of script weapons (696 Cruise missiles, 697 Decoys: a click of their group fires them, so they stay in it).
+constexpr const char* kScriptParts[] = {"Torpedo door", "Missile hatch", "Mk 143 ABL (Tomahawk)", "Mk 141 Harpoon"};
+template <class E> inline bool textIs(E& e, u32 text, const char* want) {
+    for (u32 i = 0;; ++i) {
+        const u8 c = e.r8(text + i);
+        if (c != (u8)want[i]) return false;
+        if (c == 0) return true;
+    }
+}
+template <class E> inline bool isScriptPart(E& e, u32 gun) {
+    const u32 cls = e.r32(gun + at::gunClass);
+    const u32 name = cls ? e.r32(cls + at::deviceName) : 0;
+    if (!name) return false;
+    for (const char* part : kScriptParts) if (textIs(e, name, part)) return true;
+    return false;
+}
+// a CIWS ([aa] ciws=1): its own fire control alone turns and fires it (aa/ciws_rules.h, gunners.h ciwsStep). Its device Function is AAMACHINEGUN, so
+// the exe's rule 954210 took it for the player's AA group and every aim message turned it with the mouse. Told by the name of its bullet class, as gunners.h
+constexpr u32 shotClassName = 20, bulletFirst = 1, bulletLast = 3;                                     // ShotClass +14h name; shot kinds of a bullet (gun.h)
+template <class E> inline bool isAutomaticGun(E& e, u32 gun) {
+    if (!aafire::settings().ciws) return false;
+    const u32 cls = e.r32(gun + at::gunClass), ammo = cls ? e.r32(cls + at::classAmmunition) : 0, shot = ammo ? e.r32(ammo + at::ammunitionShot) : 0;
+    const u32 kind = shot ? e.r32(shot + at::shotKind) : 0, from = kind >= bulletFirst && kind <= bulletLast ? e.r32(shot + shotClassName) : 0;
+    if (!from) return false;
+    char name[64] = {};
+    for (u32 i = 0; i + 1 < sizeof name && (name[i] = (char)e.r8(from + i)) != 0;) ++i;
+    return aafire::isCiwsName(name);
+}
+// no gun of the stock groups 2..5 whatever its Function says: a missile launcher (its group is 6 / 7), a part of the list above or a CIWS
+template <class E> inline bool leavesStockGroups(E& e, u32 gun) { return missileGroupOf(e, gun) != 0 || isScriptPart(e, gun) || isAutomaticGun(e, gun); }
+
 template <class E> inline bool gunMatches(E& e, u32 gun, const GroupRow& row) {
     switch (row.gunTest) {
-    // the exe's own test first (954337 / 9543B4 / 954425), then ours: a gun of a missile group (5/6) is not in the old groups
-    case GunTest::AntiAir: return callAl(e, calls::isAntiAir, gun, {}) != 0 && !missileGroupOf(e, gun);
-    case GunTest::Artillery: return callAl(e, calls::isArtillery, gun, {}) != 0 && !missileGroupOf(e, gun);
-    case GunTest::Function7: return e.r32(e.r32(gun + at::gunClass) + at::classFunction) == 7 && !missileGroupOf(e, gun);
+    // the exe's own test first (954337 / 9543B4 / 954425), then ours: a gun of a missile group (5/6) or a script part is not in the old groups
+    case GunTest::AntiAir: return callAl(e, calls::isAntiAir, gun, {}) != 0 && !leavesStockGroups(e, gun);
+    case GunTest::Artillery: return callAl(e, calls::isArtillery, gun, {}) != 0 && !leavesStockGroups(e, gun);
+    case GunTest::Function7: return e.r32(e.r32(gun + at::gunClass) + at::classFunction) == 7 && !leavesStockGroups(e, gun);
     case GunTest::Function8or9: { const u32 f = e.r32(e.r32(gun + at::gunClass) + at::classFunction); return f == 8 || f == 9; }
     case GunTest::Missile: return missileGroupOf(e, gun) == (u32)row.group;
     default: return false;
@@ -391,7 +444,12 @@ template <class E> inline bool holdsOnScreen(E& e, u32 screen) {
 }
 
 // ---- the missile type chosen in groups 6 / 7, per unit (a side table: the Unit struct has no room, and the network no bit: local only)
-inline std::map<u32, s32>& chosenTypes(u32 group) { static std::map<u32, s32> table[2]; return table[group == (u32)WeaponGroup::Sam ? 1 : 0]; }
+inline std::map<u32, s32>& chosenTypes(u32 group) {
+    static std::map<u32, s32> table[2];
+    static u32 known = 0;                                                                  // a ship of the next mission may lie where this one lay
+    if (const u32 ended = ::mission_end::worldsEnded.load(); known != ended) { known = ended; table[0].clear(); table[1].clear(); }
+    return table[group == (u32)WeaponGroup::Sam ? 1 : 0];
+}
 // the types of a unit in the order of its guns: next after `after` (-1 = the first); -1 = the unit has none
 template <class E> inline s32 nextType(E& e, u32 unit, u32 group, s32 after) {
     s32 first = -1;
@@ -430,21 +488,25 @@ template <class E> inline void cycleType(E& e, u32 screen, u32 group) {
             if (isGun(e, gun) && missileClassOf(e, gun) == next) { chosenTypes(group)[unit] = next; break; }
     }
 }
-// 954210 before its own rule: 0 = a missile launcher never answers a stock group's aim message (it is in group 6 / 7), -1 = the game's rule
+// 954210 before its own rule: 0 = a missile launcher never answers a stock group's aim message (it is in group 6 / 7), nor does a script part (its
+// script alone turns it: the player's crosshair shut the doors the torpedo script had opened), nor a CIWS (isAutomaticGun), -1 = the game's rule
 template <class E> inline int missileAccepts(E& e, u32 gun) {
     if (!isGun(e, gun)) return -1;                                                         // 959C20 asks only guns; keep it so
-    return missileGroupOf(e, gun) ? 0 : -1;
+    return leavesStockGroups(e, gun) ? 0 : -1;
 }
-// the player's target of a unit (key X or right click: the attack order -> WeaponDirector fireTarget), 0 = none or dead.
+// the player's target of a unit (key T or right click: the attack order -> WeaponDirector fireTarget), 0 = none or dead. The ship's automatic
+// search fills the same fireTarget: only isPlayersChoice (director/state/settings.h TargetRule::isPrimary) tells his order from it. Without that
+// test a failed T press fired the Harpoon at what the ship had picked (owner's flight 25.12: nine presses found nothing, the shot went to unit 21).
 // As UnitGetAttackTarget (script/orders.cpp): director = unit vcall +114h, hasTarget = director vcall +48h (2), fireTarget = vcall +2Ch.
 namespace at {
-constexpr u32 slotDirector = 0x114, slotHasTarget = 0x48, slotFireTarget = 0x2C, unitIsDead = 0x5D;
+constexpr u32 slotDirector = 0x114, slotHasTarget = 0x48, slotFireTarget = 0x2C, unitIsDead = 0x5D, unitSide = offsetof(exe_fields::Entity, side);
 constexpr u32 messageGroup = 0x1C, messageFirePressed = 0x35, viewUnitPick = 0xCC, pickUnderCrosshair = 0x4C;   // gun-aim message 79h (ctor 954A10, built by 5484F0): +34h fire held, +35h fire pressed this frame
 constexpr u32 sessionMode = 0x1FE4, kGuest = 2;                 // Game: in a game of several players a guest only hears of the host's shots
 }  // namespace at
 template <class E> inline u32 playerTarget(E& e, u32 unit) {
     const u32 director = e.call(e.r32(e.r32(unit) + at::slotDirector), unit, nullptr, 0, 1).eax;
     if (!director || !callAl(e, e.r32(e.r32(director) + at::slotHasTarget), director, {2})) return 0;
+    if (!e.isPlayersChoice(director)) return 0;
     const u32 target = e.call(e.r32(e.r32(director) + at::slotFireTarget), director, nullptr, 0, 1).eax;
     return target && e.r8(target + at::unitIsDead) == 0 ? target : 0;
 }
@@ -464,24 +526,48 @@ template <class E> inline u32 unitUnderCrosshair(E& e) {
     const u32 view = e.r32(owners::viewPlace()), pick = view ? e.r32(view + at::viewUnitPick) : 0;
     return pick ? e.r32(pick + at::pickUnderCrosshair) : 0;
 }
-// the target of the player's missile: his order (X / right click); for a SAM without one, the aircraft or incoming missile under the
-// crosshair (B10.49 Lenovo: X gave no order on aircraft, the SAM had none). 0 = none: the missile's own pick.
-template <class E> inline u32 missileTarget(E& e, u32 unit, u32 group) {
-    if (const u32 ordered = playerTarget(e, unit)) return ordered;
-    if (group != (u32)WeaponGroup::Sam) return 0;
-    const u32 aimed = unitUnderCrosshair(e);
-    return aimed && aimed != unit && e.r8(aimed + at::unitIsDead) == 0 && samTarget(e, aimed) != SamTarget::No ? aimed : 0;
+// what a unit is to a missile (missiles/target_rule.h)
+template <class E> inline weapons::missile::rule::Thing thingOf(E& e, u32 target) {
+    namespace rule = weapons::missile::rule;
+    target = firstPlaneOf(e, target);
+    if (!target || !isKindOf(e, target, at::kindUnit)) return rule::Thing::None;   // a squadron without a plane too
+    rule::Kinds k{};
+    k.plane = isKindOf(e, target, at::kindPlane), k.kamikaze = isKindOf(e, target, at::kindKamikaze);
+    k.ship = isKindOf(e, target, at::kindShip), k.submarine = k.ship && isKindOf(e, target, at::kindSubmarine);
+    if (k.kamikaze) if (const u32 cls = e.r32(target + at::unitClass)) k.vehicle = (s32)e.r32(cls + at::vehicleClassId);
+    if (k.submarine) k.height = e.rf(target + at::unitHeight);
+    return rule::thingOf(k);
+}
+// the target of the player's missile of class `type`, in this order (owner 25.12):
+//   1. the target he chose (T / right click), while it lives. A kind this missile cannot hit: refused and he is told why, never swapped - only a
+//      SAM still takes the aircraft or missile he points at (B10.49 Lenovo: the key gave no order on aircraft).
+//   2. none chosen, or it is gone: the enemy under the crosshair, if this missile hits it.
+//   3. nothing there: an anti-ship missile is not fired (NoTarget); a SAM takes the ship's own pick, {0, None}: aircraft and missiles only.
+// In flight nothing changes the target: when it is gone a Harpoon takes no other ship but climbs and bursts (shared/msl_policy.h); only the
+// datalink missiles (Tomahawk, AGM-109) are given the nearest one ahead.
+struct PlayersAim { u32 target; weapons::missile::rule::Refusal refused; };
+template <class E> inline PlayersAim playersAim(E& e, u32 unit, s32 type) {
+    namespace rule = weapons::missile::rule;
+    const u32 ordered = playerTarget(e, unit);
+    if (ordered && rule::accepts(type, thingOf(e, ordered))) return {ordered, rule::Refusal::None};
+    if (!ordered || rule::isSam(type)) {
+        const u32 aimed = unitUnderCrosshair(e);
+        const bool isEnemy = aimed && aimed != unit && e.r8(aimed + at::unitIsDead) == 0 && e.r32(aimed + at::unitSide) != e.r32(unit + at::unitSide);
+        if (isEnemy && rule::accepts(type, thingOf(e, aimed))) return {aimed, rule::Refusal::None};
+        if (!ordered && !rule::isSam(type)) return {0, isEnemy ? rule::wrongKind(type) : rule::Refusal::NoTarget};
+    }
+    return {0, ordered ? rule::wrongKind(type) : rule::Refusal::None};
 }
 // 959C20 for groups 6 / 7 (owner, B10.47: "SAM: fire does nothing"; "Tomahawk: only the ship's own salvos"). The aim message of a missile
 // group no longer runs the game's rules for groups 2, 3, 4: their trigger needs a ballistic or a gun solution (the artillery rule a gravity
 // arc at the shot's V0 - the Tomahawk's 45 m/s reaches 206 m -, the AA rule the turret within 3 degrees of the lead), which a guided missile
 // does not have. Here: each press of fire launches one missile of the chosen type from a ready launcher, at missileTarget. The launch tells
 // createShot (gun_fire.h) that it is the player's (missiles/player_shot.h): that target, and "OUT OF RANGE" when missile_reach.h says it
-// cannot get there (the shot still flies). The crews keep their launchers (the ship's automatic fire goes on), except after a press that
-// found no loaded cell (B10.49: the SAM's crew always emptied the one cell first): then the launchers of that missile on this unit are held
-// for the player (PlayerHold, kHoldSeconds) and the first cell that is loaded is his - this function runs with every aim message (every
-// frame of the group screen). Returns the launcher fired, 0 = none.
-template <class E> inline u32 fireMissile(E& e, u32 unit, u32 message, u32 group) {
+// cannot get there (the shot still flies). While the group is chosen the crews fire no missile of the ship (MissilesSelected, owner 25.12), so a
+// loaded cell waits for his press. A press that finds none is remembered for kPressKept and the first cell loaded in that time is his - this
+// function runs with every aim message (every frame of the group screen); the HUD line counts the seconds (missileLine). Returns the launcher fired, 0 = none.
+struct Fired { u32 target = 0; weapons::missile::rule::Refusal refused = weapons::missile::rule::Refusal::None; };   // for the log
+template <class E> inline u32 fireMissile(E& e, u32 unit, u32 message, u32 group, Fired* said = nullptr) {
     namespace msl = weapons::missile;
     if (!isMissileGroup(group)) return 0;
     if (e.r32(e.r32(calls::gameSession) + at::sessionMode) == at::kGuest) return 0;
@@ -491,36 +577,93 @@ template <class E> inline u32 fireMissile(E& e, u32 unit, u32 message, u32 group
     const bool waiting = msl::isHeld(unit, type, now);
     if (msl::playerHold().unit.load() == unit && !waiting) msl::releaseHold();   // ran out, or another type chosen
     if (type < 0 || (!pressed && !waiting)) return 0;
+    if (pressed && !msl::rule::isSam(type)) msl::noteFiredByHand(unit, now);
+    const PlayersAim aim = playersAim(e, unit, type);
+    if (said) *said = {aim.target, aim.refused};
+    if (aim.refused != msl::rule::Refusal::None) { msl::rule::tellPlayer(aim.refused); msl::releaseHold(); return 0; }
     const u32 gun = readyLauncher(e, unit, type);
     if (!gun) {
-        if (pressed) msl::holdForPlayer(unit, type, now + msl::kHoldSeconds);
+        if (pressed) msl::holdForPlayer(unit, type, now + msl::kPressKept);
         return 0;
     }
     msl::PlayerShot& order = msl::playerShot();
-    order = {gun, missileTarget(e, unit, group)};
+    order = {gun, aim.target, msl::rule::Refusal::None};
     // Gun vcall +1D8h Gun_Fire(isGiven, turn, out) 730160: one shot now, no aim or reload test; isGiven 0: the launcher's own scatter
     callVoid(e, e.r32(e.r32(gun) + game::exe::slot::gun::fire), gun, {0, 0, 0});
+    const msl::rule::Refusal refused = order.refused;                         // set by gun_fire.h fire: it did not fire
     order = {};
     msl::releaseHold();
-    return gun;
+    msl::rule::tellPlayer(refused);
+    if (said) said->refused = refused;
+    return refused == msl::rule::Refusal::None ? gun : 0;
 }
 // the player left the missile groups (a stock group's aim message): nothing stays held for him
 template <class E> inline void leaveMissileGroups(E&, u32 unit) {
     if (weapons::missile::playerHold().unit.load() == unit) weapons::missile::releaseHold();
 }
-// the HUD line of a missile group: "ANTI-SHIP  RGM-84 Harpoon" (the name of the vehicle class); the group name alone when it has none
+// how soon the next missile of the type can go: 0 = now, > 0 = seconds of loading left, kNoneLeft = every launcher is empty, kBroken = none works
+namespace at { constexpr u32 gunReloadLeft = 0x414, gunBarrelCount = 0x448, gunBarrelPause = 0x450; }   // Gun (game_types.h)
+constexpr float kNoneLeft = -1.0f, kBroken = -2.0f, kNeverLoaded = 1e30f;  // a barrel without ammunition: reloadLeft = FLT_MAX
+template <class E> inline float secondsToReady(E& e, u32 unit, s32 type) {
+    if (readyLauncher(e, unit, type)) return 0.0f;
+    bool works = false;
+    float least = kNeverLoaded;
+    for (u32 gun = e.r32(unit + at::unitFirstGun); gun != 0; gun = e.r32(gun + at::gunNext)) {
+        if (!isGun(e, gun) || missileClassOf(e, gun) != type || !callAl(e, game::exe::fn::gun::isOperational, gun, {})) continue;
+        works = true;
+        const u32 left = e.r32(gun + at::gunReloadLeft);
+        const float pause = e.rf(gun + at::gunBarrelPause);
+        for (s32 b = 0; left && b < (s32)e.r32(gun + at::gunBarrelCount); ++b) {
+            const float one = e.rf(left + 4 * (u32)b);
+            if (one < kNeverLoaded) least = std::min(least, std::max(one, pause));
+        }
+    }
+    return !works ? kBroken : least >= kNeverLoaded ? kNoneLeft : std::max(least, 0.1f);   // loaded but still held back a moment: not "now"
+}
+// how many missiles of the type the ship still has, kNoNumber where the game keeps none. Only a launcher with the Function TORPEDO (Harpoon 676, P-1000 686)
+// takes its rounds from a stock, the ship's torpedoes (Ship_HasAmmunition 810D80, Ship_UseAmmunition 810DA0; class MaxTorpedoStock, -1 = without end),
+// so its torpedo tubes draw on the same number; every other launcher (Ammo 9999: SAMs, Tomahawk, P-700, YJ-18) is refilled for ever.
+// Counted as the game counts torpedoes (815850): what is in the working launchers, loading ones too (their round is taken already), and the stock.
+namespace at { constexpr u32 spareTorpedoes = offsetof(exe_fields::Ship, spareTorpedoes); constexpr s32 functionTorpedo = 7; }
+constexpr s32 kNoNumber = -1;
+template <class E> inline s32 missilesLeft(E& e, u32 unit, s32 type) {
+    if (!unit || !isKindOf(e, unit, at::kindShip)) return kNoNumber;
+    const s32 spare = (s32)e.r32(unit + at::spareTorpedoes);
+    if (spare < 0) return kNoNumber;
+    s32 left = spare;
+    bool fromStock = false;
+    for (u32 gun = e.r32(unit + at::unitFirstGun); gun != 0; gun = e.r32(gun + at::gunNext)) {
+        if (!isGun(e, gun) || missileClassOf(e, gun) != type || !callAl(e, game::exe::fn::gun::isOperational, gun, {})) continue;
+        if ((s32)e.r32(e.r32(gun + at::gunClass) + at::classFunction) != at::functionTorpedo) return kNoNumber;
+        fromStock = true;
+        const u32 cells = e.r32(gun + at::gunReloadLeft);
+        for (s32 b = 0; cells && b < (s32)e.r32(gun + at::gunBarrelCount); ++b) left += e.rf(cells + 4 * (u32)b) < kNeverLoaded ? 1 : 0;
+    }
+    return fromStock ? left : kNoNumber;
+}
+// the HUD line of a missile group: "ANTI-SHIP  RGM-84 Harpoon" (the name of the vehicle class); the group name alone when it has none. Nothing to
+// fire: why, and for a launcher that loads the seconds left. How many are left, where the game knows it (missilesLeft)
 template <class E> inline const char* missileLine(E& e, u32 unit, u32 group) {
-    static char line[96];
+    static char line[192];
     const GroupRow* r = rowOf((s32)group);
     if (!r) return nullptr;
     const s32 type = unit ? chosenType(e, unit, group) : -1;
     u32 name = 0;
     for (u32 gun = unit ? e.r32(unit + at::unitFirstGun) : 0; gun != 0 && type >= 0 && !name; gun = e.r32(gun + at::gunNext))
         if (isGun(e, gun) && missileClassOf(e, gun) == type) name = e.r32(missileVehicleOf(e, gun) + at::vehicleClassName);
-    int n = 0;
-    for (const char* p = r->hudText; *p && n < 60; ++p) line[n++] = *p;
-    if (name) { line[n++] = ' '; line[n++] = ' '; for (u32 a = name; e.r8(a) && n < 94; ++a) line[n++] = (char)e.r8(a); }
-    line[n] = 0;
+    std::string missile;
+    for (u32 a = name; a && e.r8(a) && missile.size() < 60; ++a) missile += (char)e.r8(a);
+    const float wait = type >= 0 ? secondsToReady(e, unit, type) : 0.0f;
+    std::string said;                                                      // the group's name and the missile's, each looked up
+    if (missile.empty()) said = r->hudText;
+    else if (wait == kNoneLeft) said = ::text::playerText("%1  %2  NONE LEFT", {r->hudText, missile});
+    else if (wait == kBroken) said = ::text::playerText("%1  %2  LAUNCHER OUT OF ACTION", {r->hudText, missile});
+    else if (const s32 left = missilesLeft(e, unit, type); left != kNoNumber)
+        said = wait > 0.0f ? ::text::playerText("%1  %2  %4 LEFT  LOADING %3 s", {r->hudText, missile, std::to_string((int)std::ceil(wait)), std::to_string(left)})
+                           : ::text::playerText("%1  %2  %3 LEFT", {r->hudText, missile, std::to_string(left)});
+    else if (wait > 0.0f) said = ::text::playerText("%1  %2  LOADING %3 s", {r->hudText, missile, std::to_string((int)std::ceil(wait))});
+    else said = ::text::playerText("%1  %2", {r->hudText, missile});
+    std::snprintf(line, sizeof line, "%s", said.c_str());
     return line;
 }
 // the HUD line of the screen's group 6 / 7 (weapon_groups.cpp; used by 00648C20); nullptr for the other groups
@@ -532,10 +675,11 @@ bool planeMissileKeys(u32 plane);
 const char* artilleryHudText(u32 screen);
 // the same as the text the HUD assigns (00648C20 case 3): our line, else `stock` (the lockit key of the game)
 u32 artilleryHudLine(const void* screen, u32 stock);
-// 00547A20 (the sight icons of the stock groups 2..5, one per gun of the group): is this gun a missile launcher of group 6 / 7? Then it is no gun of a stock
-// group whatever its device Function says (Harpoon = TORPEDO, Tomahawk = LIGHTARTILLERY, SM-2 = FLAK). = missileGroupOf(gun) != 0, the test of gunMatches
-// and missileAccepts, so an icon is drawn exactly for the guns Unit_HasWeaponGroup and the aim message give to the group. Reads memory only (weapon_groups.cpp).
-bool isMissileLauncher(u32 gun);
+// 00547A20 (the sight icons of the stock groups 2..5, one per gun of the group): is this gun a missile launcher of group 6 / 7 or a script part? Then it
+// is no gun of a stock group whatever its device Function says (Harpoon = TORPEDO, Tomahawk = LIGHTARTILLERY, SM-2 = FLAK, a torpedo door = LIGHTARTILLERY).
+// = leavesStockGroups(gun), the test of gunMatches and missileAccepts, so an icon is drawn exactly for the guns Unit_HasWeaponGroup and the aim message
+// give to the group. Reads memory only (weapon_groups.cpp).
+bool leavesStockGroups(u32 gun);
 
 // 005484F0, the key chain: the first group (in table order) whose key was pressed this frame; -1 = none.
 // wasPressed(actionId) is the game's InputAction_WasPressedThisFrame.

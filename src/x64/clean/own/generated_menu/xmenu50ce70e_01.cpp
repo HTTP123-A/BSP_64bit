@@ -199,80 +199,6 @@ Object_20* function_50DF40(Object_17* self, Object_20* object, s32 arg2, s32 arg
     return object;
 }
 
-// 50FC30
-// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
-void enter_50FC30(Cpu& c) {
-    using namespace plain;
-    u32 &eax = c.eax, &ecx = c.ecx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
-    bool zero = false;
-    const u32 entry = c.esp;
-    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
-    u32 &wordC8 = memory<u32>(entry - 0xC8), &wordCC = memory<u32>(entry - 0xCC), &wordD0 = memory<u32>(entry - 0xD0), &wordD4 = memory<u32>(entry - 0xD4);
-    u32 &wordD8 = memory<u32>(entry - 0xD8), &wordDC = memory<u32>(entry - 0xDC), &wordE0 = memory<u32>(entry - 0xE0);
-    eax = memory<u32>(x32::g_fs);
-    word4 = 0xFFFFFFFFu;
-    word8 = game::exe::fn::eh::findAward;
-    wordC = eax;
-    memory<u32>(x32::g_fs) = (entry - 0xC);
-    wordC8 = ebp;
-    ebp = arg1;
-    wordCC = esi;
-    wordD0 = edi;
-    wordD4 = ebp;
-    esi = ecx;
-    enter(c, entry - 0xD4, game::exe::fn::other::fn_4FBAD0, game::exe::fn::mission::findAward + 0x2D);
-    { const u32 result = u32(esi); zero = result == 0; }
-    edi = eax;
-    if (!zero) goto at50FC68;
-    enter(c, entry - 0xD0, game::exe::fn::crt::invalidParameter, game::exe::fn::mission::findAward + 0x38);  // LIBCRT_unmatched_00bf6713
-at50FC68:
-    if (edi == memory<u32>(esi + 4)) goto at50FC7D;
-    eax = edi + 0xC;
-    wordD4 = eax;
-    wordD8 = ebp;
-    ecx = esi;
-    enter(c, entry - 0xD8, game::exe::fn::other::BSP_NativeString_LessCaseInsensitive, game::exe::fn::mission::findAward + 0x49);  // NativeString_LessCaseInsensitive
-    if (u8(eax) == 0) goto at50FCDD;
-at50FC7D:
-    ecx = entry - 0xBC;
-    enter(c, entry - 0xD0, game::exe::fn::other::BSP_AwardRecord_Construct, game::exe::fn::mission::findAward + 0x56);  // AwardRecord_Construct
-    wordD4 = eax;
-    wordD8 = ebp;
-    ecx = entry - 0x68;
-    word4 = 0;
-    enter(c, entry - 0xD8, game::exe::fn::other::BSP_AwardTable_ConstructStringRecordPair, game::exe::fn::mission::findAward + 0x6C);  // AwardTable_ConstructStringRecordPair
-    wordD4 = eax;
-    wordD8 = edi;
-    wordDC = esi;
-    ecx = entry - 0xC4;
-    wordE0 = ecx;
-    ecx = esi;
-    part<u8>(word4, 0) = u8(1);
-    enter(c, entry - 0xE0, game::exe::fn::other::fn_50E1C0, game::exe::fn::mission::findAward + 0x83);
-    esi = memory<u32>(eax);
-    edi = memory<u32>(eax + 4);
-    ecx = entry - 0x68;
-    part<u8>(word4, 0) = u8(0);
-    enter(c, entry - 0xD0, game::exe::fn::other::BSP_AwardRecord_Destroy, game::exe::fn::mission::findAward + 0x99);  // AwardRecord_Destroy
-    ecx = entry - 0xBC;
-    word4 = 0xFFFFFFFFu;
-    enter(c, entry - 0xD0, game::exe::fn::other::BSP_AwardRecord_DestroyActualStorage, game::exe::fn::mission::findAward + 0xAD);  // AwardRecord_DestroyActualStorage
-at50FCDD:
-    if (esi != 0) goto at50FCE6;
-    enter(c, entry - 0xD0, game::exe::fn::crt::invalidParameter, game::exe::fn::mission::findAward + 0xB6);  // LIBCRT_unmatched_00bf6713
-at50FCE6:
-    if (edi != memory<u32>(esi + 4)) goto at50FCF0;
-    enter(c, entry - 0xD0, game::exe::fn::crt::invalidParameter, game::exe::fn::mission::findAward + 0xC0);  // LIBCRT_unmatched_00bf6713
-at50FCF0:
-    ecx = wordC;
-    eax = edi + 0x14;
-    edi = wordD0;
-    esi = wordCC;
-    ebp = wordC8;
-    memory<u32>(x32::g_fs) = ecx;
-    c.esp = entry + 8; return;
-}
-
 // 50FD10
 bool TacticalLibrary_IsMapUnlocked(TacticalLibrary* self, s32 arg1, s32 arg2) {
     exe::TacticalLibraryScreen_OpenEntryAsUnlocks(self, arg1, arg2, 1);
@@ -1158,7 +1084,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_ClearList), "auto_menu", "TacticalLibraryScreen_ClearList", GAME_MEMBER(TacticalLibraryScreen_ClearList)},
     {EXE_ROW(fn::other::TMPL_Rec2CVector_InsertN_0050da40), "auto_menu", "TMPL_Rec2CVector_InsertN", GAME_MEMBER(TMPL_Rec2CVector_InsertN)},
     {EXE_ROW(fn::menu::function_50DF40), "auto_menu", "function_50DF40", GAME_MEMBER(function_50DF40)},
-    {EXE_ROW(fn::mission::findAward), "auto_menu", "AwardTable_FindRecord", enter_50FC30},
     {EXE_ROW(fn::other::BSP_TacticalLibrary_IsMapUnlocked), "auto_menu", "TacticalLibrary_IsMapUnlocked", GAME_MEMBER(TacticalLibrary_IsMapUnlocked)},
     {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_ToggleView), "auto_menu", "TacticalLibraryScreen_ToggleView", GAME_MEMBER(TacticalLibraryScreen_ToggleView)},
     {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_UpdateTutorialMovie), "auto_menu", "TacticalLibraryScreen_UpdateTutorialMovie", enter_515050},
@@ -1169,7 +1094,6 @@ x32::Rep rows[] = {
 extern "C" const x32::Fn k3a_00515050 = enter_515050; extern "C" void k3_00515050(x32::Cpu& c) { k3a_00515050(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0050D900 = GAME_MEMBER(TacticalLibraryScreen_ClearList); extern "C" void k3_0050D900(x32::Cpu& c) { k3a_0050D900(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0050DA40 = GAME_MEMBER(TMPL_Rec2CVector_InsertN); extern "C" void k3_0050DA40(x32::Cpu& c) { k3a_0050DA40(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0050FC30 = enter_50FC30; extern "C" void k3_0050FC30(x32::Cpu& c) { k3a_0050FC30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0050FD10 = GAME_MEMBER(TacticalLibrary_IsMapUnlocked); extern "C" void k3_0050FD10(x32::Cpu& c) { k3a_0050FD10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00511B40 = GAME_MEMBER(TacticalLibraryScreen_ToggleView); extern "C" void k3_00511B40(x32::Cpu& c) { k3a_00511B40(c); }   // K3 direct target
 const bool installed = install(rows);

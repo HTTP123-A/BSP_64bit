@@ -1,12 +1,15 @@
 // by hand: fix_ai, 15.12.2026; the judge: weak
 #include "own/auto/checked_iterators.h"
 #include "own/ships/role_state.h"   // the unit group of a unit lives in the owner of the role owner layer
+#include "own/menu/formation_view.h"   // B20.11 deployzoom: the box from the circle, zoom / pan, one mapping for drag, pick, lines, camera
+#include "own/menu/formation_members.h"
 #include "h53a8e0_calls.h"
 
 namespace game::h53a8e0 {
 namespace {
 // 53A8E0
 // to polish: block left with break, long
+// deployzoom (B20.11): every screen <-> formation mapping goes through formation_view (zoom, pan); was -x / +30h + 0.5, z / +34h + 0.5
 void HudFormationScreen_Update(HudFormationScreen* self, float x1) {
     self->field_95 = 0;
     if (self->field_4 != 0) {
@@ -28,6 +31,7 @@ void HudFormationScreen_Update(HudFormationScreen* self, float x1) {
         auto* object_17 = g_E188D8.get();
         if (object_17) {
             auto* unitGroup_284 = pointer<UnitGroup>(::units::roleOf(object_17).group);
+            if (::menu::openFormationAnew(addressOf(self), addressOf(unitGroup_284))) return;   // memreview: a ship joined or left, or the formation has ended
             Object_5 local{};
             local.unitGroup_8.address = addressOf(unitGroup_284);
             Object_6 local2{};
@@ -41,6 +45,7 @@ void HudFormationScreen_Update(HudFormationScreen* self, float x1) {
             struct { CommandTarget part; u8 rest[60]; } commandTarget_{};
             CommandTarget& commandTarget = commandTarget_.part;
             if (unitGroup_284) {
+                formation_view::frame(self, x1);                 // zoom / pan keys, box +30h / +34h from the circle +90h
                 auto* singleton = exe::InputManager_GetSingleton(0);
                 const float x_2994 = singleton->inputManager_4->field_2994;
                 auto* singleton2 = exe::InputManager_GetSingleton(0);
@@ -76,8 +81,8 @@ void HudFormationScreen_Update(HudFormationScreen* self, float x1) {
                         yes2 = false;
                     }
                     auto* vec2f = &self->field_84;
-                    const float x2 = -memberRecordAt->field_10 / self->field_30 + 0.5f;
-                    const float x3 = 0.5f + memberRecordAt->field_20 / self->field_34;
+                    float x2, x3;
+                    formation_view::toScreen(self, memberRecordAt->field_10, memberRecordAt->field_20, x2, x3);
                     string.length = bitsOf(x2);
                     string.characters.address = bitsOf(x3);
                     if (!exe::Vec2f_Equal(vec2f, &string)) {
@@ -106,8 +111,8 @@ void HudFormationScreen_Update(HudFormationScreen* self, float x1) {
                             const s32 indexOfMember = exe::UnitGroup_IndexOfMember(self->unitGroup_138, value_142);
                             auto* unitGroup_138 = self->unitGroup_138.get();
                             auto* memberRecordAt2 = exe::UnitGroup_MemberRecordAt(unitGroup_138, indexOfMember);
-                            const float x6 = -memberRecordAt2->field_10 / self->field_30 + 0.5f;
-                            const float x7 = 0.5f + memberRecordAt2->field_20 / self->field_34;
+                            float x6, x7;
+                            formation_view::toScreen(self, memberRecordAt2->field_10, memberRecordAt2->field_20, x6, x7);
                             exe::GuiManager_SetCursorPosition(exe::GuiManager_GetOrCreate(unitGroup_138), x6, x7);
                         }
                     }
@@ -138,8 +143,11 @@ void HudFormationScreen_Update(HudFormationScreen* self, float x1) {
                             string.characters.address = bitsOf(orCreate->field_60);
                             auto* memberRecordAt3 = exe::UnitGroup_MemberRecordAt(unitGroup_1382, value_8C2);
                             const s32 memberCount = self->unitGroup_138->memberCount;
-                            at<float>(&string, 8) = (floatOf(string.length) - 0.5f) * self->field_30;
-                            local.field_0 = bitsOf((floatOf(string.characters.address) - 0.5f) * -self->field_34);
+                            {   float fx, fz;                                   // the pointer's place in the formation; kept negated as before
+                                formation_view::toFormation(self, floatOf(string.length), floatOf(string.characters.address), fx, fz);
+                                at<float>(&string, 8) = -fx;
+                                local.field_0 = bitsOf(-fz);
+                            }
                             if (memberCount > 0) {
                                 s32 value = 0;
                                 bool leave2 = false;
@@ -207,7 +215,7 @@ void HudFormationScreen_Update(HudFormationScreen* self, float x1) {
                         }
                     }
                     else {
-                        exe::HudFormationScreen_DragPickNearestMember(self);
+                        formation_view::pickNearest(self);      // 535F50 with the view's mapping
                         if (self->field_94 == 0 || self->field_95 != 0) {
                             value_143 = unitGroup_284->field_14;
                             if (pointer<EntityPose>(value_143)->worldValid == 0) {
@@ -287,9 +295,9 @@ void HudFormationScreen_Update(HudFormationScreen* self, float x1) {
                             local3.field_30 = 0.0f;
                             local3.field_34 = 0.0f;
                             local3.field_38 = 0.0f;
-                            local3.field_0 = 0.5f;
-                            local3.field_14 = 0.5f;
-                            local3.field_28 = 0.5f;
+                            local3.field_0 = 0.5f * formation_view::markerScale(self);   // markers keep a least size when zoomed out
+                            local3.field_14 = local3.field_0;
+                            local3.field_28 = local3.field_0;
                             local3.field_3C = 1.0f;
                             exe::Matrix_Copy4x4X87(&commandTarget.field_BC, &local3);
                             exe::Matrix_Copy4x4X87(&commandTarget.field_70, exe::Matrix_Multiply4x4(&commandTarget.field_70, &commandTarget.field_FC, &commandTarget.field_BC));
@@ -332,9 +340,9 @@ void HudFormationScreen_Update(HudFormationScreen* self, float x1) {
                                 local3.field_30 = 0.0f;
                                 local3.field_34 = 0.0f;
                                 local3.field_38 = 0.0f;
-                                local3.field_0 = 0.5f;
-                                local3.field_14 = 0.5f;
-                                local3.field_28 = 0.5f;
+                                local3.field_0 = 0.5f * formation_view::markerScale(self);
+                                local3.field_14 = local3.field_0;
+                                local3.field_28 = local3.field_0;
                                 local3.field_3C = 1.0f;
                                 exe::Matrix_Copy4x4X87(&commandTarget.field_BC, &local3);
                                 exe::Matrix_Copy4x4X87(&commandTarget.field_30, exe::Matrix_Multiply4x4(&commandTarget.field_30, &commandTarget.field_FC, &commandTarget.field_BC));
@@ -445,14 +453,14 @@ void HudFormationScreen_Update(HudFormationScreen* self, float x1) {
                                 if (pointer<EntityPose>(value_03)->worldValid == 0) exe::EntityPose_RefreshWorld(value_03);
                                 const s32 derivedAffineInverse = exe::EntityPose_GetDerivedAffineInverse(value_145);
                                 exe::Vector3f_TransformAffinePoint(local.field_0 + 252, &place, derivedAffineInverse);
-                                local2.field_10 = self->field_30;
-                                const float x_10 = local2.field_10;
-                                string.length = bitsOf(place.x / x_10 + 0.5f);
-                                local2.field_10 = self->field_34;
-                                const float x_102 = local2.field_10;
-                                string.characters.address = bitsOf(-place.z / x_102 + 0.5f);
-                                string2.length = bitsOf(local4.field_0 / x_10 + 0.5f);
-                                string2.characters.address = bitsOf(0.5f + -local4.field_8 / x_102);
+                                {   float sx, sy;                                   // the line from where the ship is (leader-local place) to its slot (-local4)
+                                    formation_view::toScreen(self, -place.x, -place.z, sx, sy);
+                                    string.length = bitsOf(sx);
+                                    string.characters.address = bitsOf(sy);
+                                    formation_view::toScreen(self, -local4.field_0, -local4.field_8, sx, sy);
+                                    string2.length = bitsOf(sx);
+                                    string2.characters.address = bitsOf(sy);
+                                }
                                 checked::checkIndex<4>(object4, value5);
                                 callVirtual((*advance(object4->field_4, s32(u32(value5) << 2))).get(), 21 /* GetCurrentColor */, {&local5.field_10});
                                 checked::checkIndex<4>(object4, value5);
@@ -499,7 +507,9 @@ void HudFormationScreen_Update(HudFormationScreen* self, float x1) {
                 const s32 value_202 = object->field_20;
                 const s32 value_242 = object->field_24;
                 const s32 value_28 = object->field_28;
-                const Vec3 middle{object->field_30, 0.0f, object->field_38};
+                float centre[3];                                             // the centre of the view (the leader unless panned)
+                formation_view::centreWorld(self, reinterpret_cast<const float*>(object), centre);
+                const Vec3 middle{centre[0], 0.0f, centre[2]};
                 const Vec3 above{middle.x, 2e+04f, middle.z};
                 const s32 buildLookAt = exe::Matrix_BuildLookAt(&commandTarget.field_13C, &above, &middle, value_202, value_242, value_28);
                 exe::Camera_SetViewMatrix(self->camera_10, buildLookAt);

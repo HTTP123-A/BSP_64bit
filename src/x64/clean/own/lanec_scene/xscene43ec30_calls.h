@@ -47,7 +47,7 @@ inline s32 STL_FloatRange_Fill(Word a1, Word a2, Word a3) { return callVia<s32>(
 inline s32 STL_FloatRange_CopyBackward(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00455850, game::exe::fn::other::STL_FloatRange_CopyBackward_00455850, 0, {a1, a2, a3}); }
 inline s32 STL_FloatRange_Copy(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00456CE0, game::exe::fn::other::STL_FloatRange_Copy_00456CE0, 0, {a1, a2, a3}); }
 inline s32 STL_FloatRange_UninitializedFill(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00457F00, game::exe::fn::app::STL_FloatRange_UninitializedFill_00457F00, 0, {a1, a2, a3}); }
-inline s32 EnumTable_Bucket(Word a1) { return callVia<s32>(k3_00489610, game::exe::fn::other::BSP_EnumTable_Bucket, 0, {a1}); }
+inline s32 EnumTable_Bucket(Word a1) { return callVia<s32>(k3_00489610, game::exe::fn::namedTable::bucketOf, 0, {a1}); }
 inline Object_34* function_77E950(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_34*>(k3_0077E950, game::exe::fn::other::fn_77E950, self, {a1, a2, a3, a4}); }
 }
 }

@@ -238,22 +238,6 @@ void InGameHudMarkers_AddCommandUnitMarker(InGameHudMarkers* self, EntityPose* e
     }
 }
 
-// 643E80
-void HudSpectatorScreen_Register(HudSpectatorScreen* self, s32 extra) {
-    exe::FrontEndScreen_Register(self);
-    String string{};
-    string.construct(pointer<char>(kText_GUI_spectator));
-    const s32 page = exe::GuiManager_LoadPage(exe::GuiManager_GetOrCreate(0), extra, &string, 1, 0);
-    auto* characters = string.characters.get();
-    self->root = page;
-    if (characters) {
-        Object_27* object = pointer<Object_27>(string.length + 1);
-        auto* singleton = exe::SizedStoragePool_GetSingleton(characters);
-        exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, object, 1);
-    }
-    self->active = 1;
-}
-
 // 644220
 void InGameInterface_StoreField1C(InGameInterface* self, s32 arg1) {
     self->field_1C = arg1;
@@ -356,8 +340,6 @@ Object_39* InGameHudRootScreen_FindUnitSelection(InGameHudRootScreen* self, Obje
     return object;
 }
 
-// ---- functions whose arguments come in registers
-void enter_643E80(Cpu& c) { enterPrivate(c, 0, [&] { return HudSpectatorScreen_Register(incoming<HudSpectatorScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::menu::function_63EE50), "auto_menu", "function_63EE50", GAME_STDCALL(function_63EE50)},
@@ -365,7 +347,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::hud::BSP_HudMarkersScreen_Destruct), "auto_menu", "HudMarkersScreen_Destruct", GAME_MEMBER(HudMarkersScreen_Destruct)},
     {EXE_ROW(fn::hud::BSP_HudMarkersScreen_Construct), "auto_menu", "HudMarkersScreen_Construct", GAME_MEMBER(HudMarkersScreen_Construct)},
     {EXE_ROW(fn::menu::InGameHudMarkers_AddCommandUnitMarker), "auto_menu", "InGameHudMarkers_AddCommandUnitMarker", GAME_MEMBER(InGameHudMarkers_AddCommandUnitMarker)},
-    {s32(game::exe::fn::hud::BSP_HudSpectatorScreen_Register), "auto_menu", "HudSpectatorScreen_Register", enter_643E80},
     {EXE_ROW(fn::other::BSP_InGameInterface_StoreField1C), "auto_menu", "InGameInterface_StoreField1C", GAME_MEMBER(InGameInterface_StoreField1C)},
     {EXE_ROW(fn::hud::BSP_InGameHudRootScreen_GetSelectedListUnit), "auto_menu", "InGameHudRootScreen_GetSelectedListUnit", GAME_MEMBER(InGameHudRootScreen_GetSelectedListUnit)},
     {EXE_ROW(fn::hud::BSP_InGameHudRootScreen_FindPrimaryUnitSelection), "auto_menu", "InGameHudRootScreen_FindPrimaryUnitSelection", GAME_MEMBER(InGameHudRootScreen_FindPrimaryUnitSelection)},

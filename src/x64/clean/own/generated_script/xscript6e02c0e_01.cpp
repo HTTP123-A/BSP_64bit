@@ -26,8 +26,8 @@ LuaObject* MultipleBombPlatformClass_ReadLuaFields(BSP* self, LuaObject* luaObje
         bool isNil2{};
         do {
             auto* integer = exe::LuaObject_GetInteger(exe::LuaObject_GetByName(&luaObject2, &luaObject5, kText_platform));
-            at<s32>(self, self->field_188 * 4 + 232) = addressOf(integer);
-            ++self->field_188;
+            if (self->field_188 < 40) at<s32>(self, self->field_188++ * 4 + 232) = addressOf(integer);
+            else x32::glog("device classes: a MultiBombPlatform holds 40 Platforms, number %d is left out", value);   // memreview: their count and the end of the class follow
             exe::LuaObject_Destruct(&luaObject5, integer);
             ++value;
             isNil2 = exe::LuaObject_IsNil(exe::LuaObject_Assign(&luaObject2, exe::LuaObject_ArgumentAt(&luaObject4, &luaObject3, value)));

@@ -3,6 +3,7 @@
 // stopped with "Lua error outside of a protected call" and nothing else. Here the shipped Lua (own/lua64.cpp through lua_host.cpp) runs the same
 // kind of chunk unprotected; tools/checks/lua_unprotected.py reads the output: the STOP line must carry the message, the log the script line.
 #include "lua_host.cpp"
+namespace script_lua_slot_patches { int endDyingTrackers(unsigned, unsigned, unsigned, unsigned) { return 0; } }   // script/lua_slot_patches.cpp: this program has no frames of the game with tracked objects
 
 int main() {
     const lua_host::State s = lua_host::open();

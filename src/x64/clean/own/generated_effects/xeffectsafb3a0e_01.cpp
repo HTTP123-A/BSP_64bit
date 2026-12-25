@@ -118,38 +118,6 @@ void NamedPointerList_Destroy(NamedPointerList* self) {
     as<String>(self)->destroy();
 }
 
-// AFEF30
-String* NativeString_ConstructFromBuffer(String* self, s32 arg1, char* to, s32 arg3) {
-    String& string = argumentObject<String>(1);
-    self->length = 0;
-    self->characters.address = 0;
-    auto* object = as<Object_4>(advance(self, 8));
-    object->sizedStoragePool_0.address = 0;
-    object->field_4 = 0;
-    object->field_8 = 0;
-    auto* characters = string.characters.get();
-    if (self != &string) {
-        exe::NativeString_Resize(self, string.length, 1);
-        if (string.length != 0) std::memcpy(self->characters.get(), characters, u32(self->length));
-    }
-    const s32 value_8 = object->field_8;
-    if (object->field_4 == value_8) {
-        s32 value = value_8 + 1;
-        if (value <= 1) value = 1;
-        exe::TMPL_PointerArray_Reserve(object, value);
-    }
-    auto* sizedStoragePool_0 = object->sizedStoragePool_0.get();
-    auto* p = &sizedStoragePool_0->config[object->field_4];
-    if (p) *p = at<float>(&string, 8);
-    ++object->field_4;
-    if (characters) {
-        const s32 value2 = string.length + 1;
-        auto* singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool_0);
-        exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, value2, 1);
-    }
-    return self;
-}
-
 // AFF010
 NamedPointerList* NamedPointerList_CopyConstruct(NamedPointerList* self, String* string) {
     self->field_0 = 0;
@@ -296,7 +264,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::effects::InitializeNativeParticleRecord), "auto_effects", "InitializeNativeParticleRecord", GAME_MEMBER(InitializeNativeParticleRecord)},
     {EXE_ROW(fn::other::TMPL_PointerArray_Assign_00afece0), "auto_effects", "TMPL_PointerArray_Assign", GAME_MEMBER(TMPL_PointerArray_Assign)},
     {EXE_ROW(fn::other::BSP_NamedPointerList_Destroy), "auto_effects", "NamedPointerList_Destroy", GAME_MEMBER(NamedPointerList_Destroy)},
-    {EXE_ROW(fn::other::BSP_NativeString_ConstructFromBuffer_00afef30), "auto_effects", "NativeString_ConstructFromBuffer", GAME_MEMBER(NativeString_ConstructFromBuffer)},
     {EXE_ROW(fn::other::BSP_NamedPointerList_CopyConstruct), "auto_effects", "NamedPointerList_CopyConstruct", GAME_MEMBER(NamedPointerList_CopyConstruct)},
     {EXE_ROW(fn::other::BSP_NamedPointerListArray_Reserve), "auto_effects", "NamedPointerListArray_Reserve", GAME_MEMBER(NamedPointerListArray_Reserve)},
     {EXE_ROW(fn::other::BSP_NamedPointerListArray_PushBack), "auto_effects", "NamedPointerListArray_PushBack", GAME_MEMBER(NamedPointerListArray_PushBack)},
@@ -306,7 +273,6 @@ x32::Rep rows[] = {
 };
 extern "C" const x32::Fn k3a_00AFECE0 = GAME_MEMBER(TMPL_PointerArray_Assign); extern "C" void k3_00AFECE0(x32::Cpu& c) { k3a_00AFECE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AFEE90 = GAME_MEMBER(NamedPointerList_Destroy); extern "C" void k3_00AFEE90(x32::Cpu& c) { k3a_00AFEE90(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00AFEF30 = GAME_MEMBER(NativeString_ConstructFromBuffer); extern "C" void k3_00AFEF30(x32::Cpu& c) { k3a_00AFEF30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AFF010 = GAME_MEMBER(NamedPointerList_CopyConstruct); extern "C" void k3_00AFF010(x32::Cpu& c) { k3a_00AFF010(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AFF0B0 = GAME_MEMBER(NamedPointerListArray_Reserve); extern "C" void k3_00AFF0B0(x32::Cpu& c) { k3a_00AFF0B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AFF190 = GAME_MEMBER(NamedPointerListArray_PushBack); extern "C" void k3_00AFF190(x32::Cpu& c) { k3a_00AFF190(c); }   // K3 direct target

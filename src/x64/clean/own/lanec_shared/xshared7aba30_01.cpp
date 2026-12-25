@@ -146,21 +146,6 @@ s32 function_7B2B70(OwnedPointsPathSource* self) {
     return value;
 }
 
-// 7B32C0
-s32 NetPath_Sub170_Slot0() {
-    return 18;
-}
-
-// 7B32D0
-void NetPath_Slot180_Noop(u32) {
-
-}
-
-// 7B32E0
-void NetPath_Slot18C_Noop(u32) {
-
-}
-
 // 7B3350
 s32 PathReplicator_EntityNetId(NetPath* self) {
     auto* child_14 = self->field_14.get();
@@ -197,9 +182,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_PathComponent_Destruct_007b1be0), "lanec_shared", "PathComponent_Destruct", GAME_MEMBER(PathComponent_Destruct)},
     {EXE_ROW(fn::shared::function_7B2920), "lanec_shared", "function_7B2920", GAME_MEMBER(function_7B2920)},
     {EXE_ROW(fn::shared::function_7B2B70), "lanec_shared", "function_7B2B70", GAME_MEMBER(function_7B2B70)},
-    {EXE_ROW(fn::shared::NetPath_Sub170_Slot0), "lanec_shared", "NetPath_Sub170_Slot0", GAME_STDCALL(NetPath_Sub170_Slot0)},
-    {EXE_ROW(fn::shared::NetPath_Slot180_Noop), "lanec_shared", "NetPath_Slot180_Noop", GAME_STDCALL(NetPath_Slot180_Noop)},
-    {EXE_ROW(fn::shared::NetPath_Slot18C_Noop), "lanec_shared", "NetPath_Slot18C_Noop", GAME_STDCALL(NetPath_Slot18C_Noop)},
     {EXE_ROW(fn::shared::PathReplicator_EntityNetId), "lanec_shared", "PathReplicator_EntityNetId", GAME_MEMBER(PathReplicator_EntityNetId)},
     {EXE_ROW(fn::shared::TRIV_body), "lanec_shared", "TRIV_body", GAME_STDCALL(TRIV_body)},
     {EXE_ROW(fn::shared::BotTaskState_Base_Exit), "lanec_shared", "BotTaskState_Base_Exit", GAME_STDCALL(BotTaskState_Base_Exit)},

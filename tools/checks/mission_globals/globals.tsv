@@ -1,0 +1,1503 @@
+# written by globals_list.py from 2 flights: name, what it is, its value (a number, yes or no), before the mission script or later
+AAEnable	function		before
+AICreate	function		before
+AICreateGroup	function		before
+AIEnable	function		before
+AIEnableGrouping	function		before
+AIGetGroupInfo	function		before
+AIGetTargetWeight	function		before
+AIMergeGroups	function		before
+AIReloadGlobals	function		before
+AISetCommand	function		before
+AISetDefendResourcePercent	function		before
+AISetHintWeight	function		before
+AISetQuickSpawnTargetPos	function		before
+AISetSpawnSceneUnitsWeightMul	function		before
+AISetTargetWeight	function		before
+AMMO_BOMB	number	1	before
+AMMO_DEPTHCHARGE	number	3	before
+AMMO_NONE	number	0	before
+AMMO_TORPEDO	number	2	before
+ATTACKTYPE_ANY	number	1	before
+ATTACKTYPE_BOMB_OR_TORPEDO	number	3	before
+ATTACKTYPE_GUN_ONLY	number	2	before
+AUSTRALIAN	number	6	before
+ActivateObjectives	function		before
+ActivateSpawnpoint	function		before
+AddAirBasePlanes	function		before
+AddAirBaseStock	function		before
+AddAnimatedPartEffect	function		before
+AddDamage	function		before
+AddFire	function		before
+AddLineOfSightTrigger	function		before
+AddListener	function		before
+AddLockitPathToSelection	function		before
+AddMatrixInterpolator	function		before
+AddPowerup	function		before
+AddProximityTrigger	function		before
+AddShipyardStock	function		before
+AddSquadOrdnanceDroppedTrigger	function		before
+AddStoredHint	function		before
+AddUntouchableUnit	function		before
+AddWatch	function		before
+AddWaterLoad	function		before
+AirSearchStandOff	number	6000	before
+AirStrikeRadius	number	62000	before
+AnimClass	table		before
+ArcadeTable	table		before
+ArtilleryEnable	function		before
+AsmCarrierEquip	table		before
+AsmCarriers	table		before
+AsmHudModes	table		before
+Assert	function		before
+AttackerTable	table		before
+AvoidZoneDebugLayer	function		before
+BRI_COL_BLACK	table		before
+BRI_COL_BLUE	table		before
+BRI_COL_BLUE_ARROW	table		before
+BRI_COL_BLUE_OUTLINE	table		before
+BRI_COL_GOLD	table		before
+BRI_COL_RED	table		before
+BRI_COL_RED_ARROW	table		before
+BRI_COL_RED_OUTLINE	table		before
+BRI_COL_WHITE	table		before
+BannSupportmanager	function		before
+BlackBars	function		before
+Blackout	function		before
+BreakDialog	function		before
+BreakShip	function		before
+Bullets	table		before
+BuoyClass	table		before
+CALLED_FROM_MIDWAY	boolean	true	before
+COL_BLACK	table		before
+COL_BLUE	table		before
+COL_BROWN	table		before
+COL_GRAY	table		before
+COL_GREEN	table		before
+COL_RED	table		before
+COL_WHITE	table		before
+COMMAND_DIVEBOMB	string		before
+COMMAND_DOGFIGHT	string		before
+COMMAND_FOLLOW	string		before
+COMMAND_HOLDPOS	string		before
+COMMAND_LAND	string		before
+COMMAND_LEVELBOMB	string		before
+COMMAND_STRAFE	string		before
+COMMAND_TORPEDO	string		before
+CREW_ELITE	number	3	before
+CREW_REGULAR	number	1	before
+CREW_ROOKIE	number	0	before
+CREW_VETERAN	number	2	before
+Camera_SetShakeBase	function		before
+Camera_SetShakeDecay	function		before
+Camera_SetShakeMax	function		before
+Camera_Shake	function		before
+CamoColor_Blue	number	2	before
+CamoColor_Brown	number	3	before
+CamoColor_Green	number	5	before
+CamoColor_Grey	number	4	before
+CamoColor_None	number	1	before
+CheatMaxRepair	function		before
+CheatRemoveWater	function		before
+ClearAllShipFailure	function		before
+ClearFailure	function		before
+ClearForcedReconLevel	function		before
+ClearPlayerScore	function		before
+ClearThink	function		before
+ClearWait	function		before
+CloudClass	table		before
+Control	table		later
+Countdown	function		before
+CountdownCancel	function		before
+CountdownTimeLeft	function		before
+CreateScript	function		before
+DAM_BODY	number	9	before
+DAM_ENGINE	number	3	before
+DAM_ENGINEROOM	number	5	before
+DAM_FUELTANK	number	6	before
+DAM_FUSELAGE	number	2	before
+DAM_HANGAR	number	12	before
+DAM_LWING	number	0	before
+DAM_MAGAZINE	number	8	before
+DAM_NONE	number	10	before
+DAM_RUNWAY	number	11	before
+DAM_RWING	number	1	before
+DAM_STEERING	number	7	before
+DAM_UNDERWATER	number	4	before
+DCEnable	function		before
+DEG	function		before
+DIFF_ELITE	number	3	before
+DIFF_REGULAR	number	1	before
+DIFF_ROOKIE	number	0	before
+DIFF_VETERAN	number	2	before
+DUTCH	number	5	before
+DeactivateSpawnpoint	function		before
+DeadEngineFireDelay	table		before
+DeleteScript	function		before
+DestroyEffect	function		before
+DeviceClass	table		before
+DeviceExplosionChanceDistMul	table		before
+DeviceExplosionChanceDistRange	table		before
+DisablePhysics	function		before
+DisbandFormation	function		before
+DisplayMessage	function		before
+DisplayScores	function		before
+DisplayUnitHP	function		before
+DoFile	function		before
+DoFileOutsideMPAK	function		before
+DoVector3	function		before
+EROLE_AA_FLAK	number	4	before
+EROLE_AA_MACHINEGUN	number	3	before
+EROLE_ARTILLERY	number	5	before
+EROLE_BOMB	number	7	before
+EROLE_CAPTAIN	number	1	before
+EROLE_DEPTHCHARGE	number	8	before
+EROLE_NUM	number	9	before
+EROLE_PILOT	number	2	before
+EROLE_SPECIAL	number	9	before
+EROLE_TORPEDO	number	6	before
+EROLF_AA_FLAK	number	8	before
+EROLF_AA_MACHINEGUN	number	4	before
+EROLF_ALL	number	511	before
+EROLF_ALLBUTCAPTAIN	number	510	before
+EROLF_ARTILLERY	number	16	before
+EROLF_BOMB	number	64	before
+EROLF_CAPTAIN	number	1	before
+EROLF_DEPTHCHARGE	number	128	before
+EROLF_PILOT	number	2	before
+EROLF_SPECIAL	number	256	before
+EROLF_TORPEDO	number	32	before
+Effect	function		before
+Effects	table		before
+EnableEngineSound	function		before
+EnableInput	function		before
+EnableMessages	function		before
+EnableObjectivesToggle	function		before
+EndSCore	function		before
+EndScene	function		before
+EngineFireChance	number	0.06	before
+EnterPlayerToRole	function		before
+EntityTurnToEntity	function		before
+EntityTurnToPosition	function		before
+ExplodeToParts	function		before
+ExplosionChance	table		before
+ExplosionChanceDistMul	table		before
+ExplosionChanceDistRange	table		before
+ExplosionExplosionDelay	table		before
+FailureDebug	boolean	false	before
+FailureRepairEnable	function		before
+FakePing	function		before
+FillPathPoints	function		before
+FindEntity	function		before
+FindEntityByID	function		before
+FindHiddenEntity	function		before
+FlakBursts	table		before
+Force3dVisibility	function		before
+ForceArrows	function		before
+ForceEnableInput	function		before
+ForceEquippedOrdnanceType	function		before
+ForceFireDepthCharge	function		before
+ForceMapCursorPos	function		before
+ForceMultiScoreSend	function		before
+ForcePlaneGears	function		before
+ForceRecon	function		before
+ForceSelectUnit	function		before
+ForceSubmarinePeriscope	function		before
+FreeCameraGetPos	function		before
+FreeCameraSetPos	function		before
+GEARS_AUTO	number	0	before
+GEARS_DOWN	number	1	before
+GEARS_UP	number	2	before
+GERMAN	number	4	before
+GREAT_BRITAIN	number	3	before
+GameCameraLookAtTarget	function		before
+GameMode	number	0	before
+GameOver	function		before
+GameTime	function		before
+GenerateObject	function		before
+GetActDialogIDs	function		before
+GetAirBasePlaneLimit	function		before
+GetAirBaseSlotStatus	function		before
+GetAirBaseStatus	function		before
+GetAirbaseOrders	function		before
+GetAvailablePowerups	function		before
+GetBorderCross	function		before
+GetBorderZone	function		before
+GetBounding	function		before
+GetCameraPosRot	function		before
+GetCameraRelPosL	function		before
+GetCameraRelPosW	function		before
+GetCameraState	function		before
+GetCapturePercentage	function		before
+GetCatapultStock	function		before
+GetClosestBorderZone	function		before
+GetCommandBuildingLevel	function		before
+GetConfiguredInput	function		before
+GetControlFactor	function		before
+GetCrewLevel	function		before
+GetDamagedGFXLevel	function		before
+GetDayTime	function		before
+GetDevice	function		before
+GetDifficulty	function		before
+GetDirection	function		before
+GetDistFromCrosshair	function		before
+GetDraught	function		before
+GetETA	function		before
+GetEntitySpeed	function		before
+GetFailure	function		before
+GetFire	function		before
+GetFireTarget	function		before
+GetFirepower	function		before
+GetFormationLeader	function		before
+GetFormationPositions	function		before
+GetFormationShape	function		before
+GetGuiName	function		before
+GetGun	function		before
+GetGuns	function		before
+GetHpPercentage	function		before
+GetInputModifiers	function		before
+GetInputOn	function		before
+GetKamikazeByDummy	function		before
+GetLastCatapulted	function		before
+GetLeaks	function		before
+GetMapCursorPos	function		before
+GetMapZoom	function		before
+GetMeasure	function		before
+GetNumCatapulted	function		before
+GetPayload	function		before
+GetPayloads	function		before
+GetPlaneEquipment	function		before
+GetPlaneIsReloading	function		before
+GetPlaneLandingAborted	function		before
+GetPlaneSquadron	function		before
+GetPlaneSurelyLanded	function		before
+GetPlayerActWeapon	function		before
+GetPlayerDetails	function		before
+GetPlayerIndexBySlot	function		before
+GetPosition	function		before
+GetPrimaryTarget	function		before
+GetProperty	function		before
+GetRawText	function		before
+GetRelativeSpeed	function		before
+GetRepairLevel	function		before
+GetRoleAvailable	function		before
+GetRoleOwner	function		before
+GetRotation	function		before
+GetSelectedUnit	function		before
+GetShipMaxSpeed	function		before
+GetShipSpeed	function		before
+GetShipTorpedoes	function		before
+GetSimplifiedReconMultiplier	function		before
+GetSimplifiedSonarMultiplier	function		before
+GetSkillLevel	function		before
+GetSquadFlyTime	function		before
+GetSquadTorpedoes	function		before
+GetSquadronLanded	function		before
+GetSquadronLandedBase	function		before
+GetSquadronPlane	function		before
+GetSquadronPlanes	function		before
+GetSubmarineAirSupply	function		before
+GetSubmarineDepthLevel	function		before
+GetSubmarineOnSurface	function		before
+GetTargetInfoTarget	function		before
+GetValidPlayerInSlot	function		before
+GetVisibilityTerrainNode	function		before
+GetWaterLoad	function		before
+GroundObserverUnit_recon_VisionRange	number	8000	before
+GroundRadarUnit_recon_RadarRange	number	18500	before
+GroundRadarUnit_recon_VisionRange	number	6000	before
+GroundUnit_recon_VisionRange	number	6000	before
+GunForceFire	function		before
+GunForceFireWithAngle	function		before
+HackPressInput	function		before
+HackSensitiveUnit	function		before
+Hack_DisableBoatFormations	function		before
+Hack_ForceColumnFormationNearIslands	function		before
+HasFired	function		before
+HideHint	function		before
+HideScoreDisplay	function		before
+HideUnitHP	function		before
+HitTarget	function		before
+ICON_A	string		before
+ICON_AAFLAK	string		before
+ICON_ARMOR	string		before
+ICON_ARTILLERY	string		before
+ICON_B	string		before
+ICON_BACK	string		before
+ICON_BOMB	string		before
+ICON_BUMPER_LEFT	string		before
+ICON_BUMPER_RIGHT	string		before
+ICON_DC	string		before
+ICON_DPAD	string		before
+ICON_DPAD_ARROWS	string		before
+ICON_DPAD_DOWN	string		before
+ICON_DPAD_LEFT	string		before
+ICON_DPAD_LEFTRIGHT	string		before
+ICON_DPAD_RIGHT	string		before
+ICON_DPAD_UP	string		before
+ICON_DPAD_UPDOWN	string		before
+ICON_FAILURE_DEVICE	string		before
+ICON_FAILURE_ENGINE	string		before
+ICON_FAILURE_FIRE	string		before
+ICON_FAILURE_PERISCOPE	string		before
+ICON_FAILURE_WATER	string		before
+ICON_MACHINEGUN	string		before
+ICON_RELOAD_AND_RANGE	string		before
+ICON_ROCKET	string		before
+ICON_SPEED	string		before
+ICON_START	string		before
+ICON_STICK_LEFT	string		before
+ICON_STICK_LEFT_BUTTON	string		before
+ICON_STICK_LEFT_SIDE	string		before
+ICON_STICK_RIGHT	string		before
+ICON_STICK_RIGHT_BUTTON	string		before
+ICON_STICK_RIGHT_SIDE	string		before
+ICON_TORPEDO	string		before
+ICON_TRIGGER_LEFT	string		before
+ICON_TRIGGER_RIGHT	string		before
+ICON_TURNING	string		before
+ICON_X	string		before
+ICON_Y	string		before
+InferiorIsDisabled	function		before
+InitAll	function		before
+InsertFishSchool	function		before
+IsAreaEmpty	function		before
+IsClassChanged	function		before
+IsFormationFollower	function		before
+IsFormationLeader	function		before
+IsGUIActive	function		before
+IsHintActive	function		before
+IsHintCritical	function		before
+IsHintStored	function		before
+IsInBorderZone	function		before
+IsInFormation	function		before
+IsInPosition	function		before
+IsInvincible	function		before
+IsLandingTrafficActive	function		before
+IsLandscape	function		before
+IsLimboGuiActive	function		before
+IsListenerActive	function		before
+IsPlayerControlled	function		before
+IsReadyToSendPlanes	function		before
+IsSMVisible	function		before
+IsShip	function		before
+IsSwapSticksEnabled	function		before
+IsUnitSelectable	function		before
+IsUnitUntouchable	function		before
+JAPANESE	number	1	before
+JetAi	table		before
+JetAiRealPilotLand	function		before
+JoinFormation	function		before
+KMH	function		before
+KSST_CONTROLLER_INVERT	number	4	later
+KSST_CONTROLLER_SENSITIVITY	number	2	later
+KSST_KEYBOARD_SENSITIVITY	number	0	later
+KSST_MOUSE_INVERT	number	3	later
+KSST_MOUSE_SENSITIVITY	number	1	later
+KTS	function		before
+Kill	function		before
+KillBullets	function		before
+KillDialog	function		before
+KillStationaries	function		before
+KillTorpedoesFromUnit	function		before
+LandConvoySetPath	function		before
+LandConvoySetSpeed	function		before
+LandConvoyStart	function		before
+LandConvoyStop	function		before
+LandingTroopClass	table		before
+LargePlanePartCount	table		before
+LaunchAirBaseSlot	function		before
+LaunchSquadron	function		before
+LeaveFormation	function		before
+LibertyBreak	table		before
+LoadCheckpoint	function		before
+LoadMessageMap	function		before
+LoadSelectedPaths	function		before
+Loading_Finish	function		before
+Loading_Progress	function		before
+Loading_Start	function		before
+Log	function		before
+LogToConsole	function		before
+LogToFile	function		before
+MARKERANIM_JUMP	number	4	before
+MARKERANIM_NONE	number	0	before
+MARKERANIM_ROTATE_X	number	1	before
+MARKERANIM_ROTATE_Y	number	2	before
+MARKERANIM_ROTATE_Z	number	3	before
+MC_AXIS_00	number	8	later
+MC_AXIS_01	number	9	later
+MC_AXIS_02	number	10	later
+MC_AXIS_03	number	11	later
+MC_AXIS_04	number	12	later
+MC_AXIS_05	number	13	later
+MC_AXIS_06	number	14	later
+MC_AXIS_07	number	15	later
+MC_BUTTON_00	number	0	later
+MC_BUTTON_01	number	1	later
+MC_BUTTON_02	number	2	later
+MC_BUTTON_03	number	3	later
+MC_BUTTON_04	number	4	later
+MC_BUTTON_05	number	5	later
+MC_BUTTON_06	number	6	later
+MC_BUTTON_07	number	7	later
+MEDAL_BRONZE	number	1	before
+MEDAL_GOLD	number	3	before
+MEDAL_SILVER	number	2	before
+MPH	function		before
+MSG_CHEAT	number	4	before
+MSG_DEFENDERLAUNCHED	number	2	before
+MSG_KILLED	number	0	before
+MSG_NEWLEADER	number	3	before
+MSG_WINGLAUNCHED	number	1	before
+MUSIC_ACTION	number	2	before
+MUSIC_CALM	number	5	before
+MUSIC_CUSTOM1	number	6	before
+MUSIC_CUSTOM2	number	7	before
+MUSIC_CUSTOM3	number	8	before
+MUSIC_DEFAULT	number	0	before
+MUSIC_DEFEAT	number	4	before
+MUSIC_TENSION	number	1	before
+MUSIC_VICTORY	number	3	before
+MapHideNodeByName	function		before
+MapIcons	table		before
+MapUnitHighlight	function		before
+MarkerClasses	table		before
+MaxExplosionNum	table		before
+MemoryStatus	function		before
+Message	function		before
+MissileCarrierTypes	table		before
+MissilePlaneTypes	table		before
+MissileShipTypes	table		before
+MissionNarrative	function		before
+MissionNarrativeClear	function		before
+MissionNarrativeEnqueue	function		before
+MissionNarrativeOverride	function		before
+MissionNarrativeParty	function		before
+MissionNarrativePlayer	function		before
+MissionNarrativeSize	function		before
+MissionNarrativeUrgent	function		before
+MissionObjectiveCheckerDelay	number	5	before
+MissionObjectivesThinkChecked	boolean	true	before
+MovCamNew_AddPosition	function		before
+MovCamNew_AddPositions	function		before
+MovCamNew_SetFOV	function		before
+MovCam_AddInterpolator	function		before
+MovCam_HandMode_Deck	function		before
+MovCam_HandMode_Overview	function		before
+MovCam_HandMode_Targeted	function		before
+MovCam_PathWalk	function		before
+MovCam_PathWalkPathPointPropertyPotlekokkal	function		before
+MovCam_PickSnittDeckPosition	function		before
+MovCam_RefPos	function		before
+MovCam_RefPos_Polar	function		before
+MovCam_RefPos_Radius	function		before
+MovCam_ResetAccelTime	function		before
+MovCam_ResetDeviationFactor	function		before
+MovCam_ResetOverviewHeight	function		before
+MovCam_ResetSpeedLimits	function		before
+MovCam_SetAccelTime	function		before
+MovCam_SetDeviationFactor	function		before
+MovCam_SetOverviewHeight	function		before
+MovCam_SetPosRotZoom	function		before
+MovCam_SetSecondaryTarget	function		before
+MovCam_SetSpeedLimits	function		before
+MovCam_SetZoom	function		before
+MovCam_TompiMode	function		before
+MovCam_TompiModeWeak	function		before
+MovCam_ViktorMode	function		before
+Mpak	function		before
+MultiSelectUnit	function		before
+Multi_GetPlayers	function		before
+MusicFade	function		before
+Music_Control_SetLevel	function		before
+Music_Control_Suspend	function		before
+NavigatorAllowMaxDepth	function		before
+NavigatorAttackMove	function		before
+NavigatorCruise	function		before
+NavigatorDirectMoveToRange	function		before
+NavigatorEnable	function		before
+NavigatorForceMoveCloseToTarget	function		before
+NavigatorForceTorpedo	function		before
+NavigatorLandAttackerStop	function		before
+NavigatorMoveOnPath	function		before
+NavigatorMoveToPos	function		before
+NavigatorMoveToRange	function		before
+NavigatorSetAvoidAllShipCollision	function		before
+NavigatorSetAvoidLandCollision	function		before
+NavigatorSetAvoidShipCollision	function		before
+NavigatorSetTorpedoEvasion	function		before
+NavigatorStop	function		before
+NetworkLog	function		before
+NormalPlane_recon_VisionRange	number	9000	before
+NormalShip_recon_VisionRange	number	9000	before
+NormalSub_recon_Details_ObserverPeriscopeIn	table		before
+NormalSub_recon_Details_ObserverPeriscopeOut	table		before
+NormalSub_recon_Details_ObserverSurface	table		before
+NormalSub_recon_Details_ObserverUnderwater	table		before
+NormalSub_recon_SonarRange	number	1800	before
+NormalSub_recon_VisionRange	number	4500	before
+NoseArt	table		before
+OBJ_DIFF	function		before
+OBJ_HIDDEN_MULTIPLIER	number	1.5	before
+OBJ_HIDDEN_SCORE	number	2000	before
+OBJ_PRIMARY_MULTIPLIER	number	1.25	before
+OBJ_PRIMARY_SCORE	number	5000	before
+OBJ_SECONDARY_MULTIPLIER	number	1	before
+OBJ_SECONDARY_SCORE	number	3000	before
+ORIGO	table		before
+Objectives_Add	function		before
+Objectives_AddUnit	function		before
+Objectives_ClientRefresh	function		before
+Objectives_Completed	function		before
+Objectives_Failed	function		before
+Objectives_RemoveUnit	function		before
+Order	function		before
+OverrideHP	function		before
+OverrideMessage	function		before
+PARTY_ALLIED	number	0	before
+PARTY_JAPANESE	number	1	before
+PARTY_NEUTRAL	number	2	before
+PATH_FM_CIRCLE	number	3	before
+PATH_FM_PINGPONG	number	2	before
+PATH_FM_SIMPLE	number	1	before
+PATH_SM_BEGIN	number	6	before
+PATH_SM_JOIN	number	5	before
+PATH_SM_JOIN_BACKWARDS	number	8	before
+PATH_SM_JOIN_FORWARD	number	5	before
+PATH_SM_JOIN_RANDOM_DIR	number	7	before
+PC	boolean	true	before
+PCB_CHANGE_FORMATION	number	3	before
+PCB_JOIN_LEAVE	number	2	before
+PCB_MOVE	number	0	before
+PCB_ORDERS	number	4	before
+PCB_REPAIR	number	5	before
+PCB_RETREAT	number	6	before
+PCB_TARGET	number	1	before
+PCF_ALL	number	511	before
+PCF_ATTACK	number	128	before
+PCF_CHANGE_FORMATION	number	8	before
+PCF_JOIN_LEAVE	number	4	before
+PCF_MOVE	number	1	before
+PCF_NONE	number	0	before
+PCF_ORDERS	number	16	before
+PCF_REGROUP	number	256	before
+PCF_REPAIR	number	32	before
+PCF_RETREAT	number	64	before
+PCF_TARGET	number	2	before
+PHASE_EXECUTE	number	4	before
+PHASE_IDLE	number	5	before
+PHASE_PREPARE	number	2	before
+PHASE_ROUTE	number	3	before
+PLAYER_1	number	0	before
+PLAYER_2	number	1	before
+PLAYER_3	number	2	before
+PLAYER_4	number	3	before
+PLAYER_5	number	4	before
+PLAYER_6	number	5	before
+PLAYER_7	number	6	before
+PLAYER_8	number	7	before
+PLAYER_AI	number	8	before
+PLAYER_ANY	number	9	before
+Pause	function		before
+PerfTimingEnd	function		before
+PerfTimingStart	function		before
+PermitSupportmanager	function		before
+PilotBomb	function		before
+PilotClearOrders	function		before
+PilotCloseToShip	function		before
+PilotCloseToShipDrop	function		before
+PilotGunFire	function		before
+PilotLand	function		before
+PilotMoveOnPath	function		before
+PilotMoveTo	function		before
+PilotMoveToRange	function		before
+PilotRetreat	function		before
+PilotSetTarget	function		before
+PilotStartAttackRun	function		before
+PilotStop	function		before
+PilotTorpedo	function		before
+PlaneBombFallingTime	function		before
+PlaneChangeAmmoType	function		before
+PlaneForceRelease	function		before
+PlanePartBornRange	table		before
+PlanePartClass	table		before
+PlanePartClassMaxNum	table		before
+PlanePartClassWeights	table		before
+PlaneReloadBombPlatforms	function		before
+PlaneSetGunfire	function		before
+PlaneSetPitchCtrl	function		before
+PlaneSetPowerCtrl	function		before
+PlaneSetRollCtrl	function		before
+PlaneSetTargetPitch	function		before
+PlaneSetTargetRoll	function		before
+PlaneSetYawCtrl	function		before
+Platform	function		before
+PlatformCompatibility	function		before
+PlatformPcOnly	function		before
+PlatformPcxboxOnly	function		before
+PlatformPs2xboxOnly	function		before
+PlayBinkMovie	function		before
+PlayerCheat	table		before
+PlayerSetBomberView	function		before
+PowerLostExplosionDelay	table		before
+PrepareClass	function		before
+PreparePowerup	function		before
+PutFormationTo	function		before
+PutRelTo	function		before
+PutTo	function		before
+RPM_DT	function		before
+RPM_RT	function		before
+RRT_RADAR	number	1	before
+RRT_SONAR	number	2	before
+RRT_VISION	number	0	before
+RadarAndSonarShip_recon_RadarRange	number	9000	before
+RadarAndSonarShip_recon_SonarRange	number	1000	before
+RadarShip_recon_RadarRange	number	13500	before
+ReconClass	table		before
+ReconPlane_recon_SonarRange	number	750	before
+ReconPlane_recon_VisionRange	number	12000	before
+Region	function		before
+RelativePosition	function		before
+ReloadCue	table		before
+ReloadCueLast	number	0	later
+ReloadCueList	table		later
+ReloadCueLogN	number	1	later
+ReloadCueTickAt	number		later
+ReloadCueUnit	table		later
+ReloadTorpedoes	function		before
+RemoveAirBasePlanes	function		before
+RemoveAllAirBasePlanes	function		before
+RemoveListener	function		before
+RemoveShipyardStock	function		before
+RemoveStoredHint	function		before
+RemoveTempAddedStuff	function		before
+RemoveTrigger	function		before
+RemoveUntouchableUnit	function		before
+RemoveWatch	function		before
+RemoveWrecks	function		before
+RepairAddTimeDelay	function		before
+RepairEnable	function		before
+ReplaceDeviceWithEntity	function		before
+ReplaceSceneBorder	function		before
+SETLOG	function		before
+SKILL_ELITE	number	5	before
+SKILL_MPNORMAL	number	3	before
+SKILL_MPVETERAN	number	4	before
+SKILL_SPNORMAL	number	1	before
+SKILL_SPVETERAN	number	2	before
+SKILL_STUN	number	0	before
+SLOT_ASSIGNED	number	1	before
+SLOT_FAKEAIR	number	6	before
+SLOT_KILLED	number	5	before
+SLOT_READY	number	2	before
+SLOT_RETURN	number	4	before
+SLOT_SENT	number	3	before
+SPACE	string		before
+STANCE_FREE_ATTACK	number	2	before
+STANCE_FREE_FIRE	number	1	before
+STANCE_GUARD	number	1	before
+STANCE_HOLD_FIRE	number	0	before
+STANCE_MOVE_ONLY	number	3	before
+ST_ABSANGLE	number	0	before
+ST_RELANGLE	number	1	before
+Save	function		before
+SaveCheckpoint	function		before
+Scoring_AddActionScore	function		before
+Scoring_AddCommandScore	function		before
+Scoring_AddMissionScore	function		before
+Scoring_AddPartyLoss	function		before
+Scoring_AddPlaneScore	function		before
+Scoring_AddShipScore	function		before
+Scoring_ClearAllMissionsScore	function		before
+Scoring_ForceRefreshScoringTable	function		before
+Scoring_GetActionScore	function		before
+Scoring_GetCommandScore	function		before
+Scoring_GetMissionScore	function		before
+Scoring_GetPlaneScore	function		before
+Scoring_GetPlayerShotDown	function		before
+Scoring_GetRealPlayTime	function		before
+Scoring_GetShipScore	function		before
+Scoring_GetTotalMissionScore	function		before
+Scoring_GetUnitTypeShotDown	function		before
+Scoring_GrantBonus	function		before
+Scoring_GrantUnlock	function		before
+Scoring_IgnoreEntityKill	function		before
+Scoring_IgnorePlayersPartyLosses	function		before
+Scoring_IsUnlocked	function		before
+Scoring_RealPlayTimeRunning	function		before
+Scoring_SetActionMedal	function		before
+Scoring_SetActionScore	function		before
+Scoring_SetCommandScore	function		before
+Scoring_SetConditionMessage	function		before
+Scoring_SetFinalScoringFunctionName	function		before
+Scoring_SetMissionCompleted	function		before
+Scoring_SetMissionMedal	function		before
+Scoring_SetMissionScore	function		before
+Scoring_SetPlaneScore	function		before
+Scoring_SetRanking	function		before
+Scoring_SetShipScore	function		before
+Scoring_SetVictoryMessage	function		before
+SetAchievements	function		before
+SetAiControl	function		before
+SetAirBasePlaneLimit	function		before
+SetAirBaseSlot	function		before
+SetAirBaseSlotCount	function		before
+SetAirBaseSlotReady	function		before
+SetAirbaseOrders	function		before
+SetAirbaseSmallPlanes	function		before
+SetBPCsodaSquadMereteHack	function		before
+SetBeachFight	function		before
+SetBorderZoneParty	function		before
+SetCaptureValue	function		before
+SetCatapultStock	function		before
+SetCheatTurbo	function		before
+SetCloudVisibility	function		before
+SetCommandBuildingLevel	function		before
+SetCommandBuildingOwnerPlayer	function		before
+SetControlFactor	function		before
+SetCounterTimer	function		before
+SetCrewLevel	function		before
+SetDOF	function		before
+SetDamagedGFXLevel	function		before
+SetDayTime	function		before
+SetDeadMeat	function		before
+SetDeviceReloadEnabled	function		before
+SetDeviceReloadTimeMul	function		before
+SetFailure	function		before
+SetFireDamage	function		before
+SetFireTarget	function		before
+SetForceSellableUnits	function		before
+SetForcedReconLevel	function		before
+SetFormationShape	function		before
+SetGUIHighlight	function		before
+SetGuiName	function		before
+SetHP	function		before
+SetInputModifiers	function		before
+SetInvincible	function		before
+SetLight	function		before
+SetMBP	function		before
+SetMotionBlurParams	function		before
+SetMouseExclusiveRepairCategory	function		before
+SetNumbering	function		before
+SetOldCloudAlpha	function		before
+SetParty	function		before
+SetPartyID	function		before
+SetPlaneGears	function		before
+SetPlayerControl	function		before
+SetPump	function		before
+SetRace	function		before
+SetRainDropNumPercent	function		before
+SetRepairEffectivity	function		before
+SetRepairLevel	function		before
+SetRepairPriority	function		before
+SetRocketAirGroundTypeDifferent	function		before
+SetRoleAvailable	function		before
+SetRoleHack	function		before
+SetSelectedUnit	function		before
+SetShallowWater	function		before
+SetShipDebugFilter	function		before
+SetShipMaxSpeed	function		before
+SetShipSpeed	function		before
+SetSimplifiedReconMultiplier	function		before
+SetSimplifiedSonarMultiplier	function		before
+SetSingleThread	function		before
+SetSkillLevel	function		before
+SetSkipMovie	function		before
+SetSky	function		before
+SetSubmarineAirSupply	function		before
+SetSubmarineDepthLevel	function		before
+SetThink	function		before
+SetTipEffect	function		before
+SetUnlimitedAirSupply	function		before
+SetVisibility	function		before
+SetVisibilityTerrainNode	function		before
+SetWait	function		before
+SetWaterDamage	function		before
+SetWeaponDirectorTargetEnable	function		before
+SetWeather	function		before
+ShellFamilies	table		before
+ShellTrails	table		before
+ShipExplosion	table		before
+ShipGlobals	table		before
+ShipPartClass	table		before
+ShipSetTorpedoStock	function		before
+ShipUseCatapult	function		before
+ShowHideSupportManager	function		before
+ShowHint	function		before
+ShowHintForced	function		before
+ShowSafeZone	function		before
+SinglePartBornTime	table		before
+Sink	function		before
+SmallPlanePartCount	table		before
+SmallRadarUnit_recon_RadarRange	number	12000	before
+SmartAamControlFn	function		before
+SmartAamDeparture	table		before
+SmartAamFlightLog	function		before
+SmartAamFlights	table		before
+SmartAamFx	table		before
+SmartAamRelease	table		before
+SmartAamReleaseCfg	table		before
+SmartAamStep	table		before
+SmartAamStepFn	function		before
+SmartAamTraceFlight	function		before
+SmartAamTracePoint	function		before
+SmartAamTraceWrite	function		before
+SmartAirDrop	table		before
+SmartAltByDist	table		before
+SmartAsmEarly	table		before
+SmartAsmHudAt	number	5.04999924	later
+SmartAsmProbe	string		later
+SmartAuto	table		before
+SmartAutoCap	table		before
+SmartAutoWeight	table		before
+SmartBoostPitch	table		before
+SmartCIWS	table		before
+SmartCIWSLast	number	4.54999924	later
+SmartCapByDist	table		before
+SmartDecoy	table		before
+SmartDecoyPending	table		before
+SmartDecoys	table		before
+SmartDownPlane	table		before
+SmartFc	table		before
+SmartFuze	table		before
+SmartGuide	table		before
+SmartGuideCheck	table		before
+SmartHatch	table		before
+SmartHeartbeatAt	number	5.04999733	later
+SmartKillMarked	function		before
+SmartLastManual	number	-100	before
+SmartLastTick	number	-100	before
+SmartLibVersion	string		before
+SmartLogCount	number	0	before
+SmartLogMax	number	500	before
+SmartLoopCount	number	1	later
+SmartLostPolicy	table		before
+SmartMissile	table		before
+SmartMission	table		later
+SmartNextAuto	number	0	before
+SmartNextClean	number	0	before
+SmartNextMissile	number	0	before
+SmartObserve	table		before
+SmartObserveFire	table		before
+SmartObserveInputs	table		before
+SmartOwnBySide	table		before
+SmartOwnShips	table		before
+SmartOwnShipsAt	number	-100	before
+SmartPerf	boolean	true	before
+SmartPerfFrom	number	0.550000012	later
+SmartPerfMax	number	0	before
+SmartPerfN	number	0	before
+SmartPerfSum	number	0	before
+SmartPhases	table		later
+SmartRadarStrong	table		before
+SmartRandSeed	number	12345	before
+SmartRangeNext	number	0	before
+SmartSamEarly	table		later
+SmartSamEarlyAt	number	4.79999924	later
+SmartSamProfiles	table		before
+SmartSamStep	table		before
+SmartScripts	table		later
+SmartShips	table		before
+SmartShotEntries	table		before
+SmartSpeedByCos	table		before
+SmartStandard	table		before
+SmartStep	table		before
+SmartSub	table		before
+SmartSubCfg	table		before
+SmartSubDoorLead	number	0.5	before
+SmartTorp	table		before
+SmartTorpAllSubs	boolean	false	before
+SmartTorpAvoid	table		before
+SmartTorpByClass	table		before
+SmartTorpCap	table		before
+SmartTorpDecoyPending	function		before
+SmartTorpEnemy	boolean	true	before
+SmartTorpIdlePoll	number	0.25	before
+SmartTorpKind	table		before
+SmartTorpState	function		before
+SmartTorpStep	table		before
+SmartTorpTrackPeek	function		before
+SmartTrack	table		before
+SmartTubeDoor	table		before
+SmartTubeDoorOnSelect	boolean	false	before
+SmartTubePut	table		before
+SmartTubesBurkeMk141	table		before
+SmartTubesTicoMk141	table		before
+SmartVel	table		before
+SmartVls	table		before
+SmartVlsBurkeAft	table		before
+SmartVlsBurkeFwd	table		before
+SmartVlsCells_1012_aft	table		before
+SmartVlsCells_1012_fwd	table		before
+SmartVlsCells_977_s300	table		before
+SmartVlsCells_978_aft	table		before
+SmartVlsCells_978_fwd	table		before
+SmartVlsCells_979_aft	table		before
+SmartVlsCells_979_fwd	table		before
+SmartVlsCells_982_s300	table		before
+SmartWeather	table		before
+SmartWxCrewNext	number	0	before
+SmartWxNext	number	0	before
+SmartWxReconSet	number	0.649999976	later
+SmartWxSonarSet	number	0.75	later
+SmartWxTorps	table		before
+SmokeV2	table		before
+SoldierClass	table		before
+SonarShip_recon_SonarRange	number	1000	before
+SoundFade	function		before
+Spawn	function		before
+SpawnLight	function		before
+SpawnNew	function		before
+SpawnNewIDIsRequested	function		before
+SpawnNewIDRemove	function		before
+SpinExplosionDelay	table		before
+SpinVSPowerLostChance	number	0.6	before
+Splashes	table		before
+SquadronDisablePlayerTakeoff	function		before
+SquadronEnableGunfireAvoidance	function		before
+SquadronEnablePlayerTakeoff	function		before
+SquadronEnableTerrainAvoidance	function		before
+SquadronEnableVehicleAvoidance	function		before
+SquadronForceGunnerMode	function		before
+SquadronForceRelease	function		before
+SquadronLandAndKill	function		before
+SquadronRestoreTravelSpeed	function		before
+SquadronSetAIRetreatEnabled	function		before
+SquadronSetAttackAlt	function		before
+SquadronSetBaseUnsupported	function		before
+SquadronSetDropAllBombPercent	function		before
+SquadronSetForceRelease	function		before
+SquadronSetHomeBase	function		before
+SquadronSetOldStyleBombing	function		before
+SquadronSetReleaseAlt	function		before
+SquadronSetSpeed	function		before
+SquadronSetTravelAlt	function		before
+SquadronSetTravelSpeed	function		before
+SquadronSetWandererEnabled	function		before
+SquadronSetWandererMul	function		before
+StartDialog	function		before
+StartLanding2	function		before
+StartMeasure	function		before
+StartVehicleAnim	function		before
+StationaryClass	table		before
+StopEffect	function		before
+StopMeasure	function		before
+StopVehicleAnim	function		before
+SubmarineAttack	function		before
+SupportManagerEnable	function		before
+TAddCamPos	function		before
+TAddLookatPos	function		before
+TSetCamMode	function		before
+TempAddAnim	function		before
+TempAddFloatsam	function		before
+TerminateExecution	function		before
+TestMissionTree	boolean	false	before
+TompiAction	function		before
+TorpedoEnable	function		before
+TorpedoSetSwimDepth	function		before
+TorpedoSettings	table		before
+TraingingGroundEndScene	function		before
+TrulyDead	function		before
+USA	number	2	before
+Ultra	table		before
+UltraSysNative	table		before
+UnitFreeAttack	function		before
+UnitFreeFire	function		before
+UnitGetAttackTarget	function		before
+UnitGetFireStance	function		before
+UnitHoldFire	function		before
+UnitSetFireStance	function		before
+UnitSetPlayerCommandsEnabled	function		before
+UnloadClass	function		before
+UnloadMessageMap	function		before
+UnlockAllMission	function		before
+UnlockedClasses	table		before
+VehicleClass	table		before
+WipeEntityType	function		before
+WreckClass	table		before
+X360COMP	boolean	false	before
+_ERRORMESSAGE	function		before
+_G	table		before
+_VERSION	string		before
+assert	function		before
+class_enumeration	function		before
+collectgarbage	function		before
+copy_table	function		before
+coroutine	table		before
+debug	table		before
+debugtrap	function		before
+dprintf	function		before
+error	function		before
+gcinfo	function		before
+getfenv	function		before
+getmetatable	function		before
+io	table		before
+ipairs	function		before
+isUnlock	function		before
+load	function		before
+loadfile	function		before
+loadstring	function		before
+luaACOS	function		before
+luaAamCue	function		before
+luaAamFireKey	function		before
+luaAamSay	function		before
+luaAamToggle	function		before
+luaAddFighter	function		before
+luaAddSeagulls	function		before
+luaAddSmokeScreenListener	function		before
+luaAirPatrol	function		before
+luaAirSearchLead	function		before
+luaAirfieldManager	function		before
+luaAreEqualTables	function		before
+luaAutomaticReloader	function		before
+luaAutomaticReloaderDelayed	function		before
+luaCIWSControl	function		before
+luaCamGoRound	function		before
+luaCamIngameMovieAuto	function		before
+luaCamOnTarget	function		before
+luaCamOnTargetExt	function		before
+luaCamOnTargetFree	function		before
+luaCamOnTargetNew	function		before
+luaCamShotCB	function		before
+luaCamShotTargetCB	function		before
+luaCapManager	function		before
+luaCheckAmmo	function		before
+luaCheckArrival	function		before
+luaCheckDeath	function		before
+luaCheckDistance	function		before
+luaCheckExit	function		before
+luaCheckLoadFunctions	function		before
+luaCheckMusic	function		before
+luaCheckMusicExt	function		before
+luaCheckMusicSetMinLevel	function		before
+luaCheckRecon	function		before
+luaCheckSaveFunctions	function		before
+luaCheckSavedCheckpoint	function		before
+luaCheckSkirmish	function		before
+luaCheckpoint	function		before
+luaCheckpointSpawned	function		before
+luaChkDumpSortedTable	function		before
+luaChkIndent	function		before
+luaChkLog	function		before
+luaChkSortTable	function		before
+luaClearAllSmokedShips	function		before
+luaClearCheckAmmo	function		before
+luaClearCheckArrival	function		before
+luaClearCheckDeath	function		before
+luaClearCheckDistance	function		before
+luaClearCheckExit	function		before
+luaClearCheckRecon	function		before
+luaClearConvoyTriggers	function		before
+luaClearDelay	function		before
+luaClearDialogs	function		before
+luaClearDialogsCallback	function		before
+luaContinueConvoyMove	function		before
+luaConvertRelPosToPolar	function		before
+luaConvertXYZTo123	function		before
+luaCountTable	function		before
+luaCountUnits	function		before
+luaCountUnitsRemoveWatches	function		before
+luaCrossFade	function		before
+luaCrossFade1	function		before
+luaCrossFade2	function		before
+luaDecoyLabel	function		before
+luaDecoyPuff	function		before
+luaDecoySpawn	function		before
+luaDecoySpawned	function		before
+luaDecoyTick	function		before
+luaDelay	function		before
+luaDelaySet	function		before
+luaDelaySetTimer	function		before
+luaDoCustomLog	function		before
+luaDoTimeTable	function		before
+luaDropSmoke	function		before
+luaDumpLocals	function		before
+luaDumpRecon	function		before
+luaDumpTable	function		before
+luaDumpTable_Tech	function		before
+luaEnableNavigator	function		before
+luaEnableNavigator_ext	function		before
+luaEnemyShots	function		before
+luaFadeAway	function		before
+luaFadeIn	function		before
+luaFakeBombing	function		before
+luaFakeBombingTimer	function		before
+luaFakeMG	function		before
+luaFakeMGTimer	function		before
+luaFcLaunched	function		before
+luaFcManualOk	function		before
+luaFcOn	function		before
+luaFcSeen	function		before
+luaFindHidden	function		before
+luaFindUnitForSetPartyInvincible	function		before
+luaFirstEnter	function		before
+luaFirstEnter2	function		before
+luaFirstEnterInstant	function		before
+luaFirstEnterInstant2	function		before
+luaFirstEnterInstant3	function		before
+luaFuzeHullDist	function		before
+luaGenerateFishSchool	function		before
+luaGenerateObjects	function		before
+luaGenerateObjectsDelayed	function		before
+luaGenerateObjectsDelayedTimer	function		before
+luaGenerateRandomClouds	function		before
+luaGetAlliedUnits	function		before
+luaGetAngle	function		before
+luaGetCamRelPos	function		before
+luaGetCamTargetEnt	function		before
+luaGetCapPoint	function		before
+luaGetCheckpointData	function		before
+luaGetClassUnits	function		before
+luaGetDamageSections	function		before
+luaGetDifficultyScoreMultiplier	function		before
+luaGetDirFromPosToPos	function		before
+luaGetDistance	function		before
+luaGetDistance3D	function		before
+luaGetElement	function		before
+luaGetEnemyParty	function		before
+luaGetFarthestPathPointCoordinate	function		before
+luaGetICSkirmishAIParty	function		before
+luaGetJapUnits	function		before
+luaGetMPPlayers	function		before
+luaGetMedalReward	function		before
+luaGetMovieOption	function		before
+luaGetNearestEnemy	function		before
+luaGetNearestPathPointCoordinate	function		before
+luaGetNearestUnitFromTable	function		before
+luaGetNeutralUnits	function		before
+luaGetNmiParty	function		before
+luaGetNmiRace	function		before
+luaGetOwnUnits	function		before
+luaGetPathPoint	function		before
+luaGetPlanesAround	function		before
+luaGetPlanesAroundCoordinate	function		before
+luaGetReconLevel	function		before
+luaGetRotation	function		before
+luaGetScriptTarget	function		before
+luaGetShipsAround	function		before
+luaGetShipsAroundCoordinate	function		before
+luaGetSlotsAndSquads	function		before
+luaGetSquadronPlaneNum	function		before
+luaGetType	function		before
+luaHasParentGroup	function		before
+luaHelperLog	function		before
+luaIdleUnitFilter	function		before
+luaIndent	function		before
+luaIngameMovie	function		before
+luaIngameMovieBOStart	function		before
+luaIngameMovieBlackBars	function		before
+luaInitCheckpointSystem	function		before
+luaInitMessageSender	function		before
+luaInitMissionEnd	function		before
+luaInitNewSystems	function		before
+luaInitNewSystemsScript	function		before
+luaIsAirPatrolTable	function		before
+luaIsAirfieldTable	function		before
+luaIsCoordinate	function		before
+luaIsEntityOrCoordinateTable	function		before
+luaIsEntityTable	function		before
+luaIsInArea	function		before
+luaIsInside	function		before
+luaIsNumberTable	function		before
+luaIsPlaneTable	function		before
+luaIsRegisteredAirfield	function		before
+luaIsShipTable	function		before
+luaIsStringTable	function		before
+luaIsVisible	function		before
+luaIsVisibleCoordinate	function		before
+luaJetAiLog	function		before
+luaJetAiTick	function		before
+luaJumpToUnit	function		before
+luaJumpToUnit2	function		before
+luaJumpToUnitDelay	function		before
+luaKillDelayed	function		before
+luaKillDelayed_ext	function		before
+luaLaunchAirstrike	function		before
+luaLibertyBreakDo	function		before
+luaLibertyBreakHit	function		before
+luaLibertyBreakLog	function		before
+luaLibertyBreakThink	function		before
+luaLoadCheckpoint	function		before
+luaLoadControlFunctionNames	function		before
+luaLocText	function		before
+luaLog	function		before
+luaLogElementNames	function		before
+luaLogTableNames	function		before
+luaMassKillDelayed	function		before
+luaMassKillDelayedTimer	function		before
+luaMedalCheck	function		before
+luaMessageHandler	function		before
+luaMessageSender_think	function		before
+luaMissileBoost	function		before
+luaMissileCarrierAt	function		before
+luaMissileControl	function		before
+luaMissileEarlyList	function		before
+luaMissileFindTarget	function		before
+luaMissileFuze	function		before
+luaMissileGuide	function		before
+luaMissileGuideCheck	function		before
+luaMissileGuideLua	function		before
+luaMissileQueued	function		before
+luaMissileRetarget	function		before
+luaMissileStep	function		before
+luaMissionCompleted	function		before
+luaMissionCompletedNew	function		before
+luaMissionCompletedNew_ComplText	function		before
+luaMissionCompleted_CamOnComplEnt	function		before
+luaMissionCompleted_CamRound	function		before
+luaMissionCompleted_ComplMovie	function		before
+luaMissionCompleted_ComplText	function		before
+luaMissionEndCamRound_ext	function		before
+luaMissionEndSkipMovie	function		before
+luaMissionEnd_CamOnEnt	function		before
+luaMissionEnd_EndScene	function		before
+luaMissionEnd_FadeAway	function		before
+luaMissionEnd_Finale	function		before
+luaMissionEnd_Movie	function		before
+luaMissionEnd_Text	function		before
+luaMissionFailed	function		before
+luaMissionFailedNew	function		before
+luaMissionFailedNew_CamOnFailEnt	function		before
+luaMissionFailedNew_FailText	function		before
+luaMissionFailed_CamDown	function		before
+luaMissionFailed_CamOnFailEnt	function		before
+luaMissionFailed_CamRound	function		before
+luaMissionFailed_FailMovie	function		before
+luaMissionFailed_FailText	function		before
+luaMoveCoordinate	function		before
+luaMoveToInterval	function		before
+luaMslDownPlane	function		before
+luaMslInner	function		before
+luaMslIsMissile	function		before
+luaMslLostClimb	function		before
+luaMslObserveTick	function		before
+luaMslPilotSelected	function		before
+luaMslRec	function		before
+luaMslRecord	function		before
+luaMslRetargets	function		before
+luaMslTurn	function		before
+luaMultiMissionCompleted	function		before
+luaMultiQuit	function		before
+luaMultiVoiceOverHandler	function		before
+luaNewSystemsThink	function		before
+luaObj_Add	function		before
+luaObj_AddReminder	function		before
+luaObj_AddUnit	function		before
+luaObj_Completed	function		before
+luaObj_CompletedAll	function		before
+luaObj_DoScoring	function		before
+luaObj_Failed	function		before
+luaObj_FailedAll	function		before
+luaObj_FillSingleScores	function		before
+luaObj_GetSuccess	function		before
+luaObj_IsActive	function		before
+luaObj_Reminder	function		before
+luaObj_RemoveReminder	function		before
+luaObj_RemoveUnit	function		before
+luaPickInRange	function		before
+luaPickRnd	function		before
+luaPlayerAirbaseInit	function		before
+luaPlayerAirbaseManager	function		before
+luaPressDisabledInput	function		before
+luaPrioritySelect	function		before
+luaPrioritySelectNearest	function		before
+luaPutToRecon	function		before
+luaRangeTargetsSpawned	function		before
+luaRangeTargetsTick	function		before
+luaReEnableSmoke	function		before
+luaRegisterCheckpointData	function		before
+luaReloadCueGuns	function		before
+luaReloadCueLog	function		before
+luaReloadCuePlay	function		before
+luaReloadCueThink	function		before
+luaReloadHelpers	function		before
+luaReloadMission	function		before
+luaRemoveAllFromStocks	function		before
+luaRemoveByName	function		before
+luaRemoveDeadsFromTable	function		before
+luaRemoveElements	function		before
+luaRemoveEmptyPlanes	function		before
+luaRemoveLandedUnitsFromTable	function		before
+luaRemoveSmoke	function		before
+luaRestoreHints	function		before
+luaRestoreLandforts	function		before
+luaRestorePlanesAndStocks	function		before
+luaRnd	function		before
+luaRound	function		before
+luaSetCountdown	function		before
+luaSetMultiMessages	function		before
+luaSetMultiMessagesQuit	function		before
+luaSetMultiMessagesSurrender	function		before
+luaSetNarrativeParam	function		before
+luaSetNarrativeSticks	function		before
+luaSetPartyInvincible	function		before
+luaSetScriptTarget	function		before
+luaSetUnlockLvl	function		before
+luaSetUnlockName	function		before
+luaShipyardManager	function		before
+luaShipyardManagerGetUnits	function		before
+luaShipyardManagerInit	function		before
+luaShipyardManager_think	function		before
+luaShot	function		before
+luaShotEntries	function		before
+luaShutUp	function		before
+luaSmartAddLoop	function		before
+luaSmartAutoControl	function		before
+luaSmartAutoShip	function		before
+luaSmartAutoShot	function		before
+luaSmartBoot	function		before
+luaSmartCanAskTarget	function		before
+luaSmartClamp	function		before
+luaSmartDist	function		before
+luaSmartFire	function		before
+luaSmartHoldFire	function		before
+luaSmartInFlight	function		before
+luaSmartInit	function		before
+luaSmartInput	function		before
+luaSmartLauncher	function		before
+luaSmartLauncherAt	function		before
+luaSmartLerp	function		before
+luaSmartLocked	function		before
+luaSmartLog	function		before
+luaSmartLogWeapon	function		before
+luaSmartManualFire	function		before
+luaSmartOwnShips	function		before
+luaSmartParty	function		before
+luaSmartPerf	function		before
+luaSmartPickTargets	function		before
+luaSmartRand	function		before
+luaSmartSelected	function		before
+luaSmartShipList	function		before
+luaSmartStart	function		before
+luaSmartStep	function		before
+luaSmartThink	function		before
+luaSmartTick	function		before
+luaSmokeDropOver	function		before
+luaSmokeScreenButtonPressed	function		before
+luaSmokeV2Blocked	function		before
+luaSmokeV2ClearAll	function		before
+luaSmokeV2Drop	function		before
+luaSmokeV2Hidden	function		before
+luaSmokeV2Init	function		before
+luaSmokeV2Inv	function		before
+luaSmokeV2Log	function		before
+luaSmokeV2RadarFull	function		before
+luaSmokeV2RadarQ	function		before
+luaSmokeV2Ships	function		before
+luaSmokeV2Think	function		before
+luaSortByDistance	function		before
+luaSortByDistance2	function		before
+luaSpawn	function		before
+luaSpawnDelayed	function		before
+luaSpawnDelayedTimer	function		before
+luaSpawnSmoke	function		before
+luaSquadronSupply	function		before
+luaStandardAirburst	function		before
+luaStandardClosestApproach	function		before
+luaStandardControl	function		before
+luaStandardEarly	function		before
+luaStandardGetPlane	function		before
+luaStandardImpact	function		before
+luaStandardLog	function		before
+luaStandardPlaneByID	function		before
+luaStandardStep	function		before
+luaStandardTargetVel	function		before
+luaStartConvoy	function		before
+luaStartCountdown	function		before
+luaStartDialog	function		before
+luaStopAndGoConvoy	function		before
+luaStopConvoy	function		before
+luaSubControl	function		before
+luaSubDecoy	function		before
+luaSubDecoyKey	function		before
+luaSubDecoyLeft	function		before
+luaSubDecoyNext	function		before
+luaSubDeferredTick	function		before
+luaSubFireKey	function		before
+luaSubHatchClose	function		before
+luaSubHatchOpen	function		before
+luaSubHatchYaw	function		before
+luaSubKey	function		before
+luaSubLaunchAt	function		before
+luaSubLaunchEffects	function		before
+luaSubMagazine	function		before
+luaSubMissileKey	function		before
+luaSubMissileSpawned	function		before
+luaSubSalvo	function		before
+luaSubSpawnMissile	function		before
+luaSubSurfaceSmoke	function		before
+luaSumTables	function		before
+luaSumTablesIndex	function		before
+luaSurrender	function		before
+luaTimetable	function		before
+luaTomahawkTargetAllowed	function		before
+luaTorpAvoid	function		before
+luaTorpControl	function		before
+luaTorpControlSide	function		before
+luaTorpCount	function		before
+luaTorpDecoy	function		before
+luaTorpDepth	function		before
+luaTorpLeadTime	function		before
+luaTorpOwnNear	function		before
+luaTorpPick	function		before
+luaTorpPoint	function		before
+luaTorpShip	function		before
+luaTorpStep	function		before
+luaTorpTrack	function		before
+luaTorpedoReloader	function		before
+luaTubeDoorAim	function		before
+luaTubeDoorFireKey	function		before
+luaTubeDoorTick	function		before
+luaTubePut	function		before
+luaTypeFilter	function		before
+luaUltraSysAt	table		before
+luaUltraSysDiag	function		before
+luaUltraSysFail	table		before
+luaUltraSysFallback	function		before
+luaUltraSysLua_CIWSControl	function		before
+luaUltraSysLua_JetAiTick	function		before
+luaUltraSysLua_LibertyBreakThink	function		before
+luaUltraSysLua_MslObserveTick	function		before
+luaUltraSysLua_ReloadCueThink	function		before
+luaUltraSysLua_SmartAutoControl	function		before
+luaUltraSysLua_SmokeV2Think	function		before
+luaUltraSysLua_StandardControl	function		before
+luaUltraSysLua_SubControl	function		before
+luaUltraSysLua_TubeDoorTick	function		before
+luaUltraSysN	table		before
+luaUltraSysWrap	table		before
+luaUnitRedistribution	function		before
+luaVlsGhost	function		before
+luaVlsMovePlanes	function		before
+luaVlsPlaneLog	function		before
+luaWeatherCrew	function		before
+luaWeatherNudge	function		before
+luaWeatherRecon	function		before
+luaWeatherTick	function		before
+luaWeatherTorps	function		before
+luaWriteCamState	function		before
+luaWriteCheckpointData	function		before
+math	table		before
+merge_tables	function		before
+newproxy	function		before
+next	function		before
+os	table		before
+pairs	function		before
+pcall	function		before
+print	function		before
+random	function		before
+rawequal	function		before
+rawget	function		before
+rawset	function		before
+recon	table		before
+select	function		before
+setfenv	function		before
+setmetatable	function		before
+string	table		before
+table	table		before
+thisTable	table		before
+tonumber	function		before
+tostring	function		before
+type	function		before
+unpack	function		before
+xpcall	function		before

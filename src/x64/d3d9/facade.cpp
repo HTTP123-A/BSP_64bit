@@ -2,12 +2,14 @@
 #include "facade.h"
 #include "short.h"
 #include "ring.h"
+#include "player_root.h"
+#include "monitor_read.h"
 #include <string>
 #pragma comment(lib, "user32.lib")
 namespace x32 { const std::string& home(); }   // runtime/home.cpp: the exe's folder or G64_HOME
 namespace x32::gfx {
 #include "caps_table.inc"
-static const std::string& ini() { static const std::string f = [] { char p[MAX_PATH]; if (GetEnvironmentVariableA("G64_D3D9_INI", p, MAX_PATH)) return std::string(p); return x32::home() + "boot\\d3d9.ini"; }(); return f; }
+static const std::string& ini() { static const std::string f = [] { char p[MAX_PATH]; if (GetEnvironmentVariableA("G64_D3D9_INI", p, MAX_PATH)) return std::string(p); return home_file("boot/d3d9.ini"); }(); return f; }
 int cfg(const char* key, int def) { return (int)GetPrivateProfileIntA("d3d9", key, def, ini().c_str()); }
 int cfg_in(const char* section, const char* key, int def) { return (int)GetPrivateProfileIntA(section, key, def, ini().c_str()); }   // [perf] threads
 std::string cfg_text(const char* key) { char b[1024]; GetPrivateProfileStringA("d3d9", key, "", b, sizeof b, ini().c_str()); return b; }
@@ -64,13 +66,28 @@ static const u32 RGB32 = D3DFMT_X8R8G8B8;
 static const std::vector<D3DDISPLAYMODE>& modes() {                 // what Windows reports for 32 bits per pixel, each size and rate once, small to large
     static const std::vector<D3DDISPLAYMODE> v = [] {
         std::vector<D3DDISPLAYMODE> r; DEVMODEW m{}; m.dmSize = sizeof m;
+#if !defined(_WIN32)
+        // scaling 25.12: the window system is asked to start now: the game wants the sizes before it makes its window, so the list was always the built-in
+        // one (12 sizes on every monitor). Off screen (test flights): every usual size, there is no monitor to fit.
+        if (!cfg("offscreen", 0) && x32::screen_index) if (const int at = x32::screen_index(); at >= 0) { d3d9p_wanted() = at; d3d9p_fitMonitor() = true; }
+#endif
         for (DWORD i = 0; EnumDisplaySettingsW(nullptr, i, &m); ++i) {
             if (m.dmBitsPerPel != 32 || (m.dmDisplayFlags & DM_INTERLACED)) continue; const D3DDISPLAYMODE d{m.dmPelsWidth, m.dmPelsHeight, m.dmDisplayFrequency, D3DFMT_X8R8G8B8};
             auto before = [](const D3DDISPLAYMODE& a, const D3DDISPLAYMODE& b) { return a.Width != b.Width ? a.Width < b.Width : a.Height != b.Height ? a.Height < b.Height : a.RefreshRate > b.RefreshRate; };
             size_t k = 0; while (k < r.size() && before(r[k], d)) ++k; if (k == r.size() || before(d, r[k])) r.insert(r.begin() + k, d);
         }
+#if defined(_WIN32)
+        x32::video::g_monitorRead = !r.empty();                    // Windows lists what the monitor can show (and what the driver scales down, if the player asked it to)
+#else
+        x32::video::g_monitorRead = d3d9p_monitorRead();
+#endif
         if (r.empty()) for (auto s : {SIZE{800, 600}, SIZE{1024, 768}, SIZE{1280, 720}, SIZE{1920, 1080}}) r.push_back({(UINT)s.cx, (UINT)s.cy, 60, D3DFMT_X8R8G8B8});
-        glog("d3d9: %u display modes", (u32)r.size()); return r; }();
+        // harness 24.12 (train1 shimmer: -Res 1280x720 gave a 640x480 device on LG / Lenovo / win4060): Windows session 0 and a hidden desktop list 18 modes
+        // without 1280x720, and the game takes 640x480 for an options.txt size that is no mode. d3d9.ini res=WxH (tools/win4060/hidden_run.ps1 -Res) adds that size.
+        if (const std::string w = cfg_text("res"); !w.empty()) { UINT rw = 0, rh = 0; if (sscanf(w.c_str(), "%ux%u", &rw, &rh) == 2 && rw >= 320 && rh >= 200 && rw <= 7680 && rh <= 4320) {
+            bool have = false; for (const auto& d : r) have |= d.Width == rw && d.Height == rh; if (!have) { size_t k = 0; while (k < r.size() && (r[k].Width < rw || (r[k].Width == rw && r[k].Height < rh))) ++k; r.insert(r.begin() + k, {rw, rh, 60, D3DFMT_X8R8G8B8}); }
+            glog("d3d9: res=%ux%u (d3d9.ini): %s", rw, rh, have ? "already a mode" : "added to the modes"); } else glog("d3d9: res=%s (d3d9.ini) is no WxH size, ignored", w.c_str()); }
+        glog("d3d9: %u display modes, up to %ux%u", (u32)r.size(), r.back().Width, r.back().Height); return r; }();
     return v;
 }
 static u32 d_count(Direct3D*) { return 1; }

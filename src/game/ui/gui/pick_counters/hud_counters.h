@@ -276,11 +276,13 @@ inline void __fastcall applyCounterMessage(HudCountersScreen* self, int /*edx*/,
     units.capacity = 0;
     for (int32_t i = 0; i < message->units.size; ++i) {
         void* const unit = entityOfHandle(static_cast<uint16_t*>(message->units.data)[i]);
+        if (unit == nullptr) continue;                                                     // dead since the message was made
         if (units.size == units.capacity) game::tmplPtrArrayReserve(&units, grownCapacity(units.capacity));
         Ptr32<void>* const slot = static_cast<Ptr32<void>*>(units.data) + units.size;
         if (slot != nullptr) *slot = unit;
         ++units.size;
     }
+    if (units.size == 0) { game::freeArray(static_cast<Ptr32<void>*>(units.data)); return; }   // the counter takes the name and the picture of the first one
     NativeString label{};                                                                  // the callee frees it
     assignString(&label, &message->label);
     game::hudCountersShowUnitHP(self, &units, label);

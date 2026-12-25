@@ -8,7 +8,7 @@ namespace {
 enum { kCategoryCount = 19 };
 const Ref<char>* partyNames() { return &game::global<Ref<char>>(exe::var::mission::partyNames); }
 const Ref<char>* categoryNames() { return &game::global<Ref<char>>(exe::var::ship::categoryNamed); }
-// an unknown name is the number behind the last one, as in the game
+// an unknown name is the number behind the last one, as in the game; readLevel leaves it out
 s32 indexOf(const char* name, const Ref<char>* names, s32 count) {
     for (s32 i = 0; i < count; ++i) if (game::compareNames(names[i] ? names[i].get() : "", name) == 0) return i;
     return count;
@@ -55,8 +55,8 @@ void readMap(const Archive& archive, const char* name, NamedNumbers& map) {
 // ---- maps by number: LEVELS says whose name each level has, from the outside to the inside
 using NumberNames = const Ref<char>* (*)();
 using NameNumber = s32 (*)(const Archive::Names::Entry&);
-struct Level { NumberNames names; NameNumber indexOf; };
-constexpr Level kParty{partyNames, partyOf}, kCategory{categoryNames, categoryOf};
+struct Level { NumberNames names; NameNumber indexOf; s32 count; };
+constexpr Level kParty{partyNames, partyOf, kPartyCount}, kCategory{categoryNames, categoryOf, kCategoryCount};
 
 void writeLevel(const Archive& archive, const Counts& map, const Level* level) { for (const auto& item : map) archive.write(level->names()[item.key], item.value); }
 void writeLevel(const Archive& archive, const Tree<Keyed<float>>& map, const Level* level) { for (const auto& item : map) archive.writeUnlessZero(level->names()[item.key], item.value); }
@@ -77,6 +77,10 @@ template <class T> auto& placeOf(Tree<Keyed<Tree<T>>>& map, const s32* keys) { r
 template <class MAP> void readLevel(const Archive& archive, MAP& map, const Level* levels, int depth, int count, s32* keys) {
     for (const auto& entry : Archive::Names(archive)) {
         keys[depth] = levels[depth].indexOf(entry);
+        if (keys[depth] >= levels[depth].count) {                         // memreview: a party or category of other game data: the next save looked for its name behind the table
+            x32::glog("saved scores: \"%s\" is no name of this game, it is left out", entry.name ? entry.name.get() : "");
+            continue;
+        }
         if (depth + 1 == count) archive.read(entry.key(), placeOf(map, keys));
         else {
             const ArchivePart part(archive, entry.key());

@@ -38,7 +38,7 @@
 | LG Gram | light flights | Check the battery first. Root `C:\BSP_hidden`, no python there. |
 | Lenovo laptop | flights (Windows, `C:\BSP_old\hidden`) | Two locks: its own machine lock and the shared Lenovo lock. Hidden by default; `W4060_VISIBLE=1` = a visible run in the logged-on session (one-shot task, deleted after); refused on every other machine. |
 | big (Linux, RTX 3080) | primary Linux build + flights, render checks | `/mnt/bspfast` for hot data; the root disk is full, cold data to the NAS. |
-| pctest (Linux, RTX 2080 Ti) | second Linux flight machine (pc_m1..m4) | through the jump host only. |
+| pctest (Linux, RTX 2080 Ti) | second Linux flight machine (pc_m1..m4); bad RAM: flights only, no build | through the jump host only. |
 | A40 (shared, 112 threads) | build farm, faultsim | up to 100 threads, nice 19, only `~/bsp_farm`. |
 
 Addresses and account names are not in this repository: they come from untracked files (`out/*_ssh.txt`, `tools/win4060/machines/lenovo.env`, `privacy_patterns.local.txt`).
@@ -49,7 +49,7 @@ Addresses and account names are not in this repository: they come from untracked
 |---|---|---|
 | A test machine (win4060, main, lg, lenovo) | `bsp.py lock w4060 acquire OWNER --wait S` with `W4060_MACHINE=<name>`; folder `<root>\w4060.lock` on the machine | every flight (`release.py fly` holds it as `release:<N>`) |
 | The shared Lenovo lock | `bsp.py lock lenovo ...` | Lenovo flights (with the machine lock) |
-| Heavy build (main PC) | `.git/bsp_heavy_build.*` (player.py) | one core/modules/link build at a time; an experiment build yields at the next unit to a waiting product build |
+| Heavy build (main PC) | `.git/bsp_heavy_build.*` (player.py) | one core/modules/link build at a time, in ticket order (24.12, `heavy_queue.py`): release build, train build (`TRAIN=1` or worktree `C:/BSP/w/train*`), interrupted experiment, experiment; an experiment build yields at the next unit to a waiting release or train build. Queue: `python -B tools/build/heavy_queue.py`; test `test_heavy_fifo.py` |
 | Progress page files | `web.py` (own lock) | one writer at a time |
 
 **Stale rule** (printed by `bsp.py lock machines` and `lock ... status`): heartbeat older than 30 min = STALE, the next `acquire` moves it aside (kept as `*.lock.stale_<time>`) and takes it: just run the flight. Held more than 2 h and still beating = LONG HOLD: if that job is over or hung, stop its process (pid and host are in the line); never delete the lock folder by hand. The holder of a long job calls `refresh TOKEN` between steps.
@@ -58,13 +58,15 @@ Addresses and account names are not in this repository: they come from untracked
 
 1. **Branches.** Each change is a branch from `b20rel` in `C:\BSP\w\<name>`, committed with its own check (a planted fault proves the check works). Agents never push.
 2. **Integration agent.** Merges the finished branches into `b20rel` in `C:\BSP\g2d_wt` (list kept in the coordinator's to-do, e.g. `C:\BSP\w\b208\out\B209_TODO.md`), runs the unit checks of the merged parts, commits.
-3. **Data.** `python -B build_release.py --out <DIR> --id <ID>` in the data stage (builds from the clean game, never from `out\game`), then its `--check`.
-4. **Build.** `bsp.py release build N --data <DIR>\overlay` (background; ~1-2 h). Steps: tree (clean, contains `main`, no private words in the tree that install would publish - checked now at the start, 23.12), player (`player.py --no-checks`, the owner's 22.12 rule; `--checks` runs them), freeze, pack (`pack_player.py`, DLSS SDK from `dlss_sdk` of the config), imports, gate (faultsim judge). A pack that fails or dies moves its half package to `out\package\_failed\` so the same command runs again.
+3. **Data.** `python -B build_release.py --out <DIR> --id <ID>` in the data stage (builds from the clean game, never from `out\game`), then the same line with `--check`: every check runs (a failure hides no other), table at the end and in `<DIR>\check_table.tsv`, one log each in `<DIR>\check_logs`, exit 1 if any failed; `--only NAME,NAME` repeats some. Without `--out` it stops. K4 / K2 / K3 `IC_...` missing = the stage is older than the tree: build it again, do not edit the tables.
+4. **Build.** `bsp.py release build N --data <DIR>\overlay` (background; ~1-2 h). Steps: tree (clean, contains `main`, no private words in the tree that install would publish - checked now at the start, 23.12), player (`player.py --no-checks`, the owner's 22.12 rule; `--checks` runs them; the names check still runs beside the compiler and only warns: look for `*** NAMES CHECK` in the last lines, its limits only go down), freeze, pack (`pack_player.py`, DLSS SDK from `dlss_sdk` of the config), imports, gate (faultsim judge). A pack that fails or dies moves its half package to `out\package\_failed\` so the same command runs again.
 5. **Fly.** `bsp.py release fly N`: smoke IJN12, USN10 torpedoes, TRN9 missiles, MENU_MOUSE, CHECKPOINT, SIEGE_REL, hidden, on the first free machine; flies only what has no PASS with this exe, this game data and this data overlay. One PASS of each is enough (owner 20.12: fewer flights).
 6. **Install.** `bsp.py release install N --note "what is new"`: game closed, gate PASS (or `--waive gate --why "<owner's words>"`), flights PASS; snapshot, install, compare every file, then the data overlay with its backup; `main` moves, `publish` is made (not pushed), one line in the handoff.
 7. **Web.** `bsp.py web row MATCH --pct N --eta T --note T`, `web news "CÀI N: ..."`, `web pic FILE "caption"`, `web push`. `bsp.py web show` first: it warns about old "Đang làm gì" lines.
 
 Linux: the same verbs with `L20.x --linux` (package and flights on big and pctest, install = `~/bsp_release/current`, `rollback` exists).
+
+Linux package copies (24.12, pctest has bad RAM): `m7_pack.sh` writes the package id (sha256 of its manifest, taken on the build host) to `out/linux_pkg_id/<lane>.txt`. Copy with `src/x64/clean/linux/boot/pkg_copy.sh a40:DIR pctest:DIR ID`: every file is compared on both sides, about 15 s a side, and a damaged copy gets no name. Any other folder (game data, shader cache): `bsppkg.py list` on the machine with the source, `bsppkg.py files DIR --list FILE` on the copy. Never build or pack on pctest, never take a hash from pctest as the reference.
 
 ## 4. Agent jobs
 

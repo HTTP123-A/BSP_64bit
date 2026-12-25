@@ -25,10 +25,12 @@ weapon_kinds	on	0 functions equal to the exe in the writer tests, 68 off below
 weapon_devices	on	0 functions equal to the exe in the writer tests, 23 off below
 weapon_births	on	51 functions equal to the exe in the writer tests, 0 off below
 008FFF20	on	torpedo crew: 722 runs equal, all 765 instructions, 8 of 8 planted faults found
-00902920	on	bullet crew: 1,574 runs equal, 542 of 552 instructions, 7 of 7 planted faults found
-009030C0	off	shell crew: 2 of 1,528 runs differ, one with plain numbers
-008FC080	off	depth charge crew: 2 of 816 runs differ, only where the game has no number (nan)
-008FFA20	off	spotter: 6 of 800 runs differ, only where the game has no number (nan)
+006DEF30	on	artillery crew, which targets it takes: linux/crews.sh
+006DF520	on	artillery crew: 4,000 cases of 8 steps equal, 10 planted faults found (linux/crews.sh)
+00902920	on	light gun crew: 3,876 cases of 8 steps equal, planted faults found (linux/crews.sh)
+009030C0	on	naval gun crew: 3,876 cases of 8 steps equal, planted faults found (linux/crews.sh)
+008FC080	on	depth charge crew: 4,000 cases of 8 steps equal, planted fault found (linux/crews.sh)
+008FFA20	on	spot crew: 3,926 cases of 8 steps equal, planted fault found; not tested: the director that forbids anti-air (linux/crews.sh)
 0071DB50	on	copyTarget: equal in the writer test
 00835610	on	applySettingToo: equal in the writer test
 00835740	on	makeFireTargetMessage: equal in the writer test

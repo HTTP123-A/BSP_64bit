@@ -15,7 +15,6 @@ struct Object_8;
 struct LegacySboString;
 struct Math;
 struct Vector3f;
-struct Vector2f;
 struct ClockTimestamp;
 struct Object_13;
 struct Object_14;
@@ -97,11 +96,6 @@ struct Vector3f {
     float field_8;
 };
 static_assert(sizeof(Vector3f) == 0xC);
-struct Vector2f {
-    float field_0;
-    float field_4;
-};
-static_assert(sizeof(Vector2f) == 0x8);
 struct ClockTimestamp {
     u32 ticks;
     s32 field_4;

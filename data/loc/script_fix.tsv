@@ -1,0 +1,6 @@
+script	old	new	times	reason
+scripts/missions/usn/LOMP/04_hunt_for_cruiser.lua	luaMissionFailedNew(ship[1], "")	luaMissionFailedNew(ship[1], "missionglobals.obj_fail")	1	the defeat screen had no text at all
+scripts/missions/usn/LOMP/04_hunt_for_cruiser.lua	luaMissionFailedNew(Mission.Catalina, "")	luaMissionFailedNew(Mission.Catalina, "missionglobals.obj_fail")	1	the defeat screen had no text at all
+scripts/missions/COTP-USN/us_osumi.lua	string.format("%.2f",capCount)	string.format("%d",capCount)	1	a count of whole things was written with two decimals: "2.00"
+scripts/missions/COTP-USN/us_fiji.lua	string.format("%.2f",capCount)	string.format("%d",capCount)	1	a count of whole things was written with two decimals: "2.00"
+scripts/missions/COTP-USN/sol_strike.lua	string.format("%.2f",Mission.LocsSecured)	string.format("%d",Mission.LocsSecured)	1	a count of whole things was written with two decimals: "2.00"

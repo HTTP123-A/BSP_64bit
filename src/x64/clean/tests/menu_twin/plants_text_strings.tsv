@@ -1,0 +1,46 @@
+ends: 4 is 8	own/text/string_functions.cpp	destroyNameAt4, destroyStringAt<4>	destroyNameAt4, destroyStringAt<8>
+ends: another 4 is 0	own/text/string_functions.cpp	destroyStringAt4, destroyStringAt<4>	destroyStringAt4, destroyStringAt<0>
+ends: the third 4 is C	own/text/string_functions.cpp	destroyTextAt4, destroyStringAt<4>	destroyTextAt4, destroyStringAt<0xC>
+ends: C is 14	own/text/string_functions.cpp	destroyStringAtC, destroyStringAt<0xC>	destroyStringAtC, destroyStringAt<0x14>
+ends: 14 is C	own/text/string_functions.cpp	destroyStringAt14, destroyStringAt<0x14>	destroyStringAt14, destroyStringAt<0xC>
+ends: 54 is 50	own/text/string_functions.cpp	destroyStringAt54, destroyStringAt<0x54>	destroyStringAt54, destroyStringAt<0x50>
+ends: 0 is 4	own/text/string_functions.cpp	destroyPooledString, destroyStringAt<0>	destroyPooledString, destroyStringAt<4>
+ends: the wide text is a narrow one	own/text/string_functions.cpp	field<WideString>(object, 8)	field<String>(object, 8)
+part: its first word stays	own/text/string_functions.cpp	    field<u32>(part, 0) = 0;\n	
+subscription: the table stays	own/text/string_functions.cpp	    s->table = exe::var::rdata::subscriptionVtable;\n	
+copy: no string is a fault	own/text/string_functions.cpp	if (s) s->construct(*from);	s->construct(*from);
+copy: a copy of itself stays	own/text/string_functions.cpp	if (s) s->construct(*from);	if (s && s != from) s->construct(*from);
+copy into: answers the source	own/text/string_functions.cpp	out->construct(*s); return out; }\nString* constructCharacter	out->construct(*s); return const_cast<String*>(s); }\nString* constructCharacter
+character: a 0 is no character	own/text/string_functions.cpp	s->construct({&character, 1}); return s;	s->construct({&character, character ? 1u : 0u}); return s;
+number: without a temporary	own/text/string_functions.cpp	    s->construct(number);\n    return s;	    s->construct(number.view().substr(0));\n    s->characters.get()[0] ^= 1;\n    return s;
+unsigned: signed	own/text/string_functions.cpp	constructNumber<uint32_t>),	constructNumber<int32_t>),
+signed: unsigned	own/text/string_functions.cpp	constructNumber<int32_t>),	constructNumber<uint32_t>),
+named value: the name is not given back	own/text/string_functions.cpp	    name.destroy();\n    return n;	    return n;
+named value: room for two	own/text/string_functions.cpp	n->values.append(value);	n->values.reserve(2); n->values.append(value);
+fill: the whole text	own/text/string_functions.cpp	std::memset(s->characters.get() + before, with, static_cast<u32>(s->length) - before)	std::memset(s->characters.get(), with, static_cast<u32>(s->length))
+fill: one short	own/text/string_functions.cpp	with, static_cast<u32>(s->length) - before)	with, static_cast<u32>(s->length) - before - 1)
+upper case: z stays	own/text/string_functions.cpp	c <= 'z') c -=	c < 'z') c -=
+upper case: from the backquote on	own/text/string_functions.cpp	if (c >= 'a'	if (c >= '`'
+append: no temporary	own/text/string_functions.cpp	    const OwnedString one({&character, 1});\n    s->append(one.view());	    s->append({&character, 1});
+concat: into itself	own/text/string_functions.cpp	    out->construct(*s);\n    appendCharacter(out, character);	    if (out != s) out->construct(*s);\n    appendCharacter(out, character);
+insert: behind the end is nothing	own/text/string_functions.cpp	    at = std::min(at, before);	    if (at > before) return;
+insert: the place is signed	own/text/string_functions.cpp	    at = std::min(at, before);	    at = static_cast<u32>(std::max(0, std::min(static_cast<s32>(at), static_cast<s32>(before))));
+insert: the rest is overwritten	own/text/string_functions.cpp	    std::memmove(place + added, place, before - at);\n	
+prefix: no part is a fault	own/text/string_functions.cpp	return part && s->bytes()	return !part || s->bytes()
+prefix: only at the start	own/text/string_functions.cpp	hasAt(part, at); }	hasAt(part, 0); }
+split: empty parts, too	own/text/string_functions.cpp	        if (at == end) continue;\n	
+split: the last is lost	own/text/string_functions.cpp	        if (at == end) continue;	        if (at == end || end == static_cast<u32>(s->length)) continue;
+copy builder: the formats changed over	own/text/string_functions.cpp	b->integerFormat.construct(from->integerFormat)	b->integerFormat.construct(from->floatFormat)
+copy builder: no format for floats	own/text/string_functions.cpp	    b->floatFormat.construct(from->floatFormat);\n	    b->floatFormat.construct();\n
+pointer: small letters	own/text/string_functions.cpp	0x%08X	0x%08x
+fixed: no room for the end	own/text/string_functions.cpp	allocate(room + 1)	allocate(room)
+fixed: used stays	own/text/string_functions.cpp	    t->used = 0;\n	
+fixed destroy: the table stays	own/text/string_functions.cpp	    t->table = exe::var::text::fixedTextTable;\n    release	    release
+fixed append: full is too much	own/text/string_functions.cpp	if (t->used + count > t->room)	if (t->used + count >= t->room)
+fixed append: cut instead of left out	own/text/string_functions.cpp	    if (t->used + count > t->room) return t;	    count = std::min(count, t->room - t->used);
+fixed append: no end	own/text/string_functions.cpp	    t->characters.get()[t->used] = 0;\n	
+fixed integer: unsigned	own/text/string_functions.cpp	const NumberText number(value);	const NumberText number(static_cast<u32>(value));
+fixed string: one short	own/text/string_functions.cpp	append(t, from->text(), static_cast<u32>(from->length))	append(t, from->text(), static_cast<u32>(from->length) / 2)
+static: half the room	own/text/string_functions.cpp	kRoom = 1024	kRoom = 512
+static: the values start one later	own/text/string_functions.cpp	format + 4}	format + 8}
+static: answers the length	own/text/string_functions.cpp	    c.eax = exe::var::text::staticFormatBuffer;\n	

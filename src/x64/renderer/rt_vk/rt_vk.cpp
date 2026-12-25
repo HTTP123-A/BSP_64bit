@@ -1,4 +1,5 @@
-// rt_vk.cpp - see rt_vk.h. Linux (DXVK-native) only; on Windows every call reports "unavailable" (no Vulkan behind real D3D11).
+// rt_vk.cpp - see rt_vk.h. Linux (DXVK-native) only. Windows builds rt_dxr.cpp instead (renderer/build.py); the _WIN32 stubs below
+// (every call "unavailable") stay for other Windows tools that compile this file.
 #include "rt_vk.h"
 #include <cstdarg>
 #include <cstdio>
@@ -83,13 +84,21 @@ struct Api {
 #undef DECL
 } vk;
 
-struct Buf { VkBuffer b = VK_NULL_HANDLE; VkDeviceMemory m = VK_NULL_HANDLE; VkDeviceAddress addr = 0; void* map = nullptr; VkDeviceSize size = 0; };
+struct Buf { VkBuffer b = VK_NULL_HANDLE; VkDeviceMemory m = VK_NULL_HANDLE; VkDeviceAddress addr = 0; void* map = nullptr; VkDeviceSize size = 0;
+             VkDeviceSize off = 0; int pool = -1, chunk = -1; };   // pool >= 0: a piece of a pool's chunk (b, off), not its own allocation
+// 24.12: the buffers of the meshes (4-6 each) are cut from chunks, as rt_dxr.cpp does. One vkAllocateMemory each made ~2,000 vkFreeMemory calls in one
+// frame when the game's opening camera's meshes had not been drawn for 20 s: a freeze of 230 ms (RTX 2080 Ti) to 600 ms (A40) half a minute into
+// every mission; and ~4,500 live allocations are more than the 4,096 a driver has to allow.
+struct Chunk { Buf b; std::map<VkDeviceSize, VkDeviceSize> fr; };   // free ranges: offset -> size
+struct Pool { VkBufferUsageFlags usage; VkMemoryPropertyFlags props; std::vector<Chunk> ch; };
+constexpr VkDeviceSize kChunk = 16ull << 20;
 struct Blas { VkAccelerationStructureKHR as = VK_NULL_HANDLE; Buf store, vb, ib, uv; VkDeviceAddress asAddr = 0; uint32_t tex = 0;
               uint32_t vc = 0, prims = 0; bool removed = false, compacted = false; };
 // phase 4: BLAS builds are recorded into the next frame's command buffer (no CPU wait); temp buffers die with that slot's fence
 struct Pending { int id; Buf stage, uvStage, scratch; VkDeviceSize vb, ibs; };
 struct Trash { std::vector<Buf> bufs; std::vector<VkAccelerationStructureKHR> as; };   // tex: 0 opaque, n = alpha texture n - 1
 struct Img { VkImage img; VkImageLayout layout; VkImageView view; VkFormat fmt; ID3D11Texture2D* ref; };   // ref: the cache holds the D3D11 texture (phase 5, see image())
+struct MeshRef { VkDeviceAddress as, va, ia, uva; uint32_t tex; };   // what an instance needs of its mesh, side by side (Blas is 7 cache lines: a miss or two per instance)
 struct InstInfo { uint64_t vaddr, iaddr, uvaddr; uint32_t rgba, tex; float prev[12]; };   // std430: 80 bytes (rt_shade.comp): prev = last frame's 3x4 rows
 constexpr uint32_t kAlphaTex = 64;
 struct PC { float invVP[16]; float cam[4]; float sun[4]; int32_t p[4]; float q[4]; };
@@ -109,7 +118,7 @@ struct State {
     VkCommandPool pool = VK_NULL_HANDLE; VkCommandBuffer once = VK_NULL_HANDLE; VkFence onceFence = VK_NULL_HANDLE;
     VkSampler sampler = VK_NULL_HANDLE, alphaSampler = VK_NULL_HANDLE; std::vector<Img> alphaImgs; VkDescriptorSetLayout dsl = VK_NULL_HANDLE; VkPipelineLayout pl = VK_NULL_HANDLE; VkPipeline pipe = VK_NULL_HANDLE;
     VkDescriptorPool dpool = VK_NULL_HANDLE; VkQueryPool qp = VK_NULL_HANDLE;
-    std::vector<Blas> meshes; std::vector<Instance> insts; Slot slot[kSlots]; uint32_t next = 0; int lastSlot = -1;
+    std::vector<Pool> pools; std::vector<Blas> meshes; std::vector<MeshRef> ref; struct InstList { const Instance* p = nullptr; size_t n = 0; size_t size() const { return n; } const Instance* begin() const { return p; } const Instance* end() const { return p + n; } } insts; Slot slot[kSlots]; uint32_t next = 0; int lastSlot = -1;
     std::map<uint64_t, Img> imgs; std::vector<std::pair<uint64_t, Img>> deadImgs; Stats st; std::vector<std::pair<uint64_t, int>> graveyard; uint64_t traces = 0;
     std::vector<DynMesh> dyn; std::vector<float> dynXyz; std::vector<uint32_t> dynIdx;   // 23.12: next trace's dynamic meshes (copied; xyz / idx are offsets into dynXyz / dynIdx)
     std::vector<Pending> pending; std::vector<std::pair<int, VkDeviceSize>> toCompact; VkQueryPool cqp = VK_NULL_HANDLE;   // compacted sizes   // (trace count when removed, mesh)   // views by VkImage (the game recreates its targets: a D3D11 pointer may come back as another image)
@@ -182,6 +191,7 @@ uint32_t memType(uint32_t bits, VkMemoryPropertyFlags want) {
     for (uint32_t i = 0; i < S.mem.memoryTypeCount; i++) if ((bits & (1u << i)) && (S.mem.memoryTypes[i].propertyFlags & want) == want) return i;
     return UINT32_MAX;
 }
+void freeBuf(Buf& b);
 bool mkBuf(Buf& b, VkDeviceSize size, VkBufferUsageFlags usage, VkMemoryPropertyFlags props) {
     b.size = size;
     VkBufferCreateInfo bi{VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO}; bi.size = size; bi.usage = usage | VK_BUFFER_USAGE_SHADER_DEVICE_ADDRESS_BIT;
@@ -200,7 +210,27 @@ bool mkBuf(Buf& b, VkDeviceSize size, VkBufferUsageFlags usage, VkMemoryProperty
     VkBufferDeviceAddressInfo da{VK_STRUCTURE_TYPE_BUFFER_DEVICE_ADDRESS_INFO}; da.buffer = b.b; b.addr = vk.vkGetBufferDeviceAddress(S.dev, &da);
     return true;
 }
-void freeBuf(Buf& b) { if (b.b) vk.vkDestroyBuffer(S.dev, b.b, nullptr); if (b.m) vk.vkFreeMemory(S.dev, b.m, nullptr); b = Buf{}; }
+// a piece of a chunk (first fit, 256-byte steps: what acceleration structures and scratch need); a chunk per kind of buffer, larger for a larger request
+bool mkSub(Buf& b, VkDeviceSize size, VkBufferUsageFlags usage, VkMemoryPropertyFlags props) {
+    const VkDeviceSize want = (std::max<VkDeviceSize>(size, 1) + 255) & ~255ull; size_t p = 0;
+    while (p < S.pools.size() && (S.pools[p].usage != usage || S.pools[p].props != props)) p++;
+    if (p == S.pools.size()) S.pools.push_back({usage, props, {}});
+    Pool& P = S.pools[p];
+    auto cut = [&](size_t c, std::map<VkDeviceSize, VkDeviceSize>::iterator it) {
+        Chunk& C = P.ch[c]; const VkDeviceSize o = it->first, rest = it->second - want; C.fr.erase(it); if (rest) C.fr[o + want] = rest;
+        b = Buf{}; b.b = C.b.b; b.addr = C.b.addr + o; b.map = C.b.map ? (char*)C.b.map + o : nullptr; b.size = size; b.off = o; b.pool = (int)p; b.chunk = (int)c; };
+    for (size_t c = 0; c < P.ch.size(); c++) for (auto it = P.ch[c].fr.begin(); it != P.ch[c].fr.end(); ++it) if (it->second >= want) { cut(c, it); return true; }
+    Chunk C; if (!mkBuf(C.b, std::max(kChunk, want), usage, props)) { freeBuf(C.b); return false; }
+    C.fr[0] = C.b.size; P.ch.push_back(std::move(C)); cut(P.ch.size() - 1, P.ch.back().fr.begin()); return true;
+}
+void freeSub(Buf& b) {
+    auto& fr = S.pools[b.pool].ch[b.chunk].fr; VkDeviceSize o = b.off, s = (std::max<VkDeviceSize>(b.size, 1) + 255) & ~255ull; auto nx = fr.lower_bound(o);
+    if (nx != fr.end() && nx->first == o + s) { s += nx->second; nx = fr.erase(nx); }
+    if (nx != fr.begin()) { auto pv = std::prev(nx); if (pv->first + pv->second == o) { o = pv->first; s += pv->second; fr.erase(pv); } }
+    fr[o] = s; b = Buf{};
+}
+void freeBuf(Buf& b) { if (b.pool >= 0) { freeSub(b); return; } if (b.b) vk.vkDestroyBuffer(S.dev, b.b, nullptr); if (b.m) vk.vkFreeMemory(S.dev, b.m, nullptr); b = Buf{}; }
+const VkBufferUsageFlags kGeo = VK_BUFFER_USAGE_ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY_BIT_KHR | VK_BUFFER_USAGE_STORAGE_BUFFER_BIT | VK_BUFFER_USAGE_TRANSFER_DST_BIT;   // vertices, indices, UVs
 const VkMemoryPropertyFlags kDev = VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT, kHost = VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT;
 
 void submit(VkCommandBuffer cb, VkFence fence) {   // after D3D11's pending work, on DXVK's queue, with DXVK's submissions paused
@@ -379,6 +409,7 @@ void shutdown() {
         if (S.sampler) vk.vkDestroySampler(S.dev, S.sampler, nullptr); if (S.alphaSampler) vk.vkDestroySampler(S.dev, S.alphaSampler, nullptr); if (S.qp) vk.vkDestroyQueryPool(S.dev, S.qp, nullptr); if (S.cqp) vk.vkDestroyQueryPool(S.dev, S.cqp, nullptr);
         for (auto& p : S.pending) { freeBuf(p.stage); freeBuf(p.uvStage); freeBuf(p.scratch); }
         for (auto& sl : S.slot) { for (auto& b : sl.trash.bufs) freeBuf(b); for (auto a : sl.trash.as) vk.vkDestroyAccelerationStructureKHR(S.dev, a, nullptr); }
+        for (auto& P : S.pools) for (auto& C : P.ch) freeBuf(C.b);   // after every piece of them
         if (S.onceFence) vk.vkDestroyFence(S.dev, S.onceFence, nullptr); if (S.pool) vk.vkDestroyCommandPool(S.dev, S.pool, nullptr);
     }
     if (S.interop) S.interop->Release();
@@ -400,8 +431,8 @@ static void recordBlasWork(VkCommandBuffer cb, Slot& sl, int s) {
     const uint32_t nb = (uint32_t)std::min<size_t>(S.pending.size(), kCq);
     if (nb) {
         for (uint32_t i = 0; i < nb; i++) { Pending& p = S.pending[i]; Blas& m = S.meshes[p.id];
-            VkBufferCopy c0{0, 0, p.vb}, c1{p.vb, 0, p.ibs}; vk.vkCmdCopyBuffer(cb, p.stage.b, m.vb.b, 1, &c0); vk.vkCmdCopyBuffer(cb, p.stage.b, m.ib.b, 1, &c1);
-            if (m.tex) { VkBufferCopy c2{0, 0, m.vc * 8ull}; vk.vkCmdCopyBuffer(cb, p.uvStage.b, m.uv.b, 1, &c2); } }
+            VkBufferCopy c0{p.stage.off, m.vb.off, p.vb}, c1{p.stage.off + p.vb, m.ib.off, p.ibs}; vk.vkCmdCopyBuffer(cb, p.stage.b, m.vb.b, 1, &c0); vk.vkCmdCopyBuffer(cb, p.stage.b, m.ib.b, 1, &c1);
+            if (m.tex) { VkBufferCopy c2{p.uvStage.off, m.uv.off, m.vc * 8ull}; vk.vkCmdCopyBuffer(cb, p.uvStage.b, m.uv.b, 1, &c2); } }
         memBarrier(cb, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_ACCESS_TRANSFER_WRITE_BIT, VK_PIPELINE_STAGE_ACCELERATION_STRUCTURE_BUILD_BIT_KHR | VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, VK_ACCESS_SHADER_READ_BIT);
         std::vector<VkAccelerationStructureGeometryKHR> gs(nb); std::vector<VkAccelerationStructureBuildGeometryInfoKHR> bis(nb);
         std::vector<VkAccelerationStructureBuildRangeInfoKHR> rs(nb); std::vector<const VkAccelerationStructureBuildRangeInfoKHR*> prs(nb);
@@ -425,8 +456,8 @@ static void recordBlasWork(VkCommandBuffer cb, Slot& sl, int s) {
     for (auto it = S.toCompact.begin(); it != S.toCompact.end() && nc < 16;) {   // 16 a frame: each needs a buffer allocation
         Blas& m = S.meshes[it->first]; const VkDeviceSize csz = it->second; it = S.toCompact.erase(it);
         if (m.removed || !m.as || m.compacted || !csz || csz >= m.store.size) continue;
-        Buf nbuf; if (!mkBuf(nbuf, csz, VK_BUFFER_USAGE_ACCELERATION_STRUCTURE_STORAGE_BIT_KHR, kDev)) continue;
-        VkAccelerationStructureCreateInfoKHR ci{VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_CREATE_INFO_KHR}; ci.buffer = nbuf.b; ci.size = csz; ci.type = VK_ACCELERATION_STRUCTURE_TYPE_BOTTOM_LEVEL_KHR;
+        Buf nbuf; if (!mkSub(nbuf, csz, VK_BUFFER_USAGE_ACCELERATION_STRUCTURE_STORAGE_BIT_KHR, kDev)) continue;
+        VkAccelerationStructureCreateInfoKHR ci{VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_CREATE_INFO_KHR}; ci.buffer = nbuf.b; ci.offset = nbuf.off; ci.size = csz; ci.type = VK_ACCELERATION_STRUCTURE_TYPE_BOTTOM_LEVEL_KHR;
         VkAccelerationStructureKHR nas; if (vk.vkCreateAccelerationStructureKHR(S.dev, &ci, nullptr, &nas) != VK_SUCCESS) { freeBuf(nbuf); continue; }
         VkCopyAccelerationStructureInfoKHR cp{VK_STRUCTURE_TYPE_COPY_ACCELERATION_STRUCTURE_INFO_KHR}; cp.src = m.as; cp.dst = nas; cp.mode = VK_COPY_ACCELERATION_STRUCTURE_MODE_COMPACT_KHR;
         vk.vkCmdCopyAccelerationStructureKHR(cb, &cp);
@@ -434,7 +465,7 @@ static void recordBlasWork(VkCommandBuffer cb, Slot& sl, int s) {
         S.st.blasBytes -= std::min<uint64_t>(S.st.blasBytes, m.store.size); S.st.blasBytes += csz; S.st.compactSaved += m.store.size - csz;
         m.as = nas; m.store = nbuf; m.compacted = true;
         VkAccelerationStructureDeviceAddressInfoKHR dai{VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_DEVICE_ADDRESS_INFO_KHR}; dai.accelerationStructure = nas;
-        m.asAddr = vk.vkGetAccelerationStructureDeviceAddressKHR(S.dev, &dai); nc++;
+        m.asAddr = vk.vkGetAccelerationStructureDeviceAddressKHR(S.dev, &dai); S.ref[&m - S.meshes.data()].as = m.asAddr; nc++;
     }
     if (nc) memBarrier(cb, VK_PIPELINE_STAGE_ACCELERATION_STRUCTURE_BUILD_BIT_KHR, VK_ACCESS_ACCELERATION_STRUCTURE_WRITE_BIT_KHR,
                        VK_PIPELINE_STAGE_ACCELERATION_STRUCTURE_BUILD_BIT_KHR | VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, VK_ACCESS_ACCELERATION_STRUCTURE_READ_BIT_KHR);
@@ -455,24 +486,23 @@ static int addMeshImpl(const float* xyz, const float* uvs, uint32_t vc, const ui
     const double t0 = nowMs();
     Blas m; Pending p{};
     const VkDeviceSize vb = vc * 12ull, ibs = ic * 4ull;
-    const VkBufferUsageFlags geo = VK_BUFFER_USAGE_ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY_BIT_KHR | VK_BUFFER_USAGE_STORAGE_BUFFER_BIT | VK_BUFFER_USAGE_TRANSFER_DST_BIT;
-    if (!mkBuf(m.vb, vb, geo, kDev) || !mkBuf(m.ib, ibs, geo, kDev) || !mkBuf(p.stage, vb + ibs, VK_BUFFER_USAGE_TRANSFER_SRC_BIT, kHost)) { say("addMesh: out of memory"); return -1; }
+    if (!mkSub(m.vb, vb, kGeo, kDev) || !mkSub(m.ib, ibs, kGeo, kDev) || !mkSub(p.stage, vb + ibs, VK_BUFFER_USAGE_TRANSFER_SRC_BIT, kHost)) { say("addMesh: out of memory"); return -1; }
     std::memcpy(p.stage.map, xyz, vb); std::memcpy((char*)p.stage.map + vb, idx, ibs);
-    if (tex) { if (!mkBuf(m.uv, vc * 8ull, VK_BUFFER_USAGE_STORAGE_BUFFER_BIT | VK_BUFFER_USAGE_TRANSFER_DST_BIT, kDev) || !mkBuf(p.uvStage, vc * 8ull, VK_BUFFER_USAGE_TRANSFER_SRC_BIT, kHost)) { say("addMesh: out of memory (uv)"); return -1; }
+    if (tex) { if (!mkSub(m.uv, vc * 8ull, kGeo, kDev) || !mkSub(p.uvStage, vc * 8ull, VK_BUFFER_USAGE_TRANSFER_SRC_BIT, kHost)) { say("addMesh: out of memory (uv)"); return -1; }
                std::memcpy(p.uvStage.map, uvs, vc * 8ull); m.tex = tex; }
     m.vc = vc; m.prims = ic / 3;
     VkAccelerationStructureGeometryKHR g; VkAccelerationStructureBuildGeometryInfoKHR bi; blasInfo(m, g, bi);
     VkAccelerationStructureBuildSizesInfoKHR sz{VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_BUILD_SIZES_INFO_KHR};
     vk.vkGetAccelerationStructureBuildSizesKHR(S.dev, VK_ACCELERATION_STRUCTURE_BUILD_TYPE_DEVICE_KHR, &bi, &m.prims, &sz);
-    if (!mkBuf(m.store, sz.accelerationStructureSize, VK_BUFFER_USAGE_ACCELERATION_STRUCTURE_STORAGE_BIT_KHR, kDev) ||
-        !mkBuf(p.scratch, sz.buildScratchSize + S.scratchAlign, VK_BUFFER_USAGE_STORAGE_BUFFER_BIT, kDev)) { say("addMesh: out of memory (BLAS)"); return -1; }
-    VkAccelerationStructureCreateInfoKHR ci{VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_CREATE_INFO_KHR}; ci.buffer = m.store.b; ci.size = sz.accelerationStructureSize; ci.type = bi.type;
+    if (!mkSub(m.store, sz.accelerationStructureSize, VK_BUFFER_USAGE_ACCELERATION_STRUCTURE_STORAGE_BIT_KHR, kDev) ||
+        !mkSub(p.scratch, sz.buildScratchSize + S.scratchAlign, VK_BUFFER_USAGE_STORAGE_BUFFER_BIT, kDev)) { say("addMesh: out of memory (BLAS)"); return -1; }
+    VkAccelerationStructureCreateInfoKHR ci{VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_CREATE_INFO_KHR}; ci.buffer = m.store.b; ci.offset = m.store.off; ci.size = sz.accelerationStructureSize; ci.type = bi.type;
     vk.vkCreateAccelerationStructureKHR(S.dev, &ci, nullptr, &m.as);
     VkAccelerationStructureDeviceAddressInfoKHR dai{VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_DEVICE_ADDRESS_INFO_KHR}; dai.accelerationStructure = m.as;
     m.asAddr = vk.vkGetAccelerationStructureDeviceAddressKHR(S.dev, &dai);
     S.st.blasBytes += sz.accelerationStructureSize; S.st.geomBytes += vb + ibs;
     p.id = (int)S.meshes.size(); p.vb = vb; p.ibs = ibs;
-    S.meshes.push_back(m); S.pending.push_back(p);   // built at the start of the next trace(), before the TLAS that may use it
+    S.meshes.push_back(m); S.ref.push_back({m.asAddr, m.vb.addr, m.ib.addr, m.uv.addr, m.tex}); S.pending.push_back(p);   // built at the start of the next trace(), before the TLAS that may use it
     S.st.blasCpuMs = nowMs() - t0;
     return p.id;
 }
@@ -485,8 +515,10 @@ static void buryOld() {   // a mesh removed before trace N is unused once the sl
     for (auto g = S.graveyard.begin(); g != S.graveyard.end();) {
         if (S.traces < g->first + kSlots + 1) { ++g; continue; }
         Blas& m = S.meshes[g->second];
+        bool pend = false; for (auto& p : S.pending) pend |= p.id == g->second;
+        if (pend) { ++g; continue; }   // not built yet (more than kCq waiting): its build would write freed memory (as rt_dxr.cpp)
         S.st.blasBytes -= std::min<uint64_t>(S.st.blasBytes, m.store.size);
-        vk.vkDestroyAccelerationStructureKHR(S.dev, m.as, nullptr); freeBuf(m.store); freeBuf(m.vb); freeBuf(m.ib); freeBuf(m.uv); m = Blas{};
+        vk.vkDestroyAccelerationStructureKHR(S.dev, m.as, nullptr); freeBuf(m.store); freeBuf(m.vb); freeBuf(m.ib); freeBuf(m.uv); m = Blas{}; S.ref[g->second] = {};
         g = S.graveyard.erase(g);
     }
 }
@@ -505,7 +537,7 @@ static void pruneImgs() {
         if (!alpha && c == 1) { S.deadImgs.push_back({S.traces, it->second}); it = S.imgs.erase(it); } else ++it;
     }
 }
-void setInstances(const Instance* inst, uint32_t n) { S.insts.assign(inst, inst + (n > kMaxInst ? kMaxInst : n)); }
+void setInstances(const Instance* inst, uint32_t n) { S.insts = {inst, n > kMaxInst ? kMaxInst : n}; }   // not copied: the caller's list stays as it is until trace() returns
 // All meshes of a frame are merged into ONE BLAS in world space (vertices transformed here, identity instance): one small build a frame
 // instead of one per draw (7 separate builds of ~900 triangles cost 0.23-0.41 ms of GPU on the 3080; float32 world coordinates at ~10 km
 // keep ~1 mm). RT_DYN_SPLIT=1 builds one BLAS per mesh instead (the A/B).
@@ -601,13 +633,14 @@ bool trace(ID3D11Texture2D* depth, ID3D11Texture2D* out, const Frame& f, ID3D11T
     viV.resize(std::min<size_t>(kMaxInst, (S.insts.size() + S.dyn.size() + 63) / 64 * 64 + 64)); iiV.resize(viV.size());
     VkAccelerationStructureInstanceKHR* vi = viV.data(); InstInfo* ii = iiV.data();
     for (const Instance& in : S.insts) {
-        if (in.mesh < 0 || in.mesh >= (int)S.meshes.size() || !S.meshes[in.mesh].as) continue;
+        if (in.mesh < 0 || in.mesh >= (int)S.ref.size() || !S.ref[in.mesh].as) continue;
+        const MeshRef& R = S.ref[in.mesh];
         VkAccelerationStructureInstanceKHR& v = vi[n]; std::memset(&v, 0, sizeof v);
         for (int r = 0; r < 3; r++) for (int c = 0; c < 4; c++)
             v.transform.matrix[r][c] = tp ? in.world[r * 4 + c] : in.world[c * 4 + r];   // plant: W copied as is (transposed)
         v.instanceCustomIndex = n; v.mask = 0xFF; v.instanceShaderBindingTableRecordOffset = 0;
-        v.flags = VK_GEOMETRY_INSTANCE_TRIANGLE_FACING_CULL_DISABLE_BIT_KHR; v.accelerationStructureReference = S.meshes[in.mesh].asAddr;
-        ii[n] = {S.meshes[in.mesh].vb.addr, S.meshes[in.mesh].ib.addr, S.meshes[in.mesh].uv.addr, in.rgba, S.meshes[in.mesh].tex, {}};
+        v.flags = VK_GEOMETRY_INSTANCE_TRIANGLE_FACING_CULL_DISABLE_BIT_KHR; v.accelerationStructureReference = R.as;
+        ii[n] = {R.va, R.ia, R.uva, in.rgba, R.tex, {}};
         for (int r = 0; r < 3; r++) for (int c = 0; c < 4; c++) ii[n].prev[r * 4 + c] = in.prev[c * 4 + r];   // rows of the column-vector 3x4 (as the transform)
         n++;
     }
@@ -688,7 +721,7 @@ bool trace(ID3D11Texture2D* depth, ID3D11Texture2D* out, const Frame& f, ID3D11T
     vk.vkCmdBindPipeline(cb, VK_PIPELINE_BIND_POINT_COMPUTE, S.pipe);
     vk.vkCmdBindDescriptorSets(cb, VK_PIPELINE_BIND_POINT_COMPUTE, S.pl, 0, 1, &sl.set, 0, nullptr);
     PC pc{}; std::memcpy(pc.invVP, f.invViewProj, 64);
-    pc.cam[0] = f.cam[0]; pc.cam[1] = f.cam[1]; pc.cam[2] = f.cam[2];
+    pc.cam[0] = f.cam[0]; pc.cam[1] = f.cam[1]; pc.cam[2] = f.cam[2]; pc.cam[3] = f.camRel ? 1.f : 0.f;
     static const int kRays[2][3] = {{1, 4, 8}, {1, 1, 4}};
     const float cone = S.quality == 0 ? 1.0f : 0.99965732f;   // cos(1.5 deg): soft penumbra (the real sun is 0.27 deg; looks too hard at game scale)
     pc.sun[0] = f.sunDir[0]; pc.sun[1] = f.sunDir[1]; pc.sun[2] = f.sunDir[2]; pc.sun[3] = cone;

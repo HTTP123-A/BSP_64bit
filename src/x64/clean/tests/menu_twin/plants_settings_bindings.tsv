@@ -1,0 +1,27 @@
+scaled: any flag	own/input/action_bindings.cpp	if (b.scaleFlags[0]) return true;	if (b.scaleFlags[0] || b.scaleFlags[1]) return true;
+scaled: only the first binding	own/input/action_bindings.cpp	if (b.scaleFlags[0]) return true;	return b.scaleFlags[0] != 0;
+count: of the room	own/input/action_bindings.cpp	a->bindings.count : 0;	a->bindings.capacity + 1 : 0;
+count: of the first action	own/input/action_bindings.cpp	&m->actions.items.get()[action]	&m->actions.items.get()[0]
+read: one too far	own/input/action_bindings.cpp	index >= a->bindings.count	index > a->bindings.count
+read: no binding on the keyboard	own/input/action_bindings.cpp	{kNoDevice, 0, {}, kNoControl, {}}	{kKeyboard, 0, {}, kNoControl, {}}
+read: no binding is control 0	own/input/action_bindings.cpp	{kNoDevice, 0, {}, kNoControl, {}}	{kNoDevice, 0, {}, 0, {}}
+read: no binding keeps its flags	own/input/action_bindings.cpp	{kNoDevice, 0, {}, kNoControl, {}}	{kNoDevice, 0, {}, kNoControl, choice->scaleFlags}
+read: the sensitivity stays	own/input/action_bindings.cpp	        *sensitivity = 0;\n	
+read: the number of the device	own/input/action_bindings.cpp	{b.deviceClass, b.deviceNumber, b.device	{b.deviceClass, 0, b.device
+read: the device	own/input/action_bindings.cpp	b.deviceNumber, b.device, b.control	b.deviceNumber, {}, b.control
+read: only the first flag	own/input/action_bindings.cpp	b.control, b.scaleFlags}	b.control, {b.scaleFlags[0]}}
+read: no sensitivity	own/input/action_bindings.cpp	*sensitivity = b.sensitivity;	*sensitivity = 1;
+share: unbound controls, too	own/input/action_bindings.cpp	        if (!isBound(a)) continue;\n	
+share: no control is enough	own/input/action_bindings.cpp	b.control != kNoControl && b.deviceClass != kNoDevice	b.control != kNoControl || b.deviceClass != kNoDevice
+share: the class is not asked	own/input/action_bindings.cpp	a.deviceClass == b.deviceClass && a.control == b.control	a.control == b.control
+share: the control is not asked	own/input/action_bindings.cpp	a.deviceClass == b.deviceClass && a.control == b.control	a.deviceClass == b.deviceClass
+share: the device, too	own/input/action_bindings.cpp	a.deviceClass == b.deviceClass && a.control	a.deviceNumber == b.deviceNumber && a.deviceClass == b.deviceClass && a.control
+mouse: every device	own/input/action_bindings.cpp	if (b.deviceClass == kMouse) game::setRef(b.device, mouse);	game::setRef(b.device, mouse);
+mouse: every modifier	own/input/action_bindings.cpp	if (c.deviceClass == kMouse) game::setRef(c.device, mouse);	game::setRef(c.device, mouse);
+mouse: not the bindings	own/input/action_bindings.cpp	            if (b.deviceClass == kMouse) game::setRef(b.device, mouse);\n	
+mouse: not what must be down	own/input/action_bindings.cpp	            bindModifiers(b.mustBeDown);\n	
+mouse: not what must be up	own/input/action_bindings.cpp	            bindModifiers(b.mustBeUp);\n	
+action: a number below 0	own/input/action_bindings.cpp	action >= 0 && action < m->actions.count	action < m->actions.count
+action: one behind the last	own/input/action_bindings.cpp	action >= 0 && action < m->actions.count	action >= 0 && action <= m->actions.count
+binding: a number below 0	own/input/action_bindings.cpp	if (!a || index < 0 || index	if (!a || index
+shared: the other action is not looked at	own/input/action_bindings.cpp	if (!first || !second) return false;	if (!first) return false;

@@ -1,0 +1,5 @@
+# NAME<TAB>FILE<TAB>OLD TEXT<TAB>NEW TEXT: a wrong change that cases_enum.cpp must catch
+the word is read without asking	own/settings/scene_values.cpp	if (!names || !(call(exe::fn::other::BSP_EnumSymbol_Contains, names, {word}) & 0xFF)) {	if (false) {
+every word is left out	own/settings/scene_values.cpp	if (!names || !(call(exe::fn::other::BSP_EnumSymbol_Contains, names, {word}) & 0xFF)) {	if (true) {
+the null node of a word is read	own/generated_scene/xscene48a650e_01.cpp	node ? node->field_8 : 0;	node->field_8;
+no enum is searched	own/generated_scene/xscene48a650e_01.cpp	self ? exe::EnumSymbol_FindNode(advance(self, 4), &string, &local) : nullptr;	exe::EnumSymbol_FindNode(advance(self, 4), &string, &local);

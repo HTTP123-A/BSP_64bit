@@ -124,6 +124,10 @@ template <class E> void land_convoy_set_invincible_741f20(E& e, u32 s, u32 f) {
 // ---------------------------------------------------------------- 00742C10 BSP_LandConvoy_CacheParentAndPlacementLaw
 template <class E> void land_convoy_cache_parent_742c10(E& e, u32 s) {
     call_v(e, ::game::exe::fn::entity::readState, s, {});
+    if (!e.r32(s + 0x3C)) {                                             // memreview: at the top of the scene, in no landscape: the game read address 3D0. Without a road it stands still (742400, 743060)
+        x32::glog("scene: a land convoy lies in no landscape: it stands still");
+        e.w32(s + 0x344, 0);
+    }
     const u32 path = e.r32(s + 0x344);
     e.w32(s + 0x3C0, 0);
     e.w32(s + 0x3C4, 0xD01502F9u);                                      // -1e10f
@@ -153,11 +157,11 @@ template <class E> void land_convoy_cache_parent_742c10(E& e, u32 s) {
             call_v(e, ::game::exe::fn::script::BSP_LuaObject_SetNilAtIndex, tbl, {i + 1});                          // 742E37
             continue;
         }
-        const u32 par = e.r32(e.r32(s + 0x3A4) + 0x3D0);
+        const u32 land = e.r32(s + 0x3A4), par = land ? e.r32(land + 0x3D0) : 0;
         chk(i);
         const u32 slot = e.r32(s + 0x398) + 4 * i;                      // 742DB9
-        const u32 r = call_i(e, vfn(e, par, 0x40), par, {});
-        call_v(e, ::game::exe::fn::node::putBelow, e.r32(e.r32(slot) + 0x4A4), {r});           // 742DD0
+        const u32 r = par ? call_i(e, vfn(e, par, 0x40), par, {}) : 0;
+        if (r) call_v(e, ::game::exe::fn::node::putBelow, e.r32(e.r32(slot) + 0x4A4), {r});    // 742DD0
         chk(i);
         const u32 m = e.r32(e.r32(s + 0x398) + 4 * i);
         const u32 lo = call_i(e, l3e_kLuaSelf, m, {tb});

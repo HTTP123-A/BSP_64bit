@@ -1,0 +1,22 @@
+length: a component lost	own/effects/small_effect_steps.cpp	v->x * v->x + v->y * v->y	v->x * v->x + v->y * v->x
+mode: the forced mode is ignored	own/effects/small_effect_steps.cpp	game->isModeForced || 	
+mode: a session with others is ignored	own/effects/small_effect_steps.cpp	game->sessionMode != kAlone || 	
+mode: the mode without exit is lost	own/effects/small_effect_steps.cpp	 || mode == kNoExit	
+mode: another mode alone	own/effects/small_effect_steps.cpp	kSinglePlayer = 8	kSinglePlayer = 7
+effects: no second complaint about an empty ring	own/effects/small_effect_steps.cpp	        first = checkedFront(waiting);	        first = waiting.head->next.get();
+effects: the front is not asked for again	own/effects/small_effect_steps.cpp	        first = checkedFront(waiting);	
+effects: the head is taken out	own/effects/small_effect_steps.cpp	if (first == waiting.head.get()) continue;	
+effects: the effect is not forgotten	own/effects/small_effect_steps.cpp	first->value.address = 0;	
+effects: the way back is not mended	own/effects/small_effect_steps.cpp	setRef(first->next->previous, first->previous.get());	
+effects: another table slot	own/effects/small_effect_steps.cpp	kDelete = 1	kDelete = 0
+effects: the node is not freed	own/effects/small_effect_steps.cpp	call(fn::ship::deleteSlot, 0, {first});	
+decals: registered every time	own/effects/small_effect_steps.cpp	if (flags & kRegisteredFlag) return;	
+decals: the flag comes late	own/effects/small_effect_steps.cpp	    flags |= kRegisteredFlag;	
+decals: the number stays	own/effects/small_effect_steps.cpp	global<u32>(var::data::data_E1AEAC) = 0;	
+decals: a block one byte short	own/effects/small_effect_steps.cpp	name.length + 1, 1}	name.length, 1}
+decals: an empty text is given back	own/effects/small_effect_steps.cpp	if (name.characters) {	{
+colour: the type is not asked for	own/effects/small_effect_steps.cpp	if (callVirtual<bool>(model, kIsOfType, {type})) {	callVirtual<bool>(model, kIsOfType, {type}); {
+colour: only the first section	own/effects/small_effect_steps.cpp	k < call(fn::menu::elements, mesh); ++k	k < call(fn::menu::elements, mesh) && k < 1; ++k
+colour: names swapped	own/effects/small_effect_steps.cpp	contains(*shaderName, *shaderPart)	contains(*shaderPart, *shaderName)
+colour: an empty part is looked for	own/effects/small_effect_steps.cpp	text.characters && part.characters && call	text.characters && call
+colour: only the first child	own/effects/small_effect_steps.cpp	child; child = child->nextSibling.get()	child; child = nullptr

@@ -15,6 +15,8 @@ constexpr u32 kText_time = game::exe::var::text::time;   // "time"
 constexpr u32 kText_unitspeed = game::exe::var::text::unitspeed;   // "unitspeed"
 inline float& g_unitsPerDrop = global<float>(game::exe::var::data::data_F87470);
 inline u32& g_vertexCount = global<u32>(game::exe::var::data::data_F87474);
+inline float& g_gameTime = global<float>(game::exe::var::gameTime);
+inline s32& g_screenHeight = global<s32>(game::exe::var::menu::screenHeight);
 inline Ref<Game>& g_game = global<Ref<Game>>(game::exe::var::theGame);
 inline Ref<Device>& g_device = global<Ref<Device>>(game::exe::var::mission::renderer);
 namespace exe {
@@ -22,7 +24,7 @@ inline void NativeString_AssignText(Word self, Word text) { callVia<u32>(k3_0041
 inline Material* Material_CreateForEffectName(Word name) { return callVia<Material*>(k3_00535320, game::exe::fn::menu::createMaterial, name); }
 inline void* RainModelPool_Allocate(Word pool) { return callVia<void*>(k3_00800EC0, game::exe::fn::other::Mit_PoolAllocator_532_2_Allocate, pool); }
 inline void RainModelParams_Assign(Word self, Word other) { callVia<u32>(k3_008019A0, game::exe::fn::models::BSP_RainModelParams_Assign, self, {other}); }
-inline void Drops_Resize(Word self, Word count, float x, float y, float z, float length, float speed) { callVia<u32>(k3_00802170, game::exe::fn::effects::fn_802170, self, {count, x, y, z, length, speed}); }
+inline void NativeGeneratedModel_Render(Word self, Word a1, Word a2, Word a3, Word a4) { callVia<u32>(k3_00B748E0, game::exe::fn::hotScene::drawMeshNode, self, {a1, a2, a3, a4}); }
 inline RainModel* RainModel_Construct(Word self, Word name) { return callVia<RainModel*>(k3_00802250, game::exe::fn::models::BSP_RainModel_Construct, self, {name}); }
 inline Ref<Effect>* EffectHandle_Acquire(Word result, Word number, Word a1) { return callRegistersVia<Ref<Effect>*>(k3_00870CD0, game::exe::fn::units::effectByName, result, number, {a1}); }
 inline Ref<Effect>* EffectHandle_AcquireByName(Word result, Word name, Word a1) { return callRegistersVia<Ref<Effect>*>(k3_00871BA0, game::exe::fn::other::BSP_EffectHandle_AcquireByName, result, name, {a1}); }
@@ -46,6 +48,5 @@ inline void DrawSection_AppendVertexStream(Word self, Word buffer) { callVia<u32
 inline void* DrawSectionPool_AllocateStaticSlot() { return callVia<void*>(k3_00B85EE0, game::exe::fn::section::take, 0); }
 inline void DrawSection_SetMaterial(Word self, Word material) { callVia<u32>(k3_00B864C0, game::exe::fn::section::setMaterial, self, {material}); }
 inline void DrawSection_SetVertexLayout(Word self, Word layout) { callVia<u32>(k3_00B86650, game::exe::fn::render::setLayout, self, {layout}); }
-inline float Random_UniformFloatRange(float from, float to) { return callFloatVia(k3_00BD2F10, game::exe::fn::random::between, 0, {from, to}); }
 }  // namespace exe
 }  // namespace game::h8023b0

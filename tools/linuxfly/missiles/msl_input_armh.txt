@@ -1,0 +1,33 @@
+# msl_input_armh.txt - the player as in msl_input.txt, for the scene "armh" (MSLX_LONG): Harpoons at five bearings 40 s apart
+state 13 300
+unit 60
+clock 24 200
+mark MSLX group anti-ship
+key 1
+w 1
+key 5
+w 1
+clock 34 200
+mark MSLX fire H_0
+click left
+clock 71 200
+key 5
+clock 74 200
+mark MSLX fire H_60
+click left
+clock 111 200
+key 5
+clock 114 200
+mark MSLX fire H_120
+click left
+clock 151 200
+key 5
+clock 154 200
+mark MSLX fire H_180
+click left
+clock 191 200
+key 5
+clock 194 200
+mark MSLX fire H_270
+click left
+w 600

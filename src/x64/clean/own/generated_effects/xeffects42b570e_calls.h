@@ -12,9 +12,7 @@ constexpr u32 kText_G = game::exe::var::rdata::rdata_CE5E50;   // " ]G"
 constexpr u32 kText_On = game::exe::var::text::On_CE5430;   // "On"
 constexpr u32 kText_cG = game::exe::var::text::cG;   // "@cG"
 inline Ref<Object_10>& g_E188A8 = global<Ref<Object_10>>(game::exe::var::theGame);
-inline Ref<RenderService>& g_F8D39C = global<Ref<RenderService>>(game::exe::var::ship::updateSubmarine);
 namespace exe {
-inline s32 RenderService_SetLensEffect(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<s32>(k3_00B0D020, game::exe::fn::render::BSP_RenderService_SetLensEffect, self, {a1, a2, a3, a4, a5, a6}); }
 inline s32 CloudManager_ReleaseInstance(Word self, Word edi_, Word a1) { return callWith<s32>(game::exe::fn::ocean::BSP_CloudManager_ReleaseInstance, {{&Cpu::ecx, self}, {&Cpu::edi, edi_}}, {a1}); }
 inline CloudManager* Atmosphere_GetCloudManager(Word self) { return callVia<CloudManager*>(k3_00BBDDF0, game::exe::fn::ocean::BSP_Atmosphere_GetCloudManager, self); }
 inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloatVia(k3_00BD2F10, game::exe::fn::random::between, self, {a1, a2}); }

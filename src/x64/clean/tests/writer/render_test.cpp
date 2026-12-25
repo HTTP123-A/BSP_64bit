@@ -207,8 +207,8 @@ Entry* makeEntry(Random& r) {
     Section* s = makeSection();
     Material& m = *s->material.get();
     m.textureCount = static_cast<s16>(r.below(3));
-    m.firstTexture.address = r.chance(80) ? makeTexture(8, 8) : 0;
-    if (m.firstTexture) at(m.firstTexture.address + 0x20) = static_cast<u32>(r.below(0x2000));
+    m.textures[0].address = r.chance(80) ? makeTexture(8, 8) : 0;
+    if (m.textures[0]) at(m.textures[0].address + 0x20) = static_cast<u32>(r.below(0x2000));
     const u32 effect = block(r, 0x100);
     at(effect + 0xB0) = static_cast<u32>(r.below(70) - 4);
     global<u8>(effect + 0xC0) = static_cast<u8>(r.below(256));

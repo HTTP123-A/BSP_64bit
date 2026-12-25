@@ -99,6 +99,7 @@ template <u32 TABLE> void destructBuffer(Buffer* self) {
     letGoOfCard(self->made);
     destructBufferBase(self);
 }
+// buffers of vertices and of indexes lock alike: the exe has this twice (B4BA00, B4B850), as it has unlockBuffer (B4B9D0, B4B820)
 void* lockBuffer(Buffer* self, u32 size, u32 from, u32, u32* place, bool isReadOnly) {
     constexpr u32 kNoDirtyUpdate = 0x800, kReadOnly = 0x10, kNoOverwrite = 0x1000, kDiscard = 0x2000;
     const auto touchDiagnostics = [] { call(::game::exe::fn::ships::BSP_DiagnosticSink_GetOrCreate, 0); };   // the game's debug checks (B4B863, B4B89F): they only make the sink
@@ -142,6 +143,8 @@ x32::Rep rows[] = {
     {0xB4BAB0, "render_buffers", "destructVertexBuffer", GAME_MEMBER(destructBuffer<0xD61E34>)},
     {0xB4B850, "render_buffers", "lockBuffer", GAME_MEMBER(lockBuffer)},
     {0xB4B820, "render_buffers", "unlockBuffer", GAME_MEMBER(unlockBuffer)},
+    {0xB4BA00, "render_buffers", "lockVertexBuffer", GAME_MEMBER(lockBuffer)},
+    {0xB4B9D0, "render_buffers", "unlockVertexBuffer", GAME_MEMBER(unlockBuffer)},
 };
 extern "C" const x32::Fn k3a_00B48330 = GAME_MEMBER(addPart); extern "C" void k3_00B48330(x32::Cpu& c) { k3a_00B48330(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B48AF0 = GAME_MEMBER(constructDeclaration); extern "C" void k3_00B48AF0(x32::Cpu& c) { k3a_00B48AF0(c); }   // K3 direct target

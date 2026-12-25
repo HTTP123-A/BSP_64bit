@@ -1,0 +1,93 @@
+{
+ "tag": "us_ambulance",
+ "glb": "D:/BSP_work/models_1222/stock_upgrade/us_ambulance/tripo/us_ambulance_tripo.glb",
+ "out": "D:/BSP_work/models_1222/stock_upgrade/_work/us_ambulance",
+ "stock": {
+  "lo": [
+   -1.0100074448855594,
+   3.314018249511719e-05,
+   -2.3264692686498165
+  ],
+  "hi": [
+   1.012862618896179,
+   2.1805808544158936,
+   2.4120165444910526
+  ]
+ },
+ "lod_tris": [
+  10000,
+  1500,
+  300
+ ],
+ "flip": true,
+ "v2": {
+  "tex": [
+   {
+    "op": "kill_red"
+   },
+   {
+    "op": "denoise"
+   }
+  ],
+  "decals": [
+   {
+    "at": "side",
+    "c": [
+     1.3,
+     -1.0
+    ],
+    "size": 0.55
+   },
+   {
+    "at": "rear",
+    "c": [
+     0,
+     1.83
+    ],
+    "size": 0.3
+   },
+   {
+    "at": "roof",
+    "c": [
+     0,
+     -1.0
+    ],
+    "size": 0.8
+   }
+  ],
+  "body_tris": [
+   7700,
+   1300,
+   600
+  ]
+ },
+ "v3": {
+  "tex": [
+   {
+    "op": "kill_red"
+   },
+   {
+    "op": "sharpen"
+   }
+  ],
+  "body_tris": [
+   11000,
+   1300,
+   600
+  ],
+  "round": {
+   "lamps": [
+    [
+     0.52,
+     1.0,
+     0.11
+    ]
+   ]
+  }
+ },
+ "v5": {
+  "hooks": [
+   "clean5"
+  ]
+ }
+}

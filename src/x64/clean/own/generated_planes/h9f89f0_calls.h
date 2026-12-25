@@ -14,7 +14,7 @@ constexpr u32 kText_Strike = game::exe::var::text::Strike;   // "Strike"
 constexpr u32 kText_TorpedoBomb = game::exe::var::text::TorpedoBomb;   // "TorpedoBomb"
 constexpr u32 kText_initScript = game::exe::var::text::Scripts_global_luaMW_init_lua;   // "Scripts\\global\\luaMW_init.lua"
 constexpr u32 kText_targetScript = game::exe::var::text::Scripts_datatables_SquadronFreeAttackTar;   // "Scripts\\datatables\\SquadronFreeAttackTargets.lua"
-constexpr u32 kText_d = game::exe::var::rdata::rdata_CE3A34;   // "%d"
+constexpr u32 kText_d = game::exe::var::text::formatOfInteger;   // "%d"
 inline Ref<char>* const classNames = &global<Ref<char>>(game::exe::var::data::data_E0CD80);
 namespace exe {
 template <class... A> s32 FormatString4(A... a) { return callVia<s32>(k3_009F6F40, game::exe::fn::other::BSP_FormatString4, 0, {Word(a)...}); }

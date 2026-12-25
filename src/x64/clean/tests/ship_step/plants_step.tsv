@@ -1,0 +1,33 @@
+# NAME<TAB>FILE<TAB>OLD TEXT<TAB>NEW TEXT: a wrong change that cases_step.cpp must catch ("* ": also with --quick, in the check pool)
+no network correction (the hand row before 24.12)	own/ships/motion.cpp	    thiscall<void, ::game::exe::fn::network::BSP_UnitController_ApplyNetworkCorrection>(bodyOf(ship), 0);	    
+* sub_speed: only the global factor	own/ships/motion.cpp	if (isSubmerged(ship)) throttle *= submergedShareOf(ship);	if (isSubmerged(ship)) throttle *= settings().submergedSpeed;
+sub_speed: knots over the speed of this ship, not of its class	own/ships/depth_speed.cpp	type != nullptr ? type->topSpeed : 0.0f	ship->topSpeed
+sub_speed: a share of history (116 kn for an Akula)	own/ships/depth_speed.cpp	type != nullptr ? type->topSpeed : 0.0f	5.144444f
+sub_speed: every ship below 3 m	own/ships/depth_speed.cpp	ship->kind == static_cast<s32>(Kind::Submarine) && ship->place().y < kSubmerged	ship->place().y < kSubmerged
+sub_speed: on the surface, too	own/ships/depth_speed.cpp	 && ship->place().y < kSubmerged;	;
+sub_speed: below 2.9 m	own/ships/depth_speed.cpp	constexpr float kSubmerged = -3.0f;	constexpr float kSubmerged = -2.9f;
+sub_speed: at exactly 3 m, too	own/ships/depth_speed.cpp	place().y < kSubmerged	place().y <= kSubmerged
+the class number from the wrong word	own/ships/depth_speed.cpp	cls + ::weapons::missile::kVehicleIdAt)	cls + ::weapons::missile::kVehicleIdAt + 4)
+speed 1 % too low	own/ships/motion.cpp	float speed = ship->topSpeed * modifier	float speed = 0.99f * ship->topSpeed * modifier
+a dead ship keeps its engine	own/ships/motion.cpp	if (ship->isDead) throttle = 0.0f;	
+a jammed engine runs	own/ships/motion.cpp	(engineRuns ? 1.0f : 0.0f)	1.0f
+a jammed rudder steers	own/ships/motion.cpp	if (!ship->steeringIsJammed) thiscall	thiscall
+steers out of the water	own/ships/motion.cpp	if (!isInWater) return;	
+no speed modifier	own/ships/motion.cpp	modifier(kShipSpeedModifier, ship) * 	
+boost fills up without end	own/ships/motion.cpp	std::min(ship->boostSeconds + seconds * kind->boostSeconds / kind->refillSeconds, kind->boostSeconds)	ship->boostSeconds + seconds * kind->boostSeconds / kind->refillSeconds
+boost not spent	own/ships/motion.cpp	ship->boostSeconds -= seconds;	
+assist in half the time	own/ships/motion.cpp	assist + 2.0f * step	assist + 4.0f * step
+landing pause below 0	own/ships/motion.cpp	std::max(ship->landingPause - seconds, 0.0f)	ship->landingPause - seconds
+cheat speed forgotten	own/ships/motion.cpp	if (ship->cheatSpeed > 0.0f) seconds *= ship->cheatSpeed;	
+contacts never end	own/ships/motion.cpp	contact.isActive && (contact.secondsLeft -= seconds) < 0.0f	false
+launch one step late	own/ships/motion.cpp	--ship->stepsToLaunch == 0	--ship->stepsToLaunch == 1
+wreck: upright group kept 60 -> 50 s	own/ships/motion.cpp	ship->sinkingSeconds > 60.0f	ship->sinkingSeconds > 50.0f
+wreck: bubbles 30 -> 33 s	own/ships/motion.cpp	ship->sinkingSeconds < 30.0f	ship->sinkingSeconds < 33.0f
+wreck: spray without end	own/ships/motion.cpp	ship->underWaterSeconds < 40.0f	ship->underWaterSeconds < 80.0f
+wreck: gone when only the bow is down	own/ships/motion.cpp	bow < sunk && stern < sunk	bow < sunk
+guided ship ignores the estimate	own/ships/motion.cpp	if (isGuided(ship)) followEstimate	if (false) followEstimate
+heading mirrored	own/ships/motion.cpp	std::atan2(forward[0], forward[2]);	std::atan2(forward[2], forward[0]);
+sell time never comes	own/ships/motion.cpp	if (::units::roleOf(ship).sellTime != 0.0f)	if (false)
+formation step every tick	own/ships/motion.cpp	(ship->formationPause -= seconds) < 0.0f	(ship->formationPause -= seconds) < 9.0f
+order slot not taken	own/ships/motion.cpp	ship->orderSlot = 1 - ship->orderSlot;	
+keel at the bow	own/ships/motion.cpp	axis(m.forward), -0.5f * kind.length)	axis(m.forward), 0.5f * kind.length)

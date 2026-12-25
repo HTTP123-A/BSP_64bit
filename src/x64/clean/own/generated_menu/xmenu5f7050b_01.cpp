@@ -95,7 +95,7 @@ at5F7143:
 at5F715B:
     if (u8(eax) != 0) goto at5F7228;
     ecx = memory<u32>(game::exe::var::users);
-    enter(c, entry - 0x30, game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, game::exe::fn::other::BSP_OptionsScreen_ConfirmChanges + 0x11E);  // XenonSystemManager_HasSelectedUser
+    enter(c, entry - 0x30, game::exe::fn::users::hasSelectedUser, game::exe::fn::other::BSP_OptionsScreen_ConfirmChanges + 0x11E);  // XenonSystemManager_HasSelectedUser
     if (u8(eax) == 0) goto at5F72DA;
     word34 = game::exe::var::strings::empty;
     ecx = entry - 0x2C;
@@ -465,7 +465,7 @@ at5F76B1:
     goto at5F7799;
 at5F76C9:
     ecx = memory<u32>(game::exe::var::users);
-    enter(c, esp, game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, game::exe::fn::other::BSP_OptionsScreen_Update + 0x3C4);  // XenonSystemManager_HasSelectedUser
+    enter(c, esp, game::exe::fn::users::hasSelectedUser, game::exe::fn::other::BSP_OptionsScreen_Update + 0x3C4);  // XenonSystemManager_HasSelectedUser
     if (u8(eax) == 0) goto at5F7792;
     push(c, game::exe::var::strings::empty);
     ecx = esp + 0x34;
@@ -747,7 +747,7 @@ at5F7A2F:
     push(c, u32(-89));
     ecx = esp + 0x6C;
     memory<u32>(esp + 0x10) = edi;
-    enter(c, esp, game::exe::fn::other::BSP_NativeString_ConstructByte, game::exe::fn::other::BSP_OptionsScreen_Update + 0x75C);  // NativeString_ConstructByte
+    enter(c, esp, game::exe::fn::text::constructCharacter, game::exe::fn::other::BSP_OptionsScreen_Update + 0x75C);  // NativeString_ConstructByte
     push(c, 1);
     push(c, eax);
     ecx = edi;

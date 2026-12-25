@@ -47,11 +47,13 @@ void ChanGuest(x32::Cpu& c) {
     const int k = ChanDecide(reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(cx)), &x, dt, ax);
     c.ecx = cx; c.edx = dx;
     if (!k) { c.eax = x.eaxOut; c.esp = sp + 8; return; }
-    c.eax = ax; x32::core_fn(kChanStep)(c);
-    if (k == 2) { const x32::Cpu keep = c; ChanCheck(&x, c.eax); c.eax = keep.eax; c.ecx = keep.ecx; c.edx = keep.edx; }
+    c.eax = ax;
+    if (k == 1) { stock_007DE1E0(c); return; }                               // a number the quick sum does not take
+    x32::core_fn(kChanStep)(c);                                              // check_every: the exe, to compare with
+    const x32::Cpu keep = c; ChanCheck(&x, c.eax); c.eax = keep.eax; c.ecx = keep.ecx; c.edx = keep.edx;
 }"""),
  ('features\\actuator.cpp',r'for \(uintptr_t s : sites\) n \+= Retarget\(s, hook\) \? 1 : 0;','if (g_replace) n = HookFn("actuator", kChanStep, nullptr, 0, &ChanGuest) ? 3 : 0; else for (uintptr_t s : sites) n += Retarget(s, hook) ? 1 : 0;'),
- ('features\\actuator.cpp',r'^','#include "clean.h"\n'+_HF),
+ ('features\\actuator.cpp',r'^','#include "clean.h"\n#include "own/shared/stock.h"\n'+_HF),
  ('features\\coord.cpp',r'__declspec\(naked\) bool __fastcall BalancePositive\(.*?\n\}','bool BalancePositive(const float* mid, int flag) { x32::u32 e, d; double s; x32::s32 l; x32::asm_call(0xA01230, (x32::u32)(uintptr_t)mid, (x32::u32)flag, x32::Regs{0xA01230}, nullptr, 0, 2, e, d, s, l); return !(0.0 >= s); }'),
  ('features\\coord.cpp',r'__declspec\(naked\) bool __fastcall RollAbove\(.*?\n\}','bool RollAbove(const float* thr) { x32::u32 e, d; double s; x32::s32 l; x32::asm_call(0xBD2F40, 1, 0, x32::Regs{0xBD2F40}, nullptr, 0, 2, e, d, s, l); return s > static_cast<double>(*thr); }'),
  ('hook\\sensorshadow.cpp',r'static_assert\(sizeof\(void\*\) == 4[^\n]*',''),('hook\\sensorshadow.cpp',r'static_assert\(sizeof\(SensCtx\) <= 64[^\n]*',''),

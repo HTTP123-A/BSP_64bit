@@ -4,12 +4,21 @@
 #include "../shared/owners.h"
 #include "reload_keeper.h"
 #include "object_kinds.h"
+#include "../shared/exe_fields.h"
 #include "gun_owner/gun.h"
 #include "game_calls.h"
+#include "world_ground.h"
 #include "own/ships/unit_state.h"
 #include "realism.h"
+#include "aa/aa_layers_shots.h"
+#include "own/ai/dd_shore.h"   // ours: [ddshore] trace
 #include "missile_kind.h"
+#include "missiles/missile_of_shot.h"
 #include "missiles/missile_reach.h"
+#include "missiles/rail_arm_nodes.h"
+#include "missiles/target_rule.h"
+#include "missiles/player_shot.h"
+#include "missiles/missile_flight.h"
 #include "missiles/vls_lid_nodes.h"
 #include "under_keel.h"   // [realism] missile_terrain*
 #if __has_include("gen_src/shared/msl_terrain.h")
@@ -17,7 +26,13 @@
 #else
 #include "msl_terrain.h"
 #endif
+#if __has_include("gen_src/shared/salvo_plan.h")
+#include "gen_src/shared/salvo_plan.h"
+#else
+#include "salvo_plan.h"
+#endif
 
+namespace weapon_cpp::gunners { inline float openFireShare(const Unit* unit, const Actor* target); }   // gunners.h
 namespace weapon_cpp::gun {
 inline Gun* gunOf(uint32_t* tickPart) { return reinterpret_cast<Gun*>(reinterpret_cast<uint8_t*>(tickPart) - offsetof(Gun, tickPart)); }
 inline bool isArtillery(int32_t kind) { return (kind >= kLightArtillery && kind <= kHeavyArtillery) || kind == kDualPurpose; }
@@ -77,48 +92,120 @@ inline Crew* crewFor(const Gun* gun, int32_t shotKind) {
     if (shotKind == kDepthCharge) return gun->cls->kind == kDepthChargeThrower ? gun->depthChargeCrewB : gun->depthChargeCrewA;
     return nullptr;
 }
-// the SmartMissile / SmartSamProfiles key of a Missile shot class (missile_kind.h: its vehicle class, Class.ID at +70h)
-inline int32_t missileVehicleOf(const ShotClass* shot) {
-    const uint32_t vehicle = *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(shot) + weapons::missile::kVehicleAt);
-    return vehicle != 0 ? *reinterpret_cast<const int32_t*>(static_cast<uintptr_t>(vehicle) + weapons::missile::kVehicleIdAt) : 0;
+using weapon_cpp::missileVehicleOf;                                          // missiles/missile_of_shot.h
+// ours (missiles/target_rule.h): what a target is to a missile, and whether this missile may be fired at it. Not const: positionOf refreshes it
+inline weapons::missile::rule::Thing missileThingOf(Actor* target) {
+    namespace rule = weapons::missile::rule;
+    if (target == nullptr) return rule::Thing::None;
+    rule::Kinds k{};
+    k.plane = isKind(target, kPlane), k.squadron = isKind(target, kSquadron), k.kamikaze = isKind(target, weapons::kinds::kKamikaze), k.missileShot = isKind(target, weapons::kinds::kMissile);
+    k.ship = isKind(target, kShip), k.submarine = k.ship && isKind(target, kSubmarine);
+    if (k.kamikaze) {                                                       // its vehicle class: Unit +538h, number +70h (weapon_groups.h samTarget)
+        const uint32_t cls = *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(target) + offsetof(Unit, cls));
+        k.vehicle = cls != 0 ? *reinterpret_cast<const int32_t*>(static_cast<uintptr_t>(cls) + weapons::missile::kVehicleIdAt) : 0;
+    }
+    if (k.submarine) k.height = positionOf(target).y;
+    return rule::thingOf(k);
+}
+inline bool isSteered(const Unit* unit) { return unit != nullptr && static_cast<const Actor*>(unit) == static_cast<Actor*>(owners::playerObject<Ptr32<Actor>>()); }
+inline bool missileAcceptsThing(const ShotClass* shot, Actor* target) { return weapons::missile::rule::accepts(missileVehicleOf(shot), missileThingOf(target)); }
+// ours: a squadron is where its planes are: the nearest living one, which is what the missile is given (luaStandardGetPlane); no plane left: itself (target_rule.h flies)
+inline Actor* nearestPlaneOf(Gun* gun, Actor* target) {
+    if (!isKind(target, kSquadron)) return target;
+    const Squadron* const squadron = static_cast<const Squadron*>(target);
+    const Vec3 from = positionOf(gun);
+    Actor* best = target;
+    float least = 3.0e38f;
+    const auto look = [&](Plane* plane) {
+        if (plane == nullptr || !weapons::missile::rule::flies(plane->dead != 0, plane->dying != 0, plane->networkId)) return;
+        if (const float metres = lengthOf(positionOf(plane) - from); metres < least) { least = metres; best = plane; }
+    };
+    if (squadron->planeCount > 0) look(squadron->leader);
+    for (int32_t i = 0; i < 4 && i + 1 < squadron->planeCount; ++i) look(squadron->others[i]);
+    return best;
 }
 // ours (missiles/missile_reach.h): a missile is only fired when it can meet its target inside margin x its reach (bullet Range is the gun's).
 // Not const: positionOf brings the entity's world matrix up to date.
 inline bool missileCanHit(Gun* gun, const ShotClass* shot, Actor* target) {
     namespace reach = weapons::missile::reach;
+    target = nearestPlaneOf(gun, target);
     const Vec3 from = positionOf(gun), at = positionOf(target), v = velocityOf(target);
     return reach::canHit(missileVehicleOf(shot), reach::V{from.x, from.y, from.z}, reach::V{at.x, at.y, at.z}, reach::V{v.x, v.y, v.z},
                          realism::settings().missileReach);                    // ours [realism] missile_reach: the realism rows
 }
-// ours ([realism] missile_terrain, src/shared/msl_terrain.h LaunchClears): an anti-ship missile is not fired at a ship it cannot reach over the
-// ground between (close behind a cliff: the climb it would need is steeper than its pop-up). The world's ground: World_GroundHeightAt (903860).
-constexpr uint32_t kWorldAt = 0x19CC;                                       // theGame + 19CCh (ai/ship_avoidance.cpp GameView)
+// ours ([realism] missile_terrain, src/shared/msl_terrain.h): a missile that cannot reach its target over the ground between is not fired - not by a
+// crew, not by the player (gun_fire.h playersShotRefused tells him). Anti-ship (LaunchClears): a ship close behind a cliff needs a steeper climb than
+// the pop-up. SAM (SamWay): it climbs as steeply as it must, so only the length counts: over the hill and down to the aircraft must lie within the
+// reach it is fired at (missile_reach.h); an aircraft too far even without the hill is missileCanHit's. The world's ground: World_GroundHeightAt (903860).
 constexpr double kGuidedFrom = 30.0;                                        // m above the launcher where the guidance (and the pop-up) takes over
-inline bool worldGround(double x, double z, double& h) {
-    const uint32_t world = *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(static_cast<Game*>(owners::game<Ptr32<Game>>())) + kWorldAt);
-    if (world == 0) return false;
-    const Vec3 point{static_cast<float>(x), 0.0f, static_cast<float>(z)};
-    float height = 0.0f;
-    if (!thiscall<bool, exe::fn::planes::groundHeight>(ptr<void>(world), &point, &height)) return false;
-    h = height;
-    return true;
-}
-inline bool missileClearsGround(Gun* gun, Actor* target) {
+inline bool missileClearsGround(Gun* gun, const ShotClass* shot, Actor* target) {
     const under_keel::Settings& s = under_keel::settings();
-    if (!s.terrain || isKind(target, kPlane)) return true;
+    if (!s.terrain) return true;
+    const int32_t vehicle = missileVehicleOf(shot);
     msl::TerrainCfg c;
-    c.on = true, c.clearance = s.clearSkim, c.lookahead = s.lookahead, c.step = 2.0 * s.step, c.climbDeg = s.climbDeg;
+    target = nearestPlaneOf(gun, target);
     const Vec3 from = positionOf(gun), at = positionOf(target);
+    const weapons::missile::reach::Row* const reach = weapons::missile::reach::rowOf(vehicle, realism::settings().missileReach);
+    if (weapons::missile::rule::isSam(vehicle)) {
+        if (reach == nullptr || !under_keel::samTerrain(c)) return true;
+        const msl::Way way = msl::SamWay([](double x, double z, double& h) { return worldGround(x, z, h); }, from.x, from.y, from.z, at.x, at.y, at.z, c);
+        return way.isWithin(static_cast<double>(reach->margin) * reach->range);
+    }
+    if (isKind(target, kPlane)) return true;
+    c.on = true, c.clearance = weapons::missile::rule::hitsLand(vehicle) ? s.clearCruise : s.clearSkim, c.lookahead = s.lookahead, c.step = 2.0 * s.step, c.climbDeg = s.climbDeg;
+    if (reach != nullptr) c.lead = msl::LeadAt(reach->speed);
     return msl::LaunchClears([](double x, double z, double& h) { return worldGround(x, z, h); }, from.x, from.z, from.y + kGuidedFrom, at.x, at.z, c);
 }
+// ours (shared/salvo_plan.h, owner 25.12): enough of the side's SAMs are on their way to this plane or missile. The crew then takes its next target
+// (ai/gunnery_step.cpp asks for one after the other). While he has the missiles chosen the crew only aims for the player: it passes over nothing.
+inline bool hasEnoughSams(Gun* gun, const ShotClass* shot, Actor* target) {
+    if (!weapons::missile::rule::isSam(missileVehicleOf(shot))) return false;
+    if (weapons::missile::isSelected(addressOf(gun->unit), addressOf(static_cast<const void*>(static_cast<Actor*>(owners::playerObject<Ptr32<Actor>>()))))) return false;
+    const Actor* const plane = nearestPlaneOf(gun, target);
+    return weapons::missile::committedOn(plane->networkId, gun->unit->side, true) >= msl::salvo::wantedInAir(isKind(plane, weapons::kinds::kKamikaze));
+}
+// ours (shared/salvo_plan.h, owner 25.12): torpedo boats and landing craft (the kind of their class) are for the guns of an AI ship as long as one of its working
+// guns reaches them, no big missile is spent on them. Reaches = the range its gunners open fire at (gunners.h openFireShare); launchers are no guns.
+// The ship the player steers never asks: his missiles are his.
+inline bool gunReaches(Unit* ship, Actor* target) {
+    if (isSteered(ship)) return false;
+    const float away = lengthOf(positionOf(target) - positionOf(ship)), share = gunners::openFireShare(ship, target);
+    const auto partAt = [](uint32_t address) { return reinterpret_cast<const Entity*>(static_cast<uintptr_t>(address)); };
+    const auto fields = [](const Entity* e) { return reinterpret_cast<const exe_fields::Entity*>(e); };
+    for (const Entity* part = partAt(fields(ship)->firstPart); part != nullptr; part = partAt(fields(part)->nextPart)) {
+        if (!isKind(part, weapons::kinds::kGun)) continue;
+        const Gun* const one = static_cast<const Gun*>(part);
+        if (!isArtillery(one->cls->kind) || one->ammunition == nullptr || !isOperational(one, {})) continue;
+        const ShotClass* const shell = one->cls->ammunition[0].shot;
+        if (shell != nullptr && shell->kind != weapons::missile::kMissileShot && away < shell->range * share) return true;
+    }
+    return false;
+}
+inline bool leavesToGuns(Unit* ship, Actor* target) {
+    return (isKind(target, weapons::kinds::kTorpedoBoat) || isKind(target, weapons::kinds::kLandingShip)) && gunReaches(ship, target);
+}
+inline const bool kGunReachesHook = [] {
+    weapons::missile::gunReachesHook().store([](uint32_t ship, uint32_t target) {
+        return gunReaches(reinterpret_cast<Unit*>(static_cast<uintptr_t>(ship)), reinterpret_cast<Actor*>(static_cast<uintptr_t>(target)));
+    });
+    return true;
+}();
 inline bool __fastcall crewAcceptsTarget(Gun* gun, Edx, Actor* target) {
     constexpr int32_t kNeutral = 2;
     const bool againstPlane = gun->cls->kind == kDualPurpose && isKind(target, kPlane);                   // these guns have shells and flak (729BD4: asked first)
     if (target == nullptr || (isKind(target, kUnit) && target->side == kNeutral)) return false;
     const ShotClass* const shot = gun->cls->ammunition[againstPlane ? 1 : 0].shot;
-    const float reach = shot->kind == kTorpedoShot ? realism::torpedoReach(shot) : shot->range;                // ours [realism] torpedo_settings: the long run
-    if (lengthOf(positionOf(gun) - positionOf(target)) > reach) return false;
-    if (shot->kind == weapons::missile::kMissileShot && (!missileCanHit(gun, shot, target) || !missileClearsGround(gun, target))) return false;
+    const float reach = shot->kind == kTorpedoShot ? realism::torpedoReach(shot) : aa_layers::reachOf(shot, positionOf(target).y);   // ours: [realism] torpedo_settings, the long run; [aa] layers
+    const bool shoreTrace = ddshore::settings().trace && gun->cls->kind == kDualPurpose && ddshore::isOnLand([target](int32_t kind) { return isKind(target, kind); });   // ours
+    if (shoreTrace) ddshore::count(target, ddshore::kAsked);
+    if (lengthOf(positionOf(gun) - positionOf(target)) > reach) {
+        if (shoreTrace) ddshore::count(target, ddshore::kOutOfRange);
+        return false;
+    }
+    // ours: the anti-ship missiles of the ship the player steers are his (missiles/player_shot.h KeptAntiShip)
+    if (shot->kind == weapons::missile::kMissileShot && isSteered(gun->unit) && weapons::missile::rule::isAntiShip(missileVehicleOf(shot))) return false;
+    if (shot->kind == weapons::missile::kMissileShot && weapons::missile::rule::isAntiShip(missileVehicleOf(shot)) && leavesToGuns(gun->unit, target)) return false;
+    if (shot->kind == weapons::missile::kMissileShot && (!missileAcceptsThing(shot, target) || hasEnoughSams(gun, shot, target) || !missileCanHit(gun, shot, target) || !missileClearsGround(gun, shot, target))) return false;
     const Crew* const crew = crewFor(gun, shot->kind);
     return crew != nullptr && acceptsTarget(crew, target);
 }
@@ -177,6 +264,7 @@ inline void __fastcall step(uint32_t* tickPart, Edx, float dt) {
     agePending(gun->pending, dt);
     timers.ageTrigger(dt);
     gun->barrelPause -= dt;
+    rail_arms::drive(gun, dt);                                               // ours: an arm launcher and its orders (missiles/rail_arm_nodes.h). Here, once a fixed step: turret::step runs in every picture
     if (!isOperational(gun, 0)) return;
     const ReloadKeeper* const keeper = reloadKeeper;
     if (keeper == nullptr || !keeper->countDown(gun, dt)) {
@@ -258,6 +346,7 @@ inline void __fastcall updateBarrels(Gun* gun, Edx, float dt) {
     syncAnimation(gun, dt);
     for (uint32_t i = 0; i < gun->barrels.size(); ++i) moveBarrel(gun->barrels.first[i], gun->cls, dt);
     vls_lids::showFor(gun);                                                  // ours: the cell lids this launcher opened (missiles/vls_lid_nodes.h)
+    rail_arms::showFor(gun, dt);                                             // ours: the missile on the rail of an arm launcher (missiles/rail_arm_nodes.h)
 }
 
 // ---- damage

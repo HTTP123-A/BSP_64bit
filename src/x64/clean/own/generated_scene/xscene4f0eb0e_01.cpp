@@ -3,8 +3,10 @@
 #include <string>
 #include "own/auto/checked_iterators.h"
 #include "xscene4f0eb0e_calls.h"
+#include "own/scene/property_or_zero.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include "own/script/dead_unit.h"
 
 namespace game::xscene4f0eb0e {
 namespace {
@@ -42,7 +44,10 @@ Object_3* Entity5C_CreateFromScene(s32 extra, s32 arg1, s32 arg2, SceneUnit* sce
 // 4F10B0
 Object_10* SceneUnit_CreateCommandBuilding(s32 extra, s32 arg1, s32 arg2, ScenePropertyBag* scenePropertyBag, u32) {
     auto* find = exe::ScenePropertyBag_Find(scenePropertyBag, kText_Type);
-    auto* result = callVirtual<Object_10*>(exe::VehicleClass_GetOrCreate(find->vehicleClass_C, 1, scenePropertyBag), 10, {0});
+    auto* unitClass = find ? exe::VehicleClass_GetOrCreate(find->vehicleClass_C, 1, scenePropertyBag) : nullptr;
+    if (::script::gone(unitClass, "command building of a scene", "its Type is no class")) return nullptr;   // memreview
+    auto* result = callVirtual<Object_10*>(unitClass, 10, {0});
+    if (!result) return nullptr;   // memreview: a class that makes no unit, as in the sisters of this function
     auto* singleton = exe::FrameJobPool_GetSingleton(0);
     if (!call<bool>(u32(singleton->field_4->field_10), &singleton->field_4)) {
         callVirtual(result, 38, {arg1, g_E188A8->world, arg2});
@@ -477,13 +482,13 @@ void SceneRecord_ApplyHeaderProperties(SceneRecord* self, Object_19* object, s32
         auto* find11 = exe::ScenePropertyBag_Find(self, kText_CompetitiveModeParty);
         vehicleClass_C = find11->vehicleClass_C.get();
     }
-    object->vehicleClass_98C.address = addressOf(vehicleClass_C);
+    object->vehicleClass_98C.address = u32(::scene::numberWithin(s32(addressOf(vehicleClass_C)), 0, 2, "CompetitiveModeParty"));   // memreview: a side of the game
     auto* find12 = exe::ScenePropertyBag_Find(self, kText_MaxPlayerNum);
     if (!find12) {
         object->vehicleClass_988.address = addressOf(pointer<VehicleClass>(0x8));
     }
     else {
-        object->vehicleClass_988.address = find12->vehicleClass_C.address;
+        object->vehicleClass_988.address = u32(::scene::numberWithin(s32(find12->vehicleClass_C.address), 1, 8, "MaxPlayerNum"));   // memreview: the game and the record have 8 places
     }
     auto* find13 = exe::ScenePropertyBag_Find(self, kText_LocKitPaths);
     if (find13) {

@@ -1,0 +1,52 @@
+# shotkey_input.txt - hidden run of the Linux player (m3_input.sh RUN clean/linux/boot/shotkey_input.txt): the screenshot key (Print Screen = IC_SCREENSHOT) in the main menu and in the mission.
+# The steps up to "in the mission" are those of m3_scenario.txt; the key presses are added. Expect PNGs in <overlay>/screenshots (one per press) and a
+# "screenshot: <path>" line per press in the host log (bsp_r4lib.log).
+pad attach
+state 5 60
+w 3
+mark title: Return
+key Return
+w 5
+mark main menu: PrintScreen
+key PrintScreen
+w 3
+mark main menu: Return (SINGLE PLAYER)
+key Return
+w 5
+mark campaign: Return (mission 1)
+key Return
+w 5
+mark briefing: Return
+key Return
+w 3
+mark objectives: mouse to CONTINUE, click
+move -3000 -3000 1
+w 0.5
+move 152 422 60
+w 1
+pos 316 630
+w 0.3
+click left
+w 4
+mark unit selection: click CONTINUE
+click left
+w 4
+mark difficulty: Return
+key Return
+state 12 90
+w 2
+mark loaded: Return (press any key)
+key Return
+state 13 30
+mark in the mission
+
+w 5
+mark mission: PrintScreen
+key PrintScreen
+w 4
+mark mission: PrintScreen again (two files, no overwrite)
+key PrintScreen
+w 4
+meter
+mark end
+end

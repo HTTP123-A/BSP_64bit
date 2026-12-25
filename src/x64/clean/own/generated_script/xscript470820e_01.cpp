@@ -39,7 +39,7 @@ void CloudClass_ReadLua(CloudClass* self, char* to) {
     if (self->cloudType) {
         exe::LuaObject_Destruct(advance(&string, 16), exe::NativeString_Assign(advance(&string, 8), exe::LuaObject_GetString(exe::LuaObject_GetByName(to, advance(&string, 16), kText_Mesh))));
         char* p = pointer<char>(at<s32>(&string, 12));
-        auto* p2 = p ? p : pointer<char>(game::exe::var::data::data_E186A4);
+        auto* p2 = p ? p : pointer<char>(game::exe::var::text::emptySceneText);
         exe::NativeString_Assign(&string, p2);
         self->meshResource.address = addressOf(exe::Resource_LoadWithGameFactory(&string));
         string.destroy();

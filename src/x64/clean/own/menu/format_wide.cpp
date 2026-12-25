@@ -5,9 +5,20 @@
 namespace game::menu_format_wide {
 namespace {
 // 52D1E0
+// memreview: the format is a line of Credits.lua, so it is no format to trust: only %c (the one value the caller has, a letter) and %% are put in, all else
+// is text; the caller's place holds 1026 letters
 void FormatWide(u32 to, u32 format) {
-    u32& values = argumentObject<u32>(3);                                 // the caller has put any number of values behind the format
-    exe::vswprintf(to, format, &values);
+    const u32 letter = argumentObject<u32>(3);
+    constexpr u32 kRoom = 1026;
+    u32 n = 0;
+    for (u32 from = format; n + 1 < kRoom; from += 2, ++n) {
+        const auto at = [from](u32 i) { return *pointer<const u16>(from + i * 2); };
+        u16 c = at(0);
+        if (c == 0) break;
+        if (c == '%' && (at(1) == 'c' || at(1) == '%')) { c = at(1) == 'c' ? u16(letter) : u16('%'); from += 2; }
+        *pointer<u16>(to + n * 2) = c;
+    }
+    *pointer<u16>(to + n * 2) = 0;
 }
 
 x32::Rep rows[] = {

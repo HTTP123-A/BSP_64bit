@@ -5,64 +5,19 @@
 
 namespace game::xeffectsb18900e {
 #pragma pack(push, 1)
-struct LightingRecord;
-struct Material;
-struct Object_3;
 struct MaterialEffect;
 struct Object_7;
 struct Object_8;
 struct MaterialEffectBase;
 struct Object_9;
-struct Object_10;
 struct ParticleRecordContainer;
 struct ParticleClock;
 struct SizedStoragePool;
 struct PooledStringList;
 struct MaterialEffectCacheEntry;
 struct Object_16;
-struct RendererLua;
 struct VFS;
 
-struct LightingRecord {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(LightingRecord) == 0x4);
-struct Material {
-    s32 vtable;
-    s32 references;
-    s32 field_8;
-    s32 actualPhysicalTypeIds0109dc30;
-    s32 firstTexture;
-    s32 field_14;
-    s32 field_18;
-    s32 field_1C;
-    s32 field_20;
-    s32 field_24;
-    s32 field_28;
-    s32 field_2C;
-    s32 field_30;
-    u16 textureCount;
-    u8 unknown_36[0x2];
-    LightingRecord colour;
-    u8 unknown_3C[0x40];
-    Ref<Object_3> shader;
-    u8 unknown_80[0x80];
-    s32 parameterCount;
-    s32 field_104;
-    s32 field_108;
-    u8 field_10C;
-    u8 field_10D;
-    u8 unknown_10E[0x2];
-};
-static_assert(sizeof(Material) == 0x110);
-struct Object_3 {
-    u8 unknown_0[0x4];
-    s32 field_4;
-    u8 unknown_8[0xAC];
-    u8 field_B4;
-    u8 unknown_B5[0x3];
-};
-static_assert(sizeof(Object_3) == 0xB8);
 struct MaterialEffect {
     u8 unknown_0[0xB8];
     String field_B8;
@@ -104,11 +59,6 @@ struct Object_9 {
     s32 field_4;
 };
 static_assert(sizeof(Object_9) == 0x8);
-struct Object_10 {
-    u8 unknown_0[0x4];
-    s32 field_4;
-};
-static_assert(sizeof(Object_10) == 0x8);
 struct ParticleRecordContainer {
     s32 field_0;
 };
@@ -144,10 +94,6 @@ struct Object_16 {
     u8 unknown_0[0x4];
 };
 static_assert(sizeof(Object_16) == 0x4);
-struct RendererLua {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(RendererLua) == 0x4);
 struct VFS {
     u8 unknown_0[0x4];
 };

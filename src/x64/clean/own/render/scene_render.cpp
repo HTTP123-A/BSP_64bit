@@ -7,22 +7,13 @@
 #include "../shared/owners.h"
 #include <vector>
 #include "order_check.h"
+#include "scene_command.h"
 
 namespace game::render {
 namespace {
 // ---- what is drawn
-struct CameraFields {                                                     // a camera, the parts of it that change while a picture is drawn
-    u8 a[0xA4]; Ref<Scene> scene; u8 b[0x188 - 0xA8]; u32 clearFlags, unknown18C; u32 clearColour, clearStencil, mode, modeMask;
-};
-AT(CameraFields, clearFlags, 0x188); AT(CameraFields, mode, 0x198);
 enum Mode : u32 { kFirstWorldMode = 0, kSecondWorldMode = 3, kDepthAndNormals = 6, kBending = 8, kAfterEffects = 10 };      // which pass of its material an entry is drawn with; the last two have one more each for the second world mode
 enum Clear : u32 { kColours = 1, kDepth = 2, kStencil = 4, kAllThree = 7 };
-struct View { u8 a[8]; Ref<CameraFields> camera; u8 b[8]; Ref<FrameTargets> targets; };
-struct Command {
-    u32 table; Ref<Scene> scene; u32 unknown8; Ref<Batch> batches[2]; String label; u32 marker[3]; Ref<View> view;
-    CameraFields* camera() const { return view->camera.get(); }
-};
-AT(Command, batches, 0xC); AT(Command, label, 0x14); AT(Command, view, 0x28);
 namespace slots { constexpr int kCanDraw = 11, kBindTargets = 38, kMark = 69, kScreenDepth = 75, kBindTexture = 76; }
 void bindTargets(FrameTargets* targets) { callVirtual(owners::renderer<Ref<Renderer>>().get(), slots::kBindTargets, {targets}); }
 bool canDrawNow() { return (callVirtual(owners::renderer<Ref<Renderer>>().get(), slots::kCanDraw) & 0xFF) != 0; }

@@ -5,13 +5,8 @@
 
 namespace game::xeffects933bb0e {
 #pragma pack(push, 1)
-struct ShipSystems;
-struct Object_2;
 struct PointEffect;
 struct Object_4;
-struct Object_5;
-struct Object;
-struct Object_7;
 struct Object_8;
 struct Object_9;
 struct Object_11;
@@ -38,19 +33,6 @@ struct Object_30;
 struct CharacterString;
 struct Logic_error_std;
 
-struct ShipSystems {
-    u8 unknown_0[0x2C];
-    Ref<Object> object_2C;
-};
-static_assert(sizeof(ShipSystems) == 0x30);
-struct Object_2 {
-    u32 table;
-    Ref<Object_4> field_4;
-    s32 field_8;
-    s32 field_C;
-    s32 field_10;
-};
-static_assert(sizeof(Object_2) == 0x14);
 struct PointEffect {
     s32 field_0;
     float field_4;
@@ -79,30 +61,6 @@ struct Object_4 {
     float field_3C;
 };
 static_assert(sizeof(Object_4) == 0x40);
-struct Object_5 {
-    u8 unknown_0[0x72C];
-    Ref<Object_4> field_72C;
-};
-static_assert(sizeof(Object_5) == 0x730);
-struct Object {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Object) == 0x4);
-struct Object_7 {
-    float field_0;
-    float field_4;
-    float field_8;
-    float field_C;
-    float field_10;
-    float field_14;
-    float field_18;
-    float field_1C;
-    float field_20;
-    float field_24;
-    float field_28;
-    float field_2C;
-};
-static_assert(sizeof(Object_7) == 0x30);
 struct Object_8 {
     u8 unknown_0[0x19EC];
     s32 field_19EC;

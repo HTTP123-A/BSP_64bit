@@ -5,16 +5,6 @@
 
 namespace game::xlayout774dc0e {
 namespace {
-// 7750E0
-Object_11* NativeStringList_CopyConstruct(Object_11* self, Object_12* object) {
-    auto* result = exe::function_76E990();
-    self->field_4.address = addressOf(result);
-    self->field_8 = 0;
-    auto* child_4 = object->field_4.get();
-    exe::function_7745A0(self, self, *result, object, *child_4, object, child_4, object);
-    return self;
-}
-
 // 776540
 void NestedStringList_Clear(Object_28* self) {
     auto* child_4 = self->field_4.get();
@@ -50,11 +40,9 @@ Object_31* NestedStringList_AllocateNode(s32 arg1, s32 arg2, Object_12* object) 
 
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::network::fn_7750E0), "auto_shared_containers", "NativeStringList_CopyConstruct", GAME_MEMBER(NativeStringList_CopyConstruct)},
     {EXE_ROW(fn::network::fn_776540), "auto_shared_containers", "NestedStringList_Clear", GAME_MEMBER(NestedStringList_Clear)},
     {EXE_ROW(fn::network::fn_7767F0), "auto_shared_containers", "NestedStringList_AllocateNode", GAME_STDCALL(NestedStringList_AllocateNode)},
 };
-extern "C" const x32::Fn k3a_007750E0 = GAME_MEMBER(NativeStringList_CopyConstruct); extern "C" void k3_007750E0(x32::Cpu& c) { k3a_007750E0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

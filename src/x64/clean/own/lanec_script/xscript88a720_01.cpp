@@ -1,6 +1,7 @@
 // xscript88a720_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
+#include "own/script/dead_unit.h"
 #include "xscript88a720_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -481,6 +482,12 @@ EntityPose* LuaBinding_SortByDistance(LuaBinding* self) {
     exe::LuaObject_OpenCallFrame(&luaStateOwner, &local.field_2C.owned);
     auto* fromLuaTable = exe::ObjectHandle_FromLuaTable(exe::LuaObject_ArgumentAt(&local.field_2C.owned, &local.field_2C, 0));
     auto* destruct = exe::LuaObject_Destruct(&local.field_2C, fromLuaTable);
+    if (::script::gone(fromLuaTable, "SortByDistance")) {
+        auto* resultCount = exe::LuaObject_ResultCount(&local.field_2C.owned);
+        exe::LuaObject_Destruct(&local.field_2C.owned, resultCount);
+        exe::LuaStateOwner_Close(&luaStateOwner);
+        return resultCount;
+    }
     if (fromLuaTable->worldValid == 0) exe::EntityPose_RefreshWorld(fromLuaTable, destruct);
     local.field_20 = fromLuaTable->field_FC;
     local.field_24 = fromLuaTable->field_100;
@@ -510,7 +517,9 @@ EntityPose* LuaBinding_SortByDistance(LuaBinding* self) {
             if (!exe::LuaObject_IsVector3Table(&luaObject)) {
                 auto* toUserdata = exe::LuaObject_ToUserdata(exe::LuaObject_GetByName(&luaObject, &local.field_2C, kText_Ptr));
                 auto* destruct2 = exe::LuaObject_Destruct(&local.field_2C, toUserdata);
-                if (toUserdata->worldValid == 0) exe::EntityPose_RefreshWorld(toUserdata, destruct2);
+                if (toUserdata && toUserdata->worldValid == 0) exe::EntityPose_RefreshWorld(toUserdata, destruct2);
+                if (!toUserdata) x = 1e30f;                                    // memreview: a dead unit of the list goes to its end
+                else {
                 string.length = bitsOf(toUserdata->field_FC - local.field_20);
                 at<float>(&string, 12) = toUserdata->field_100 - local.field_24;
                 at<float>(&string, 8) = toUserdata->field_104 - local.field_28;
@@ -523,6 +532,7 @@ EntityPose* LuaBinding_SortByDistance(LuaBinding* self) {
                 const float x4 = length3 + floatOf(string.length);
                 string.length = bitsOf(x3 * x3);
                 x = x4 + floatOf(string.length);
+                }
             }
             else {
                 auto* vector3 = exe::LuaObject_ReadVector3(&luaObject4, &luaObject);

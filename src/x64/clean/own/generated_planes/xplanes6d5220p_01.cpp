@@ -297,7 +297,7 @@ at6D55B0:
     memory<u32>(esp + 0xDC) = 0xEu;
     enter(c, esp, game::exe::fn::script::BSP_LuaObjectVector_Tidy, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x444);  // LuaObjectVector_Tidy
     memory<u32>(esp + 0xDC) = 0xFFFFFFFFu;
-    memory<u32>(esp + 0xB0) = game::exe::var::rdata::rdata_CE374C;
+    memory<u32>(esp + 0xB0) = game::exe::vtable::ReadArchive;
 at6D567A:
     fpu.push(0.0);
     push(c, ecx);

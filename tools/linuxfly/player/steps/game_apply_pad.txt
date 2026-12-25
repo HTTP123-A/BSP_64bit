@@ -1,0 +1,11 @@
+# Options > Game with a controller plugged in: subtitles the other way round, ACCEPT; seen 25.12: nothing is asked with a controller either
+row options 0
+key Return
+screen options 1
+row page 2
+key Right
+w 0.6
+mark ACCEPT on Game with a controller
+key Return
+screen options 0 30
+w 1

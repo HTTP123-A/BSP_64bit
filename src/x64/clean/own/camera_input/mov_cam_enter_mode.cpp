@@ -160,6 +160,11 @@ u32 enterMode(MovCam* self, u32 seedFlag) {
         if (!target) { self->mode = 0; return 0; }
         if (self->follow == self->target.address) self->follow = 0;
         call(fn::camera::BSP_MovCam_SeedAnglesFromVehicleCamera, me, {self->target.address});
+        const VehicleCameras* known = target->vehicle->cameras.get();
+        if (self->index < 0 || (self->index > 0 && self->index >= (known ? known->count : 0))) {      // memreview: MovCam_HandMode_Deck with a name or a number the class has not
+            x32::glog("camera: this unit has no camera %d, it takes the first one", self->index + 1);
+            self->index = 0;
+        }
         const u32 place = call(fn::camera_and_input::fn_7A0AC0, self->hud + offsetof(Hud, vehicleList), {me + offsetof(MovCam, target)});
         x32::m32(place) = static_cast<u32>(self->index);
         target = self->target.get();
@@ -264,6 +269,7 @@ u32 enterMode(MovCam* self, u32 seedFlag) {
         self->x = quiet(here[0]);
         self->y = quiet(here[1]);
         self->z = quiet(here[2]);
+        if (!self->target.get()) return resetAndApply();        // memreview: MovCam_RefPos(nil, place): there it stands and looks where it looked
         const float* look = callVirtual<float*>(self->target.get(), 13, {at(kPlace)});
         self->aimX = quiet(look[0]);
         self->aimY = quiet(look[1]);

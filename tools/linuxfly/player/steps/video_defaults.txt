@@ -1,0 +1,20 @@
+# Options > Video: gamma and foliage changed, ACCEPT, the page once more
+row options 2
+key Return
+screen options 3
+row page 4
+key Right
+w 0.6
+row page 10
+key Right
+w 0.6
+mark ACCEPT on Video, second time
+key Return
+screen options 0 30
+w 1
+row options 2
+key Return
+screen options 3
+key Escape
+screen options 0 30
+w 1

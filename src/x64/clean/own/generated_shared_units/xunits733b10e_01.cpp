@@ -4,6 +4,7 @@
 #include "xunits733b10e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include "own/scene/property_or_zero.h"
 
 namespace game::xlayout733b10e {
 namespace {
@@ -14,25 +15,25 @@ void LandConvoy_AttachAndBuildRoster(LandConvoy* self) {
     exe::MissionEntity_AttachLuaSelfWithResourceUsage(self);
     auto* child_C0 = self->field_C0.get();
     if (!child_C0 || child_C0->field_4 != 1) return;
-    auto* find = exe::ScenePropertyBag_Find(child_C0->field_8, kText_Reverse);
+    auto* find = ::scene::orZero(exe::ScenePropertyBag_Find(child_C0->field_8, kText_Reverse), "Reverse");   // memreview
     self->field_3A9 = part<u8>(find->field_C, 0);
-    auto* find2 = exe::ScenePropertyBag_Find(self->field_C0->field_8, kText_Speed);
+    auto* find2 = ::scene::orZero(exe::ScenePropertyBag_Find(self->field_C0->field_8, kText_Speed), "Speed");
     const float x = find2->field_4 != 1 ? float(find2->field_C) : floatOf(find2->field_C);
     self->field_368 = x;
-    auto* find3 = exe::ScenePropertyBag_Find(self->field_C0->field_8, kText_Columns);
+    auto* find3 = ::scene::orZero(exe::ScenePropertyBag_Find(self->field_C0->field_8, kText_Columns), "Columns");
     self->field_358 = find3->field_C;
-    auto* find4 = exe::ScenePropertyBag_Find(self->field_C0->field_8, kText_Rows);
+    auto* find4 = ::scene::orZero(exe::ScenePropertyBag_Find(self->field_C0->field_8, kText_Rows), "Rows");
     self->field_354 = find4->field_C;
-    auto* find5 = exe::ScenePropertyBag_Find(self->field_C0->field_8, kText_ColumnGap);
+    auto* find5 = ::scene::orZero(exe::ScenePropertyBag_Find(self->field_C0->field_8, kText_ColumnGap), "ColumnGap");
     const float x2 = find5->field_4 != 1 ? float(find5->field_C) : floatOf(find5->field_C);
     self->field_360 = x2;
-    auto* find6 = exe::ScenePropertyBag_Find(self->field_C0->field_8, kText_HP);
+    auto* find6 = ::scene::orZero(exe::ScenePropertyBag_Find(self->field_C0->field_8, kText_HP), "HP");
     const float x3 = find6->field_4 != 1 ? float(find6->field_C) : floatOf(find6->field_C);
     self->field_364 = x3;
-    auto* find7 = exe::ScenePropertyBag_Find(self->field_C0->field_8, kText_RowGap);
+    auto* find7 = ::scene::orZero(exe::ScenePropertyBag_Find(self->field_C0->field_8, kText_RowGap), "RowGap");
     const float x4 = find7->field_4 != 1 ? float(find7->field_C) : floatOf(find7->field_C);
     self->field_35C = x4;
-    auto* find8 = exe::ScenePropertyBag_Find(self->field_C0->field_8, kText_Offset);
+    auto* find8 = ::scene::orZero(exe::ScenePropertyBag_Find(self->field_C0->field_8, kText_Offset), "Offset");
     const float x5 = find8->field_4 != 1 ? float(find8->field_C) : floatOf(find8->field_C);
     const s32 value = self->field_354 * self->field_358;
     self->field_3AC = x5;
@@ -115,7 +116,8 @@ void LandConvoy_AttachAndBuildRoster(LandConvoy* self) {
                     } while (value4 < self->field_354 * self->field_358);
                 }
             }
-            else if (value_C > 0) at<s32>(local.field_C, value_C * 4 + -4) = local.field_4.length;
+            else if (value_C > 0 && value_C <= self->field_354 * self->field_358) at<s32>(local.field_C, value_C * 4 + -4) = local.field_4.length;
+            else if (value_C > 0) x32::glog("scene: a land convoy of %d x %d vehicles names a position %d, it is left out", self->field_354, self->field_358, value_C);   // memreview
             p = pointer<char>(local.field_20.length + 1);
             local.field_20.length = addressOf(p);
         } while (s32(addressOf(p)) <= 4);
@@ -136,7 +138,9 @@ void LandConvoy_AttachAndBuildRoster(LandConvoy* self) {
         s32 value8{};
         do {
             const s32 value_03 = local.field_C->items_0[value_0];
-            if (value_03 <= 0) {
+            auto* memberClass = value_03 > 0 ? exe::VehicleClass_GetOrCreate(value_03, 1, value_0) : nullptr;   // memreview: a Type that is no class leaves its place empty
+            if (value_03 > 0 && !memberClass) x32::glog("scene: a land convoy has a vehicle of class %d, which does not exist, its place stays empty", value_03);
+            if (!memberClass) {
                 const s32 value_43 = object->field_4;
                 local.field_0 = 0;
                 const u32 value9 = value_43 != 0 ? u32(s32(object->field_8.address) - value_43 >> 2) : 0u;
@@ -151,7 +155,7 @@ void LandConvoy_AttachAndBuildRoster(LandConvoy* self) {
                 }
             }
             else {
-                auto* result2 = callVirtual<char*>(exe::VehicleClass_GetOrCreate(value_03, 1, value_0), 10, {0});
+                auto* result2 = callVirtual<char*>(memberClass, 10, {0});
                 const s32 value_30 = self->field_30;
                 const s32 value_3C = self->field_3C;
                 local.field_4.characters.address = addressOf(result2);

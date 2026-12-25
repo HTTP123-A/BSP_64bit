@@ -54,11 +54,13 @@ Lần chạy đầu tiên, `bsp.sh` tự kiểm tra như vậy một lần. Nế
 ## 4. Chạy game, có cửa sổ và có tiếng
 
 ```bash
-G64_LIVE_window=1 G64_LIVE_sound=1 G64_LIVE_films=1 ./bsp.sh
+./bsp.sh
 ```
 
-- Thiếu ba biến `G64_LIVE_*` này thì game chạy kiểu kiểm thử: không cửa sổ thật, không tiếng, không phim.
-- `G64_LIVE_sound=1` cho tiếng ra loa. Bộ trộn đã có limiter nên tiếng không vượt quá mức tối đa. Nên vặn nhỏ loa ở lần đầu.
+- Từ 24.12 không cần biến `G64_LIVE_*` nào nữa: `bsp.sh` mở game toàn màn hình theo độ phân giải của desktop, có tiếng, có phim, bật VSync, như bản Windows. (CHƯA THỬ trên màn hình thật.)
+- Muốn đổi thì sửa `~/.local/share/bsp/run/boot.ini`. File này có cùng các dòng với `boot.ini` của Windows (`sound=`, `films=`, `sync=`, `fps_cap=`, …) và được tạo ở lần chạy đầu tiên. Độ phân giải và chế độ cửa sổ thì chỉnh trong Options > Video của game.
+- Bộ trộn đã có limiter nên tiếng không vượt quá mức tối đa. Nên vặn nhỏ loa ở lần đầu.
+- Chạy ẩn để kiểm thử (không cửa sổ, không tiếng, không phim): `G64_LIVE_window=0 ./bsp.sh`.
 - Muốn bỏ logo đầu game thì thêm tham số: `./bsp.sh skipLogos`.
 
 Log, ảnh chụp và các file mà game ghi ra đều nằm trong thư mục chạy, không ghi vào gói. Nếu gói bị ghi vào, lần chạy sau bước tự kiểm tra sẽ báo lỗi.
@@ -86,11 +88,13 @@ Muốn chơi lại từ đầu như máy mới thì xoá thư mục `~/.local/sh
 Gửi cho Claude các thứ sau:
 
 - dòng cuối của cửa sổ terminal;
-- file `~/.local/share/bsp/run/bsp_r4lib.log` nếu có;
+- các file `guest64.log`, `out.txt`, `engine.log`, `start.txt`, `bsp_r4lib.log` trong `~/.local/share/bsp/run`. Nếu đã mở lại game thì log của lần trước là file cùng tên có đuôi `.previous1`;
 - lỗi đó xảy ra ở bước nào trong mục 5.
 
 Một vài lưu ý:
 
-- Game đứng ở màn hình "Press Start": bấm Enter. Gói đã đặt sẵn cho hồ sơ tự đăng nhập.
-- Muốn tắt game ngay: Ctrl+C trong terminal.
+- Game đứng ở màn hình "Press Start": bấm Enter. Sau đó là màn chọn hồ sơ như trên Windows; các bản lưu cũ nằm ở hồ sơ đầu tiên.
+- Muốn tắt game ngay: Ctrl+C trong terminal. Game đóng theo đúng thứ tự (tiếng, phim, log).
+- Game dừng vì lỗi thì có hộp thông báo ghi lý do và thư mục cần gửi. Không muốn hộp này thì ghi `box=0` vào `boot.ini`.
+- Mở game lần thứ hai khi nó đang chạy thì `bsp.sh` từ chối và báo "already running".
 - Đừng chép thư mục game vào trong gói. Bước kiểm tra của gói sẽ báo lỗi, vì model riêng không được nằm trong gói.

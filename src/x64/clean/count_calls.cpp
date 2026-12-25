@@ -34,7 +34,8 @@ void k3_count(u32 va) {
 }
 void count_calls_install() {
     FILE* f = _fsopen("boot\\count_calls.txt", "r", 0x40); if (!f) return;
-    std::set<std::string> wanted; for (char word[100]; fscanf_s(f, " %99s", word, 100u) == 1;) wanted.insert(word);
+    std::set<std::string> wanted; std::string word;
+    for (int ch; ; word += (char)ch) { while ((ch = fgetc(f)) == ' ' || ch == '\t' || ch == '\r' || ch == '\n' || ch == EOF) { if (!word.empty()) wanted.insert(word); word.clear(); if (ch == EOF) break; } if (ch == EOF) break; }   // no fscanf_s: the Linux boot builds this file too
     fclose(f);
     std::vector<u32> list; std::set<u32> seen;
     for (const std::string& w : wanted) if (w.size() == 8 && w.find_first_not_of("0123456789ABCDEF") == w.npos) if (const u32 one = (u32)strtoul(w.c_str(), nullptr, 16); seen.insert(one).second) list.push_back(one);      // an address: whoever runs there, the translation too

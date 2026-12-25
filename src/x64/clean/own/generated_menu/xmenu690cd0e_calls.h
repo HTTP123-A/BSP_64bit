@@ -43,7 +43,7 @@ inline s32 RenderAliasList_InsertRange(Word self, Word a1, Word a2, Word a3, Wor
 inline s32 function_4DCDB0(Word self, Word a1) { return callVia<s32>(k3_004DCDB0, game::exe::fn::menu::fn_4DCDB0, self, {a1}); }
 inline AwardTracker* AwardTracker_GetSingleton(Word self) { return callVia<AwardTracker*>(k3_004E1CA0, game::exe::fn::hud::awards, self); }
 inline Object_24* function_4FBAD0(Word self, Word a1) { return callVia<Object_24*>(k3_004FBAD0, game::exe::fn::other::fn_4FBAD0, self, {a1}); }
-inline s32 AwardRecord_DestroyActualStorage(Word self) { return callVia<s32>(k3_00501FA0, game::exe::fn::other::BSP_AwardRecord_DestroyActualStorage, self); }
+inline s32 AwardRecord_DestroyActualStorage(Word self) { return callVia<s32>(k3_00501FA0, game::exe::fn::awards::destroyRecord, self); }
 inline s32 AwardTable_FindRecord(Word self, Word a1) { return callVia<s32>(k3_0050FC30, game::exe::fn::mission::findAward, self, {a1}); }
 inline s32 STL_InputDeviceMap_Index_N9C(Word self, Word a1) { return callVia<s32>(k3_0055C110, game::exe::fn::inputSettings::ofDevice, self, {a1}); }
 inline Object_8* function_5FD120(Word self, Word a1) { return callVia<Object_8*>(k3_005FD120, game::exe::fn::other::fn_5FD120, self, {a1}); }

@@ -570,7 +570,7 @@ LuaSpawn* LuaSpawn_PlaceDirectly(LuaSpawn* self, SpawnRequest* spawnRequest, Vec
 void SpawnMember_ReadLuaTable(SpawnMember* self, s32 extra, LuaTable* luaTable) {
     exe::LuaTable_CopyIntoPropertyBag(luaTable, self->scenePropertyBag_C);
     auto* find = exe::ScenePropertyBag_Find(self->scenePropertyBag_C, kText_Type);
-    self->field_0 = exe::VehicleClass_GetOrCreate(find->vehicleClass_C, 1, extra);
+    self->field_0 = !find || find->vehicleClass_C.address == 0 ? 0 : exe::VehicleClass_GetOrCreate(find->vehicleClass_C, 1, extra);   // memreview: no Type, no class: LuaSpawnNew refuses it
     const s32 stringValue = exe::SceneProperty_GetStringValue(exe::ScenePropertyBag_Find(self->scenePropertyBag_C, kText_Name));
     auto* string = &self->field_4;
     s32 value{};

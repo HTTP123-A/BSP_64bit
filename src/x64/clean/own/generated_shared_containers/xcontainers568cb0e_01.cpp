@@ -5,20 +5,6 @@
 
 namespace game::xlayout568cb0e {
 namespace {
-// 569F30
-Object_9* WideStringIterator_Construct(Object_9* self, u32 arg1, Object_10* object) {
-    self->field_0.address = 0;
-    if (object && arg1 != 0u) {
-        const u32 value_18 = object->field_18;
-        auto* child_0 = &object->field_4;
-        auto* object2 = value_18 < 8u ? child_0 : child_0->field_0.get();
-        if (addressOf(object2) <= arg1 && value_18 >= 8u) child_0 = child_0->field_0.get();
-    }
-    self->field_0.address = addressOf(object);
-    self->field_4 = arg1;
-    return self;
-}
-
 // 56B0F0
 // to polish: 3 places without a name
 Object_23* WideString_Reallocate(Object_22* self, u32 arg1, s32 arg2) {
@@ -49,10 +35,8 @@ Object_23* WideString_Reallocate(Object_22* self, u32 arg1, s32 arg2) {
 
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::network::fn_569F30), "auto_shared_containers", "WideStringIterator_Construct", GAME_MEMBER(WideStringIterator_Construct)},
-    {EXE_ROW(fn::network::fn_56B0F0), "auto_shared_containers", "WideString_Reallocate", GAME_MEMBER(WideString_Reallocate)},
+    {EXE_ROW(fn::text::growWide), "auto_shared_containers", "WideString_Reallocate", GAME_MEMBER(WideString_Reallocate)},
 };
-extern "C" const x32::Fn k3a_00569F30 = GAME_MEMBER(WideStringIterator_Construct); extern "C" void k3_00569F30(x32::Cpu& c) { k3a_00569F30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0056B0F0 = GAME_MEMBER(WideString_Reallocate); extern "C" void k3_0056B0F0(x32::Cpu& c) { k3a_0056B0F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

@@ -1,6 +1,7 @@
 // xscript898490e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript898490e_calls.h"
+#include "own/script/dead_unit.h"
 #include "../auto/plain_support.h"
 
 namespace game::xscript898490e {
@@ -30,12 +31,14 @@ char* LuaBinding_ClearThink(LuaBinding* self) {
     LuaObject luaObject2{};
     auto* fromLuaTable = exe::ObjectHandle_FromLuaTable(exe::LuaObject_ArgumentAt(&luaObject, &luaObject2, 0));
     exe::LuaObject_Destruct(&luaObject2, fromLuaTable);
-    const s32 value = at<s32>(fromLuaTable, 472);
-    if (value != 0) {
-        exe::free(value);
-        at<s32>(fromLuaTable, 472) = 0;
+    if (!::script::gone(fromLuaTable, "ClearThink")) {
+        const s32 value = at<s32>(fromLuaTable, 472);
+        if (value != 0) {
+            exe::free(value);
+            at<s32>(fromLuaTable, 472) = 0;
+        }
+        fromLuaTable[476] = 0;
     }
-    fromLuaTable[476] = 0;
     auto* resultCount = exe::LuaObject_ResultCount(&luaObject);
     exe::LuaObject_Destruct(&luaObject, resultCount);
     exe::LuaStateOwner_Close(&luaStateOwner);
@@ -151,7 +154,7 @@ char* LuaBinding_JoinFormation(LuaBinding* self) {
     LuaObject luaObject3{};
     auto* fromLuaTable2 = exe::ObjectHandle_FromLuaTable(exe::LuaObject_ArgumentAt(&luaObject, &luaObject3, 1));
     exe::LuaObject_Destruct(&luaObject3, fromLuaTable2);
-    exe::Entity_RequestJoinFormation(fromLuaTable, fromLuaTable2);
+    if (!::script::gone(fromLuaTable, "JoinFormation") && !::script::gone(fromLuaTable2, "JoinFormation", "the leader is dead or was never there")) exe::Entity_RequestJoinFormation(fromLuaTable, fromLuaTable2);
     auto* resultCount = exe::LuaObject_ResultCount(&luaObject);
     exe::LuaObject_Destruct(&luaObject, resultCount);
     exe::LuaStateOwner_Close(&luaStateOwner);
@@ -203,7 +206,7 @@ char* LuaBinding_Order(LuaBinding* self) {
         exe::LuaObject_Destruct(&luaObject, exe::LuaObject_ReadCommandTarget(&luaObject5, exe::LuaObject_ArgumentAt(&luaObject2, &luaObject, 2)));
         luaObject6 = &luaObject5;
     }
-    exe::Entity_IssueCommand(fromLuaTable, byName, luaObject6, 1);
+    if (!::script::gone(fromLuaTable, "Order") && !::script::gone(byName, "Order", "there is no order of that name")) exe::Entity_IssueCommand(fromLuaTable, byName, luaObject6, 1);
     auto* resultCount = exe::LuaObject_ResultCount(&luaObject2);
     exe::LuaObject_Destruct(&luaObject2, resultCount);
     exe::LuaStateOwner_Close(&luaStateOwner);

@@ -22,11 +22,6 @@ s32 SoundFile_FmodSeek(Object_3* object, s32 arg2, u32) {
     return 0;
 }
 
-// A79990
-bool SoundChannel_DidVirtualStateChange(SoundChannel* self) {
-    return self->wasSilent != self->silent;
-}
-
 // A799A0
 u8 SoundChannel_SetPaused(SoundChannel* self, s32 arg1) {
     const s32 value = u8(arg1);
@@ -54,7 +49,6 @@ void SoundManager_ApplyGlobalLevel(SoundManager* self, float level) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::files::BSP_SoundFile_FmodRead), "auto_sound", "SoundFile_FmodRead", GAME_STDCALL(SoundFile_FmodRead)},
     {EXE_ROW(fn::files::BSP_SoundFile_FmodSeek), "auto_sound", "SoundFile_FmodSeek", GAME_STDCALL(SoundFile_FmodSeek)},
-    {EXE_ROW(fn::sound::SoundChannel_DidVirtualStateChange), "auto_sound", "SoundChannel_DidVirtualStateChange", GAME_MEMBER(SoundChannel_DidVirtualStateChange)},
     {EXE_ROW(fn::sound::SoundChannel_SetPaused), "auto_sound", "SoundChannel_SetPaused", GAME_MEMBER(SoundChannel_SetPaused)},
     {EXE_ROW(fn::sound::BSP_SoundManager_DirtyClassEntries), "auto_sound", "SoundManager_DirtyClassEntries", GAME_MEMBER(SoundManager_DirtyClassEntries)},
     {EXE_ROW(fn::mission::setLoudness), "auto_sound", "SoundManager_ApplyGlobalLevel", GAME_MEMBER(SoundManager_ApplyGlobalLevel)},

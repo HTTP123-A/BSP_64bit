@@ -17,13 +17,8 @@
 #include <string>
 
 namespace uk = under_keel;
-static const char* g_plant = "";
-static bool planted(const char* name) { return std::strcmp(g_plant, name) == 0; }
-static int g_fail = 0, g_checks = 0;
-static void check(bool ok, const char* what, const std::string& detail = "") {
-    ++g_checks;
-    if (!ok && g_fail++ < 30) std::printf("FAIL %s %s\n", what, detail.c_str());
-}
+#include "../test_plant.h"
+#include "../test_check.h"
 static bool near(double a, double b) { return std::fabs(a - b) < 1e-9; }
 
 int main(int argc, char** argv) {

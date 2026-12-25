@@ -1,0 +1,128 @@
+class	name	group	ceiling	cruise	attack
+5	P-80 Shooting Star	jet	5000	3500	-
+16	TBM-3 Avenger (Tiny Tim)	torpedo	2250	-	-
+26	F6F Hellcat	late	3500	1750	-
+32	G4M Betty - Ohka version	g4m	2750	2000	2000
+34	M6A Seiran (Seaplane for I-400)	scout	2750	-	-
+38	SB2C Helldiver	dive	2750	-	-
+45	Kamikaze - A6M Zero	kamikaze	3000	-	-
+46	Kamikaze D3A Val	kamikaze	2750	-	-
+100	Kamikaze - KI43 Oscar	kamikaze	3000	-	-
+101	F4F Wildcat	early	3000	1500	-
+102	F4U Corsair	late	3500	1750	-
+103	Kamikaze D4Y Judy	kamikaze	2750	-	-
+104	P-38 Lightning	long	3750	2250	-
+108	SBD Dauntless	dive	2500	-	-
+109	Fairey Swordfish	torpedo	1500	-	-
+110	Dakota tutorial bomber US	transport	2500	1250	1250
+112	TBD Devastator	torpedo	2250	-	-
+113	TBF Avenger	torpedo	2250	-	-
+116	B-17 Flying Fortress	heavy	3250	2250	2250
+117	B-29 Superfortress	b29	3250	2750	2750
+118	B-25 Mitchell	b25	2250	1250	1250
+121	OS2U Kingfisher	scout	1750	-	-
+125	PBY Catalina	catalina	1500	750	-
+133	F2A Buffalo	early	3000	1500	-
+134	Hawker Hurricane	early	3000	1500	-
+135	P-40 Warhawk	early	2750	1500	-
+136	C47 Dakota (Paratrooper)	transport	2500	1250	1250
+150	A6M Zero	early	3000	1500	-
+151	J2M Raiden	late	3500	1750	-
+152	J1N1 Gekko	twin	2750	1500	-
+154	Ki-43 Hayabusa	early	3000	1500	-
+156	MXY7 Ohka	kamikaze	5000	-	-
+158	D3A Val	dive	2750	-	-
+159	D4Y Suisei	dive	2750	-	-
+162	B5N Kate	torpedo	2500	-	-
+163	B6N Tenzan	torpedo	2750	-	-
+166	G3M Nell	g4m	2750	2000	2000
+167	G4M Betty	g4m	2750	2000	2000
+171	F1M Pete	scout	2750	-	-
+172	E13A Jake	scout	2750	-	-
+174	H6K Mavis	flyingboat	2750	1250	-
+175	H8K Emily	flyingboat	2750	1250	-
+183	Ki-205 Kikka	jet	5000	3500	-
+186	L2D Douglas Transport (Japanese Paratroopers)	transport	2500	1250	1250
+189	J7W1 Shinden	late	3500	1750	-
+269	P-47N-15 Thunderbolt	long	3750	2250	-
+312	A8M Rikufu	late	3500	1750	-
+313	B5N Kate	torpedo	2500	-	-
+318	F8F Bearcat	late	3500	1750	-
+322	A7M Reppu	late	3500	1750	-
+324	J5N Tenrai	late	3500	1750	-
+325	SB2U Vindicator	dive	2500	-	-
+326	N1K2 Shiden-Kai	late	3500	1750	-
+327	Ki-61 Tony	late	3500	1750	-
+328	B7A Ryusei	torpedo	2750	-	-
+329	J6K Jinpu	late	3500	1750	-
+330	P-39 Aircobra	early	3000	1500	-
+331	BTD Destroyer	torpedo	2250	-	-
+333	A6M-N Rufe	scout	3000	-	-
+334	Ki-84 Hayate	late	3250	1750	-
+339	AD-2 Skyraider	dive	2750	-	-
+340	B-29 Superfortress w/Nuclear Bomb	b29	3250	2750	2750
+341	Ki-83	long	3750	2250	-
+343	Black Cat	catalina	1500	750	-
+350	A6M5-Hei Reisen	early	3000	1500	-
+361	D4Y3 Suisei	dive	2750	-	-
+370	Funryu	kamikaze	5000	-	-
+385	G5N Liz	liz	2250	1750	1750
+392	P-51 Mustang DLC2	long	3750	2250	-
+649	Dakota tutorial bomber JP	transport	2500	1250	1250
+810	F2G Super Corsair	late	3500	1750	-
+811	G4M Betty - Funryu version	g4m	2750	2000	2000
+876	Bf 109 T-2	early	3000	1500	-
+877	Ju 87 Stuka	dive	2500	-	-
+878	Fw-190 A-5/U14	late	3250	1750	-
+887	SU-25SMJ	su25	2250	1750	-
+904	P-26 Peashooter	early	2500	1500	-
+905	P-63 Kingcobra	long	3750	2250	-
+906	A5M Claude	early	3000	1500	-
+907	Ki-44 Tojo	late	3500	1750	-
+908	CAC Wirraway	attack	2250	1250	-
+909	Bristol Beaufighter	twin	2500	1500	-
+910	Ki-45 Nick	twin	3000	1500	-
+911	CAC Boomerang	early	2750	1500	-
+912	A-20G Havoc	twin	2250	1500	-
+918	Fairey Firefly	early	2750	1500	-
+919	Supermarine Seafire	early	3000	1500	-
+922	Ki-102 Randy	twin	3000	1500	-
+923	De Havilland Mosquito	twin	3500	1500	-
+924	P-61 Black Widow	twin	3000	1500	-
+925	A-26B Invader	twin	2750	1500	-
+926	PBJ-1H Mitchell	twin	2250	1500	-
+927	La-9 Fritz	late	3250	1750	-
+928	Yak-9 Frank	late	3250	1750	-
+929	IL-10 Beast	attack	1750	1250	-
+930	Tu-2 Bat	twin	2750	1500	-
+931	IL-4 Bob	twin	2750	1500	-
+949	XP-72	long	3750	2250	-
+993	B-24 Liberator	heavy	3250	2250	2250
+1002	G4M Betty (Kh-55)	g4m	2750	2000	2000
+1003	G5N Liz (Kh-55)	liz	2250	1750	1750
+1004	Su-25SMJ (Kh-55, R-33)	su25	2250	1750	-
+1005	B-25 Mitchell (AGM-109)	b25	2250	1250	1250
+1006	PBJ-1H Mitchell (AGM-109)	twin	2250	1500	-
+1007	B-24 Liberator (AGM-109)	heavy	3250	2250	2250
+1008	B-17 Flying Fortress (AGM-109)	heavy	3250	2250	2250
+1009	P-80 (AIM-9)	jet	5000	3500	-
+1016	F2A Buffalo (AIM-9)	early	3000	1500	-
+1017	P-40 Warhawk (AIM-9)	early	2750	1500	-
+1018	F4U Corsair (AIM-9)	late	3500	1750	-
+1019	P-51 Mustang (AIM-9)	long	3750	2250	-
+1020	P-47N-15 Thunderbolt (AIM-9)	long	3750	2250	-
+1021	P-63 Kingcobra (AIM-9)	long	3750	2250	-
+1024	F-15 Eagle	jet	5000	3500	-
+1025	F-14 Tomcat	jet	5000	3500	-
+1027	F-16 Falcon	jet	5000	3500	-
+1028	Su-30MK2	jet	5000	3500	-
+1030	B-1B Lancer (2026-12-07 B1B)	jetbomber	5000	3500	3500
+1906	A5M Claude (US)	early	3000	1500	-
+1907	Ki-44 Tojo (US)	late	3500	1750	-
+1910	Ki-45 Nick (US)	twin	3000	1500	-
+1922	Ki-102 Randy (US)	twin	3000	1500	-
+1950	Grumman F9F-5 Panther	jet	5000	3500	-
+1951	Mikoyan-Gurevich MiG-15bis	jet	5000	3500	-
+1952	North American F-86F Sabre (ROCAF)	jet	5000	3500	-
+1953	Mikoyan-Gurevich MiG-17F (PLAAF)	jet	5000	3500	-
+1954	Hawker Sea Fury FB.11	late	3500	1750	-

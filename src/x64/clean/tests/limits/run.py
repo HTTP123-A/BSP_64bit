@@ -6,15 +6,16 @@ HERE = os.path.dirname(os.path.abspath(__file__)); C = os.path.dirname(os.path.d
 sys.path.insert(0, os.path.join(REPO, 'tools', 'build')); import toolchain
 TESTS = {                                                                   # name: (sources besides the test, macro, values)
     'mesh_streams': (['own/shared/mesh_streams.cpp'], 'BSP_MAX_VERTEX_STREAMS', [6, 16]),
-    'effect_null_kind': ([], 'BSP_NO_SWITCH', [1]),                           # no limit: live_effects.cpp is part of the test (its starters are not exported)
-    'effect_list_guards': ([], 'BSP_NO_SWITCH', [1]),                         # the guards that 3ae1f3254 took out (changes/effects_clean.tsv): stopPart, partNamed
+    'effect_null_kind': (['own/shared/mission_end.cpp'], 'BSP_NO_SWITCH', [1]),                           # no limit: live_effects.cpp is part of the test (its starters are not exported)
+    'effect_list_guards': (['own/shared/mission_end.cpp'], 'BSP_NO_SWITCH', [1]),                         # the guards that 3ae1f3254 took out (changes/effects_clean.tsv): stopPart, partNamed
     'network_limits': (['own/native64/twin.cpp'], 'BSP_NO_SWITCH', [1]),        # 77CA60 asks units::RoleState (the test includes role_state.cpp; its twin needs the table)
     'gunnery_candidates': ([], 'BSP_NO_SWITCH', [1]),                         # a unit that sees more targets than the 80 places of the exe
     'curve_guards': (['own/effects/particle_text.cpp', 'own/effects/curve_pool.cpp'], 'BSP_NO_SWITCH', [1]),   # lines of a particle file that the exe cannot take
+    'frame_job_pool': ([], 'BSP_NO_SWITCH', [1]),                             # more jobs in a frame than the 10,000 places of the game's pool (24.12, IJN06)
 }
 HIGH = {'curve_guards'}                                                    # tests that run the effects owner (own/effects/curve_pool.cpp): its memory must lie above 4 GB
 FLAGS = ['/nologo', '/c', '/O2', '/GS-', '/EHs', '/std:c++20', '/bigobj', '/fp:precise', '/w', '/FI' + C + r'\pre_x64.h', '/DBSP_LIFT_PLAIN_COUNTER=1', '/DDCALL_ENABLE=0',
-         '/DX64_PORT=1', '/D_CRT_SECURE_NO_WARNINGS', '/I' + C]
+         '/DX64_PORT=1', '/D_CRT_SECURE_NO_WARNINGS', '/I' + C, '/I' + REPO, '/I' + REPO + '/src/game/core/app_core/include']
 def run(name):
     sources, macro, values = TESTS[name]; failed = 0
     for value in values:

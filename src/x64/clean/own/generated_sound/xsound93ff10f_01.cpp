@@ -177,7 +177,7 @@ void SoundOverlay_Draw(s32 value, s32 arg1) {
                         soundSampleOptions.field_40 = global<s32>(game::exe::var::data::data_F89B28);
                         soundSampleOptions.field_3C.field_0 = bitsOf(local.field_4);
                         soundSampleOptions.field_38 = bitsOf(local.field_0);
-                        exe::Diagnostic_FormatLargeBuffer(g_E188A8, soundSampleOptions.field_38, soundSampleOptions.field_3C.field_0);
+                        exe::Diagnostic_FormatLargeBuffer(g_E188A8, soundSampleOptions.field_38, soundSampleOptions.field_3C.field_0, soundSampleOptions.field_40, local5);
                     }
                     else {
                         soundSampleOptions.field_40 = bitsOf(local.field_4);

@@ -7,33 +7,6 @@
 
 namespace game::xmenu5efba0e {
 namespace {
-// 5EFBA0
-s32 NativeStringVector_FindCaseInsensitive(Object_1* self, Object_2* actualKey) {
-    auto* child_0 = self->field_0.get();
-    const u32 value = addressOf(elementAt(self->field_0, self->field_4));
-    for (; addressOf(child_0) < value; ++child_0) {
-        const s32 value_0 = child_0->field_0;
-        const s32 value_02 = actualKey->field_0;
-        if (value_0 == value_02) {
-            s32 stricmp{};
-            if (value_0 == 0) {
-                stricmp = value_02 != 0 ? -1 : 0;
-            }
-            else if (value_02 == 0) {
-                stricmp = 1;
-            }
-            else {
-                stricmp = exe::stricmp(child_0->field_4, actualKey->field_4);
-            }
-            if (stricmp == 0) {
-                const s32 value2 = s32(addressOf(child_0) - self->field_0.address) >> 3;
-                return value2;
-            }
-        }
-    }
-    return -1;
-}
-
 // 5EFF10
 // to be polished: plain form, because: plain form asked for
 void enter_5EFF10(Cpu& c) {
@@ -313,59 +286,10 @@ void OptionsScreen_ShowValueArrows(GuiWidget* guiWidget) {
     string2.destroy();
 }
 
-// 5F1750
-String* NativeString_FromUnsigned(String* self, s32 value) {
-    self->length = 0;
-    self->characters.address = 0;
-    u32 local[13]{};
-    exe::sprintf(local, kText_u, value);
-    String string{};
-    string.length = 0;
-    string.characters.address = 0;
-    exe::NativeString_Resize(&string, s32(std::strlen(as<char>(local))), 1);
-    auto* characters = string.characters.get();
-    const s32 length2 = string.length;
-    if (characters) std::memcpy(characters, local, u32(length2 + 1));
-    if (self != &string) {
-        exe::NativeString_Resize(self, length2, 1);
-        if (length2 != 0) std::memcpy(self->characters.get(), characters, u32(self->length));
-    }
-    if (characters) {
-        auto* singleton = exe::SizedStoragePool_GetSingleton(0);
-        exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, length2 + 1, 1);
-    }
-    return self;
-}
-
-// 5F1840
-String* NativeString_ConstructSignedDecimal(String* self, s32 value) {
-    self->length = 0;
-    self->characters.address = 0;
-    u32 local[13]{};
-    exe::sprintf(local, kText_d, value);
-    String string{};
-    string.length = 0;
-    string.characters.address = 0;
-    exe::NativeString_Resize(&string, s32(std::strlen(as<char>(local))), 1);
-    auto* characters = string.characters.get();
-    const s32 length2 = string.length;
-    if (characters) std::memcpy(characters, local, u32(length2 + 1));
-    if (self != &string) {
-        exe::NativeString_Resize(self, length2, 1);
-        if (length2 != 0) std::memcpy(self->characters.get(), characters, u32(self->length));
-    }
-    if (characters) {
-        auto* singleton = exe::SizedStoragePool_GetSingleton(0);
-        exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, length2 + 1, 1);
-    }
-    return self;
-}
-
 // ---- functions whose arguments come in registers
 void enter_5F0B90(Cpu& c) { enterPrivate(c, 0, [&] { return OptionsScreen_SaveInputModifiers(incoming<OptionsScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::other::BSP_NativeStringVector_FindCaseInsensitive), "auto_menu", "NativeStringVector_FindCaseInsensitive", GAME_MEMBER(NativeStringVector_FindCaseInsensitive)},
     {s32(game::exe::fn::menu::fn_5EFF10), "auto_menu", "sub_5EFF10", enter_5EFF10},
     {EXE_ROW(fn::other::BSP_OptionsScreen_ShowRestartNotice), "auto_menu", "OptionsScreen_ShowRestartNotice", GAME_STDCALL(OptionsScreen_ShowRestartNotice)},
     {EXE_ROW(fn::menu::OptionsScreen_Register), "auto_menu", "OptionsScreen_Register", GAME_MEMBER(OptionsScreen_Register)},
@@ -375,17 +299,12 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::optionsScreen::saveInputModifiers), "auto_menu", "OptionsScreen_SaveInputModifiers", enter_5F0B90},
     {EXE_ROW(fn::optionsScreen::refreshHelpLine), "auto_menu", "OptionsScreen_RefreshHelpLine", GAME_STDCALL(OptionsScreen_RefreshHelpLine)},
     {EXE_ROW(fn::other::BSP_OptionsScreen_ShowValueArrows), "auto_menu", "OptionsScreen_ShowValueArrows", GAME_STDCALL(OptionsScreen_ShowValueArrows)},
-    {EXE_ROW(fn::other::BSP_NativeString_FromUnsigned_005f1750), "auto_menu", "NativeString_FromUnsigned", GAME_MEMBER(NativeString_FromUnsigned)},
-    {EXE_ROW(fn::other::BSP_NativeString_ConstructSignedDecimal), "auto_menu", "NativeString_ConstructSignedDecimal", GAME_MEMBER(NativeString_ConstructSignedDecimal)},
 };
 extern "C" const x32::Fn k3a_005F0CD0 = GAME_STDCALL(OptionsScreen_RefreshHelpLine); extern "C" void k3_005F0CD0(x32::Cpu& c) { k3a_005F0CD0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_005EFBA0 = GAME_MEMBER(NativeStringVector_FindCaseInsensitive); extern "C" void k3_005EFBA0(x32::Cpu& c) { k3a_005EFBA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005F0390 = GAME_REGISTERS(OptionsScreen_FindAutoControlGroup); extern "C" void k3_005F0390(x32::Cpu& c) { k3a_005F0390(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005F0800 = GAME_MEMBER(OptionsScreen_SetRowValueText); extern "C" void k3_005F0800(x32::Cpu& c) { k3a_005F0800(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005F0A80 = GAME_MEMBER(OptionsScreen_LeaveToMainMenu); extern "C" void k3_005F0A80(x32::Cpu& c) { k3a_005F0A80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005F1620 = GAME_STDCALL(OptionsScreen_ShowValueArrows); extern "C" void k3_005F1620(x32::Cpu& c) { k3a_005F1620(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_005F1750 = GAME_MEMBER(NativeString_FromUnsigned); extern "C" void k3_005F1750(x32::Cpu& c) { k3a_005F1750(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_005F1840 = GAME_MEMBER(NativeString_ConstructSignedDecimal); extern "C" void k3_005F1840(x32::Cpu& c) { k3a_005F1840(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

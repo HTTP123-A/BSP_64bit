@@ -98,53 +98,6 @@ s32 Char_ToUpperAscii(Char* self) {
     return s8(value_0);
 }
 
-// 506C80
-StringVector* StringVector_Assign(StringVector* self, StringVector* source) {
-    if (self != source) {
-        const s32 value_4 = source->field_4;
-        if (value_4 != 0) {
-            const s32 value_8 = source->field_8;
-            const u32 value = value_8 - value_4 >> 3;
-            if (value != 0u) {
-                const s32 value_42 = self->field_4;
-                const u32 value2 = value_42 != 0 ? u32(self->field_8 - value_42 >> 3) : 0u;
-                if (value <= value2) {
-                    const s32 assignDispatch = exe::STL_NativeStringRange_AssignDispatch(value_4, value_8, value_42);
-                    exe::STL_NativeStringRange_Destroy(assignDispatch, self->field_8, self, source);
-                    const s32 value_43 = source->field_4;
-                    if (value_43 == 0) {
-                        self->field_8 = self->field_4;
-                        return self;
-                    }
-                    const s32 value3 = self->field_4 + (source->field_8 - value_43 >> 3) * 8;
-                    self->field_8 = value3;
-                    return self;
-                }
-                const u32 value4 = value_42 != 0 ? u32(self->field_C - value_42 >> 3) : 0u;
-                if (value <= value4) {
-                    const s32 value5 = value_42 != 0 ? self->field_8 - value_42 >> 3 : 0;
-                    const s32 value6 = value_4 + value5 * 8;
-                    exe::STL_NativeStringRange_AssignDispatch(value_4, value6, value_42);
-                    self->field_8 = exe::STL_TagDispatch(self, value6, source->field_8, self->field_8);
-                    return self;
-                }
-                if (value_42 != 0) {
-                    exe::STL_NativeStringRange_DestroyDispatch(self, value, value_42, self->field_8);
-                    exe::free_BF65AC(self->field_4);
-                }
-                const s32 value_44 = source->field_4;
-                const s32 value7 = value_44 != 0 ? source->field_8 - value_44 >> 3 : 0;
-                if (exe::STL_NativeStringVector_Buy(self, value7)) {
-                    self->field_8 = exe::STL_TagDispatch(self, source->field_4, source->field_8, self->field_4);
-                }
-                return self;
-            }
-        }
-        exe::STL_CheckedNativeStringVector_Clear(self);
-    }
-    return self;
-}
-
 // 519350
 s32 CG_scalar_deleting_dtor_005193b0_Adjustor170(ShipCamera* self, s32 arg1) {
     return exe::ShipCamera_ScalarDeletingDtor(advance(self, -368), arg1);
@@ -168,13 +121,11 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mixed::function_4F18C0), "auto_mixed", "function_4F18C0", GAME_STDCALL(function_4F18C0)},
     {EXE_ROW(fn::shared::fn_4F60E0), "auto_mixed", "function_4F60E0", GAME_MEMBER(function_4F60E0)},
     {EXE_ROW(fn::mixed::Char_ToUpperAscii), "auto_mixed", "Char_ToUpperAscii", GAME_MEMBER(Char_ToUpperAscii)},
-    {EXE_ROW(fn::other::BSP_StringVector_Assign), "auto_mixed", "StringVector_Assign", GAME_MEMBER(StringVector_Assign)},
     {EXE_ROW(fn::mixed::CG_scalar_deleting_dtor_005193b0_Adjustor170), "auto_mixed", "CG_scalar_deleting_dtor_005193b0_Adjustor170", GAME_MEMBER(CG_scalar_deleting_dtor_005193b0_Adjustor170)},
     {EXE_ROW(fn::mixed::CG_scalar_deleting_dtor_005193b0_Adjustor24), "auto_mixed", "CG_scalar_deleting_dtor_005193b0_Adjustor24", GAME_MEMBER(CG_scalar_deleting_dtor_005193b0_Adjustor24)},
     {EXE_ROW(fn::mixed::CG_scalar_deleting_dtor_005193b0_Adjustor10), "auto_mixed", "CG_scalar_deleting_dtor_005193b0_Adjustor10", GAME_MEMBER(CG_scalar_deleting_dtor_005193b0_Adjustor10)},
 };
 extern "C" const x32::Fn k3a_004F60E0 = GAME_MEMBER(function_4F60E0); extern "C" void k3_004F60E0(x32::Cpu& c) { k3a_004F60E0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00506C80 = GAME_MEMBER(StringVector_Assign); extern "C" void k3_00506C80(x32::Cpu& c) { k3a_00506C80(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

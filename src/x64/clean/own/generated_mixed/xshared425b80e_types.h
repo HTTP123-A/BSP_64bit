@@ -5,10 +5,6 @@
 
 namespace game::xshared425b80e {
 #pragma pack(push, 1)
-struct Object_1;
-struct Object_2;
-struct Object_3;
-struct SizedStoragePool;
 struct Object_5;
 struct BitCursor;
 struct Object_7;
@@ -18,25 +14,6 @@ struct Vector3f;
 struct CameraMover;
 struct Matrix;
 
-struct Object_1 {
-    Ref<Object_2> field_0;
-    s32 field_4;
-    s32 field_8;
-};
-static_assert(sizeof(Object_1) == 0xC);
-struct Object_2 {
-    u8 items_0[8];
-};
-static_assert(sizeof(Object_2) == 0x8);
-struct Object_3 {
-    s32 field_0;
-    s32 field_4;
-};
-static_assert(sizeof(Object_3) == 0x8);
-struct SizedStoragePool {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(SizedStoragePool) == 0x4);
 struct Object_5 {
     u8 unknown_0[0x4];
     s32 field_4;

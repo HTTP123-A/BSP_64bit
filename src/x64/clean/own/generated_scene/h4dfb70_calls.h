@@ -118,7 +118,7 @@ inline void InGameHudRoot_ForceSelectUnit(Word self) { callVia<u32>(k3_006485A0,
 inline s32 FrontEndManager_DeactivateAndHideScreens(Word self) { return callVia<s32>(k3_006878F0, game::exe::fn::other::BSP_FrontEndManager_DeactivateAndHideScreens_006, self); }
 inline InGameInterface* InGameInterface_Construct(Word self) { return callVia<InGameInterface*>(k3_0068A990, game::exe::fn::other::BSP_InGameInterface_Construct, self); }
 inline s32 Game_ClearMissionLuaGlobals() { return callVia<s32>(k3_006AD600, game::exe::fn::script::BSP_Game_ClearMissionLuaGlobals, 0); }
-inline s32 LuaMachine_RunString(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_006B8AD0, game::exe::fn::script::BSP_LuaMachine_RunString, self, {a1, a2, a3, a4}); }
+inline s32 LuaMachine_RunString(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_006B8AD0, game::exe::fn::script::runString, self, {a1, a2, a3, a4}); }
 inline s32 MarkerClasses_ResetLuaTable() { return callVia<s32>(k3_006D74B0, game::exe::fn::script::BSP_MarkerClasses_ResetLuaTable, 0); }
 inline s32 BulletClasses_ReloadFromLua() { return callVia<s32>(k3_006E9C50, game::exe::fn::weapons::BSP_BulletClasses_ReloadFromLua, 0); }
 inline s32 MessageManager_LoadMessages(Word self, Word a1) { return callVia<s32>(k3_007065E0, game::exe::fn::other::BSP_MessageManager_LoadMessages, self, {a1}); }
@@ -135,8 +135,8 @@ inline s32 Stationary_ResetLuaClassTable() { return callVia<s32>(k3_0084EB60, ga
 inline s32 Effects_ClearLuaTable() { return callVia<s32>(k3_00869D20, game::exe::fn::script::BSP_Effects_ClearLuaTable, 0); }
 inline s32 MissionClock_ResetState(Word a1) { return callVia<s32>(k3_00874640, game::exe::fn::script::BSP_MissionClock_ResetState, 0, {a1}); }
 inline void MissionScript_RunFile(Word self, Word a1) { callVia<u32>(k3_008860B0, game::exe::fn::script::BSP_MissionScript_RunFile, self, {a1}); }
-inline s32 GameSettings_GetLanguageName(Word self) { return callVia<s32>(k3_008D4870, game::exe::fn::other::BSP_GameSettings_GetLanguageName, self); }
-inline void GameSettings_SelectLanguageByName(Word self, Word a1) { callVia<u32>(k3_008D56C0, game::exe::fn::other::BSP_GameSettings_SelectLanguageByName, self, {a1}); }
+inline s32 GameSettings_GetLanguageName(Word self) { return callVia<s32>(k3_008D4870, game::exe::fn::settings::languageName, self); }
+inline void GameSettings_SelectLanguageByName(Word self, Word a1) { callVia<u32>(k3_008D56C0, game::exe::fn::settings::selectLanguage, self, {a1}); }
 inline s32 GameSettings_CollectLanguageNames(Word a1) { return callVia<s32>(k3_008D76C0, game::exe::fn::other::BSP_GameSettings_CollectLanguageNames, 0, {a1}); }
 inline s32 split_command_line(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_0094EC70, game::exe::fn::other::split_command_line_0094ec70, self, edx_, {a1}); }
 inline s32 EntityIdTable_Reset(Word self) { return callVia<s32>(k3_00951560, game::exe::fn::other::BSP_EntityIdTable_Reset, self); }

@@ -12,9 +12,9 @@ constexpr u32 kText__0x_p = game::exe::var::text::n0x_p;   // "0x%p"
 constexpr u32 kText_x = game::exe::var::rdata::rdata_D68520;   // " <>=?:;"*+,./\|"
 inline Ref<VFS>& g_109CEEC = global<Ref<VFS>>(game::exe::var::mission::fileSystem);
 namespace exe {
-inline s32 SystemParameters_PublishSlot(Word self, Word edx_) { return callRegistersVia<s32>(k3_00B40860, game::exe::fn::other::BSP_SystemParameters_PublishSlot, self, edx_); }
+inline s32 SystemParameters_PublishSlot(Word self, Word edx_) { return callRegistersVia<s32>(k3_00B40860, game::exe::fn::shaders::publishParameter, self, edx_); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline s32 String_SplitNonemptyOnByte(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00BD20A0, game::exe::fn::other::BSP_String_SplitNonemptyOnByte, self, edx_, {a1}); }
+inline s32 String_SplitNonemptyOnByte(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00BD20A0, game::exe::fn::text::splitAt, self, edx_, {a1}); }
 inline RandomState* RandomThreads_GetState(Word self) { return callVia<RandomState*>(k3_00BD2ED0, game::exe::fn::other::BSP_RandomThreads_GetState, self); }
 inline s32 FileBlock_PrepareIdentifier(Word self) { return callVia<s32>(k3_00BDF950, game::exe::fn::other::BSP_FileBlock_PrepareIdentifier, self); }
 inline s32 VFS_EnterFileBlock(Word self, Word a1, Word a2) { return callVia<s32>(k3_00BE0980, game::exe::fn::vfs::enterFileBlock, self, {a1, a2}); }
@@ -33,7 +33,7 @@ inline String* NativeString_CopyConstruct(Word self, Word a1) { return callVia<S
 inline String* NativeString_Concat(Word self, Word a1, Word a2) { return callVia<String*>(k3_004261A0, game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
 inline s32 NativeStringVector_Resize(Word self, Word a1) { return callVia<s32>(k3_00427110, game::exe::fn::stringArray::resize, self, {a1}); }
 inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return callVia<String*>(k3_00469840, game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
-inline String* NativeString_ConstructByte(Word self, Word a1) { return callVia<String*>(k3_00531030, game::exe::fn::other::BSP_NativeString_ConstructByte, self, {a1}); }
-inline s32 NativeString_AppendByte(Word self, Word a1) { return callVia<s32>(k3_0054AA70, game::exe::fn::other::BSP_NativeString_AppendByte, self, {a1}); }
+inline String* NativeString_ConstructByte(Word self, Word a1) { return callVia<String*>(k3_00531030, game::exe::fn::text::constructCharacter, self, {a1}); }
+inline s32 NativeString_AppendByte(Word self, Word a1) { return callVia<s32>(k3_0054AA70, game::exe::fn::text::appendCharacter, self, {a1}); }
 }
 }

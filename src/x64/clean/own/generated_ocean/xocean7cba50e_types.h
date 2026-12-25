@@ -37,11 +37,7 @@ struct UnitWake;
 struct Object_32;
 struct Object_31;
 struct EntityPose;
-struct UnitInstance;
-struct Object_35;
 struct GameWorld;
-struct Object_37;
-struct Object_38;
 
 struct PlaneFlightController {
     u8 unknown_0[0x4];
@@ -405,60 +401,9 @@ struct EntityPose {
     float field_FA8;
 };
 static_assert(sizeof(EntityPose) == 0xFAC);
-struct UnitInstance {
-    u8 unknown_0[0xC8];
-    u8 poseIsFresh;
-    u8 unknown_C9[0x3];
-    u32 field_CC;
-    u8 unknown_D0[0x468];
-    Ref<Object_37> field_538;
-    u8 unknown_53C[0x448];
-    float field_984;
-    u8 unknown_988[0x60];
-    Ref<PointEffect> pointEffect_9E8;
-    u8 unknown_9EC[0xC];
-    float field_9F8;
-    u8 unknown_9FC[0x658];
-    u32 field_1054;
-    u8 unknown_1058[0x8];
-    u32 field_1060;
-};
-static_assert(sizeof(UnitInstance) == 0x1064);
-struct Object_35 {
-    double field_0;
-    Vector3f field_8;
-    float field_C;
-    float field_10;
-    float field_14;
-    float field_18;
-    float field_1C;
-    Vector3f field_20;
-    float field_24;
-    float field_28;
-    float field_2C;
-    float field_30;
-    float field_34;
-};
-static_assert(sizeof(Object_35) == 0x38);
 struct GameWorld {
     u8 unknown_0[0x4];
 };
 static_assert(sizeof(GameWorld) == 0x4);
-struct Object_37 {
-    u8 unknown_0[0xA0];
-    float field_A0;
-    float field_A4;
-    float field_A8;
-    u8 unknown_AC[0x454];
-    float field_500;
-};
-static_assert(sizeof(Object_37) == 0x504);
-struct Object_38 {
-    u8 unknown_0[0x20];
-    float field_20;
-    float field_24;
-    float field_28;
-};
-static_assert(sizeof(Object_38) == 0x2C);
 #pragma pack(pop)
 }

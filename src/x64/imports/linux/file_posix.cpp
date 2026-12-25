@@ -280,8 +280,34 @@ bool seek(int fd, int64_t dist, uint32_t method, uint64_t* pos, uint32_t* err) {
     const off_t r = ::lseek(fd, static_cast<off_t>(from + dist), SEEK_SET); if (r < 0) { *err = winError(errno); return false; }
     if (pos) *pos = static_cast<uint64_t>(r); *err = kOk; return true;
 }
+bool ReadAhead::read(void* buf, uint32_t n, uint32_t* got, uint32_t* err) {
+    const std::lock_guard<std::mutex> guard(lock_);
+    char* const to = static_cast<char*>(buf);
+    uint32_t done = 0; bool ok = true; *err = kOk;
+    while (done < n) {
+        if (pos_ >= from_ && pos_ - from_ < have_) {
+            const uint32_t at = static_cast<uint32_t>(pos_ - from_), k = std::min(n - done, have_ - at);
+            memcpy(to + done, piece_.data() + at, k); done += k; pos_ += k; continue;
+        }
+        uint32_t k = 0;
+        if (n - done >= kMost) { ok = readAt(fd_, to + done, n - done, pos_, &k, err); done += k; pos_ += k; break; }   // a big read needs no piece
+        piece_.resize(piece_.empty() ? kFirst : std::min<size_t>(piece_.size() * 4, kMost));
+        ok = readAt(fd_, piece_.data(), static_cast<uint32_t>(piece_.size()), pos_, &k, err); from_ = pos_; have_ = k;
+        if (!k) break;                                                           // the end of the file, or an error (one behind some bytes is met again after them)
+        ok = true; *err = kOk;
+    }
+    if (got) *got = done; return ok;
+}
+bool ReadAhead::seek(int64_t dist, uint32_t method, uint64_t* pos, uint32_t* err) {
+    const std::lock_guard<std::mutex> guard(lock_);
+    if (method == 1 && !dist) { if (pos) *pos = pos_; *err = kOk; return true; }
+    uint64_t to = 0; if (!fposix::seek(fd_, method == 1 ? static_cast<int64_t>(pos_) + dist : dist, method == 1 ? 0 : method, &to, err)) return false;
+    pos_ = to; if (pos) *pos = to; return true;
+}
 bool setEnd(int fd, uint32_t* err) { const off_t p = ::lseek(fd, 0, SEEK_CUR); if (p < 0 || ::ftruncate(fd, p)) { *err = winError(errno); return false; } *err = kOk; return true; }
 bool flush(int fd, uint32_t* err) { if (::fsync(fd)) { *err = winError(errno); return false; } *err = kOk; return true; }
+bool isWriteError(int err) { return err == ENOSPC || err == EDQUOT || err == EIO; }
+bool flushSave(int fd, uint32_t* err) { int r; do r = ::fsync(fd); while (r && errno == EINTR); if (r && isWriteError(errno)) { *err = winError(errno); return false; } *err = kOk; return true; }
 bool setTimes(int fd, const uint64_t* access, const uint64_t* write, uint32_t* err) {
     timespec t[2]; const uint64_t* v[2] = {access, write};
     for (int i = 0; i < 2; ++i) { if (!v[i] || !*v[i] || *v[i] == ~0ull) { t[i].tv_sec = 0; t[i].tv_nsec = UTIME_OMIT; continue; } int64_t s, ns; unixTime(*v[i], &s, &ns); t[i].tv_sec = s; t[i].tv_nsec = static_cast<decltype(timespec::tv_nsec)>(ns); }   // 0 = keep; all ones = stop updating (kept here)

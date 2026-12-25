@@ -59,6 +59,15 @@ LAND_ONLY = {
 # CARRIER_EXTRA: CarrierBased = false in the tables but carrier types (F-14 Tomcat: US Navy carrier fighter)
 CARRIER_EXTRA = {1025: 'F-14 Tomcat: USN carrier fighter'}
 def carrier_capable(n, c): return (c.get('CarrierBased') is True or n in CARRIER_EXTRA) and n not in LAND_ONLY
+# kamikaze types (VehicleClass Type "Kamikaze", 24.12 linux_finish / owner): judged by their BASE airframe, not by their own CarrierBased flag.
+# The IJN special attack units flew the A6M, D3A and D4Y (carrier types) from decks or land; the IJA's Ki-43 Oscar / Ki-84 Frank flew from land only.
+# A kamikaze class without a base here (Ohka, Funryu, the missiles of the same Type) is never carrier stock.
+KAMIKAZE_BASE = {45: 150, 203: 150,   # KamikazeZero (_light) -> A6M Zero
+                 46: 158, 204: 158,   # KamikazeVal (_light) -> D3A Val
+                 103: 159,            # KamikazeJudy -> D4Y Judy
+                 100: 154}            # KamikazeOscar -> Ki-43 Oscar (IJA, land)
+def kamikaze_carrier_capable(n, vc):
+    b = KAMIKAZE_BASE.get(n); return b is not None and b in vc and carrier_capable(b, vc[b])
 # torpedo devices by name: the game calls them "weak"/"strong"; the real weapons
 TORPEDO_NAME = {'Torpedo platform US weak': 'Mk 13 torpedo', 'Torpedo platform US strong': 'Mk 13 torpedo (late)',
                 'Torpedo platform Japan weak': 'Type 91 torpedo', 'Torpedo platform Japan strong': 'Type 91 Mod 7 torpedo',

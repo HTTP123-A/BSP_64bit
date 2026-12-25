@@ -25,14 +25,14 @@ inline s32 function_A43D60() { return callVia<s32>(k3_00A43D60, game::exe::fn::o
 inline s32 function_A450B0(Word self, Word a1) { return callVia<s32>(k3_00A450B0, game::exe::fn::other::fn_A450B0, self, {a1}); }
 inline s32 function_A45150(Word self, Word a1) { return callVia<s32>(k3_00A45150, game::exe::fn::other::fn_A45150, self, {a1}); }
 inline s32 function_A453C0(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00A453C0, game::exe::fn::network::fn_A453C0, self, edx_, {a1, a2}); }
-inline s32 function_A45510(Word self) { return callVia<s32>(k3_00A45510, game::exe::fn::network::fn_A45510, self); }
-inline Object_17* function_A456D0(Word a1, Word a2, Word a3) { return callVia<Object_17*>(k3_00A456D0, game::exe::fn::network::fn_A456D0, 0, {a1, a2, a3}); }
+inline s32 function_A45510(Word self) { return callVia<s32>(k3_00A45510, game::exe::fn::text::clearNamedIds, self); }
+inline Object_17* function_A456D0(Word a1, Word a2, Word a3) { return callVia<Object_17*>(k3_00A456D0, game::exe::fn::text::allocateNamedIdNode, 0, {a1, a2, a3}); }
 inline s32 function_A45840(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00A45840, game::exe::fn::network::fn_A45840, self, edx_, {a1}); }
 inline s32 function_A459D0(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00A459D0, game::exe::fn::network::XLiveStatRecords_InsertionSort, self, edx_, {a1}); }
 inline s32 XLiveSystem_RefreshFriends(Word self) { return callVia<s32>(k3_00A45C60, game::exe::fn::network::BSP_XLiveSystem_RefreshFriends, self); }
-inline Object_17* function_A45F70(Word a1, Word a2, Word a3) { return callVia<Object_17*>(k3_00A45F70, game::exe::fn::network::fn_A45F70, 0, {a1, a2, a3}); }
+inline Object_17* function_A45F70(Word a1, Word a2, Word a3) { return callVia<Object_17*>(k3_00A45F70, game::exe::fn::text::allocateSessionEntryNode, 0, {a1, a2, a3}); }
 inline s32 function_A460E0(Word self, Word edx_) { return callRegistersVia<s32>(k3_00A460E0, game::exe::fn::network::fn_A460E0, self, edx_); }
-inline s32 function_A46760(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A46760, game::exe::fn::network::fn_A46760, self, {a1, a2}); }
+inline s32 function_A46760(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A46760, game::exe::fn::text::prependNamedIds, self, {a1, a2}); }
 inline s32 function_A46C30(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00A46C30, game::exe::fn::network::fn_A46C30, self, edx_, {a1}); }
 inline s32 XLiveSystem_LeaveSession(Word self) { return callVia<s32>(k3_00A46D60, game::exe::fn::network::BSP_XLiveSystem_LeaveSession, self); }
 inline bool XLiveSystem_Shutdown(Word self) { return callVia<bool>(k3_00A46EE0, game::exe::fn::network::BSP_XLiveSystem_Shutdown, self); }

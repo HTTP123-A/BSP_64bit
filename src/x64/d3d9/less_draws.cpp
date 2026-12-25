@@ -6,6 +6,7 @@
 #define NOMINMAX
 #include "../d3d9/frame_audit.h"
 #include "../clean/own/scene/scene_walk.h"
+#include "../clean/own/shared/stock.h"
 #include "facade.h"
 #include "ring.h"
 #include <windows.h>
@@ -112,7 +113,7 @@ void drawShadowPictures(Cpu& c) {
     const int wait = active && steady(map, eye) ? kFirstFar + (frame & 1) : -1;
     const bool skip = wait >= 0 && far_.kept[wait].good;
     far_.skippedCamera = skip ? map.cameras[wait].address : 0;
-    x32::core_fn(kShadowPictures)(c);
+    stock_00A8EA20(c);
     far_.skippedCamera = 0;
     for (int i = kFirstFar; i < kPictures; ++i) {
         Kept& kept = far_.kept[i];

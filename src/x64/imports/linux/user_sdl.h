@@ -10,7 +10,10 @@
 //   rumble     XInputSetState -> SDL_GameControllerRumble (native::input::setRumble)
 // SDL2 is loaded at run time (libSDL2-2.0.so.0, no headers on big), ABI of SDL 2.0.x.
 // Plants (env NATIVE_INPUT_PLANT, a fault put in on purpose that input_test must catch): key (native_input.cpp: W gives DIK_Q), text (typed text
-// gives no WM_CHAR), grab (focus loss keeps the grab), keyup (focus loss keeps the keys down in GetKeyState), keyname (GetKeyNameText gives SDL names).
+// gives no WM_CHAR), grab (focus loss keeps the grab), keyup (focus loss keeps the keys down in GetKeyState), keyname (GetKeyNameText gives SDL names),
+// layout (key names of the US layout only), full (the window is only moved and sized), steal (SetFocus takes the front from another program), ime (text input always on), monitor (the window's place without the corner of the chosen monitor),
+// pin (the desktop's pointer runs free behind the picture, as in L20.13d: look_watch.py), sizes (screenSizes gives SDL's words),
+// keylost (Win went down, its key-up never came: the mouse stays free; look_watch.py --away).
 #pragma once
 #include <cstdint>
 #include <string>
@@ -26,10 +29,16 @@ enum : uint32_t {
 };
 struct Msg { uint32_t hwnd, msg, wp, lp, time; int32_t x, y; };   // = G_MSG of imp_user32.cpp (28 bytes, the guest's MSG)
 static_assert(sizeof(Msg) == 28);
-struct Options { bool vulkan = true; };                            // vulkan: windows get SDL_WINDOW_VULKAN (the swap chain of L4); tests: false
+struct Options { bool vulkan = true, pads = true, hidden = false; int monitor = 0; };   // monitor: live.ini monitor=, SDL's number (0 = the main one); a number that is not there = 0. vulkan: windows get SDL_WINDOW_VULKAN (the swap chain of L4); tests: false. pads, hidden: live.ini pad= and window=0
+constexpr uint32_t kDesktop = 0x10;                                // GetDesktopWindow
 
 bool init(const Options& o, std::string& why);                    // SDL_Init(video + game controller); false + why when SDL2 or the display is missing
 void shutdown();
+std::string monitorText();                                        // "monitor 0 of 2: DP-0 5120x2880 at 2400,643; the others: 1 DP-2 2400x3840 at 0,0" (log)
+// The sizes behind the picture. mode = what the monitor is sent (its physical pixels), desk = what the desktop shows there, draw = the window's picture. With GNOME's fractional scaling they
+// differ (the owner's: 3840x2160, 5120x2880, 5120x2880: the desktop scales the picture down once more). Turned monitors: width and height as seen. 0 = not known.
+struct ScreenSizes { int modeW = 0, modeH = 0, deskW = 0, deskH = 0, drawW = 0, drawH = 0; };
+ScreenSizes screenSizes();
 const char* lastError();                                          // SDL_GetError() (" (...)"), for a failed window
 const char* driver();                                             // "x11", "wayland", ... (log line)
 
@@ -40,8 +49,9 @@ void destroyWindow(uint32_t h);
 bool isWindow(uint32_t h);
 uint32_t procOf(uint32_t h);
 bool show(uint32_t h, bool on);                                   // returns the old state; the guest hears WM_SHOWWINDOW/ACTIVATEAPP/ACTIVATE/SETFOCUS/SIZE/MOVE for a first show
-void setPos(uint32_t h, int x, int y, int w, int h2, bool move, bool size);
-void getRect(uint32_t h, int32_t* rect4, bool client);            // left, top, right, bottom
+void setPos(uint32_t h, int x, int y, int w, int h2, bool move, bool size);   // a window without a frame that covers the screen gets SDL's full screen state
+void cover(uint32_t h);                                           // a full screen device: over the whole screen until the exe gives the window a frame or a windowed place
+bool getRect(uint32_t h, int32_t* rect4, bool client);            // left, top, right, bottom; kDesktop = the screen; false = no such window
 uint32_t getLong(uint32_t h, int index);                          // GWL_WNDPROC -4, GWL_HINSTANCE -6, GWL_STYLE -16, GWL_EXSTYLE -20, GWLP_USERDATA -21
 uint32_t setLong(uint32_t h, int index, uint32_t value);          // returns the old value
 void* sdlWindow(uint32_t h);                                      // SDL_Window*, for the swap chain
@@ -56,14 +66,18 @@ void post(uint32_t hwnd, uint32_t msg, uint32_t wp, uint32_t lp);
 void postQuit(int code);
 void translate(const Msg& m);                                     // TranslateMessage: a WM_KEYDOWN of Enter / Back / Tab / Esc queues its WM_CHAR
 size_t queued();
+void textMode(bool on);                                           // the exe has a text field open. Off: no text input, so an input method (ibus, fcitx: Vietnamese, Chinese) cannot swallow the letters the game is steered with
+void textOwn(bool on);                                            // the same for a screen of ours the exe knows nothing of: the name of a profile (imp_xlive.cpp)
+bool textActive();
 
 // ---- cursor and mouse
 int  showCursor(bool on);                                         // the count, as ShowCursor
 void clip(bool on);                                               // the exe or the host's clip rule wants the mouse kept in the window
-struct Grab { bool wanted; bool applied; bool relative; bool cursorHidden; };
+struct Grab { bool wanted; bool applied; bool relative; bool cursorHidden; bool held = false; };   // held: the desktop's own pointer is kept in the middle of the window (X11: x11_desk.h)
 Grab grab();                                                      // wanted = in front && clip && hidden; applied = what SDL was told last
 // ---- keys
-uint8_t keyState(int vk);                                         // GetKeyState: bit 0x80 down, bit 1 toggled (Caps / Num / Scroll)
+uint8_t keyState(int vk);                                         // bit 0x80 down, bit 1 toggled (Caps / Num / Scroll)
+int32_t keyStateShort(int vk);                                    // GetKeyState: the same as Windows' SHORT: down = below 0 (the exe tests the sign, 0x68C685)
 uint32_t vkOf(int sdlScancode);                                   // 0 = none
 std::string keyName(uint32_t lparam);                             // GetKeyNameTextA
 // ---- pads
@@ -71,4 +85,5 @@ uint32_t padSet(uint32_t slot, const void* vibration);            // XInputSetSt
 // ---- test helpers
 bool pushEvent(const void* sdlEvent56);                           // SDL_PushEvent
 int  scancodeFromName(const char* name);                          // SDL_GetScancodeFromName
+void setKeymap(int (*keyOfScancode)(int));                        // another layout than SDL's (null = SDL_GetKeyFromScancode)
 }  // namespace usr

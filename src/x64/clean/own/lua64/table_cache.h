@@ -1,4 +1,7 @@
 // Cache one compiler input at a time. DoFile still resolves every include.
+#ifdef _WIN32
+#pragma comment(lib, "bcrypt.lib")   // tableHash; here, so that every tool with this compiler links (tools/checks/mission_run)
+#endif
 static bool tableChunk(const char* name) {
     if (*name == '@' || *name == '=') ++name;
     for (const char* p = name; *p; ++p)

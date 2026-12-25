@@ -11,6 +11,7 @@
 #include "lua_sys_ch.h"
 #include "lua_sys_sw.h"
 #include "lua_sys_auto.h"
+#include "own/ships/radar_date.h"
 #include "lua_sys_tick.h"   // TubeDoorTick/SubControl/StandardControl/MslObserveTick/JetAiTick (claude2 lua_smarttick, 08/12)
 namespace ultra::luasys_exe {
 namespace {
@@ -44,6 +45,15 @@ template <int I, int (*F)(ExeAdapt::S*)> int __fastcall Thunk(lua::State* L) {
     return n;
 }
 
+// Ultra.SurfaceRadarMost(Class.ID, unit name) -> the metres that this ship's surface radar reached at most on the day of the battle, 0 = it had none;
+// nil = no limit, the range of its class holds ([realism] radar_date). For scripts that reckon with the radar of a class (smoke: lua_sys_ch.h SmokeV2RadarQ)
+int __fastcall SurfaceRadarMost(lua::State* L) {
+    const float most = radar_date::mostNow(static_cast<int>(lua::tonumber(L, 1)), lua::tolstring(L, 2, nullptr));
+    if (most < radar_date::kNoLimit) lua::pushnumber(L, most);
+    else lua::pushnil(L);
+    return 1;
+}
+
 // COMP line (MOD\native\COMP_LINE.md, 09/12): reads the counters only (reporter thread / exit). calls = C++ calls;
 // an error of a port hands that system to the Lua (stage shim luaUltraSysFallback) -> fallback = bad = errs.
 // Lua-side fallbacks (no Ultra.<name>, UltraSysNative[name] = false) never reach the DLL: see "LUASYS fallback" in smartlog.
@@ -74,6 +84,7 @@ void Install() {
     if (on("MslObserveTick")) { luab::Add("MslObserveTick", &Thunk<8, &::luasys::MslObserveTick<ExeAdapt>>); ++k; }
     if (on("JetAiTick")) { luab::Add("JetAiTick", &Thunk<9, &::luasys::JetAiTick<ExeAdapt>>); ++k; }   // JETAI2: never tested in game; stage shim keeps Lua unless UltraSysNative.JetAiTick = true
     Log("luasys: %d C++ system function(s) registered as Ultra.* (%s)", k, funcs);
+    luab::Add("SurfaceRadarMost", &SurfaceRadarMost);
     if (k) CompRegister("luasys", "replace", &Comp);
 }
 }  // namespace ultra::luasys_exe

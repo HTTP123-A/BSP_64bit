@@ -1,0 +1,30 @@
+loading: clock of 0	own/menu/screens/loading_screens.cpp	const ClockTime start{0, 1};	const ClockTime start{0, 0};
+loading: other lifetime	own/menu/screens/loading_screens.cpp	    s->lifetime = ::game::exe::vtable::LoadingScreenLifetime;\n    const	    const
+loading: page stays	own/menu/screens/loading_screens.cpp	    removePage(s->page.get());\n    owners	    owners
+loading: game is not told	own/menu/screens/loading_screens.cpp	->unknown719E = 1;	->unknown719E = 0;
+progress: goes back	own/menu/screens/loading_screens.cpp	s->progress = s->progress > progress ? s->progress : progress;	s->progress = progress;
+progress: drawn back	own/menu/screens/loading_screens.cpp	std::max(s->drawnProgress, static_cast<s32>(progress * 128.0f))	static_cast<s32>(progress * 128.0f)
+progress: rounded up	own/menu/screens/loading_screens.cpp	static_cast<s32>(progress * 128.0f)	static_cast<s32>(progress * 128.0f + 0.5f)
+hint: behind the last	own/menu/screens/loading_screens.cpp	>= hints.size() - 1) return;	>= hints.size()) return;
+hint: longer	own/menu/screens/loading_screens.cpp	kSecondsForLetter = 0.0625f	kSecondsForLetter = 0.07f
+hint: time stays	own/menu/screens/loading_screens.cpp	    std::memcpy(s->hintSince, readClock(&room), sizeof room);	    readClock(&room);
+hint: other text	own/menu/screens/loading_screens.cpp	setTextFrom(s->hint.get(), &hint);	setTextFrom(s->hint.get(), &hints[0]);
+update: progress not asked	own/menu/screens/loading_screens.cpp	    if (!(kept(static_cast<double>(s->progress) - s->hintAt) > s->hintProgress)) return;\n	
+update: not rounded	own/menu/screens/loading_screens.cpp	kept(static_cast<double>(s->progress) - s->hintAt) >	static_cast<double>(s->progress) - s->hintAt >
+update: seconds not asked	own/menu/screens/loading_screens.cpp	    if (!(since->seconds() > s->hintSeconds)) return;\n	
+update: same moment	own/menu/screens/loading_screens.cpp	since->seconds() > s->hintSeconds	since->seconds() >= s->hintSeconds
+update: progress not kept	own/menu/screens/loading_screens.cpp	    s->hintAt = s->progress;\n	
+start: never	own/menu/screens/loading_screens.cpp	kNever = 200.0f	kNever = 100.0f
+start: second hint	own/menu/screens/loading_screens.cpp	    loadingHint() = -1;\n	
+start: the progress stays	own/menu/screens/loading_screens.cpp	s->progress = s->hintAt = 0;	s->hintAt = 0;
+next: title stays	own/menu/screens/loading_screens.cpp	    next.title.assign(texts->title);\n	
+next: flag stays	own/menu/screens/loading_screens.cpp	    next.hasSecondFlag = texts->hasSecondFlag;\n	
+menu: other order	own/menu/screens/loading_screens.cpp	"mp.loading_24", "mp.loading_05"	"mp.loading_05", "mp.loading_24"
+menu: always the second flag	own/menu/screens/loading_screens.cpp	texts->hasSecondFlag = loadingTexts().hasSecondFlag;	texts->hasSecondFlag = 1;
+loading: page of another	own/menu/screens/loading_screens.cpp	collectPage<LoadingScreen>	collectPage<PleaseWaitScreen>
+wait: shown at 0	own/menu/screens/loading_screens.cpp	    s->shownSince = -1;	    s->shownSince = 0;
+wait: background is the page	own/menu/screens/loading_screens.cpp	setRef(s->background, Child(s->page, "Background_Icon").widget);	setRef(s->background, s->page.get());
+wait: slower	own/menu/screens/loading_screens.cpp	kFrameSeconds = 0.1f	kFrameSeconds = 0.2f
+wait: list is kept	own/menu/screens/loading_screens.cpp	    if (pages.first) ::game::release(pages.first.get());\n	
+wait: page of another	own/menu/screens/loading_screens.cpp	collectPage<PleaseWaitScreen>	collectPage<LoadingScreen>
+wait: does not open itself	own/menu/screens/loading_screens.cpp	PleaseWaitScreen_IsSelfManaged, opensItself)	PleaseWaitScreen_IsSelfManaged, screenNumber<0>)

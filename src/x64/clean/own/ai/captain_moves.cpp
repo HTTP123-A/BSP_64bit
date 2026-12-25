@@ -1,7 +1,10 @@
 // captain_moves.cpp - what the computer's captain does in the states that are not an attack: cruise, stop, follow, go to a place or along a path.
+#include "own/ships/depth_speed.h"
 #include "own/ships/lever_rates.h"
 #include "../shared/owners.h"
 #include "ship_navigation.h"
+#include "path_corner.h"
+#include "own/ships/yaw_law.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::ai {
@@ -50,7 +53,7 @@ void stepCruise(CruiseState* state, float) {
     const Director* director = brain->director.get();
     float throttle = callFloat(::game::exe::fn::ai::stepCruiseCall, director);
     const float speed = std::fabs(speedAhead(ship));
-    if (ship->speedOrder->isSet >= 0.0f) throttle = ship->speedOrder->speed / callFloatVia(k3_0080FC30, ::game::exe::fn::hullBody::referenceSpeed, ship);
+    if (ship->speedOrder->isSet >= 0.0f) throttle = ::ships::throttleForSpeed(ship, ship->speedOrder->speed, callFloatVia(k3_0080FC30, ::game::exe::fn::hullBody::referenceSpeed, ship));   // ours [realism] sub_speed: at its depth
     avoid(brain, kAvoidAll, callVia<bool>(k3_00521E70, ::game::exe::fn::entity::computerHolds, ship, {0}));
     if (!call<bool>(::game::exe::fn::ai::theCall, director)) setRudder(&state->task, callFloat(::game::exe::fn::ai::theCall2, director));                      // the order is a rudder, not a heading
     else if (std::fabs(throttle) > kLeastThrottle || speed > kLeastSpeed) holdHeading(&state->task, callFloat(::game::exe::fn::ai::stepCruiseCall2, director));
@@ -111,7 +114,7 @@ void updateStation(FollowState* state) {
     const float close = turnSpeedShare(callFloatVia(k3_00811940, ::game::exe::fn::unitInstance::getCurrentCommandYawRate, leader), speed, point.aside), away = turnSpeedShare(point.turnRate, speed, point.aside);
     const float share = ramp(point.distance, 0.0f, close, 400.0f, away);
     state->speed = share * speed;
-    callVia<u32>(k3_0070D100, ::game::exe::fn::unitGroup::publishMemberSpeed, formation, {ship, callFloatVia(k3_0080FC30, ::game::exe::fn::hullBody::referenceSpeed, ship) * 1.25f / std::max(share, 0.25f)});                    // the formation waits for its slowest ship
+    callVia<u32>(k3_0070D100, ::game::exe::fn::unitGroup::publishMemberSpeed, formation, {ship, ::ships::speedAtDepth(ship, callFloatVia(k3_0080FC30, ::game::exe::fn::hullBody::referenceSpeed, ship)) * 1.25f / std::max(share, 0.25f)});                    // the formation waits for its slowest ship; ours [realism] sub_speed: at its depth
 }
 void noticeDistance(FollowState* state, const Point& place) {                // in two steps, so that it does not change all the time
     const float reach = turnRadius(state->task.brain->type.get()) * 2.5f, square = squareOf(place, state->goal);
@@ -172,6 +175,23 @@ void stepGoTo(CaptainState* state, float) {
     setGoal(&state->task.brain->navigation, &goal, false, isLast);
     if ((hasReached(state, &goal) && isLast) || isInsideTargetBase(&state->task, place, ::game::exe::var::ai::moveOrder)) finishOrder(&state->task, ::game::exe::var::ai::moveOrder);
 }
+// ours (path_corner.h): goes on where the game's own test of a point (director_run.cpp walksPath) would leave the ship circling for ever
+struct CursorView { u32 table, source; s32 index, mode; u8 goesOnward; };     // of 0x7ADCC0
+void passMissedCorner(ShipBrain* brain) {
+    const Ship* ship = brain->ship.get();
+    const Navigation& navigation = brain->navigation;
+    if (!ship || navigation.gear != kAhead || !navigation.goesAhead) return;
+    const PathCursor* path = pathOf(brain);
+    if (callVia<bool>(k3_007ADC30, ::game::exe::fn::entityCommand::slotHasNoLegs, path) || isOnLastLeg(brain)) return;
+    const float limit = navigation.rudderLimit > 0.0f ? std::min(navigation.rudderLimit, 1.0f) : 1.0f;                 // less than 1 for the leader of a formation
+    const float circle = corner::circleOf(speedAhead(ship), ::ships::yaw::rateOf(ship, limit, speedAhead(ship)));   // never yawRateNow: with the helm hard over it answers for the real rudder, still near midships (a circle of km: flights CC, TC)
+    const float reach = corner::reachOf(ship->halfLength, turnRadius(brain->type.get()));                              // halfLength: the whole length, as walksPath reads it
+    const auto& cursor = *reinterpret_cast<const CursorView*>(path);
+    Vec3 next;
+    const Point way = mapPoint(*callVirtual<const Vec3*>(path, 1, {&next, -1})) - mapPoint(positionOf(ship));
+    if (!corner::goesOn(way.x, way.y, headingOf(static_cast<const Unit*>(ship)), circle, reach, corner::isHome(cursor.mode, cursor.index, cursor.goesOnward != 0))) return;
+    callVirtual<u32>(path, 2, {call<s32>(::game::exe::fn::scene::EntityCommand_PathCursorNextIndex, path)});            // as the game goes on (0x7ADFDF)
+}
 struct PathState : CaptainState { u8 isDone; };
 void stepPath(PathState* state, float) {
     ShipBrain* brain = state->task.brain.get();
@@ -179,6 +199,7 @@ void stepPath(PathState* state, float) {
         if (isOnLastLeg(brain)) return holdHeadingAndStop(&state->task);
         state->isDone = 0;
     }
+    passMissedCorner(brain);
     Vec3 next;
     const Point goal = mapPoint(*callVirtual<const Vec3*>(pathOf(brain), 1, {&next, -1}));
     const Point place = mapPoint(positionOf(state->task.brain->ship.get()));

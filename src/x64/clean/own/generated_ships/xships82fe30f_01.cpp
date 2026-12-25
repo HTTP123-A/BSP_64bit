@@ -3,6 +3,7 @@
 #include "own/auto/checked_iterators.h"
 #include "xships82fe30f_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include "own/scene/points_or_middle.h"
 
 namespace game::xships82fe30f {
 namespace {
@@ -21,8 +22,8 @@ void ShipClass_BindModelData_Provisional(ShipClass* self) {
     characterString2.field_14 = 0;
     characterString2.field_4 = 0;
     exe::CharacterString_AssignCounted(&characterString2, kText_bottomline, 10);
-    const s32 lastNamedPointGroup = exe::GameResource_FindLastNamedPointGroup(self->damageToDeath, &characterString, 0);
-    const s32 lastNamedPointGroup2 = exe::GameResource_FindLastNamedPointGroup(self->damageToDeath, &characterString2, 0);
+    const s32 lastNamedPointGroup = ::scene::pointsOrMiddle(exe::GameResource_FindLastNamedPointGroup(self->damageToDeath, &characterString, 0), "deckline");   // memreview
+    const s32 lastNamedPointGroup2 = ::scene::pointsOrMiddle(exe::GameResource_FindLastNamedPointGroup(self->damageToDeath, &characterString2, 0), "bottomline");   // memreview
     OnGameStack<Object_10, 64> local_;
     Object_10& local = *local_.get();
     local.field_3C = bitsOf(self->field_71C);
@@ -349,7 +350,7 @@ void ShipClass_BindModelData_Provisional(ShipClass* self) {
     characterString.field_14 = 0;
     characterString.field_4 = 0;
     exe::CharacterString_AssignCounted(&characterString, kText_wave, 4);
-    auto* namedPointGroup4 = exe::GameResource_LookupNamedPointGroup(self->damageToDeath, &characterString, 0);
+    auto* namedPointGroup4 = ::scene::pointsOrMiddle(exe::GameResource_LookupNamedPointGroup(self->damageToDeath, &characterString, 0), "wave", 2);   // memreview
     if (characterString.field_18 >= 16u) exe::free(at<s32>(&characterString, 4));
     characterString.field_18 = 15u;
     characterString.field_14 = 0;

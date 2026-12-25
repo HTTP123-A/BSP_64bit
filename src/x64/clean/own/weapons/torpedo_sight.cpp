@@ -1,19 +1,18 @@
 // torpedo_sight.cpp - who detects a running torpedo, on the game thread ([realism] torpedo_detect=1; the rules: torpedo_sight.h).
 // Module "torpedo_sight". Goes ROUND 0x4C40A0 Game_UpdateInMissionSubsystems (as fx/ship_wake.cpp; both wraps chain), every quarter second of
 // game time: the ships of the world (chain 6) look at the torpedoes that weapons/parts/devices.cpp updateWakeOf reported, with the day
-// clock [game+21C4h] (realism::daylight, WeatherReconModifiers) and the scene's wave height. Reads only; writes no field of the game.
+// clock (mission/day_clock.h; lightOf: dark, rain) and the scene's wave height. Reads only; writes no field of the game.
 // The answers are used by ai/ship_avoidance.cpp (evasion) and weapons/missiles/missile_map.cpp (map and minimap symbols).
 #include "../shared/owners.h"
 #include "../shared/game.h"
 #include "../exe/addresses.h"
 #include "torpedo_sight.h"
+#include "../mission/day_clock.h"
 #include "clock.h"                                                         // weapons::gameTime
 #include "../ai/units.h"                                                   // game::ai::Game / World / UnitChain / Ship (the ships of the world)
 #include "../ships/ship_types.h"                                           // ships::HullBody (a ship's controller: +1Ch its ship, +2Ch its body)
 #include "../physics/physics_types.h"                                      // game::physics::Body (pose: the place at +2Ch)
 #include <cstring>
-
-namespace game::ai { bool dayClockNow(realism::DayClock& out); }          // ai/gun_ring.cpp: the day clock at [game+21C4h], one reader
 
 namespace torpedo_sight {
 namespace {
@@ -35,10 +34,7 @@ bool observerOf(const ::game::ai::Unit* unit, Observer& out) {
 Light lightNow() {
     Light l;
     realism::DayClock clock;
-    if (::game::ai::dayClockNow(clock)) {
-        l.daylight = realism::daylight(clock);
-        l.weather = clock.weather;
-    }
+    if (day_clock::now(clock)) l = lightOf(clock);
     l.waveHeight = ::game::global<float>(::game::exe::var::weather::waveHeight);
     return l;
 }

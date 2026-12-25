@@ -1,0 +1,72 @@
+step: the time is not kept	own/sound/sound_system_step.cpp	    self->lastStep = now;	
+step: ticks by themselves	own/sound/sound_system_step.cpp	static_cast<double>(passed->ticksPerSecond)	1.0e7
+step: the answer is not read where the game says	own/sound/sound_system_step.cpp	static_cast<double>(passed->ticks)	static_cast<double>(difference.ticks)
+step: suspended sounds go on	own/sound/sound_system_step.cpp	    if (self->isSuspended) return;	
+step: dialogs are always asked	own/sound/sound_system_step.cpp	if (void* const dialogs = owners::dialogs<Ref<void>>().get()) callVirtual(dialogs, kStepDialogs, {seconds});	
+speed: the sums in 53 bits	own/sound/sound_system_step.cpp	return x32::xadd(cw, a, b);	return a + b;
+speed: the quotient in 53 bits	own/sound/sound_system_step.cpp	x32::xdiv(cpu().cw, kLongestMoveM, seconds)	kLongestMoveM / seconds
+speed: y of the speed before taken away	own/sound/sound_system_step.cpp	std::fabs(before.y)	-std::fabs(before.y)
+speed: z of the speed before taken away	own/sound/sound_system_step.cpp	std::fabs(before.z)	-std::fabs(before.z)
+speed: x of the speed before added	own/sound/sound_system_step.cpp	-std::fabs(before.x)	std::fabs(before.x)
+speed: the longest move is allowed	own/sound/sound_system_step.cpp	std::fabs(change) >= 	std::fabs(change) > 
+speed: a change downwards is allowed	own/sound/sound_system_step.cpp	std::fabs(change) >= 	change >= 
+speed: the highest speed is allowed	own/sound/sound_system_step.cpp	now >= kHighestSpeedMps	now > kHighestSpeedMps
+speed: no cut	own/sound/sound_system_step.cpp	speed = {0, 0, 0};	;
+listener: up and ahead swapped	own/sound/sound_system_step.cpp	place.ahead, place.up	place.up, place.ahead
+listener: read after the sounds	own/sound/sound_system_step.cpp	const Matrix place	const Matrix& place
+sounds: the end is asked again	own/sound/sound_system_step.cpp	sound != end; ++sound	sound != sounds.items.get() + sounds.count; ++sound
+sounds: voice changes not counted	own/sound/sound_system_step.cpp	++self->voiceChanges;	;
+events: the old system steps	own/sound/sound_system_step.cpp	void* const sameEvents = self->eventSystem.get();	void* const sameEvents = events;
+end: one step more	own/sound/sound_system_step.cpp	kUnheardUpdates = 5	kUnheardUpdates = 6
+end: one step less	own/sound/sound_system_step.cpp	kUnheardUpdates = 5	kUnheardUpdates = 4
+end: unheard sounds never stay	own/sound/sound_system_step.cpp	 && !sound->staysUnheard	
+end: voice does not matter	own/sound/sound_system_step.cpp	!hasVoice && 	
+end: FMOD is not asked	own/sound/sound_system_step.cpp	    callVirtual(sound.get(), kAskFmodWhetherOver);	
+end: a sound is asked once only	own/sound/sound_system_step.cpp	        if (!isToEnd(*sound)) {	        const Ref<Sound> same = *sound; if (!isToEnd(same)) {
+end: the moved sound is left out	own/sound/sound_system_step.cpp	        ++self->endedSounds;	        ++self->endedSounds; ++sound;
+end: not counted	own/sound/sound_system_step.cpp	        ++self->endedSounds;	
+end: at once	own/sound/sound_system_step.cpp	kMayRunOut = 0	kMayRunOut = 1
+record: a copy of itself	own/sound/sound_resource_cache.cpp	    if (&to == &from) return;	
+record: the length is not read again	own/sound/sound_resource_cache.cpp	if (from.length != 0) call(	if (to.length != 0) call(
+record: names of itself copied	own/sound/sound_resource_cache.cpp	    if (&self->aliases != &from->aliases) {	    {
+record: the first name read from the cleared list	own/sound/sound_resource_cache.cpp	from->aliases, first, 	from->aliases, end->next, 
+record: inserted before the head	own/sound/sound_resource_cache.cpp	{&to, to.head->next,	{&to, end->next,
+record: names not cleared	own/sound/sound_resource_cache.cpp	        call(fn::other::BSP_PooledStringList_ClearStorage, &to);	
+copy: raw memory kept	own/sound/sound_resource_cache.cpp	    self->path.construct();	
+copy: names left out	own/sound/sound_resource_cache.cpp	    call(fn::other::BSP_PooledStringList_CopyConstruct, &self->aliases, {&from->aliases});	
+record end: the ring stays	own/sound/sound_resource_cache.cpp	    call(fn::ship::deleteSlot, 0, {self->aliases.head});	
+record end: the head stays	own/sound/sound_resource_cache.cpp	    self->aliases.head.address = 0;	
+text: a block one byte short	own/sound/sound_resource_cache.cpp	text.length + 1, 1}	text.length, 1}
+text: nothing given back too	own/sound/sound_resource_cache.cpp	    if (!text.characters) return;	
+alias: lengths do not matter	own/sound/sound_resource_cache.cpp	a.length == b.length && 	
+alias: empty names compared	own/sound/sound_resource_cache.cpp	a.length == 0 || 	
+alias: the end is asked again	own/sound/sound_resource_cache.cpp	node != end; node	node != aliases.head.get(); node
+alias: looked for as normalized	own/sound/sound_resource_cache.cpp	findRecord(*self, name)	findRecord(*self, normalized)
+remove: the bytes stay	own/sound/sound_resource_cache.cpp	        self->bytes -= callVirtual	        callVirtual
+remove: the found one ends, not the last	own/sound/sound_resource_cache.cpp	        endRecord(records.items.get() + records.count - 1);	        endRecord(record);
+remove: the count stays	own/sound/sound_resource_cache.cpp	        --records.count;	
+remove: names in the log swapped	own/sound/sound_resource_cache.cpp	textForLog(name), textForLog(record->path)	textForLog(record->path), textForLog(name)
+remove: the normalized name is kept	own/sound/sound_resource_cache.cpp	    giveBack(normalized);	
+remove: no word about an unknown name	own/sound/sound_resource_cache.cpp	textForLog(*alias)	0
+resource: another class table	own/sound/sound_resource_cache.cpp	var::rdata::rdata_D5B118	var::rdata::rdata_D5B074
+resource: the sound is not released	own/sound/sound_resource_cache.cpp	        complainWhenFull(call(fn::other::fn_C2DEC6, 0, {self->sound}));	
+resource: another error is full memory	own/sound/sound_resource_cache.cpp	kOutOfMemory = 43	kOutOfMemory = 42
+resource: the project first	own/sound/sound_resource_cache.cpp	    if (self->sound) {	    if (self->sound && !self->eventProject) {
+resource: the project stays	own/sound/sound_resource_cache.cpp	    self->eventProject.address = 0;	
+resource: total memory unchanged	own/sound/sound_resource_cache.cpp	    global<s32>(var::data::data_F8BBE4) -= self->bytes;	
+resource: the record stays	own/sound/sound_resource_cache.cpp	    removeByAlias(cache, &self->path);	
+sample: event data freed once	own/sound/sound_resource_cache.cpp	        freeEventData(self);                                              // twice, as in the exe	
+sample: does not wait	own/sound/sound_resource_cache.cpp	kWaitUntilReady = 1	kWaitUntilReady = 0
+sample: the resource keeps its bytes	own/sound/sound_resource_cache.cpp	        self->resource->bytes += change;	
+sample: the resource outlives its last user	own/sound/sound_resource_cache.cpp	 == 0) callVirtual(resource, kDelete);	);
+sample: the resource is not forgotten	own/sound/sound_resource_cache.cpp	        self->resource.address = 0;	
+sample: the cache is not told	own/sound/sound_resource_cache.cpp	    call(fn::sound::BSP_SoundSampleCache_RemoveByPointer, global<u32>(owners::soundSamplesPlace()), {self});	
+sample: names given back in another order	own/sound/sound_resource_cache.cpp	    giveBack(self->eventPath);	    giveBack(self->name);
+sample: arrays read before they are emptied	own/sound/sound_resource_cache.cpp	    call(resize, &array, {0});	    const Array<u32> old = array; call(resize, &array, {0}); array.items = old.items;
+sample: arrays not freed	own/sound/sound_resource_cache.cpp	    call(fn::crt::free, 0, {array.items});	
+alias: no complaint before the compare	own/sound/sound_resource_cache.cpp	node = node->next.get()) {	node = node->next.get()) { if (isSameName(node->value, name)) return true; check(node); continue;
+alias: no complaint after the compare	own/sound/sound_resource_cache.cpp	if (isSameName(node->value, name)) return true;	if (isSameName(node->value, name)) return true; continue;
+record: the date is not copied	own/sound/sound_resource_cache.cpp	    to.date = from.date;	
+copy: the resource is not copied	own/sound/sound_resource_cache.cpp	    to.resource = from.resource;	
+remove: the hole is not filled	own/sound/sound_resource_cache.cpp	        if (record != last) assignRecord(record, last);	
+remove: the name is kept	own/sound/sound_resource_cache.cpp	    giveBack(name);	

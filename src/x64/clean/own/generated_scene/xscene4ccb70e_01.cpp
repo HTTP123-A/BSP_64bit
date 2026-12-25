@@ -2,6 +2,7 @@
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
 #include "xscene4ccb70e_calls.h"
+#include "own/mission/mission_end.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene4ccb70e {
@@ -238,15 +239,6 @@ void Game_GrowStateRequestMap(Game* self, u32 count) {
     self->field_4.field_0 = result;
 }
 
-// 4D28A0
-void PooledStringList_Destruct(PooledStringList* self) {
-    auto* pooledStringList = advance(self, 8);
-    exe::PooledStringList_ClearStorage(pooledStringList);
-    exe::free(pooledStringList->field_4);
-    pooledStringList->field_4 = 0;
-    as<String>(self)->destroy();
-}
-
 // 4D2B10
 // to polish: block left with break
 void Game_DestroyWorldContainers(Game* self, s32 extra) {
@@ -256,6 +248,7 @@ void Game_DestroyWorldContainers(Game* self, s32 extra) {
         exe::GameReferenceSlots_ResizeActualStorage(&self->field_7178, 0);
         exe::DeviceClassRegistry_Clear(extra);
         exe::VehicleClassRegistry_Clear(extra);
+        ::mission_end::forgetClasses();                                   // ours: the tables by class address go with the classes
         if (self->field_5E8 != 0) {
             auto* result = exe::function_4C80A0(&self->field_5D8);
             if (*result == 11) break;
@@ -285,15 +278,6 @@ void GameSmallStringNodeList_Tidy(GameSmallStringNodeList* self) {
     exe::GameSmallStringNodeList_ClearActualStorage(self);
     exe::free(self->field_4);
     self->field_4.address = 0;
-}
-
-// 4D45A0
-void StringAliasRecord_Destroy(StringAliasRecord* self) {
-    auto* pooledStringList = &self->field_8;
-    exe::PooledStringList_ClearStorage(pooledStringList);
-    exe::free(pooledStringList->field_4);
-    pooledStringList->field_4 = 0;
-    as<String>(self)->destroy();
 }
 
 // 4D4CE0
@@ -327,10 +311,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::fn_4D0500), "auto_scene", "function_4D0500", GAME_STDCALL(function_4D0500)},
     {EXE_ROW(fn::scene::fn_4D0570), "auto_scene", "function_4D0570", GAME_STDCALL(function_4D0570)},
     {EXE_ROW(fn::scene::Game_GrowStateRequestMap), "auto_scene", "Game_GrowStateRequestMap", GAME_MEMBER(Game_GrowStateRequestMap)},
-    {EXE_ROW(fn::other::BSP_PooledStringList_Destruct), "auto_scene", "PooledStringList_Destruct", GAME_MEMBER(PooledStringList_Destruct)},
     {s32(game::exe::fn::other::BSP_Game_DestroyWorldContainers), "auto_scene", "Game_DestroyWorldContainers", enter_4D2B10},
     {EXE_ROW(fn::scene::GameSmallStringNodeList_Tidy), "auto_scene", "GameSmallStringNodeList_Tidy", GAME_MEMBER(GameSmallStringNodeList_Tidy)},
-    {EXE_ROW(fn::other::BSP_StringAliasRecord_Destroy), "auto_scene", "StringAliasRecord_Destroy", GAME_MEMBER(StringAliasRecord_Destroy)},
     {EXE_ROW(fn::scene::Game_ReceiveContactWorldPoints), "auto_scene", "Game_ReceiveContactWorldPoints", GAME_MEMBER(Game_ReceiveContactWorldPoints)},
 };
 extern "C" const x32::Fn k3a_004CD7F0 = GAME_REGISTERS(Scene_DeriveShortName); extern "C" void k3_004CD7F0(x32::Cpu& c) { k3a_004CD7F0(c); }   // K3 direct target
@@ -339,8 +321,6 @@ extern "C" const x32::Fn k3a_004CF3F0 = GAME_MEMBER(GameSmallStringNodeList_Clea
 extern "C" const x32::Fn k3a_004D0490 = GAME_STDCALL(function_4D0490); extern "C" void k3_004D0490(x32::Cpu& c) { k3a_004D0490(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004D0500 = GAME_STDCALL(function_4D0500); extern "C" void k3_004D0500(x32::Cpu& c) { k3a_004D0500(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004D0570 = GAME_STDCALL(function_4D0570); extern "C" void k3_004D0570(x32::Cpu& c) { k3a_004D0570(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_004D28A0 = GAME_MEMBER(PooledStringList_Destruct); extern "C" void k3_004D28A0(x32::Cpu& c) { k3a_004D28A0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_004D45A0 = GAME_MEMBER(StringAliasRecord_Destroy); extern "C" void k3_004D45A0(x32::Cpu& c) { k3a_004D45A0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

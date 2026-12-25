@@ -35,6 +35,9 @@ ROWS = [
     ('Air group preset 2', 'IC_AG_PRESET_2', 'KC_F6', 64),
     ('Air group preset 3', 'IC_AG_PRESET_3', 'KC_F7', 65),
     ('Air group launch all', 'IC_AG_LAUNCH_ALL', 'KC_F8', 66),
+    ('Screenshot', 'IC_SCREENSHOT', 'KC_SYSRQ', 183),             # branch shotkey (23.12): own/menu/screenshot_key.cpp; Print Screen (F9..F12 are the stock IC_CHEAT_F* rows, F12 is Steam's)
+    ('Fleet merge', 'IC_FLEET_MERGE', 'KC_PGUP', 201),             # aitactics (23.12): merge / split friendly groups (own/ai/tactics.cpp); rows from FLEET_ACTIONS
+    ('Fleet split', 'IC_FLEET_SPLIT', 'KC_PGDOWN', 209),
 ]
 # ---- fix2311 (23.12): the keys of the carrier air group panel (src/x64/clean/own/menu/airgroup_panel.cpp). The first version read F5..F8 with
 # GetAsyncKeyState, which the 64-bit exe does not import ("GetProcAddress user32!GetAsyncKeyState: not there"): the keys did nothing. Now they
@@ -53,6 +56,58 @@ AG_ACTIONS = [   # (name, number, keyboard inputs)
     ('IC_AG_SAVE_3', 109, [_kb('KC_F7', 'KC_LSHIFT'), _kb('KC_F7', 'KC_RSHIFT')]),
     ('IC_AG_LAUNCH_ALL', 110, [_kb('KC_F8')]),
 ]
+# ---- shotkey (23.12): the screenshot key. IC_SCREENSHOT = 111 (unnamed in the stock Inputs.lua, next to the air group numbers), IG_ALWAYS (menus too, like the
+# console key), Print Screen (KC_SYSRQ = DIK 183: Raw Input on Windows maps it to 0xB7 (imports/imp_live.cpp), SDL PRINTSCREEN on Linux (native_input.cpp)).
+# own/menu/screenshot_key.cpp names the same number (check_screenshot). F12 is Steam's screenshot key and the stock IC_CHEAT_F12 row, so it is not the default.
+SHOT_ACTION = ('IC_SCREENSHOT', 111, [_kb('KC_SYSRQ')])
+SHOT_SRC = os.path.join(REPO, 'src', 'x64', 'clean', 'own', 'menu', 'screenshot_key.cpp')
+SHOT_MARK = '-- keys_patch.py shotkey'
+def patch_inputs_screenshot(text):
+    ic, num, inputs = SHOT_ACTION
+    if '[%s] =' % ic in text: return text
+    n = nl(text)
+    m = re.search(r'(?m)^IC_AG_LAUNCH_ALL = 110[^\n]*\n', text)
+    if not m: sys.exit('keys_patch: Inputs.lua has no line IC_AG_LAUNCH_ALL = 110 (the anchor of the screenshot number)')
+    text = text[:m.end()] + '%s = %d\t%s%s' % (ic, num, SHOT_MARK, n) + text[m.end():]
+    a = re.search(r'(?m)^\t\[IC_AG_LAUNCH_ALL\] =[^\n]*\n\t\{', text)           # the air group rows have a comment between "=" and "{" (patch_inputs_airgroup)
+    if not a: sys.exit('keys_patch: Inputs.lua has no row [IC_AG_LAUNCH_ALL] (the anchor of the screenshot row)')
+    depth = 0
+    for k in range(a.end() - 1, len(text)):
+        depth += text[k] == '{'; depth -= text[k] == '}'
+        if depth == 0: break
+    end = k + 1 + (1 if text[k + 1:k + 2] == ',' else 0)
+    row = n + '\t[%s] =\t%s%s\t{%s\t\t["comment"] = "%s",%s\t\t["groups"] = { IG_ALWAYS },%s\t\t["inputs"] = PlatformCompatibility(%s\t\t{%s\t\t\t%s%s\t\t},%s\t\t{}),%s\t},' % (
+        ic, SHOT_MARK, n, n, ic, n, n, n, n, inputs[0], n, n, n)
+    return text[:end] + row + text[end:]
+def check_screenshot(tables, src=None, replace=None):
+    """the screenshot action: number unique in Inputs.lua, a row in IG_ALWAYS with Print Screen, and the consumer wired end to end: screenshot_key.cpp asks the
+    same number and calls ring::screenshot, replace.cpp installs it (and the Linux boot builds it), ring.cpp sends the note "shot", the renderer takes it"""
+    out = []; ic, num, ins = SHOT_ACTION; inputs = code(tables['Inputs.lua']); known = constants(tables['Inputs.lua'])
+    by = [k for k, v in known.items() if v == num and k.startswith(('IC_', 'MP_'))]
+    if known.get(ic) != num: out.append('Inputs.lua: %s = %s, want %d' % (ic, known.get(ic), num))
+    elif len(by) > 1: out.append('Inputs.lua: %d is %s' % (num, ', '.join(by)))
+    span = row_span(inputs, ic)
+    if not span: out.append('Inputs.lua: no row [%s]' % ic)
+    else:
+        row = inputs[span[0]:span[1]]
+        if 'IG_ALWAYS' not in row: out.append('Inputs.lua %s: not in IG_ALWAYS (dead in a menu or in a mission)' % ic)
+        if ins[0] not in row: out.append('Inputs.lua %s: input %s missing' % (ic, ins[0]))
+    def cpp(*p): return open(os.path.join(REPO, 'src', 'x64', *p), encoding='utf-8', errors='replace').read()
+    s = open(SHOT_SRC, encoding='utf-8').read() if src is None else src
+    m = re.search(r'constexpr u32 kAction = (\d+);', s)
+    if not m or int(m.group(1)) != num: out.append('screenshot_key.cpp kAction = %s, the row has %d' % (m.group(1) if m else None, num))
+    body = re.sub(r'//[^\n]*', '', s)
+    if 'ring::screenshot()' not in body: out.append('screenshot_key.cpp does not call ring::screenshot() (the key would do nothing)')
+    if 'Application_RunFrame' not in body or 'wrap_fn' not in body: out.append('screenshot_key.cpp does not wrap the frame function')
+    if re.search(r'\bGet(?:Async)?KeyState\s*\(', body): out.append('screenshot_key.cpp calls GetAsyncKeyState / GetKeyState (no such import in the 64-bit exe)')
+    r = cpp('clean', 'replace.cpp') if replace is None else replace
+    if not re.search(r'(?m)^\s+screenshot_key_install\(\);', r): out.append('replace.cpp does not call screenshot_key_install() (module never installed)')
+    if 'screenshot_key' not in cpp('clean', 'modules.json'): out.append('modules.json has no module screenshot_key')
+    if 'screenshot_key_install' not in cpp('clean', 'linux', 'boot', 'rows_weak.cpp'): out.append('Linux boot: rows_weak.cpp has no screenshot_key_install (it would not link)')
+    if 'screenshot_key.cpp' not in cpp('clean', 'linux', 'boot', 'rows.mk'): out.append('Linux boot: rows.mk BOOT_EXTRA does not build screenshot_key.cpp (no key on Linux)')
+    if 's == "shot"' not in cpp('renderer', 'src', 'host_dx11', 'bsp_r4host.cpp'): out.append('bsp_r4host.cpp does not take the note "shot" (the renderer would ignore the key)')
+    if 'note("shot")' not in cpp('d3d9', 'ring.cpp'): out.append('ring.cpp does not send the note "shot"')
+    return out
 AG_MARK = '-- keys_patch.py airgroup'
 def patch_inputs_airgroup(text):
     if '[IC_AG_PRESET_1] =' in text: return text
@@ -90,10 +145,167 @@ def check_airgroup(tables, panel=None):
         if got != nums: out.append('airgroup_panel.cpp %s = %s, the rows have %s' % (name, got, nums))
     if re.search(r'\bGet(?:Async)?KeyState\s*\(', re.sub(r'//[^\n]*', '', src)): out.append('airgroup_panel.cpp calls GetAsyncKeyState / GetKeyState (no such import in the 64-bit exe)')
     return out
+# ---- aitactics (23.12): fleet merge / split (src/x64/clean/own/ai/tactics.cpp keys()). Input actions like the air group's (IG_INGAMEALWAYS: they
+# work in the 3D view and on the tactical map). Numbers: 118 and 119 are unnamed in the stock Inputs.lua and no exe call of input::actionPressed /
+# actionRepeats / isHeld / wasPressed / wasReleased pushes them (byte scan of bsp_hybrid.exe, 23.12, aitactics); 111 = shotkey's IC_SCREENSHOT,
+# 112 / 113 = deployzoom's IC_FORM_ZOOM / PAN (other branches), 104..110 = the air group.
+TACTICS = os.path.join(REPO, 'src', 'x64', 'clean', 'own', 'ai', 'tactics.cpp')
+FLEET_ACTIONS = [('IC_FLEET_MERGE', 118, [_kb('KC_PGUP')]), ('IC_FLEET_SPLIT', 119, [_kb('KC_PGDOWN')])]
+FLEET_MARK = '-- keys_patch.py fleet'
+def patch_inputs_fleet(text):
+    if '[IC_FLEET_MERGE] =' in text: return text
+    n = nl(text)
+    m = re.search(r'(?m)^IC_AG_LAUNCH_ALL = 110[^\n]*\n', text)
+    if not m: sys.exit('keys_patch: Inputs.lua has no line IC_AG_LAUNCH_ALL = 110 (the anchor of the fleet numbers)')
+    names = ''.join('%s = %d\t%s%s' % (ic, num, FLEET_MARK, n) for ic, num, _ in FLEET_ACTIONS)
+    text = text[:m.end()] + names + text[m.end():]
+    span = row_span(text, 'IC_MSL_CYCLE')                                 # as the air group rows (whose own row heads carry a comment)
+    if not span: sys.exit('keys_patch: Inputs.lua has no row [IC_MSL_CYCLE] (the anchor of the fleet rows)')
+    end = span[1] + (1 if text[span[1]:span[1] + 1] == ',' else 0)
+    rows = ''.join(n + '\t[%s] =\t%s%s\t{%s\t\t["comment"] = "%s",%s\t\t["groups"] = { IG_INGAMEALWAYS },%s\t\t["inputs"] = PlatformCompatibility(%s\t\t{%s%s\t\t},%s\t\t{}),%s\t},' % (
+        ic, FLEET_MARK, n, n, ic, n, n, n, n, ''.join('\t\t\t%s%s' % (i, n) for i in inputs), n, n) for ic, _, inputs in FLEET_ACTIONS)
+    return text[:end] + rows + text[end:]
+def check_fleet(tables, source=None):
+    """the fleet actions: numbers unique in Inputs.lua, rows in IG_INGAMEALWAYS with their keys, and tactics.cpp asks the same numbers"""
+    out = []; inputs = code(tables['Inputs.lua']); known = constants(tables['Inputs.lua'])
+    by = {}
+    for k, v in known.items():
+        if k.startswith(('IC_', 'MP_')): by.setdefault(v, []).append(k)
+    for ic, num, ins in FLEET_ACTIONS:
+        if known.get(ic) != num: out.append('Inputs.lua: %s = %s, want %d' % (ic, known.get(ic), num)); continue
+        if len(by.get(num, [])) > 1: out.append('Inputs.lua: %d is %s' % (num, ', '.join(by[num])))
+        span = row_span(inputs, ic)
+        if not span: out.append('Inputs.lua: no row [%s]' % ic); continue
+        row = inputs[span[0]:span[1]]
+        if 'IG_INGAMEALWAYS' not in row: out.append('Inputs.lua %s: not in IG_INGAMEALWAYS (dead on the tactical map)' % ic)
+        for i in ins:
+            if i not in row: out.append('Inputs.lua %s: input %s missing' % (ic, i))
+    src = open(TACTICS, encoding='utf-8').read() if source is None else source
+    for name, num in (('kMergeAction', 118), ('kSplitAction', 119)):
+        m = re.search(r'constexpr u32 %s = (\d+);' % name, src)
+        if not m or int(m.group(1)) != num: out.append('tactics.cpp %s = %s, the row has %d' % (name, m.group(1) if m else None, num))
+    return out
 def rows_for(inputs):
     """the rows whose action Inputs.lua has (IC_SHELL_CYCLE comes with another branch)"""
     return [r for r in ROWS if re.search(r'\[%s\] =' % r[1], inputs)]
 MARK = '-- keys_patch.py'
+# ---- deployzoom (B20.11): zoom and pan of the formation screen (Orders > Formations; src/x64/clean/own/menu/formation_view.cpp). Two input
+# actions of IG_FORMATION: IC_FORM_ZOOM 112 (an axis, below 0 = in, as IC_MAP_ZOOM 196) and IC_FORM_PAN 113 (held: the view follows the
+# pointer). Numbers: unnamed in the stock Inputs.lua and no exe call of input::actionPressed / isHeld / wasPressed / wasReleased with them (byte
+# scan of bsp_hybrid.exe 23.12: no push 112 / 113 before those calls); 111 is IC_SCREENSHOT of another branch. Controls menu rows in the
+# command section after "Map zoom out" (rebindable; the zoom rows an axis pair, base sensitivity as IC_MAP_ZOOM), defaults wheel + '=' / '-'
+# and the right mouse button, pad RT (in) / LT (out) as the map. Their own Conflicts group, paired with the groups live in the formation screen
+# (2 next / previous unit = IC_FORM_PREV / NEXT, 14 cursor = IC_FORM_H / V, 23 apply = IC_FORM_OK); not with 15 (map zoom: the same wheel,
+# never live together) nor 16 (map jump-in / target: the right mouse of the map). formation_view.cpp names the same numbers (check_formation).
+FORM_VIEW = os.path.join(REPO, 'src', 'x64', 'clean', 'own', 'menu', 'formation_view.cpp')
+FORM_SECTION = 'FE_pc.cs_command'
+FORM_MARK = MARK + ' formation'
+FORM_PAD_IN = '{ ["press"] = { IDT_GAMECONTROLLER, BUTTON_TRIGGER_RIGHT }, ["mul"] = -1.0, }'
+FORM_PAD_OUT = '{ ["press"] = { IDT_GAMECONTROLLER, BUTTON_TRIGGER_LEFT }, }'
+# built-in PC inputs (as the air group rows): used when neither the profile nor the preset names the row (an old profile); the wheel up
+# and '=' give a negative value (zoom in) as the Controls rows' reverse = true
+FORM_PC = {'IC_FORM_ZOOM': ['{ ["press"] = { IDT_MOUSE, MC_AXIS_SCROLL }, ["mul"] = -1.0, }', '{ ["press"] = { IDT_KEYBOARD, KC_EQUALS }, ["mul"] = -1.0, }',
+                            '{ ["press"] = { IDT_KEYBOARD, KC_MINUS }, }'],
+           'IC_FORM_PAN': ['{ ["press"] = { IDT_MOUSE, MC_BUTTON_RIGHT }, }']}
+FORM_ACTIONS = [('IC_FORM_ZOOM', 112, [FORM_PAD_IN, FORM_PAD_OUT]), ('IC_FORM_PAN', 113, [])]   # (name, number, pad inputs)
+FORM_ROWS = [   # (row, action, default bindings (deviceType 0 key / 1 mouse, key or mouse code, reverse))
+    ('Formation zoom in', 'IC_FORM_ZOOM', [(1, 10, True), (0, 13, False)]),      # wheel up, '='
+    ('Formation zoom out', 'IC_FORM_ZOOM', [(1, 10, False), (0, 12, False)]),    # wheel down, '-'
+    ('Formation pan (hold)', 'IC_FORM_PAN', [(1, 1, False)]),                     # right mouse button
+]
+FORM_AXIS = ('Formation zoom out', 'Formation zoom in')
+FORM_PAIRS = (2, 14, 23)
+FORM_SENS = '[IC_FORM_ZOOM] = { [IDT_KEYBOARD] = 1, [IDT_MOUSE] = 1, [IDT_GAMECONTROLLER] = 1, },'
+def form_group(text):
+    """the number of our Conflicts group (the group that lists "Formation zoom in"), else the next free one"""
+    g = lua_block(code(text), code(text).index('Conflicts["Groups"]'))
+    for m in re.finditer(r'\[(\d+)\] =\s*\{', g):
+        if '"Formation zoom in"' in lua_block(g, m.end() - 1): return int(m.group(1))
+    return max(int(x) for x in re.findall(r'\[(\d+)\] =\s*\{', g)) + 1
+def patch_inputs_formation(text):
+    if '[IC_FORM_ZOOM] =' in text: return text
+    n = nl(text)
+    m = re.search(r'(?m)^IC_FORM_V_UNIT_PC = 222[^\n]*\n', text)
+    if not m: sys.exit('keys_patch: Inputs.lua has no line IC_FORM_V_UNIT_PC = 222 (the anchor of the formation numbers)')
+    text = text[:m.end()] + ''.join('%s = %d\t%s%s' % (ic, num, FORM_MARK, n) for ic, num, _ in FORM_ACTIONS) + text[m.end():]
+    span = row_span(text, 'IC_FORM_NEXT')
+    if not span: sys.exit('keys_patch: Inputs.lua has no row [IC_FORM_NEXT] (the anchor of the formation rows)')
+    end = span[1] + (1 if text[span[1]:span[1] + 1] == ',' else 0)
+    rows = ''.join(n + '\t[%s] =\t%s%s\t{%s\t\t["comment"] = "%s",%s\t\t["groups"] = { IG_FORMATION },%s\t\t["inputs"] = PlatformCompatibility(%s\t\t{%s%s\t\t},%s\t\t{%s%s\t\t}),%s\t},' % (
+        ic, FORM_MARK, n, n, ic, n, n, n, n, ''.join('\t\t\t%s,%s' % (i, n) for i in FORM_PC[ic]), n, n, ''.join('\t\t\t%s,%s' % (i, n) for i in pad), n)
+        for ic, _, pad in FORM_ACTIONS)
+    return text[:end] + rows + text[end:]
+def patch_setup_formation(text):
+    if '{ "%s", { IC_FORM_ZOOM, }, },' % FORM_ROWS[0][0] in text: return text
+    n = nl(text)
+    anchor = '\t\t\t{ "FE_pc.cs_mapzoomout", { IC_MAP_ZOOM, }, },' + n
+    if text.count(anchor) != 1: sys.exit('keys_patch: keyboardsetup.lua: the row "FE_pc.cs_mapzoomout" is gone or twice')
+    text = text.replace(anchor, anchor + ''.join('\t\t\t{ "%s", { %s, }, },\t%s%s' % (r, ic, FORM_MARK, n) for r, ic, _ in FORM_ROWS), 1)
+    pair = '\t\t\t{ "FE_pc.cs_mapzoomout", "FE_pc.cs_mapzoomin" },' + n
+    if text.count(pair) != 1: sys.exit('keys_patch: keyboardsetup.lua: the axis pair of the map zoom is gone or twice')
+    text = text.replace(pair, pair + '\t\t\t{ "%s", "%s" },\t%s%s' % (FORM_AXIS[0], FORM_AXIS[1], FORM_MARK, n), 1)
+    sens = '\t\t\t[IC_MAP_ZOOM] = { [IDT_KEYBOARD] = 1, [IDT_MOUSE] = 1, [IDT_GAMECONTROLLER] = 1, },' + n
+    if text.count(sens) != 1: sys.exit('keys_patch: keyboardsetup.lua: the base sensitivity of IC_MAP_ZOOM is gone or twice')
+    text = text.replace(sens, sens + '\t\t\t%s\t%s%s' % (FORM_SENS, FORM_MARK, n), 1)
+    k = form_group(text)
+    i = text.index('Conflicts["Pairs"]'); j = text.rindex('}', 0, i)            # the end of Conflicts["Groups"]
+    group = '\t[%d] =\t%s%s\t{%s%s\t},%s' % (k, FORM_MARK, n, n, ''.join('\t\t{ "%s", "%s" },%s' % (FORM_SECTION, r, n) for r, _, _ in FORM_ROWS), n)
+    text = text[:j] + group + text[j:]
+    i = text.index('Conflicts["Pairs"]'); j = text.index('{', i); depth = 0
+    for e in range(j, len(text)):
+        depth += text[e] == '{'; depth -= text[e] == '}'
+        if depth == 0: break
+    return text[:e] + ''.join('\t{ %d, %d },\t%s%s' % (g, k, FORM_MARK, n) for g in FORM_PAIRS) + text[e:]
+def patch_presets_formation(text):
+    if '\t\t\t["%s"] = {' % FORM_ROWS[0][0] in text: return text
+    n = nl(text)
+    anchor = '\t["%s"] = {%s\t\t["inputSettings"] = {%s' % (FORM_SECTION, n, n)
+    if anchor not in text: sys.exit('keys_patch: controlpresets.lua: section %s not found' % FORM_SECTION)
+    def slot(k, d, key, rev): return ('\t\t\t\t[%d] = {%s\t\t\t\t\t["deviceType"] = %d,%s\t\t\t\t\t["deviceIdx"] = 0,%s\t\t\t\t\t["key"] = %d,%s%s\t\t\t\t},%s'
+                                      % (k, n, d, n, n, key, n, ('\t\t\t\t\t["reverse"] = true,' + n) if rev else '', n))
+    rows = ''.join('\t\t\t["%s"] = {\t%s%s%s\t\t\t},%s' % (r, FORM_MARK, n, ''.join(slot(k, *b) for k, b in enumerate(binds)), n) for r, _, binds in FORM_ROWS)
+    return text.replace(anchor, anchor + rows, 1)
+def check_formation(tables, view=None):
+    """the formation screen's zoom / pan: numbers unique, rows in IG_FORMATION with the pad triggers, Controls rows with their defaults, the
+    axis pair, the base sensitivity, a Conflicts group paired with the formation screen's groups, and formation_view.cpp asks the same numbers"""
+    out = []; inputs = code(tables['Inputs.lua']); known = constants(tables['Inputs.lua']); setup = tables['keyboardsetup.lua']
+    by = {}
+    for k, v in known.items():
+        if k.startswith(('IC_', 'MP_')): by.setdefault(v, []).append(k)
+    for ic, num, pad in FORM_ACTIONS:
+        if known.get(ic) != num: out.append('Inputs.lua: %s = %s, want %d' % (ic, known.get(ic), num)); continue
+        if len(by.get(num, [])) > 1: out.append('Inputs.lua: %d is %s' % (num, ', '.join(by[num])))
+        span = row_span(inputs, ic)
+        if not span: out.append('Inputs.lua: no row [%s]' % ic); continue
+        row = inputs[span[0]:span[1]]
+        if 'IG_FORMATION' not in row: out.append('Inputs.lua %s: not in IG_FORMATION (dead on the formation screen)' % ic)
+        for i in pad + FORM_PC[ic]:
+            if i not in row: out.append('Inputs.lua %s: input %s missing' % (ic, i))
+    rows = menu_rows(setup)
+    t = code(tables['controlpresets.lua']); body = lua_block(t, t.index('ControlPresets["FE_pc.cs_cp_keyboard"]'))
+    sec = lua_block(body, body.index('["%s"] = {' % FORM_SECTION))
+    for r, ic, binds in FORM_ROWS:
+        if rows.get((FORM_SECTION, r)) != [ic]: out.append('keyboardsetup.lua: row %s / %s is %s, want [%s]' % (FORM_SECTION, r, rows.get((FORM_SECTION, r)), ic)); continue
+        i = sec.find('["%s"] = {' % r)
+        got = [] if i < 0 else [(int(d), int(k), 'reverse' in s) for s in re.findall(r'\[\d\] = \{[^}]*\}', lua_block(sec, i))
+                                for d, k in re.findall(r'"deviceType"\] = (\d+),.*?"key"\] = (\d+)', s, re.S)]
+        if got != binds: out.append('controlpresets.lua: %s defaults %s, want %s' % (r, got, binds))
+    c = code(setup)
+    if '{ "%s", "%s" }' % FORM_AXIS not in c: out.append('keyboardsetup.lua: no axis pair %s / %s (the zoom rows would both zoom one way)' % FORM_AXIS)
+    if FORM_SENS not in c: out.append('keyboardsetup.lua: no base sensitivity for IC_FORM_ZOOM')
+    groups, pairs = conflicts(setup)
+    mine = [g for g, ms in groups.items() if (FORM_SECTION, FORM_ROWS[0][0]) in ms]
+    if len(mine) != 1: out.append('keyboardsetup.lua: the formation rows are in %d Conflicts groups, want 1' % len(mine))
+    else:
+        if sorted(groups[mine[0]]) != sorted((FORM_SECTION, r) for r, _, _ in FORM_ROWS): out.append('Conflicts group %d is not the formation rows' % mine[0])
+        for g in FORM_PAIRS:
+            if tuple(sorted((g, mine[0]))) not in pairs: out.append('Conflicts: group %d (formation rows) not paired with %d (live on the formation screen)' % (mine[0], g))
+    src = open(FORM_VIEW, encoding='utf-8').read() if view is None else view
+    m = re.search(r'constexpr u32 kZoomAction = (\d+), kPanAction = (\d+);', src)
+    got = [int(m.group(1)), int(m.group(2))] if m else None
+    if got != [num for _, num, _ in FORM_ACTIONS]: out.append('formation_view.cpp kZoomAction / kPanAction = %s, the rows have %s' % (got, [num for _, num, _ in FORM_ACTIONS]))
+    return out
+
 
 def read(path): return open(path, 'rb').read().decode('latin1')
 def write(path, text):
@@ -164,7 +376,12 @@ def patch_setup_air(text):
     members = ''.join('\t\t{ "%s", "%s" },\t%s%s' % (SEA, name, AIR_MARK, n) for name, ic, _, _ in ROWS if ic in MSL_ACTIONS)
     return text[:g.end()] + members + text[g.end():]
 
+def drop_disabled_freecam(text):
+    # The action number is reserved, but Inputs.lua disables the entire binding.
+    return text.replace('\t\t\t{ "Free Camera Toggle", { IC_FREECAM_TOGGLE, }, },' + nl(text), '')
+
 def patch_setup(text, rows_):
+    text = drop_disabled_freecam(text)
     n = nl(text)
     rows_ = [r for r in rows_ if '\t\t\t{ "%s", { %s, }, },' % (r[0], r[1]) not in text]      # per row: tables patched before keep their rows (fix2311)
     if not rows_: return text
@@ -195,10 +412,10 @@ def add_toggle(text, anchor, row):
     return text[:i] + row + '  ' + MARK + nl(text) + '\t\t\t' + text[i:]
 
 def patched(tables):
-    tables = dict(tables, **{'Inputs.lua': patch_inputs_airgroup(tables['Inputs.lua'])})
+    tables = dict(tables, **{'Inputs.lua': patch_inputs_fleet(patch_inputs_screenshot(patch_inputs_formation(patch_inputs_airgroup(tables['Inputs.lua']))))})
     rows_ = rows_for(tables['Inputs.lua'])
-    setup = patch_setup(tables['keyboardsetup.lua'], rows_)
-    presets = patch_presets(tables['controlpresets.lua'], rows_)
+    setup = patch_setup_formation(patch_setup(tables['keyboardsetup.lua'], rows_))
+    presets = patch_presets_formation(patch_presets(tables['controlpresets.lua'], rows_))
     return {'Inputs.lua': patch_inputs_mslgroups(patch_inputs(tables['Inputs.lua'])),
             'keyboardsetup.lua': patch_setup_air(add_toggle(setup, '{ "FE_pc.cs_invertmouseshipy",', TOGGLE)),
             'controlpresets.lua': add_toggle(presets, '["FE_pc.cs_invertmouseshipy"] =', PRESET)}
@@ -372,6 +589,11 @@ def check_keystate(files=None):
         for m in re.finditer(r'(?<![\w:.>])(?:::)?(Get(?:Async)?KeyState)\s*\(', body):
             out.append('%s:%d calls %s (no such import in the 64-bit exe; use an input action)' % (os.path.relpath(path, REPO), body.count('\n', 0, m.start()) + 1, m.group(1)))
     return out
+_KEYSTATE = []
+def keystate_of_tree():
+    """check_keystate() of the tree, read once per process: check() runs once per plant (25 here, 16 in build_release.py), and reading own/ each time was most of 8 minutes"""
+    if not _KEYSTATE: _KEYSTATE.append(check_keystate())
+    return _KEYSTATE[0]
 def check(tables, mod_actions=None, fb=None):
     """the problems of a set of tables: a key bound twice in one group or a pair of groups; a mod action that the menu does not list"""
     if mod_actions is None: mod_actions = [ic for _, ic, _, _ in rows_for(tables['Inputs.lua'])]
@@ -379,7 +601,10 @@ def check(tables, mod_actions=None, fb=None):
     problems = list(check_toggle(tables)) + check_rows(tables, mod_actions) + check_fallbacks(tables, fallbacks() if fb is None else fb)
     problems += check_mslgroups(tables)
     problems += check_airgroup(tables)
-    problems += check_keystate()
+    problems += check_screenshot(tables)
+    problems += check_formation(tables)
+    problems += check_fleet(tables)
+    problems += keystate_of_tree()
     listed = {ic for ics in rows.values() for ic in ics}
     problems += ['%s is not a row of the Controls menu (not rebindable)' % ic for ic in mod_actions if ic not in listed]
     problems += ['%s / %s: a Conflicts row that the menu does not have' % m for ms in groups.values() for m in ms if m not in rows]
@@ -459,13 +684,40 @@ def main():
             sys.exit('keys_check: FAIL the plant (raw key in the air group panel) was not caught')
         caught('air group save not in game', 'Inputs.lua', '["comment"] = "IC_AG_SAVE_2",\r\n\t\t["groups"] = { IG_INGAMEALWAYS }' if '\r\n' in after['Inputs.lua'] else
                '["comment"] = "IC_AG_SAVE_2",\n\t\t["groups"] = { IG_INGAMEALWAYS }', '["comment"] = "IC_AG_SAVE_2", ["groups"] = { IG_MAINMENU }', 'IC_AG_SAVE_2: not in IG_INGAMEALWAYS')
+        # shotkey plants: the row out of IG_ALWAYS; the consumer asks another number / never calls the renderer / is never installed
+        eol = '\r\n' if '\r\n' in after['Inputs.lua'] else '\n'
+        caught('screenshot not in IG_ALWAYS', 'Inputs.lua', '["comment"] = "IC_SCREENSHOT",' + eol + '\t\t["groups"] = { IG_ALWAYS }', '["comment"] = "IC_SCREENSHOT",' + eol + '\t\t["groups"] = { IG_MAINMENU }', 'IC_SCREENSHOT: not in IG_ALWAYS')
+        shot = open(SHOT_SRC, encoding='utf-8').read(); rep_cpp = open(os.path.join(REPO, 'src', 'x64', 'clean', 'replace.cpp'), encoding='utf-8').read()
+        if not any('kAction' in p for p in check_screenshot(after, src=shot.replace('kAction = 111;', 'kAction = 112;', 1))): sys.exit('keys_check: FAIL the plant (screenshot consumer asks another number) was not caught')
+        if not any('ring::screenshot' in p for p in check_screenshot(after, src=shot.replace('ring::screenshot()', 'ring::frame()'))): sys.exit('keys_check: FAIL the plant (screenshot consumer never asks the renderer) was not caught')
+        if not any('screenshot_key_install' in p for p in check_screenshot(after, replace=rep_cpp.replace('    screenshot_key_install();', '    // screenshot_key_install();'))): sys.exit('keys_check: FAIL the plant (screenshot consumer not installed) was not caught')
+        # deployzoom plants: the formation view asks another number; the zoom out of IG_FORMATION; the rows' group not paired with the cursor's;
+        # the zoom-out key on the key of Apply (live on the formation screen)
+        view = open(FORM_VIEW, encoding='utf-8').read()
+        if not any('kZoomAction' in p for p in check_formation(after, view.replace('kZoomAction = 112,', 'kZoomAction = 111,', 1))):
+            sys.exit('keys_check: FAIL the plant (formation view number not the row\'s) was not caught')
+        n_ = nl(after['Inputs.lua'])
+        caught('formation zoom not on the screen', 'Inputs.lua', '["comment"] = "IC_FORM_ZOOM",' + n_ + '\t\t["groups"] = { IG_FORMATION }',
+               '["comment"] = "IC_FORM_ZOOM", ["groups"] = { IG_MAP }', 'IC_FORM_ZOOM: not in IG_FORMATION')
+        fg = form_group(after['keyboardsetup.lua'])
+        caught('formation rows unpaired', 'keyboardsetup.lua', '\t{ 14, %d },\t%s' % (fg, FORM_MARK), '', 'not paired with 14')
+        apply_key = [k for d, k in defaults(after['controlpresets.lua'])[(FORM_SECTION, 'FE_pc.cs_apply')] if d == 0][0]
+        i = after['controlpresets.lua'].index('["Formation zoom out"] = {')
+        plant = dict(after); plant['controlpresets.lua'] = plant['controlpresets.lua'][:i] + plant['controlpresets.lua'][i:].replace('["key"] = 12,', '["key"] = %d,' % apply_key, 1)
+        if not any('key %d is bound to' % apply_key in p and 'Formation zoom out' in p for p in check(plant)):
+            sys.exit('keys_check: FAIL the plant (formation zoom out on the key of Apply) was not caught')
         planted = {os.path.join(CLEAN_OWN, 'menu', 'plant.cpp'): '// GetKeyState(1) in a comment is fine\nbool f() { return ::GetKeyState(VK_SHIFT) < 0 || GetAsyncKeyState(0x74); }\n',
                    os.path.join(CLEAN_OWN, 'x.cpp'): 'u32 a = memory<u32>(game::exe::var::import::user32_GetKeyState);\n'}
         if len(check_keystate(planted)) != 2: sys.exit('keys_check: FAIL the plant (GetKeyState / GetAsyncKeyState calls) gave %s' % check_keystate(planted))
+        tsrc = open(TACTICS, encoding='utf-8').read()                         # aitactics plants: the C++ asks another number; a fleet row out of the game
+        if not any('kSplitAction' in p for p in check_fleet(after, tsrc.replace('kSplitAction = 119;', 'kSplitAction = 120;', 1))):
+            sys.exit('keys_check: FAIL the plant (fleet split number not the row\'s) was not caught')
+        caught('fleet merge not in game', 'Inputs.lua', '["comment"] = "IC_FLEET_MERGE",\r\n\t\t["groups"] = { IG_INGAMEALWAYS }' if '\r\n' in after['Inputs.lua'] else
+               '["comment"] = "IC_FLEET_MERGE",\n\t\t["groups"] = { IG_INGAMEALWAYS }', '["comment"] = "IC_FLEET_MERGE", ["groups"] = { IG_MAINMENU }', 'IC_FLEET_MERGE: not in IG_INGAMEALWAYS')
         got = load_rule(after, fb, {(SEA, 'Smokescreen / Sub missile salvo'): 20, (SEA, 'Sub decoy'): 48})
-        msg += '; 19 plants caught; old save T/B taken -> Target lock %s, Next shell kind %s' % (got[(SEA, 'Target lock (crosshair)')], got.get((SEA, 'Next shell kind')))
+        msg += '; 25 plants caught; old save T/B taken -> Target lock %s, Next shell kind %s' % (got[(SEA, 'Target lock (crosshair)')], got.get((SEA, 'Next shell kind')))
     print(msg)
 
 if __name__ == '__main__':
     main()
-
+

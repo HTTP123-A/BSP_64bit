@@ -1,0 +1,17 @@
+# the window closed while the mission loads
+row main 0
+key Return
+screen main 2
+w 1
+row main 4
+key Return
+screen main 8
+w 1
+row main 0
+key Return
+w 1.5
+mark the window is closed while it loads
+close
+# the question can only be drawn once the game runs its frames again
+prompt yes 150
+quit 90

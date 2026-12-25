@@ -70,6 +70,6 @@ To judge it, the judge would need a fake device that hands out buffers (fault-si
   these four stay 0 in the game. The drawing of the sea (B9F0A0, generated_ocean) asks the owner for the shadow parts (`shadow_parts.h`); tools/checks/owned_fields.py finds forgotten users. Proof of "nothing else": every function of the exe that uses each offset was listed from the machine code (fieldscan.py in the task folder).
   Everything else is reached through `shell`, so there is one copy of each value.
 * `OceanSettings` holds hasHalfFloats (the exe's F8D398) and the quality last asked for (E130BC). Each sea takes F8D398 when it is made, where the exe reads it
-  (20/12: filling it in our C++ of 73D410 stopped every start, the boot markers own that function and run the translated code). `render/card.cpp` still reads the exe's F8D398 (step S5).
+  (20/12: filling it in our C++ of 73D410 stopped every start: until 24/12 a boot marker owned that function and ran the translated code). `render/card.cpp` still reads the exe's F8D398 (step S5).
 * The waiver of 17/12 for B9A330 / BA6BD0 (E130BC not written) is gone: the twin judge exports the settings to the exe's words and compares them.
 * Types: tools/native64/types/OceanLife.tsv, OceanSettings.tsv. Test without the game: tools/checks/native64_unit.py.

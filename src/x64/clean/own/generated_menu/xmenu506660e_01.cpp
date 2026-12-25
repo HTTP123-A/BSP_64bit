@@ -5,6 +5,7 @@
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
+namespace menu::order_of_battle { void afterBuild(std::uint32_t screen); }   // own/menu/order_of_battle.cpp (unitsel)
 namespace game::xmenu506660e {
 namespace {
 // 506660
@@ -148,6 +149,7 @@ void TacticalLibraryScreen_BuildOrderOfBattleList(TacticalLibraryScreen* self) {
     local.field_34 = 0;
     local.field_38 = 0;
     if (child_403) exe::free(child_403);
+    ::menu::order_of_battle::afterBuild(addressOf(self));   // unitsel: new rows, so new places: 511F40 (the page opens) and 514FB0 (Back from the page behind it) build them
 }
 
 // 506F00
@@ -282,15 +284,6 @@ void TMPL_Rec6CVector_InsertN(Object_10* self, u32, s32 arg2, u32 arg3, s32 arg4
 // 5096B0
 void function_5096B0(s32 i, s32 arg2, s32 arg3) {
     for (; i != arg2; i += 44) exe::TMPL_Rec2C_Assign(i, arg3);
-}
-
-// 509830
-AwardRecord* AwardRecord_CopyStringVectorPair(AwardRecord* self, String* from) {
-    self->text00 = 0;
-    self->field_4 = 0;
-    as<String>(self)->assign(*from);
-    exe::function_5071B0(&self->field_8, advance(from, 8));
-    return self;
 }
 
 // 5098B0
@@ -718,36 +711,6 @@ Object_22* function_50A110(Object_21* self, Object_22* object, s32 arg2, s32 arg
     return object;
 }
 
-// 50A210
-// to polish: 10 places without a name
-AwardRecord* AwardRecord_CopyConstruct(AwardRecord* self, String* source) {
-    self->text00 = 0;
-    self->field_4 = 0;
-    as<String>(self)->assign(*source);
-    auto* string = as<String>(&self->field_8.field_4);
-    auto* string2 = advance(source, 12);
-    self->field_8.field_0 = at<s32>(source, 8);
-    string->length = 0;
-    string->characters.address = 0;
-    string->assign(*string2);
-    auto* string3 = &self->field_14;
-    auto* string4 = advance(source, 20);
-    string3->length = 0;
-    string3->characters.address = 0;
-    string3->assign(*string4);
-    auto* string5 = &self->field_1C;
-    auto* string6 = advance(source, 28);
-    string5->length = 0;
-    string5->characters.address = 0;
-    string5->assign(*string6);
-    self->field_24 = at<u8>(source, 36);
-    exe::AwardRecord_CopyStringVectorPair(advance(self, 40), advance(source, 40));
-    self->field_3C = at<s32>(source, 60);
-    self->field_40 = at<s32>(source, 64);
-    exe::STL_CheckedDwordVector_CopyConstruct(&self->values, advance(source, 68));
-    return self;
-}
-
 x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_BuildOrderOfBattleList), "auto_menu", "TacticalLibraryScreen_BuildOrderOfBattleList", GAME_MEMBER(TacticalLibraryScreen_BuildOrderOfBattleList)},
     {EXE_ROW(fn::other::TMPL_Copy_N2C_00506f00), "auto_menu", "TMPL_Copy_N2C", GAME_CDECL(TMPL_Copy_N2C)},
@@ -755,23 +718,19 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::fn_5071B0), "auto_menu", "function_5071B0", GAME_MEMBER(function_5071B0)},
     {EXE_ROW(fn::other::TMPL_Rec6CVector_InsertN_00509390), "auto_menu", "TMPL_Rec6CVector_InsertN", GAME_MEMBER(TMPL_Rec6CVector_InsertN)},
     {EXE_ROW(fn::menu::fn_5096B0), "auto_menu", "function_5096B0", GAME_CDECL(function_5096B0)},
-    {EXE_ROW(fn::other::BSP_AwardRecord_CopyStringVectorPair), "auto_menu", "AwardRecord_CopyStringVectorPair", GAME_MEMBER(AwardRecord_CopyStringVectorPair)},
     {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_Construct), "auto_menu", "TacticalLibraryScreen_Construct", enter_5098B0},
     {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_BuildMapEntries), "auto_menu", "TacticalLibraryScreen_BuildMapEntries", GAME_MEMBER(TacticalLibraryScreen_BuildMapEntries)},
     {EXE_ROW(fn::menu::function_50A060), "auto_menu", "function_50A060", GAME_MEMBER(function_50A060)},
     {EXE_ROW(fn::menu::fn_50A110), "auto_menu", "function_50A110", GAME_MEMBER(function_50A110)},
-    {EXE_ROW(fn::other::BSP_AwardRecord_CopyConstruct), "auto_menu", "AwardRecord_CopyConstruct", GAME_MEMBER(AwardRecord_CopyConstruct)},
 };
 extern "C" const x32::Fn k3a_00506660 = GAME_MEMBER(TacticalLibraryScreen_BuildOrderOfBattleList); extern "C" void k3_00506660(x32::Cpu& c) { k3a_00506660(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00506F00 = GAME_CDECL(TMPL_Copy_N2C); extern "C" void k3_00506F00(x32::Cpu& c) { k3a_00506F00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005071B0 = GAME_MEMBER(function_5071B0); extern "C" void k3_005071B0(x32::Cpu& c) { k3a_005071B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00509390 = GAME_MEMBER(TMPL_Rec6CVector_InsertN); extern "C" void k3_00509390(x32::Cpu& c) { k3a_00509390(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005096B0 = GAME_CDECL(function_5096B0); extern "C" void k3_005096B0(x32::Cpu& c) { k3a_005096B0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00509830 = GAME_MEMBER(AwardRecord_CopyStringVectorPair); extern "C" void k3_00509830(x32::Cpu& c) { k3a_00509830(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005098B0 = enter_5098B0; extern "C" void k3_005098B0(x32::Cpu& c) { k3a_005098B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00509DE0 = GAME_MEMBER(TacticalLibraryScreen_BuildMapEntries); extern "C" void k3_00509DE0(x32::Cpu& c) { k3a_00509DE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0050A110 = GAME_MEMBER(function_50A110); extern "C" void k3_0050A110(x32::Cpu& c) { k3a_0050A110(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0050A210 = GAME_MEMBER(AwardRecord_CopyConstruct); extern "C" void k3_0050A210(x32::Cpu& c) { k3a_0050A210(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -98,21 +98,6 @@ u8 ArtilleryGunnerBot_AcceptsTarget(GunBot* self, s32 arg1) {
     return 0;
 }
 
-// 6DF170
-void GunBot_SetFireTarget(GunBot* self, Observer* observer) {
-    auto& target = ::weapons::crewTargetOf(self);
-    if (static_cast<void*>(target.resolve()) != observer) {
-        callVirtual(self, 12 /* ClearFireTarget */);
-        if (observer) {
-            target = ::weapons::OrderTarget::none();
-            target.entity.address = addressOf(observer);
-            target.isEntity = 1;
-            target.id = observer->field_174;
-            exe::Observer_RegisterPair(observer, &self->field_1C);
-        }
-    }
-}
-
 // 6DF1F0
 void GunBot_AttachMuzzleClass(GunBot* self, s32 arg1) {
     exe::GunBot_Attach(self, arg1);
@@ -324,12 +309,14 @@ u8 GunBot_MuzzleSolutionAimTick(GunBot* self, float x1) {
         }
     }
     const s32 value_586 = self->field_58;
+    // by hand (ratchet): the shot kind of the gun's ammunition (+3F8h -> +34h -> +8)
+    const auto shotKindOf = [](s32 ammunition) { return at<s32>(pointer<u8>(at<s32>(pointer<u8>(ammunition), 52)), 8); };
     auto* child_3F0 = pointer<EntityPose>(value_586)->field_3F0.get();
     if (!child_3F0) {
         isAiHeld = 0;
     }
     else {
-        const s32 value6 = at<s32>(pointer<u8>(at<s32>(pointer<u8>(pointer<EntityPose>(value_586)->field_3F8), 52)), 8);
+        const s32 value6 = shotKindOf(pointer<EntityPose>(value_586)->field_3F8);
         u32 value7{};
         if (value6 == 11) {
             value7 = u8(::units::stateOf(child_3F0).lockedWeapons) >> 3;
@@ -357,14 +344,12 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::air_field_target_order), "auto_ai", "air_field_target_order", GAME_MEMBER(air_field_target_order)},
     {EXE_ROW(fn::ai::ArtilleryGunnerBot_GetBulletThrowMul), "auto_ai", "ArtilleryGunnerBot_GetBulletThrowMul", GAME_MEMBER(ArtilleryGunnerBot_GetBulletThrowMul)},
     {EXE_ROW(fn::ai::ArtilleryGunnerBot_AcceptsTarget), "auto_ai", "ArtilleryGunnerBot_AcceptsTarget", GAME_MEMBER(ArtilleryGunnerBot_AcceptsTarget)},
-    {EXE_ROW(fn::weapons::BSP_GunBot_SetFireTarget), "auto_ai", "GunBot_SetFireTarget", GAME_MEMBER(GunBot_SetFireTarget)},
     {EXE_ROW(fn::ai::GunBot_AttachMuzzleClass), "auto_ai", "GunBot_AttachMuzzleClass", GAME_MEMBER(GunBot_AttachMuzzleClass)},
     {EXE_ROW(fn::ai::GunBot_ReadProperties), "auto_ai", "GunBot_ReadProperties", GAME_MEMBER(GunBot_ReadProperties)},
     {EXE_ROW(fn::ai::GunBot_WriteProperties), "auto_ai", "GunBot_WriteProperties", GAME_MEMBER(GunBot_WriteProperties)},
     {EXE_ROW(fn::ai::GunBot_SetFireTargetArtilleryGunnerClass), "auto_ai", "GunBot_SetFireTargetArtilleryGunnerClass", GAME_MEMBER(GunBot_SetFireTargetArtilleryGunnerClass)},
     {EXE_ROW(fn::ai::GunBot_MuzzleSolutionAimTick), "auto_ai", "GunBot_MuzzleSolutionAimTick", GAME_MEMBER(GunBot_MuzzleSolutionAimTick)},
 };
-extern "C" const x32::Fn k3a_006DF170 = GAME_MEMBER(GunBot_SetFireTarget); extern "C" void k3_006DF170(x32::Cpu& c) { k3a_006DF170(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

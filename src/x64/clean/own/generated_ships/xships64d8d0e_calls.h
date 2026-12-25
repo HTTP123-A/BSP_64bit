@@ -5,7 +5,7 @@
 #include "xships64d8d0e_types.h"
 
 namespace game::xships64d8d0e {
-constexpr u32 kTable_HudSubmarineScreen = game::exe::var::rdata::rdata_CF61D4;   // table of functions
+constexpr u32 kTable_HudSubmarineScreen = game::exe::vtable::HudSubmarineScreen;   // table of functions
 inline Ref<Game>& g_E188A8 = global<Ref<Game>>(game::exe::var::theGame);
 inline Ref<Object_9>& g_E198C4 = global<Ref<Object_9>>(game::exe::var::view);
 inline Ref<RenderService>& g_F8D39C = global<Ref<RenderService>>(game::exe::var::ship::updateSubmarine);

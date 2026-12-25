@@ -11,7 +11,7 @@ inline s32 TMPL_PointerArray_Reserve(Word self, Word a1) { return callVia<s32>(k
 inline s32 TMPL_PointerArray_Resize(Word self, Word a1) { return callVia<s32>(k3_00AFEC20, game::exe::fn::other::TMPL_PointerArray_Resize_00afec20, self, {a1}); }
 inline Object_4* TMPL_PointerArray_Assign(Word self, Word a1) { return callVia<Object_4*>(k3_00AFECE0, game::exe::fn::other::TMPL_PointerArray_Assign_00afece0, self, {a1}); }
 inline s32 NamedPointerList_Destroy(Word self) { return callVia<s32>(k3_00AFEE90, game::exe::fn::other::BSP_NamedPointerList_Destroy, self); }
-inline String* NativeString_ConstructFromBuffer(Word self, Word a1, Word a2, Word a3) { return callVia<String*>(k3_00AFEF30, game::exe::fn::other::BSP_NativeString_ConstructFromBuffer_00afef30, self, {a1, a2, a3}); }
+inline String* NativeString_ConstructFromBuffer(Word self, Word a1, Word a2, Word a3) { return callVia<String*>(k3_00AFEF30, game::exe::fn::text::constructNamedValue, self, {a1, a2, a3}); }
 inline NamedPointerList* NamedPointerList_CopyConstruct(Word self, Word a1) { return callVia<NamedPointerList*>(k3_00AFF010, game::exe::fn::other::BSP_NamedPointerList_CopyConstruct, self, {a1}); }
 inline s32 NamedPointerListArray_Reserve(Word self, Word a1) { return callVia<s32>(k3_00AFF0B0, game::exe::fn::other::BSP_NamedPointerListArray_Reserve, self, {a1}); }
 inline s32 NamedPointerListArray_PushBack(Word self, Word a1) { return callVia<s32>(k3_00AFF190, game::exe::fn::other::BSP_NamedPointerListArray_PushBack, self, {a1}); }

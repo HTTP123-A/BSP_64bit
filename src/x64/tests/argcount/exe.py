@@ -1,12 +1,14 @@
 # exe.py - what the exe does: pops(va) = bytes a function takes off the stack (ret n), vtables, and for every call inside a function the number of argument bytes its callee pops.
 import struct,re,collections,functools,os,itertools
 from capstone import *; from capstone.x86 import *
-G=os.path.normpath(os.path.dirname(os.path.abspath(__file__))+'/../..'); B=open(G+'/obj/bsp_guest.exe','rb').read()
+G=os.path.normpath(os.path.dirname(os.path.abspath(__file__))+'/../..'); B=open(os.environ.get('BSP_GUEST_EXE') or G+'/obj/bsp_guest.exe','rb').read()
 _pe=struct.unpack_from('<I',B,0x3c)[0]; _n=struct.unpack_from('<H',B,_pe+6)[0]; _o=_pe+24+struct.unpack_from('<H',B,_pe+20)[0]
 S=[struct.unpack_from('<IIII',B,_o+40*i+8) for i in range(_n)]; T0=0x401000; T1=T0+S[0][0]
 M=bytearray(max(v+max(vs,rs) for vs,v,rs,r in S)+4096)
 for vs,v,rs,r in S: M[v:v+rs]=B[r:r+rs]
-M=bytes(M); u32=lambda a: struct.unpack_from('<I',M,a-0x400000)[0]; text=lambda a: T0<=a<T1
+M=bytes(M); u32=lambda a: struct.unpack_from('<I',M,a-0x400000)[0]
+PATCHED=[(0x400000+v,0x400000+v+rs) for i,(vs,v,rs,r) in enumerate(S) if i and struct.unpack_from('<I',B,_o+40*i+36)[0]&0x20000000]   # .ultra, .ultra2: functions whose first bytes jump there
+text=lambda a: T0<=a<T1 or any(x<=a<y for x,y in PATCHED)
 md=Cs(CS_ARCH_X86,CS_MODE_32); md.detail=True
 @functools.lru_cache(None)
 def ins(a):
@@ -60,8 +62,11 @@ def add(e,k=0,s=None):
     if s is not None: e[s]=e.get(s,0)+1
     return e
 def sub(a,b): d={k:a.get(k,0)-b.get(k,0) for k in set(a)|set(b)}; return {k:v for k,v in d.items() if v or k==1}
-def calls(va,SL=None,reads=None):
-    """[(site, kind, target or slot, set of possible argument bytes)] kind 'd' direct, 'v' virtual (slot offset), 'i' other indirect. depth = bytes pushed; a call adds -x"""
+PROLOG=[(0,bytes.fromhex('5064FF35000000008D44240C2B64240C')),(5,bytes.fromhex('64FF35000000008B442410896C24108D6C24102BE0'))]
+def prolog(t): return text(t) and any(M[t-0x400000+k:t-0x400000+k+len(b)]==b for k,b in PROLOG)   # _EH_prolog3.., _SEH_prolog4: they set ebp up as 'push ebp; mov ebp, esp' does
+def calls(va,SL=None,reads=None,known=None):
+    """[(site, kind, target or slot, set of possible argument bytes)] kind 'd' direct, 'v' virtual (slot offset), 'i' other indirect, with known also 't' (virtual, jumped to). depth = bytes pushed; a call adds -x
+    known {site: bytes}: counts found by an earlier pass. With it, reads is exact: words read, ('&', k) for a word whose address is taken, None only where it cannot be told"""
     start={1:0}; D={va:(start,None,{})}; st=[va]; eq=[]; sites={}; free=set(); ends=0
     while st:
         a=st.pop(); d,bp,regs=D[a]; seen=True
@@ -74,10 +79,13 @@ def calls(va,SL=None,reads=None):
                     if q.type==X86_OP_MEM and q.mem.base in(X86_REG_ESP,X86_REG_EBP):
                         e=d if q.mem.base==X86_REG_ESP else bp
                         if e is None: continue
-                        if len([1 for k,v_ in e.items() if v_ and k!=1]): reads.add(None); continue
+                        odd=[k for k,v_ in e.items() if v_ and k!=1]
+                        if odd:
+                            if known is None or not any(k in free for k in odd): reads.add(None)
+                            continue
                         k=(q.mem.disp-e.get(1,0)-4)//4
-                        if 0<=k<64 and not(m=='lea' and o[0].reg in(X86_REG_ESP,X86_REG_EBP)): reads.add(k)
-                if m=='jmp' and o[0].type==X86_OP_IMM and not va<=o[0].imm<va+0x4000: reads.add(None)
+                        if 0<=k<64 and not(m=='lea' and o[0].reg in(X86_REG_ESP,X86_REG_EBP)): reads.add(('&',k) if m=='lea' and known is not None else k)
+                if known is None and m=='jmp' and o[0].type==X86_OP_IMM and not va<=o[0].imm<va+0x4000: reads.add(None)
             if m=='push': d=add(d,4)
             elif m=='pushal': d=add(d,32)
             elif m=='popal': d=add(d,-32)
@@ -101,16 +109,17 @@ def calls(va,SL=None,reads=None):
                 x=('x',a)
                 if o[0].type==X86_OP_IMM:
                     t=o[0].imm
-                    if t in(0xBF7E00,): pass
                     p=pops(t); sites[a]=('d',t,p)
-                    if len(p)==1 and None not in p: d=add(d,-next(iter(p)))
+                    if known is not None and prolog(t): free.add(('A',a)); d=add(d,0,('A',a)); bp={1:4}
+                    elif len(p)==1 and None not in p: d=add(d,-next(iter(p)))
+                    elif known and a in known: d=add(d,-known[a])
                     else: d=sub(d,{x:1}); 
                 else:
                     if o[0].type==X86_OP_REG: k=regs.get(o[0].reg)
                     elif o[0].mem.base and not o[0].mem.index: k=('v',o[0].mem.disp)
                     elif not o[0].mem.base: k=('g',o[0].mem.disp&0xffffffff)
                     else: k=None
-                    k=k or ('i',0); sites[a]=(k[0],k[1],None); d=sub(d,{x:1})
+                    k=k or ('i',0); sites[a]=(k[0],k[1],None); d=add(d,-known[a]) if known and a in known else sub(d,{x:1})
                 for r in(X86_REG_EAX,X86_REG_ECX,X86_REG_EDX): regs.pop(r,None)
             if m=='mov' and o[0].type==X86_OP_REG and o[0].reg in REG:
                 r=o[0].reg; regs.pop(r,None)
@@ -127,7 +136,12 @@ def calls(va,SL=None,reads=None):
                 if o[0].type==X86_OP_IMM: T=[o[0].imm]
                 else:
                     T=jumptable(i)
-                    if not T: eq.append(d); break       # tail call through a pointer
+                    if not T:                           # tail call through a pointer
+                        eq.append(d)
+                        if known is not None and reads is not None: reads.add(None)
+                        k=regs.get(o[0].reg) if o[0].type==X86_OP_REG else ('v',o[0].mem.disp) if o[0].mem.base and not o[0].mem.index else None
+                        if known is not None and k and k[0]=='v': sites[a]=('t',k[1],None)      # its words are those of this function
+                        break
             elif i.group(X86_GRP_JUMP) and o[0].type==X86_OP_IMM: T=[o[0].imm]
             if not stop: T=T+[nxt]
             if len(T)==1 and T[0]==nxt and nxt not in D and not stop: a=nxt; D[a]=(d,bp,regs); continue

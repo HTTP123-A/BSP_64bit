@@ -23,7 +23,7 @@ enum Flag : uint32_t {
     G_OWNER = 512,       // 6049F0 gives an object: ownerHeading (+88), ownerB4 (+B4)
     G_PHASE2 = 1024,     // game +1FE4 == 2
     F_PC24 = 2048,        // x87 of the calling thread
-    G_ARREST = 4096,      // own/planes/arrest_core.h: a carrier's arresting wire holds the plane; tun518 = its deceleration (m/s^2), set by motion.cpp
+    G_ARREST = 4096,      // own/planes/arrest_core.h: a carrier's arresting wire holds the plane; tun518 = its deceleration (m/s^2) on top of the engine's pull, set by motion.cpp
 };
 struct Tuning { float g[0xA8]; };                 // exe F872E0..F8757F, the same for every plane of a batch
 struct Rec {                                      // one plane; every field 4 bytes
@@ -400,7 +400,9 @@ template <int PC> struct Law {
         const float t1 = F(V(0.6f) - V(throttle) * 26.0f);
         const float brake = F(V(K(0x1E0)) * (p.ubc0 > t1 ? p.ubc0 : t1));
         float& ac = C(0xAC);
-        if (Is(G_ARREST)) ac = p.tun518;          // the wire's deceleration, decided outside the law ([carrier] arrest); the exe's rule below never runs then
+        // the wire's deceleration, decided outside the law ([carrier] arrest); the exe's rule below never runs then. The wire holds the engine's pull,
+        // too: the parking pilot keeps the throttle open for ParkVelocity (9B22C0) while the wire runs out, and dragged the plane to its spot (78..99 m)
+        if (Is(G_ARREST)) ac = p.tun518 > 0.0f ? F(V(p.tun518) + MaxOf(0.0f, D(0x24))) : 0.0f;
         else if (!Is(U_904)) ac = 0.0f;
         else if (ac > 0.1f && !Steer(ac)) ac = 0.0f;
         float cl = ClampOf(C(0x68), G(::game::exe::var::data::data_F8737C), G(::game::exe::var::data::data_F87380));

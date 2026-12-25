@@ -14,7 +14,7 @@ inline s32 BitCursor_ReadOwnedString(Word self, Word a1) { return callVia<s32>(k
 inline s32 NetEntityCreateMessage_Write(Word self, Word a1) { return callVia<s32>(k3_00765000, game::exe::fn::other::BSP_NetEntityCreateMessage_Write, self, {a1}); }
 inline s32 NetEntityCreateMessage_Read(Word self, Word a1) { return callVia<s32>(k3_00767E30, game::exe::fn::other::BSP_NetEntityCreateMessage_Read, self, {a1}); }
 inline Object_19* function_76E990() { return callVia<Object_19*>(k3_0076E990, game::exe::fn::other::fn_76E990, 0); }
-inline s32 function_773740(Word self, Word a1) { return callVia<s32>(k3_00773740, game::exe::fn::other::fn_773740, self, {a1}); }
-inline s32 function_774050(Word self) { return callVia<s32>(k3_00774050, game::exe::fn::network::fn_774050, self); }
+inline s32 function_773740(Word self, Word a1) { return callVia<s32>(k3_00773740, game::exe::fn::text::growNetworkNames, self, {a1}); }
+inline s32 function_774050(Word self) { return callVia<s32>(k3_00774050, game::exe::fn::text::clearNetworkNames, self); }
 inline s32 function_776050(Word self, Word a1) { return callVia<s32>(k3_00776050, game::exe::fn::network::fn_776050, self, {a1}); }
 }

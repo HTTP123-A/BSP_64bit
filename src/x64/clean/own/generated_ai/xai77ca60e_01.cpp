@@ -70,7 +70,8 @@ void UnitGroup_JoinOrMerge(UnitGroup* self, UnitGroup* other) {
             }
             const s32 value2 = !unitGroup_284 ? 1 : unitGroup_284->memberCount;
             auto* singleton = exe::GameSettings_GetSingleton(unitGroup);
-            if (!(float(value2 + value) > singleton->field_420)) {
+            constexpr float kPlaces = 24.0f;                              // memreview: of a group (formation_members_on_station.cpp Slot slots[24]); FormationMaxCount of shipglobals.lua may say more
+            if (!(float(value2 + value) > std::min(singleton->field_420, kPlaces))) {
                 if (!unitGroup_284) {
                     unitGroup_284 = exe::UnitGroup_CreateForLeader(other);
                 }

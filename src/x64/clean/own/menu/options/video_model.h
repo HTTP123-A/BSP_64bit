@@ -19,6 +19,8 @@
 #include <map>
 #include <string>
 #include <vector>
+#include "../../shared/player_text.h"
+#include "../../../../renderer/src/host_dx11/temporal/temporal_core.h"   // the size rule of the upscalers (renderSize2, outputSize)
 
 namespace bsp::video {
 
@@ -30,33 +32,40 @@ enum Need : unsigned {
     kNeedWakeFoam = 128,           // vfoam: ocean_v5_wake_tex / ocean_v5_wake_texel
     kNeedSeaRegion = 256,          // vsea: ocean_v5_region, ocean_v5_shore
     kNeedSunGlare = 512,           // vglare: post_sun, sun_glare
-    kNeedRtBuild = 1024,           // rt_vk: rt / rt_q (Linux Vulkan path; with kNeedRt = the card)
+    kNeedRtBuild = 1024,           // rt_vk: rt / rt_q (Windows: D3D12 DXR 1.1, rt_dxr.cpp; Linux: Vulkan ray query, rt_vk.cpp; with kNeedRt = the card)
     kNeedFireFx = 2048,            // vfire: [fire_fx] oil_fire / smoke_column / quality
     kNeedHullDecals = 4096,        // vdecal: [damage_fx] hull_decals / quality (B20.8: 2048 was already kNeedFireFx)
     kNeedFlags = 8192,             // vflag: [flags] flags_gpu / flags_quality
+    kNeedMsaa2 = 1 << 20, kNeedMsaa4 = 1 << 21, kNeedMsaa8 = 1 << 22,   // lxmsaa: sample counts of the card, from the renderer's word 34 (msaa_use.h); no word: all offered, as before
 };
 // what only the BUILD decides (the card has it anyway: any DX11 card runs these compute / pixel passes)
 constexpr unsigned kBuildOnly = kNeedFsr2 | kNeedTaa | kNeedIslandLife | kNeedRain | kNeedWakeFoam | kNeedSeaRegion | kNeedSunGlare | kNeedRtBuild | kNeedFireFx | kNeedHullDecals | kNeedFlags;
 // features this build has (a need is met when the card has it AND the build has it); kNeedVram6 is the card alone. When a branch merges, add its bit.
-// B20.8: visland, vrain, vfoam, vsea, vglare, taa (TAA / FSR 2; DLSS stays out until its backend lands), vfire, vdecal, vflag, rt_vk (row experimental, no preset).
+// B20.8: visland, vrain, vfoam, vsea, vglare, taa (TAA / FSR 2), vfire, vdecal, vflag, rt_vk (row experimental, no preset).
 // taa: the renderer's upscaler word R4Header::reserved[36] (withRenderer) decides TAA / FSR 2 / DLSS once it is valid.
-constexpr unsigned kBuilt = kNeedVram6 | kNeedIslandLife | kNeedRain | kNeedWakeFoam | kNeedSeaRegion | kNeedSunGlare | kNeedTaa | kNeedFsr2 | kNeedFireFx | kNeedHullDecals | kNeedFlags | kNeedRtBuild | kNeedRt;   // kNeedRt: the card (or the renderer word 35) decides
+// dlss_linux 23.12: kNeedDlss built (renderer key dlss, Windows and Linux): the card is not asked again here, the renderer word bit 16 says whether the
+// card, its driver and the DLSS runtime are there (before the word is valid the Windows probe needs RTX + DXR + nvngx_dlss.dll; Linux needs the word).
+constexpr unsigned kBuilt = kNeedVram6 | kNeedIslandLife | kNeedRain | kNeedWakeFoam | kNeedSeaRegion | kNeedSunGlare | kNeedTaa | kNeedFsr2 | kNeedDlss | kNeedFireFx | kNeedHullDecals | kNeedFlags | kNeedRtBuild | kNeedRt | (7u << 20);   // 7 << 20: kMsaaNeeds. kNeedRt: the card (or the renderer word 35) decides
+constexpr unsigned kMsaaNeeds = kNeedMsaa2 | kNeedMsaa4 | kNeedMsaa8;   // the card alone, but only the renderer knows (word 34)
 constexpr unsigned kUpscalerNeeds = kNeedTaa | kNeedFsr2 | kNeedDlss;   // set from the upscaler word when it is valid
 
 struct Caps {                      // video_caps.cpp: probed once (DXGI adapter 0 + D3D12 ray tracing tier; the same code under Wine / Proton)
     bool probed = false;
-    unsigned hardware = 0;         // Need bits the card has (kNeedRt: D3D12 ray tracing tier >= 1.0; kNeedDlss: NVIDIA RTX + nvngx_dlss.dll; ...)
+    unsigned hardware = 0;         // Need bits the card has (kNeedRt: D3D12 ray tracing tier >= 1.1 (RayQuery); kNeedDlss: NVIDIA RTX + nvngx_dlss.dll; ...)
     unsigned vramMb = 0;
     unsigned vendor = 0;
     int rtTier = 0;                // D3D12_RAYTRACING_TIER: 0, 10, 11
     char gpu[128] = "";
     unsigned rtWord = 0;           // R4Header::reserved[35] of the running renderer (rt_vk): bit 15 valid, 0 capable, 1 running, 8..11 reason
     unsigned upWord = 0;           // R4Header::reserved[36] of the running renderer (taa temporal_core.h capsWord): bit 15 valid, bit U_* = backend available
-    unsigned have() const { return (hardware | (upWord & 0x8000u ? kBuildOnly & ~kUpscalerNeeds : kBuildOnly)) & kBuilt; }
+    unsigned aaWord = 0;           // R4Header::reserved[34] of the running renderer (lxmsaa msaa_use.h capsWord): bit 15 valid, bits 1 / 2 / 3 = 2x / 4x / 8x, 8..11 samples in use
+    unsigned gameSize = 0;         // R4Header::reserved[32] / [33] of the running renderer: the game's resolution, the size really shown (temporal::packSize; 0 = not known)
+    unsigned shownSize = 0;
+    unsigned have() const { return (hardware | (upWord & 0x8000u ? kBuildOnly & ~kUpscalerNeeds : kBuildOnly) | (aaWord & 0x8000u ? 0u : kMsaaNeeds)) & kBuilt; }
 };
 
 struct Set { const char* key; const char* value; };   // "render.scale", "100"
-constexpr int kMaxSets = 3, kMaxChoices = 6;
+constexpr int kMaxSets = 3, kMaxChoices = 7;
 struct Choice {
     const char* label;             // nullptr = end of the list
     Set sets[kMaxSets];            // {nullptr} ends; no set at all and a need = a slot (a feature not here yet)
@@ -80,56 +89,71 @@ struct Item {
     const char* dependsKey;        // the row is grey unless this key has dependsValue (wakes need the physical sea)
     const char* dependsValue;
     unsigned need = 0;             // the whole row needs this (a feature of another branch): grey, presets leave it, value = the default
+    // "wait for a restart" is said only while the row differs from what the game started with (menu 25.12: the ray tracing row said it all the time on Linux):
+    bool restartNote = false;      // behind the value, "High (restart to apply)"
+    const char* changedHelp = nullptr;   // or in the help line (the Upscaler row: the value has room for some 25 characters, "DLSS Performance" fills it)
 };
+constexpr char kHelpUpscalerChanged[] = "Enlarges a smaller scene; applies after a restart";
+constexpr char kHelpUpscalerSizes[] = "Enlarges a smaller scene: %1";                          // %1 = "2560x1440 -> 3840x2160" (pictureText)
+constexpr char kHelpUpscalerSizesChanged[] = "Enlarges a smaller scene; after a restart %1";
 
 // clang-format off
 // Labels and texts: no dots and no percent signs (the game's text lookup takes "a.b" for a key)
 inline const Item kItems[] = {
     // ---- Graphics (page 8)
-    {"preset", kGraphics, kRowPreset, "Quality preset", "Low fits a GTX 1650 at 1080p, Ultra an RTX 3080 at 1440p; Custom when a row differs",
+    {"preset", kGraphics, kRowPreset, "Quality preset", "Low: GTX 1650 at 1080p, Ultra: RTX 3080 at 1440p",
      {}, 2, {-1, -1, -1, -1}, nullptr, nullptr},
-    {"scale", kGraphics, kRowChoice, "Render scale", "Share of the screen resolution the 3D scene is drawn at, then upscaled",
+    {"scale", kGraphics, kRowChoice, "Render scale", "Share of the screen the 3D scene is drawn at",
      {{"50", {{"render.scale", "50"}}}, {"67", {{"render.scale", "67"}}}, {"77", {{"render.scale", "77"}}}, {"85", {{"render.scale", "85"}}},
       {"100", {{"render.scale", "100"}}}},
      4, {1, 2, 4, 4}, nullptr, nullptr},
-    {"upscaler", kGraphics, kRowChoice, "Upscaler", "How a render scale below 100 reaches the screen; TAA, FSR 2 and DLSS where card and build have them",
-     {{"Own", {{"render.upscaler", "0"}}}, {"FSR 1", {{"render.upscaler", "1"}}}, {"TAA", {{"render.upscaler", "taa"}}, kNeedTaa},
-      {"FSR 2", {{"render.upscaler", "fsr2"}}, kNeedFsr2}, {"DLSS", {{"render.upscaler", "dlss"}}, kNeedDlss}},
-     0, {1, 1, 0, 4}, nullptr, nullptr},   // Ultra: DLSS, else FSR 2, else TAA, else FSR 1 (at scale 100 the own path does nothing)
-    {"aa", kGraphics, kRowChoice, "Anti-aliasing", "Edge smoothing; MSAA 8x needs 6 GB of video memory",
-     {{"FXAA", {{"render.msaa", "1"}, {"render.aa", "1"}}}, {"MSAA 2x", {{"render.msaa", "2"}, {"render.aa", "0"}}},
-      {"MSAA 4x", {{"render.msaa", "4"}, {"render.aa", "0"}}}, {"MSAA 8x", {{"render.msaa", "8"}, {"render.aa", "0"}}, kNeedVram6}},
+    // look_dlss 24.12: one row for the upscaler and DLSS's quality (a DLSS row of its own made 15 rows; the frame holds 14, and "not Off wins over Upscaler"
+    // was hard to see). The renderer keys stay two: upscaler= picks the way, dlss= the DLSS quality (parseV temporal::applyDlss; upscaler=dlss alone =
+    // Quality, so an older file with that line still reads as DLSS Quality). DLSS is there only when the renderer word (before it the Windows card
+    // probe) offers it; a DLSS that cannot start becomes FSR 2, else TAA, at the same size. FSR 2 and DLSS set the render size, not Render scale.
+    {"upscaler", kGraphics, kRowChoice, "Upscaler", "Enlarges a smaller scene; Off: a plain filter",
+     {{"Off", {{"render.upscaler", "0"}, {"render.dlss", "0"}}}, {"FSR 1", {{"render.upscaler", "1"}, {"render.dlss", "0"}}},
+      {"TAA", {{"render.upscaler", "taa"}, {"render.dlss", "0"}}, kNeedTaa}, {"FSR 2", {{"render.upscaler", "fsr2"}, {"render.dlss", "0"}}, kNeedFsr2},
+      {"DLSS Quality", {{"render.upscaler", "dlss"}, {"render.dlss", "0"}}, kNeedDlss},
+      {"DLSS Balanced", {{"render.upscaler", "dlss"}, {"render.dlss", "balanced"}}, kNeedDlss},
+      {"DLSS Performance", {{"render.upscaler", "dlss"}, {"render.dlss", "performance"}}, kNeedDlss}},
+     0, {1, 1, 0, 3}, nullptr, nullptr, 0, false, kHelpUpscalerChanged},   // Ultra: FSR 2, else TAA, else FSR 1, as shipped before DLSS was built in; no preset turns DLSS on until the owner says so
+    {"aa", kGraphics, kRowChoice, "Anti-aliasing", "Smooth edges; MSAA costs speed, 8x the most and needs 6 GB",
+     {{"FXAA", {{"render.msaa", "1"}, {"render.aa", "1"}}}, {"MSAA 2x", {{"render.msaa", "2"}, {"render.aa", "0"}}, kNeedMsaa2},
+      {"MSAA 4x", {{"render.msaa", "4"}, {"render.aa", "0"}}, kNeedMsaa4}, {"MSAA 8x", {{"render.msaa", "8"}, {"render.aa", "0"}}, kNeedVram6 | kNeedMsaa8}},
      2, {2, 2, 2, 3}, nullptr, nullptr},
     {"aniso", kGraphics, kRowChoice, "Texture filtering", "Anisotropic filtering of textures seen at an angle (the sea, decks)",
      {{"Off", {{"render.aniso", "1"}}}, {"4x", {{"render.aniso", "4"}}}, {"8x", {{"render.aniso", "8"}}}, {"16x", {{"render.aniso", "16"}}}},
      3, {3, 3, 3, 3}, nullptr, nullptr},
-    {"tonemap", kGraphics, kRowChoice, "Tone mapping", "Colour curve of the picture; AgX is the chosen look",
+    // What the curves do (constants of the final pass shaders, hdrfinalpass0F3 and its v3_* overlays, 25.12; grey 0.18 / 3.0 and the darkest 0.005 on
+    // the screen, 0..255): Game 113 / 249 / 16, ACES 161 / 252 / 7, AgX 128 / 233 / 6, AgX darker 121 / 230 / 4; AgX has the palest colours.
+    {"tonemap", kGraphics, kRowChoice, "Tone mapping", "ACES: bright, strong contrast; AgX: soft light, milder colours",
      {{"Game", {{"render.tonemap", "0"}}}, {"ACES", {{"render.tonemap", "3"}}}, {"AgX", {{"render.tonemap", "4"}}}, {"AgX darker", {{"render.tonemap", "7"}}}},
      2, {-1, -1, -1, -1}, nullptr, nullptr},
     {"sun_glare", kGraphics, kRowChoice, "Sun glare", "Glare and rays around the sun and its path on the sea",
      {{"Off", {{"render.post_sun", "0"}, {"render.sun_glare", "100"}}}, {"Soft", {{"render.post_sun", "1"}, {"render.sun_glare", "60"}}},
       {"Normal", {{"render.post_sun", "1"}, {"render.sun_glare", "100"}}}, {"Strong", {{"render.post_sun", "1"}, {"render.sun_glare", "150"}}}},
      2, {0, 0, 2, 2}, nullptr, nullptr, kNeedSunGlare},   // shipped: post_sun on (ring.cpp, est 0.25 ms GTX 1650)
-    {"thin", kGraphics, kRowChoice, "Thin details", "Wires, railings and antennas stay visible and smooth at a distance; High costs about 1 ms more on a GTX 1650",
+    {"thin", kGraphics, kRowChoice, "Thin details", "Keeps rigging and rails from breaking up far away",
      {{"Off", {{"render.thin", "0"}}}, {"Low", {{"render.thin", "1"}}}, {"Medium", {{"render.thin", "2"}}}, {"High", {{"render.thin", "3"}}}},
      2, {1, 2, 2, 2}, nullptr, nullptr},   // thinaa: shipped thin=2 (OPT); laptops 1
     {"hull_decals", kRealism, kRowChoice, "Hull damage marks", "Shell holes, scorch and soot where hits land on a ship",
      {{"Off", {{"damage_fx.hull_decals", "0"}, {"damage_fx.quality", "2"}}}, {"Low", {{"damage_fx.hull_decals", "1"}, {"damage_fx.quality", "1"}}},
       {"Medium", {{"damage_fx.hull_decals", "1"}, {"damage_fx.quality", "2"}}}, {"High", {{"damage_fx.hull_decals", "1"}, {"damage_fx.quality", "3"}}}},
-     0, {-1, -1, -1, -1}, nullptr, nullptr, kNeedHullDecals},   // vdecal: off until flown (bsp_ultra.ini hull_decals=0); presets leave it
-    {"fire", kGraphics, kRowChoice, "Fire and smoke", "Burning oil on the sea and smoke columns over burning ships (looks only)",
+     2, {-1, -1, -1, -1}, nullptr, nullptr, kNeedHullDecals},   // hulldecal 24.12: flown, shipped Medium (bsp_ultra.ini hull_decals=1 quality=2); presets leave it
+    {"fire", kGraphics, kRowChoice, "Fire and smoke", "Burning oil on the sea and smoke over ships",
      {{"Off", {{"fire_fx.oil_fire", "0"}, {"fire_fx.smoke_column", "0"}, {"fire_fx.quality", "1"}}},
       {"Low", {{"fire_fx.oil_fire", "1"}, {"fire_fx.smoke_column", "1"}, {"fire_fx.quality", "0"}}},
       {"Medium", {{"fire_fx.oil_fire", "1"}, {"fire_fx.smoke_column", "1"}, {"fire_fx.quality", "1"}}},
       {"High", {{"fire_fx.oil_fire", "1"}, {"fire_fx.smoke_column", "1"}, {"fire_fx.quality", "2"}}}},
      2, {1, 2, 2, 3}, nullptr, nullptr, kNeedFireFx},   // High = shipped (Medium), Ultra = High
-    {"rt", kGraphics, kRowChoice, "Ray traced shadows (experimental)", "Needs a card with ray tracing and the Vulkan renderer (Linux first); takes effect after a restart; no preset turns it on",
+    {"rt", kGraphics, kRowChoice, "Ray traced shadows (experimental)", "Needs ray tracing and 6 GB of video memory",
      {{"Off", {{"render.rt", "0"}, {"render.rt_q", "0"}}}, {"Low", {{"render.rt", "1"}, {"render.rt_q", "0"}}, kNeedRt | kNeedRtBuild},
       {"Medium", {{"render.rt", "1"}, {"render.rt_q", "1"}}, kNeedRt | kNeedRtBuild}, {"High", {{"render.rt", "1"}, {"render.rt_q", "2"}}, kNeedRt | kNeedRtBuild}},
-     0, {-1, -1, -1, -1}, nullptr, nullptr, kNeedRtBuild},   // rt_vk merged in B20.8: experimental, presets leave it (open: free() abort pctest IJN11 q1)
-    {"flags", kGraphics, kRowChoice, "Flags", "Off draws the game's own cloth flags; GPU draws every flag in one pass, waving in the relative wind",
-     {{"Off", {{"flags.flags_gpu", "0"}, {"flags.flags_quality", "2"}}}, {"GPU Low", {{"flags.flags_gpu", "1"}, {"flags.flags_quality", "1"}}},
-      {"GPU Medium", {{"flags.flags_gpu", "1"}, {"flags.flags_quality", "2"}}}, {"GPU High", {{"flags.flags_gpu", "1"}, {"flags.flags_quality", "3"}}}},
+     0, {-1, -1, -1, -1}, nullptr, nullptr, kNeedRtBuild, true},   // rt_vk merged in B20.8: experimental, presets leave it (open: free() abort pctest IJN11 q1)
+    {"flags", kGraphics, kRowChoice, "Flags", "Waving flags that follow the wind; Off: the game's own",
+     {{"Off", {{"flags.flags_gpu", "0"}, {"flags.flags_quality", "2"}}}, {"Low", {{"flags.flags_gpu", "1"}, {"flags.flags_quality", "1"}}},
+      {"Medium", {{"flags.flags_gpu", "1"}, {"flags.flags_quality", "2"}}}, {"High", {{"flags.flags_gpu", "1"}, {"flags.flags_quality", "3"}}}},
      0, {-1, -1, -1, -1}, nullptr, nullptr, kNeedFlags},   // vflag: CPU cloth (Off) until its flight; presets leave it
     {"muzzle_blast", kRealism, kRowChoice, "Muzzle blast", "Foam and spray below large guns when they fire",
      {{"Off", {{"fx.muzzle_blast", "0"}}}, {"Low", {{"fx.muzzle_blast", "1"}}}, {"Full", {{"fx.muzzle_blast", "2"}}}},
@@ -137,22 +161,28 @@ inline const Item kItems[] = {
     {"night_lights", kSea, kRowChoice, "Night lights", "Star shells and searchlights drawn at night: how many lights at once",
      {{"Off", {{"render.night_lights", "0"}}}, {"Low", {{"render.night_lights", "2"}}}, {"Medium", {{"render.night_lights", "4"}}}, {"High", {{"render.night_lights", "8"}}}},
      3, {1, 2, 3, 3}, nullptr, nullptr},   // vlight: shipped night_lights=8 (renderer default)
-    {"fps_cap", kGraphics, kRowFrameCap, "Frame cap", "Most frames a second; with VSync on a cap above the monitor refresh is greyed; applies at once",
+    {"fps_cap", kGraphics, kRowFrameCap, "Frame cap", "Most frames a second; applies at once",
      {}, 0, {-1, -1, -1, -1}, nullptr, nullptr},
-    {"vsync", kGraphics, kRowVsync, "VSync", "Off may tear; On waits for the monitor; Adaptive waits but shows a late frame at once; applies at once",
+    {"vsync", kGraphics, kRowVsync, "VSync", "Waits for the monitor; applies at once",
      {}, 0, {-1, -1, -1, -1}, nullptr, nullptr},
     {"gpu", kGraphics, kRowGpu, "Graphics card", "The card the renderer uses and its video memory", {}, 0, {-1, -1, -1, -1}, nullptr, nullptr},
     // ---- Sea and weather (page 10)
-    {"sea", kSea, kRowChoice, "Sea shader", "Physical sea (foam, sun glitter, ship wakes) or the game's classic water",
-     {{"Classic", {{"render.ocean_v5", "0"}}}, {"Physical", {{"render.ocean_v5", "1"}}}},
+    {"sea", kSea, kRowChoice, "Sea shader", "Realistic sea with foam and wakes, or classic water",
+     {{"Classic", {{"render.ocean_v5", "0"}}}, {"Realistic", {{"render.ocean_v5", "1"}}}},
      1, {1, 1, 1, 1}, nullptr, nullptr},
-    {"sea_colour", kSea, kRowChoice, "Sea colour", "Colour set of the physical sea",
+    {"sea_colour", kSea, kRowChoice, "Sea colour", "Colour set of the realistic sea",
      {{"Deep Pacific", {{"render.ocean_v5_preset", "1"}}}, {"Tropical", {{"render.ocean_v5_preset", "2"}}}, {"Overcast", {{"render.ocean_v5_preset", "3"}}}},
      2, {-1, -1, -1, -1}, "render.ocean_v5", "1"},
-    {"sea_region", kSea, kRowChoice, "Sea colour by region", "The sea takes the colour of the waters the battle is in",
-     {{"Off", {{"render.ocean_v5_region", "0"}}}, {"On", {{"render.ocean_v5_region", "1"}}}}, 1, {-1, -1, -1, -1}, "render.ocean_v5", "1", kNeedSeaRegion},
-    {"sea_shore", kSea, kRowChoice, "Shallows near islands", "Lighter water over reefs and sand near the shore",
-     {{"Off", {{"render.ocean_v5_shore", "0"}}}, {"On", {{"render.ocean_v5_shore", "1"}}}}, 1, {-1, -1, -1, -1}, "render.ocean_v5", "1", kNeedSeaRegion},
+    // look_dlss 24/12: one row for the region colours and the shallows (vsea: one feature, two keys); it made room for the row "look": a page holds 14 rows
+    {"sea_region", kSea, kRowChoice, "Sea colour by region", "Colours of the waters the battle is in; lighter over reefs and sand",
+     {{"Off", {{"render.ocean_v5_region", "0"}, {"render.ocean_v5_shore", "0"}}}, {"Open sea", {{"render.ocean_v5_region", "1"}, {"render.ocean_v5_shore", "0"}}},
+      {"Sea and shallows", {{"render.ocean_v5_region", "1"}, {"render.ocean_v5_shore", "1"}}}}, 2, {-1, -1, -1, -1}, "render.ocean_v5", "1", kNeedSeaRegion},
+    {"look", kSea, kRowChoice, "Sea, smoke and island look", "Colours and smoke like the mission pictures",
+     {{"Off", {{"render.ocean_v5_look", "0"}, {"render.look_smoke", "0"}, {"render.look_terrain", "0"}}},
+      {"Low", {{"render.ocean_v5_look", "1"}, {"render.look_smoke", "1"}, {"render.look_terrain", "1"}}},
+      {"High", {{"render.ocean_v5_look", "2"}, {"render.look_smoke", "2"}, {"render.look_terrain", "2"}}}},
+     0, {0, 0, 0, 0}, nullptr, nullptr, 0, true},   // lookrender 23/12: Off = the stock sea / smoke / terrain shaders byte for byte (tools/checks/*_look.py); CHUA THU in game:
+                                           //   no preset turns it on before the owner has approved pictures. The three keys can be set apart in [render].
     {"glitter", kSea, kRowChoice, "Sun glitter", "Sun reflection on the waves",
      {{"Off", {{"render.ocean_v5_sun", "0"}}}, {"Soft", {{"render.ocean_v5_sun", "50"}}}, {"Normal", {{"render.ocean_v5_sun", "100"}}},
       {"Strong", {{"render.ocean_v5_sun", "150"}}}},
@@ -160,7 +190,7 @@ inline const Item kItems[] = {
     {"wakes", kSea, kRowChoice, "Ship wakes", "Bow waves, hull foam and stern wash drawn into the sea",
      {{"Off", {{"render.ocean_v5_wake", "0"}}}, {"On", {{"render.ocean_v5_wake", "1"}}}},
      1, {1, 1, 1, 1}, "render.ocean_v5", "1"},
-    {"wake_detail", kSea, kRowChoice, "Wake detail", "Ships with a wake and the size of the wake buffer; Ultra needs 6 GB of video memory",
+    {"wake_detail", kSea, kRowChoice, "Wake detail", "Ships with a wake and the wake buffer size",
      {{"Low", {{"render.ocean_v5_wake_ships", "4"}, {"render.ocean_v5_wakebuf_tex", "512"}, {"render.ocean_v5_wakebuf_n", "2"}}},
       {"Medium", {{"render.ocean_v5_wake_ships", "6"}, {"render.ocean_v5_wakebuf_tex", "640"}, {"render.ocean_v5_wakebuf_n", "3"}}},
       {"High", {{"render.ocean_v5_wake_ships", "8"}, {"render.ocean_v5_wakebuf_tex", "768"}, {"render.ocean_v5_wakebuf_n", "3"}}},
@@ -178,7 +208,7 @@ inline const Item kItems[] = {
     {"lightning", kSea, kRowChoice, "Lightning", "Flashes in storm clouds and their light on the sea",
      {{"Off", {{"render.lightning_fx", "0"}}}, {"Simple", {{"render.lightning_fx", "1"}}}, {"Full", {{"render.lightning_fx", "2"}}}},
      2, {1, 2, 2, 2}, nullptr, nullptr, kNeedRain},
-    {"flak", kSea, kRowChoice, "Flak and tracers", "Most AA tracers and flak bursts drawn per second over the whole battle (hits do not change)",
+    {"flak", kSea, kRowChoice, "Flak and tracers", "Most AA tracers and flak bursts drawn per second",
      {{"Low", {{"aa.tracers_per_s", "80"}, {"aa.puffs_per_s", "20"}}}, {"Medium", {{"aa.tracers_per_s", "120"}, {"aa.puffs_per_s", "30"}}},
       {"High", {{"aa.tracers_per_s", "160"}, {"aa.puffs_per_s", "40"}}}},
      2, {2, 2, 2, 2}, nullptr, nullptr},
@@ -190,29 +220,29 @@ inline const Item kItems[] = {
       {"Normal", {{"island_life.birds", "1"}, {"island_life.quality", "2"}}}, {"Many", {{"island_life.birds", "1"}, {"island_life.quality", "3"}}}},
      2, {0, 1, 2, 3}, "render.ocean_v5", "1", kNeedIslandLife},
     // ---- Realism (bsp_ultra.ini keys; shipped value = default)
-    {"deck_crew", kRealism, kRowChoice, "Deck crew", "Sailors on deck: Off none, Sparse half the posts on the nearest ships, Full every post; all take cover at battle stations",
+    {"deck_crew", kRealism, kRowChoice, "Deck crew", "Sailors on deck: none, half the posts, or every post",
      {{"Off", {{"crew.deck", "0"}}}, {"Sparse", {{"crew.deck", "1"}}}, {"Full", {{"crew.deck", "2"}}}},
      1, {-1, -1, -1, -1}, nullptr, nullptr},   // deckcrew: shipped [crew] deck=1
-    {"arrest_wires", kRealism, kRowChoice, "Arresting wires", "Carrier deck wires and crash barrier drawn: Simple the wires, Detailed also their supports and the tail hook (the catch is the same)",
+    {"arrest_wires", kRealism, kRowChoice, "Arresting wires", "Carrier wires and barrier: Simple, or with supports and hook",
      {{"Off", {{"carrier.wires_visual", "0"}}}, {"Simple", {{"carrier.wires_visual", "1"}}}, {"Detailed", {{"carrier.wires_visual", "2"}}}},
      1, {-1, -1, -1, -1}, nullptr, nullptr},   // arrest: shipped [carrier] wires_visual=1
-    {"damage_model", kRealism, kRowChoice, "Damage model", "Armour, angle and range decide penetration, ricochet and where a shell bursts",
+    {"damage_model", kRealism, kRowChoice, "Damage model", "Armour, angle and range decide penetration and ricochet",
      {{"Off", {{"damage_model.enabled", "0"}}}, {"On", {{"damage_model.enabled", "1"}}}}, 1, {-1, -1, -1, -1}, nullptr, nullptr},
     {"dispersion", kRealism, kRowChoice, "Shell dispersion", "Unguided shells and torpedoes miss more the farther they fly",
      {{"Off", {{"realism.dispersion", "0"}}}, {"On", {{"realism.dispersion", "1"}}}}, 1, {-1, -1, -1, -1}, nullptr, nullptr},
-    {"torpedo_wake", kRealism, kRowChoice, "Torpedo wakes by drive", "Steam torpedoes leave a foam trail, oxygen and electric ones almost none",
+    {"torpedo_wake", kRealism, kRowChoice, "Torpedo wakes by drive", "Steam torpedoes leave a foam trail, others almost none",
      {{"Off", {{"realism.torpedo_wake", "0"}}}, {"On", {{"realism.torpedo_wake", "1"}}}}, 1, {-1, -1, -1, -1}, nullptr, nullptr},
-    {"torpedo_detect", kRealism, kRowChoice, "Torpedo detection", "An enemy torpedo is known only once a ship sees it or hears it on sonar",
+    {"torpedo_detect", kRealism, kRowChoice, "Torpedo detection", "A torpedo is known only once seen or heard on sonar",
      {{"Off", {{"realism.torpedo_detect", "0"}}}, {"On", {{"realism.torpedo_detect", "1"}}}}, 1, {-1, -1, -1, -1}, nullptr, nullptr},
-    {"sensor_env", kRealism, kRowChoice, "Night and weather sight", "Night and bad weather shorten what lookouts see; radar and sonar keep their range",
+    {"sensor_env", kRealism, kRowChoice, "Night and weather sight", "Night and bad weather shorten what lookouts see",
      {{"Off", {{"realism.sensor_env", "0"}}}, {"On", {{"realism.sensor_env", "1"}}}}, 1, {-1, -1, -1, -1}, nullptr, nullptr},
     {"sub_battery", kRealism, kRowChoice, "Submarine battery", "A submerged boat's battery runs down faster at high speed",
      {{"Off", {{"realism.sub_battery", "0"}}}, {"On", {{"realism.sub_battery", "1"}}}}, 1, {-1, -1, -1, -1}, nullptr, nullptr},
     {"sub_o2", kRealism, kRowChoice, "Submarine air", "The crew's air runs down under water and fills on the surface",
      {{"Off", {{"sub_o2.enabled", "0"}}}, {"On", {{"sub_o2.enabled", "1"}}}}, 1, {-1, -1, -1, -1}, nullptr, nullptr},
-    {"aa_spread", kRealism, kRowChoice, "AA fire spread", "AA guns share the attacking planes by danger instead of all firing at one",
+    {"aa_spread", kRealism, kRowChoice, "AA fire spread", "AA guns share the attacking planes by danger",
      {{"Off", {{"aa.spread", "0"}}}, {"On", {{"aa.spread", "1"}}}}, 1, {-1, -1, -1, -1}, nullptr, nullptr},
-    {"hud_readouts", kRealism, kRowChoice, "Vehicle readouts", "Depth, battery and air of submarines, speed and climb of planes, speed and range of ships",
+    {"hud_readouts", kRealism, kRowChoice, "Vehicle readouts", "Depth, battery and air; speed, climb and range",
      {{"Off", {{"hud.readouts", "0"}}}, {"On", {{"hud.readouts", "1"}}}}, 1, {-1, -1, -1, -1}, nullptr, nullptr},
     {"distances", kRealism, kRowChoice, "Distances", "Distances in the HUD in kilometres or nautical miles",
      {{"Kilometres", {{"hud.nautical", "0"}}}, {"Nautical miles", {{"hud.nautical", "1"}}}}, 0, {-1, -1, -1, -1}, "hud.readouts", "1"},
@@ -276,8 +306,15 @@ inline int currentChoice(const Item& item, const Values& v) {
 inline void applyChoice(const Item& item, int c, Values& v) {
     for (const Set* s = item.choices[c].sets; s < item.choices[c].sets + kMaxSets && s->key; ++s) v[s->key] = s->value;
 }
+// TAA, FSR 2 and DLSS draw at a size of their own (temporal_core.h qualityRatio): Render scale does nothing then. The stored scale stays for Off / FSR 1.
+inline bool upscalerSetsScale(const Values& v) {
+    int run = ::temporal::parseUpscaler(valueOf(v, "render.upscaler").c_str()), quality = -1;
+    ::temporal::applyDlss(::temporal::parseDlss(valueOf(v, "render.dlss").c_str()), run, quality);
+    return run >= ::temporal::U_TAA;
+}
 inline bool rowEnabled(const Item& item, const Values& v, const Caps& caps) {
     if (item.kind == kRowGpu || !rowBuilt(item, caps)) return false;
+    if (!std::strcmp(item.id, "scale") && upscalerSetsScale(v)) return false;
     if (item.dependsKey && valueOf(v, item.dependsKey) != item.dependsValue) return false;
     if (item.kind == kRowChoice) {                              // a row whose only choice the machine has is "Off" (ray tracing today) is grey
         int n = 0;
@@ -371,20 +408,53 @@ inline std::string renderOptions(const Values& v) {
     return out;
 }
 // the renderer's own word on ray tracing overrides the card probe (it knows Vulkan / DXVK, extensions, VRAM)
-inline Caps withRenderer(Caps c, unsigned rtWord, unsigned upWord = 0) {
+inline Caps withRenderer(Caps c, unsigned rtWord, unsigned upWord = 0, unsigned aaWord = 0, unsigned gameSize = 0, unsigned shownSize = 0) {
+    c.aaWord = aaWord;
+    c.gameSize = gameSize;
+    c.shownSize = shownSize;
+    if (aaWord & 0x8000u) c.hardware = (c.hardware & ~kMsaaNeeds) | (aaWord & 2u ? kNeedMsaa2 : 0u) | (aaWord & 4u ? kNeedMsaa4 : 0u) | (aaWord & 8u ? kNeedMsaa8 : 0u);
     c.rtWord = rtWord;
     if (rtWord & 0x8000u) c.hardware = (rtWord & 1u) ? (c.hardware | kNeedRt) : (c.hardware & ~unsigned(kNeedRt));
     c.upWord = upWord;   // taa: bits = temporal::Upscaler (2 TAA, 3 FSR 2, 4 DLSS) the renderer can run on this card; the word replaces the build-only guess
     if (upWord & 0x8000u) c.hardware = (c.hardware & ~kUpscalerNeeds) | (upWord & 4u ? kNeedTaa : 0u) | (upWord & 8u ? kNeedFsr2 : 0u) | (upWord & 16u ? kNeedDlss : 0u);
     return c;
 }
-inline const char* rtReason(unsigned rtWord) {   // bits 8..11
-    static const char* const kText[] = {"", "needs DXVK", "no Vulkan", "no RT extensions", "no RT features", "under 6 GB", "restart to apply"};
+constexpr unsigned kRtNeedsStart = 6;   // "restart to apply": the card can, rt was not set when the device was made (rt_vk.cpp check)
+inline const char* rtReason(unsigned rtWord) {   // bits 8..11 = rtvk::Avail::code (bsp_r4host_rt.inl): 1..6 Linux (Vulkan / DXVK), 7..9 Windows (D3D12 DXR), 5 both
+    static const char* const kText[] = {"", "needs DXVK", "no Vulkan", "no RT extensions", "no RT features", "under 6 GB", "restart to apply",
+                                        "no D3D12", "no ray tracing", "no D3D12 sharing"};
     const unsigned r = (rtWord >> 8) & 15u;
-    return (rtWord & 0x8000u) && r < 7 ? kText[r] : "";
+    return (rtWord & 0x8000u) && r < 10 ? kText[r] : "";
 }
-// the value text of a row
-inline std::string valueText(const Item& item, const Values& v, const Caps& caps) {
+// scaling 25.12: what the chosen render scale and upscaler give on this screen, "2560x1440 -> 3840x2160" (drawn, picture); one size when they are equal; "" = not known yet
+inline std::string pictureText(const Values& v, const Caps& caps) {
+    namespace t = ::temporal;
+    const t::Size2 game = t::unpackSize(caps.gameSize), shown = t::unpackSize(caps.shownSize);
+    if (!game.w || !game.h) return "";
+    int run = t::parseUpscaler(valueOf(v, "render.upscaler").c_str()), quality = -1;
+    t::applyDlss(t::parseDlss(valueOf(v, "render.dlss").c_str()), run, quality);
+    const int percent = std::atoi(valueOf(v, "render.scale").c_str());
+    const float scale = run >= t::U_TAA ? 1.f / t::qualityRatio(quality >= 0 ? quality : t::Q_QUALITY) : percent > 0 && percent < 100 ? percent / 100.f : 1.f;
+    const t::Size2 drawn = t::renderSize2(game, scale), out = run < t::U_TAA && scale >= 1.f ? game : t::outputSize(game, drawn, shown, run);
+    const auto text = [](t::Size2 s) { return std::to_string(s.w) + "x" + std::to_string(s.h); };
+    return drawn == out ? text(drawn) : text(drawn) + " -> " + text(out);
+}
+// the row waits for a restart: its keys are not those the game started with
+inline bool waitsForRestart(const Item& item, const Values& v, const Values& started) {
+    for (int c = 0; c < choiceCount(item); ++c)
+        for (const Set* s = item.choices[c].sets; s < item.choices[c].sets + kMaxSets && s->key; ++s)
+            if (valueOf(v, s->key) != valueOf(started, s->key)) return true;
+    return false;
+}
+// the help line of a row. Upscaler: with the size drawn and the size shown, when they differ. They stood behind the value until 25.12: two lines there, over the rows beside
+inline std::string helpText(const Item& item, const Values& v, const Caps& caps, const Values& started) {
+    if (!item.changedHelp) return item.help;
+    const bool waits = waitsForRestart(item, v, started);
+    if (const std::string sizes = pictureText(v, caps); sizes.find("->") != std::string::npos) return text::playerText(waits ? kHelpUpscalerSizesChanged : kHelpUpscalerSizes, {sizes});
+    return waits ? item.changedHelp : item.help;
+}
+// the value text of a row (player_text.h: the game looks its parts up); started = the values this run of the game began with
+inline std::string valueText(const Item& item, const Values& v, const Caps& caps, const Values& started) {
     if (item.kind == kRowPreset) { const int p = currentPreset(v, caps); return p < 0 ? "Custom" : kPresetNames[p]; }
     if (item.kind == kRowFrameCap || item.kind == kRowVsync) return "";   // video_page.cpp writes these (live values of x32::video)
     if (item.kind == kRowGpu) {
@@ -392,14 +462,23 @@ inline std::string valueText(const Item& item, const Values& v, const Caps& caps
         std::string name = caps.gpu;
         for (const char* cut : {"NVIDIA GeForce ", "NVIDIA ", "AMD Radeon(TM) ", "AMD Radeon ", "AMD ", "Intel(R) "})
             if (name.compare(0, std::strlen(cut), cut) == 0) { name = name.substr(std::strlen(cut)); break; }
-        if (caps.vramMb >= 1024) { char gb[32]; std::snprintf(gb, sizeof gb, " %u GB", (caps.vramMb + 512) / 1024); name += gb; }
-        return name;
+        return caps.vramMb >= 1024 ? text::playerText("%1 %2 GB", {name, std::to_string((caps.vramMb + 512) / 1024)}) : name;
     }
     const int c = currentChoice(item, v);
-    std::string text = c < 0 ? "Custom" : item.choices[c].label;
-    if (!rowBuilt(item, caps)) text += " (not in this build)";
-    else if (!std::strcmp(item.id, "rt") && *rtReason(caps.rtWord)) text += std::string(" (") + rtReason(caps.rtWord) + ")";
-    else if (!std::strcmp(item.id, "rt") && !rowEnabled(item, v, caps) && caps.probed && !(caps.hardware & kNeedRt)) text += " (card has no DXR)";
-    return text;
+    const std::string value = c < 0 ? "Custom" : item.choices[c].label;
+    const auto because = [&](const char* reason) { return text::playerText("%1 (%2)", {value, reason}); };
+    if (!rowBuilt(item, caps)) return because("not in this build");
+    const bool waits = item.restartNote && waitsForRestart(item, v, started);
+    if (!std::strcmp(item.id, "rt") && *rtReason(caps.rtWord)) {
+        // Linux, code 6: the card can, DXVK's device was made without ray queries. So it is at every start with the row Off (nothing to say); when the
+        // game was started with the row on, this DXVK does not know them
+        if (((caps.rtWord >> 8) & 15u) != kRtNeedsStart) return because(rtReason(caps.rtWord));
+        if (!waits && valueOf(started, "render.rt") != "0") return because("no RT extensions");
+    }
+    if (!std::strcmp(item.id, "rt") && !rowEnabled(item, v, caps) && caps.probed && !(caps.hardware & kNeedRt)) return because("card has no DXR");
+    if (waits) return because(rtReason(0x8000u | kRtNeedsStart << 8));
+    if (!std::strcmp(item.id, "scale") && upscalerSetsScale(v)) return "set by the upscaler";
+    return value;
 }
+inline std::string valueText(const Item& item, const Values& v, const Caps& caps) { return valueText(item, v, caps, v); }   // nothing changed since the start
 }  // namespace bsp::video

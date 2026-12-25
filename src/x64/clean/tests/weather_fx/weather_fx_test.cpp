@@ -4,6 +4,7 @@
 //   2 a flash decays to 0 within 0.5 s plant: no decay (level stays at the peak)     -> CAUGHT
 //   3 thunder delay = d / 343 m/s +-10 % plant: no delay (sound speed ~infinite)     -> CAUGHT
 //   4 cost within budget              plant: rings over the whole screen, 12 layers  -> CAUGHT
+//   5 a flash leaves a bright sky its clouds, a dark one gets all of it    plant: the same gain for every picture (before 25.12) -> CAUGHT
 #include "renderer/src/host_dx11/weather_fx_logic.h"
 #include <cstdio>
 #include <functional>
@@ -45,10 +46,31 @@ static float thunderAfter(float metres, float speed, float dt) {
     return -1.f;
 }
 
+// ---- 5: levels of a picture (0 .. 1) through a tone curve 1 - exp(-x), lifted by a full flash: `bright` = what the flash meter reads there
+using GainFn = std::function<FlashGain(const Packet&, float)>;
+static float lifted(float level, float gain) { return 1.f - std::pow(1.f - level, gain); }
+static const char* flashFault(const GainFn& gains) {
+    Packet p{}; p.version = 1;
+    for (float bright : {0.15f, 0.4f, 0.6f, 0.8f, 0.9f, 0.96f, 0.99f, -1.f}) {
+        const float b = bright < 0.f ? kUnknownBright : bright; float before = 1.f;
+        for (int i = 1; i <= 20; i++) {
+            p.flash = i / 20.f; const FlashGain g = gains(p, bright); const float all = g.exposure * g.sky;
+            if (!(g.exposure >= 1.f && g.sky >= 1.f && all >= before)) return "a stronger flash is not brighter";
+            if (g.sea < 0.f || g.sea > 1.f) return "the sea's share is none";
+            before = all;
+        }
+        if (before < 1.12f) return "a full flash is not seen";
+        if (b < 0.95f && lifted(b, before) > kWhiteEdge + 0.001f) return "the bright part of the sky burns out";
+        if (b < 0.95f && lifted(b, before) - lifted(0.7f * b, before) < 0.4f * 0.3f * b) return "the clouds lose their shape";
+        if (b < 0.2f && before < 4.5f) return "a dark sky hardly lights up";
+    }
+    return nullptr;
+}
+
 int main() {
     // 1
-    const SeaFn real = [](const Packet& p, bool f, const Keys& k, float t, RainCb& c) { return seaConstants(p, f, k, t, c); };
-    const SeaFn alwaysOn = [](const Packet& p, bool f, const Keys& k, float t, RainCb& c) { Packet q = p; q.rain = 1.f; return seaConstants(q, true, k, t, c); };
+    const SeaFn real = [](const Packet& p, bool f, const Keys& k, float t, RainCb& c) { return seaConstants(p, f, k, t, 0.5f, c); };
+    const SeaFn alwaysOn = [](const Packet& p, bool f, const Keys& k, float t, RainCb& c) { Packet q = p; q.rain = 1.f; return seaConstants(q, true, k, t, 0.5f, c); };
     say(ringsZeroWhenDry(real) && ringsWhenRaining(real), "1 rain rings: 0 when dry or stale (every key), on with the key's layers when it rains");
     say(!ringsZeroWhenDry(alwaysOn), "1 plant 'rings always on' CAUGHT");
     // 2
@@ -84,6 +106,10 @@ int main() {
                 cLow1650, cMed1650, cHigh3080, budget1650 + cLow1650, budget3080 + cHigh3080);
     say(cLow1650 <= 0.2 && cHigh3080 <= 0.2 && budget1650 + cLow1650 <= 22.0 && budget3080 + cHigh3080 <= 10.0, "4 cost: rain + flash on the sea within the 0.2 ms row, frames within 22 / 10 ms");
     say(!(seaCostMs(1920, 1080, 0.55, 1.0, 12, true, r1650) <= 0.2), "4 plant 'rings over the whole screen, 12 layers' CAUGHT");
-    std::printf("%s\n", g_fail ? "weather_fx_test: FAIL" : "weather_fx_test: all hold, 4 plants caught");
+    // 5
+    const char* why = flashFault([](const Packet& p, float b) { return flashGain(p, true, Keys{}, b); }); if (why) std::printf("     %s\n", why);
+    say(!why, "5 flash: a bright sky keeps its clouds, a dark one lights up in full, a stronger flash is brighter");
+    say(flashFault([](const Packet& p, float) { return FlashGain{exposureGain(p, true, Keys{}), skyGain(p, true, Keys{}), 1.f}; }) != nullptr, "5 plant 'the same gain for every picture' CAUGHT");
+    std::printf("%s\n", g_fail ? "weather_fx_test: FAIL" : "weather_fx_test: all hold, 5 plants caught");
     return g_fail ? 1 : 0;
 }

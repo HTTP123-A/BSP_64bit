@@ -66,35 +66,6 @@ s32 CompactTrackItem_GetTypeDescriptor() {
     return g_109042C;
 }
 
-// BD20A0
-void String_SplitNonemptyOnByte(String* self, s32 extra, s32* to) {
-    s32 length2 = self->length;
-    const s32 value = u8(extra);
-    u32 value2 = 0u;
-    String string{};
-    while (value2 < u32(length2)) {
-        auto* characters = self->characters.get();
-        while (characters[s32(value2)] == u8(value)) {
-            ++value2;
-            if (value2 >= u32(length2)) break;
-        }
-        if (value2 < u32(length2)) {
-            auto* characters2 = self->characters.get();
-            u32 value3 = value2;
-            while (characters2[s32(value3)] != u8(value)) {
-                ++value3;
-                if (value3 >= u32(length2)) break;
-            }
-            if (value2 < u32(length2)) {
-                exe::NativeStringVector_Append(to, exe::NativeString_Substring(self, &string, value2, value3 - value2));
-                string.destroy();
-                value2 = value3;
-            }
-        }
-        length2 = self->length;
-    }
-}
-
 // BD4270
 void LuaStateOwner_Destruct(LuaStateOwner* self) {
     self->ownsState = kTable_LuaStateOwner;
@@ -111,16 +82,13 @@ void LuaStateOwner_Destruct(LuaStateOwner* self) {
     exe::SingletonLifetimeClient_Destruct(self);
 }
 
-// ---- functions whose arguments come in registers
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::script::BSP_LuaScriptCache_BuildCompressed), "auto_script", "LuaScriptCache_BuildCompressed", GAME_REGISTERS(LuaScriptCache_BuildCompressed)},
     {EXE_ROW(fn::scene::typeTrack), "auto_script", "TrackItem_GetTypeDescriptor", GAME_STDCALL(TrackItem_GetTypeDescriptor)},
     {EXE_ROW(fn::scene::typePackedTrack), "auto_script", "CompactTrackItem_GetTypeDescriptor", GAME_STDCALL(CompactTrackItem_GetTypeDescriptor)},
-    {EXE_ROW(fn::other::BSP_String_SplitNonemptyOnByte), "auto_script", "String_SplitNonemptyOnByte", GAME_REGISTERS(String_SplitNonemptyOnByte)},
     {EXE_ROW(fn::mission::storageBaseEnd), "auto_script", "LuaStateOwner_Destruct", GAME_MEMBER(LuaStateOwner_Destruct)},
 };
-extern "C" const x32::Fn k3a_00BD20A0 = GAME_REGISTERS(String_SplitNonemptyOnByte); extern "C" void k3_00BD20A0(x32::Cpu& c) { k3a_00BD20A0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

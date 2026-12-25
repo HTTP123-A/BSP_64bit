@@ -35,7 +35,7 @@ posix_k32_test: $(NP)/posix_k32_test.cpp clean/linux/posix_k32.h
 	g++ -std=c++20 -O2 -g1 -Wall -pthread -o $@ $<
 # input_test: plan P2, SDL2 events -> DirectInput / XInput answers through the player's platform (xvfb-run -a -n 200 ./input_test; NATIVE_INPUT_PLANT=key ... --expect-fail)
 # L5: the window / message / grab layer (imports/linux/user_sdl.cpp) is part of the test; native_player.cpp is not (the test makes its own window)
-o/np_user_sdl.o: imports/linux/user_sdl.cpp imports/linux/user_sdl.h $(NP)/native_input.h
+o/np_user_sdl.o: imports/linux/user_sdl.cpp imports/linux/user_sdl.h imports/linux/x11_desk.h $(NP)/native_input.h
 	@mkdir -p o
 	g++ -std=c++20 -O2 -g1 -Wall -Wno-unused-variable -pthread -I$(NP) -c $< -o $@
 input_test: o/np_native_input.o o/np_user_sdl.o $(NP)/input_test.cpp $(NP)/dik.tsv $(NP)/input_keys.tsv

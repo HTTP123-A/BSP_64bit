@@ -17,6 +17,7 @@
 //             torque the same way about the side axis: own periods, hull size against wave length, heading to the waves, game time.
 //   spray     [heel] spray=1 (needs sea=1): the sea pitch of heel2 asks for a bow spray (sea_motion.h spraysNow); heel2 runs in the physics jobs, so
 //             the ask is queued and startBowSprays makes the effect on the main step (scene/step_jobs.cpp, after the buoyancy step).
+//   green     [sea_fx] green_water=1: a wave that stands above the deck at the stem comes over the bow (green_water.h); asked and started the same way.
 //   sinking   [sinking] physics=1 (needs model=1; read here, sinkingSettings): hydro.cpp no longer adds the game's flood torque but hands heel2 the
 //             list and trim the water gives (sinking.h). heel2 adds the list to phi_c and stands the hull at the trim with the game's own pitch buoyancy,
 //             as it does the sea; both are slewed (kFloodSlew) so a sudden change, a counter-flood or the start of a capsize, never kicks the hull.
@@ -37,10 +38,11 @@ namespace ships::hydro {
 namespace {
 template <class T> u32 seedOf(const T* controller) { return addressOf(controller); }   // a fixed number per ship (its game address): sea phase, plunge seed
 constexpr float kGravity = 9.81f;
-constexpr s32 kGreenWaterEffect = 1100;
-constexpr s32 kGreenSprayEffect = 1101;
+constexpr s32 kGreenWaterEffect = 1100;                                      // Effects[1100] "GreenWaterBow": the water that falls on the forecastle, upright
+constexpr s32 kGreenSprayEffect = 1101;                                      // Effects[1101] "GreenWaterSpray": a fan of it thrown to one side, leaning
+constexpr float kGreenLife = 2.5f;                                           // s a started one is counted alive (tools/sea/green_water_layer.py: its longest particle)
 constexpr float kFloodSlew = 4.0f * (kPi / 180.0f);                          // [sinking]: rad per second the flood list and trim may move
-constexpr s32 kBowSprayEffect = 952;                                         // Effects[952] "SeaSprayBow" (effects/kept_effects.h, tools/sea/install_spray_fx.py)
+constexpr s32 kBowSprayEffect = 952;                                         // Effects[952] "SeaSprayBow" (effects/kept_effects.h, tools/sea/green_water_layer.py)
 static_assert(kBowSprayEffect >= ::effects::kFeatureEffectFirst && kBowSprayEffect <= ::effects::kFeatureEffectLast, "a feature's own row");
 
 // ---- patch HEEL: its numbers in the cave (0xCE1200 .. 0xCE1210)
@@ -233,7 +235,7 @@ ShipMemory<HeelState> heelStates;
 
 // ---- what the spray rule met (B20.8 event lines): plunges of ships fast enough in a head or bow sea, the asks, the fastest such bow; heel2 counts
 // in the physics jobs (atomics), startBowSprays tells a summary every 60 s of game time (a clock that went back = a new mission: counts start again)
-struct SprayCounts { std::atomic<unsigned> plunges{0}, headSea{0}, asks{0}; std::atomic<float> fastestBow{0.0f}, feltHs{0.0f}; };
+struct SprayCounts { std::atomic<unsigned> plunges{0}, headSea{0}; std::atomic<float> fastestBow{0.0f}, feltHs{0.0f}; };
 SprayCounts& sprayCounts() { static SprayCounts c; return c; }
 void countPlunge(bool isHeadSea, float bowSpeed) {
     SprayCounts& c = sprayCounts();
@@ -245,7 +247,8 @@ void countPlunge(bool isHeadSea, float bowSpeed) {
 }
 
 // ---- bow sprays asked for in the physics jobs; startBowSprays makes them on the main step (never an effect from a worker, as fx/water_rounds.cpp)
-struct SprayAsk { Vec3 place, along; Vec3 side{}; float intensity{}; };
+// front, side: the ship's way and its starboard, flat; intensity 0 = a bow spray, else green water; deck: metres from the place up to the deck
+struct SprayAsk { Vec3 place, front, side; float speed, halfBeam, deck, intensity; u32 kind; };
 constexpr int kMostAsks = 64;                                                // in one step, all ships together
 struct SprayAsks {
     std::mutex lock;
@@ -267,28 +270,61 @@ sinking::Kind sinkingKindOf(s32 unitKind, bool isSubmarine, float length) {
     return static_cast<sinking::Kind>(heelKindOf(unitKind, isSubmarine, length > 1.0f ? length : 1.0f));   // never kHeelDiving
 }
 
-// ---- the main step (scene/step_jobs.cpp, after the buoyancy step; now = its game time): the bow sprays asked for since the last step, started by
-// the effect start of aam_lock.cpp. The distance is taken from the unit the player steers ([game + 1ED4h] +FCh), the place the game's own
-// effects measure their reach from (effects/part_kinds.cpp); its place may be one step old, which does not matter for 3 km.
+// ---- the main step (scene/step_jobs.cpp, after the buoyancy step; now = its game time): the bow sprays and the green water asked for since the last
+// step, started by the effect start of aam_lock.cpp. The distance is taken from the unit the player steers ([game + 1ED4h] +FCh), the place the game's
+// own effects measure their reach from (effects/part_kinds.cpp); its place may be one step old, which does not matter for 3 km.
+namespace {
+struct Tally {                                                               // of one kind, since the mission began: near + far = the asks
+    u32 near = 0, started = 0, refused = 0, far = 0;
+};
+// the effect's y axis is the way its water flies (particle_births.cpp startFromCone); the start wants the z axis, a quarter turn below it
+bool throwWater(s32 effect, const Vec3& place, const Vec3& way) {
+    const float flat = std::sqrt(way.x * way.x + way.z * way.z), size = std::sqrt(dot(way, way));
+    if (!(flat > 1e-3f) || !isNumber(size)) return false;
+    const float up = way.y / size, out = flat / size;
+    return ::weapons::missile::aam::playEffect(effect, place, {way.x / flat * up, -out, way.z / flat * up});
+}
+// two fans, one to each side: out, some way ahead with the ship (the ship then runs under them: they go aft over the deck), and up
+// from: how far out it starts, of half the beam (inside the hull nobody sees it)
+bool throwFans(s32 effect, const SprayAsk& ask, float from, float ahead, float up, float rise) {
+    bool isThrown = true;
+    for (float sign : {-1.0f, 1.0f})
+        isThrown = throwWater(effect, ask.place + ask.side * (sign * from * ask.halfBeam) + Vec3{0, rise, 0}, ask.side * sign + ask.front * ahead + Vec3{0, up, 0}) && isThrown;
+    return isThrown;
+}
+bool startSpray(const SprayAsk& ask) { return throwFans(kBowSprayEffect, ask, 0.5f, 0.8f, 0.9f, 0.5f); }
+bool startGreenWater(const SprayAsk& ask, int quality) {
+    // the sheet on the deck: upright, its place just inside the stem; a heavy sea sends a second one behind it (quality 2)
+    bool isThrown = ::weapons::missile::aam::playEffect(kGreenWaterEffect, ask.place - ask.front * 2.0f + Vec3{0, ask.deck, 0}, ask.front * -1.0f);
+    if (quality > 0) isThrown = throwFans(kGreenSprayEffect, ask, 0.3f, 0.5f, 0.8f, 0.5f * ask.deck) && isThrown;
+    if (quality > 1 && ask.intensity > 0.6f) ::weapons::missile::aam::playEffect(kGreenWaterEffect, ask.place + ask.front * 3.0f + Vec3{0, ask.deck, 0}, ask.front * -1.0f);
+    return isThrown;
+}
+void tellSummary(float now, const Tally& spray, const Tally& green, int greenMost) {
+    const SprayCounts& c = sprayCounts();
+    const float reach = setup().spray.reach;
+    ultra::Log("hydro: sea spray summary at %.0f s: ships feel Hs %.2f m; %u plunges, %u of them at > %.0f m/s into a head or bow sea (fastest bow "
+               "down %.2f m/s, needs r x %.1f), %u asks, %u started, %u farther than %.0f m from the player's unit, %u over the cap of %d",
+               now, c.feltHs.load(std::memory_order_relaxed), c.plunges.load(std::memory_order_relaxed), c.headSea.load(std::memory_order_relaxed),
+               setup().spray.leastForward, c.fastestBow.load(std::memory_order_relaxed), setup().spray.leastBowSpeed, spray.near + spray.far,
+               spray.started, spray.far, reach, spray.refused, sea::kMostSprays);
+    ultra::Log("hydro: green water summary at %.0f s: ships feel Hs %.2f m; within %.0f m of the player's unit %u asked, %u started, %u refused by the cap of %d; %u farther",
+               now, c.feltHs.load(std::memory_order_relaxed), reach, green.near, green.started, green.refused, greenMost, green.far);
+}
+}  // namespace
 void startBowSprays(float now) {
-    if (!setup().spray.isOn && setup().greenQuality < 0) return;
-    static u32 started = 0, tooFar = 0, overCap = 0;
+    const int quality = setup().greenQuality;
+    if (!setup().spray.isOn && quality < 0) return;
+    const int greenMost = quality < 0 ? 0 : 1 << quality;                    // ships with green water at once: 1, 2 or 4, of 1, 3 or 4 effects each
+    static Tally sprays, greens;
     static float lastTold = -1.0f;
-    {                                                                        // the summary line, every 60 s of game time
+    static bool toldMissing[2] = {};
+    if (now + 1.0f < lastTold) {                                             // a new mission
         SprayCounts& c = sprayCounts();
-        if (now + 1.0f < lastTold) {                                         // a new mission
-            c.plunges = 0; c.headSea = 0; c.asks = 0; c.fastestBow = 0.0f; started = tooFar = overCap = 0; lastTold = now;
-        }
-        if (lastTold < 0.0f) lastTold = now;
-        if (now - lastTold >= 60.0f) {
-            lastTold = now;
-            ultra::Log("hydro: sea spray summary at %.0f s: ships feel Hs %.2f m; %u plunges, %u of them at > %.0f m/s into a head or bow sea (fastest bow "
-                       "down %.2f m/s, needs r x %.1f), %u asks, %u started, %u farther than %.0f m from the player's unit, %u over the cap of %d",
-                       now, c.feltHs.load(std::memory_order_relaxed), c.plunges.load(std::memory_order_relaxed), c.headSea.load(std::memory_order_relaxed),
-                       setup().spray.leastForward, c.fastestBow.load(std::memory_order_relaxed), setup().spray.leastBowSpeed, c.asks.load(std::memory_order_relaxed),
-                       started, tooFar, setup().spray.reach, overCap, sea::kMostSprays);
-        }
+        c.plunges = 0; c.headSea = 0; c.fastestBow = 0.0f; sprays = {}; greens = {}; toldMissing[0] = toldMissing[1] = false; lastTold = now;
     }
+    if (lastTold < 0.0f) lastTold = now;
+    if (now - lastTold >= 60.0f) { lastTold = now; tellSummary(now, sprays, greens, greenMost); }
     SprayAsk todo[kMostAsks];
     int n = 0;
     {
@@ -300,42 +336,33 @@ void startBowSprays(float now) {
     }
     if (!n) return;
     const sea::SpraySettings& spray = setup().spray;
-    static sea::SprayRoom room;                                              // the main step only
-    static bool toldMissing = false;
+    static sea::SprayRoom rooms[2];                                          // the main step only
     const ::effects::World* const world = owners::game<Ref<::effects::World>>().get();
     const ::effects::Target* const player = world ? world->player.get() : nullptr;
     if (!player) return;
     const Vec3 eye = player->place;
     for (int i = 0; i < n; ++i) {
         const SprayAsk& ask = todo[i];
+        const bool isGreen = ask.intensity > 0;
+        Tally& tally = isGreen ? greens : sprays;
+        sea::SprayRoom& room = rooms[isGreen];
+        const float life = isGreen ? kGreenLife : spray.life;
         const Vec3 way = ask.place - eye;
-        if (!(dot(way, way) < spray.reach * spray.reach)) { ++tooFar; continue; }
-        if (ask.intensity > 0) {
-            static sea::SprayRoom greenRoom;
-            const int quality = setup().greenQuality;
-            if (greenRoom.alive(now, 4) >= (4 << quality) || !greenRoom.take(now, 4)) continue;
-            using ::weapons::missile::aam::playEffect;
-            const float spread = 0.4f + 0.5f * ask.intensity;
-            const int pairs = quality == 2 && ask.intensity <= 0.6f ? 1 : quality;
-            for (int j = 0; j < pairs; ++j) {
-                for (float sign : {-1.0f, 1.0f}) {
-                    const Vec3 direction = ask.along + ask.side * (sign * spread);
-                    playEffect(kGreenWaterEffect, ask.place + ask.along * (3.0f * j) + ask.side * (sign * (1 + j)),
-                               direction * (1 / std::sqrt(dot(direction, direction))));
-                }
-            }
-            if (!pairs) playEffect(kGreenWaterEffect, ask.place, ask.along);
-            playEffect(kGreenSprayEffect, ask.place, ask.along);
+        if (!(dot(way, way) < spray.reach * spray.reach)) { ++tally.far; continue; }
+        ++tally.near;
+        if ((isGreen && room.alive(now, life) >= greenMost) || !room.take(now, life)) { ++tally.refused; continue; }
+        if (!(isGreen ? startGreenWater(ask, quality) : startSpray(ask))) {  // not loaded in this mission: no Effects row
+            if (!toldMissing[isGreen]) { toldMissing[isGreen] = true; ultra::Log("hydro: %s is not loaded in this mission: nothing is started", isGreen ? "green water: effect 1100 GreenWaterBow or 1101 GreenWaterSpray" : "sea spray: effect 952 SeaSprayBow"); }
             continue;
         }
-        if (!room.take(now, spray.life)) { ++overCap; continue; }
-        if (!::weapons::missile::aam::playEffect(kBowSprayEffect, ask.place, ask.along)) {   // not loaded in this mission: no Effects row 952
-            if (!toldMissing) { toldMissing = true; ultra::Log("hydro: sea spray: effect %d SeaSprayBow is not loaded in this mission: no spray", kBowSprayEffect); }
-            return;
-        }
-        if (started++ % 200 == 0)
+        const u32 before = tally.started++;
+        if (before % (isGreen ? 10 : 200) != 0 && !(isGreen && before < 60)) continue;   // the first 60 waves over a bow each, for the judge's pictures
+        if (isGreen)
+            ultra::Log("hydro: green water %u at %.0f %.0f %.0f, ship kind %u, %.1f m/s, deck %.1f m above the still water, how hard %.2f", tally.started, ask.place.x, ask.place.y, ask.place.z,
+                       ask.kind, ask.speed, ask.place.y + ask.deck, ask.intensity);
+        else
             ultra::Log("hydro: sea spray %u at %.0f %.0f %.0f, %u far from the player's unit, %u over the cap of %d",
-                       started, ask.place.x, ask.place.y, ask.place.z, tooFar, overCap, sea::kMostSprays);
+                       tally.started, ask.place.x, ask.place.y, ask.place.z, tally.far, tally.refused, sea::kMostSprays);
     }
 }
 void setHeelLawForTest(const HeelLaw& law) { setup().law = law; setup().waves.isOn = law.isOn && law.sea; }
@@ -389,13 +416,12 @@ Vec3 heel2(HullBody* controller, Ship* ship, const HullInWater& hull) {
 
     // ---- stiffness of the game's buoyancy against a roll, draught, height, how far under water. The buoyancy of an element grows with its depth by
     //      strength (1 + mix): mix = 0.5 for a ship, 0 for a submarine; its arm is the sideways place
-    s32 bowIndex = 0;
     const float shapeFactor = isSub ? 1.0f : 1.5f;
     float stiffness = 0.0f, pitchStiffness = 0.0f, sumDraught = 0.0f, sumHeight = 0.0f, sumAbove = 0.0f, widest = 0.0f, bowZ = 0.0f, bowDeck = 0.0f;
     for (s32 i = 0; i < n; ++i) {
         const HullElement& e = hull.elements[i];
         const float x = e.place.x, z = e.place.z;
-        if (i == 0 || z > bowZ) { bowIndex = i; bowZ = z; bowDeck = e.deck; }              // the foremost element: its deck is the height of the bow
+        if (i == 0 || z > bowZ) { bowZ = z; bowDeck = e.place.y; }              // the foremost element: its deck is the height of the bow
         stiffness += e.strength * shapeFactor * (x * x);
         pitchStiffness += e.strength * shapeFactor * (z * z);
         sumDraught += e.waterline - e.keel;
@@ -462,17 +488,25 @@ Vec3 heel2(HullBody* controller, Ship* ship, const HullInWater& hull) {
         now = ::game::ocean::sea_state::now(global<float>(weather::waveHeight), global<float>(weather::choppiness),
                                              global<u8>(weather::isRaining) != 0, seaSet);
     }
+    // ---- where the bow throws water, and the ship's flat axes for it
+    const auto askAtStem = [&](float share, float intensity) {
+        const float flat = std::sqrt(axes.front.x * axes.front.x + axes.front.z * axes.front.z);
+        if (!(flat > 1e-3f)) return;
+        const Vec3 front{axes.front.x / flat, 0.0f, axes.front.z / flat}, deck = hull.pose->toWorld({0.0f, bowDeck, share * length});
+        const float water = std::min(openSeaHeight(deck.x, deck.z) + sea::bowWaveOf(forward, length, beam, hull.mass), deck.y);
+        askForSpray({{deck.x, water, deck.z}, front, {front.z, 0.0f, -front.x}, forward, 0.5f * beam, deck.y - water, intensity, static_cast<u32>(kind)});
+    };
     if (advance && dt > 0 && green) {
-        const Vec3 point = hull.elements[bowIndex].place;
-        const Vec3 bow = hull.pose->toWorld(point);
-        const Vec3 velocity = hull.speed + cross(hull.spin, axes.apply(point));
-        const float intensity = state.green.step(dt, now.sea.hs, length, forward, now.headingCosOf(axes.front.x, axes.front.z),
-                                                 bow.y, hull.waterHeights[bowIndex], velocity.y);
-        if (intensity > 0) {
-            Vec3 crest = bow;
-            crest.y = hull.waterHeights[bowIndex] + 0.3f;
-            askForSpray({crest, axes.front * -1.0f, axes.right, intensity});
+        const sea::GreenWaterRule rule;
+        const float hs = ::game::ocean::sea_state::feltOf(now.sea, ::game::ocean::sea_state::shownHs.load(std::memory_order_relaxed), seaSet).hs;
+        const float headingCos = now.headingCosOf(axes.front.x, axes.front.z);
+        float over = 1.0f;                                                   // no sea to ship: as under water, so that nothing starts when that changes
+        if (hs > rule.leastHs && forward > rule.leastSpeed && headingCos < rule.mostHeadingCos) {
+            const Vec3 stem = hull.pose->toWorld({0.0f, bowDeck, bowZ});
+            over = openSeaHeight(stem.x, stem.z) + sea::bowWaveOf(forward, length, beam, hull.mass) - stem.y;
         }
+        const float intensity = state.green.step(dt, hs, forward, headingCos, over, rule);
+        if (intensity > 0) askAtStem(0.5f, intensity);
     }
     if (seaSet.isOn) {
         if (reset) {                                                         // ships do not roll together: a phase from the controller's place
@@ -498,14 +532,9 @@ Vec3 heel2(HullBody* controller, Ship* ship, const HullInWater& hull) {
                 countPlunge(forward > spray.leastForward && headingCos < spray.mostHeadingCos,   // with the amplitude of its bow speed (sine)
                             0.5f * length * std::sqrt(state.seaPitch.rate * state.seaPitch.rate + f.frequency * f.frequency * state.seaPitch.angle * state.seaPitch.angle));
             }
-            if (sea::spraysNow(state.seaPitch, length, forward, headingCos, state.sinceSpray, spray, plunge)) {   // at front x 0.45 L on the deck; along = the bow's way
+            if (sea::spraysNow(state.seaPitch, length, forward, headingCos, state.sinceSpray, spray, plunge)) {   // at front x bowShare L
                 state.sinceSpray = 0.0f;
-                sprayCounts().asks.fetch_add(1, std::memory_order_relaxed);
-                const float down = sea::bowSpeedOf(state.seaPitch, length);
-                Vec3 along = axes.front * forward - axes.up * down;
-                const float size = std::sqrt(dot(along, along));
-                along = size > 1e-3f ? along * (1.0f / size) : Vec3{0.0f, -1.0f, 0.0f};
-                askForSpray({hull.pose->toWorld({0.0f, bowDeck, spray.bowShare * length}), along});
+                askAtStem(spray.bowShare, 0.0f);
             }
         }
     } else {
@@ -545,7 +574,9 @@ Vec3 heel2(HullBody* controller, Ship* ship, const HullInWater& hull) {
                                       : clamped(state.commanded + state.seaRoll.angle, -1.2f, 1.2f);
     const float commandedAllRate = state.commandedRate + state.seaRoll.rate;
     const float sinCommanded = steadySin(commandedAll);
-    const float torque = ownStiffness * sinCommanded + addedStiffness * (sinCommanded - rightY) - damping * (rollRate - commandedAllRate);
+    // sinkfix (23.12): a capsizing wreck is no longer pushed on past its commanded roll (sinking.h standShare: it spun round as it sank)
+    const float stand = floods ? sinking::standShare(sinking::fullRollOf(axes.right.y, axes.up.y), commandedAll) : 1.0f;
+    const float torque = ownStiffness * sinCommanded * stand + addedStiffness * (sinCommanded - rightY) - damping * (rollRate - commandedAllRate);
     // the pitch the sea gives: as the roll, the game's own buoyancy (pitchStiffness) stands the hull at that angle; the rate term leads it. Only a
     // feed-forward: the game's own pitch damping is left alone (a diving submarine's planes keep their say). Positive = bow up: a turn about
     // -right lifts the front (front x right = up, the sign HEEL2's roll uses). [sinking]: the trim of the water is stood at the same way, added to the

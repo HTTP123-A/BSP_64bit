@@ -23,6 +23,7 @@ These rules apply to every clean module (one module per subsystem). `tools/build
 - Field offsets of game structs become named struct fields: views of the game's memory (Legacy32_ views) with `AT(Type, field, 0x3F4)` checks.
   - Do not write `at<float>(gun, 0x3F4)` or `base + 0x3F4` in code.
   - The offset inside the layout declaration (`AT`, `FIELD`, `MORE`, `unknown3F4[0x10]` padding, `static_assert`) stays hex, so that it matches the disassembly.
+  - Code that holds an object only as an address (`at<u32>(unit + kClass)`): the offset is `offsetof(exe_fields::Unit, unitClass)` from `own/shared/exe_fields.h`. Add a field there, not a hex constant in the `.cpp`.
   - Fields that are not understood yet are named `unknownXXX` and marked with `?`.
 - Hex is allowed only for bit masks and flags, each named per bit: `kLockGuns = 0x1, kLockTorpedoes = 0x4`. The check accepts a hex number on a line that uses a bit operator (`& | ^ ~ << >>`) or whose names say flag, mask or bit.
 

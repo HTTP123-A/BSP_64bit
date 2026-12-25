@@ -71,7 +71,7 @@ IMP(d3dx9_40, D3DXGetShaderConstantTable, 2) {
     const u32 t = gmalloc(HEAD + 48 * n + bytes + 4, true); if (!t) RET32(E_OUTOFMEMORY); const u32 copy_at = t + HEAD + 48 * n, none = copy_at + bytes; if (bytes) memcpy(gp(copy_at), tab, bytes); auto str = [&](u32 off) { return off && off < bytes ? copy_at + off : none; };
     m32(t) = g_ct; m32(t + 4) = 1; m32(t + 8) = h ? str(h[1]) : none; m32(t + 12) = h ? h[2] : 0; m32(t + 16) = n;
     for (u32 i = 0; i < n; ++i) {                                  // D3DXSHADER_CONSTANTINFO: Name, set/index, count/-, TypeInfo, DefaultValue; D3DXSHADER_TYPEINFO: class/type, rows/columns, elements/members, members
-        const u8* e = tab + h[4] + 20 * i; u32 w[5]; memcpy(w, e, 20); u16 ty[6]{}; if (w[3] + 12 <= bytes) memcpy(ty, tab + w[3], 12); const u32 comps = (u32)ty[2] * ty[3], el = std::max<u32>(1, ty[4]);
+        const u8* e = tab + h[4] + 20 * i; u32 w[5]; memcpy(w, e, 20); u16 ty[6]{}; if (w[3] <= bytes && bytes - w[3] >= 12) memcpy(ty, tab + w[3], 12); const u32 comps = (u32)ty[2] * ty[3], el = std::max<u32>(1, ty[4]);
         const u32 d[12] = {str(w[0]), w[1] & 0xFFFF, w[1] >> 16, w[2] & 0xFFFF, ty[0], ty[1], ty[2], ty[3], ty[4], ty[5], comps * el * 4, w[4] && w[4] < bytes ? copy_at + w[4] : 0}; memcpy(gp(t + HEAD + 48 * i), d, 48);
     }
     m32(out) = t; RET32(0);

@@ -53,7 +53,8 @@ u8 Session_DispatchEntityKindMessage(Session* self, Object_2* object, s32* to) {
         auto* unitGroup_284 = pointer<UnitGroup>(::units::roleOf(self).group);
         if (unitGroup_284) {
             exe::UnitGroup_ApplyFormationShape(unitGroup_284, object->field_20.field_0);
-            const s32 memberCount = pointer<UnitGroup>(::units::roleOf(self).group)->memberCount;
+            // memreview: a ship may have joined since the message was written: it brings places for as many as there were then
+            const s32 memberCount = std::min(pointer<UnitGroup>(::units::roleOf(self).group)->memberCount, at<s32>(object, 0x24));
             if (memberCount > 0) {
                 s32 value2 = 0;
                 s32 value3 = 0;

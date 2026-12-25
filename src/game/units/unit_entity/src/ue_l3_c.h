@@ -342,6 +342,10 @@ template <class R, class E> void l3c_stationary_on_wrecked_851850(E& e, u32 s) {
             if (it == e.r32(lst + 4)) l3c_cv(e, l3c_kInvalidParam, 0, {});   // 8518EB
             const u32 o3 = e.r32(s + 0x19C);                            // 8518F5
             const u32 n = e.r32(o3 + 0xF8);
+            if (n >= 10) {                                              // memreview: own/ships/loose_parts.h
+                x32::glog("model: more than 10 collision parts outside of its damage groups, the rest is left out");
+                break;
+            }
             e.w32(o3 + n * 4 + 0xD0, it + 8);                           // 851904
             e.w32(o3 + 0xF8, e.r32(o3 + 0xF8) + 1);
             if (it == e.r32(lst + 4)) l3c_cv(e, l3c_kInvalidParam, 0, {});   // 851912
@@ -917,6 +921,10 @@ template <class E> u32 l3c_vclass_get_or_create_964790(E& e, u32 idx, u32 edx) {
     constexpr u32 kReg = ::game::exe::fn::mission::unitClasses, kResize = ::game::exe::fn::vehicleClassRegistry::resizeCache, kAssign = ::game::exe::fn::other::BSP_NativeString_Assign, kGetByName = ::game::exe::fn::lua::byName, kDtor = ::game::exe::fn::lua::end;
     constexpr u32 kIntOr = ::game::exe::fn::luaReference::getIntegerOrDefault, kEq = ::game::exe::fn::nativeString::equalsCStringInsensitive, kAlloc = ::game::exe::fn::other::BSP_Memory_AllocZeroed, kSelf = ::game::exe::fn::unitClass::byNumber;
     const u8 dl = (u8)edx;
+    if (idx >= 0x800) {                                                     // memreview: the list has 2048 places; the number comes from scripts and class rows
+        x32::glog("unit class %d: there is no such number", (i32)idx);
+        return 0;
+    }
     const u32 slot2c = e.r32(l3c_ci(e, kReg, 0, {}) + idx * 4 + 0x10);  // 9647C0
     const u32 slot = e.r32(l3c_ci(e, kReg, 0, {}) + idx * 4 + 0x10);    // 9647CD
     {
@@ -1000,6 +1008,8 @@ template <class E> u32 l3c_vclass_get_or_create_964790(E& e, u32 idx, u32 edx) {
             }
         }
         if (!found) {                                                   // 96525B
+            const char* const type = reinterpret_cast<const char*>(uintptr_t(e.r32(sT + 4)));
+            x32::glog("unit class %u: VehicleClass has no such row or its Type \"%s\" is no kind of unit; nothing of it can be made", slot, e.r32(sT) ? type : "");
             l3c_cv(e, ::game::exe::fn::other::BSP_NativeString_DestroyStorage, sT, {});                                // NativeString_DestroyStorage
             l3c_cv(e, kDtor, l38, {});
             l3c_cv(e, kDtor, l54, {});

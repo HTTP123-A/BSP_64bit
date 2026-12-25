@@ -1,0 +1,8 @@
+mission	kind	reason
+IJN17	primary	the order to bring the transports through is tested by the script, but has no objective of its own on the HUD; only the briefing can tell it
+USN19	secondary	the page has the one that always comes (the escorts of Yamato); of the other six the script draws a few at random in each game
+JM14	hidden	the page's own list is empty; sweepdata repaired the function that completes it (it gave a primary objective instead), so it comes up on the HUD and can be won
+ESMP07	primary	the second line tells the rule that ends the mission (either battleship lost), which the script tests without an objective
+USNRM01	hidden	script fault: the hidden objective is defined, but the script never gives it to the player (only "failed", lines 1599 and 1637)
+TRN1	secondary	dead entry: the script defines it, but never gives, completes or fails it
+TRN3	secondary	dead entry: the script defines it, but never gives, completes or fails it

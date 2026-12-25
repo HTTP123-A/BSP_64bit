@@ -183,7 +183,7 @@ void Scoring::recordFailure(Unit* victim, const Hit* hit, s32 component) {
     constexpr s32 kPart8 = 8;                                             // ? the rudder
     if ((*owners::game<Ref<Game>>().get()).sessionMode == kClient || !hit->source) return;
     Shot* shot = shotOf(hit);
-    if (!shot->isFailureCounted && isPlayer(shot->player)) {
+    if (shot && !shot->isFailureCounted && isPlayer(shot->player)) {        // memreview: a kamikaze boat has no shot (as in recordHit): the exe read address 21h
         const Unit* shooter = shot->shooter.get();
         if (shooter) {
             const u32 gunner = (&shooter->commander)[call<s32>(exe::fn::mission::weaponSlot, shot->kind.get())];

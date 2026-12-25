@@ -167,8 +167,9 @@ inline bool __fastcall isModelFinished(ParticleModel* self, Edx) {
 // ---- the model as a part of an effect
 inline void __fastcall updateModelPart(ModelInstance* self, Edx, float dt, const Camera* camera) {
     constexpr int32_t kThirdWay = 3;
+    if (self->model == nullptr) return;                                     // memreview: Particle = {}: a part without a model (here and below)
     updateParticleModel(self->model, dt, camera->drawKind == kThirdWay);
 }
-inline void __fastcall setModelStrength(ModelInstance* self, Edx, float value) { self->model->strength = value; }
-inline void __fastcall setModelOpacity(ModelInstance* self, Edx, const char* particle, float value) { setParticleOpacity(self->model, particle, value); }
+inline void __fastcall setModelStrength(ModelInstance* self, Edx, float value) { if (self->model != nullptr) self->model->strength = value; }
+inline void __fastcall setModelOpacity(ModelInstance* self, Edx, const char* particle, float value) { if (self->model != nullptr) setParticleOpacity(self->model, particle, value); }
 }  // namespace effect::particles

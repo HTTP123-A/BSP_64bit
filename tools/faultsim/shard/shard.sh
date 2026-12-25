@@ -50,8 +50,10 @@ ssh_of() { case $1 in pctest) echo pctest;; a40) echo "$A40_SSH";; esac; }
 # threads now: a40 by its load
 declare -A CAP; TOT=0
 for hc in ${HOSTS//,/ }; do h=${hc%%:*}; c=${hc##*:}
+  if [ $h = a40 ]; then g=$(ssh -o ConnectTimeout=10 "$A40_SSH" 'bash ~/bsp_farm/bin/disk_guard.sh shard' 2>&1 < /dev/null) || { echo "a40 left out: $(echo "$g" | tail -1)"; continue; }; fi   # 23.12 disk guard (tools/a40/disk_guard.sh): bspfs/ folders untouched 2 days go, then >= 40 GB free on the A40's shared /E
   if [ $h = a40 ]; then l=$(ssh -o ConnectTimeout=10 "$A40_SSH" "cut -d' ' -f1 /proc/loadavg" 2>/dev/null | cut -d. -f1); [ -z "$l" ] && { echo "a40 not reachable: left out"; continue; }; m=$(ssh -o ConnectTimeout=10 "$A40_SSH" "awk '/MemAvailable/ {print int(\$2/1048576)}' /proc/meminfo" 2>/dev/null); f=$((112 - l - 8)); [ $f -lt $c ] && c=$f; [ $c -gt ${A40_MAX:-100} ] && c=${A40_MAX:-100}; [ -n "$m" ] && [ $((m / 2)) -lt $c ] && c=$((m / 2)); [ $c -lt 1 ] && { echo "a40 busy (load $l, $m GB free): left out"; continue; }; fi   # owner 16.12: up to 100 cores, 2 GB per judge worker, back off under the other users' load
   if [ $h = pctest ]; then ssh -o ConnectTimeout=10 pctest true 2>/dev/null || { echo "pctest not reachable: left out"; continue; }; [ $c -gt ${PCTEST_MAX:-4} ] && c=${PCTEST_MAX:-4}; fi   # 4 of 8: the Linux host gate runs there too (its CPU alarms)
+  if [ $h = big ] && [ -d ~/bsp_ci/playguard ]; then g=$(python3 -B ~/bsp_ci/playguard/playing_linux.py --quiet --ensure-watcher 2>&1); [ $? = 1 ] || { echo "big left out: $(echo "$g" | tail -1)"; continue; }; fi   # 23.12 play guard: only "nobody plays" (exit 1) lets work start on the owner's desktop
   [ $h = big ] && [ $c -gt 14 ] && c=14
   [ $c -lt 1 ] && { echo "$h: no free threads now: left out"; continue; }
   CAP[$h]=$c; TOT=$((TOT + c)); done

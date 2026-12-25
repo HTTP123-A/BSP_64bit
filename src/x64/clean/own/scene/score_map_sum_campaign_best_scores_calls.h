@@ -12,7 +12,7 @@ inline s32 NativeString_FromInt(Word self, Word a1) { return callVia<s32>(k3_004
 inline s32 NativeString_Concat(Word self, Word a1, Word a2) { return callVia<s32>(k3_004261A0, game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
 inline s32 NativeString_ConcatInt(Word self, Word a1, Word a2) { return callVia<s32>(k3_004263B0, game::exe::fn::other::BSP_NativeString_ConcatInt, self, {a1, a2}); }
 inline s32 NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00469840, game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
-inline u8 NativeString_HasPrefixAt(Word self, Word a1, Word a2) { return callVia<u8>(k3_00553C80, game::exe::fn::other::BSP_NativeString_HasPrefixAt, self, {a1, a2}); }
+inline u8 NativeString_HasPrefixAt(Word self, Word a1, Word a2) { return callVia<u8>(k3_00553C80, game::exe::fn::text::hasPrefixAt, self, {a1, a2}); }
 inline Object_5* STL_MissionScoreMap_Index(Word self, Word a1) { return callVia<Object_5*>(k3_00594A70, game::exe::fn::script::STL_MissionScoreMap_Index_00594a70, self, {a1}); }
 }
 }

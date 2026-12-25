@@ -20,7 +20,7 @@ inline s32 Session_SendToUnmutedPlayers(Word self, Word a1, Word a2, Word a3, Wo
 inline s32 Session_SendToTeamUnmuted(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00770D40, game::exe::fn::network::BSP_Session_SendToTeamUnmuted, self, {a1, a2, a3, a4, a5}); }
 inline s32 Session_HostRefreshScene(Word self, Word a1) { return callVia<s32>(k3_007717A0, game::exe::fn::network::BSP_Session_HostRefreshScene, self, {a1}); }
 inline s32 Session_OnPeerRemoved(Word self, Word a1) { return callVia<s32>(k3_00772EC0, game::exe::fn::network::BSP_Session_OnPeerRemoved, self, {a1}); }
-inline s32 function_773740(Word self, Word a1) { return callVia<s32>(k3_00773740, game::exe::fn::other::fn_773740, self, {a1}); }
+inline s32 function_773740(Word self, Word a1) { return callVia<s32>(k3_00773740, game::exe::fn::text::growNetworkNames, self, {a1}); }
 inline s32 function_774150(Word self, Word a1) { return callVia<s32>(k3_00774150, game::exe::fn::network::fn_774150, self, {a1}); }
 inline s32 Session_OnPeerAdded(Word self, Word a1) { return callVia<s32>(k3_00774AB0, game::exe::fn::network::BSP_Session_OnPeerAdded, self, {a1}); }
 inline SessionMessage* SessionMessage_VOICEDATA_ConstructFromPacket(Word self, Word a1) { return callVia<SessionMessage*>(k3_00774DC0, game::exe::fn::sound::BSP_SessionMessage_VOICEDATA_ConstructFromPacket, self, {a1}); }
@@ -33,5 +33,5 @@ inline s32 MNetworkServer_KickTimedOutPeers(Word self, Word a1) { return callVia
 inline s32 MNetworkClient_CheckServerSilence(Word self, Word a1) { return callVia<s32>(k3_007850E0, game::exe::fn::network::BSP_MNetworkClient_CheckServerSilence, self, {a1}); }
 inline s32 MNetworkClient_MergePendingHosts(Word self) { return callVia<s32>(k3_00785CC0, game::exe::fn::network::BSP_MNetworkClient_MergePendingHosts, self); }
 inline s32 PlayerRecord_StampVoiceTime(Word self, Word a1) { return callVia<s32>(k3_007F7490, game::exe::fn::sound::BSP_PlayerRecord_StampVoiceTime, self, {a1}); }
-inline s32 GameSettings_GetLanguageName(Word self) { return callVia<s32>(k3_008D4870, game::exe::fn::other::BSP_GameSettings_GetLanguageName, self); }
+inline s32 GameSettings_GetLanguageName(Word self) { return callVia<s32>(k3_008D4870, game::exe::fn::settings::languageName, self); }
 }

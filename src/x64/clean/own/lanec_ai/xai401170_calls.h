@@ -59,13 +59,13 @@ inline Object_18* GameTuning_GetSingleton(Word self) { return callVia<Object_18*
 inline Vec3* Vector3f_SetRandomUnitDirection(Word self) { return callVia<Vec3*>(k3_00439950, game::exe::fn::planes::randomDirection, self); }
 inline bool NativeString_LessCaseInsensitive(Word a1, Word a2) { return callVia<bool>(k3_00443D00, game::exe::fn::other::BSP_NativeString_LessCaseInsensitive, 0, {a1, a2}); }
 inline s32 WeatherFloatMap_LowerBound(Word self, Word a1) { return callVia<s32>(k3_00443D60, game::exe::fn::ocean::BSP_WeatherFloatMap_LowerBound, self, {a1}); }
-inline s32 NativeString_ConstructCopy(Word self, Word edx_) { return callRegistersVia<s32>(k3_0044BCB0, game::exe::fn::other::BSP_NativeString_ConstructCopy, self, edx_); }
+inline s32 NativeString_ConstructCopy(Word self, Word edx_) { return callRegistersVia<s32>(k3_0044BCB0, game::exe::fn::text::constructStringCopy, self, edx_); }
 inline bool UnitClass_IsParkBomber(Word self) { return callVia<bool>(k3_0047B850, game::exe::fn::planes::isParkBomber, self); }
 inline s32 PooledStringList_AllocateSentinel() { return callVia<s32>(k3_004C3020, game::exe::fn::other::BSP_PooledStringList_AllocateSentinel, 0); }
 inline s32 PooledStringList_ClearStorage(Word self) { return callVia<s32>(k3_004D05E0, game::exe::fn::other::BSP_PooledStringList_ClearStorage, self); }
 inline s32 PooledStringList_Destruct(Word self) { return callVia<s32>(k3_004D28A0, game::exe::fn::other::BSP_PooledStringList_Destruct, self); }
 inline s32 function_5FD120(Word self, Word a1) { return callVia<s32>(k3_005FD120, game::exe::fn::other::fn_5FD120, self, {a1}); }
-inline s32 StringMapCI_NodeValue_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_005FF330, game::exe::fn::other::BSP_StringMapCI_NodeValue_Construct, self, {a1, a2}); }
+inline s32 StringMapCI_NodeValue_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_005FF330, game::exe::fn::text::constructNamedList, self, {a1, a2}); }
 inline Object_31* function_6000B0(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_31*>(k3_006000B0, game::exe::fn::other::fn_6000B0, self, {a1, a2, a3, a4}); }
 inline s32 function_68E0C0(Word self) { return callVia<s32>(k3_0068E0C0, game::exe::fn::other::fn_68E0C0, self); }
 inline s32 function_68E7E0() { return callVia<s32>(k3_0068E7E0, game::exe::fn::scene::fn_68E7E0, 0); }

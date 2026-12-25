@@ -3,6 +3,7 @@
 #include "xplanes6ceb70e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
+#include "own/scene/property_or_zero.h"
 
 namespace game::xplanes6ceb70e {
 namespace {
@@ -281,9 +282,9 @@ Object_18* AirField_ReadRunwayProperties(AirField* self) {
     const s32 value = value_4 - 1;
     if (value_4 == 1) {
         callVirtual(self, 74 /* Forward */, {exe::PropertyBag_GetSkill(self)});
-        auto* find = exe::ScenePropertyBag_Find(self->field_C0->scenePropertyBag_8, kText_RunwayWidth);
+        auto* find = ::scene::orZero(exe::ScenePropertyBag_Find(self->field_C0->scenePropertyBag_8, kText_RunwayWidth), "RunwayWidth");   // memreview
         const float x = find->field_4 != 0 ? find->field_C : float(s32(bitsOf(find->field_C)));
-        auto* find2 = exe::ScenePropertyBag_Find(self->field_C0->scenePropertyBag_8, kText_RunwayLength);
+        auto* find2 = ::scene::orZero(exe::ScenePropertyBag_Find(self->field_C0->scenePropertyBag_8, kText_RunwayLength), "RunwayLength");
         const float x2 = find2->field_4 != 0 ? find2->field_C : float(s32(bitsOf(find2->field_C)));
         exe::AirOpsBlock_SetRunwayDimensions(airOpsBlock, x, x2);
     }

@@ -7,7 +7,7 @@
 namespace game::xships887120e {
 constexpr u32 kTable_MissionLua = game::exe::var::rdata::rdata_D0E6F4;   // table of functions
 namespace exe {
-inline s32 function_4C8B80(Word self, Word a1, Word a2) { return callVia<s32>(k3_004C8B80, game::exe::fn::shared::fn_4C8B80, self, {a1, a2}); }
+inline s32 function_4C8B80(Word self, Word a1, Word a2) { return callVia<s32>(k3_004C8B80, game::exe::fn::awards::findCounter, self, {a1, a2}); }
 inline s32 LuaMachine_GetTop(Word self) { return callVia<s32>(k3_006B7E70, game::exe::fn::script::BSP_LuaMachine_GetTop, self); }
 inline s32 LuaVariantVector_PushBack(Word self, Word a1) { return callVia<s32>(k3_006EDF00, game::exe::fn::luaVariantVector::pushBack, self, {a1}); }
 inline s32 variant_clear(Word self) { return callVia<s32>(k3_00886920, game::exe::fn::other::variant_clear_00886920, self); }

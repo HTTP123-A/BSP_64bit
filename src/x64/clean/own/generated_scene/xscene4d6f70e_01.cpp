@@ -5,22 +5,6 @@
 
 namespace game::xscene4d6f70e {
 namespace {
-// 4D6F70
-// to polish: 7 places without a name
-StringAliasRecord* StringAliasRecord_CopyConstruct(StringAliasRecord* self, String* string) {
-    self->field_0 = 0;
-    self->field_4 = 0;
-    as<String>(self)->assign(*string);
-    exe::PooledStringList_CopyConstruct(&self->field_8, advance(string, 8));
-    self->field_14 = at<s32>(string, 20);
-    self->field_18 = at<s32>(string, 24);
-    self->field_1C = at<s32>(string, 28);
-    self->field_20 = at<s32>(string, 32);
-    self->field_24 = at<s32>(string, 36);
-    self->field_28 = at<s32>(string, 40);
-    return self;
-}
-
 // 4DA180
 void NativeResourceRecordVector_Reserve(Object_4* self, s32 arg1) {
     if (arg1 < 64) arg1 = 64;
@@ -387,7 +371,6 @@ void* EnumNodePool_Allocate14h(EnumNodePool* self) {
 void enter_4E2770(Cpu& c) { enterPrivate(c, 2, [&] { return Game_SetPendingScene(incoming<Game*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<s32>(c, 0), incomingArgument<s32>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::other::BSP_StringAliasRecord_CopyConstruct), "auto_scene", "StringAliasRecord_CopyConstruct", GAME_MEMBER(StringAliasRecord_CopyConstruct)},
     {EXE_ROW(fn::files::BSP_NativeResourceRecordVector_Reserve), "auto_scene", "NativeResourceRecordVector_Reserve", GAME_MEMBER(NativeResourceRecordVector_Reserve)},
     {EXE_ROW(fn::scene::SceneRecord_Construct), "auto_scene", "SceneRecord_Construct", GAME_MEMBER(SceneRecord_Construct)},
     {EXE_ROW(fn::scene::ResourceCache_RetainResource), "auto_scene", "ResourceCache_RetainResource", GAME_STDCALL(ResourceCache_RetainResource)},
@@ -398,9 +381,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::PatchIndexList_Reserve), "auto_scene", "PatchIndexList_Reserve", GAME_MEMBER(PatchIndexList_Reserve)},
     {EXE_ROW(fn::scene::SharedArray1C_Reserve), "auto_scene", "SharedArray1C_Reserve", GAME_MEMBER(SharedArray1C_Reserve)},
     {EXE_ROW(fn::scene::SharedArray4_Reserve), "auto_scene", "SharedArray4_Reserve", GAME_MEMBER(SharedArray4_Reserve)},
-    {EXE_ROW(fn::other::BSP_EnumNodePool_Allocate14h), "auto_scene", "EnumNodePool_Allocate14h", GAME_MEMBER(EnumNodePool_Allocate14h)},
+    {EXE_ROW(fn::namedTable::allocateNode), "auto_scene", "EnumNodePool_Allocate14h", GAME_MEMBER(EnumNodePool_Allocate14h)},
 };
-extern "C" const x32::Fn k3a_004D6F70 = GAME_MEMBER(StringAliasRecord_CopyConstruct); extern "C" void k3_004D6F70(x32::Cpu& c) { k3a_004D6F70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004DA180 = GAME_MEMBER(NativeResourceRecordVector_Reserve); extern "C" void k3_004DA180(x32::Cpu& c) { k3a_004DA180(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004E6B30 = GAME_REGISTERS(SceneUnit_ApplyCommandProperty); extern "C" void k3_004E6B30(x32::Cpu& c) { k3a_004E6B30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004E7C00 = GAME_MEMBER(EnumNodePool_Allocate14h); extern "C" void k3_004E7C00(x32::Cpu& c) { k3a_004E7C00(c); }   // K3 direct target

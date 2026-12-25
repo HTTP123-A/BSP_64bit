@@ -12,7 +12,7 @@ inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callV
 inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 MissionScoring_GetCommitRecord(Word self) { return callVia<s32>(k3_004B4750, game::exe::fn::missionScoring::getCommitRecord, self); }
 inline s32 STL_NativeStringIntTree_IncrementIterator(Word self) { return callVia<s32>(k3_004FBD20, game::exe::fn::other::STL_NativeStringIntTree_IncrementIterator, self); }
-inline s32* STL_CaseInsensitiveStringIntMap_Index(Word self, Word a1) { return callVia<s32*>(k3_005070C0, game::exe::fn::other::STL_CaseInsensitiveStringIntMap_Index, self, {a1}); }
+inline s32* STL_CaseInsensitiveStringIntMap_Index(Word self, Word a1) { return callVia<s32*>(k3_005070C0, game::exe::fn::awards::counterFor, self, {a1}); }
 inline s32 MissionScoreRecord_Destruct(Word self) { return callVia<s32>(k3_00593570, game::exe::fn::script::BSP_MissionScoreRecord_Destruct, self); }
 inline s32 MissionScoreRecord_Assign(Word self, Word a1) { return callVia<s32>(k3_00593CA0, game::exe::fn::script::BSP_MissionScoreRecord_Assign, self, {a1}); }
 inline bool ScoreTable_IsBadgeEarned(Word self, Word a1, Word a2) { return callVia<bool>(k3_0090C000, game::exe::fn::other::BSP_ScoreTable_IsBadgeEarned, self, {a1, a2}); }

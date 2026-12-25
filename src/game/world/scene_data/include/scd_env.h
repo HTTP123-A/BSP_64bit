@@ -133,6 +133,18 @@ struct HarnessEnv {
         return r;
     }
 
+    // an object by value whose address the constructor hands on (an observer: the watched object's list points at it), behind two plain words: built
+    // where `target` finds it, ctor(ecx = room, source), then its class table. The harness has no argument area: the hook sees the words of a local.
+    void call_object(u32 ctor, u32 source, u32 bytes, u32 table, u32 first, u32 second, u32 target, u32 tecx) {
+        const u32 room = local(bytes);
+        call(ctor, room, &source, 1, RET_EAX);
+        w32(room, table);
+        u32 a[16] = {first, second};
+        const int n = (int)(bytes / 4u);
+        for (int i = 0; i < n && i < 14; ++i) a[2 + i] = r32(room + 4u * (u32)i);
+        call(target, tecx, a, 2 + n, RET_VOID);
+    }
+
     // Imports. The exe calls them through the IAT slot `iat`; the harness logs them under the IAT address.
     // Interlocked*: single-threaded harness -> plain read-modify-write, then a log entry (the exe stub logs on entry and
     // runs a real `lock xadd`), so the ORDER of atomics relative to the other children is compared.
@@ -232,6 +244,50 @@ struct Game32EnvT {
         BSP_ARGCHK(target, ecx_, n, argleft_);
         CallRet r{eax_, st0v, edxr_};
         return r;
+    }
+
+    // see HarnessEnv::call_object. The room is on the real stack, right behind the two words: the address that registers is the one `target` ends.
+    __declspec(noinline) void call_object(u32 ctor, u32 source, u32 bytes, u32 table, u32 first, u32 second, u32 target, u32 tecx) {
+        __asm {
+            push esi
+            push edi
+            sub esp, 128
+            movups xmmword ptr [esp], xmm0
+            movups xmmword ptr [esp + 16], xmm1
+            movups xmmword ptr [esp + 32], xmm2
+            movups xmmword ptr [esp + 48], xmm3
+            movups xmmword ptr [esp + 64], xmm4
+            movups xmmword ptr [esp + 80], xmm5
+            movups xmmword ptr [esp + 96], xmm6
+            movups xmmword ptr [esp + 112], xmm7
+            mov esi, esp
+            sub esp, bytes
+            mov edi, esp
+            push source
+            mov ecx, edi
+            mov eax, ctor
+            call eax
+            mov eax, table
+            mov [edi], eax
+            mov esp, edi
+            push second
+            push first
+            mov ecx, tecx
+            mov eax, target
+            call eax
+            mov esp, esi
+            movups xmm0, xmmword ptr [esp]
+            movups xmm1, xmmword ptr [esp + 16]
+            movups xmm2, xmmword ptr [esp + 32]
+            movups xmm3, xmmword ptr [esp + 48]
+            movups xmm4, xmmword ptr [esp + 64]
+            movups xmm5, xmmword ptr [esp + 80]
+            movups xmm6, xmmword ptr [esp + 96]
+            movups xmm7, xmmword ptr [esp + 112]
+            add esp, 128
+            pop edi
+            pop esi
+        }
     }
 
     // Imports: Interlocked as the compiler intrinsic (= `lock xadd`, same as kernel32 InterlockedIncrement/Decrement:

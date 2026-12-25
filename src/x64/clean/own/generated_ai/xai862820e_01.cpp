@@ -3,27 +3,10 @@
 #include "own/auto/checked_iterators.h"
 #include "xai862820e_calls.h"
 #include <cmath>
-#include "own/ai/craft_guns.h"   // ours: [assault] craft_mg (the landing craft machine guns)
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai862820e {
 namespace {
-// 862820
-bool UnitGunneryAi_TargetClassAllowed(UnitGunneryAi* self, s32 arg1, Entity* entity) {
-    if (entity->inWorld == 0 || entity->gone != 0 || entity->dying != 0 || entity->isRemoved != 0) return false;
-    const s32 value = arg1 * 97 + entity->scriptKind;
-    if (s32(self->items_CC[value]) == 0 || table_E19BF8[value] == 0 || (arg1 == 7 && (!callVirtual<bool>(entity, 23 /* IsKindOf */, {6}) || callVirtual<bool>(entity, 23 /* IsKindOf */, {14})))) {
-        return false;
-    }
-    if (callVirtual<bool>(entity, 23 /* IsKindOf */, {8})) {
-        if (arg1 != 8 && arg1 != 9) {
-            if (arg1 != 7 && !exe::Entity_IsAboveDepthChargeDepth(entity)) return false;
-        }
-        else if (exe::Entity_IsAboveDepthChargeDepth(entity)) return false;
-    }
-    return true;
-}
-
 // 8636A0
 void UnitGunneryAi_InstallPolicies(UnitGunneryAi* self, Object_6* object) {
     if (callVirtual<bool>(object, 23, {2})) {
@@ -146,34 +129,6 @@ bool UnitGunneryAi_TorpedoGroupAcceptsTarget(UnitGunneryAi* self, EntityPose* en
         }
         ++value;
         p = pointer<s32>(value * 4 + game::exe::var::categories::torpedoes);
-    }
-    return false;
-}
-
-// 863990
-bool UnitGunneryAi_ScoreCandidate(UnitGunneryAi* self, s32 arg1, EntityPose* entityPose, float* to) {
-    const s32 craft = s32(::game::ai::craftGunAim(reinterpret_cast<const ::game::ai::Unit*>(self->entityPose_50.get()), arg1,
-                                                    reinterpret_cast<const ::game::ai::Unit*>(entityPose)));   // ours [assault] (ai/craft_guns.h)
-    if (craft == 2) return false;
-    if (craft == 1 || exe::UnitGunneryAi_CategoryAcceptsTarget(self, arg1, entityPose)) {
-        auto* entityPose_50 = self->entityPose_50.get();
-        if (entityPose_50) {
-            s32 result = callVirtual<s32>(entityPose_50, 23, {5});
-            Vector3 vector3{};
-            if (u8(result) != 0) {
-                if (entityPose->worldValid == 0) result = exe::EntityPose_RefreshWorld(entityPose, result);
-                if (entityPose_50->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose_50, result);
-                vector3.field_0 = entityPose_50->field_FC - entityPose->field_FC;
-                vector3.field_4 = entityPose_50->field_100 - entityPose->field_100;
-                vector3.field_8 = entityPose_50->field_104 - entityPose->field_104;
-                const float lengthFloatThreshold = exe::Vector3_LengthFloatThreshold(&vector3);
-                *to = lengthFloatThreshold;
-                if (!(lengthFloatThreshold >= entityPose_50->items_430[arg1])) {
-                    if (callVirtual<bool>(entityPose, 23, {15}) && exe::Unit_IsSquadronFlightLeader(entityPose)) *to += 1e+02f;
-                    return true;
-                }
-            }
-        }
     }
     return false;
 }
@@ -302,23 +257,19 @@ UnitGunneryAi* UnitGunneryAi_Construct(UnitGunneryAi* self) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::weapons::BSP_UnitGunneryAi_TargetClassAllowed), "auto_ai", "UnitGunneryAi_TargetClassAllowed", GAME_MEMBER(UnitGunneryAi_TargetClassAllowed)},
     {EXE_ROW(fn::weapons::BSP_UnitGunneryAi_InstallPolicies), "auto_ai", "UnitGunneryAi_InstallPolicies", GAME_MEMBER(UnitGunneryAi_InstallPolicies)},
     {EXE_ROW(fn::unitGunneryAi::setFlag7DClearGunTargets), "auto_ai", "UnitGunneryAi_SetFlag7DClearGunTargets", GAME_MEMBER(UnitGunneryAi_SetFlag7DClearGunTargets)},
     {EXE_ROW(fn::weapons::BSP_UnitGunneryAi_AnyCategoryAcceptsTarget), "auto_ai", "UnitGunneryAi_AnyCategoryAcceptsTarget", GAME_MEMBER(UnitGunneryAi_AnyCategoryAcceptsTarget)},
     {EXE_ROW(fn::weapons::BSP_UnitGunneryAi_ArtilleryGroupAcceptsTarget), "auto_ai", "UnitGunneryAi_ArtilleryGroupAcceptsTarget", GAME_MEMBER(UnitGunneryAi_ArtilleryGroupAcceptsTarget)},
     {EXE_ROW(fn::weapons::BSP_UnitGunneryAi_DepthChargeGroupAcceptsTarget), "auto_ai", "UnitGunneryAi_DepthChargeGroupAcceptsTarget", GAME_MEMBER(UnitGunneryAi_DepthChargeGroupAcceptsTarget)},
     {EXE_ROW(fn::weapons::BSP_UnitGunneryAi_TorpedoGroupAcceptsTarget), "auto_ai", "UnitGunneryAi_TorpedoGroupAcceptsTarget", GAME_MEMBER(UnitGunneryAi_TorpedoGroupAcceptsTarget)},
-    {EXE_ROW(fn::weapons::BSP_UnitGunneryAi_ScoreCandidate), "auto_ai", "UnitGunneryAi_ScoreCandidate", GAME_MEMBER(UnitGunneryAi_ScoreCandidate)},
     {EXE_ROW(fn::weapons::BSP_UnitGunneryAi_CreateDirectorBridge), "auto_ai", "UnitGunneryAi_CreateDirectorBridge", GAME_MEMBER(UnitGunneryAi_CreateDirectorBridge)},
     {EXE_ROW(fn::weapons::BSP_UnitGunneryAi_Destruct), "auto_ai", "UnitGunneryAi_Destruct", GAME_MEMBER(UnitGunneryAi_Destruct)},
     {EXE_ROW(fn::ai::function_864500), "auto_ai", "function_864500", GAME_MEMBER(function_864500)},
     {EXE_ROW(fn::units::gunners), "auto_ai", "UnitGunneryAi_Construct", GAME_MEMBER(UnitGunneryAi_Construct)},
 };
-extern "C" const x32::Fn k3a_00862820 = GAME_MEMBER(UnitGunneryAi_TargetClassAllowed); extern "C" void k3_00862820(x32::Cpu& c) { k3a_00862820(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008636A0 = GAME_MEMBER(UnitGunneryAi_InstallPolicies); extern "C" void k3_008636A0(x32::Cpu& c) { k3a_008636A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00863780 = GAME_MEMBER(UnitGunneryAi_SetFlag7DClearGunTargets); extern "C" void k3_00863780(x32::Cpu& c) { k3a_00863780(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00863990 = GAME_MEMBER(UnitGunneryAi_ScoreCandidate); extern "C" void k3_00863990(x32::Cpu& c) { k3a_00863990(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00863A80 = GAME_MEMBER(UnitGunneryAi_CreateDirectorBridge); extern "C" void k3_00863A80(x32::Cpu& c) { k3a_00863A80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00864380 = GAME_MEMBER(UnitGunneryAi_Destruct); extern "C" void k3_00864380(x32::Cpu& c) { k3a_00864380(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00864580 = GAME_MEMBER(UnitGunneryAi_Construct); extern "C" void k3_00864580(x32::Cpu& c) { k3a_00864580(c); }   // K3 direct target

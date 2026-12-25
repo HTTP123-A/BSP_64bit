@@ -78,7 +78,7 @@ inline s32 Game_Render(Word self, Word ebx_) { return callWith<s32>(game::exe::f
 inline OptionsMenu* NativeRenderResourceAliasNode_AllocateCopy(Word a1, Word a2, Word a3) { return callVia<OptionsMenu*>(k3_004CE6F0, game::exe::fn::render::BSP_NativeRenderResourceAliasNode_AllocateCopy, 0, {a1, a2, a3}); }
 inline s32 NativeAliasList_GrowCount(Word self, Word a1) { return callVia<s32>(k3_004CE780, game::exe::fn::other::BSP_NativeAliasList_GrowCount, self, {a1}); }
 inline s32 PooledStringList_ClearStorage(Word self) { return callVia<s32>(k3_004D05E0, game::exe::fn::other::BSP_PooledStringList_ClearStorage, self); }
-inline s32 function_4D35D0(Word self, Word a1) { return callVia<s32>(k3_004D35D0, game::exe::fn::menu::fn_4D35D0, self, {a1}); }
+inline s32 function_4D35D0(Word self, Word a1) { return callVia<s32>(k3_004D35D0, game::exe::fn::menu::copyPageList, self, {a1}); }
 inline Object_21* PooledStringList_CopyConstruct(Word self, Word a1) { return callVia<Object_21*>(k3_004D48A0, game::exe::fn::other::BSP_PooledStringList_CopyConstruct, self, {a1}); }
 inline s32 function_4D6790(Word self, Word a1) { return callVia<s32>(k3_004D6790, game::exe::fn::gui::addPage, self, {a1}); }
 inline Object_12* AwardTracker_GetSingleton(Word self) { return callVia<Object_12*>(k3_004E1CA0, game::exe::fn::hud::awards, self); }

@@ -30,9 +30,9 @@ inline s32 EntityPose_GetWorldPositionRefreshed(Word self) { return callVia<s32>
 inline Vec3* Vector3f_TransformDirectionOptionalNormalize(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<Vec3*>(k3_0042D0D0, game::exe::fn::entity::intoWorld, self, edx_, {a1, a2}); }
 inline Object_9* GameTuning_GetSingleton(Word self) { return callVia<Object_9*>(k3_0042E740, game::exe::fn::settings::tuning, self); }
 inline s32 ScenePropertyValue_ConstructVector3(Word self, Word a1, Word a2) { return callVia<s32>(k3_00467C80, game::exe::fn::other::BSP_ScenePropertyValue_ConstructVector3, self, {a1, a2}); }
-inline s32 function_4C8B80(Word self, Word a1, Word a2) { return callVia<s32>(k3_004C8B80, game::exe::fn::shared::fn_4C8B80, self, {a1, a2}); }
+inline s32 function_4C8B80(Word self, Word a1, Word a2) { return callVia<s32>(k3_004C8B80, game::exe::fn::awards::findCounter, self, {a1, a2}); }
 inline Vec3* Vector3f_Cross(Word self, Word edx_, Word a1) { return callRegistersVia<Vec3*>(k3_004F9B30, game::exe::fn::other::BSP_Vector3f_Cross, self, edx_, {a1}); }
-inline s32* STL_CaseInsensitiveStringIntMap_Index(Word self, Word a1) { return callVia<s32*>(k3_005070C0, game::exe::fn::other::STL_CaseInsensitiveStringIntMap_Index, self, {a1}); }
+inline s32* STL_CaseInsensitiveStringIntMap_Index(Word self, Word a1) { return callVia<s32*>(k3_005070C0, game::exe::fn::awards::counterFor, self, {a1}); }
 inline Object_4* CommandTarget_ResolveObject(Word self) { return callVia<Object_4*>(k3_00521EA0, game::exe::fn::crew::orderedTarget, self); }
 inline Object_19* STL_Map_Subscript(Word self, Word a1) { return callVia<Object_19*>(k3_00617030, game::exe::fn::mission::slotOfClass, self, {a1}); }
 inline s32 HudPowerupManagerScreen_RebuildLists(Word self) { return callVia<s32>(k3_0061B0F0, game::exe::fn::powerups::refresh, self); }

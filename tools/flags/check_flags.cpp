@@ -5,6 +5,8 @@
 //   budget   : every frame is at most one draw per level of detail (2), for 1..512 flags, and the draws cover every flag once
 //   attached : a flag built every frame from its ship's world matrix (moving, turning, rolling) has its staff where the matrix puts it
 //   shader   : the HLSL of the renderer compiles (vs_5_0 / ps_5_0) and holds the same wave constants as the CPU copy
+//   coverage : flags drawn on the picture / flags in view: a flag at its place in front of the camera is on the picture; records that are lost, records with
+//              the matrix nobody brought up to date (flags at the map's origin, B20.10 - B20.12) and flags behind the camera must give FAIL
 #include "flag_wave.h"
 #include <windows.h>
 #include <d3dcompiler.h>
@@ -77,6 +79,29 @@ int main() {
             if (!near3(V3{in.down[0], in.down[1], in.down[2]}, vec(W, R.down), 1e-4f)) ok = false;
         }
         if (!ok) fail("attached", "the staff is not where the ship's world matrix of this frame puts it");
+    }
+    {   // coverage: a camera at (8000, 20, -1200) that looks along +z, 60 degrees; 5 ships 100 - 900 m ahead, 200 frames
+        const float ex = 8000, ey = 20, ez = -1200, f = 1.732f, zn = 1, zf = 20000;
+        const float vp[4][4] = {{f * 0.5625f, 0, 0, -ex * f * 0.5625f}, {0, f, 0, -ey * f}, {0, 0, zf / (zf - zn), -ez * zf / (zf - zn) - zn * zf / (zf - zn)}, {0, 0, 1, -ez}};
+        auto run = [&](int fault) {   // 0 none, 1 three of four records lost, 2 identity matrix, 3 the camera looks the other way
+            uint64_t shown = 0, inView = 0; uint32_t k = 0;
+            float cam[4][4]; std::memcpy(cam, vp, sizeof cam);
+            if (fault == 3) for (int i = 0; i < 4; ++i) { cam[0][i] = -cam[0][i]; cam[3][i] = -cam[3][i]; }
+            for (int fr = 0; fr < 200; ++fr) for (int s = 0; s < 5; ++s) {
+                const M4 W = pose(ex - 60.f + 30.f * s, ez + 100.f + 200.f * s + 0.2f * fr, 0.3f * s, 0.1f);
+                ++inView;
+                if (fault == 1 && ++k % 4) continue;
+                const flagpk::Inst in = build(0x5000u + 16u * s, 0, fault == 2 ? ident() : W, R, {4, 0, 2}, fr / 60.f, 1, 2);
+                const float d = len(sub(V3{in.hoist[0], in.hoist[1], in.hoist[2]}, V3{ex, ey, ez}));
+                if (d < qualityOf(2).cullM && onScreen(cam, in)) ++shown;
+            }
+            return judgeCoverage(shown, inView);
+        };
+        if (run(0) != Coverage::ok) fail("coverage", "flags at their place in front of the camera do not count as drawn");
+        if (run(1) != Coverage::fail) fail("coverage", "lost records are not seen");
+        if (run(2) != Coverage::fail) fail("coverage", "flags with a matrix that is not up to date are not seen");
+        if (run(3) != Coverage::fail) fail("coverage", "flags behind the camera count as drawn");
+        if (judgeCoverage(0, 10) != Coverage::tooFew) fail("coverage", "ten flags are judged");
     }
     {   // shader
         ID3DBlob *a = nullptr, *e = nullptr;

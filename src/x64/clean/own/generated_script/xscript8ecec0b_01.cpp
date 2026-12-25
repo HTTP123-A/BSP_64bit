@@ -2,6 +2,7 @@
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript8ecec0b_calls.h"
 #include "../auto/plain_support.h"
+#include "own/shared/named_keys.h"
 
 namespace game::xscript8ecec0b {
 namespace {
@@ -173,7 +174,7 @@ at8ED069:
     esi = 1;
     eax = esp + 0x4C;
     memory<u8>(esp + 0x152C) = u8(0xCu);
-    memory<u32>(esp + 0x6C) = game::exe::var::rdata::rdata_CE374C;
+    memory<u32>(esp + 0x6C) = game::exe::vtable::ReadArchive;
     memory<u32>(esp + 0x40) = esi;
     memory<u32>(esp + 0x38) = eax;
     goto at8ED130;
@@ -198,6 +199,7 @@ at8ED160:
     ecx = esp + 0x20;
     memory<u32>(esp + 0x151C) = ebp;
     enter(c, esp, game::exe::fn::script::BSP_LuaReader_EnumerateKeys, game::exe::fn::script::BSP_PowerupConfig_LoadLua + 0x2C6);  // LuaReader_EnumerateKeys
+    game::dropUnnamedKeys(esp + 0xD48, "power-ups");
     { const u32 left = memory<u32>(esp + 0x1518), right = ebp, result = u32(left - right); zero = result == 0; less = int64_t(s32(left)) - s32(right) < 0; }
     memory<u32>(esp + 0x18) = ebp;
     if (less || zero) goto at8ED3E6;
@@ -255,6 +257,7 @@ at8ED220:
     ecx = esp + 0x20;
     memory<u32>(esp + 0xD44) = ebp;
     enter(c, esp, game::exe::fn::script::BSP_LuaReader_EnumerateKeys, game::exe::fn::script::BSP_PowerupConfig_LoadLua + 0x386);  // LuaReader_EnumerateKeys
+    game::dropUnnamedKeys(esp + 0x570, "power-ups");
     { const u32 left = memory<u32>(esp + 0xD40), right = ebp, result = u32(left - right); zero = result == 0; less = int64_t(s32(left)) - s32(right) < 0; }
     memory<u32>(esp + 0x44) = ebp;
     if (less || zero) goto at8ED399;
@@ -417,7 +420,7 @@ at8ED43F:
     memory<u32>(esp + 0x24) = ebp;
     memory<u32>(esp + 0x28) = ebp;
     memory<u32>(esp + 0x2C) = ebp;
-    memory<u32>(esp + 0x1C) = game::exe::var::rdata::rdata_CE374C;
+    memory<u32>(esp + 0x1C) = game::exe::vtable::ReadArchive;
     memory<u8>(esp + 0x152C) = u8(5);
     enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_PowerupConfig_LoadLua + 0x5A7);  // LuaObject_Destruct
     push(c, game::exe::fn::other::BSP_NativeString_DestroyStorage);

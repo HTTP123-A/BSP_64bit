@@ -1,29 +1,47 @@
-// strings.cpp - the functions of the game's string. A string owns a block of length + 1 bytes of the small block pool.
+// strings.cpp - the functions of the game's string, and the length of its wide string. Both are the same thing: a length and a block of the pool of small
+// blocks that holds length + 1 characters (one byte or two each), the last one 0; an empty text has no block.
 #include "containers.h"
 #include "string_value.h"
+#include "wide_string.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include <algorithm>
 #include <charconv>
+#include <climits>
 #include <cmath>
 #include <cstdio>
+#include <climits>
 #include <cstdlib>
 
 namespace game {
-void String::resize(s32 newLength, bool keepText) {
+namespace {
+template <class Character> u32 textBytes(s32 length) { return (static_cast<u32>(length) + 1) * static_cast<u32>(sizeof(Character)); }      // with the 0 at the end
+
+// Some 10,000 calls a second in a battle. New characters are not set, only the 0 behind them. The new block is taken before the old one goes back, so the two never share memory.
+// Length -1 is asked for by some callers (one less than an empty text): the game then holds a block of no bytes and writes the 0 in front of it. So do we, the
+// text is told apart from an empty one by its length.
+// Safe where the exe was not: any other length below 0 makes the text empty; the exe asked the heap for 2 to 4 GB, got nothing and ended.
+template <class Character> void resizeText(s32& length, Ref<Character>& characters, s32 newLength, bool keepText) {
     if (newLength == length) return;                                      // the exe compares first: an unchanged (even broken) length stays as it is
-    newLength = std::max(newLength, 0);                                   // the game took a negative length for 4 billion
-    if (newLength == 0) {
-        destroy();
-        construct();
+    if (newLength == 0 || newLength < -1) {
+        if (characters) poolRelease(characters.get(), textBytes<Character>(length));
+        characters.address = 0;
+        length = 0;
         return;
     }
-    char* block = static_cast<char*>(poolAllocate(static_cast<u32>(newLength) + 1));
-    if (keepText && characters)                                           // the exe takes the smaller length UNSIGNED (41DDA0 cmp/jbe): an old length of -1 keeps newLength bytes, not 4 GB
-        std::memcpy(block, characters.get(), std::min(static_cast<u32>(length), static_cast<u32>(newLength)));
-    destroy();
-    block[newLength] = 0;
-    length = newLength;
+    auto* const block = static_cast<Character*>(poolAllocate(textBytes<Character>(newLength)));
+    if (characters) {
+        // the smaller length without a sign, as the exe: an old length of -1 keeps newLength characters, not 4 GB
+        if (keepText) std::memcpy(block, characters.get(), std::min(static_cast<u32>(length), static_cast<u32>(newLength)) * sizeof(Character));
+        poolRelease(characters.get(), textBytes<Character>(length));
+    }
     setRef(characters, block);
+    length = newLength;
+    block[newLength] = 0;
 }
+}  // namespace
+
+void String::resize(s32 newLength, bool keepText) { resizeText(length, characters, newLength, keepText); }
+void WideString::resize(s32 newLength, bool keepText) { resizeText(length, characters, newLength, keepText); }
 void String::assign(std::string_view from) {
     const s32 size = static_cast<s32>(from.size());
     if (characters && from.data() >= characters.get() && from.data() <= characters.get() + length) {                      // a part of this string
@@ -112,6 +130,7 @@ std::string_view viewOf(const char* text) { return text ? std::string_view(text)
 String* initialize(String* s) { s->construct(); return s; }
 const char* textOf(String* s) { return s->text(); }
 void resize(String* s, s32 length, bool keepText) { s->resize(length, keepText); }
+void resizeWide(WideString* text, s32 length, bool keepText) { text->resize(length, keepText); }
 void destroy(String* s) { s->destroy(); }
 String* assignText(String* s, const char* from) { s->assign(viewOf(from)); return s; }
 String* assignString(String* s, const String* from) { s->assign(*from); return s; }
@@ -139,8 +158,14 @@ void appendInteger(String* s, s32 value) { s->appendNumber(value); }
 void appendFloat(String* s, float value) { s->appendNumber(value); }
 void erase(String* s, s32 at, s32 count) { s->erase(at, count); }
 
-String* concat(String* s, String* out, const String* more) {
-    out->construct(string_value::join(s->view(), more->view()));
+// out = s + more. Step by step as the game: out is emptied first, and more is read again after the larger block is there, so out may be s ("" + more) or more (s + s)
+String* concat(const String* s, String* out, const String* more) {
+    out->construct(*s);
+    const s32 before = out->length, added = more->length;
+    if (added > 0) {
+        out->resize(before + added, true);
+        std::memcpy(out->characters.get() + before, more->characters.get(), static_cast<u32>(added));
+    }
     return out;
 }
 String* concatInteger(String* s, String* out, s32 value) {
@@ -152,11 +177,25 @@ String* concatFloat(String* s, String* out, float value) {
     return out;
 }
 String* concatPrefix(String* out, const char* prefix, const String* more) {
-    out->construct(string_value::join(viewOf(prefix), more->view()));
-    return out;
+    const OwnedString left(viewOf(prefix));
+    return concat(&left, out, more);
 }
-String* substring(String* s, String* out, s32 at, s32 count) {
-    out->construct(string_value::substring(s->view(), at, count));
+// count characters from the place at on, fewer when s ends before. A place in front of the text takes its characters off the count.
+// The end is worked out without a sign: count -1 from place 0 is the whole text (callers pass "where the last dot stands", -1 = there is none).
+// A 0 inside the text ends the part, zeros fill it up (strncpy).
+// Safe where the exe was not: a count below 0 in the middle of the text gives an empty one; the exe filled 4 GB with zeros and ended.
+String* substring(const String* s, String* out, s32 at, s32 count) {
+    const u32 size = static_cast<u32>(s->length), first = at < 0 ? 0 : static_cast<u32>(at);
+    u32 taken = static_cast<u32>(count) + (at < 0 ? static_cast<u32>(at) : 0);
+    if (s->characters && first < size && first + taken > size) taken = size - first;
+    if (!s->characters || first >= size || static_cast<s32>(taken) <= 0) {
+        out->construct();
+        return out;
+    }
+    OwnedString part;                                                     // out may be s: it is emptied only now
+    part.resize(static_cast<s32>(taken), true);
+    std::strncpy(part.characters.get(), s->characters.get() + first, taken);
+    out->construct(part);
     return out;
 }
 char* duplicate(const char* from) {                                       // on the heap, for callers that keep a plain text
@@ -266,6 +305,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::app::BSP_NativeStringHeader_InitializeEmpty), "shared_strings", "initialize", GAME_MEMBER(initialize)},
     {EXE_ROW(fn::other::BSP_NativeString_DataOrEmpty), "shared_strings", "textOf", GAME_MEMBER(textOf)},
     {EXE_ROW(fn::other::BSP_NativeString_Resize), "shared_strings", "resize", GAME_MEMBER(resize)},
+    {EXE_ROW(fn::menu::resizeWide), "shared_strings", "resizeWide", GAME_MEMBER(resizeWide)},
     {EXE_ROW(fn::other::BSP_NativeString_DestroyStorage), "shared_strings", "destroy", destroyStorage},
     {EXE_ROW(fn::other::BSP_PooledString_ReleaseStorage), "lanec_shared_strings", "PooledString_ReleaseStorage", destroyStorage},
     {EXE_ROW(fn::shared_strings::destroyArgument), "shared_strings", "destroyArgument", GAME_STDCALL(destroy)},
@@ -286,7 +326,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_NativeString_ConcatFloat), "shared_strings", "concatFloat", GAME_MEMBER(concatFloat)},
     {EXE_ROW(fn::other::BSP_NativeString_ConstructPrefixedHeader), "shared_strings", "concatPrefix", GAME_REGISTERS(concatPrefix)},
     {EXE_ROW(fn::other::BSP_NativeString_Substring), "shared_strings", "substring", GAME_MEMBER(substring)},
-    {EXE_ROW(fn::other::BSP_NativeString_Duplicate), "shared_strings", "duplicate", GAME_MEMBER(duplicate)},
+    {EXE_ROW(fn::text::duplicateOnHeap), "shared_strings", "duplicate", GAME_MEMBER(duplicate)},
     {EXE_ROW(fn::nativeString::equalsCStringInsensitive), "shared_strings", "equalsText", GAME_MEMBER(equalsText)},
     {EXE_ROW(fn::menu::equalNames), "shared_strings", "equals", GAME_MEMBER(equals)},
     {EXE_ROW(fn::other::BSP_NativeString_NotEqualCaseInsensitive), "shared_strings", "differs", GAME_MEMBER(differs)},
@@ -316,6 +356,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_StringBuilder_AppendFloat), "shared_strings", "buildFloat", GAME_MEMBER(buildFloat)},
 };
 extern "C" const x32::Fn k3a_0041DD20 = GAME_MEMBER(destroy); extern "C" void k3_0041DD20(x32::Cpu& c) { k3a_0041DD20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0041DD40 = GAME_MEMBER(resize); extern "C" void k3_0041DD40(x32::Cpu& c) { k3a_0041DD40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0041E350 = GAME_MEMBER(assignText); extern "C" void k3_0041E350(x32::Cpu& c) { k3a_0041E350(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0041E870 = GAME_MEMBER(constructText); extern "C" void k3_0041E870(x32::Cpu& c) { k3a_0041E870(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00425850 = GAME_MEMBER(equalsText); extern "C" void k3_00425850(x32::Cpu& c) { k3a_00425850(c); }   // K3 direct target
@@ -324,13 +365,17 @@ extern "C" const x32::Fn k3a_00425E10 = GAME_MEMBER(append); extern "C" void k3_
 extern "C" const x32::Fn k3a_00425F40 = GAME_MEMBER(assignString); extern "C" void k3_00425F40(x32::Cpu& c) { k3a_00425F40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00425F80 = GAME_MEMBER(destroyBuilder); extern "C" void k3_00425F80(x32::Cpu& c) { k3a_00425F80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00426060 = GAME_MEMBER(constructCopy); extern "C" void k3_00426060(x32::Cpu& c) { k3a_00426060(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004261A0 = GAME_MEMBER(concat); extern "C" void k3_004261A0(x32::Cpu& c) { k3a_004261A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00426500 = GAME_MEMBER(constructBuilder); extern "C" void k3_00426500(x32::Cpu& c) { k3a_00426500(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00435C40 = GAME_MEMBER(equals); extern "C" void k3_00435C40(x32::Cpu& c) { k3a_00435C40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00438E40 = GAME_MEMBER(duplicate); extern "C" void k3_00438E40(x32::Cpu& c) { k3a_00438E40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0043C130 = GAME_REGISTERS(concatPrefix); extern "C" void k3_0043C130(x32::Cpu& c) { k3a_0043C130(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00443D00 = GAME_STDCALL(isBefore); extern "C" void k3_00443D00(x32::Cpu& c) { k3a_00443D00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00449AF0 = GAME_MEMBER(differs); extern "C" void k3_00449AF0(x32::Cpu& c) { k3a_00449AF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00467CF0 = GAME_MEMBER(findLast); extern "C" void k3_00467CF0(x32::Cpu& c) { k3a_00467CF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00469840 = GAME_MEMBER(substring); extern "C" void k3_00469840(x32::Cpu& c) { k3a_00469840(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004CACA0 = GAME_MEMBER(appendInteger); extern "C" void k3_004CACA0(x32::Cpu& c) { k3a_004CACA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004C53E0 = GAME_MEMBER(resizeWide); extern "C" void k3_004C53E0(x32::Cpu& c) { k3a_004C53E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005558F0 = GAME_MEMBER(erase); extern "C" void k3_005558F0(x32::Cpu& c) { k3a_005558F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00584110 = GAME_MEMBER(trimRight); extern "C" void k3_00584110(x32::Cpu& c) { k3a_00584110(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00585EB0 = GAME_MEMBER(trimLeft); extern "C" void k3_00585EB0(x32::Cpu& c) { k3a_00585EB0(c); }   // K3 direct target

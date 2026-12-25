@@ -105,6 +105,7 @@ struct State {
 };
 inline State& state() { static State s; return s; }
 inline void remember(const void* cls, const Entry& e) { std::lock_guard g(state().lock); state().classes[cls] = e; }
+inline void forgetClasses() { std::lock_guard g(state().lock); state().classes.clear(); }
 inline bool entryOf(const void* cls, Entry* out) {
     std::lock_guard g(state().lock);
     const auto it = state().classes.find(cls);

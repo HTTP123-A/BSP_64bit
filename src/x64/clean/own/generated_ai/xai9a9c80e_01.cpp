@@ -308,6 +308,7 @@ BotTaskDogfight* BotTaskDogfight_ConstructFromStream(BotTaskDogfight* self, s32 
 // 9AB490
 s32 BotTaskDogfight_CreateForSquadron(BotTaskDogfight* self, Object_25* object) {
     const s32 value = !object ? 0 : object->field_9D4;
+    if (value == 0) return 0;                                              // memreview: a plane without a squadron
     auto* allocate2 = as<BotTaskDogfight>(allocate(1880u));
     if (!allocate2) return 0;
     return exe::BotTaskDogfight_Construct(allocate2, self, value);

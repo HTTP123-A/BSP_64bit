@@ -93,7 +93,9 @@ void fillRacks(const StepParts& s, float seconds) {                          // 
     struct Load { u32 unknown00; s32 weapon, rounds; };
     struct Node { u32 unknown00; Ref<Node> next; Ref<Load> load; };
     struct Loadout { u32 unknown00; Ref<Node> first; };
-    for (const Node* n = call<const Loadout*>(::game::exe::fn::rack::loadoutOf, p->cls.get(), {bayOf(p).loadout})->first.get(); n; n = n->next.get()) {
+    const auto* chosen = call<const Loadout*>(::game::exe::fn::rack::loadoutOf, p->cls.get(), {bayOf(p).loadout});
+    if (!chosen) return;                                                     // memreview: PlaneChangeAmmoType for a class without loadouts
+    for (const Node* n = chosen->first.get(); n; n = n->next.get()) {
         if (n->load->rounds <= 1) continue;                                  // one hangs there already
         for (Unit* part = firstPartOf(p); part; part = nextPartOf(part))
             if (isKind(part, kOrdnanceRack) && at<s32>(at<Ref<void>>(part, 0x3F4).get(), 0x6C) == n->load->weapon) callVirtual(part, 111, {n->load->rounds - 1});

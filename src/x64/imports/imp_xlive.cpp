@@ -2,9 +2,13 @@
 // Changes: handles / pointers written to the guest are 4 bytes, log = guest64.log, AlterBSP's exe patches are not here (patches/).
 #include "imp.h"
 #include "online_service.h"
-#ifndef __linux__
 #include "picker.h"
+#ifndef __linux__
 #include <shlobj.h>
+#else
+#include "linux/file_posix.h"
+#include "linux/user_sdl.h"
+#include <unistd.h>
 #endif
 #include <algorithm>
 #include <ctime>
@@ -97,6 +101,7 @@ static volatile LONG g_calls[F_COUNT];
 // ---------------------------------------------------------------- config
 struct Config {
     int logLevel;          // 0 off, 1 first call of each function + summary, 2 every call (except per-frame ones)
+    bool named;            // [signin] name= is given
     bool autoSignin;       // [signin] mode=auto
     char name[16];         // gamertag (15 chars max, like XUSER_NAME_SIZE)
     XUID xuid;
@@ -116,7 +121,7 @@ void StubIniPath(char* ini) {   // XLIVE_STUB_INI (tests) or <folder of this DLL
     if (e && e < MAX_PATH) return;
     const std::wstring w = ::x32::path_map(std::wstring(L"xlive_stub.ini"), false);
 #ifdef __linux__
-    strcpy_s(ini, MAX_PATH, std::filesystem::path(w).c_str());
+    strcpy_s(ini, MAX_PATH, fposix::utf8(w).c_str());
 #else
     WideCharToMultiByte(CP_ACP, 0, w.c_str(), -1, ini, MAX_PATH, nullptr, nullptr);
 #endif
@@ -139,12 +144,17 @@ static BOOL CALLBACK LoadConfig(PINIT_ONCE, PVOID, PVOID*) {
     char ini[MAX_PATH];
     StubIniPath(ini);
     strcpy_s(c.dir, ini);
+#ifdef __linux__
+    { char* s = strrchr(c.dir, '/'); if (s) s[1] = 0; else c.dir[0] = 0; }
+#else
     { char* s = strrchr(c.dir, '\\'); if (s) s[1] = 0; else c.dir[0] = 0; }
+#endif
     c.logLevel = GetPrivateProfileIntA("stub", "log", 1, ini);
     char buf[64];
     GetPrivateProfileStringA("signin", "mode", "alter", buf, sizeof buf, ini);
     c.autoSignin = _stricmp(buf, "auto") == 0;
     GetPrivateProfileStringA("signin", "name", "", buf, sizeof buf, ini);
+    c.named = buf[0] != 0;   // no name given: the system's user name only makes the xuid (saves made before profiles) and names save\\0 of that time
     if (!buf[0]) { DWORD n = sizeof buf; if (!GetUserNameA(buf, &n)) strcpy_s(buf, "Player"); }
     int k = 0;
     for (const char* p = buf; *p && k < 15; ++p) {
@@ -172,7 +182,7 @@ static BOOL CALLBACK LoadConfig(PINIT_ONCE, PVOID, PVOID*) {
         EnterCriticalSection(&g_cs);
         LogLine("%s, ini %s", kVersion, ini);
         LogLine("signin mode=%s name=%s xuid=%016llX limiter fps=%d profile=%d,%d,%d,%d", c.autoSignin ? "auto" : "alter",
-                c.name, (unsigned long long)c.xuid, c.fps, (int)c.profile[0], (int)c.profile[1], (int)c.profile[2], (int)c.profile[3]);
+                c.named ? c.name : "(none given)", (unsigned long long)c.xuid, c.fps, (int)c.profile[0], (int)c.profile[1], (int)c.profile[2], (int)c.profile[3]);
         LeaveCriticalSection(&g_cs);
     }
     ServiceConfig config{};
@@ -710,41 +720,76 @@ DWORD __stdcall XCancelOverlapped(XOVERLAPPED*) { T(XCancelOverlapped); return 0
 // Drawn by the renderer as a 2D layer (ring::ui), fed by the game window's messages (XLivePreTranslateMessage); the game's own input is held meanwhile.
 // No renderer layer or no game pictures: no screen, the last profile (or a first one named as [signin] name) signs in at once, as before.
 namespace prof {
-#ifdef __linux__
-struct G_MSG;
-static void Frame() {}
-static BOOL Message(const G_MSG*) { return FALSE; }
-static void SignInWithoutScreen() {
-    Identity who{};
-    who.offlineXuid = Cfg().xuid;
-    strcpy_s(who.name, Cfg().name);
-    OnlineTicket ticket{};
-    Service().signIn(who, ticket);
-    OnlineEvent event{};
-    while (Service().nextEvent(event, ticket) == OnlineResult::ok) Notify(event.id, event.param);
-}
-#else
+struct G_MSG { u32 hwnd, message, wParam, lParam, time; int32_t x, y; };   // MSG of the 32-bit game
+static_assert(sizeof(G_MSG) == 28, "MSG is 28 bytes on x86");
 static picker::Store g_store; static picker::Art g_art; static picker::Ui g_ui;
-static bool g_loaded, g_artTried, g_artOk, g_open, g_holding, g_cleared = true; static int g_click, g_wheel, g_quiet; static HWND g_wnd;
+static bool g_loaded, g_artTried, g_artOk, g_open, g_holding, g_cleared = true; static int g_click, g_wheel, g_quiet;
 static std::wstring g_saveRoot;   // <folder 5>\Battlestations-Pacific\save as the game names it
+#ifndef __linux__
+static HWND g_wnd;
 static std::wstring Wide(const char* s) { const int n = MultiByteToWideChar(CP_ACP, 0, s, -1, nullptr, 0); std::wstring w(n > 0 ? n : 1, 0); MultiByteToWideChar(CP_ACP, 0, s, -1, w.data(), n); w.resize(wcslen(w.c_str())); return w; }
 static std::string Utf8(const std::wstring& w) { const int n = WideCharToMultiByte(CP_UTF8, 0, w.c_str(), -1, nullptr, 0, nullptr, nullptr); std::string s(n > 0 ? n : 1, 0); WideCharToMultiByte(CP_UTF8, 0, w.c_str(), -1, s.data(), n, nullptr, nullptr); s.resize(strlen(s.c_str())); return s; }
+static std::wstring Documents() { wchar_t w[MAX_PATH] = L""; return SHGetSpecialFolderPathW(nullptr, w, 5, FALSE) ? Wide(::x32::ansi_folder(w, 5).c_str()) : std::wstring(); }
+static std::wstring StubFolder() { return Wide(Cfg().dir); }
+static bool FileThere(const std::wstring& real) { return GetFileAttributesW(real.c_str()) != INVALID_FILE_ATTRIBUTES; }
+static bool FolderThere(const std::wstring& guest) { const DWORD a = GetFileAttributesW(::x32::path_map(guest, false).c_str()); return a != INVALID_FILE_ATTRIBUTES && (a & FILE_ATTRIBUTE_DIRECTORY); }
+static bool ReadGameFile(const std::wstring& guest, std::string& out) {
+    const HANDLE h = CreateFileW(::x32::path_map(guest, false).c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, 0, nullptr); if (h == INVALID_HANDLE_VALUE) return false;
+    LARGE_INTEGER n{}; GetFileSizeEx(h, &n); out.resize((size_t)n.QuadPart); DWORD got = 0; const BOOL ok = n.QuadPart < (1 << 26) && ReadFile(h, out.data(), (DWORD)out.size(), &got, nullptr) && got == out.size(); CloseHandle(h); return ok != FALSE;
+}
+static bool KeyDown(int vk) { return (GetAsyncKeyState(vk) & 0x8000) != 0; }
+static bool MouseAt(float& x, float& y, float& w, float& h) {   // in the game window's client area, and the size of that
+    POINT pt; RECT rc; if (!g_wnd || !GetCursorPos(&pt) || !ScreenToClient(g_wnd, &pt) || !GetClientRect(g_wnd, &rc)) return false;
+    x = (float)pt.x; y = (float)pt.y; w = (float)rc.right; h = (float)rc.bottom; return rc.right > 0 && rc.bottom > 0;
+}
+static void SeeWindow(const G_MSG* m) { const HWND h = (HWND)(intptr_t)(int32_t)m->hwnd; if (h) { const HWND r = GetAncestor(h, GA_ROOT); g_wnd = r ? r : h; } }
+static void MakeChar(const G_MSG* m) { MSG w{(HWND)(intptr_t)(int32_t)m->hwnd, m->message, (WPARAM)m->wParam, (LPARAM)(intptr_t)(int32_t)m->lParam, m->time, {m->x, m->y}}; TranslateMessage(&w); }   // WM_CHAR for the name
+static void Typing(bool) {}   // Windows always gives the letters
+static double Seconds() { return GetTickCount64() / 1000.0; }
+#else   // Linux: the same words on SDL (imports/linux/user_sdl) and fposix
+enum : u32 { WM_KEYDOWN = 0x100, WM_KEYUP, WM_CHAR, WM_DEADCHAR, WM_SYSKEYDOWN, WM_SYSKEYUP, WM_SYSCHAR, WM_MOUSEMOVE = 0x200, WM_LBUTTONDOWN, WM_LBUTTONUP, WM_LBUTTONDBLCLK, WM_RBUTTONDOWN, WM_RBUTTONUP, WM_MBUTTONDOWN = 0x207, WM_MBUTTONUP, WM_MOUSEWHEEL = 0x20A };
+enum : int { WHEEL_DELTA = 120 };
+static inline WORD HIWORD(u32 v) { return static_cast<WORD>(v >> 16); }
+static u32 g_wnd; static int g_mouseX = -1, g_mouseY = -1;
+static std::wstring Wide(const char* s) { return fposix::fromAnsi(s); }
+static std::string Utf8(const std::wstring& w) { return fposix::utf8(w); }
+static std::wstring Documents() { return Wide(::x32::ansi_folder({}, 5).c_str()); }
+static std::wstring StubFolder() { return fposix::wide(Cfg().dir); }   // a host path (UTF-8), not text of the game
+static bool FileThere(const std::wstring& real) { return fposix::statPath(fposix::utf8(real)).ok; }
+static bool FolderThere(const std::wstring& guest) { return fposix::statPath(fposix::utf8(::x32::path_map(guest, false))).attr == fposix::kAttrDirectory; }
+static bool ReadGameFile(const std::wstring& guest, std::string& out) {
+    const fposix::Open f = fposix::openFile(fposix::utf8(::x32::path_map(guest, false)), 0x80000000u, 3, 0); if (f.fd < 0) return false;
+    const fposix::Stat s = fposix::statFd(f.fd); uint32_t got = 0, e = 0; bool ok = s.ok && s.size < (1 << 26); if (ok) { out.resize(s.size); ok = fposix::readAll(f.fd, out.data(), static_cast<uint32_t>(s.size), &got, &e) && got == s.size; }
+    ::close(f.fd); return ok;
+}
+static bool KeyDown(int vk) { return (usr::keyState(vk) & 0x80) != 0; }
+static bool MouseAt(float& x, float& y, float& w, float& h) {
+    int32_t rc[4]{}; if (!g_wnd || g_mouseX < 0) return false; usr::getRect(g_wnd, rc, true);
+    x = static_cast<float>(g_mouseX); y = static_cast<float>(g_mouseY); w = static_cast<float>(rc[2]); h = static_cast<float>(rc[3]); return rc[2] > 0 && rc[3] > 0;
+}
+static void SeeWindow(const G_MSG* m) {   // the mouse as the window's own messages tell it: there is no question for it in user_sdl, and a grabbed mouse has no place on the screen
+    if (m->hwnd) g_wnd = m->hwnd;
+    if (m->message >= WM_MOUSEMOVE && m->message <= WM_MOUSEWHEEL) { g_mouseX = m->x; g_mouseY = m->y; }
+}
+static void MakeChar(const G_MSG* m) { usr::Msg w; static_assert(sizeof w == sizeof *m); memcpy(&w, m, sizeof w); usr::translate(w); }   // letters come by themselves (SDL text), this gives Back / Enter / Esc
+static void Typing(bool on) { usr::textOwn(on); }   // SDL gives letters only while somebody wants them (an input method would take the game's keys otherwise)
+static double Seconds() { return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
+#endif
 static bool Taken(uint32_t id) {   // the game's save folder of this id exists (overlay or real)
-    if (g_saveRoot.empty()) { wchar_t w[MAX_PATH] = L""; if (SHGetSpecialFolderPathW(nullptr, w, 5, FALSE)) g_saveRoot = Wide(::x32::ansi_folder(w, 5).c_str()) + L"\\Battlestations-Pacific\\save"; }
-    if (g_saveRoot.empty()) return false; wchar_t hex[20]; swprintf_s(hex, L"\\%x", id);
-    const DWORD a = GetFileAttributesW(::x32::path_map(g_saveRoot + hex, false).c_str()); return a != INVALID_FILE_ATTRIBUTES && (a & FILE_ATTRIBUTE_DIRECTORY);
+    if (g_saveRoot.empty()) if (const std::wstring d = Documents(); !d.empty()) g_saveRoot = d + L"\\Battlestations-Pacific\\save";
+    if (g_saveRoot.empty()) return false;
+    char hex[20]; snprintf(hex, sizeof hex, "\\%x", id); return FolderThere(g_saveRoot + Wide(hex));
 }
 static void Load() {
     if (g_loaded) return; g_loaded = true;
-    const std::wstring f = Wide(Cfg().dir) + L"xlive_profiles.ini"; const bool had = GetFileAttributesW(f.c_str()) != INVALID_FILE_ATTRIBUTES;
+    const std::wstring f = StubFolder() + L"xlive_profiles.ini"; const bool had = FileThere(f);
     g_store.load(f, Taken);
     if (!had && g_store.list().empty() && Taken(0)) { g_store.adopt(Cfg().name); g_store.save(); LogLine("profile: save\\0 without a list: profile \"%s\" (id 0) made for it", g_store.list()[0].name.c_str()); }
     LogLine("profile: %zu profiles in %ls, last %u", g_store.list().size(), f.c_str(), g_store.lastId());
 }
 static bool ReadGame(const std::string& rel, std::string& out) {
     std::wstring w = ::x32::game_dir() + L"\\" + Wide(rel.c_str()); for (wchar_t& c : w) if (c == L'/') c = L'\\';
-    const HANDLE h = CreateFileW(::x32::path_map(w, false).c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, 0, nullptr); if (h == INVALID_HANDLE_VALUE) return false;
-    LARGE_INTEGER n{}; GetFileSizeEx(h, &n); out.resize((size_t)n.QuadPart); DWORD got = 0; const BOOL ok = n.QuadPart < (1 << 26) && ReadFile(h, out.data(), (DWORD)out.size(), &got, nullptr) && got == out.size(); CloseHandle(h); return ok != FALSE;
+    return ReadGameFile(w, out);
 }
 static Identity IdentityOf(const picker::Profile& p) {
     Identity i{}; i.onlineXuid = p.id; strncpy_s(i.name, p.name.c_str(), _TRUNCATE);
@@ -763,7 +808,7 @@ static bool CanShow() {
     return g_artOk;
 }
 static void Clear() { if (!g_cleared && ::x32::g_ui_layer) ::x32::g_ui_layer(nullptr, 0); g_cleared = true; }
-static void Close() { g_open = false; Clear(); g_quiet = 0; }   // the input stays held until no key or button is down (see Frame)
+static void Close() { g_open = false; Typing(false); Clear(); g_quiet = 0; }   // the input stays held until no key or button is down (see Frame)
 static bool Open(bool signedIn) {
     Load(); if (!CanShow()) return false;
     g_ui.open(g_store, signedIn); g_open = true; g_holding = true; ::x32::input::hold(true); g_click = g_wheel = 0;
@@ -771,35 +816,31 @@ static bool Open(bool signedIn) {
 }
 static void SignInWithoutScreen() {
     Load(); uint32_t id = g_store.lastId();
-    if (!g_store.find(id)) { if (g_store.list().empty()) { const int n = g_store.add(Cfg().name); if (n < 0) g_store.add("Player"); g_store.save(); } id = g_store.list()[0].id; }
+    if (!g_store.find(id)) { if (g_store.list().empty()) { if (Cfg().named) g_store.add(Cfg().name); if (g_store.list().empty()) g_store.add(g_store.freeName()); g_store.save(); } id = g_store.list()[0].id; }
     SignInAs(id);
 }
-static bool AnyDown() { for (int k : {VK_RETURN, VK_ESCAPE, VK_SPACE, VK_LBUTTON, VK_RBUTTON, VK_DELETE, VK_UP, VK_DOWN}) if (GetAsyncKeyState(k) & 0x8000) return true; return false; }
+static bool AnyDown() { for (int k : {VK_RETURN, VK_ESCAPE, VK_SPACE, VK_LBUTTON, VK_RBUTTON, VK_DELETE, VK_UP, VK_DOWN}) if (KeyDown(k)) return true; return false; }
 static void Frame() {   // XLiveRender, the game's thread: once a frame
     if (!g_open) { if (g_holding && (AnyDown() ? (g_quiet = 0, false) : ++g_quiet >= 3)) { g_holding = false; ::x32::input::hold(false); } return; }
-    float vx = -1, vy = -1;
-    if (g_wnd) { POINT pt; RECT rc; if (GetCursorPos(&pt) && ScreenToClient(g_wnd, &pt) && GetClientRect(g_wnd, &rc) && rc.right > 0 && rc.bottom > 0) {
-        const float W = (float)rc.right, H = (float)rc.bottom, S = std::min(H, W * 0.75f); vx = 0.5f + (pt.x - W / 2) / (S * 4 / 3); vy = 0.5f + (pt.y - H / 2) / S; } }
+    float vx = -1, vy = -1, x, y, W, H;
+    if (MouseAt(x, y, W, H)) { const float S = std::min(H, W * 0.75f); vx = 0.5f + (x - W / 2) / (S * 4 / 3); vy = 0.5f + (y - H / 2) / S; }
     g_ui.mouse(vx, vy, g_click, g_wheel); g_click = 0; g_wheel = 0;
     uint32_t id; if (g_ui.chosen(id)) { Close(); SignInAs(id); return; }
     if (!g_ui.isOpen()) { Close(); LogLine("profile: screen closed, no change"); return; }
-    picker::Draw d; g_ui.build(g_art, d, GetTickCount64() / 1000.0);
+    Typing(g_ui.typing()); picker::Draw d; g_ui.build(g_art, d, Seconds());
     std::vector<uint8_t> buf(sizeof(uilayer::Frame) + d.q.size() * sizeof(uilayer::Quad)); auto* f = (uilayer::Frame*)buf.data();
     f->magic = uilayer::kMagic; f->flags = d.linear ? 1 : 0; f->quads = (uint32_t)std::min<size_t>(d.q.size(), uilayer::kMaxQuads);
     for (size_t i = 0; i < d.tex.size() && i < uilayer::kMaxTex; ++i) { std::wstring w = ::x32::game_dir() + L"\\" + Wide(d.tex[i].c_str()); for (wchar_t& c : w) if (c == L'/') c = L'\\'; strncpy_s(f->tex[i], Utf8(::x32::path_map(w, false)).c_str(), _TRUNCATE); }
     memcpy(buf.data() + sizeof *f, d.q.data(), f->quads * sizeof(uilayer::Quad));
     if (::x32::g_ui_layer(buf.data(), buf.size())) g_cleared = false;
 }
-struct G_MSG { u32 hwnd, message, wParam, lParam, time; int32_t x, y; };   // MSG of the 32-bit game
-static_assert(sizeof(G_MSG) == 28, "MSG is 28 bytes on x86");
 static BOOL Message(const G_MSG* m) {   // XLivePreTranslateMessage: TRUE = the screen took it, the game does not see it
-    if (!m) return FALSE; const HWND h = (HWND)(intptr_t)(int32_t)m->hwnd; if (h) { const HWND r = GetAncestor(h, GA_ROOT); g_wnd = r ? r : h; }
+    if (!m) return FALSE; SeeWindow(m);
     if (!g_open) return FALSE;
     switch (m->message) {
     case WM_KEYDOWN: case WM_SYSKEYDOWN: {
         if (m->message == WM_SYSKEYDOWN && m->wParam == VK_F4) return FALSE;   // Alt+F4 still ends the game
-        MSG w{h, m->message, (WPARAM)m->wParam, (LPARAM)(intptr_t)(int32_t)m->lParam, m->time, {m->x, m->y}}; TranslateMessage(&w);   // WM_CHAR for the name
-        g_ui.key((int)m->wParam); return TRUE; }
+        MakeChar(m); g_ui.key((int)m->wParam); return TRUE; }
     case WM_KEYUP: case WM_SYSKEYUP: case WM_SYSCHAR: case WM_DEADCHAR: return TRUE;
     case WM_CHAR: g_ui.chr((wchar_t)m->wParam); return TRUE;
     case WM_LBUTTONDOWN: case WM_LBUTTONDBLCLK: g_click = 1; return TRUE;
@@ -808,7 +849,6 @@ static BOOL Message(const G_MSG* m) {   // XLivePreTranslateMessage: TRUE = the 
     }
     return FALSE;
 }
-#endif
 }  // namespace prof
 
 // ================================================================ XLive core / render
@@ -871,11 +911,7 @@ DWORD __stdcall XEnumerate(HANDLE hEnum, void* buffer, DWORD cbBuffer, DWORD* pc
 // ================================================================ UI (no Guide: complete at once)
 DWORD __stdcall XShowSigninUI(DWORD, DWORD) {
     T(XShowSigninUI);
-#ifdef __linux__
-    prof::SignInWithoutScreen();
-#else
     if (!prof::g_open && !prof::Open(UserOk(0))) prof::SignInWithoutScreen();   // the screen ends with XN_SYS_SIGNINCHANGED (prof::SignInAs), as AlterBSP's login did
-#endif
     return 0;
 }
 DWORD __stdcall XShowMessageBoxUI(DWORD, const wchar_t*, const wchar_t*, DWORD, const wchar_t**, DWORD, DWORD, DWORD* pResult,

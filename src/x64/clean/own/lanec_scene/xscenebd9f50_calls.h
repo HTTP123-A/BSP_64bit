@@ -5,7 +5,7 @@
 #include "xscenebd9f50_types.h"
 
 namespace game::xscenebd9f50 {
-constexpr u32 kTable_VFS = game::exe::var::rdata::rdata_D68380;   // table of functions
+constexpr u32 kTable_VFS = game::exe::vtable::EndedQuestion;   // table of functions
 inline s32& g_CE22CC = global<s32>(game::exe::var::shared::resumeThread);
 namespace exe {
 inline s32 FrameJobPool_DrainAndWait(Word self) { return callVia<s32>(k3_00BE2FA0, game::exe::fn::app::BSP_FrameJobPool_DrainAndWait, self); }

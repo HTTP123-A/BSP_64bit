@@ -19,8 +19,8 @@ MENU = {
                       "Chicago, for light damage to their own ships. It was the worst defeat of the US Navy in a fair fight at sea. Mikawa did not go "
                       "on to attack the transports: fearing American carrier aircraft at dawn, he withdrew to the north-west, and the Marines on "
                       "Guadalcanal kept their supplies.",
-        'p': ['Sink at least three of the five Allied heavy cruisers', 'Chokai must survive'],
-        's': ['Do not lose a cruiser', 'Sink all five Allied heavy cruisers'],
+        'p': ['Sink at least 3 of 5 Allied heavy cruisers in 40 minutes', 'Chokai must survive'],
+        's': ['Do not lose a cruiser', 'Sink all 5 heavy cruisers within 4 minutes of the third'],
         'hints': ['Keep clear of the picket destroyers Blue and Ralph Talbot: if one sees you, the whole Allied screen is warned.',
                   'The Allied ships hold their fire until they see you close by or are hit. Open with a torpedo spread.',
                   'Your Type 93 torpedoes run far and fast: launch them before the enemy turns towards you.',
@@ -30,18 +30,13 @@ MENU = {
         'name': 'Battle of the River Plate',
         'shortname': 'River Plate',
         'helpline': "SIDE MISSION - SURFACE ACTION##Command Commodore Harwood's three cruisers against the pocket battleship Admiral Graf Spee. (Royal Navy, 13 December 1939)",
-        'background': "December 1939. The German pocket battleship Admiral Graf Spee has sunk nine merchant ships in the South Atlantic and the Indian "
-                      "Ocean. Commodore Henry Harwood guessed that she would make for the rich shipping off the River Plate, and he was right: at dawn "
-                      "on 13 December his Force G sights her smoke. Graf Spee carries six 11-inch guns and outranges every ship you have. Harwood's "
-                      "plan is to split his force so that she must divide her fire: the heavy cruiser Exeter attacks from one side, the light cruisers "
-                      "Ajax and Achilles from the other. Close the range quickly, hit her hard and do not let her escape.##Models: Exeter is shown by "
-                      "the York-class model (her own class), Ajax and Achilles by the Leander-class model (their own class).",
+        'background': "Dawn, 13 December 1939. The German raider Admiral Graf Spee threatens merchant shipping off the River Plate. Commodore Harwood has three Royal Navy cruisers, Exeter, Ajax and Achilles. Send Exeter down one flank and the light cruisers down the other to divide the enemy's fire.",
         'debriefing': "Exeter was battered out of the fight with most of her guns silenced, and Ajax lost her two after turrets, but Graf Spee had been "
                       "hit many times. Captain Langsdorff broke off the action and ran for neutral Montevideo. Unable to repair his ship in the 72 "
                       "hours allowed, and believing that a much larger British force was waiting outside, he scuttled Graf Spee in the River Plate "
                       "estuary on 17 December. The first great naval battle of the war was a British victory.",
-        'p': ['Damage Admiral Graf Spee until she breaks off the action', 'Keep at least two of your three cruisers afloat'],
-        's': ['Sink Admiral Graf Spee before she reaches the River Plate'],
+        'p': ['Cut Admiral Graf Spee\'s hull to 65% within 35 minutes!', 'Keep at least two of your three cruisers afloat'],
+        's': ['Sink Graf Spee before she reaches the River Plate'],
         'hints': ['Graf Spee can aim her main guns at only one target at a time: attack her from two sides.',
                   'Your cruisers are faster than Graf Spee: close in to where your guns hit hard.',
                   'Torpedoes can finish her off once she is slowed.',
@@ -60,7 +55,7 @@ MENU = {
         'debriefing': "Three of the four torpedo boats were sunk by the cruisers' gunfire; the fourth escaped under the coast. Later that morning "
                       "Juneau went after the ammunition ships and sank most of them close inshore. It was one of the very few surface actions of the "
                       "Korean War: the small North Korean navy never again came out to fight the United Nations warships.",
-        'p': ['Sink at least three of the four torpedo boats', 'USS Juneau and HMS Jamaica must survive'],
+        'p': ['Sink at least 3 of the 4 torpedo boats within 20 minutes', 'USS Juneau and HMS Jamaica must survive'],
         's': ['Sink at least four of the six ammunition ships before they reach the harbour', 'HMS Black Swan must survive'],
         'hints': ['The torpedo boats attack in pairs: turn your bows towards them to make yourselves a narrow target.',
                   'Fast boats are hard to hit at long range: let them close, then use every gun.',
@@ -99,7 +94,7 @@ MENU.update({
                       "torpedoes. Minneapolis, New Orleans, Pensacola and Northampton were all hit; Northampton sank and the other three were out of the "
                       "war for most of a year. Tanaka lost one destroyer. Tassafaronga was the last great victory of the Japanese destroyer force, though "
                       "the drums did not reach the army that night.",
-        'p': ['Put at least two of the five American cruisers out of action (sunk or below half hull)', 'Keep at least four of your eight destroyers afloat'],
+        'p': ['Sink or cripple (below half hull) at least two of the five US cruisers within 35 minutes', 'Keep at least four of your eight destroyers afloat'],
         's': ['Sink at least one American cruiser', 'Do not lose more than one destroyer'],
         'hints': ['The Americans see you first on radar, but they wait before opening fire: use those minutes to launch torpedoes.',
                   'Takanami sails nearest to the enemy and will draw their fire.',
@@ -121,8 +116,8 @@ MENU.update({
                       "sank in three minutes; only three of her 1,418 men survived. Prince of Wales, hit seven times and with her new turrets failing, "
                       "turned away under smoke. But Bismarck had been hit three times, and one shell had opened her fuel tanks to the sea. Lutjens "
                       "made for France. Three days later the Home Fleet caught her, and Bismarck was sunk on 27 May.",
-        'p': ['Sink HMS Hood', 'Bismarck must survive'],
-        's': ['Sink or drive off HMS Prince of Wales', "Keep Bismarck's hull above 80%"],
+        'p': ['Sink HMS Hood within 30 minutes', 'Bismarck must survive'],
+        's': ['Sink or drive off HMS Prince of Wales', "Keep Bismarck's hull at 80% or more"],
         'hints': ['Hood first fires at Prinz Eugen, mistaking her for Bismarck: use those minutes to hit Hood hard.',
                   "Hood's deck armour is thin: once she is damaged, any hit may reach a magazine.",
                   "Bismarck's guns outrange Hood's: open fire as soon as you can.",
@@ -151,3 +146,9 @@ MENU.update({
                   'Some guns stand on the Inchon shore, west of the island.'],
     },
 })
+
+# B20.12 NEWMIS3, round 3: each mission's texts live in its module tools/newmis/r3_<key>.py (MENU), see missions.py R3.
+# Optional keys there: 'h' (hidden objectives, shown in the menu as the game's hiddenObjectives) and 'hh' (their hints, hiddenHints).
+import missions as _MS
+for _m in _MS.R3:
+    MENU.update(_m.MENU)

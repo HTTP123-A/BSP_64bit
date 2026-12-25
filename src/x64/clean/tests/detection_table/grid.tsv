@@ -1,0 +1,48 @@
+# grid.tsv - who sees whom, end to end: every rule at once. The metres and shares were worked out BY HAND from the rules below (25.12), not by the code.
+# An eye:   table range x size of the target x the STRONGER of dark and the script's cut; at full night x 1.25 for Japanese warships, x 2 when the target
+#           fired its main guns in the last 30 s; a surfaced submarine is besides half as large in the dark (0.45..0.6 by class), by degrees at dusk.
+#           Dark: 1 from 8 to 18 h, 0.3 from 22 to 4 h, straight lines between. Rain comes as the script's cut: 0.85 rough, 0.65 storm.
+# A radar:  the shorter of the table's range and that of the day of the battle x size (a surfaced submarine 0.36) x the script's cut; the dark does not count.
+# hold:     share of its open-fire distance that a captain keeps: 1.1 x what an eye keeps of its day range in this light and rain, from 0.3 to 1.
+# wake:     share of its day range at which this ship's lookouts see a torpedo wake: the stronger of dark and cut; at night x 1.3 for the Japanese side.
+# fires:    may a computer ship fire at night at what only its own radar holds, on this day? "-" = not asked (by day everybody may).
+# keys:     on, or off = the game: table range x size x the script's cut for eye and radar, no hold, no answer.
+# side 0 = Allies, 1 = Japan. eye, radar: table range of the observer (zz_realism_x_recon.lua). size: ReconModifier. shot: seconds since the target's last salvo, - = none.
+# keys	scene	observer	name	side	eye	radar	target	kind	size	hour	cut	shot	=> eye m	radar m	hold	wake	fires	why
+on	missions/cotp-usn/prcpus/usn_15_battle_of_surigao_strait	23	-	0	8957	7440	69	ship	1	12	1	-	8957	7440	1	1	-	a clear day, October 1944
+on	missions/cotp-usn/prcpus/usn_15_battle_of_surigao_strait	23	-	0	8957	7440	69	ship	1	12	0.85	-	7613.45	6324	0.935	0.85	-	rough: 8957 x 0.85; 7440 x 0.85; 1.1 x 0.85
+on	missions/cotp-usn/prcpus/usn_15_battle_of_surigao_strait	23	-	0	8957	7440	69	ship	1	12	0.65	-	5822.05	4836	0.715	0.65	-	storm: 8957 x 0.65; 7440 x 0.65; 1.1 x 0.65
+on	missions/cotp-usn/prcpus/usn_15_battle_of_surigao_strait	23	-	0	8957	7440	69	ship	1	20	1	-	5822.05	7440	0.715	0.65	-	half way through dusk: 1 - 0.7 x 2/4 = 0.65
+on	missions/cotp-usn/prcpus/usn_15_battle_of_surigao_strait	23	-	0	8957	7440	69	ship	1	20	0.85	-	5822.05	6324	0.715	0.65	-	dusk 0.65 is stronger than rough 0.85
+on	missions/cotp-usn/prcpus/usn_15_battle_of_surigao_strait	23	-	0	8957	7440	69	ship	1	6	1	-	5822.05	7440	0.715	0.65	-	half way through dawn
+on	missions/cotp-usn/prcpus/usn_15_battle_of_surigao_strait	23	-	0	8957	7440	69	ship	1	0	1	-	2687.1	7440	0.33	0.3	yes	midnight: 8957 x 0.3
+on	missions/cotp-usn/prcpus/usn_15_battle_of_surigao_strait	23	-	0	8957	7440	69	ship	1	0	0.65	-	2687.1	4836	0.33	0.3	yes	a storm at night: the dark is stronger, the radar loses 0.65
+on	missions/cotp-usn/prcpus/usn_15_battle_of_surigao_strait	23	-	0	8957	7440	69	ship	1	0	0.25	-	2239.25	1860	0.3	0.25	yes	a script that cut to 0.25 itself: stronger than the dark
+on	missions/cotp-usn/prcpus/usn_15_battle_of_surigao_strait	23	-	0	8957	7440	69	ship	1	0	1	10	5374.2	7440	0.33	0.3	yes	it fired 10 s ago: 2687.1 x 2
+on	missions/cotp-usn/prcpus/usn_15_battle_of_surigao_strait	23	-	0	8957	7440	69	ship	1	0	1	40	2687.1	7440	0.33	0.3	yes	40 s ago: over
+on	missions/cotp-usn/prcpus/usn_15_battle_of_surigao_strait	23	-	0	8957	7440	69	ship	1	12	1	10	8957	7440	1	1	-	a flash by day shows nothing more
+on	missions/cotp-usn/prcpus/usn_15_battle_of_surigao_strait	69	-	1	10362	4650	23	ship	1	0	1	-	3885.75	4650	0.33	0.39	yes	Japanese lookouts: 10362 x 0.3 x 1.25; 0.3 x 1.3
+on	missions/cotp-usn/prcpus/usn_15_battle_of_surigao_strait	69	-	1	10362	4650	23	ship	1	20	1	-	6735.3	4650	0.715	0.65	-	at dusk no better: 10362 x 0.65; their better eyes count at full night only
+on	missions/cotp-usn/prcpus/usn_15_battle_of_surigao_strait	69	-	1	10362	4650	23	ship	1	0	0.65	10	7771.5	3022.5	0.33	0.39	yes	storm, night, lookouts and flash: 10362 x 0.3 x 1.25 x 2; 4650 x 0.65
+on	missions/newmis/ww2_savo_island	69	-	1	10362	4650	23	ship	1	0	1	-	3885.75	0	0.33	0.39	no	Savo: no Japanese radar in August 1942
+on	missions/newmis/ww2_savo_island	23	-	0	8957	7440	69	ship	1	0	1	-	2687.1	3100	0.33	0.3	no	Savo: 10 km real for a US destroyer, no fire by it
+on	missions/newmis/ww2_savo_island	23	-	0	8957	7440	69	ship	1	0	0.65	-	2687.1	2015	0.33	0.3	no	and in a storm: 3100 x 0.65
+on	missions/usn/usn_2_java	23	-	0	8957	7440	69	ship	1	12	1	-	8957	3100	1	1	-	February 1942 by day
+on	missions/usn/usn_2_java	7	-	0	11072	8680	69	ship	1	12	0.65	-	7196.8	3022.5	0.715	0.65	-	a battleship in a storm: 11072 x 0.65; 4650 x 0.65
+on	missions/usn/usn_8_cape	7	-	0	11072	8680	69	ship	1	0	1	-	3321.6	4650	0.33	0.3	yes	Cape Esperance: large US ships may fire by radar from October 1942
+on	missions/usn/usn_8_cape	17	Helena	0	9970	6820	69	ship	1	0	1	-	2991	6820	0.33	0.3	yes	Helena had SG
+on	missions/usn/usn_8_cape	17	Duncan	0	9970	6820	69	ship	1	0	1	-	2991	4650	0.33	0.3	yes	the others had not
+on	missions/usn/lomp/07_komandorski	69	-	1	10362	4650	7	ship	1	12	0.65	-	6735.3	0	0.715	0.65	-	Komandorski, a day in a storm, March 1943
+on	missions/usn/lomp/07_komandorski	7	-	0	11072	8680	69	ship	1	12	0.65	-	7196.8	3022.5	0.715	0.65	-	the other side of it, still without SG
+on	missions/cotp-usn/prcpus/usn_15_battle_of_surigao_strait	23	-	0	8957	7440	93	boat	0.65	12	1	-	5822.05	2678.4	1	1	-	a surfaced submarine by day: 8957 x 0.65; 7440 x 0.36
+on	missions/cotp-usn/prcpus/usn_15_battle_of_surigao_strait	23	-	0	8957	7440	93	boat	0.65	0	1	-	873.3075	2678.4	0.33	0.3	yes	at night: 8957 x 0.65 x 0.3 x 0.5
+on	missions/cotp-usn/prcpus/usn_15_battle_of_surigao_strait	23	-	0	8957	7440	93	boat	0.65	0	0.65	-	873.3075	1740.96	0.33	0.3	yes	in a storm at night: 2678.4 x 0.65
+on	missions/cotp-usn/prcpus/usn_15_battle_of_surigao_strait	23	-	0	8957	7440	93	boat	0.65	20	1	-	2838.249375	2678.4	0.715	0.65	-	at dusk: 8957 x 0.65 x 0.65 x 0.75 (half dark, half of the half)
+on	missions/cotp-usn/prcpus/usn_15_battle_of_surigao_strait	23	-	0	8957	7440	93	boat	0.65	0	1	10	873.3075	2678.4	0.33	0.3	yes	the deck gun of a boat is no main battery: no flash
+on	missions/cotp-usn/prcpus/usn_15_battle_of_surigao_strait	69	-	1	10362	4650	30	boat	0.65	0	1	-	1262.86875	1674	0.33	0.39	yes	a Gato: 10362 x 0.65 x 0.3 x 1.25 x 0.5; 4650 x 0.36
+on	missions/newmis/ww2_savo_island	69	-	1	10362	4650	30	boat	0.65	0	1	-	1262.86875	0	0.33	0.39	no	the same in 1942
+on	missions/newmis/ww2_savo_island	23	-	0	8957	7440	93	boat	0.65	0	1	-	873.3075	1116	.33	.3	no	a set that reached 3100 m sees a boat at 3100 x 0.36
+on	missions/some/new_one	23	-	0	8957	7440	69	ship	1	0	1	-	2687.1	7440	0.33	0.3	yes	a scene without a date: every set has its table range
+off	missions/newmis/ww2_savo_island	69	-	1	10362	4650	23	ship	1	0	0.65	10	6735.3	3022.5	-	-	-	the game: no night, no day of the battle
+off	missions/cotp-usn/prcpus/usn_15_battle_of_surigao_strait	23	-	0	8957	7440	93	boat	0.65	0	1	-	5822.05	4836	-	-	-	the game: size counts for the radar too: 7440 x 0.65
+off	missions/cotp-usn/prcpus/usn_15_battle_of_surigao_strait	23	-	0	8957	7440	69	ship	1	12	1	-	8957	7440	-	-	-	the game by day

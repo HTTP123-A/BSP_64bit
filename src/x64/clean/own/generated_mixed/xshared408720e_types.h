@@ -18,7 +18,6 @@ struct WarningManager;
 struct Object_11;
 struct SingletonBase;
 struct Vector3f;
-struct Vector2f;
 
 struct Object_2 {
     u8 items_0[1];
@@ -90,10 +89,5 @@ struct Vector3f {
     float field_8;
 };
 static_assert(sizeof(Vector3f) == 0xC);
-struct Vector2f {
-    float field_0;
-    float field_4;
-};
-static_assert(sizeof(Vector2f) == 0x8);
 #pragma pack(pop)
 }

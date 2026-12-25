@@ -11,7 +11,7 @@ namespace exe {
 inline s32 NativeModelPool_ReturnCanonicalSlot(Word self) { return callVia<s32>(k3_00B748C0, game::exe::fn::effects::giveNode, self); }
 inline s32 LightningSegmentVector_Reserve(Word self, Word a1) { return callVia<s32>(k3_00BC7FA0, game::exe::fn::render::BSP_LightningSegmentVector_Reserve, self, {a1}); }
 inline s32 LightningModel_DestructBody(Word self) { return callVia<s32>(k3_00BC8380, game::exe::fn::render::BSP_LightningModel_DestructBody, self); }
-inline s32 function_BF56D4(Word ebp_) { return callWith<s32>(game::exe::fn::other::fn_BF56D4, {{&Cpu::ebp, ebp_}}, {}); }
+inline s32 function_BF56D4(Word ebp_) { return callWith<s32>(game::exe::fn::crt::invalidStringPosition, {{&Cpu::ebp, ebp_}}, {}); }
 inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BF67A7, game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }

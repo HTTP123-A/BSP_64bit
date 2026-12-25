@@ -1,0 +1,65 @@
+hold: an end at exactly 0 is missed	own/sound/sound_channels.cpp	self->holdTime <= 0.0f	self->holdTime < 0.0f
+hold: a time that is over runs on	own/sound/sound_channels.cpp	if (self->holdTime > 0.0f) {	{
+hold: the sound stays held	own/sound/sound_channels.cpp	self->held = 0;	;
+fade: not advanced	own/sound/sound_channels.cpp	call(fn::sound::BSP_SoundInstance_AdvanceFade, self, {seconds});	
+fade: after the hold time	own/sound/sound_channels.cpp	call(fn::sound::BSP_SoundInstance_AdvanceFade, self, {seconds});	struct Late { SoundChannel* s; float t; ~Late() { call(fn::sound::BSP_SoundInstance_AdvanceFade, s, {t}); } } late{self, seconds};
+send: the pitch is lost	own/sound/sound_channels.cpp	self->sample->data->frequency * self->pitch	self->sample->data->frequency
+send: the volume is asked for before the frequency	own/sound/sound_channels.cpp	fmod::setFrequency(self->handle, self->sample->data->frequency * self->pitch);	const float early = mixedVolume(self); fmod::setFrequency(self->handle, self->sample->data->frequency * self->pitch); fmod::setVolume(self->handle, early); return;
+send: the handle is read before the volume	own/sound/sound_channels.cpp	const float volume = mixedVolume(self);	const u32 was = self->handle; const float volume = mixedVolume(self); fmod::setVolume(was, volume); return;
+send: another kind of sample	own/sound/sound_channels.cpp	kPannedSample = 1	kPannedSample = 2
+speakers: the back ones, too	own/sound/sound_channels.cpp	{volume, volume, volume, volume, 0.0f, 0.0f,	{volume, volume, volume, volume, volume, 0.0f,
+paused: the class is not asked	own/sound/sound_channels.cpp	self->paused || self->soundClass->paused	self->paused
+paused: the sound is not asked	own/sound/sound_channels.cpp	self->paused || self->soundClass->paused	self->soundClass->paused
+paused: held is forgotten	own/sound/sound_channels.cpp	self->held | paused	paused
+paused: held as yes or no	own/sound/sound_channels.cpp	self->held | paused	(self->held ? 1u : 0u) | paused
+silence: the state before is lost	own/sound/sound_channels.cpp	self->wasSilent = self->silent;	
+silence: the wrong way round	own/sound/sound_channels.cpp	self->silent = !callVirtual	self->silent = callVirtual
+silence: another table slot	own/sound/sound_channels.cpp	kIsAudible = 5	kIsAudible = 4
+channel: another result is out of memory	own/sound/sound_channels.cpp	kOutOfMemory = 43	kOutOfMemory = 42
+channel: the memory use is not asked for	own/sound/sound_channels.cpp	fmod::getMemoryUse(&now, &most);	
+channel: the level is not read again	own/sound/sound_channels.cpp	if (fmod::set3DLevel(self->handle, self->level) == fmod::kOutOfMemory) {	if (self->level == kFull3DLevel) { if (fmod::set3DLevel(self->handle, self->level) == fmod::kOutOfMemory) { s32 a, b; fmod::getMemoryUse(&a, &b); } return; } if (fmod::set3DLevel(self->handle, self->level) == fmod::kOutOfMemory) {
+channel: a full level sets the speakers	own/sound/sound_channels.cpp	self->level != kFull3DLevel && 	
+channel: no log of the memory use	own/sound/sound_channels.cpp	call(fn::sound::BSP_SoundSystem_SampleFmodMemoryStats, soundSystem(), {var::text::Out_of_sounjd_memory});	
+channel: a stopped one still fades	own/sound/sound_channels.cpp	void updateChannel(SoundChannel* self, float seconds, const Listener*) {	void updateChannel(SoundChannel* self, float seconds, const Listener*) { if (self->stopped) call(fn::sound::BSP_SoundInstance_AdvanceFade, self, {seconds});
+channel: never made	own/sound/sound_channels.cpp	if (!self->handle) call(fn::sound::BSP_SoundChannel_CreatePaused, self);	
+channel: steps are not counted	own/sound/sound_channels.cpp	if (!self->handle) call(fn::sound::BSP_SoundChannel_CreatePaused, self);	if (!self->handle) call(fn::sound::BSP_SoundChannel_CreatePaused, self); --self->updates;
+channel: sent every time	own/sound/sound_channels.cpp	sendChanges(self); self->changed = 0;	sendChanges(self);
+channel: changed is cleared too early	own/sound/sound_channels.cpp	sendChanges(self); self->changed = 0;	self->changed = 0; sendChanges(self);
+channel: the audibility is not asked for	own/sound/sound_channels.cpp	fmod::getAudibility(self->handle, &audibility);	
+placed: a stopped one still fades	own/sound/sound_channels.cpp	void updatePlacedChannel(PlacedChannel* self, float seconds, const Listener* listener) {	void updatePlacedChannel(PlacedChannel* self, float seconds, const Listener* listener) { if (self->stopped) call(fn::sound::BSP_SoundInstance_AdvanceFade, self, {seconds});
+placed: the sound system is read after the call	own/sound/sound_channels.cpp	self->group = system->masterGroup;	self->group = soundSystem()->masterGroup;
+placed: the master group is not noted	own/sound/sound_channels.cpp	self->group = system->masterGroup;	
+placed: steps are not counted	own/sound/sound_channels.cpp	chooseType(self, listener);	--self->updates; chooseType(self, listener);
+placed: distance from the velocity	own/sound/sound_channels.cpp	&from = self->position	&from = self->velocity
+placed: height does not count	own/sound/sound_channels.cpp	to.y - from.y	0.0f
+placed: the band is not noted	own/sound/sound_channels.cpp	self->distanceBand = band;	
+placed: the band is noted late	own/sound/sound_channels.cpp	self->distanceBand = band;	self->type = call<s32>(fn::sound::BSP_SoundSystem_FindDistanceType, soundSystem(), {self->type, band}); self->distanceBand = band; return;
+placed: the type is looked for every time	own/sound/sound_channels.cpp	if (band == self->distanceBand) return;	
+placed: the new type is not noted	own/sound/sound_channels.cpp	self->type = call<s32>(fn::sound::BSP_SoundSystem_FindDistanceType, soundSystem(), {self->type, band});	call<s32>(fn::sound::BSP_SoundSystem_FindDistanceType, soundSystem(), {self->type, band});
+placed: the group is set every time	own/sound/sound_channels.cpp	if (group == self->group) return;	
+placed: no group is set, too	own/sound/sound_channels.cpp	if (group) fmod::setGroup	fmod::setGroup
+placed: a sound nobody hears stays loud	own/sound/sound_channels.cpp	group ? 1.0f : 0.0f	1.0f
+placed: the volume counts as changed every time	own/sound/sound_channels.cpp	if (self->groupVolume != volume) {	{
+placed: the group volume is read before the call	own/sound/sound_channels.cpp	if (group) fmod::setGroup(self->handle, group);	const float before = self->groupVolume; if (group) fmod::setGroup(self->handle, group); if (before == (group ? 1.0f : 0.0f)) { self->group = group; return; }
+placed: the group is not noted	own/sound/sound_channels.cpp	self->group = group;	
+placed: a changed group volume is not sent	own/sound/sound_channels.cpp	self->changed = 1;	
+placed: no boost	own/sound/sound_channels.cpp	mixed * soundSystem()->playerSoundBoost	mixed
+placed: the boost is read before the volume	own/sound/sound_channels.cpp	const float mixed = mixedVolume(self);	const float boost = soundSystem()->playerSoundBoost; const float mixed = mixedVolume(self); setFrontSpeakers(self, mixed * boost); return;
+placed: a full level sets the speakers	own/sound/sound_channels.cpp	if (self->level == kFull3DLevel) return;	
+placed: changed is cleared too early	own/sound/sound_channels.cpp	sendPlacedChanges(self); self->changed = 0;	self->changed = 0; sendPlacedChanges(self);
+placed: place and velocity swapped	own/sound/sound_channels.cpp	{channel, &position, &velocity}	{channel, &velocity, &position}
+placed: moved every time	own/sound/sound_channels.cpp	self->moved = 0;	
+placed: sent although it did not move	own/sound/sound_channels.cpp	if (self->moved) {	{
+silence changed: the wrong way round	own/sound/sound_channels.cpp	self->wasSilent != self->silent	self->wasSilent == self->silent
+silence changed: only when it became silent	own/sound/sound_channels.cpp	self->wasSilent != self->silent	self->wasSilent < self->silent
+event: audible	own/sound/sound_channels.cpp	bool isEventAudible(const void*) { return false; }	bool isEventAudible(const void*) { return true; }
+event: audible while it is one	own/sound/sound_channels.cpp	bool isEventAudible(const void*) { return false; }	bool isEventAudible(const void* self) { return self != nullptr; }
+event: silence changed	own/sound/sound_channels.cpp	bool hasEventSilenceChanged(const void*) { return false; }	bool hasEventSilenceChanged(const void*) { return true; }
+event: silence changed while it is one	own/sound/sound_channels.cpp	bool hasEventSilenceChanged(const void*) { return false; }	bool hasEventSilenceChanged(const void* self) { return self != nullptr; }
+effect: no sound is not looked for	own/sound/sound_channels.cpp	if (!sound) return;	
+effect: the velocity is read after the refresh	own/sound/sound_channels.cpp	const Vec3 velocity = self->effect->velocity;	const Vec3& velocity = self->effect->velocity;
+effect: the place is read before the refresh	own/sound/sound_channels.cpp	if (!(node->flags & Node::kWorldIsFresh)) call(fn::node::refreshWorld, node);	const Vec3 old = node->worldPosition; if (!(node->flags & Node::kWorldIsFresh)) call(fn::node::refreshWorld, node); callVirtual(sound, kSetPlace, {old.x, old.y, old.z, velocity.x, velocity.y, velocity.z}); return;
+effect: refreshed every time	own/sound/sound_channels.cpp	if (!(node->flags & Node::kWorldIsFresh)) call(fn::node::refreshWorld, node);	call(fn::node::refreshWorld, node);
+effect: another flag	own/sound/sound_channels.cpp	kWorldIsFresh = 0x2	kWorldIsFresh = 0x1
+effect: another table slot	own/sound/sound_channels.cpp	kSetPlace = 13	kSetPlace = 12
+effect: place and velocity swapped	own/sound/sound_channels.cpp	{at.x, at.y, at.z, velocity.x, velocity.y, velocity.z}	{velocity.x, velocity.y, velocity.z, at.x, at.y, at.z}

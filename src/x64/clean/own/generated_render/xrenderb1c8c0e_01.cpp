@@ -257,41 +257,6 @@ RenderBatchLock* RenderBatchLock_DeletingDestructor(RenderBatchLock* self, u32 a
     return self;
 }
 
-// B1D5B0
-RenderBatch* RenderBatchPool_Acquire(RenderBatchPool* self) {
-    auto* singleton = exe::RenderBatchLock_GetSingleton(self);
-    auto* child_4 = singleton->field_4.get();
-    if (child_4) {
-        call(imported(kImport_EnterCriticalSection), 0, {child_4});
-        ++child_4->field_18;
-    }
-    const s32 value_4 = self->field_4;
-    RenderBatch* allocate2{};
-    if (value_4 == 0) {
-        allocate2 = as<RenderBatch>(allocate(24u));
-        if (!allocate2) {
-            allocate2 = nullptr;
-        }
-        else {
-            exe::RenderBatch_Construct(allocate2);
-            allocate2->begin = kTable_PooledRenderBatch;
-        }
-    }
-    else {
-        allocate2 = pointer<RenderBatch>(at<s32>(self->field_0, value_4 * 4 + -4));
-        self->field_4 = value_4 - 1;
-        if (allocate2) {
-            exe::RenderBatch_Construct(allocate2);
-            allocate2->begin = kTable_PooledRenderBatch;
-        }
-    }
-    if (child_4) {
-        --child_4->field_18;
-        call(imported(kImport_LeaveCriticalSection), 0, {child_4});
-    }
-    return allocate2;
-}
-
 // B1D6A0
 // to polish: 3 places without a name
 void RenderEntries_SortHeap(RenderEntries* self, s32 extra, s32 arg1) {
@@ -313,12 +278,10 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::RenderEntries_PartitionEqualPivot), "auto_render", "RenderEntries_PartitionEqualPivot", GAME_REGISTERS(RenderEntries_PartitionEqualPivot)},
     {EXE_ROW(fn::render::RenderEntries_InsertionSort), "auto_render", "RenderEntries_InsertionSort", GAME_REGISTERS(RenderEntries_InsertionSort)},
     {EXE_ROW(fn::render::RenderBatchLock_DeletingDestructor), "auto_render", "RenderBatchLock_DeletingDestructor", GAME_MEMBER(RenderBatchLock_DeletingDestructor)},
-    {EXE_ROW(fn::render::BSP_RenderBatchPool_Acquire), "auto_render", "RenderBatchPool_Acquire", GAME_MEMBER(RenderBatchPool_Acquire)},
     {EXE_ROW(fn::render::RenderEntries_SortHeap), "auto_render", "RenderEntries_SortHeap", GAME_REGISTERS(RenderEntries_SortHeap)},
 };
 extern "C" const x32::Fn k3a_00B1C8C0 = GAME_REGISTERS(RenderEntries_OrderThreeSamples); extern "C" void k3_00B1C8C0(x32::Cpu& c) { k3a_00B1C8C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B1CF80 = GAME_REGISTERS(RenderEntries_ChooseMedianPivot); extern "C" void k3_00B1CF80(x32::Cpu& c) { k3a_00B1CF80(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00B1D5B0 = GAME_MEMBER(RenderBatchPool_Acquire); extern "C" void k3_00B1D5B0(x32::Cpu& c) { k3a_00B1D5B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B1C910 = GAME_REGISTERS(RenderEntries_AdjustHeap); extern "C" void k3_00B1C910(x32::Cpu& c) { k3a_00B1C910(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

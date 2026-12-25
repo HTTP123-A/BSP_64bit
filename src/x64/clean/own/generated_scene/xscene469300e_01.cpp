@@ -171,7 +171,8 @@ s32 SceneDatabase_LookupNameTableValue(SceneDatabase* self, s32 arg1) {
     String string{};
     exe::NativeString_Assign(&string, local);
     auto* node = exe::SceneNameHash_FindNode(&self->field_4, &string, &local);
-    const s32 value_8 = node->field_8;
+    if (!node) x32::glog("scene text: no template \"%s\" in the .props files, it is passed over", as<char>(pointer<u8>(arg1)));   // memreview: the exe read address 8; MergeFrom (8F54F0) takes 0
+    const s32 value_8 = node ? node->field_8 : 0;
     string.destroy();
     return value_8;
 }

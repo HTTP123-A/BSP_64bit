@@ -1,0 +1,84 @@
+read: past the end	own/scene/memory_streams.cpp	wanted < bytesLeft ? wanted : bytesLeft	wanted
+read: compared with signs	own/scene/memory_streams.cpp	wanted < bytesLeft ? wanted : bytesLeft	static_cast<s32>(wanted) < static_cast<s32>(bytesLeft) ? wanted : bytesLeft
+read: a word cut to two bytes	own/scene/memory_streams.cpp	std::memcpy(to, from, 4)	std::memcpy(to, from, 2)
+read: two bytes become a word	own/scene/memory_streams.cpp	std::memcpy(to, from, 2)	std::memcpy(to, from, 4)
+read: the last byte is lost	own/scene/memory_streams.cpp	std::memcpy(to, from, bytes)	std::memcpy(to, from, bytes ? bytes - 1 : 0)
+read: the position moves by what was wanted	own/scene/memory_streams.cpp	position.address += bytes	position.address += wanted
+read: the count is what was wanted	own/scene/memory_streams.cpp	*bytesRead = bytes	*bytesRead = wanted
+read: the answer is the count	own/scene/memory_streams.cpp	return bytesRead;	return reinterpret_cast<u32*>(static_cast<uintptr_t>(bytes));
+bytes: the count starts at 0	own/scene/structured_reader.cpp	u32 bytesRead = bytes;	u32 bytesRead = 0;
+bytes: written instead	own/scene/structured_reader.cpp	stream::kRead,	stream::kWrite,
+bytes: one less is asked for	own/scene/structured_reader.cpp	{to, bytes, &bytesRead}	{to, bytes ? bytes - 1 : 0, &bytesRead}
+part: the size shrinks	own/scene/structured_reader.cpp	to, bytes, &part->bytesLeft	to, bytes, &part->size
+part: the bytes go one further	own/scene/structured_reader.cpp	readBytes(part->reader.get(), to, bytes	readBytes(part->reader.get(), static_cast<u8*>(to) + 1, bytes
+part: one byte more	own/scene/structured_reader.cpp	to, bytes, &part	to, bytes + 1, &part
+read: the position stays	own/scene/memory_streams.cpp	    stream->position.address += bytes;	
+bytes: all wanted ones are taken off	own/scene/structured_reader.cpp	{to, bytes, &bytesRead});	{to, bytes, &bytesRead}); bytesRead = bytes;
+size: of the block, not of the stream	own/scene/memory_streams.cpp	static_cast<s32>(stream->end.address - stream->block->bytes.address)	stream->block->size
+size: what is left	own/scene/memory_streams.cpp	stream->end.address - stream->block->bytes.address	stream->end.address - stream->position.address
+size: without its sign	own/scene/memory_streams.cpp	return static_cast<s32>(stream->end	return static_cast<u32>(stream->end
+content: from the position	own/scene/memory_streams.cpp	return stream->block->bytes.get();	return stream->position.get();
+content: the end	own/scene/memory_streams.cpp	return stream->block->bytes.get();	return stream->end.get();
+content: the block	own/scene/memory_streams.cpp	return stream->block->bytes.get();	return reinterpret_cast<u8*>(stream->block.get());
+destroy: the block is kept	own/scene/memory_streams.cpp	        letGo(stream->block.get());	
+destroy: the block is not forgotten	own/scene/memory_streams.cpp	        stream->block.address = 0;	
+destroy: the table stays	own/scene/memory_streams.cpp	    stream->table = exe::vtable::CountedObject;	
+destroy: the base is not ended	own/scene/memory_streams.cpp	    callVia(k3_00BD30F0, exe::fn::counted::end, stream);	
+destroy: a missing block is let go	own/scene/memory_streams.cpp	if (stream->block) {	{
+counting: one user up instead of down	own/scene/memory_streams.cpp	imports::interlockedDecrement	imports::interlockedIncrement
+counting: the last user leaves the block	own/scene/memory_streams.cpp	{usersOf(block)}) == 0) callVirtual(block, stream::kDelete);	{usersOf(block)}) == 0) {}
+counting: deleted while used	own/scene/memory_streams.cpp	{usersOf(block)}) == 0) callVirtual	{usersOf(block)}) != 0) callVirtual
+open: another table	own/scene/memory_streams.cpp	stream->table = exe::var::rdata::rdata_D642C0;	stream->table = exe::vtable::CountedObject;
+open: nobody uses it	own/scene/memory_streams.cpp	    stream->users = 1;	    stream->users = 0;
+open: the block is not held	own/scene/memory_streams.cpp	    hold(block);	
+open: held before it is stored	own/scene/memory_streams.cpp	    setRef(stream->block, block);	    setRef(stream->block, block + 1);
+open: starts at the end	own/scene/memory_streams.cpp	    stream->position = block->bytes;	    stream->position.address = block->bytes.address + block->size;
+open: the end one byte early	own/scene/memory_streams.cpp	block->bytes.address + block->size;	block->bytes.address + block->size - 1;
+new block: too small	own/scene/memory_streams.cpp	allocate(sizeof(MemoryBlock))	allocate(sizeof(MemoryBlock) - 4)
+new block: a byte more	own/scene/memory_streams.cpp	allocate(sizeof(MemoryBlock)), {size}	allocate(sizeof(MemoryBlock)), {size + 1}
+to memory: null is not looked at	own/scene/memory_streams.cpp	    if (!source) return nullptr;	
+to memory: the block is never shared	own/scene/memory_streams.cpp	if (callVirtual<bool>(source, stream::kIsOfType, {global<u32>(exe::var::data::data_109DBA0)})) return	if (callVirtual<bool>(source, stream::kIsOfType, {global<u32>(exe::var::data::data_109DBA0)}) && false) return
+to memory: another class number	own/scene/memory_streams.cpp	exe::var::data::data_109DBA0	exe::var::data::data_109DBA0 + 4
+to memory: read from where it stands	own/scene/memory_streams.cpp	    callVirtual(source, stream::kSeek, {0, 0, stream::kFromStart});	
+to memory: the position for the size	own/scene/memory_streams.cpp	callVirtual<s32>(source, stream::kSize)	callVirtual<s32>(source, stream::kSize - 4)
+range: the offset is lost	own/scene/memory_streams.cpp	{offsetLow, offsetHigh, stream::kFromStart}	{0, offsetHigh, stream::kFromStart}
+range: only 32 bits of the offset	own/scene/memory_streams.cpp	{offsetLow, offsetHigh, stream::kFromStart}	{offsetLow, 0, stream::kFromStart}
+range: from the present position	own/scene/memory_streams.cpp	{offsetLow, offsetHigh, stream::kFromStart}	{offsetLow, offsetHigh, 1}
+range: one byte short	own/scene/memory_streams.cpp	    return readIntoMemory(source, bytes);	    return readIntoMemory(source, bytes - 1);
+into memory: nothing is read	own/scene/memory_streams.cpp	    callVirtual(source, stream::kRead, {block->bytes, bytes, 0});	
+copy: null is not looked at	own/scene/memory_streams.cpp	    if (!from) return nullptr;	
+copy: one byte is missing	own/scene/memory_streams.cpp	from, static_cast<u32>(bytes));	from, static_cast<u32>(bytes ? bytes - 1 : 0));
+copy: nothing is copied	own/scene/memory_streams.cpp	    std::memcpy(block->bytes.get(), from, static_cast<u32>(bytes));	
+copy: the block is not let go	own/scene/memory_streams.cpp	from, static_cast<u32>(bytes));	from, static_cast<u32>(bytes)); return openBlock(block);
+float: the count is not taken off	own/scene/structured_reader.cpp	stream::kReadFloat, {&bytesRead});	stream::kReadFloat, {&bytesRead}); bytesRead = 0;
+float: always four bytes	own/scene/structured_reader.cpp	stream::kReadFloat, {&bytesRead});	stream::kReadFloat, {&bytesRead}); bytesRead = 4;
+float: cut to a whole number	own/scene/structured_reader.cpp	    return value;	    return static_cast<float>(static_cast<int64_t>(value));
+float: another slot	own/scene/structured_reader.cpp	stream::kReadFloat, {	stream::kReadFloat - 1, {
+write bytes: read instead	own/scene/structured_reader.cpp	stream::kWrite, {	stream::kRead, {
+write bytes: the count starts at 0	own/scene/structured_reader.cpp	u32 bytesWritten = bytes;	u32 bytesWritten = 0;
+write bytes: all are taken off	own/scene/structured_reader.cpp	{from, bytes, &bytesWritten});	{from, bytes, &bytesWritten}); bytesWritten = bytes;
+write word: the count starts at 4	own/scene/structured_reader.cpp	u32 bytesWritten = value;	u32 bytesWritten = 4;
+write word: as a float	own/scene/structured_reader.cpp	stream::kWriteWord, {	stream::kWriteFloat, {
+write float: the count starts at 4	own/scene/structured_reader.cpp	u32 bytesWritten = word(value);	u32 bytesWritten = 4;
+write float: the whole part	own/scene/structured_reader.cpp	stream::kWriteFloat, {value,	stream::kWriteFloat, {static_cast<u32>(value),
+write float: as a word	own/scene/structured_reader.cpp	stream::kWriteFloat, {	stream::kWriteWord, {
+write float: always four bytes	own/scene/structured_reader.cpp	stream::kWriteFloat, {value, &bytesWritten});	stream::kWriteFloat, {value, &bytesWritten}); bytesWritten = 4;
+write word: always four bytes	own/scene/structured_reader.cpp	stream::kWriteWord, {value, &bytesWritten});	stream::kWriteWord, {value, &bytesWritten}); bytesWritten = 4;
+part float: the size shrinks	own/scene/structured_reader.cpp	readFloat(part->reader.get(), &part->bytesLeft)	readFloat(part->reader.get(), &part->size)
+part float: the count is not taken off	own/scene/structured_reader.cpp	    return readFloat(part->reader.get(), &part->bytesLeft);	    u32 other = 0; return readFloat(part->reader.get(), &other);
+part float: the negative of it	own/scene/structured_reader.cpp	return readFloat(part->reader.get(), &part	return -readFloat(part->reader.get(), &part
+part float to: not stored	own/scene/structured_reader.cpp	    *to = readPartFloat(handle);	    readPartFloat(handle);
+part float to: the next place	own/scene/structured_reader.cpp	*to = readPartFloat(handle);	to[-1] = readPartFloat(handle);
+part float to: the answer is the place	own/scene/structured_reader.cpp	    return handle;	    return reinterpret_cast<PartHandle*>(to);
+head word: not kept	own/scene/structured_reader.cpp	reader->headWord = callVia	callVia
+head word: kept as the number of open parts	own/scene/structured_reader.cpp	reader->headWord = callVia	reader->openParts = callVia
+head word: the size shrinks	own/scene/structured_reader.cpp	reader, {hot::guestField(handle->part, offsetof(FilePart, bytesLeft))}	reader, {hot::guestField(handle->part, offsetof(FilePart, size))}
+told head word: the number of open parts	own/scene/structured_reader.cpp	handle->part->reader->headWord	handle->part->reader->openParts
+told head word: the depth of the part	own/scene/structured_reader.cpp	handle->part->reader->headWord	handle->part->depth
+told head word: the stream	own/scene/structured_reader.cpp	handle->part->reader->headWord	handle->part->reader->stream.address
+close: the parent is not told	own/scene/structured_reader.cpp	    if (part->parent) part->parent->bytesLeft -= part->size;	
+close: only what was left counts for the parent	own/scene/structured_reader.cpp	part->parent->bytesLeft -= part->size	part->parent->bytesLeft -= part->bytesLeft
+close: skipped with nothing left	own/scene/structured_reader.cpp	if (part->bytesLeft != 0) {	{
+close: something is left	own/scene/structured_reader.cpp	        part->bytesLeft = 0;	
+close: the reader counts it on	own/scene/structured_reader.cpp	    --part->reader->openParts;	
+close: the reader stays	own/scene/structured_reader.cpp	    part->reader.address = 0;	

@@ -1,0 +1,45 @@
+the content is not held	own/files/file_store.cpp	    if (content->stream) hold((to->content = *content).stream.get());\n	    to->content = *content;\n
+a copy of itself keeps the content	own/files/file_store.cpp	    to->content.stream.address = 0;                                       // before the other one is read: a copy of itself holds nothing\n	
+the content of an ended entry is not let go	own/files/file_store.cpp	        letGo(file->content.stream.get());\n	
+an ended entry still names its content	own/files/file_store.cpp	        file->content.stream.address = 0;\n	
+the name of an ended entry is lost	own/files/file_store.cpp	    file->name.destroy();\n	
+awaited: the function is not copied	own/files/file_store.cpp	    to->whenReady = *whenReady;\n	
+node: left and right changed over	own/files/file_store.cpp	    node->left.address = left;	    node->left.address = right;
+node: every node is black	own/files/file_store.cpp	    node->black = black;	    node->black = 1;
+node: marked as the end	own/files/file_store.cpp	    node->isEnd = false;	    node->isEnd = true;
+find: the first name behind is taken for it	own/files/file_store.cpp	node != tree->endNode() && call<bool>(exe::fn::other::BSP_NativeString_LessCaseInsensitive, tree, {name, hot::guestField(addressOf(node), offsetof(Node<T>, value.name))})	false
+find: names compared the other way round	own/files/file_store.cpp	{name, hot::guestField(addressOf(node), offsetof(Node<T>, value.name))}	{hot::guestField(addressOf(node), offsetof(Node<T>, value.name)), name}
+find: the tree of the place is missing	own/files/file_store.cpp	    setRef(to->tree, tree);\n	
+the store has everything	own/files/file_store.cpp	return keptFile(store, name) != nullptr;	return true;
+the date of a kept file is 0	own/files/file_store.cpp	word = -1;	word = 0;
+the date of a missing file is chance	own/files/file_store.cpp	    *to = {};\n	
+the name inside is shared	own/files/file_store.cpp	    to->construct(*name);\n    return to;\n}\n// Adds	    *to = *name;\n    return to;\n}\n// Adds
+list: the beginning may stand anywhere	own/files/file_store.cpp	placeOf(file.name, *beginning) == 0	placeOf(file.name, *beginning) >= 0
+list: the ending may stand anywhere	own/files/file_store.cpp	placeOf(file.name, *ending) == file.name.length - ending->length	placeOf(file.name, *ending) >= 0
+list: a real test of the ending	own/files/file_store.cpp	placeOf(file.name, *ending) == file.name.length - ending->length	file.name.view().ends_with(ending->view())
+a file may be opened later	own/files/file_store.cpp	bool openLater(u32, u32, u32, u32) { return false; }	bool openLater(u32, u32, u32, u32) { return true; }
+remove by the raw name	own/files/file_store.cpp	keptFile(store, &name)) eraseKept	keptFile(store, rawName)) eraseKept
+remove: the clean name is lost	own/files/file_store.cpp	eraseKept(store, file);\n    name.destroy();	eraseKept(store, file);
+clear stops at the last one	own/files/file_store.cpp	while (store->files.count != 0)	while (store->files.count > 1)
+add: twice	own/files/file_store.cpp	if (!keptFile(store, &name)) {	{
+add: the missing file is counted	own/files/file_store.cpp	    if (!content) return; 	    if (!content && !rawName) return; 
+add: the holder of the call stays	own/files/file_store.cpp	        endKept(&fresh);\n        letGo(content);\n	        endKept(&fresh);\n
+add: the second copy stays	own/files/file_store.cpp	        endKept(&copy);\n	
+load: the memory copy stays	own/files/file_store.cpp	    if (content) letGo(content);\n	
+load: the file stays open	own/files/file_store.cpp	    if (file.stream) letGo(file.stream.get());\n	
+load: for reading only	own/files/file_store.cpp	kOpen, {name, how}	kOpen, {name, 0}
+complete: the one who waits gets the clean name	own/files/file_store.cpp	call(whenReady, 0, {rawName, result});	call(whenReady, 0, {&name, result});
+complete: called before the file is in the store	own/files/file_store.cpp	    call(exe::fn::files::BSP_FileStore_AddFile, store, {&name, content});\n    call(whenReady, 0, {rawName, result});\n	    call(whenReady, 0, {rawName, result});\n    call(exe::fn::files::BSP_FileStore_AddFile, store, {&name, content});\n
+complete: nobody waits and the game goes on	own/files/file_store.cpp	    if (awaited == store->awaited.endNode()) call(exe::fn::crt::invalidParameter, 0); 	
+complete: result and content changed over	own/files/file_store.cpp	{name, result, content}	{name, content, result}
+end: only the left branch	own/files/file_store.cpp	        eraseBranch(tree, node->right.get());\n	
+end: the nodes stay	own/files/file_store.cpp	        release(node);\n	
+end: the end node stays	own/files/file_store.cpp	    release(tree->endNode());\n	
+end: the count stays	own/files/file_store.cpp	    tree->count = 0;\n	
+end: the files before the awaited ones	own/files/file_store.cpp	    eraseAll(&store->awaited, exe::fn::fileStorePendingTree::eraseRange);\n    eraseAll(&store->files, exe::fn::fileStoreResidentTree::eraseRange);\n	    eraseAll(&store->files, exe::fn::fileStoreResidentTree::eraseRange);\n    eraseAll(&store->awaited, exe::fn::fileStorePendingTree::eraseRange);\n
+factory: its tables changed over	own/files/file_store.cpp	{exe::var::rdata::rdata_D688B4, exe::var::rdata::rdata_D688B0, {0}}	{exe::var::rdata::rdata_D688B0, exe::var::rdata::rdata_D688B4, {0}}
+factory: a new store each time	own/files/file_store.cpp	    if (!f->store) f->store.address	    f->store.address
+factory: made without asking again	own/files/file_store.cpp	    if (!made) {                                                          // another thread	    {                                                          // another thread
+factory: registered by its first table	own/files/file_store.cpp	{&made->tableOfLifetime}	{&made->table}
+factory: every name opens the store	own/files/file_store.cpp	place->length) == 0 || !call<bool>	place->length) == 0 || !(bool)call<u32>
+factory: the empty name is asked for	own/files/file_store.cpp	static_cast<u32>(place->length) == 0 || 	

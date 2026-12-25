@@ -2,6 +2,7 @@
 // (port_unit_entity_1211 luot 2, 11/12/2026). CHUA THU trong game. Translated from bsp_vanilla.exe (asm/lin/<VA>.asm).
 #pragma once
 #include "ue_more.h"
+#include "own/menu/hud_aim.h"   // ours [scale_fire] high_arc: noteLead
 
 namespace ue {
 
@@ -40,6 +41,7 @@ void aim_resolve_ray_957740(E& e, u32 self, u32 org, u32 dir, u32 out, u32 aimer
     const u32 v38 = e.local(12);        // [esp+38h]
     const u32 m98 = e.local(0x40);      // [esp+98h]
     const u32 f14 = e.local(4);         // [esp+14h]
+    bool leads = false;                 // ours: the point is the lead of a ship or of something that moves
     call_v(e, kHitRecordReset, hr, {});                                 // 95776A
     const float oy = e.rf(org + 4);
     if (0.0f > oy) {                                                    // 957777 comiss; jbe
@@ -77,6 +79,7 @@ void aim_resolve_ray_957740(E& e, u32 self, u32 org, u32 dir, u32 out, u32 aimer
                 if (lead) vec = call_i(e, vfn(e, self, 0x34), self, {ship ? v38 : v2c});   // 95792B / 9579CF
                 const u32 P = bitsf(st<R>((R)e.rf(gcls + 0x5C) * (R)e.rf(gcls + 0x50)));   // 957934 fmul; fstp
                 const u32 pos = world_pos_427eb0(e, aimer);             // 95795B / 9579F7
+                leads = ship;
                 if (ship) {
                     const u32 args[5] = {P, vec, aim, m98, f14};
                     e.call(kTurningShipLead, pos, args, 5, RET_VOID, tgt);   // 957964
@@ -96,6 +99,7 @@ void aim_resolve_ray_957740(E& e, u32 self, u32 org, u32 dir, u32 out, u32 aimer
                     const float y = st<R>((R)e.rf(aim + 4) - (R)e.rf(tp + 4));
                     const float z = st<R>((R)e.rf(aim + 8) - (R)e.rf(tp + 8));
                     e.wf(aim, x); e.wf(aim + 4, y); e.wf(aim + 8, z);   // 957A33.. copies
+                    leads = x != 0.0f || y != 0.0f || z != 0.0f;
                     for (u32 i = 0; i < 3; ++i)                         // 957A4B Vector3f_AddInPlace (inline)
                         e.wf(out + 4 * i, st<R>((R)e.rf(aim + 4 * i) + (R)e.rf(out + 4 * i)));
                 }
@@ -135,6 +139,7 @@ void aim_resolve_ray_957740(E& e, u32 self, u32 org, u32 dir, u32 out, u32 aimer
         const float x = fbits(xb);
         e.w32(out + 4 * i, lo > x ? bitsf(lo) : (x > hi ? bitsf(hi) : xb));
     }
+    hud_aim::noteLead(leads, e.rf(out), e.rf(out + 4), e.rf(out + 8));  // ours
     call_v(e, kHitRecordDestroy, hr, {});                               // 957BAE
     e.local_release(mark);
 }

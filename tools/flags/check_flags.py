@@ -9,6 +9,8 @@ SRC = os.path.join(ROOT, 'tools', 'flags', 'check_flags.cpp')
 
 # plant name -> (check that must report it, text in flag_wave.h, planted text)
 PLANTS = {
+    'blind coverage':   ('coverage', 'double(shown) < kCoverageRatio * double(inView) ? Coverage::fail : Coverage::ok', 'false ? Coverage::fail : Coverage::ok'),
+    'always on screen': ('coverage', 'return w > 0.0f && std::fabs(clip(0)) <= w + reach(0) && std::fabs(clip(1)) <= w + reach(1);', 'return w == w;'),
     'anchor free':      ('anchor', 'return in.amp * std::pow(s, 1.3f) *', 'return in.amp * std::pow(s * 0.8f + 0.2f, 1.3f) *'),
     'shader anchor':    ('shader', 'pow(max(s, 0.0), 1.3)', 'pow(max(s * 0.8 + 0.2, 0.0), 1.3)'),
     'calm wave':        ('calm', 'w.amp = 0.11f * L * smooth(0.0f, 10.0f, rel) * (rel > 0.0f ? 1.0f : 0.0f);', 'w.amp = 0.11f * L * (0.2f + smooth(0.0f, 10.0f, rel));'),

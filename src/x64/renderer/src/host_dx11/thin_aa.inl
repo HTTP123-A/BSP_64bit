@@ -11,10 +11,11 @@
 //    edge) under thin_world cm and length over 6x the thickness = a thin part (hull and deck triangles seen edge-on are not, they
 //    are wide in the world). Such a triangle narrower than thin_wire/10 px on screen is widened to that width around its own middle
 //    line, and carries its true coverage c = width / widened width in t7.x. The ship PS (host patch) turns c into:
-//      MSAA target            -> SV_Coverage with c x samples samples (dithered, at least 1: a wire never drops out)
+//      MSAA target            -> not widened (shimmer 25.12: the samples already smooth thin parts; widened + masked, a lattice mast jumped twice as much from 0.6 km,
+//                                10.7 against 4.3 % of its pixels at 0.9 km). thin_mode 1 (test only): SV_Coverage with c x samples samples, dithered, at least 1
 //    c is the true coverage x thin_weight% (default 150: wires a bit stronger than their physical share, as artists draw them)
-//      temporal upscaler      -> stochastic: drawn when a per-frame noise < max(c, 0.25) (the upscaler's history averages it)   (thin_mode 2)
-//      neither                -> opaque, at least 1 px (no gaps, no crawl; slightly heavier lines) (thin_mode 3); under 0.3 px left as is
+//      thin_mode 2 (test only) -> stochastic: drawn when a per-frame noise < max(c, 0.25), for a temporal upscaler's history to average (it left grain)
+//      no MSAA                -> opaque, at least 1 px (no gaps, no crawl; slightly heavier lines) (thin_mode 3); under 0.3 px left as is
 //    Overlapping triangles of one wire use the same mask at a pixel (the mask depends on the pixel only), so a wire is not counted twice.
 // 2. Alpha-tested parts (thin_alpha, Low+): mip levels average the alpha down, the test then removes railings / nets at distance.
 //    The PS scales the tested alpha by 1 + mip level x thin_alpha% (the "mip scale" of alpha-to-coverage practice, I. Castano 2010 /
@@ -25,6 +26,7 @@
 //
 // Capability probe (once, thin::init): geometry shader compiled + created on this device (D3D 10+, Vulkan geometryShader under DXVK).
 // No GS -> wires off (one log line), the rest still works. A patched shader that does not compile -> that shader stays as before (logged).
+#include "hull_decal_vs.h"   // hulldecal::drawClass / addPlace: the same variant hands the hull marks their place (t8)
 namespace thin {
 static bool g_gsOk; static ComPtr<ID3D11GeometryShader> g_gs; static ComPtr<ID3D11Buffer> g_cb;
 static bool g_gsBound; static float g_cbLast[16]; static bool g_cbValid;
@@ -32,7 +34,7 @@ static uint64_t g_drawsGs, g_drawsPs, g_psPatched, g_vsPatched, g_psFailed, g_vs
 static int g_modeUsed[4];
 
 static const char* kCb =
-    "cbuffer cbThin : register(b5) { float4 tA; float4 tB; float4 tP; float4 tQ; };\n"
+    "cbuffer cbThin : register(b7) { float4 tA; float4 tB; float4 tP; float4 tQ; };\n"
     // tA: x, y = half viewport (px), z = min width (px), w = thickest thin part (world units)
     // tB: x = min length / thickness, y = debug, z = thinnest true width widened (px), w = weight (coverage gain)
     // tP: x = mode (1 MSAA mask, 2 stochastic, 3 opaque), y = samples, z = frame, w = debug
@@ -96,15 +98,8 @@ static bool famAlpha(const std::string& n) {   // alpha-tested families whose cl
 }
 static uint8_t passOf(const std::string& name) { auto it = g_passByName.find(name); return it == g_passByName.end() ? (uint8_t)P_WORLD : it->second; }
 
-static ComPtr<ID3DBlob> compileKept(const std::string& src, const char* target, const std::string& name) {   // patched text -> blob, cached by text hash
-    char h[32]; sprintf_s(h, ".%016llx.cso", (unsigned long long)fnv(src.data(), src.size()));
-    const fs::path cache = g_analysis / "shaders_sm5" / "cso_thin" / (name + h); std::error_code ec; ComPtr<ID3DBlob> b;
-    if (fs::exists(cache, ec) && SUCCEEDED(bspReadBlob(cache, &b))) return b;   // shipped with the package
-    const fs::path mine = userCache(cache);                                        // B20.9: never written under g_analysis
-    if (fs::exists(mine, ec) && SUCCEEDED(bspReadBlob(mine, &b))) return b;
-    b = compileSrc(src, target, name + "|thin");
-    if (b) { fs::create_directories(mine.parent_path(), ec); bspWriteBlob(b.Get(), mine); }
-    return b;
+static ComPtr<ID3DBlob> compileKept(const std::string& src, const char* target, const std::string& name) {   // patched text -> blob, kept by its text
+    return compileByText("cso_thin", name, src, target, name + "|thin");
 }
 static void insertBeforeMain(std::string& s, const char* mainSig, const std::string& text) { const size_t m = s.find(mainSig); if (m != std::string::npos) s.insert(m, text); }
 
@@ -144,11 +139,12 @@ static int patchAlphaClips(std::string& s) {
 static bool patchPs(Shader& s) {
     if (s.stage != 1 || s.blob || s.v5 || !g_v.thin) return false;
     const uint8_t pass = passOf(s.name);
-    const bool wire = g_v.thinWire && g_gsOk && famWire(s.name) && pass == P_WORLD, alpha = g_v.thinAlpha && famAlpha(s.name) && pass != P_SHADOW,
+    // shimmer 25.12: railings and nets (alpha test) are see-through pictures on flat planes, nothing to widen; with the wire step they came out solid black (hospital ship, deck and roof edges)
+    const bool wire = g_v.thinWire && g_gsOk && famWire(s.name) && s.name.find("alphatest") == std::string::npos && pass == P_WORLD, alpha = g_v.thinAlpha && famAlpha(s.name) && pass != P_SHADOW,
                spec = g_v.thinSpec && (s.name.rfind("ship", 0) == 0) && pass == P_WORLD;
     if (!wire && !alpha && !spec) return false;
     std::string src = readText(g_analysis / "shaders_sm5" / (s.name + ".hlsl")); if (src.empty()) return false;
-    src = patchAlphaTest(std::move(src));   // same text as compileCached makes (V4 sharpened A2C switch)
+    depthPackApply(src, s.name); src = patchAlphaTest(std::move(src));   // same text as compileCached makes (depth pack, V4 sharpened A2C switch)
     int clips = 0; bool sp = false, cov = false;
     if (alpha) clips = patchAlphaClips(src);
     if (spec) {
@@ -179,33 +175,47 @@ static bool patchPs(Shader& s) {
     return true;
 }
 
-// VS of a wire family with t7 = world position; same integer-input variant as the layout's VS (vsVariant)
+// VS variant of a wire family with t7 = world position, and of every ship colour shader with t8 = place from the camera and bone (hull marks,
+// hull_decal_vs.h); same integer-input variant as the layout's VS (vsVariant)
+static std::unordered_set<ID3D11VertexShader*> g_placeVs; static uint32_t g_placeFailed;
 static ID3D11VertexShader* vsFor(Shader& vs, const Layout& L) {
     if (vs.thinVsOk == 2) return nullptr;
-    if (!vs.thinVsOk) vs.thinVsOk = famWire(vs.name) ? 1 : 2;
+    if (!vs.thinVsOk) vs.thinVsOk = famWire(vs.name) ? 1 : hulldecal::drawClass(vs.name) ? 3 : 2;   // 3: only the place, no wire GS
     if (vs.thinVsOk == 2) return nullptr;
     auto it = vs.thinVs.find(L.ikey); if (it != vs.thinVs.end()) return it->second.Get();
-    ComPtr<ID3D11VertexShader> out;
-    std::string src = readText(g_analysis / "shaders_sm5" / (vs.name + ".hlsl"));
+    ComPtr<ID3D11VertexShader> out; const bool wire = vs.thinVsOk == 1; const int marks = hulldecal::drawClass(vs.name);
+    std::string src = vsText(vs.name + ".hlsl");
     for (auto& t : L.ints) { std::regex re("float4 (v\\d+) : " + t.first + ";"); src = std::regex_replace(src, re, std::string(t.second) + " $1 : " + t.first + ";"); }
     static const std::regex reW(R"(= dot\((r\d+)\.xyzw, C\[15\]\.xyzw\);)");
     std::smatch m; const size_t ret = src.rfind("    return OUT;");
     if (std::regex_search(src, m, reW) && ret != std::string::npos && src.find("OUT.t7") == std::string::npos) {
-        const size_t eol = src.find('\n', m.position(0)), top = src.find("DX9VO OUT = (DX9VO)0;");
-        src.insert(ret, "    OUT.t7 = float4(thinW_.xyz, 0);   // thinaa: world position for the wire GS\n");
-        src.insert(eol + 1, "    thinW_ = " + std::string(m[1]) + ";\n");
-        if (top != std::string::npos && top < eol) src.insert(top + 21, " float4 thinW_ = 0;");
-        ComPtr<ID3DBlob> b = compileKept(src, "vs_5_0", vs.name + (L.ikey.empty() ? "" : "_i" + std::to_string(fnv(L.ikey.data(), L.ikey.size()) & 0xFFFF)));
-        if (b && SUCCEEDED(dev->CreateVertexShader(b->GetBufferPointer(), b->GetBufferSize(), nullptr, &out))) { ++g_vsPatched; Log("thin: %s VS writes its world position (wire GS)%s", vs.name.c_str(), L.ikey.empty() ? "" : " (integer inputs)"); }
-        else { ++g_vsFailed; WARN_ONCE("thinvs" + vs.name, "thin: patched VS %s did not compile / create: no wire widening with it", vs.name.c_str()); out.Reset(); }
-    } else WARN_ONCE("thinvsx" + vs.name, "thin: VS %s has no world position line: no wire widening with it", vs.name.c_str());
+        if (wire) {
+            const size_t eol = src.find('\n', m.position(0)), top = src.find("DX9VO OUT = (DX9VO)0;");
+            src.insert(ret, "    OUT.t7 = float4(thinW_.xyz, 0);   // thinaa: world position for the wire GS\n");
+            src.insert(eol + 1, "    thinW_ = " + std::string(m[1]) + ";\n");
+            if (top != std::string::npos && top < eol) src.insert(top + 21, " float4 thinW_ = 0;");
+        }
+        const bool place = marks && hulldecal::addPlace(src, marks);
+        if (marks && !place) { ++g_placeFailed; WARN_ONCE("hdvs" + vs.name, "hull decals: VS %s has no place for the marks: none on its draws", vs.name.c_str()); }
+        ComPtr<ID3DBlob> b = wire || place ? compileKept(src, "vs_5_0", vs.name + (L.ikey.empty() ? "" : "_i" + std::to_string(fnv(L.ikey.data(), L.ikey.size()) & 0xFFFF))) : nullptr;
+        if (b && !dev) return nullptr;   // no device: shader_sweep.inl only wants the request
+        if (b && SUCCEEDED(dev->CreateVertexShader(b->GetBufferPointer(), b->GetBufferSize(), nullptr, &out))) {
+            ++g_vsPatched; if (place) g_placeVs.insert(out.Get());
+            Log("thin: %s VS writes %s%s%s", vs.name.c_str(), wire ? "its world position (wire GS)" : "", place ? wire ? " and its place for the hull marks" : "its place for the hull marks" : "", L.ikey.empty() ? "" : " (integer inputs)"); }
+        else { ++g_vsFailed; if (place) ++g_placeFailed; WARN_ONCE("thinvs" + vs.name, "thin: patched VS %s did not compile / create: no wire widening and no hull marks with it", vs.name.c_str()); out.Reset(); }
+    } else { if (marks) ++g_placeFailed; WARN_ONCE("thinvsx" + vs.name, "thin: VS %s has no world position line: no wire widening and no hull marks with it", vs.name.c_str()); }
     vs.thinVs[L.ikey] = out; return out.Get();
+}
+static bool givesPlace(ID3D11VertexShader* bound) {   // does the bound VS hand the hull marks their place
+    static ID3D11VertexShader* mVs; static size_t mN; static bool mOk;
+    if (bound != mVs || mN != g_placeVs.size()) { mVs = bound; mN = g_placeVs.size(); mOk = g_placeVs.count(bound) != 0; }
+    return mOk;
 }
 
 static int modeNow() {   // 1 MSAA mask, 2 stochastic, 3 opaque
     if (g_v.thinMode) return g_v.thinMode == 1 && g_rtSamples < 2 ? 3 : g_v.thinMode;
     if (g_rtSamples > 1) return 1;
-    return g_v.upscaler >= 2 ? 2 : 3;   // taa branch: upscaler 2..4 = TAA / FSR 2 / DLSS (temporal, own history); 0 / 1 = none / FSR 1
+    return 3;   // shimmer 25.12: under TAA / FSR 2 / DLSS too. The noise of mode 2 (new each frame) stood as grain around the masts whenever the camera turned: ghost 7.1 -> 5.2 %
 }
 static void writeCb(float vpw, float vph) {
     const int mode = modeNow();
@@ -220,14 +230,14 @@ static void writeCb(float vpw, float vph) {
 // prepareDraw, after the targets / viewport: returns the VS to bind (the world-position variant when the wire GS runs)
 static ID3D11VertexShader* onDraw(Shader& vs, Shader& ps, const Layout& L, const D3D11_VIEWPORT& vp, bool all) {
     ID3D11VertexShader* out = L.vs; bool gs = false;
-    if (ps.thinCov && g_gsOk && vp.Width * 2 >= (float)g_bbW * g_rscale * 0.99f) {   // scene-size viewport (not the reflection / small targets)
-        if (ID3D11VertexShader* t = vsFor(vs, L)) { out = t; gs = true; }
+    if (ps.thinAny && g_gsOk && vp.Width * 2 >= (float)g_bbW * g_rscale * 0.99f) {   // scene-size viewport (not the reflection / small targets)
+        if (ID3D11VertexShader* t = vsFor(vs, L)) { out = t; gs = ps.thinCov && vs.thinVsOk == 1 && (g_v.thinMode || g_rtSamples < 2); }   // the VS variant always (the hull marks need its t8), the widening only without MSAA
     }
     if (ps.thinAny) {   // any patched PS reads cbThin
         writeCb(vp.Width, vp.Height);
-        static ID3D11Buffer* boundPs; if (all || boundPs != g_cb.Get()) { ctx->PSSetConstantBuffers(5, 1, g_cb.GetAddressOf()); boundPs = g_cb.Get(); }
+        static ID3D11Buffer* boundPs; if (all || boundPs != g_cb.Get()) { ctx->PSSetConstantBuffers(7, 1, g_cb.GetAddressOf()); boundPs = g_cb.Get(); }
     }
-    if (gs != g_gsBound || all) { ctx->GSSetShader(gs ? g_gs.Get() : nullptr, nullptr, 0); if (gs) ctx->GSSetConstantBuffers(5, 1, g_cb.GetAddressOf()); g_gsBound = gs; }
+    if (gs != g_gsBound || all) { ctx->GSSetShader(gs ? g_gs.Get() : nullptr, nullptr, 0); if (gs) ctx->GSSetConstantBuffers(7, 1, g_cb.GetAddressOf()); g_gsBound = gs; }
     if (gs) ++g_drawsGs; else if (ps.thinCov) ++g_drawsPs;
     return out;
 }
@@ -243,7 +253,7 @@ static void init() {
         if (!g_gsOk) Log("thin: geometry shader not available (feature level %X%s%s): wires stay as drawn, alpha / specular AA still on", (unsigned)fl, e ? ": " : "", e ? (const char*)e->GetBufferPointer() : "");
     }
     Log("thin: level %d, wires %s (min %.1f px, weight %d%%, parts under %d cm, mode %s), alpha mip scale %d%%, specular AA %d%s", g_v.thin, g_gsOk ? "on" : "off", g_v.thinWire / 10.f, g_v.thinWeight, g_v.thinWorld,
-        g_v.thinMode == 0 ? "auto: MSAA mask / temporal stochastic / opaque" : g_v.thinMode == 1 ? "MSAA mask" : g_v.thinMode == 2 ? "stochastic" : "opaque", g_v.thinAlpha, g_v.thinSpec, g_v.thinDebug ? ", DEBUG magenta" : "");
+        g_v.thinMode == 0 ? "auto: not under MSAA / opaque" : g_v.thinMode == 1 ? "MSAA mask" : g_v.thinMode == 2 ? "stochastic" : "opaque", g_v.thinAlpha, g_v.thinSpec, g_v.thinDebug ? ", DEBUG magenta" : "");
 }
 static void summary() {
     if (!g_v.thin) return;

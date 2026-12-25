@@ -29,12 +29,7 @@ inline s32& g_1090AE4 = global<s32>(game::exe::var::data::data_1090AE4);
 inline s32& g_1090AE8 = global<s32>(game::exe::var::data::data_1090AE8);
 inline s32& g_1090AEC = global<s32>(game::exe::var::data::data_1090AEC);
 namespace exe {
-inline s32 RandomState_NextU32(Word self) { return callVia<s32>(k3_00BA2C20, game::exe::fn::ocean::random, self); }
-inline s32 GameAllocator_AllocateBlock(Word self, Word a1) { return callVia<s32>(k3_00BD11F0, game::exe::fn::other::BSP_GameAllocator_AllocateBlock, self, {a1}); }
-inline s32 GameAllocator_ReturnBlock(Word self, Word a1, Word a2) { return callVia<s32>(k3_00BD1620, game::exe::fn::other::BSP_GameAllocator_ReturnBlock, self, {a1, a2}); }
-inline GameAllocator* GameAllocator_GetSingleton(Word self) { return callVia<GameAllocator*>(k3_00BD1680, game::exe::fn::app::BSP_GameAllocator_GetSingleton, self); }
 inline Object_4* CriticalSection_Create() { return callVia<Object_4*>(k3_00BD1860, game::exe::fn::effects::newLock, 0); }
-inline RandomState* RandomThreads_GetState(Word self) { return callVia<RandomState*>(k3_00BD2ED0, game::exe::fn::other::BSP_RandomThreads_GetState, self); }
 inline s32 RandomState_Seed(Word self, Word a1) { return callVia<s32>(k3_00BF0CF0, game::exe::fn::other::BSP_RandomState_Seed, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 }

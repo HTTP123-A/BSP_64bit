@@ -1,0 +1,34 @@
+the folder keeps its backslashes	own/files/search_names.cpp	    for (char& c : std::span(name->characters.get(), static_cast<size_t>(name->length))) if (c == '\\') c = '/';\n	
+the folder gets always a slash	own/files/search_names.cpp	    if (!name->view().ends_with('/')) call(	    call(
+an ending gets a slash	own/files/search_names.cpp	if (kind == kFolder) toFolder(this);	toFolder(this);
+small name: the letters stay	own/files/search_names.cpp	{ construct(*from); toSmallLetters(this); }	{ construct(*from); }
+small name: it is lost	own/files/search_names.cpp	    ~SmallName() { destroy(); }\n	
+group: without its name	own/files/search_names.cpp	    group->name.construct(*name);\n	    group->name.construct();\n
+group erased: the next place is not told	own/files/search_names.cpp	    setRef(next->groups, listOfPlace);\n	
+group: searched by the raw name	own/files/search_names.cpp	return sameName(group.name, name); }));	return sameName(group.name, *rawName) && rawName->view() == name.view(); }));
+group with ending: the folders are looked at	own/files/search_names.cpp	placeOfName(group.endings, *ending) != group.endings.head.get()	placeOfName(group.folders, *ending) != group.folders.head.get()
+names of kind: swapped	own/files/search_names.cpp	return kind == kEnding ? &group->node->value.endings : &group->node->value.folders;	return kind == kFolder ? &group->node->value.endings : &group->node->value.folders;
+names of kind: 2 is a kind, too	own/files/search_names.cpp	    if (kind != kEnding && kind != kFolder) return nullptr;\n	
+no group: the library is not told	own/files/search_names.cpp	    if (group->node.address == group->groups->head.address) call(exe::fn::crt::invalidParameter, 0);\n	
+a new group is the last	own/files/search_names.cpp	files->groups.insert(files->groups.head->next.get(), fresh);      // a new group is asked first\n        group.node = files->groups.head->next;	files->groups.insert(files->groups.head.get(), fresh);\n        group.node = files->groups.head->previous;
+the group in the hand is lost	own/files/search_names.cpp	        destroyGroup(&fresh);\n	
+a name comes twice	own/files/search_names.cpp	        if (placeOfName(*names, name) != names->head.get()) return;            // it is there already\n	
+a group without names stays	own/files/search_names.cpp	    if (group.node->value.endings.isEmpty() && group.node->value.folders.isEmpty()) files->groups.erase(group.node.get());\n	
+a group goes with its last ending	own/files/search_names.cpp	group.node->value.endings.isEmpty() && group.node->value.folders.isEmpty()	group.node->value.endings.isEmpty()
+a name is not taken away	own/files/search_names.cpp	    names->erase(node);\n	
+a folder is added as an ending	own/files/search_names.cpp	addToGroup(files, group, &folder, kFolder);	addToGroup(files, group, &folder, kEnding);
+behind the ending: the first with it	own/files/search_names.cpp	return compareNames(key, pair.name) >= 0; }	return compareNames(key, pair.name) > 0; }
+folder of an ending: any folder will do	own/files/search_names.cpp	while (node != end && !sameName(node->value.meaning, folder))	while (false)
+folder of an ending: none = the first behind	own/files/search_names.cpp	node == end ? pairs->endNode() : node	node
+folder of an ending: it is lost	own/files/search_names.cpp	    ending.destroy();\n    folder.destroy();\n    return to;	    ending.destroy();\n    return to;
+a pair comes twice	own/files/search_names.cpp	    if (there.node.get() != files->foldersOfEndings.endNode()) return;\n	
+pair: the folder has no slash	own/files/search_names.cpp	    toFolder(&pair.meaning);\n	
+pair: the ending keeps its letters	own/files/search_names.cpp	    toSmallLetters(&pair.name);\n	
+pair: the copy is lost	own/files/search_names.cpp	    Element<NamePair>::end(copy);\n	
+folders tried: only the first	own/files/search_names.cpp	        if (isThere) return true;\n	        return isThere;\n
+folders tried: the ending as the folder	own/files/search_names.cpp	folder.construct(node->value.meaning);	folder.construct(node->value.name);
+folders tried: the folder is not told	own/files/search_names.cpp	        if (isThere) found->assign(folder);\n	
+folders tried: the folder in the hand is lost	own/files/search_names.cpp	        folder.destroy();\n        if (isThere)	        if (isThere)
+log line: always	own/files/search_names.cpp	 || !files->logs) return;	) return;
+log line: name and place swapped	own/files/search_names.cpp	&line, {name});	&line, {found});
+log line: it is lost	own/files/search_names.cpp	    call(exe::fn::other::BSP_StringBuilder_Destroy, &line);\n	

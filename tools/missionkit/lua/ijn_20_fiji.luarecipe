@@ -1,0 +1,1023 @@
+missionkit-recipe/1 scripts/missions/ijn/ijn_20_fiji.lua afa3314767c974f459167acfa5e588a4f8785474 1617
++--SceneFile="universe\Scenes\missions\Ijn\ijn_20_fiji.scn"
+=1-1
++-- missionkit redesign 23.12.2026 (tools/missionkit/missions/ijn_20_fiji.json, docs/missions/FIJI_REDESIGN.md):
++--   3 Japanese groups the player can follow (Kido Butai, Sentai, invasion force) instead of 5 scattered ones, 3 stages with their own objectives,
++--   reinforcement waves on both sides (MK runtime: stages, waves, orders; mk_compile.py inlines it and the generated MK table above this text).
++--   Kept from the original: airfield / carrier managers, PT boat spawns, blockade + damaged battleship listeners, Essex counter-attack movie,
++--   dialogs (ijndlg), difficulty settings, scoring. Every new visible text is in NMT (mk_compile.py writes the lockit key in its place,
++--   missionglobals.mk_ijn20_<name>, English kept as a comment; translations in the JSON's strings).
+=2-3
++
++NMT = {
++	narrative = "August 12th, 1942 - At the Fijian Islands...",
++	win = "The Fijis are ours! - Mission Complete!",
++	fail = "All transports have been lost. The invasion of the Fijis has failed.",
++	failfleet = "The fleet has been destroyed. The invasion of the Fijis has failed.",
++}
+=4-12
++
+=14-18
++	PrepareClass(77)  -- JapPT (wave PTFlotilla)
++	PrepareClass(298) -- Independence (wave IndeGang)
++	PrepareClass(308) -- Gearing (waves IndeGang, DesRon1, DesRon2)
++	PrepareClass(256) -- Essex (wave EssexGang)
++	PrepareClass(18)  -- Cleveland (wave EssexGang)
++	PrepareClass(25)  -- Clemson (wave EssexGang)
++
+=20-24
++
+=26-26
++
+=28-30
++
+=32-32
++
+=34-36
++
+=38-38
++
+=40-40
++
+=42-42
++
+=44-48
++
+=50-58
++	-- the mission's texts are lockit keys (missionglobals.mk_ijn20_*); the dialogs of the original stay in the ijndlg message map
++	AddLockitPathToSelection("missionglobals")
++	LoadSelectedPaths()
++	LoadMessageMap("ijndlg",11)
++	LoadMessageMap("mkdlg", 1)	-- the subtitles of this mission; without it the player reads <missionglobals...>
++
+=59-59
++
+=61-62
++	---- OBJECTIVES (from the mission description: MK.objectives) ----
+=64-64
++	this.Objectives = MK_BuildObjectives()
++	this.Objectives["marker2"] = {
++		[1] = {
++			["ID"] = "Path_markerz",
++			["Text"] = "",
++			["Active"] = false,
++			["Success"] = nil,
++			["Target"] = {},
++			["ScoreCompleted"] = 0,
++			["ScoreFailed"] = 0
+=94-94
+=128-128
++
+=130-130
++
+=132-220
++
+=222-222
++
+=224-224
++
+=226-239
++
+=241-241
++
+=243-244
+=279-279
++	---- IJN: three groups (MK.groups); every ship in its leader's formation ----
+=318-318
++	Mission.KidoButai = luaMkStartGroup("KidoButai")
++	Mission.Sentai = luaMkStartGroup("Sentai")
++	Mission.Invasion = luaMkStartGroup("Invasion")
++	Mission.Picket = luaMkStartGroup("Picket")
+=357-357
++	Mission.IJNShips = luaSumTablesIndex(Mission.KidoButai, Mission.Sentai, Mission.Invasion, Mission.Picket)
+=395-395
+=440-446
++
++	-- land-based strike, in flight at the start 13 km west of AirField 01: it goes for the airfield (scene order: move to Ryujo)
++	Mission.LandAir = {}
++		table.insert(Mission.LandAir, FindEntity("Betty1"))
++		table.insert(Mission.LandAir, FindEntity("Betty2"))
++		table.insert(Mission.LandAir, FindEntity("Shinden"))
++	luaMkLandAirStrike()
++
+=448-448
++
+=450-450
++
+=452-452
++
+=454-459
++
+=461-466
++
++	Mission.SpawnedPTs = {}
++
+=468-468
++	for i = 1, 24 do
++		table.insert(Mission.HiddenObjTrgs, FindEntity("Cargo" .. i))
++	end
+=494-496
++
+=498-498
++
++	-- the Allied patrol groups (Gear11-18 are now the stage 2 waves DesRon1 / DesRon2)
+=500-506
+=515-521
++
++		luaMkSetupEnemy(unit)
++
+=539-539
++
+=541-541
++
+=543-543
++
+=545-545
++
+=547-560
++
++		luaMkSetupEnemy(unit)
++
+=578-578
++
+=580-580
++
+=582-589
++
+=591-591
++
++	-- the Independence group is the stage 1 wave IndeGang (luaMkWaveSpawned fills these)
+=593-593
+=595-595
++
+=635-643
++
++	Mission.USCV = {}
++
+=645-650
++
+=652-654
++
+=656-656
++
++
+=659-663
++
+=665-667
++
+=669-669
++
+=671-675
++
+=677-677
++
+=679-679
++
+=681-681
++
+=683-683
++
+=685-685
++
+=687-687
++
++	Mission.CapCount = 0
++
++	Mission.InstallsDead = false
++
++	Mission.TransportNearBase = false
++
++	-- air strikes of an airfield / carrier only at targets within this range (they take off and head for them; none fly 40 km)
++	Mission.AirStrikeRange = 20000
++	Mission.CarrierStrikeRange = 30000
++
++	-- Allied patrols stay on station in stage 1 unless a transport comes this close
++	Mission.HuntRange = 12000
++
++	-- at most this many Elco PT boats from the shipyards alive at a time
++	Mission.MaxPT = ({ [0] = 6, [1] = 8, [2] = 10 })[Mission.Difficulty] or 8
++
+=689-689
++
+=691-692
++
+=694-694
++
+=696-697
++
+=699-699
++
+=701-702
++
+=704-704
++
+=706-706
++
+=708-708
++
++	MissionNarrative(NMT.narrative)
++
+=712-712
++
+=714-714
++
+=716-717
++
+=719-724
++
++end
++
++---- GROUP SET-UP (MK hooks) ----
++
++-- the units of a Japanese start group of MK.groups, set up as the original groups were (formation, skill, repair by difficulty, names)
++function luaMkStartGroup(id)
++
++	local out = {}
++	local g = MK.groups[id]
++	if not g then return out end
++
++	local lead = FindEntity(g.leader)
++
++	for idx,name in ipairs(g.units) do
++
++		local unit = FindEntity(name)
++
++		if unit then
++
++			table.insert(out, unit)
++
++			if lead and unit ~= lead then
++				JoinFormation(unit, lead)
++			end
++
++			luaMkSetupOwn(unit)
++
+=755-755
++
++	end
++
++	return out
++
++end
++
++function luaMkSetupOwn(unit)
++
++	SetSkillLevel(unit, Mission.SkillLevelOwn)
++	luaSetUnlockName(unit)
++	NavigatorSetTorpedoEvasion(unit, true)
++	NavigatorSetAvoidLandCollision(unit, true)
++
++	if Mission.Difficulty == 0 or Mission.Difficulty == 1 then
++
++		RepairEnable(unit, true)
++
++	elseif Mission.Difficulty == 2 then
++
++		RepairEnable(unit, false)
++
++	end
++
++	local t = unit.Class and unit.Class.Type
++	if t == "Destroyer" or t == "TorpedoBoat" or t == "LandingShip" or t == "Cargo" then
++
++		luaSetName(unit)
++
++	end
++
++end
++
++function luaMkSetupEnemy(unit)
++
++	SetSkillLevel(unit, Mission.SkillLevel)
++	NavigatorSetTorpedoEvasion(unit, true)
++	NavigatorSetAvoidLandCollision(unit, true)
++
++	if Mission.Difficulty == 0 then
++
++		TorpedoEnable(unit, false)
++		RepairEnable(unit, false)
++
++	elseif Mission.Difficulty == 1 or Mission.Difficulty == 2 then
++
++		TorpedoEnable(unit, true)
++		RepairEnable(unit, true)
++
++	end
++
++end
++
++-- MK hook: every unit a wave spawns
++function luaMkSetupUnit(unit, side, group)
++
++	if side == "Japanese" then
++
++		luaMkSetupOwn(unit)
++
++		table.insert(Mission.IJNShips, unit)
++
++	else
++
++		luaMkSetupEnemy(unit)
++
++		luaSetName(unit)
++
++		local g = MK.groups[group]
++
++		if g and g.hunt then
++
++			unit.IJN20hunt = true
++
++			unit.IJN20trg = nil
++
++			table.insert(Mission.TargettingGang, unit)
++
++		end
++
++	end
++
++end
++
++-- MK hook: a wave has spawned
++function luaMkWaveSpawned(group, units)
++
++	if group == "IndeGang" then
++
++		for idx,unit in pairs(units) do
++
++			table.insert(Mission.IndeGang, unit)
++
++			if unit.Class.Type == "MotherShip" then
++
++				SetAirBaseSlotCount(unit, 4)
++
++				table.insert(Mission.CVLGang, unit)
++
++			end
++
++		end
++
++	end
++
++end
++
++-- MK hook: the living units of the other side, for the wave spawn distance rule
++function luaMkEnemiesOf(side)
++
++	if side == "Allied" then
++
++		return luaRemoveDeadsFromTable(Mission.IJNShips)
++
++	end
++
++	return luaRemoveDeadsFromTable(luaSumTablesIndex(Mission.WaveOne, Mission.Blockade, Mission.IndeGang, Mission.TargettingGang))
++
++end
++
++-- MK hook: texts (lockit keys) as one-line dialogs, one every 8 s (two texts of the same moment are not shown on top of each other)
++function luaMkSay(key)
++
++	if not Mission.Dialogues[key] then
++
++		Mission.Dialogues[key] = { ["sequence"] = { { ["message"] = key } } }
++
++	end
++
++	Mission.MkSayQueue = Mission.MkSayQueue or {}
++
++	table.insert(Mission.MkSayQueue, key)
++
++	luaMkSayPump()
++
++end
++
++function luaMkSayPump()
++
++	local q = Mission.MkSayQueue
++
++	if not q or table.getn(q) == 0 then return end
++
++	local now = GameTime()
++
++	if Mission.MkSayAt and now - Mission.MkSayAt < 8 then return end
++
++	Mission.MkSayAt = now
++
++	luaStartDialog(table.remove(q, 1))
++
++end
++
++-- MK hook: extra fields of the status line
++function luaMkStatus()
++
++	return string.format("bases %d transports %d ijn %d", Mission.CapCount or 0, table.getn(luaRemoveDeadsFromTable(Mission.IJNTransports)),
++		table.getn(luaRemoveDeadsFromTable(Mission.IJNShips)))
++
++end
++
++function luaMkLandAirStrike()
++
++	local trg = FindEntity("AirField 01")
++
++	if not trg then return end
++
++	for idx,unit in pairs(Mission.LandAir) do
++
++		if unit and not unit.Dead and unit.Class and unit.Class.Type ~= "Fighter" then
++
++			PilotSetTarget(unit, trg)
++
++		end
++
++	end
++
++end
++
++-- targets of an air base: the living units of list within range m of it
++function luaMkInRange(list, base, range)
++
++	local out = {}
++
++	for idx,unit in pairs(list) do
++
++		if unit and not unit.Dead then
++
++			local d = luaGetDistance(unit, base)
++
++			if d and d <= range then
++
++				table.insert(out, unit)
++
++			end
++
++		end
++
++	end
++
++	return out
++
+=765-771
++
+=773-773
++
+=775-777
++
+=779-779
++
+=781-781
++
+=783-783
++
+=785-785
++
+=787-787
++
+=789-789
+=792-792
+=800-806
++
+=808-808
++
+=810-810
++
+=812-818
+=827-828
++
+=830-830
++
+=832-832
++
++			-- facts the stages read (MK conditions)
++			local CapCount = 0
++
++			for idx,unit in pairs(Mission.HQs) do
++
++				if unit.Party == PARTY_JAPANESE then
++
++					CapCount = CapCount + 1
++
+=840-840
++
+=842-842
++
++			Mission.CapCount = CapCount
++
++			Mission.InstallsDead = table.getn(luaRemoveDeadsFromTable(Mission.NorthInstall)) == 0
++
++			if not Mission.TransportNearBase then
++
++				for idx,unit in pairs(luaRemoveDeadsFromTable(Mission.IJNTransports)) do
++
++					for idx2,base in pairs(Mission.HQs) do
++
++						if base.Party ~= PARTY_JAPANESE then
++
++							local d = luaGetDistance(unit, base)
++
++							if d and d < 9000 then
++
++								Mission.TransportNearBase = true
++
++							end
++
+=878-878
+=942-943
++
+=945-945
++
++			end
++
++			if luaObj_IsActive("primary", 1) then
++
++				-- every transport lost before the last base is taken: the invasion has failed
++				if table.getn(luaRemoveDeadsFromTable(Mission.IJNTransports)) == 0 and CapCount < 4 then
++
++					luaMissionFailed()
++
++					return
++
++				end
++
++			end
++
++			-- no Japanese ship left (the last bases may be taken already): nobody can sink the carriers any more
++			if table.getn(luaRemoveDeadsFromTable(Mission.IJNShips)) == 0 then
++
++				luaMissionFailed(NMT.failfleet)
++
++				return
++
++			end
++
++			if luaObj_IsActive("secondary", 1) then
++
++				if Mission.InstallsDead then
++
++					luaObj_Completed("secondary", 1, true)
++
++				end
++
++			end
++
++			if not Mission.CVLDead and MK_Spawned("IndeGang") then
++
++				if table.getn(luaRemoveDeadsFromTable(Mission.CVLGang)) > 0 then
++
++					for idx,unit in pairs(Mission.CVLGang) do
++
++						if unit and not unit.Dead then
++
++							local fighters = {
++
++								[1] = 102,
++
++							}
++
++							local bombers = {
++
++								[1] = 113,
++
++								[2] = 38,
++
++							}
++
++							luaAirfieldManager(unit, fighters, bombers, luaMkInRange(Mission.IJNShips, unit, Mission.CarrierStrikeRange))
++
++						end
++
++					end
++
++				else
++
++					Mission.CVLDead = true
++
++				end
++
++			end
++
++			if table.getn(luaRemoveDeadsFromTable(Mission.Airfields)) > 0 then
++
++				for idx,unit in pairs(Mission.Airfields) do
++
++					if unit and not unit.Dead and unit.Party == PARTY_ALLIED then
++
++						local fighters = {
++
++							[1] = 102,
++
++						}
++
++						local bombers = {
++
++							[1] = 116,
++
++							[2] = 38,
++
++						}
++
++						local trgs = luaMkInRange(Mission.IJNShips, unit, Mission.AirStrikeRange)
++
++						if table.getn(trgs) > 0 then
++
++							luaAirfieldManager(unit, fighters, bombers, trgs)
++
++						end
++
++					end
++
++				end
++
++			end
++
++			if luaObj_IsActive("primary", 2) then
++
+=947-947
++
+=949-949
++
++					if not Mission.BaseCapped then
++
+=953-953
++
+=955-955
++
+=957-957
++
+=959-959
++
+=961-965
++
+=967-967
++
+=969-969
++
+=971-971
++
+=973-973
++
+=975-975
++
+=977-977
++
+=979-979
++
+=981-981
++
+=983-983
++
++							luaAirfieldManager(unit, fighters, bombers, luaMkInRange(Mission.IJNShips, unit, Mission.CarrierStrikeRange))
++
+=987-987
++
+=989-989
++
+=991-991
++
+=993-993
++
+=995-995
++
+=997-997
++
++						luaObj_Completed("primary", 3, true)
+=1000-1001
++
+=1003-1003
++
+=1005-1005
++
+=1007-1007
++
++			-- stages and waves (missionkit runtime)
++			MK_Tick()
++
++			luaMkSayPump()
++
++			if Mission.BaseCapped and Mission.EssexDead then
++
++				luaStartDialog("END")
++
++				Mission.EndMission = true
++
++			end
++
+=1009-1009
++
+=1011-1011
++
+=1013-1019
++
+=1021-1021
++
+=1023-1023
++
+=1025-1025
++
++	local trg3 = FindEntity("Senjo")
++
+=1029-1029
++
+=1031-1033
++
+=1035-1038
++	end
++
++	if not trg4 or trg4.Dead then
++
++		bruh = 2
++
++	end
++
++	if bruh == 1 then
++
+=1039-1040
++
+=1042-1045
++
+=1047-1050
++
+=1052-1055
++
+=1057-1058
++
+=1060-1063
++
+=1065-1065
++
+=1067-1067
++
+=1069-1074
++
+=1076-1079
++
+=1081-1084
++
+=1086-1089
++
+=1091-1092
++
+=1094-1097
++
+=1099-1099
++
+=1101-1101
++
+=1103-1113
++
+=1115-1115
++
+=1117-1117
++
++	-- stage 1 is the carriers' stage: the player starts on the Kido Butai flagship
++	local sel = FindEntity("Hakuryu")
++	if not sel or sel.Dead then sel = FindEntity("Hizen") end
++	SetSelectedUnit(sel)
++
+=1121-1121
+=1124-1125
++
++	-- stages, waves, objectives (missionkit runtime): stage 1 adds primary 1, secondary 1, hidden 1
++	MK_Start()
++
+=1127-1127
++
+=1129-1129
++
+=1131-1136
++-- MK wave EssexGang (stage 3): the original luaSpawnEssex without the spawning (the runtime generated the units and set the path)
++function luaMkEssexSpawned(units, group)
+=1138-1138
++	Mission.SpawnedEssex = units
+=1140-1140
+=1153-1153
+=1156-1159
++
+=1161-1161
++
+=1163-1163
++
+=1165-1165
++
+=1167-1167
++
+=1169-1169
++
++	Mission.EssexSpawned = true
++
+=1173-1173
++
++	local essex = FindEntity("Essex1")
++
++	if not essex then
++
++		luaEssexMovieEnd()
++
++		return
++
++	end
++
+=1175-1176
++
++		{["postype"] = "camera",["position"] = {["pos"] = {["x"]=30,["y"]=12,["z"]=-200},["parent"] = essex,},["moveTime"] = 0,["transformtype"] = "keepall"},
++	    {["postype"] = "target",["position"] = {["pos"] = {["x"]=30,["y"]=12,["z"]=-200},["parent"] = essex,},["moveTime"] = 0,["transformtype"] = "keepall"},
++	    {["postype"] = "target",["position"] = {["pos"] = {["x"]=30,["y"]=12,["z"]=-200},["parent"] = essex,},["moveTime"] = 0,["transformtype"] = "keepall"},
++		{["postype"] = "camera",["position"] = {["pos"] = {["x"]=30,["y"]=12,["z"]=-210},["parent"] = essex,},["moveTime"] = 7,["transformtype"] = "keepall"},
++
+=1183-1189
++
+=1191-1191
++
+=1193-1193
++
+=1195-1195
++
+=1197-1197
++
+=1199-1210
++		Mission.SpawnedPTs = luaRemoveDeadsFromTable(Mission.SpawnedPTs)
++
+=1211-1211
++
+=1213-1213
++
+=1227-1227
++
++				if table.getn(Mission.SpawnedPTs) < Mission.MaxPT then
++
++					local bruh = Mission.PTGang[idx]
++
++					local bote = GenerateObject(bruh.Name)
++
++					if bote then
++
++						TorpedoEnable(bote, true)
++
++						UnitSetFireStance(bote, 2)
++
++						SetSkillLevel(bote, Mission.SkillLevel)
++
++						table.insert(Mission.TargettingGang, bote)
++
++						table.insert(Mission.SpawnedPTs, bote)
++
++					end
++
++				end
++
+=1229-1229
++
+=1231-1231
++
+=1233-1235
+=1240-1245
+=1250-1281
++
+=1283-1292
++			unit.IJN20hunt = true
++
+=1293-1293
++
+=1295-1301
++
+=1303-1308
++-- Allied ships of TargettingGang go for the nearest Japanese transport: in stage 1 only a ship that hunts (blockade sighted, destroyer waves)
++-- or that has a transport within Mission.HuntRange; from stage 2 all of them
+=1309-1310
++	if Mission.TrgOn then
+=1312-1314
++		local transports = luaRemoveDeadsFromTable(Mission.IJNTransports)
++
++		if table.getn(Mission.TargettingGang) > 0 and table.getn(transports) > 0 then
++
++			local stage = MK_Stage()
+=1316-1322
++						local ordered = luaSortByDistance(unit, transports)
++
++						local trg = ordered and ordered[1]
++
++						if trg then
++
++							local d = luaGetDistance(unit, trg)
++
++							if stage >= 2 or unit.IJN20hunt or (d and d < Mission.HuntRange) then
++
++								unit.IJN20trg = trg
++
++								NavigatorAttackMove(unit, trg)
++
++							end
++
++						end
++
+=1331-1333
++
+=1335-1339
++
+=1341-1347
++
+=1349-1349
++
+=1351-1351
++
+=1353-1353
++
+=1355-1355
++
+=1357-1357
++
+=1359-1359
++
+=1361-1361
++
+=1363-1363
++
+=1365-1365
++
++	-- the original gave this one for free at the end
++	if luaObj_IsActive("secondary",1) and not Mission.InstallsDead then
++
++		luaObj_Failed("secondary",1)
++
+=1371-1373
++
++		luaObj_Completed("hidden", 1, true)
++
+=1377-1377
++
+=1379-1379
++
+=1381-1381
++
+=1383-1383
++
++	MK_End(true)
++
+=1385-1385
++
+=1387-1387
++
++	luaMissionCompletedNew(ship, NMT.win)
++
+=1391-1392
++function luaMissionFailed(text)
++
+=1395-1397
++
+=1399-1399
+=1430-1430
+=1443-1444
++	if luaObj_IsActive("primary",2) then
+=1448-1448
++		luaObj_Failed("primary",2)
+=1464-1464
++	end
+=1466-1466
++	if luaObj_IsActive("primary",3) then
+=1483-1483
++		luaObj_Failed("primary",3)
++
+=1490-1490
++
++	if luaObj_IsActive("secondary",1) then
++
++		luaObj_Failed("secondary",1)
++
++	end
++
++	if luaObj_IsActive("hidden",1) then
++
++		luaObj_Failed("hidden",1)
++
++	end
++
++	MK_End(false)
++
++	luaMissionFailedNew(nil, text or NMT.fail)
+=1491-1496
++
+=1498-1498
++
+=1500-1504
++
+=1506-1506
++
+=1508-1508
++
+=1510-1510
++
+=1512-1512
++
+=1514-1515
+=1549-1582
++
+=1584-1584
++
+=1586-1586
++
+=1588-1588
++
+=1590-1610
++
+=1612-1615
++
+=1617-1617
++

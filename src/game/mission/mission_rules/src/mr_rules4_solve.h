@@ -6,7 +6,7 @@
 //   reads the out buffer), 413920 Matrix_Multiply4x4 (ecx = A, out, B; ret 8, eax = out), 432650 GlobalConfig,
 //   414DB0 EntityPose_RefreshWorld, 941350 SpawnRequest_MemberCount, 949300 SpawnRequest_TryFrame (fn 34, ret 8),
 //   vt+18 of the first member class, BF6713 invalid_param.
-// The exe stack frame (sub esp, 360h, offsets after the 4 register pushes) is mirrored by ONE local block of 0x360
+// The exe stack frame (sub esp, 360h, offsets after the 4 register pushes) is mirrored by ONE local block of 0x370
 // bytes at the same offsets: every pointer handed to a child points at the same slot as in the exe.
 // x87: template R = float (PC24) / double (PC53) by the caller CW (MR_ENTER); r24 keeps the wide exponent at PC24.
 #pragma once
@@ -15,7 +15,7 @@
 namespace mr {
 namespace solve94a {
 
-constexpr u32 kFrame = 0x360;
+constexpr u32 kFrame = 0x370;                                                // the 0x360 and the 4 pushes below which the exe counts its offsets: the matrix at 330 ends at 370
 
 template <class R> inline double xdiv(double a, double b) { return sizeof(R) == 4 ? r24(a / b) : a / b; }
 template <class R> inline double xsub(double a, double b) { return xadd<R>(a, -b); }

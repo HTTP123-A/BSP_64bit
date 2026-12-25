@@ -13,6 +13,6 @@ effect_part_kinds	on	36 functions, equal to the exe
 effect_running_parts	on	29 functions, equal to the exe
 particle_tracers	on	1 function, equal to the exe
 effect_library	on	13 functions, equal to the exe (Lua library of the exe, filled tables)
-weather_lightning	on	10 functions, equal to the exe
+weather_lightning	on	11 functions, equal to the exe but for the flashes and thunder of the MOD (MOD_CHANGES.tsv)
 weather_clouds	on	9 functions, equal to the exe
 weather_drops	on	16 functions, equal to the exe

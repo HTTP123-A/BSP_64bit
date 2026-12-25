@@ -11,7 +11,6 @@ Interface layouts (interface/*.lua) are read with a small Lua table reader for t
 """
 import os, re
 import numpy as np
-from PIL import Image
 
 FONTS = {   # fonts.lua: name -> (file, scale_ratio, uppercase_only)
     'Arial20': ('arial18', 6 / 5, False), 'Arial18': ('arial18', 1.0, False), 'Arial16': ('arial18', 8 / 9, False),
@@ -153,6 +152,7 @@ def lines(font, text, room):
 
 def draw(img, font, text, x, y, room, colour=(230, 220, 190), multiline=True, scale=1.0):
     """draws text into img (RGB uint8 array, pixels of the frame times scale) with its top left at x, y; returns the lines"""
+    from PIL import Image
     ls = lines(font, text, room) if multiline else [(font.prepare(text).replace('\n', ' '), font.width(text))]
     step = (1 - 0.15) * font.height
     for i, (line, _) in enumerate(ls):

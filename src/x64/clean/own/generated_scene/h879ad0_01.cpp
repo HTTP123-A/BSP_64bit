@@ -47,6 +47,14 @@ void DamageableClass_BindModelPoints(DamageableClass* self) {
         matrix.field_34 = 0.0f;
         matrix.field_38 = 0.0f;
         matrix.one = 1.0f;
+        if (!namedPointGroup || !namedPointGroup->field_48 || at<u32>(namedPointGroup, 0x4C) - namedPointGroup->field_48.address < 36u) {   // memreview: the figure has its 3 points in the model or stands at the middle of it
+            x32::glog("model points: \"emberke\" %d is missing or has fewer than 3 points, its figure stands at the middle", value_C);
+            std::memcpy(&child_02->field_10, &matrix, 64);
+            exe::STL_DamageableFrameTree_Advance(&local);
+            child_02 = local.field_4.get();
+            child_0 = local.field_0.get();
+            continue;
+        }
         ::game::checked::checkIndex<12>(advance(namedPointGroup, 0x44), 0);
         auto* child_482 = namedPointGroup->field_48.get();
         const float x_4 = child_482->field_4;

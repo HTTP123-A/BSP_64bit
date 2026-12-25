@@ -143,23 +143,6 @@ Object_10* TMPL_Rec2C_Assign(Object_10* self, Object_11* object) {
     return self;
 }
 
-// 506270
-AwardRecord* AwardRecord_Construct(AwardRecord* self) {
-    self->text00 = 0;
-    self->field_4 = 0;
-    self->field_C = 0;
-    self->field_10 = 0;
-    self->field_14 = 0;
-    self->field_18 = 0;
-    self->field_1C = 0;
-    self->field_20 = 0;
-    exe::AwardRecord_ConstructList(advance(self, 40));
-    self->field_48 = 0;
-    self->field_4C = 0;
-    self->field_50 = 0;
-    return self;
-}
-
 // 506550
 // to be polished: plain form, because: plain form asked for
 void enter_506550(Cpu& c) {
@@ -260,7 +243,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::fn_505EB0), "auto_menu", "function_505EB0", GAME_MEMBER(function_505EB0)},
     {EXE_ROW(fn::other::TMPL_Rec2C_CopyConstruct_00505f10), "auto_menu", "TMPL_Rec2C_CopyConstruct", GAME_MEMBER(TMPL_Rec2C_CopyConstruct)},
     {EXE_ROW(fn::other::TMPL_Rec2C_Assign_00506140), "auto_menu", "TMPL_Rec2C_Assign", GAME_MEMBER(TMPL_Rec2C_Assign)},
-    {EXE_ROW(fn::other::BSP_AwardRecord_Construct), "auto_menu", "AwardRecord_Construct", GAME_MEMBER(AwardRecord_Construct)},
     {s32(game::exe::fn::other::BSP_TacticalLibraryScreen_ShowCurrentEntryDetail), "auto_menu", "TacticalLibraryScreen_ShowCurrentEntryDetail", enter_506550},
 };
 extern "C" const x32::Fn k3a_00504F80 = GAME_STDCALL(function_504F80); extern "C" void k3_00504F80(x32::Cpu& c) { k3a_00504F80(c); }   // K3 direct target
@@ -270,7 +252,6 @@ extern "C" const x32::Fn k3a_00505DE0 = GAME_MEMBER(function_505DE0); extern "C"
 extern "C" const x32::Fn k3a_00505EB0 = GAME_MEMBER(function_505EB0); extern "C" void k3_00505EB0(x32::Cpu& c) { k3a_00505EB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00505F10 = GAME_MEMBER(TMPL_Rec2C_CopyConstruct); extern "C" void k3_00505F10(x32::Cpu& c) { k3a_00505F10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00506140 = GAME_MEMBER(TMPL_Rec2C_Assign); extern "C" void k3_00506140(x32::Cpu& c) { k3a_00506140(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00506270 = GAME_MEMBER(AwardRecord_Construct); extern "C" void k3_00506270(x32::Cpu& c) { k3a_00506270(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

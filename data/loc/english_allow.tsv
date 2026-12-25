@@ -1,0 +1,901 @@
+id	langs	en	reason
+FE.credits_egs_thx1	ja,zh-TW,th,vi	Jürgen Goeldner, Robert Lindsey, Karl Stewart, David Bamberger,	name or abbreviation
+FE.init_legal	ja,zh-TW,th,vi		empty
+FE.opt_au_eax	ja,zh-TW,th,vi	EAX	name or abbreviation
+FE.opt_deutsch	ja,zh-TW,th,vi	Deutsch	name or abbreviation
+FE.opt_english	ja,zh-TW,th,vi	English	name or abbreviation
+FE.opt_espanol	ja,zh-TW,th,vi	Español	name or abbreviation
+FE.opt_francais	ja,zh-TW,th,vi	Français	name or abbreviation
+FE.opt_french	ja,zh-TW,th,vi	Français	name or abbreviation
+FE.opt_german	ja,zh-TW,th,vi	Deutsch	name or abbreviation
+FE.opt_italian	ja,zh-TW,th,vi	Italiano	name or abbreviation
+FE.opt_italiano	ja,zh-TW,th,vi	Italiano	name or abbreviation
+FE.opt_japanese	ja,zh-TW,th,vi	গ¥জ¬ਪ	unused language option
+FE.opt_polish	ja,zh-TW,th,vi	Polski	name or abbreviation
+FE.opt_russian	ja,zh-TW,th,vi	Русский	unused language option
+FE.opt_spanish	ja,zh-TW,th,vi	Español	name or abbreviation
+FE.opt_st_dolbyd	ja,zh-TW,th,vi	Dolby Digital	name or abbreviation
+FE.opt_vid_hdr	ja,zh-TW,th,vi	HDR	name or abbreviation
+FE.opt_vid_vsynch	th,vi	VSync	name or abbreviation
+FE.scoring_command_amount	ja,zh-TW,th,vi	#:#	format or symbol
+FE.tutoriallib_12_title	th,vi	Hedgehog	name or abbreviation
+FE.tutoriallib_33_title	th,vi	Ohka	name or abbreviation
+FE.unitlib_akagi	th,vi	Akagi	unit designation
+FE.unitlib_avenger	th,vi	Grumman TBF Avenger	unit designation
+FE.unitlib_betty	th,vi	Mitsubishi G4M 'Betty'	unit designation
+FE.unitlib_buffalo	th,vi	Brewster F2A Buffalo	unit designation
+FE.unitlib_catalina	th,vi	PBY Catalina	unit designation
+FE.unitlib_corsair	th,vi	Chance Vought F4U Corsair	unit designation
+FE.unitlib_dakota	th,vi	Douglas C-47 Skytrain	unit designation
+FE.unitlib_dakota_jp	th,vi	L2D 'Tabby'	unit designation
+FE.unitlib_dauntless	th,vi	Douglas SBD Dauntless	unit designation
+FE.unitlib_devastator	th,vi	Douglas TBD Devastator	unit designation
+FE.unitlib_emily	th,vi	Kawanishi H8K 'Emily'	unit designation
+FE.unitlib_flyingfortress	th,vi	Boeing B-17 Flying Fortress	unit designation
+FE.unitlib_gekko	th,vi	Nakajima J1N 'Gekko'	unit designation
+FE.unitlib_hellcat	th,vi	Grumman F6F Hellcat	unit designation
+FE.unitlib_helldiver	th,vi	Curtiss SB2C Helldiver	unit designation
+FE.unitlib_hiryu	th,vi	Hiryu	unit designation
+FE.unitlib_hurricane	th,vi	Hawker Hurricane	unit designation
+FE.unitlib_jake	th,vi	Aichi E13A 'Jake'	unit designation
+FE.unitlib_jill	th,vi	Nakajima B6N 'Jill'	unit designation
+FE.unitlib_judy	th,vi	Yokosuka D4Y 'Judy'	unit designation
+FE.unitlib_kaga	th,vi	Kaga	unit designation
+FE.unitlib_kaiten	th,vi	Kaiten	unit designation
+FE.unitlib_kate	th,vi	Nakajima B5N 'Kate'	unit designation
+FE.unitlib_kikka	th,vi	Nakajima J9Y Kikka	unit designation
+FE.unitlib_kingfisher	th,vi	Vought OS2U Kingfisher	unit designation
+FE.unitlib_lightning	th,vi	Lockheed P-38 Lightning	unit designation
+FE.unitlib_liz	th,vi	G5N Liz	unit designation
+FE.unitlib_mavis	th,vi	Kawanishi H6K5 'Mavis'	unit designation
+FE.unitlib_mitchell	th,vi	North American B-25 Mitchell	unit designation
+FE.unitlib_mustang	th,vi	P-51 Mustang	unit designation
+FE.unitlib_nell	th,vi	Mitsubishi G3M 'Nell'	unit designation
+FE.unitlib_new	ja	NEW	unit designation
+FE.unitlib_ohka	th,vi	Yokosuka MXY-7 Ohka	unit designation
+FE.unitlib_oscar	th,vi	Nakajima Ki-43 'Oscar'	unit designation
+FE.unitlib_p80	th,vi	Lockheed P-80 Shooting Star	unit designation
+FE.unitlib_pete	th,vi	Mitsubishi F1M 'Pete'	unit designation
+FE.unitlib_pw_f9f5_panther_name	ja,zh-TW,th,vi	Grumman F9F-5 Panther	unit designation
+FE.unitlib_pw_mig15bis_name	ja,zh-TW,th,vi	Mikoyan-Gurevich MiG-15bis	unit designation
+FE.unitlib_pw_seafury_fb11_name	ja,zh-TW,th,vi	Hawker Sea Fury FB.11	unit designation
+FE.unitlib_pw_f86f_rocaf_name	ja,zh-TW,th,vi	North American F-86F Sabre (ROCAF)	unit designation
+FE.unitlib_pw_mig17f_plaaf_name	ja,zh-TW,th,vi	Mikoyan-Gurevich MiG-17F (PLAAF)	unit designation
+FE.unitlib_raiden	th,vi	Mitsubishi J2M 'Raiden'	unit designation
+FE.unitlib_seiran	th,vi	Aichi M6A 'Seiran'	unit designation
+FE.unitlib_shinden	th,vi	Kyushu J7W1 'Shinden'	unit designation
+FE.unitlib_soryu	th,vi	Soryu	unit designation
+FE.unitlib_superfortress	th,vi	Boeing B-29 Superfortress	unit designation
+FE.unitlib_swordfish	th,vi	Fairey Swordfish	unit designation
+FE.unitlib_tbmavenger	th,vi	General Motors TBM-3 Avenger	unit designation
+FE.unitlib_val	th,vi	Aichi D3A 'Val'	unit designation
+FE.unitlib_warhawk	th,vi	Curtiss P-40 Warhawk	unit designation
+FE.unitlib_wildcat	th,vi	Grumman F4F Wildcat	unit designation
+FE.unitlib_zero	th,vi	Mitsubishi A6M Zero-Sen 'Zeke'	unit designation
+FE.weaponlib_aganoturret_d1	ja,zh-TW,th,vi		empty
+FE.weaponlib_aganoturret_d3	ja,zh-TW,th,vi		empty
+FE.weaponlib_akizukiturret_d1	ja,zh-TW,th,vi		empty
+FE.weaponlib_akizukiturret_d3	ja,zh-TW,th,vi		empty
+FE.weaponlib_dakotaturret_d1	ja,zh-TW,th,vi		empty
+FE.weaponlib_dakotaturret_d3	ja,zh-TW,th,vi		empty
+FE.weaponlib_deruyter_turret	th,vi	6"/53 Model 1942	name or abbreviation
+FE.weaponlib_hedgehog_d1	ja,zh-TW,th,vi		empty
+FE.weaponlib_hedgehog_d3	ja,zh-TW,th,vi		empty
+FE.weaponlib_hvarrocket_d1	ja,zh-TW,th,vi		empty
+FE.weaponlib_hvarrocket_d3	ja,zh-TW,th,vi		empty
+FE.weaponlib_lsmrocket_d1	ja,zh-TW,th,vi		empty
+FE.weaponlib_lsmrocket_d3	ja,zh-TW,th,vi		empty
+FE_pc.main_lan	ja,th,vi	LAN	name or abbreviation
+FE_pc.main_lan_title	ja,th,vi	LAN	name or abbreviation
+FE_pc.main_live_title	ja,zh-TW,th,vi	Live	name or abbreviation
+FE_xbox.main_live	ja,zh-TW,th,vi	Xbox Live	name or abbreviation
+FE_xbox.main_live_title	ja,zh-TW,th,vi	Xbox Live	name or abbreviation
+L.003d8ec5f88fc266	ja,zh-TW,th,vi	P-61 Black Widow	unit designation
+L.08837ebf0e9bd6e9	ja,zh-TW,th,vi	#Mission.AlliedHQs# / #Mission.JapanHQs#	format or symbol
+L.10e2568b36a29449	ja,zh-TW,th,vi	Supermarine Seafire	unit designation
+L.157710737411b7fe	ja,zh-TW,th,vi	Ki-45 Nick	unit designation
+L.18771e32b7dc7664	ja,zh-TW,th,vi	Fairey Firefly	unit designation
+L.193ac4b0c7ade684	ja,zh-TW,th,vi	#Mission.Squads# / 10	format or symbol
+L.1b3d5b8fb7fe4189	ja,zh-TW,th,vi	Z 2017	name or abbreviation
+L.23c33c81dc89b0a9	ja,zh-TW,th,vi	PBJ-1H Mitchell	unit designation
+L.2ca9345b78fd05cf	ja,zh-TW,th,vi	USS Belleau Wood| #MultiScore.2.2# %	name or abbreviation
+L.4090cce2ee920b0d	ja,zh-TW,th,vi	USS Essex| #MultiScore.0.1# %	name or abbreviation
+L.436fbaacab669451	ja,zh-TW,th,vi	USS Essex| #MultiScore.4.1# %	name or abbreviation
+L.43a89d00c45b616a	ja,zh-TW,th,vi	Tu-2 Bat	unit designation
+L.473fb56ed295cf60	ja,zh-TW,th,vi	USS Essex| #MultiScore.5.1# %	name or abbreviation
+L.499a78016aaadc62	ja,zh-TW,th,vi	USS Belleau Wood| #MultiScore.7.2# %	name or abbreviation
+L.532329ecfe452976	ja,zh-TW,th,vi	USS Essex	name or abbreviation
+L.532373ed997eaf52	ja,zh-TW,th,vi	#Mission.Distance##Mission.Measure#	format or symbol
+L.5b020c8a70f9a40d	ja,zh-TW,th,vi	USS Belleau Wood| #MultiScore.0.2# %	name or abbreviation
+L.5e972e1aac7d8886	vi	Leyte	name or abbreviation
+L.603de976bf9bf6d5	ja,zh-TW,th,vi	IL-10 Beast	unit designation
+L.69f34ef4f1aecb0f	ja,zh-TW,th,vi	USS Essex| #MultiScore.2.1# %	name or abbreviation
+L.72a4ccc6920c895e	ja,zh-TW,th,vi	USS Essex| #MultiScore.3.1# %	name or abbreviation
+L.73b74df6e7bfaa2c	ja,zh-TW,th,vi	CAC Wirraway	unit designation
+L.79505e129515b9f6	vi	Iwo Jima 2016	name or abbreviation
+L.7f01f9f595d6372e	ja,zh-TW,th,vi	#Mission.Distance# #Mission.Measure#	format or symbol
+L.7fc8455084c7cea4	ja,zh-TW,th,vi	P-26 PEASHOOTER	unit designation
+L.83315a6aceb72a79	ja,zh-TW,th,vi	USS Belleau Wood| #MultiScore.4.2# %	name or abbreviation
+L.83e38c120b50d0cb	ja,zh-TW,th,vi	Ki-102 Randy	unit designation
+L.87e49a517290f63f	ja,zh-TW,th,vi	A-20G Havoc	unit designation
+L.8f489359e4065888	ja,zh-TW,th,vi	USS Missouri : #Mission.FlagHealth#%	name or abbreviation
+L.95113c3f881cc555	ja,zh-TW,th,vi	USS Belleau Wood	name or abbreviation
+L.98f413506999e4bc	ja,zh-TW,th,vi	USS Essex| #MultiScore.1.1# %	name or abbreviation
+L.a07b87bfd1e7030e	vi	Port Moresby 2016	name or abbreviation
+L.a27f1529c11806ed	ja,zh-TW,th,vi	P-63 Kingcobra	unit designation
+L.af63a34c86018bb1	ja,zh-TW,th,vi	.	format or symbol
+L.b3072b5287267542	ja,zh-TW,th,vi	#Mission.ShokakuHP#%	format or symbol
+L.b753613d02ccc59e	ja,zh-TW,th,vi	A-26B Invader	unit designation
+L.b81bf2bd10493f26	ja,zh-TW,th,vi	USS Belleau Wood| #MultiScore.3.2# %	name or abbreviation
+L.bec79026b90f9b64	ja,zh-TW,th,vi	A5M Claude	unit designation
+L.c1ab2574b939099b	ja,zh-TW,th,vi	USS Belleau Wood| #MultiScore.6.2# %	name or abbreviation
+L.c44e052ba6b8e952	ja,zh-TW,th,vi	#Mission.ZuikakuHP#%	format or symbol
+L.c4ccb0562ae46b00	ja,zh-TW,th,vi	De Havilland Mosquito	unit designation
+L.c5c47128c757e3d6	vi	Kantai Kessen	name or abbreviation
+L.c5d50cf758e96710	ja,zh-TW,th,vi	USS Belleau Wood| #MultiScore.5.2# %	name or abbreviation
+L.ca37c9b64fbed6e4	ja,zh-TW,th,vi	USS Belleau Wood| #MultiScore.1.2# %	name or abbreviation
+L.cc781a4d28240fe5	ja,zh-TW,th,vi	La-9 Fritz	unit designation
+L.cfa9b1e6745efefd	th	PRCP - Black Cats	name or abbreviation
+L.dc748c00a1652636	ja,zh-TW,th,vi	Ki-44 Tojo	unit designation
+L.def5ed6fc3a08d8a	ja,zh-TW,th,vi	Yak-9 Frank	unit designation
+L.e04cd78236f23d12	ja,zh-TW,th,vi	USS Essex| #MultiScore.7.1# %	name or abbreviation
+L.e0b124c85220ebe4	ja,zh-TW,th,vi	Bristol Beaufighter	unit designation
+L.e2e534ab7fae8beb	ja,zh-TW,th,vi	P-63 Kingcobra (AIM-9)	unit designation
+L.eb01e77eccce7813	ja,zh-TW,th,vi	USS Essex| #MultiScore.6.1# %	name or abbreviation
+L.ee43249062236372	ja,zh-TW,th,vi	IL-4 Bob	unit designation
+L.f74f938a502387a3	ja,zh-TW,th,vi	USS Ohio : #Mission.OhioHP#% | USS Tennessee : #Mission.TennesseeHP#% | USS Winsconsin : #Mission.WinsconsinHP#%	name or abbreviation
+L.fd332e38aa111a36	ja,zh-TW,th,vi	CAC Boomerang	unit designation
+globals.dialog_marketplace_pc	th,vi	#ICON_A# LIVE Marketplace	name or abbreviation
+globals.dialog_marketplace_xbox	th,vi	#ICON_A# Xbox LIVE Marketplace	name or abbreviation
+globals.kilometer	ja,zh-TW,th,vi	km	name or abbreviation
+globals.live	ja,zh-TW,th,vi	Ţ	format or symbol
+globals.marketplace_pc	th,vi	LIVE Marketplace	name or abbreviation
+globals.marketplace_xbox	th,vi	Xbox LIVE Marketplace	name or abbreviation
+globals.mile	ja,zh-TW,th,vi	mi	name or abbreviation
+globals.narrative_left_stick	ja,zh-TW,th,vi	#ICON_STICK_LEFT#	format or symbol
+globals.narrative_left_stick_click	ja,zh-TW,th,vi	#ICON_STICK_LEFT_BUTTON#	format or symbol
+globals.narrative_right_stick	ja,zh-TW,th,vi	#ICON_STICK_RIGHT#	format or symbol
+globals.narrative_right_stick_click	ja,zh-TW,th,vi	#ICON_STICK_RIGHT_BUTTON#	format or symbol
+globals.unitclass_aswfletcher	vi	ASW Fletcher	unit designation
+globals.unitclass_atlantaph	ja,zh-TW,th,vi	Atlanta	unit designation
+globals.unitclass_avenger	th,vi	TBF Avenger	unit designation
+globals.unitclass_avenger_tinytim	th,vi	TBM Avenger	unit designation
+globals.unitclass_baka	th,vi	MXY7 Ohka	unit designation
+globals.unitclass_betty	th,vi	G4M Betty	unit designation
+globals.unitclass_buffalo	th,vi	F2A Buffalo	unit designation
+globals.unitclass_buffalotank	th,vi	LVT-4 Buffalo	unit designation
+globals.unitclass_catalina	th,vi	PBY Catalina	unit designation
+globals.unitclass_clemsonph	ja,zh-TW,th,vi	Clemson	unit designation
+globals.unitclass_corsair	th,vi	F4U Corsair	unit designation
+globals.unitclass_daihatsu	th,vi	Daihatsu LCP	unit designation
+globals.unitclass_dauntless	th,vi	SBD Dauntless	unit designation
+globals.unitclass_devastator	th,vi	TBD Devastator	unit designation
+globals.unitclass_douglas	th,vi	C-47 Skytrain	unit designation
+globals.unitclass_douglaselite	th,vi	C-47 Skytrain	unit designation
+globals.unitclass_emily	th,vi	H8K Emily	unit designation
+globals.unitclass_flyingfortress	th,vi	B-17 Flying Fortress	unit designation
+globals.unitclass_gekko	th,vi	J1N1 Gekko	unit designation
+globals.unitclass_hellcat	th,vi	F6F Hellcat	unit designation
+globals.unitclass_helldiver	th,vi	SB2C Helldiver	unit designation
+globals.unitclass_higgins	th,vi	Higgins LCP	unit designation
+globals.unitclass_hurricane	th,vi	Hurricane	unit designation
+globals.unitclass_jake	th,vi	E13A Jake	unit designation
+globals.unitclass_japanesept	th,vi	Gyoraitei	unit designation
+globals.unitclass_jill	th,vi	B6N Jill	unit designation
+globals.unitclass_judy	th,vi	D4Y Judy	unit designation
+globals.unitclass_kaiten	th,vi	Kaiten	unit designation
+globals.unitclass_kamikazeboat	th,vi	Shinyo	unit designation
+globals.unitclass_kate	th,vi	B5N Kate	unit designation
+globals.unitclass_kikka	th,vi	J9Y Kikka	unit designation
+globals.unitclass_kingfisher	th,vi	OS2U Kingfisher	unit designation
+globals.unitclass_l2d	zh-TW,th,vi	L2D Tabby	unit designation
+globals.unitclass_lightning	th,vi	P-38 Lightning	unit designation
+globals.unitclass_liz	th,vi	G5N Liz	unit designation
+globals.unitclass_liz2	th,vi	G5N Liz	unit designation
+globals.unitclass_mavis	th,vi	H6K Mavis	unit designation
+globals.unitclass_mitchell	th,vi	B-25 Mitchell	unit designation
+globals.unitclass_mustang	th,vi	P-51 Mustang	unit designation
+globals.unitclass_nell	th,vi	G3M Nell	unit designation
+globals.unitclass_neoshoph	ja,zh-TW,th,vi	Neosho	unit designation
+globals.unitclass_ohka	th,vi	MXY-7 Ohka	unit designation
+globals.unitclass_oscar	th,vi	Ki-43 Oscar	unit designation
+globals.unitclass_pete	th,vi	F1M Pete	unit designation
+globals.unitclass_raiden	th,vi	J2M Raiden	unit designation
+globals.unitclass_seiran	th,vi	M6A Seiran	unit designation
+globals.unitclass_sherman	th,vi	M4A3 Sherman	unit designation
+globals.unitclass_shinden	th,vi	J7W1 Shinden	unit designation
+globals.unitclass_shootingstar	th,vi	P-80 Shooting Star	unit designation
+globals.unitclass_superfortress	th,vi	B-29 Superfortress	unit designation
+globals.unitclass_swordfish	th,vi	Fairey Swordfish	unit designation
+globals.unitclass_val	th,vi	D3A Val	unit designation
+globals.unitclass_warhawk	th,vi	P-40 Warhawk	unit designation
+globals.unitclass_wildcat	th,vi	F4F Wildcat	unit designation
+globals.unitclass_zero	th,vi	A6M Zero	unit designation
+hints.unit_lst_title	ja,th,vi	LST	name or abbreviation
+hints.unit_ohka_title	th,vi	Ohka	name or abbreviation
+hints.weapon_plane_hint_ohkapayload_title	th,vi	Ohka	name or abbreviation
+ijn01.dlg_intro_1g_frag1	zh-TW,th,vi	Tora! Tora! Tora!	name or abbreviation
+ijn05.hint_18_desc	ja,zh-TW,th,vi	#Mission.EventName#	format or symbol
+ijn06.hint_01_kaiten_title	th,vi	Kaiten	name or abbreviation
+ijn10.crashed_plane	ja,zh-TW,th,vi	O-815	name or abbreviation
+ijn10.waypoint_a	ja,zh-TW,th,vi	A	name or abbreviation
+ijn10.waypoint_b	ja,zh-TW,th,vi	B	name or abbreviation
+ijn10.waypoint_c	ja,zh-TW,th,vi	C	name or abbreviation
+ijn10.waypoint_d	ja,zh-TW,th,vi	D	name or abbreviation
+ijn10.waypoint_e	ja,zh-TW,th,vi	E	name or abbreviation
+ijn10.waypoint_f	ja,zh-TW,th,vi	F	name or abbreviation
+ijn12.hint_fido_title	ja,zh-TW,th,vi	Fido	name or abbreviation
+ijn14.percentage	ja,zh-TW,th,vi	#Mission.DeckRepairPercentage# %	format or symbol
+ingame.icontest1	ja,zh-TW,th,vi	¢ , £ , ¥ , § , ¤ , ¦ , ¨ , ª , ¬ , ­­­­­­¯ , ° , ± , ² , ³ , ´ , ¶ , · , ¸ , ¹ , º , ¼ , ½ , ¾	format or symbol
+ingame.icontest2	ja,zh-TW,th,vi	#ICON_A# , #ICON_B# , #ICON_X# , #ICON_Y# , #ICON_BACK# , #ICON_START#	format or symbol
+ingame.kr_harm	ja,zh-TW,th,vi		empty
+ingame.pilotai	ja,zh-TW,th,vi		empty
+ingame.pilotplayer	ja,zh-TW,th,vi		empty
+ingame.shipnames_a_middleton	ja,zh-TW,th,vi	USS A. Middleton	ship name
+ingame.shipnames_aaron_ward	ja,zh-TW,th,vi	USS Aaron Ward	ship name
+ingame.shipnames_abbot	ja,zh-TW,th,vi	USS Abbot	ship name
+ingame.shipnames_abukuma	th,vi	Abukuma	ship name
+ingame.shipnames_adelaide	ja,zh-TW,th,vi	HMAS Adelaide	ship name
+ingame.shipnames_agano	th,vi	Agano	ship name
+ingame.shipnames_akagi	th,vi	Akagi	ship name
+ingame.shipnames_akatsuki	th,vi	Akatsuki	ship name
+ingame.shipnames_akebono	th,vi	Akebono	ship name
+ingame.shipnames_akebono_maru	th,vi	Akebono Maru	ship name
+ingame.shipnames_aki	th,vi	Aki	ship name
+ingame.shipnames_akikaze	th,vi	Akikaze	ship name
+ingame.shipnames_akitsuki	th,vi	Akitsuki	ship name
+ingame.shipnames_akizuki	th,vi	Akizuki	ship name
+ingame.shipnames_alabama	ja,zh-TW,th,vi	USS Alabama	ship name
+ingame.shipnames_alaska	ja,zh-TW,th,vi	USS Alaska	ship name
+ingame.shipnames_albacore	ja,zh-TW,th,vi	USS Albacore	ship name
+ingame.shipnames_alden	ja,zh-TW,th,vi	USS Alden	ship name
+ingame.shipnames_allen	ja,zh-TW,th,vi	USS Allen	ship name
+ingame.shipnames_allen_m_sumner	ja,zh-TW,th,vi	USS Allen M. Sumner	ship name
+ingame.shipnames_amagi	th,vi	Amagi	ship name
+ingame.shipnames_amagiri	th,vi	Amagiri	ship name
+ingame.shipnames_amatsukaze	th,vi	Amatsukaze	ship name
+ingame.shipnames_american_legion	ja,zh-TW,th,vi	USS American Legion	ship name
+ingame.shipnames_amsterdam	ja,zh-TW,th,vi	USS Amsterdam	ship name
+ingame.shipnames_anderson	ja,zh-TW,th,vi	USS Anderson	ship name
+ingame.shipnames_andromeda	ja,zh-TW,th,vi	USS Andromeda	ship name
+ingame.shipnames_aoba	th,vi	Aoba	ship name
+ingame.shipnames_argentina	th,vi	Argentina Maru	ship name
+ingame.shipnames_argonne	ja,zh-TW,th,vi	USS Argonne	ship name
+ingame.shipnames_arizona	ja,zh-TW,th,vi	USS Arizona	ship name
+ingame.shipnames_asagiri	th,vi	Asagiri	ship name
+ingame.shipnames_asagumo	th,vi	Asagumo	ship name
+ingame.shipnames_asahi	th,vi	Asahi	ship name
+ingame.shipnames_asanagi	zh-TW,th,vi	Asanagi	ship name
+ingame.shipnames_astoria	ja,zh-TW,th,vi	USS Astoria	ship name
+ingame.shipnames_atago	th,vi	Atago	ship name
+ingame.shipnames_atlanta	ja,zh-TW,th,vi	USS Atlanta	ship name
+ingame.shipnames_augusta	ja,zh-TW,th,vi	USS Augusta	ship name
+ingame.shipnames_australia	ja,zh-TW,th,vi	HMAS Australia	ship name
+ingame.shipnames_ayanami	th,vi	Ayanami	ship name
+ingame.shipnames_aylwin	ja,zh-TW,th,vi	USS Aylwin	ship name
+ingame.shipnames_azuma	th,vi	Azuma Maru	ship name
+ingame.shipnames_bache	ja,zh-TW,th,vi	USS Bache	ship name
+ingame.shipnames_balch	ja,zh-TW,th,vi	USS Balch	ship name
+ingame.shipnames_barker	ja,zh-TW,th,vi	USS Barker	ship name
+ingame.shipnames_barnett	ja,zh-TW,th,vi	USS Barnett	ship name
+ingame.shipnames_bayfield	ja,zh-TW,th,vi	USS Bayfield	ship name
+ingame.shipnames_beale	ja,zh-TW,th,vi	USS Beale	ship name
+ingame.shipnames_bell	ja,zh-TW,th,vi	USS Bell	ship name
+ingame.shipnames_benham	ja,zh-TW,th,vi	USS Benham	ship name
+ingame.shipnames_bennett	ja,zh-TW,th,vi	USS Bennett	ship name
+ingame.shipnames_bering	ja,zh-TW,th,vi	USS Bering	ship name
+ingame.shipnames_biloxi	ja,zh-TW,th,vi	USS Biloxi	ship name
+ingame.shipnames_birmingham	ja,zh-TW,th,vi	USS Birmingham	ship name
+ingame.shipnames_bisayas	ja,zh-TW,th,vi	USS Bisayas	ship name
+ingame.shipnames_blackfish	ja,zh-TW,th,vi	USS Blackfish	ship name
+ingame.shipnames_bladen	ja,zh-TW,th,vi	USS Bladen	ship name
+ingame.shipnames_bogue	ja,zh-TW,th,vi	USS Bogue	ship name
+ingame.shipnames_boise	ja,zh-TW,th,vi	USS Boise	ship name
+ingame.shipnames_borie	ja,zh-TW,th,vi	USS Borie	ship name
+ingame.shipnames_boston	ja,zh-TW,th,vi	USS Boston	ship name
+ingame.shipnames_bostonmaru	th,vi	Boston Maru	ship name
+ingame.shipnames_brazil	th,vi	Brazil Maru	ship name
+ingame.shipnames_brazos	ja,zh-TW,th,vi	USS Brazos	ship name
+ingame.shipnames_bristol	ja,zh-TW,th,vi	USS Bristol	ship name
+ingame.shipnames_brook	ja,zh-TW,th,vi	USS Brook	ship name
+ingame.shipnames_brooks	ja,zh-TW,th,vi	USS Brooks	ship name
+ingame.shipnames_buchanan	ja,zh-TW,th,vi	USS Buchanan	ship name
+ingame.shipnames_bullard	ja,zh-TW,th,vi	USS Bullard	ship name
+ingame.shipnames_bulmer	ja,zh-TW,th,vi	USS Bulmer	ship name
+ingame.shipnames_bunker_hill	ja,zh-TW,th,vi	USS Bunker Hill	ship name
+ingame.shipnames_burns	ja,zh-TW,th,vi	USS Burns	ship name
+ingame.shipnames_california	ja,zh-TW,th,vi	USS California	ship name
+ingame.shipnames_canberra	ja,zh-TW,th,vi	HMAS Canberra	ship name
+ingame.shipnames_capricornus	ja,zh-TW,th,vi	Capricornus	ship name
+ingame.shipnames_cassin	ja,zh-TW,th,vi	USS Cassin	ship name
+ingame.shipnames_castle	ja,zh-TW,th,vi	USS Castle	ship name
+ingame.shipnames_charette	ja,zh-TW,th,vi	USS Charette	ship name
+ingame.shipnames_charles_s_sperry	ja,zh-TW,th,vi	USS Charles S. Sperry	ship name
+ingame.shipnames_charrette	ja,zh-TW,th,vi	USS Charrette	ship name
+ingame.shipnames_chester	ja,zh-TW,th,vi	USS Chester	ship name
+ingame.shipnames_chevalier	ja,zh-TW,th,vi	USS Chevalier	ship name
+ingame.shipnames_chew	ja,zh-TW,th,vi	USS Chew	ship name
+ingame.shipnames_chicago	ja,zh-TW,th,vi	USS Chicago	ship name
+ingame.shipnames_chikuma	th,vi	Chikuma	ship name
+ingame.shipnames_chitose	th,vi	Chitose	ship name
+ingame.shipnames_chiyoda	th,vi	Chiyoda	ship name
+ingame.shipnames_chokai	th,vi	Chokai	ship name
+ingame.shipnames_cimarron	ja,zh-TW,th,vi	USS Cimarron	ship name
+ingame.shipnames_clay	ja,zh-TW,th,vi	USS Clay	ship name
+ingame.shipnames_clemson	ja,zh-TW,th,vi	USS Clemson	ship name
+ingame.shipnames_cleveland	ja,zh-TW,th,vi	USS Cleveland	ship name
+ingame.shipnames_colahan	ja,zh-TW,th,vi	USS Colahan	ship name
+ingame.shipnames_colorado	ja,zh-TW,th,vi	USS Colorado	ship name
+ingame.shipnames_columbia	ja,zh-TW,th,vi	USS Columbia	ship name
+ingame.shipnames_compton	ja,zh-TW,th,vi	USS Compton	ship name
+ingame.shipnames_conner	ja,zh-TW,th,vi	USS Conner	ship name
+ingame.shipnames_conyngham	ja,zh-TW,th,vi	USS Conyngham	ship name
+ingame.shipnames_copahee	ja,zh-TW,th,vi	USS Copahee	ship name
+ingame.shipnames_cushing	ja,zh-TW,th,vi	USS Cushing	ship name
+ingame.shipnames_daifukumaru	th,vi	Daifuku Maru	ship name
+ingame.shipnames_dale	ja,zh-TW,th,vi	USS Dale	ship name
+ingame.shipnames_dashiell	ja,zh-TW,th,vi	USS Dashiell	ship name
+ingame.shipnames_de_haven	ja,zh-TW,th,vi	USS De Haven	ship name
+ingame.shipnames_dent	ja,zh-TW,th,vi	USS Dent	ship name
+ingame.shipnames_deruyter	ja,zh-TW,th,vi	DeRuyter	ship name
+ingame.shipnames_destiny	ja,zh-TW,th,vi	HMAS Destiny	ship name
+ingame.shipnames_dewey	ja,zh-TW,th,vi	USS Dewey	ship name
+ingame.shipnames_dobbin	ja,zh-TW,th,vi	USS Dobbin	ship name
+ingame.shipnames_dolphin	ja,zh-TW,th,vi	USS Dolphin	ship name
+ingame.shipnames_dorothea_l_dix	ja,zh-TW,th,vi	USS Dorothea L. Dix	ship name
+ingame.shipnames_downes	ja,zh-TW,th,vi	USS Downes	ship name
+ingame.shipnames_doyen	ja,zh-TW,th,vi	USS Doyen	ship name
+ingame.shipnames_drexler	ja,zh-TW,th,vi	USS Drexler	ship name
+ingame.shipnames_duncan	ja,zh-TW,th,vi	USS Duncan	ship name
+ingame.shipnames_electra	ja,zh-TW,th,vi	HMS Electra	ship name
+ingame.shipnames_ellett	ja,zh-TW,th,vi	USS Ellett	ship name
+ingame.shipnames_elmore	ja,zh-TW,th,vi	USS Elmore	ship name
+ingame.shipnames_encounter	ja,zh-TW,th,vi	HMS Encounter	ship name
+ingame.shipnames_english	ja,zh-TW,th,vi	USS English	ship name
+ingame.shipnames_enterprise	ja,zh-TW,th,vi	USS Enterprise	ship name
+ingame.shipnames_essex	ja,zh-TW,th,vi	USS Essex	ship name
+ingame.shipnames_exeter	ja,zh-TW,th,vi	HMS Exeter	ship name
+ingame.shipnames_express	ja,zh-TW,th,vi	HMS Express	ship name
+ingame.shipnames_farenholt	ja,zh-TW,th,vi	USS Farenholt	ship name
+ingame.shipnames_farragut	ja,zh-TW,th,vi	USS Farragut	ship name
+ingame.shipnames_fayette	ja,zh-TW,th,vi	USS Fayette	ship name
+ingame.shipnames_fizan	zh-TW,th,vi	Fizan Maru	ship name
+ingame.shipnames_fletcher	ja,zh-TW,th,vi	USS Fletcher	ship name
+ingame.shipnames_flint	ja,zh-TW,th,vi	USS Flint	ship name
+ingame.shipnames_florence_nightingale	ja,zh-TW,th,vi	USS Florence Nightingale	ship name
+ingame.shipnames_francis_m_robinson	ja,zh-TW,th,vi	USS Francis M. Robinson	ship name
+ingame.shipnames_fremont	ja,zh-TW,th,vi	USS Fremont	ship name
+ingame.shipnames_fresno	ja,zh-TW,th,vi	USS Fresno	ship name
+ingame.shipnames_fubuki	th,vi	Fubuki	ship name
+ingame.shipnames_fuji	th,vi	Fuji	ship name
+ingame.shipnames_fujinami	th,vi	Fujinami	ship name
+ingame.shipnames_fukusei	th,vi	Fukusei Maru	ship name
+ingame.shipnames_fullam	ja,zh-TW,th,vi	USS Fullam	ship name
+ingame.shipnames_fuller	ja,zh-TW,th,vi	USS Fuller	ship name
+ingame.shipnames_furutaka	th,vi	Furutaka	ship name
+ingame.shipnames_fuso	th,vi	Fuso	ship name
+ingame.shipnames_fuyukaze	th,vi	Fuyukaze	ship name
+ingame.shipnames_fuyutsuki	th,vi	Fuyutsuki	ship name
+ingame.shipnames_gambier_bay	ja,zh-TW,th,vi	USS Gambier Bay	ship name
+ingame.shipnames_gato	ja,zh-TW,th,vi	USS Gato	ship name
+ingame.shipnames_genyo	th,vi	Genyo Maru	ship name
+ingame.shipnames_george_clymer	ja,zh-TW,th,vi	USS George Clymer	ship name
+ingame.shipnames_gilmer	ja,zh-TW,th,vi	USS Gilmer	ship name
+ingame.shipnames_goshu	th,vi	Goshu Maru	ship name
+ingame.shipnames_growler	ja,zh-TW,th,vi	USS Growler	ship name
+ingame.shipnames_grunion	ja,zh-TW,th,vi	USS Grunion	ship name
+ingame.shipnames_guam	ja,zh-TW,th,vi	USS Guam	ship name
+ingame.shipnames_guest	ja,zh-TW,th,vi	USS Guest	ship name
+ingame.shipnames_gwin	ja,zh-TW,th,vi	USS Gwin	ship name
+ingame.shipnames_gyoraitei	zh-TW,th,vi	Gyoraitei No.	ship name
+ingame.shipnames_haguro	th,vi	Haguro	ship name
+ingame.shipnames_hakusan	th,vi	Hakusan Maru	ship name
+ingame.shipnames_halibut	ja,zh-TW,th,vi	USS Halibut	ship name
+ingame.shipnames_hamakaze	th,vi	Hamakaze	ship name
+ingame.shipnames_hamman	ja,zh-TW,th,vi	USS Hamman	ship name
+ingame.shipnames_hanatsuki	th,vi	Hanatsuki	ship name
+ingame.shipnames_hank	ja,zh-TW,th,vi	USS Hank	ship name
+ingame.shipnames_harbin	th,vi	Harbin Maru	ship name
+ingame.shipnames_harlan_r_dickson	ja,zh-TW,th,vi	USS Harlan R. Dickson	ship name
+ingame.shipnames_harris	ja,zh-TW,th,vi	USS Harris	ship name
+ingame.shipnames_harrison	ja,zh-TW,th,vi	USS Harrison	ship name
+ingame.shipnames_harry_lee	ja,zh-TW,th,vi	USS Harry Lee	ship name
+ingame.shipnames_haruna	th,vi	Haruna	ship name
+ingame.shipnames_harusame	th,vi	Harusame	ship name
+ingame.shipnames_harutsuki	th,vi	Harutsuki	ship name
+ingame.shipnames_hatfield	ja,zh-TW,th,vi	USS Hatfield	ship name
+ingame.shipnames_hatsuaki	th,vi	Hatsuaki	ship name
+ingame.shipnames_hatsukaze	th,vi	Hatsukaze	ship name
+ingame.shipnames_hatsunatsu	th,vi	Hatsunatsu	ship name
+ingame.shipnames_hatsutsuki	th,vi	Hatsutsuki	ship name
+ingame.shipnames_hatsuyuki	th,vi	Hatsuyuki	ship name
+ingame.shipnames_hatsuzuki	th,vi	Hatsuzuki	ship name
+ingame.shipnames_haverfield	ja,zh-TW,th,vi	USS Haverfield	ship name
+ingame.shipnames_hawaii	ja,zh-TW,th,vi	USS Hawaii	ship name
+ingame.shipnames_hayaharu	th,vi	Hayaharu	ship name
+ingame.shipnames_hayakaze	th,vi	Hayakaze	ship name
+ingame.shipnames_hayashio	th,vi	Hayashio	ship name
+ingame.shipnames_hayo	th,vi	Hayo Maru	ship name
+ingame.shipnames_hazelwood	ja,zh-TW,th,vi	USS Hazelwood	ship name
+ingame.shipnames_helena	ja,zh-TW,th,vi	USS Helena	ship name
+ingame.shipnames_henderson	ja,zh-TW,th,vi	USS Henderson	ship name
+ingame.shipnames_heywood	ja,zh-TW,th,vi	USS Heywood	ship name
+ingame.shipnames_hie	th,vi	Hie Maru	ship name
+ingame.shipnames_hiei	th,vi	Hiei	ship name
+ingame.shipnames_highlands	ja,zh-TW,th,vi	USS Highlands	ship name
+ingame.shipnames_hinsdale	ja,zh-TW,th,vi	USS Hinsdale	ship name
+ingame.shipnames_hirishima	th,vi	Kirishima	ship name
+ingame.shipnames_hiryu	th,vi	Hiryu	ship name
+ingame.shipnames_hobart	ja,zh-TW,th,vi	HMAS Hobart	ship name
+ingame.shipnames_hokaze	th,vi	Hokaze	ship name
+ingame.shipnames_hokuriku	th,vi	Hokuriku Maru	ship name
+ingame.shipnames_hopewell	ja,zh-TW,th,vi	USS Hopewell	ship name
+ingame.shipnames_horai	th,vi	Horai Maru	ship name
+ingame.shipnames_hornet	ja,zh-TW,th,vi	USS Hornet	ship name
+ingame.shipnames_houston	ja,zh-TW,th,vi	USS Houston	ship name
+ingame.shipnames_hugh_purvis	ja,zh-TW,th,vi	USS Hugh Purvis	ship name
+ingame.shipnames_hughes	ja,zh-TW,th,vi	USS Hughes	ship name
+ingame.shipnames_humphreys	ja,zh-TW,th,vi	USS Humphreys	ship name
+ingame.shipnames_hyman	ja,zh-TW,th,vi	USS Hyman	ship name
+ingame.shipnames_hyuga	th,vi	Hyuga	ship name
+ingame.shipnames_i	zh-TW,th,vi	I-	ship name
+ingame.shipnames_i400	zh-TW,th,vi	I-400	ship name
+ingame.shipnames_i52	zh-TW,th,vi	I-52	ship name
+ingame.shipnames_i_36	zh-TW,th,vi	I-36	ship name
+ingame.shipnames_ikachuki	th,vi	Ikazuchi	ship name
+ingame.shipnames_ikazuchi	th,vi	Ikazuchi	ship name
+ingame.shipnames_illinois	ja,zh-TW,th,vi	USS Illinois	ship name
+ingame.shipnames_inazuma	th,vi	Inazuma	ship name
+ingame.shipnames_indiana	ja,zh-TW,th,vi	USS Indiana	ship name
+ingame.shipnames_indianapolis	ja,zh-TW,th,vi	USS Indianapolis	ship name
+ingame.shipnames_ingraham	ja,zh-TW,th,vi	USS Ingraham	ship name
+ingame.shipnames_iowa	ja,zh-TW,th,vi	USS Iowa	ship name
+ingame.shipnames_isokaze	th,vi	Isokaze	ship name
+ingame.shipnames_isonami	th,vi	Isonami	ship name
+ingame.shipnames_isuzu	th,vi	Isuzu	ship name
+ingame.shipnames_izard	ja,zh-TW,th,vi	USS Izard	ship name
+ingame.shipnames_j_franklin_bell	ja,zh-TW,th,vi	USS J. Franklin Bell	ship name
+ingame.shipnames_janssen	ja,zh-TW,th,vi	USS Janssen	ship name
+ingame.shipnames_jappt	th,vi	Japanese PT.	ship name
+ingame.shipnames_java	ja,zh-TW,th,vi	Java	ship name
+ingame.shipnames_jenkins	ja,zh-TW,th,vi	USS Jenkins	ship name
+ingame.shipnames_jinei	th,vi	Jinei Maru	ship name
+ingame.shipnames_jintsu	th,vi	Jintsu	ship name
+ingame.shipnames_john_d_edwards	ja,zh-TW,th,vi	USS John D. Edwards	ship name
+ingame.shipnames_john_d_ford	ja,zh-TW,th,vi	USS John D. Ford	ship name
+ingame.shipnames_john_p_holder	ja,zh-TW,th,vi	USS John P. Holder	ship name
+ingame.shipnames_john_penn	ja,zh-TW,th,vi	USS John Penn	ship name
+ingame.shipnames_john_w_weeks	ja,zh-TW,th,vi	USS John W. Weeks	ship name
+ingame.shipnames_juneau	ja,zh-TW,th,vi	USS Juneau	ship name
+ingame.shipnames_junyo	th,vi	Junyo	ship name
+ingame.shipnames_junyo_maru	th,vi	Junyo Maru	ship name
+ingame.shipnames_jupiter	ja,zh-TW,th,vi	HMS Jupiter	ship name
+ingame.shipnames_kaga	th,vi	Kaga	ship name
+ingame.shipnames_kagero	th,vi	Kagero	ship name
+ingame.shipnames_kako	th,vi	Kako	ship name
+ingame.shipnames_kalinin_bay	ja,zh-TW,th,vi	USS Kalinin Bay	ship name
+ingame.shipnames_kamikara	zh-TW,th,vi	Kamikara Maru	ship name
+ingame.shipnames_kane	ja,zh-TW,th,vi	USS Kane	ship name
+ingame.shipnames_kanimbla	ja,zh-TW,th,vi	HMAS Kanimbla	ship name
+ingame.shipnames_kano	th,vi	Kano Maru	ship name
+ingame.shipnames_kashumi	th,vi	Kashumi	ship name
+ingame.shipnames_katori	th,vi	Katori Maru	ship name
+ingame.shipnames_kawakaze	th,vi	Kawakaze	ship name
+ingame.shipnames_keiyo	th,vi	Keiyo Maru	ship name
+ingame.shipnames_kenyo	th,vi	Kenyo Maru	ship name
+ingame.shipnames_king	ja,zh-TW,th,vi	USS King	ship name
+ingame.shipnames_kinryumaru	th,vi	Kinryu Maru	ship name
+ingame.shipnames_kinu	th,vi	Kinu	ship name
+ingame.shipnames_kinugasa	th,vi	Kinugasa	ship name
+ingame.shipnames_kiri	th,vi	Kiri	ship name
+ingame.shipnames_kirishima	th,vi	Kirishima	ship name
+ingame.shipnames_kirisima	th,vi	Kirisima Maru	ship name
+ingame.shipnames_kishinami	th,vi	Kishinami	ship name
+ingame.shipnames_kiso	th,vi	Kiso	ship name
+ingame.shipnames_kitakami	th,vi	Kitakami	ship name
+ingame.shipnames_kitakaze	th,vi	Kitakaze	ship name
+ingame.shipnames_kiyokawa	th,vi	Kiyokawa Maru	ship name
+ingame.shipnames_kiyosumi	th,vi	Kiyosumi Maru	ship name
+ingame.shipnames_knox	ja,zh-TW,th,vi	USS Knox	ship name
+ingame.shipnames_kokuyo	th,vi	Kokuyo Maru	ship name
+ingame.shipnames_kokyu	zh-TW,th,vi	Kokyu Maru	ship name
+ingame.shipnames_kongo	th,vi	Kongo	ship name
+ingame.shipnames_kortenaer	ja,zh-TW,th,vi	Kortenaer	ship name
+ingame.shipnames_kuma	th,vi	Kuma	ship name
+ingame.shipnames_kumagawa	th,vi	Kumagawa Maru	ship name
+ingame.shipnames_kumano	th,vi	Kumano	ship name
+ingame.shipnames_kuretake	th,vi	Kuretake Maru	ship name
+ingame.shipnames_kuroshio	th,vi	Kuroshio	ship name
+ingame.shipnames_kuwa	th,vi	Kuwa	ship name
+ingame.shipnames_kyokuto	th,vi	Kyokuto Maru	ship name
+ingame.shipnames_la_salle	ja,zh-TW,th,vi	USS La Salle	ship name
+ingame.shipnames_la_vallette	ja,zh-TW,th,vi	USS La Vallette	ship name
+ingame.shipnames_laffey	ja,zh-TW,th,vi	USS Laffey	ship name
+ingame.shipnames_leedstown	ja,zh-TW,th,vi	USS Leedstown	ship name
+ingame.shipnames_leon	ja,zh-TW,th,vi	USS Leon	ship name
+ingame.shipnames_libra	ja,zh-TW,th,vi	USS Libra	ship name
+ingame.shipnames_lolita	ja,zh-TW,th,vi	HMAS Lolita	ship name
+ingame.shipnames_lousiana	ja,zh-TW,th,vi	USS Louisiana	ship name
+ingame.shipnames_lowndes	ja,zh-TW,th,vi	USS Lowndes	ship name
+ingame.shipnames_lsm	ja,zh-TW,th,vi	USS LSM-	ship name
+ingame.shipnames_lst	ja,zh-TW,th,vi	USS LST-	ship name
+ingame.shipnames_m	ja,zh-TW,th,vi	M-	ship name
+ingame.shipnames_macdonough	ja,zh-TW,th,vi	USS MacDonough	ship name
+ingame.shipnames_magane	zh-TW,th,vi	Magane Maru	ship name
+ingame.shipnames_maine	ja,zh-TW,th,vi	USS Maine	ship name
+ingame.shipnames_maki	th,vi	Maki	ship name
+ingame.shipnames_marlean	ja,zh-TW,th,vi	HMAS Marlean	ship name
+ingame.shipnames_maryland	ja,zh-TW,th,vi	USS Maryland	ship name
+ingame.shipnames_massachusetts	ja,zh-TW,th,vi	USS Massachusetts	ship name
+ingame.shipnames_maur	ja,zh-TW,th,vi	USS Maur	ship name
+ingame.shipnames_maury	ja,zh-TW,th,vi	USS Maury	ship name
+ingame.shipnames_maya	th,vi	Maya	ship name
+ingame.shipnames_mccawley	ja,zh-TW,th,vi	USS McCawley	ship name
+ingame.shipnames_medea	ja,zh-TW,th,vi	USS Medea	ship name
+ingame.shipnames_medusa	ja,zh-TW,th,vi	USS Medusa	ship name
+ingame.shipnames_meiko	th,vi	Meiko Maru	ship name
+ingame.shipnames_meiu	zh-TW,th,vi	Meiu Maru	ship name
+ingame.shipnames_melvin	ja,zh-TW,th,vi	USS Melvin	ship name
+ingame.shipnames_mertz	ja,zh-TW,th,vi	USS Mertz	ship name
+ingame.shipnames_miami	ja,zh-TW,th,vi	USS Miami	ship name
+ingame.shipnames_middleton	ja,zh-TW,th,vi	USS Middleton	ship name
+ingame.shipnames_miharu	th,vi	Miharu Maru	ship name
+ingame.shipnames_mikuma	th,vi	Mikuma	ship name
+ingame.shipnames_minegumo	th,vi	Minegumo	ship name
+ingame.shipnames_minekaze	th,vi	Minekaze	ship name
+ingame.shipnames_missiouri	ja,zh-TW,th,vi	USS Missouri	ship name
+ingame.shipnames_moale	ja,zh-TW,th,vi	USS Moale	ship name
+ingame.shipnames_mobile	ja,zh-TW,th,vi	USS Mobile	ship name
+ingame.shipnames_mochitsuki	th,vi	Mochitsuki	ship name
+ingame.shipnames_mogami	th,vi	Mogami	ship name
+ingame.shipnames_monaghan	ja,zh-TW,th,vi	USS Monaghan	ship name
+ingame.shipnames_monrovia	ja,zh-TW,th,vi	USS Monrovia	ship name
+ingame.shipnames_montana	ja,zh-TW,th,vi	USS Montana	ship name
+ingame.shipnames_morris	ja,zh-TW,th,vi	USS Morris	ship name
+ingame.shipnames_munargo	ja,zh-TW,th,vi	USS Munargo	ship name
+ingame.shipnames_murakumo	th,vi	Murakumo	ship name
+ingame.shipnames_murasame	th,vi	Murasame	ship name
+ingame.shipnames_musashi	th,vi	Musashi	ship name
+ingame.shipnames_mustin	ja,zh-TW,th,vi	USS Mustin	ship name
+ingame.shipnames_mutsuki	th,vi	Mutsuki	ship name
+ingame.shipnames_myoken	th,vi	Myoken Maru	ship name
+ingame.shipnames_myoko	th,vi	Myoko	ship name
+ingame.shipnames_nachi	th,vi	Nachi	ship name
+ingame.shipnames_nadakaze	th,vi	Nadakaze	ship name
+ingame.shipnames_nagara	th,vi	Nagara	ship name
+ingame.shipnames_nagato	th,vi	Nagato	ship name
+ingame.shipnames_naka	th,vi	Naka	ship name
+ingame.shipnames_nankai	th,vi	Nankai Maru	ship name
+ingame.shipnames_naruto	th,vi	Naruto	ship name
+ingame.shipnames_narwhal	ja,zh-TW,th,vi	USS Narwhal	ship name
+ingame.shipnames_natori	th,vi	Natori	ship name
+ingame.shipnames_natsugumo	th,vi	Natsugumo	ship name
+ingame.shipnames_natsukaze	th,vi	Natsukaze	ship name
+ingame.shipnames_natsuzuki	th,vi	Natsuzuki	ship name
+ingame.shipnames_nautilus	ja,zh-TW,th,vi	USS Nautilus	ship name
+ingame.shipnames_neosho	ja,zh-TW,th,vi	USS Neosho	ship name
+ingame.shipnames_nevada	ja,zh-TW,th,vi	USS Nevada	ship name
+ingame.shipnames_new_jersey	ja,zh-TW,th,vi	USS New Jersey	ship name
+ingame.shipnames_new_orleans	ja,zh-TW,th,vi	USS New Orleans	ship name
+ingame.shipnames_nichei	th,vi	Nichei Maru	ship name
+ingame.shipnames_nicholas	ja,zh-TW,th,vi	USS Nicholas	ship name
+ingame.shipnames_niizuki	th,vi	Niizuki	ship name
+ingame.shipnames_nikkoku	zh-TW,th,vi	Nikkoku Maru	ship name
+ingame.shipnames_nippon	th,vi	Nippon Maru	ship name
+ingame.shipnames_northampton	ja,zh-TW,th,vi	USS Northampton	ship name
+ingame.shipnames_oakland	ja,zh-TW,th,vi	USS Oakland	ship name
+ingame.shipnames_obannon	ja,zh-TW,th,vi	USS O'Bannon	ship name
+ingame.shipnames_ogglethorpe	ja,zh-TW,th,vi	Ogglethorpe	ship name
+ingame.shipnames_oglala	ja,zh-TW,th,vi	USS Oglala	ship name
+ingame.shipnames_ohio	ja,zh-TW,th,vi	USS Ohio	ship name
+ingame.shipnames_oi	th,vi	Oi	ship name
+ingame.shipnames_oite	th,vi	Oite	ship name
+ingame.shipnames_okinoshima	th,vi	Okinoshima	ship name
+ingame.shipnames_oklahoma	ja,zh-TW,th,vi	USS Oklahoma	ship name
+ingame.shipnames_ommaney_bay	ja,zh-TW,th,vi	USS Ommaney Bay	ship name
+ingame.shipnames_oneone	ja,zh-TW,th,vi	HMAS Oneone	ship name
+ingame.shipnames_ormsby	ja,zh-TW,th,vi	USS Ormsby	ship name
+ingame.shipnames_oyashio	th,vi	Oyashio	ship name
+ingame.shipnames_oyodo	th,vi	Oyodo	ship name
+ingame.shipnames_parrott	ja,zh-TW,th,vi	USS Parrott	ship name
+ingame.shipnames_pasadena	ja,zh-TW,th,vi	USS Pasadena	ship name
+ingame.shipnames_paul_jones	ja,zh-TW,th,vi	USS Paul Jones	ship name
+ingame.shipnames_pelias	ja,zh-TW,th,vi	USS Pelias	ship name
+ingame.shipnames_perkins	ja,zh-TW,th,vi	USS Perkins	ship name
+ingame.shipnames_perth	ja,zh-TW,th,vi	HMAS Perth	ship name
+ingame.shipnames_phelps	ja,zh-TW,th,vi	USS Phelps	ship name
+ingame.shipnames_philippine	ja,zh-TW,th,vi	USS Philippine	ship name
+ingame.shipnames_phoenix	ja,zh-TW,th,vi	USS Phoenix	ship name
+ingame.shipnames_picking	ja,zh-TW,th,vi	USS Picking	ship name
+ingame.shipnames_pillsbury	ja,zh-TW,th,vi	USS Pillsbury	ship name
+ingame.shipnames_platte	ja,zh-TW,th,vi	USS Platte	ship name
+ingame.shipnames_pope	ja,zh-TW,th,vi	USS Pope	ship name
+ingame.shipnames_portland	ja,zh-TW,th,vi	USS Portland	ship name
+ingame.shipnames_pres_adams	ja,zh-TW,th,vi	USS Pres. Adams	ship name
+ingame.shipnames_pres_grant	ja,zh-TW,th,vi	USS President Grant	ship name
+ingame.shipnames_pres_jackson	ja,zh-TW,th,vi	USS Pres. Jackson	ship name
+ingame.shipnames_preston	ja,zh-TW,th,vi	USS Preston	ship name
+ingame.shipnames_prince_of_wales	ja,zh-TW,th,vi	HMS Prince of Wales	ship name
+ingame.shipnames_pt	ja,zh-TW,th,vi	PT-	ship name
+ingame.shipnames_puerto_rico	ja,zh-TW,th,vi	USS Puerto Rico	ship name
+ingame.shipnames_puffin	ja,zh-TW,th,vi	Puffin	ship name
+ingame.shipnames_radford	ja,zh-TW,th,vi	USS Radford	ship name
+ingame.shipnames_reid	ja,zh-TW,th,vi	USS Reid	ship name
+ingame.shipnames_remey	ja,zh-TW,th,vi	USS Remey	ship name
+ingame.shipnames_reno	ja,zh-TW,th,vi	USS Reno	ship name
+ingame.shipnames_repulse	ja,zh-TW,th,vi	HMS Repulse	ship name
+ingame.shipnames_ringgold	ja,zh-TW,th,vi	USS Ringgold	ship name
+ingame.shipnames_russell	ja,zh-TW,th,vi	USS Russell	ship name
+ingame.shipnames_ryuho	th,vi	Ryuho Maru	ship name
+ingame.shipnames_ryuho_cc	th,vi	Ryuho	ship name
+ingame.shipnames_ryujo	th,vi	Ryujo	ship name
+ingame.shipnames_sabin	ja,zh-TW,th,vi	USS Sabin	ship name
+ingame.shipnames_sabine	ja,zh-TW,th,vi	USS Sabine	ship name
+ingame.shipnames_sacramento	ja,zh-TW,th,vi	USS Sacramento	ship name
+ingame.shipnames_sagamai	zh-TW,th,vi	Sagamai Maru	ship name
+ingame.shipnames_sagiri	th,vi	Sagiri	ship name
+ingame.shipnames_sakura	th,vi	Sakura Maru	ship name
+ingame.shipnames_samidare	th,vi	Samidare	ship name
+ingame.shipnames_samoa	ja,zh-TW,th,vi	USS Samoa	ship name
+ingame.shipnames_san_clemente	th,vi	San Clemente Maru	ship name
+ingame.shipnames_san_diego	ja,zh-TW,th,vi	USS San Diego	ship name
+ingame.shipnames_san_francisco	ja,zh-TW,th,vi	USS San Francisco	ship name
+ingame.shipnames_san_juan	ja,zh-TW,th,vi	USS San Juan	ship name
+ingame.shipnames_sands	ja,zh-TW,th,vi	USS Sands	ship name
+ingame.shipnames_santa_fe	ja,zh-TW,th,vi	USS Santa Fe	ship name
+ingame.shipnames_saratoga	ja,zh-TW,th,vi	USS Saratoga	ship name
+ingame.shipnames_sasago	th,vi	Sasago Maru	ship name
+ingame.shipnames_satu	ja,zh-TW,th,vi	Satu	ship name
+ingame.shipnames_saufley	ja,zh-TW,th,vi	USS Saufley	ship name
+ingame.shipnames_sawfish	ja,zh-TW,th,vi	USS Sawfish	ship name
+ingame.shipnames_sazanami	th,vi	Sazanami	ship name
+ingame.shipnames_schroeder	ja,zh-TW,th,vi	USS Schroeder	ship name
+ingame.shipnames_sea_mist	ja,zh-TW,th,vi	HMAS Sea Mist	ship name
+ingame.shipnames_shaw	ja,zh-TW,th,vi	USS Shaw	ship name
+ingame.shipnames_shikinami	th,vi	Shikinami	ship name
+ingame.shipnames_shimakaze	th,vi	Shimakaze	ship name
+ingame.shipnames_shimotsuki	th,vi	Shimotsuki	ship name
+ingame.shipnames_shinano	th,vi	Shinano	ship name
+ingame.shipnames_shinkoku	th,vi	Shinkoku Maru	ship name
+ingame.shipnames_shinshu	th,vi	Shinshu Maru	ship name
+ingame.shipnames_shinyo	th,vi	Shinyo-	ship name
+ingame.shipnames_shirakumo	th,vi	Shirakumo	ship name
+ingame.shipnames_shirayuki	th,vi	Shirayuki	ship name
+ingame.shipnames_shoho	th,vi	Shoho	ship name
+ingame.shipnames_shokaku	th,vi	Shokaku	ship name
+ingame.shipnames_sigsbee	ja,zh-TW,th,vi	USS Sigsbee	ship name
+ingame.shipnames_skagit	ja,zh-TW,th,vi	USS Skagit	ship name
+ingame.shipnames_smith	ja,zh-TW,th,vi	USS Smith	ship name
+ingame.shipnames_snook	ja,zh-TW,th,vi	USS Snook	ship name
+ingame.shipnames_solace	ja,zh-TW,th,vi	USS Solace	ship name
+ingame.shipnames_soley	ja,zh-TW,th,vi	USS Soley	ship name
+ingame.shipnames_south_dakota	ja,zh-TW,th,vi	USS South Dakota	ship name
+ingame.shipnames_spearfish	ja,zh-TW,th,vi	USS Spearfish	ship name
+ingame.shipnames_spokane	ja,zh-TW,th,vi	USS Spokane	ship name
+ingame.shipnames_steady_hour	ja,zh-TW,th,vi	HMAS Steady Hour	ship name
+ingame.shipnames_steelhead	ja,zh-TW,th,vi	USS Steelhead	ship name
+ingame.shipnames_sterett	ja,zh-TW,th,vi	USS Sterett	ship name
+ingame.shipnames_stewart	ja,zh-TW,th,vi	USS Stewart	ship name
+ingame.shipnames_stlouis	ja,zh-TW,th,vi	USS St. Louis	ship name
+ingame.shipnames_stockham	ja,zh-TW,th,vi	USS Stockham	ship name
+ingame.shipnames_strong	ja,zh-TW,th,vi	USS Strong	ship name
+ingame.shipnames_sugi	th,vi	Sugi	ship name
+ingame.shipnames_sumanoura	th,vi	Sumanoura Maru	ship name
+ingame.shipnames_sun	ja,zh-TW,th,vi	USS Sun	ship name
+ingame.shipnames_sunfish	ja,zh-TW,th,vi	USS Sunfish	ship name
+ingame.shipnames_suzutsuki	th,vi	Suzutsuki	ship name
+ingame.shipnames_suzuya	th,vi	Suzuya	ship name
+ingame.shipnames_swenning	ja,zh-TW,th,vi	USS Swenning	ship name
+ingame.shipnames_taiho	th,vi	Taiho	ship name
+ingame.shipnames_takane	th,vi	Takane Maru	ship name
+ingame.shipnames_takao	th,vi	Takao	ship name
+ingame.shipnames_tama	th,vi	Tama	ship name
+ingame.shipnames_tatsukami	zh-TW,th,vi	Tatsukami Maru	ship name
+ingame.shipnames_tatsuno	th,vi	Tatsuno Maru	ship name
+ingame.shipnames_tatsuta	th,vi	Tatsuta	ship name
+ingame.shipnames_tautog	ja,zh-TW,th,vi	USS Tautog	ship name
+ingame.shipnames_taylor	ja,zh-TW,th,vi	USS Taylor	ship name
+ingame.shipnames_teiyo	th,vi	Teiyo Maru	ship name
+ingame.shipnames_tenedos	ja,zh-TW,th,vi	HMS Tenedos	ship name
+ingame.shipnames_tennessee	ja,zh-TW,th,vi	USS Tennessee	ship name
+ingame.shipnames_teruzuki	th,vi	Teruzuki	ship name
+ingame.shipnames_tippecanoe	ja,zh-TW,th,vi	USS Tippecanoe	ship name
+ingame.shipnames_toa	th,vi	Toa Maru	ship name
+ingame.shipnames_todd	ja,zh-TW,th,vi	USS Todd	ship name
+ingame.shipnames_toei	th,vi	Toei Maru	ship name
+ingame.shipnames_toho	th,vi	Toho Maru	ship name
+ingame.shipnames_tokitsukaze	th,vi	Tokitsukaze	ship name
+ingame.shipnames_tone	th,vi	Tone	ship name
+ingame.shipnames_toomaree	ja,zh-TW,th,vi	HMAS Toomaree	ship name
+ingame.shipnames_tsugaru	th,vi	Tsugaru	ship name
+ingame.shipnames_tsurumi	th,vi	Tsurumi	ship name
+ingame.shipnames_tucson	ja,zh-TW,th,vi	USS Tucson	ship name
+ingame.shipnames_twining	ja,zh-TW,th,vi	USS Twining	ship name
+ingame.shipnames_u530	ja,zh-TW,th,vi	U-530	ship name
+ingame.shipnames_unryu	th,vi	Unryu	ship name
+ingame.shipnames_urakaze	th,vi	Urakaze	ship name
+ingame.shipnames_uranami	th,vi	Uranami	ship name
+ingame.shipnames_ushio	th,vi	Ushio	ship name
+ingame.shipnames_usugumo	th,vi	Usugumo	ship name
+ingame.shipnames_utah	ja,zh-TW,th,vi	USS Utah	ship name
+ingame.shipnames_vampire	ja,zh-TW,th,vi	HMAS Vampire	ship name
+ingame.shipnames_vestal	ja,zh-TW,th,vi	USS Vestal	ship name
+ingame.shipnames_vincennes	ja,zh-TW,th,vi	USS Vincennes	ship name
+ingame.shipnames_wadleigh	ja,zh-TW,th,vi	USS Wadleigh	ship name
+ingame.shipnames_wager	ja,zh-TW,th,vi	HMS Wager	ship name
+ingame.shipnames_wakatsuki	th,vi	Wakatsuki	ship name
+ingame.shipnames_walke	ja,zh-TW,th,vi	USS Walke	ship name
+ingame.shipnames_walker	ja,zh-TW,th,vi	USS Walker	ship name
+ingame.shipnames_waller	ja,zh-TW,th,vi	USS Waller	ship name
+ingame.shipnames_wanganella	ja,zh-TW,th,vi	AHS Wanganella	ship name
+ingame.shipnames_washington	ja,zh-TW,th,vi	USS Washington	ship name
+ingame.shipnames_waters	ja,zh-TW,th,vi	USS Waters	ship name
+ingame.shipnames_west_virginia	ja,zh-TW,th,vi	USS West Virginia	ship name
+ingame.shipnames_westralia	ja,zh-TW,th,vi	HMAS Westralia	ship name
+ingame.shipnames_wharton	ja,zh-TW,th,vi	USS Wharton	ship name
+ingame.shipnames_whiteside	ja,zh-TW,th,vi	USS Whiteside	ship name
+ingame.shipnames_whitney	ja,zh-TW,th,vi	USS Whitney	ship name
+ingame.shipnames_whyalla	ja,zh-TW,th,vi	HMAS Whyalla	ship name
+ingame.shipnames_wilkes_barre	ja,zh-TW,th,vi	USS Wilkes-Barre	ship name
+ingame.shipnames_willis	ja,zh-TW,th,vi	USS Willis	ship name
+ingame.shipnames_windsor	ja,zh-TW,th,vi	USS Windsor	ship name
+ingame.shipnames_wisconsin	ja,zh-TW,th,vi	USS Wisconsin	ship name
+ingame.shipnames_witte_de_with	ja,zh-TW,th,vi	Witte de With	ship name
+ingame.shipnames_woodrow_r_thompson	ja,zh-TW,th,vi	USS Woodrow R. Thompson	ship name
+ingame.shipnames_worden	ja,zh-TW,th,vi	USS Worden	ship name
+ingame.shipnames_yamafuku	th,vi	Yamafuku Maru	ship name
+ingame.shipnames_yamagumo	th,vi	Yamagumo	ship name
+ingame.shipnames_yamakaze	th,vi	Yamakaze	ship name
+ingame.shipnames_yamashiro	th,vi	Yamashiro	ship name
+ingame.shipnames_yamato	th,vi	Yamato	ship name
+ingame.shipnames_yancey	ja,zh-TW,th,vi	USS Yancey	ship name
+ingame.shipnames_yarroma	ja,zh-TW,th,vi	HMAS Yarroma	ship name
+ingame.shipnames_yashima	th,vi	Yashima	ship name
+ingame.shipnames_yayoi	th,vi	Yayoi	ship name
+ingame.shipnames_yoizuki	th,vi	Yoizuki	ship name
+ingame.shipnames_yorktown	ja,zh-TW,th,vi	USS Yorktown	ship name
+ingame.shipnames_yudachi	th,vi	Yudachi	ship name
+ingame.shipnames_yugiri	th,vi	Yugiri	ship name
+ingame.shipnames_yukaze	th,vi	Yukaze	ship name
+ingame.shipnames_yukikaze	th,vi	Yukikaze	ship name
+ingame.shipnames_yukka	zh-TW,th,vi	Yukka Maru	ship name
+ingame.shipnames_yura	th,vi	Yura	ship name
+ingame.shipnames_zeilin	ja,zh-TW,th,vi	USS Zeilin	ship name
+ingame.shipnames_zenyo	th,vi	Zenyo Maru	ship name
+ingame.shipnames_zuiho	th,vi	Zuiho	ship name
+ingame.shipnames_zuikaku	th,vi	Zuikaku	ship name
+ingame.sm_cp	ja,zh-TW,th,vi	CP	name or abbreviation
+mp12.hint_escort_sd_desc_title	ja,zh-TW,th,vi	South Dakota	name or abbreviation
+mp14.hint_siege_corsairs_title	th,vi	TBM-3 Avenger - Tiny Tim	name or abbreviation
+usn02.obj_p2_display	th,vi	Kinugasa: #Mission.KinugasaState#% | Furutaka: #Mission.FurutakaState#%	name or abbreviation
+usn03.hint_battleship_title	ja,zh-TW,th,vi	South Dakota	name or abbreviation
+usn08.hint_cap_title	ja,th,vi	CAP	name or abbreviation
+usn09.hint_musashinear_title	th,vi	Musashi	name or abbreviation
+usn10.hint_enterprise_title	ja,zh-TW,th,vi	USS Enterprise	name or abbreviation
+usn10.hint_support_2_title	ja,th,vi	CAP	name or abbreviation
+usn10.score02	ja,th,vi	USS Iowa: #Mission.IowaHP#%	name or abbreviation
+usn10.score03	ja,th,vi	USS Iowa: #Mission.IowaHP#%  |  USS Enterprise: #Mission.EnterpriseHP#%	name or abbreviation
+usn11.hint_controlpete_title	th,vi	Pete	name or abbreviation
+usn14.lsm135	ja,zh-TW,th,vi	USS LSM-135	name or abbreviation
+usn14.lsm175	ja,zh-TW,th,vi	USS LSM-175	name or abbreviation
+usn14.lsm527	ja,zh-TW,th,vi	USS LSM-527	name or abbreviation
+L.476a8c2aff62dd25	ja,zh-TW,th,vi	Donald	name of a person
+L.b51cee803f32112e	ja,zh-TW,th,vi	Prinz Eugen	unit designation
+L.41bf5c34cff80c8e	ja,zh-TW,th,vi	Lutzow	unit designation
+L.f9136b9778dab990	th,vi	Hatsushimo	ship name
+L.950cb1346ce4fd73	ja,zh-TW,th,vi	HNLMS 	ship name
+L.b38ef0ea3b15e1a4	ja,zh-TW,th,vi	USS Tuscaloosa	ship name
+L.3d2bc07256ae02b1	ja,zh-TW,th,vi	USS Zellars	ship name
+L.182a9d1f9f7f358c	ja,zh-TW,th,vi	USS Frank E. Evans	ship name
+L.3128d66bb54abbf3	ja,zh-TW,th,vi	USS Stormes	ship name
+L.9f186764e7e2c6fb	ja,zh-TW,th,vi	USS Intrepid	ship name
+L.db5281209ef98cbd	ja,zh-TW,th,vi	USS Franklin	ship name
+L.74547c00d7de8ae6	ja,zh-TW,th,vi	HMS Hermione	ship name
+L.7164055cb9637b40	ja,zh-TW,th,vi	HMS Trinidad	ship name
+L.974886cb75977dcd	ja,zh-TW,th,vi	HMS Black Prince	ship name
+L.2b301ccd36926a72	ja,zh-TW,th,vi	Taylor	name of a person
+L.f2aa6a945e63cf04	ja,zh-TW,th,vi	Welsh	name of a person
+L.922b37a602fc3c31	th,vi	Mutsu	ship name
+L.b3784105026b8bf9	ja,zh-TW,th,vi	Bismarck	unit designation
+L.50437219d10dfcd0	th,vi	Kii	ship name
+L.aa26573c57d36e41	ja,zh-TW,th,vi	Tirpitz	unit designation
+L.b526cbf776fd97bb	ja,zh-TW,th,vi	Admiral Hipper	unit designation
+L.8dbc00b067c279c2	ja,zh-TW,th,vi	Blucher	unit designation
+L.4ada8e38ef088ba9	ja,zh-TW,th,vi	Seydlitz	unit designation
+L.c4237bcdbf14424c	th,vi	Tenryu	ship name
+L.03c2c171795a207f	ja,zh-TW,th,vi	USS Winsconsin	ship name
+L.ce0354d0dc693230	ja,zh-TW,th,vi	USS Nashville	ship name
+L.04b731aca476987a	ja,zh-TW,th,vi	USS Savannah	ship name
+L.bab9d287f198c81a	ja,zh-TW,th,vi	USS Blue	ship name
+L.7d5a49e16aa4768f	ja,zh-TW,th,vi	USS John R. Pierce	ship name
+L.357d1ea02958576c	ja,zh-TW,th,vi	USS Ault	ship name
+L.d9df615e923f34c2	ja,zh-TW,th,vi	USS Gainard	ship name
+L.9c9942d9bfb8c655	th,vi	Super Yamato	ship name
+L.e5136c3058b74ca4	th,vi	Super Musashi	ship name
+L.2a2a59ec6cafffac	ja,zh-TW,th,vi	USS Trout	ship name
+L.f66058bb65afdc33	ja,zh-TW,th,vi	USS Hallibut	ship name
+L.eeeeb2c68f853785	th,vi	Nara	ship name
+L.815d7af7f075add9	th,vi	Onami	ship name
+L.d8b42b9f60051a1d	th,vi	Hinoki	ship name
+L.54209ddf8ee99b37	th,vi	Kaede	ship name
+L.151f7420c6e639b3	th,vi	Umikaze	ship name
+L.9166c1741fd021e7	th,vi	Keyaki	ship name
+L.8430b911b24f2ff9	th,vi	Suzukaze	ship name
+L.5765e0b1ddb00d9c	th,vi	Tachibana	ship name
+L.576e53e494e79f90	th,vi	Murasume	ship name
+L.58a2c6d875682922	th,vi	Hagi	ship name
+L.717e7a24e40f6ed4	th,vi	Shii	ship name
+L.e3e1b976d8586d64	ja,zh-TW,th,vi	Araike	unit designation
+L.8c82d865e372d13e	th,vi	Nashi	ship name
+L.532125b719759560	th,vi	Nenohi	ship name
+L.33cd06c6b6677ab1	th,vi	Nire	ship name
+L.92c609c1fb5c3df3	th,vi	Hibiki	ship name
+L.780dc478b1dc33ef	ja,zh-TW,th,vi	USS Missouri	ship name
+L.50b62a3f9e02e5bc	th,vi	Shigure	ship name
+L.79ae33b8d3ce63f9	ja,zh-TW,th,vi	USS Dace	ship name
+L.5668f3961c165a1c	ja,zh-TW,th,vi	USS Darter	ship name
+L.0fc9b3bdcbe3f002	ja,zh-TW,th,vi	FM2 Wildcat	unit designation
+L.3cc2a93507c6e2a2	th,vi	Teruzuki	ship name
+L.21bfc63dc3e50c65	ja,zh-TW,th,vi	HMS Prince of Wales	ship name
+L.59aef9b96498fe01	ja,zh-TW,th,vi	HMS Repulse	ship name
+L.93c7b0929940d9b7	ja,zh-TW,th,vi	HMS Tenedos	ship name
+L.0a97294aa2aa52b8	ja,zh-TW,th,vi	HMAS Vampire	ship name
+L.bbd286e63efda521	ja,zh-TW,th,vi	HMS Electra	ship name
+L.9d81f7bf45fce04f	ja,zh-TW,th,vi	HMS Express	ship name
+L.a58f52d05562e860	ja,zh-TW,th,vi	USS Platte	ship name
+L.6f60301de2d460cc	ja,zh-TW,th,vi	USS Washington	ship name
+L.0a3d985e8aa3dce1	ja,zh-TW,th,vi	USS John W. Weeks	ship name
+L.2ed681b7a1866e03	ja,zh-TW,th,vi	USS Illinois	ship name
+L.3b8dc344610a044d	th,vi	Yashima	ship name
+L.1bce9f34a6189ce4	th,vi	Yamato	ship name
+L.f26e76cca618fad7	th,vi	Asahi	ship name
+L.937efb10d1f6209f	th,vi	Musashi	ship name
+L.9bd6b7418f4b6980	th,vi	Kitakami	ship name
+L.3cb68db59b0f0252	th,vi	Furutaka	ship name
+L.7083a0de3ab3cf83	th,vi	Kiso	ship name
+L.b546c8de617f0033	th,vi	Kako	ship name
+L.091d5f07b5b34135	th,vi	Oi	ship name
+L.156788663081276e	th,vi	Nachi	ship name
+L.b8083c8c393faebf	th,vi	Shinano	ship name
+L.e26e42701545f651	ja,zh-TW,th,vi	USS Ohio	ship name
+L.00453929248f021c	ja,zh-TW,th,vi	USS Tennessee	ship name
+L.5ab0dbb1e8a7e248	ja,zh-TW,th,vi	USS Guam	ship name
+L.f102ddc85a5610f5	th,vi	Nagato	ship name
+L.3c54a99532bf9cb8	th,vi	Kawakaze	ship name
+L.952ff5cfb7f9775c	th,vi	Yamakaze	ship name
+L.37cc48206115dbe9	ja,zh-TW,th,vi	USS Andromeda	ship name
+L.d3b5e938600baed2	ja,zh-TW,th,vi	USS Waters	ship name
+L.375ed1eb15712f54	ja,zh-TW,th,vi	USS New Jersey	ship name
+L.479a03917d99e01e	ja,zh-TW,th,vi	USS Montana	ship name
+L.ec5fc7a22fa02d8e	th,vi	D4Y Judy	unit designation
+L.3247f884a68f7fff	ja,zh-TW,th,vi	USS Laffey	ship name
+L.f104a94583161926	th,vi	VSync	name or abbreviation
+FE.tutoriallib_32_title	vi	Kamikaze	word used as it is in this language
+ingame.selector_rocket	vi	Rocket	word used as it is in this language
+globals.unitcat_kamikaze	vi	Kamikaze	word used as it is in this language
+globals.unitclass_kamikazejudy	vi	Kamikaze	word used as it is in this language
+globals.unitclass_kamikazeoscar	vi	Kamikaze	word used as it is in this language
+globals.unitclass_kamikazeval	vi	Kamikaze	word used as it is in this language
+globals.unitclass_kamikazezero	vi	Kamikaze	word used as it is in this language
+globals.weapontype_kamikaze	vi	Kamikaze	word used as it is in this language
+hints.gameplay_hint_advanced_sonar_title	vi	Sonar	word used as it is in this language
+hints.unit_kamikaze_title	vi	Kamikaze	word used as it is in this language
+hints.weapon_plane_hint_rocket_title	vi	Rocket	word used as it is in this language
+usn09.kamikaze	vi	Kamikaze	word used as it is in this language
+ijn12.hint_radar_title	vi	Radar	word used as it is in this language
+ijn13.hint_kamikaze_title	vi	Kamikaze	word used as it is in this language
+usn06.hint_sonar_title	vi	Sonar	word used as it is in this language
+usn09.hint_kamikaze_title	vi	Kamikaze	word used as it is in this language
+usn10.hint_kamikaze_title	vi	Kamikaze	word used as it is in this language
+usn14.hint_kamikaze_title	vi	Kamikaze	word used as it is in this language
+mp14.hint_siege_kamikaze_title	vi	Kamikaze	word used as it is in this language
+L.5af7c719d7b1c53f	ja,zh-TW,th,vi	JM5	name or abbreviation
+L.e77299449b0dff58	vi	Tora, Tora, Tora!	name or abbreviation
+L.f1f1e3dde270ed2c	vi	Tora! Tora! Tora!	name or abbreviation
+L.0ac476fc99736468	ja,zh-TW,th,vi	AIM-9	weapon designation
+L.bf2d0b38bf082478	ja,zh-TW,th,vi	AIM-54	weapon designation
+L.063c7c69deb76e33	ja,zh-TW,th,vi	AIM-120C	weapon designation
+L.9a4c7993560326db	ja,zh-TW,th,vi	Kh-55	weapon designation
+L.cee746b1762788ed	ja,zh-TW,th,vi	AGM-109 Tomahawk	weapon designation
+L.6755c5c08b32327e	th,vi	Ohka	weapon designation
+L.6e8881b4285f8d36	th,vi	Funryu	weapon designation

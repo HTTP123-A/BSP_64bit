@@ -1,0 +1,18 @@
+# main menu > SINGLE PLAYER > Post-war > its first mission
+row main 0
+key Return
+screen main 2
+w 1
+row main 4
+key Return
+screen main 8
+w 1
+row main 0
+key Return
+w 4
+unit 300
+w 5
+mark in the post-war mission
+hints on
+w 8
+meter

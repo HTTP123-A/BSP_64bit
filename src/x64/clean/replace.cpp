@@ -41,18 +41,48 @@ void aam_lock_none() {}
 void hud_readouts_install();                                              // own/menu/hud_readouts.cpp: wraps the HUD of the submarine, plane and ship ([hud] readouts=1)
 void hud_readouts_none() {}
 #pragma comment(linker, "/alternatename:?hud_readouts_install@x32@@YAXXZ=?hud_readouts_none@x32@@YAXXZ")   // a clean.lib without the module still links
+void bomb_sight_install();                                                // own/weapons/bomb_sight.cpp: the bomb sight of a level bomber ([bomb_sight] enabled=1)
+void bomb_sight_none() {}
+#pragma comment(linker, "/alternatename:?bomb_sight_install@x32@@YAXXZ=?bomb_sight_none@x32@@YAXXZ")   // a clean.lib without the module still links
+void aa_layers_install();                                                 // own/weapons/aa/aa_layers.cpp: heavy AA guns list high planes up to their ceiling ([aa] layers=1)
+void aa_layers_none() {}
+#pragma comment(linker, "/alternatename:?aa_layers_install@x32@@YAXXZ=?aa_layers_none@x32@@YAXXZ")   // a clean.lib without the module still links
+void ceilings_install();                                                  // own/planes/ceilings.cpp: the pilots use the heights of the plane's class
+void ceilings_none() {}
+#pragma comment(linker, "/alternatename:?ceilings_install@x32@@YAXXZ=?ceilings_none@x32@@YAXXZ")   // a clean.lib without the module still links
+void bomb_dodge_install();                                                // own/ai/bomb_dodge.cpp: spread of bombs dropped from a height, ships that dodge them ([bomb_dodge])
+void bomb_dodge_none() {}
+#pragma comment(linker, "/alternatename:?bomb_dodge_install@x32@@YAXXZ=?bomb_dodge_none@x32@@YAXXZ")   // a clean.lib without the module still links
+void aa_aids_install();                                                   // own/menu/aids/aa_aids.cpp: lead mark, labels, far marks and warning for the AA guns ([aa_aids])
+void aa_aids_none() {}
+#pragma comment(linker, "/alternatename:?aa_aids_install@x32@@YAXXZ=?aa_aids_none@x32@@YAXXZ")   // a clean.lib without the module still links
 void airgroup_install();                                                  // own/planes/airgroup.cpp: carrier air group presets, rearm time ([airgroup] on=1)
 void airgroup_none() {}
 #pragma comment(linker, "/alternatename:?airgroup_install@x32@@YAXXZ=?airgroup_none@x32@@YAXXZ")   // a clean.lib without the module still links
 void airgroup_panel_install();                                            // own/menu/airgroup_panel.cpp: the air group lines and keys of the Support Manager
 void airgroup_panel_none() {}
 #pragma comment(linker, "/alternatename:?airgroup_panel_install@x32@@YAXXZ=?airgroup_panel_none@x32@@YAXXZ")   // a clean.lib without the module still links
+void support_double_click_install();                                      // own/menu/support_double_click.cpp: a left double click in the Support Manager = Enter
+void support_double_click_none() {}
+#pragma comment(linker, "/alternatename:?support_double_click_install@x32@@YAXXZ=?support_double_click_none@x32@@YAXXZ")   // a clean.lib without the module still links
+void loadout_line_install();                                              // own/menu/loadout_line.cpp: what is in the weapon set under the cursor, on the Support Manager and the Power-up Manager
+void loadout_line_none() {}
+#pragma comment(linker, "/alternatename:?loadout_line_install@x32@@YAXXZ=?loadout_line_none@x32@@YAXXZ")   // a clean.lib without the module still links
+void screenshot_key_install();                                            // own/menu/screenshot_key.cpp: the screenshot key (Print Screen), wraps Application_RunFrame ([screenshot] on=1)
+void screenshot_key_none() {}
+#pragma comment(linker, "/alternatename:?screenshot_key_install@x32@@YAXXZ=?screenshot_key_none@x32@@YAXXZ")   // a clean.lib without the module still links
 void torpedo_sight_install();                                             // own/weapons/torpedo_sight.cpp: wraps 0x4C40A0 (who detects a torpedo), with [realism] torpedo_detect=1
 void torpedo_sight_none() {}
 #pragma comment(linker, "/alternatename:?torpedo_sight_install@x32@@YAXXZ=?torpedo_sight_none@x32@@YAXXZ")   // a clean.lib without the module still links
+void ai_tactics_install();                                                // own/ai/tactics.cpp: threat-aware targets, stand-off, fleet merge / split ([aitactics], [fleet])
+void ai_tactics_none() {}
+#pragma comment(linker, "/alternatename:?ai_tactics_install@x32@@YAXXZ=?ai_tactics_none@x32@@YAXXZ")   // a clean.lib without the module still links
 void deck_crew_install();                                                 // own/ships/deck_crew.cpp: wraps 0x497B80 / 0x480C60 (deck figures in peace and at battle stations, [crew] deck)
 void deck_crew_none() {}
 #pragma comment(linker, "/alternatename:?deck_crew_install@x32@@YAXXZ=?deck_crew_none@x32@@YAXXZ")   // a clean.lib without the module still links
+void time_compression_install();                                          // own/script/time_compression.cpp: SetTimeCompression of the scripts (wraps 0x4C6E30, the frame time)
+void time_compression_none() {}
+#pragma comment(linker, "/alternatename:?time_compression_install@x32@@YAXXZ=?time_compression_none@x32@@YAXXZ")   // a clean.lib without the module still links
 void lua_scan_install();                                                  // own/script/lua_scan.cpp: a test instrument (modules.json "instrument"), not in a release
 void lua_scan_none() {}
 #pragma comment(linker, "/alternatename:?lua_scan_install@x32@@YAXXZ=?lua_scan_none@x32@@YAXXZ")   // a clean.lib without the module still links
@@ -142,10 +172,20 @@ void replace_install() {
     missile_map_install();
     aam_lock_install();
     hud_readouts_install();
+    bomb_sight_install();
+    aa_layers_install();
+    ceilings_install();
+    bomb_dodge_install();
+    aa_aids_install();
     airgroup_install();
     airgroup_panel_install();
+    support_double_click_install();
+    loadout_line_install();
+    screenshot_key_install();
     torpedo_sight_install();
     deck_crew_install();
+    ai_tactics_install();
+    time_compression_install();
     lua_scan_install();
     glog("clean C++: %u functions on, %u off, %u refused, %u older versions not used", on, off, failed, older);
 }

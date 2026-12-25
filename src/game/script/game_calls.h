@@ -117,7 +117,7 @@ constexpr uint32_t kLuaMachineVtable = ::game::exe::var::rdata::luaMachineVtable
 inline void layerScriptPath(NativeString* out, NativeString name) { thiscall<void*, int(::game::exe::fn::script::BSP_GuiScreen_ComposeScriptPath)>(out, name); }
 struct FundamentalsScript { uint32_t vtable; Ptr32<const char> code; uint32_t size; };
 inline const FundamentalsScript* fundamentalsScript() { return cdecl_<const FundamentalsScript*, int(::game::exe::fn::script::BSP_LuaFundamentals_GetSingleton)>(); }
-inline bool isConsoleBuild() { return global<uint8_t>(::game::exe::var::data::data_108FF20) != 0; }
+inline bool isConsoleBuild() { return global<uint8_t>(::game::exe::var::mission::isXboxCompatible) != 0; }
 inline const char* regionName() { return global<Ptr32<const char>>(::game::exe::var::data::data_108FF28); }                    // EU, USA, JAP or nullptr
 
 // ---- memory, strings, files
@@ -172,7 +172,10 @@ inline void broadcastFormation(void* leader, const void* message) { thiscall<voi
 struct HandleRow { uint32_t unknown00[3]; Ptr32<Unit> unit; };
 inline Unit* unitByNumber(int32_t number) {
     const bool inFirst = number < global<int32_t>(int(::game::exe::var::data::endOfFirstUnits));
+    constexpr uint32_t kNextTable = 0x54, kEntries = 4;                       // both tables are one kind of object; behind its first number the count of its rows
+    const int32_t entries = global<int32_t>(int(::game::exe::var::planes::lowNumbers) + kEntries + (inFirst ? 0 : kNextTable));
     const int32_t start = global<int32_t>(inFirst ? ::game::exe::var::planes::lowNumbers : ::game::exe::var::planes::highNumbers);
+    if (number < start || number - start >= entries) return nullptr;         // no unit ever had that number (FindEntityByID, SetPartyID)
     return global<Ptr32<const HandleRow>>(inFirst ? ::game::exe::var::data::firstUnitTable : ::game::exe::var::data::secondUnitTable)[number - start].unit;
 }
 
@@ -198,7 +201,7 @@ inline void destroyEffects(const void* effect) { thiscall<void, int(::game::exe:
 inline void setMissionScore(Scoring* scoring, int32_t player, const NativeString* name, int32_t score) { thiscall<void, int(::game::exe::fn::script::BSP_MissionScoring_SetSlotMissionScore)>(scoring, player, name, score); }
 inline int32_t getMissionScore(Scoring* scoring, int32_t player, const NativeString* name) { return thiscall<int32_t, int(::game::exe::fn::script::BSP_MissionScoring_GetSlotMissionScore)>(scoring, player, name); }
 inline void addUnitSeconds(Scoring* scoring, uint32_t player, const Unit* unit, float seconds) { thiscall<void, int(::game::exe::fn::script::BSP_MissionScoring_AddUnitFloat)>(scoring, player, unit, seconds); }
-inline int32_t* medalByName(Map* medals, const NativeString* name) { return thiscall<int32_t*, int(::game::exe::fn::other::STL_CaseInsensitiveStringIntMap_Index)>(medals, name); }
+inline int32_t* medalByName(Map* medals, const NativeString* name) { return thiscall<int32_t*, int(::game::exe::fn::awards::counterFor)>(medals, name); }
 inline void addUnitTotals(ScoreRecord* record) { thiscall<void, int(::game::exe::fn::script::BSP_MissionScoreRecord_RecomputeCategoryTotals)>(record); }
 inline void publishToScript(ScoreRecord* record) { thiscall<void, int(::game::exe::fn::script::MissionScoreRecord_PublishToLua)>(record); }
 inline void insertUnit(Map* set, MapInserted* out, const Ptr32<Unit>* unit) { thiscall<void*, 0x63F1E0>(set, out, unit); }

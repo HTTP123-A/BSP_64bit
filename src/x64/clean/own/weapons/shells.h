@@ -2,6 +2,8 @@
 #pragma once
 #include "game_calls.h"
 #include "aa/aa_settings.h"
+#include "aa/aa_layers_shots.h"
+#include "../menu/aids/aa_hooks.h"
 namespace flak_splash { bool showBurst(uint32_t cls, const float* place); }   // own/fx/flak_splash.cpp
 
 namespace weapon_cpp::shells {
@@ -22,7 +24,8 @@ inline void __fastcall shellStep(uint32_t* tickPart, Edx, float seconds) {
     if (isInWater(&shot)) waterStep(shell, dt); else fallStep(shell, dt);
     Entity* const body = shot.body;
     if (body->inWorld != 0) testStep(!isGuest(), true, &shot, body);
-    if (shot.age > shot.cls->lifeTime) runsOut(body);
+    const ShotClass* const cls = shot.cls;
+    if (shot.age > cls->lifeTime && shot.age > aa_layers::lifeOf(cls, positionOf(body).y)) runsOut(body);   // ours: [aa] layers
 }
 
 // ---- flak
@@ -82,9 +85,12 @@ inline void drawOnWater(FlakShell* shell) {                                  // 
 }
 inline void __fastcall flakStep(uint32_t* tickPart, Edx, float seconds) {
     FlakShell* const shell = static_cast<FlakShell*>(shellOf(tickPart));
-    weapon_cpp::shellStep(shell, seconds);                                   // it flies like any shell
     const ShotClass* const cls = shell->shot.cls;
-    if (shell->shot.age > cls->lifeTime) { shell->victim = nullptr; flakBursts(shell, false); return; }
+    // it flies like any shell. The step the game runs for all shells (another module's) ends one at the table's life: a shell with a ceiling of its own
+    // (ours, [aa] layers) takes the step above, which knows how long it may fly
+    if (aa_layers::ceilingOf(cls) > cls->range) shellStep(tickPart, {}, seconds);
+    else weapon_cpp::shellStep(shell, seconds);
+    if (shell->shot.age > cls->lifeTime && shell->shot.age > aa_layers::lifeOf(cls, positionOf(shell).y)) { shell->victim = nullptr; flakBursts(shell, false); return; }
     if (shell->shot.age > cls->armingTime && cls->timeFactor * seconds != 0.0f && burstsInThisStep(shell)) { flakBursts(shell, true); return; }
     testStep(!isGuest(), true, &shell->shot, shell);
     drawOnWater(shell);
@@ -94,12 +100,13 @@ inline void __fastcall burst(FlakShell* shell, Edx, bool) {
     refresh(shell);
     const Vec3* const place = &shell->world.place;
     const aafire::Settings& aa = aafire::settings();
-    const float damage = randomBetween(cls->burstDamageMin, cls->burstDamageMax) * aa.damageHeavy;   // ours: [aa] damage_heavy (1 = the game's)
+    const float damage = randomBetween(cls->burstDamageMin, cls->burstDamageMax) * aa.damageHeavy * aa_layers::strengthOf(cls, shell->shot.age, place->y);   // ours: [aa] damage_heavy (1 = the game's), layers
     burstDamage(place, &cls->burstRadius, &damage, shell->shot.owner.object, shell);
     // ours ([aa] visuals, aa/aa_rules.h): one drawn puff per mount and salvo, at most puffs_per_s; the damage above is the same for every burst
     const bool drawn = !aa.visuals || aafire::takePuff(shell->shot.body != nullptr ? shell->shot.body->id : 0u, gameTime());
     aafire::count(aafire::state().bursts, aafire::kHeavy);
     if (drawn) aafire::count(aafire::state().burstsDrawn, aafire::kHeavy);
+    if (drawn && ::aa_aids::hooks.burst) ::aa_aids::hooks.burst(&place->x);   // ours ([aa_aids] puff_percent): the renderer keeps it visible from afar
     // ours ([flak_splash] enabled=1, fx/flak_splash.h): the puff of FlakBursts[id] by calibre, LOD and the live-puff pool; a class without a row
     // keeps ExplAirEfx below
     if (drawn && ::flak_splash::showBurst(addressOf(cls), &place->x)) {

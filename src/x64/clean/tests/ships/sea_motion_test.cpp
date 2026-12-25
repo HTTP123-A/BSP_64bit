@@ -8,9 +8,11 @@
 #include "../../own/ships/sea_motion.h"
 #include <cstdio>
 #include <cmath>
+#ifdef _WIN32
 #define NOMINMAX
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#endif
 
 namespace {
 using namespace ships::sea;
@@ -82,7 +84,9 @@ constexpr Hull kFletcherSpray{"Fletcher", 12.0f, 114.8f, 9.6f};
 }  // namespace
 
 int main() {
+#ifdef _WIN32
     SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);            // a crash ends the test, no dialog waits on the build machine
+#endif
     // ---- the numbers below everything
     double worst = 0;
     for (int i = -100000; i <= 100000; ++i) { const float x = kPi * i / 100000.0f; worst = std::fmax(worst, std::fabs(sineOf(x) - std::sin(static_cast<double>(x)))); }

@@ -7,8 +7,6 @@ namespace game::xsounda7a570y {
 #pragma pack(push, 1)
 struct SoundChannel;
 struct Object_2;
-struct Object_3;
-struct Object_4;
 struct SoundSample;
 struct Object_6;
 struct Object_7;
@@ -47,16 +45,6 @@ struct Object_2 {
     u8 unknown_23[0x1];
 };
 static_assert(sizeof(Object_2) == 0x24);
-struct Object_3 {
-    float field_0;
-    u32 field_4;
-};
-static_assert(sizeof(Object_3) == 0x8);
-struct Object_4 {
-    float field_0;
-    s32 field_4;
-};
-static_assert(sizeof(Object_4) == 0x8);
 struct SoundSample {
     u8 unknown_0[0x78];
     Ref<Object_6> data;

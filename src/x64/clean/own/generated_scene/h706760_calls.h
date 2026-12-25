@@ -24,8 +24,8 @@ inline s32 STL_NativeStringSetCI_Insert(Word self, Word a1, Word a2) { return ca
 inline s32 MessageMap_BuildPath(Word a1, Word a2) { return callVia<s32>(k3_00702A80, game::exe::fn::other::BSP_MessageMap_BuildPath, 0, {a1, a2}); }
 inline s32 MessageManager_LoadActorsAndMessages(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00706160, game::exe::fn::other::BSP_MessageManager_LoadActorsAndMessages, self, {a1, a2, a3, a4}); }
 inline u8 Profile_OwnsContentId(Word self, Word a1) { return callVia<u8>(k3_007F8890, game::exe::fn::files::BSP_Profile_OwnsContentId, self, {a1}); }
-inline s32 GameSettings_GetLanguageName(Word self) { return callVia<s32>(k3_008D4870, game::exe::fn::other::BSP_GameSettings_GetLanguageName, self); }
-inline s32 GameSettings_SelectLanguageByName(Word self, Word ebx_, Word a1) { return callWith<s32>(game::exe::fn::other::BSP_GameSettings_SelectLanguageByName, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
+inline s32 GameSettings_GetLanguageName(Word self) { return callVia<s32>(k3_008D4870, game::exe::fn::settings::languageName, self); }
+inline s32 GameSettings_SelectLanguageByName(Word self, Word ebx_, Word a1) { return callWith<s32>(game::exe::fn::settings::selectLanguage, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
 inline s32 GameSettings_CollectLanguageNames(Word a1) { return callVia<s32>(k3_008D76C0, game::exe::fn::other::BSP_GameSettings_CollectLanguageNames, 0, {a1}); }
 }
 }

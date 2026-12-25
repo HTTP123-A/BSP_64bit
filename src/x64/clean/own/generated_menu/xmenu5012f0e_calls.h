@@ -64,7 +64,7 @@ inline s32 Color_ConvertFloatRgbaToArgb(Word self, Word a1) { return callVia<s32
 inline s32 VehicleClassLua_GetNameOrNoUnlock(Word a1, Word a2) { return callVia<s32>(k3_004FDA50, game::exe::fn::script::BSP_VehicleClassLua_GetNameOrNoUnlock, 0, {a1, a2}); }
 inline s32 TacticalLibraryEntry_Assign(Word self, Word a1) { return callVia<s32>(k3_004FE310, game::exe::fn::other::BSP_TacticalLibraryEntry_Assign, self, {a1}); }
 inline s32 TMPL_RefPtrArray_Reserve(Word self, Word a1) { return callVia<s32>(k3_005017A0, game::exe::fn::other::TMPL_RefPtrArray_Reserve_005017a0, self, {a1}); }
-inline s32 AwardRecord_DestroyActualStorage(Word self) { return callVia<s32>(k3_00501FA0, game::exe::fn::other::BSP_AwardRecord_DestroyActualStorage, self); }
+inline s32 AwardRecord_DestroyActualStorage(Word self) { return callVia<s32>(k3_00501FA0, game::exe::fn::awards::destroyRecord, self); }
 inline s32 FUN(Word self, Word a1) { return callVia<s32>(k3_0078C9B0, game::exe::fn::other::fn_78C9B0, self, {a1}); }
 inline s32 OceanEnvironment_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_0078DAA0, game::exe::fn::ocean::BSP_OceanEnvironment_Construct, self, {a1, a2}); }
 }

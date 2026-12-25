@@ -1,0 +1,58 @@
+{
+ "id": "WW2DUNK",
+ "log_id": "ww2_dunkirk",
+ "holds": true,
+ "what": "The planned pacing curve of 'Dunkirk: Operation Dynamo' for pace_judge.py. planned_min = the PLAYER's minutes (mission clock divided by the time compression). Design figures (offline runs of the mock, no flight yet): aim 25 to 40 minutes in all.",
+ "stages": [
+  {
+   "n": 1,
+   "name": "S1 On watch",
+   "pace": "battle",
+   "planned_min": 6.5,
+   "tol": 0.1
+  },
+  {
+   "n": 2,
+   "name": "Q1 Small boats on the horizon",
+   "pace": "quiet",
+   "planned_min": 8,
+   "tol": 0.6
+  },
+  {
+   "n": 3,
+   "name": "S2 The little ships load",
+   "pace": "battle",
+   "planned_min": 7,
+   "tol": 0.35
+  },
+  {
+   "n": 4,
+   "name": "S3 The last groups",
+   "pace": "battle",
+   "planned_min": 6,
+   "tol": 0.4
+  },
+  {
+   "n": 5,
+   "name": "Q2 The way home",
+   "pace": "quiet",
+   "planned_min": 10,
+   "tol": 0.6
+  }
+ ],
+ "total_min": 37,
+ "total_tol": 0.25,
+ "min_compressed_share": 0.2,
+ "contact_delay_s": 5,
+ "min_rate_gain": 1.5,
+ "checkpoints": {
+  "1": 2,
+  "2": 3,
+  "3": 4,
+  "4": 5
+ },
+ "effects": [],
+ "courses": [],
+ "ms_mean_max": 16.7,
+ "ms_worst10_max": null
+}

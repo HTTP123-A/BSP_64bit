@@ -1,4 +1,5 @@
 #include "own/planes/squadron_record.h"
+#include "own/script/dead_unit.h"
 // xscript7aaf50e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript7aaf50e_calls.h"
@@ -93,6 +94,10 @@ s32 PlaneSquadron_AttachLuaSelfAndSpawnPlanes(PlaneSquadron* self) {
         const s32 value_C2 = find2->field_C;
         local.field_4 = 1;
         if (value_C2 >= 1) local.field_4 = value_C2;
+        if (value_C2 > game::planes::kMostInFormation) {                  // memreview: SpawnNew, GenerateObject, LaunchSquadron, a preset or a scene may ask for more
+            x32::glog("a squadron of %d planes is asked for, it gets %d", value_C2, game::planes::kMostInFormation);
+            local.field_4 = game::planes::kMostInFormation;
+        }
     }
     const s32 value_42 = local.field_4;
     auto* squadron = as<game::planes::Squadron>(self);
@@ -111,7 +116,7 @@ s32 PlaneSquadron_AttachLuaSelfAndSpawnPlanes(PlaneSquadron* self) {
     s32 orCreateThunk = exe::VehicleClass_GetOrCreateThunk(value_C);
     local2.field_0 = orCreateThunk;
     local.field_0 = 0;
-    if (value_42 <= 0) return orCreateThunk;
+    if (value_42 <= 0 || ::script::gone(pointer<void>(orCreateThunk), "squadron", "its Type is no class")) return orCreateThunk;
     String string{};
     String string2{};
     String string3{};

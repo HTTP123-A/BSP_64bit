@@ -8,7 +8,8 @@ using std::string;
 namespace fs=std::filesystem;
 using Clock=std::chrono::steady_clock;
 double ms(Clock::time_point t){return std::chrono::duration<double,std::milli>(Clock::now()-t).count();}
-void check(bool ok){if(!ok)throw std::runtime_error("invalid data or mismatch");}
+void checkFailed(bool ok){if(!ok)throw std::runtime_error("invalid data or mismatch");}
+#define check(x) do { if (!(x)) { printf("CHECK line %d: %s\n", __LINE__, #x); checkFailed(false); } } while (0)
 fs::path root;
 int mode=-1;
 bool cached=false;

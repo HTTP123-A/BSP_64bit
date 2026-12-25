@@ -6,60 +6,6 @@
 
 namespace game::xrenderb18b60e {
 namespace {
-// B18B60
-Material* Material_CloneConstruct(Material* self, Object_3* object) {
-    self->vtable = kTable_LogicalTextureBase;
-    self->references = 1;
-    self->vtable = kTable_Material;
-    self->actualPhysicalTypeIds0109dc30.address = 0;
-    part<u16>(self->firstTexture, 36) = 0;
-    self->firstTexture[0].address = 0;
-    self->firstTexture[1].address = 0;
-    self->firstTexture[2].address = 0;
-    self->firstTexture[3].address = 0;
-    self->firstTexture[4].address = 0;
-    self->firstTexture[5].address = 0;
-    self->firstTexture[6].address = 0;
-    self->firstTexture[7].address = 0;
-    self->firstTexture[8].address = 0;
-    exe::LightingRecord_Initialize(&self->colour);
-    self->shader.address = 0;
-    self->parameterCount = 0;
-    self->field_10D = 0;
-    self->field_10C = 0;
-    self->field_8 = object->field_8;
-    auto* child_C = object->field_C.get();
-    self->actualPhysicalTypeIds0109dc30.address = addressOf(child_C);
-    const s32 value_10D = object->field_10D;
-    self->field_10D = u8(value_10D);
-    if (u8(value_10D) != 0 && child_C) hold(child_C);
-    auto* p = &object->field_10;
-    for (s32 i = 0; i < s16(object->field_34); ++i) {
-        auto* p2 = p[i].get();
-        if (u32(i) >= u32(s16(part<u16>(self->firstTexture, 36)))) part<u16>(self->firstTexture, 36) = u16(i + 1);
-        auto* firstTexture = self->firstTexture[i].get();
-        if (firstTexture != p2) {
-            self->firstTexture[i].address = addressOf(p2);
-            hold(p2);
-            if (firstTexture && call<s32>(imported(kImport_InterlockedDecrement), 0, {&firstTexture->field_4}) == 0) {
-                callVirtual(firstTexture, 0);
-            }
-        }
-    }
-    self->field_10C = 1;
-    std::memcpy(&self->colour, &object->field_38, 68u);
-    auto* shader = self->shader.get();
-    auto* child_7C = object->field_7C.get();
-    if (shader != child_7C) {
-        self->shader.address = addressOf(child_7C);
-        hold(child_7C);
-        if (shader && call<s32>(imported(kImport_InterlockedDecrement), 0, {&shader->field_4}) == 0) callVirtual(shader, 0);
-    }
-    self->field_104 = object->field_104;
-    self->field_108 = object->field_108;
-    return self;
-}
-
 // B18FB0
 // lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
 void enter_B18FB0(Cpu& c) {
@@ -214,7 +160,6 @@ void RenderLabelLock_DestroyBase(RenderLabelLock* self) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::material::copyConstruct), "auto_render", "Material_CloneConstruct", GAME_MEMBER(Material_CloneConstruct)},
     {EXE_ROW(fn::render::BSP_MaterialEffect_SetTextureName), "auto_render", "MaterialEffect_SetTextureName", enter_B18FB0},
     {EXE_ROW(fn::material::setShaderAndClearParameters), "auto_render", "Material_SetShaderAndClearParameters", GAME_MEMBER(Material_SetShaderAndClearParameters)},
     {EXE_ROW(fn::render::TextureResourceBase_Construct), "auto_render", "TextureResourceBase_Construct", GAME_MEMBER(TextureResourceBase_Construct)},
@@ -226,7 +171,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::RenderCommandQueueBase_DestroyBody), "auto_render", "RenderCommandQueueBase_DestroyBody", GAME_MEMBER(RenderCommandQueueBase_DestroyBody)},
     {EXE_ROW(fn::render::RenderLabelLock_DestroyBase), "auto_render", "RenderLabelLock_DestroyBase", GAME_MEMBER(RenderLabelLock_DestroyBase)},
 };
-extern "C" const x32::Fn k3a_00B18B60 = GAME_MEMBER(Material_CloneConstruct); extern "C" void k3_00B18B60(x32::Cpu& c) { k3a_00B18B60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B18FB0 = enter_B18FB0; extern "C" void k3_00B18FB0(x32::Cpu& c) { k3a_00B18FB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B19210 = GAME_MEMBER(Material_SetShaderAndClearParameters); extern "C" void k3_00B19210(x32::Cpu& c) { k3a_00B19210(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B19C70 = GAME_MEMBER(TypeInfo_InitializeShaderDataSource); extern "C" void k3_00B19C70(x32::Cpu& c) { k3a_00B19C70(c); }   // K3 direct target

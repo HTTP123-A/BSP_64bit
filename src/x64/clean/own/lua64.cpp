@@ -3,6 +3,7 @@
 // work on the same objects. Switch in clean\replace.ini: lua64 (all rows or none).
 #include "../../d3d9/frame_audit.h"
 #include "x64/reg_common.inc"
+#include "own/lua64/has_object.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "shared/va_places.h"
 extern "C" {
@@ -11,7 +12,6 @@ extern "C" {
 #ifdef _WIN32
 #include <windows.h>
 #include <bcrypt.h>
-#pragma comment(lib, "bcrypt.lib")
 #endif
 #include <ctype.h>
 #include <errno.h>
@@ -68,6 +68,8 @@ struct lua_State;
 // when it is set: the Lua bridge (gen_src dll/features/luabridge.cpp RegisterHook, set by subst_own.py) registers the library itself, adds the table
 // Ultra after "math" and the sandbox stubs to os / io / package, as the 32-bit DLL's hook on 0xA6AA00 did. Pointers are guest addresses (< 4 GB).
 extern "C" void (*lua64_register_hook)(void* L, const char* libname, const void* l);
+// told after each library a Lua state opens; there a unit of the port gives the scripts a function the game does not have (lua64_add_function)
+extern "C" void (*lua64_library_opened)(void* L, const char* libname);
 namespace x32 { void glog(const char* format, ...); }
 namespace script_lua_slot_patches { int endDyingTrackers(unsigned guestLo, unsigned guestHi, unsigned hostLo, unsigned hostHi); }   // script/lua_slot_patches.cpp (memguard 24.12)
 namespace lua64 {
@@ -216,8 +218,10 @@ static int math_pow_exe(lua_State* L) {
 }
 static constexpr NativeRow kNativeByHand[] = {{::game::exe::fn::lua::math_pow, &math_pow_exe}};
 static const u32 kLo = ::game::exe::fn::lua::firstLibraryFunction, kN = (0xA67230 - kLo) >> 4; static Native g_native[kN];
+#include "lua64/dead_units.h"
 static int lua64_callC(lua_State* L, u32 f) {
     const u32 k = f - kLo; if (k < kN * 16 && !(k & 15) && g_native[k >> 4]) return g_native[k >> 4](L);
+    if (int results; answersForGoneUnit(L, f, &results)) return results;
     Cpu& c = *x32::cur(); c.ecx = (u32)(uintptr_t)L; to_exe(c, f); vm64_pc = c.cw & 0x300 ? 53 : 24; return (int)c.eax;
 }
 static void lua64_callhook(lua_State* L, u32 hook, lua_Debug* ar) {
@@ -271,6 +275,7 @@ template <Native F> void lib(Cpu& c) { enter(c); c.eax = (u32)F(x32::gp<lua_Stat
 static void lib_row(Cpu& c);
 static void luaL_register_entry(lua_State* L, const char* libname, const luaL_Reg* l) {   // 0xA6AA00: the bridge's hook, or the plain luaL_register
     if (::lua64_register_hook) ::lua64_register_hook(L, libname, l); else luaL_register(L, libname, l);
+    if (::lua64_library_opened) ::lua64_library_opened(L, libname);
 }
 static const struct { u32 va; const char* n; x32::Fn fn; } kRows[] = {
 #define R_(va, f) {va, #f, &api<&f>},
@@ -310,6 +315,13 @@ extern "C" void x64_lua_where(void* state, char* out, unsigned size) {
     }
 }
 void (*lua64_register_hook)(void* L, const char* libname, const void* l) = nullptr;
+void (*lua64_library_opened)(void* L, const char* libname) = nullptr;
+// a global function of the scripts; guestFunction: x32::host_fn. The stack stays as it was
+extern "C" void lua64_add_function(void* state, const char* name, unsigned guestFunction) {
+    lua64::lua_State* L = static_cast<lua64::lua_State*>(state);
+    lua64::lua_pushcclosure(L, guestFunction, 0);
+    lua64::lua_setfield(L, LUA_GLOBALSINDEX, name);
+}
 extern "C" const x32::Fn k3a_00A672F0 = &::lua64::api<&lua64::lua_checkstack>; extern "C" void k3_00A672F0(x32::Cpu& c) { k3a_00A672F0(c); }   // K3 direct target (batch 6: adapter of this module)
 extern "C" const x32::Fn k3a_00A67390 = &::lua64::api<&lua64::lua_atpanic>; extern "C" void k3_00A67390(x32::Cpu& c) { k3a_00A67390(c); }   // K3 direct target (batch 6: adapter of this module)
 extern "C" const x32::Fn k3a_00A673D0 = &::lua64::api<&lua64::lua_gettop>; extern "C" void k3_00A673D0(x32::Cpu& c) { k3a_00A673D0(c); }   // K3 direct target (batch 6: adapter of this module)

@@ -9,6 +9,7 @@ Areas: release web fly lock build check data models saves linux agents ops (tool
 The jobs of one release (docs/WORKFLOW.md): data stage -> release build N --data DIR -> lock machines -> release fly N -> release install N --note T -> web row/news/push.
 Roots: g2d = this tree, mod = BSP_MOD or C:/BSP/Battlestation Pacifics/MOD, sub = <mod>/agents/sub (BSP_OPS_ROOT/agents/sub when set),
 relkit = <tree>/tools/release, else BSP_RELKIT or E:/BSP_wt/relkit_wt/tools/release (until the relkit branch is merged).
+kit = BSP_KIT or D:/BSP_work/kit: the flight kit; the machine locks and flights run only from there (lockfix 24.12).
 selftest: a root that does not exist on this machine is SKIP (ok on Linux hosts); --strict makes it a failure."""
 import json, os, subprocess, sys, tempfile
 
@@ -24,7 +25,7 @@ def roots():
     sub = (ops if ops else mod) + '/agents/sub'
     rel = TREE + '/tools/release'
     if not os.path.isdir(rel): rel = os.environ.get('BSP_RELKIT') or 'E:/BSP_wt/relkit_wt/tools/release'
-    return {'g2d': TREE, 'mod': mod, 'sub': sub, 'relkit': rel}
+    return {'g2d': TREE, 'mod': mod, 'sub': sub, 'relkit': rel, 'kit': os.environ.get('BSP_KIT') or 'D:/BSP_work/kit'}   # lockfix 24.12: the ONE flight kit (TRAIN.md rule 15)
 
 
 def load(path=None):

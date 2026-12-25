@@ -289,3 +289,11 @@ scene	traininggrounds/usn_airtraining	-	unknown	day	clear	open_ocean
 scene	traininggrounds/usn_seatraining	-	unknown	day	clear	open_ocean
 scene	traininggrounds/usn_seatraining2	-	unknown	day	clear	open_ocean
 scene	traininggrounds/usn_seatraining_2	-	unknown	day	clear	open_ocean
+scene	missions/newmis/pw_p02_chumonchin_chan	PW02	Korea, east coast	dawn	clear	home_waters
+scene	missions/newmis/pw_p04_wolmido	PW04	Korea, Inchon	day	clear	home_waters
+scene	missions/newmis/ww2_denmark_strait	WW2DMST	north Atlantic	day	overcast	north
+scene	missions/newmis/ww2_river_plate	WW2RPLT	south Atlantic	day	clear	home_waters
+scene	missions/newmis/ww2_savo_island	WW2SAVO	tropical	night	clear	tropical
+scene	missions/newmis/ww2_tassafaronga	-	tropical	night	clear	tropical
+scene	traininggrounds/ijn_seatraining3_all	-	unknown	day	clear	open_ocean
+scene	traininggrounds/usn_seatraining_all	-	unknown	day	clear	open_ocean

@@ -53,7 +53,7 @@ inline s32 WreckClass_ClearLuaGlobal() { return callVia<s32>(k3_004B1890, game::
 inline s32 AllocatorList_TrimAll() { return callVia<s32>(k3_004B46B0, game::exe::fn::other::BSP_AllocatorList_TrimAll, 0); }
 inline s32 Game_BuildLocalPlayerUnitLists(Word self) { return callVia<s32>(k3_004C3CB0, game::exe::fn::mission::listLocalUnits, self); }
 inline s32 Scene_DeriveShortName(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_004CD7F0, game::exe::fn::other::BSP_Scene_DeriveShortName, self, edx_, {a1}); }
-inline s32 LuaMachine_RunString(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_006B8AD0, game::exe::fn::script::BSP_LuaMachine_RunString, self, {a1, a2, a3, a4}); }
+inline s32 LuaMachine_RunString(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_006B8AD0, game::exe::fn::script::runString, self, {a1, a2, a3, a4}); }
 inline s32 MarkerClasses_ResetLuaTable() { return callVia<s32>(k3_006D74B0, game::exe::fn::script::BSP_MarkerClasses_ResetLuaTable, 0); }
 inline s32 BulletClasses_ReloadFromLua() { return callVia<s32>(k3_006E9C50, game::exe::fn::weapons::BSP_BulletClasses_ReloadFromLua, 0); }
 inline s32 SoundFrame_ServiceInline() { return callVia<s32>(k3_00735B50, game::exe::fn::sound::BSP_SoundFrame_ServiceInline, 0); }

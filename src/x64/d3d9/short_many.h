@@ -8,6 +8,7 @@
 // [d3d9] short_many=N helpers (0 = off), needs short_path=1. short_many_check=1: draws the old way and compares the whole state of the device at every draw and the notes of the renderer behind every batch.
 #pragma once
 #include "../clean/jobs.h"
+#include "../clean/late_fault.h"
 #include <vector>
 #include <memory>
 namespace x32::gfx {
@@ -183,7 +184,7 @@ int fault_of(const EXCEPTION_POINTERS*) { return g_leave.load() ? EXCEPTION_EXEC
 #ifdef _WIN32
 void help_one(int i) { __try { read_piece(g_pieces[i], g_work.entries + i * kPiece, std::min(kPiece, g_work.count - i * kPiece), g_before); } __except (fault_of(GetExceptionInformation())) {} }
 #else
-void help_one(int i) { read_piece(g_pieces[i], g_work.entries + i * kPiece, std::min(kPiece, g_work.count - i * kPiece), g_before); }   // Linux: no __try; a late helper reads memory the game still has (L1's SIGSEGV path may guard it later)
+void help_one(int i) { late_fault::run([] { return g_leave.load(); }, [i] { read_piece(g_pieces[i], g_work.entries + i * kPiece, std::min(kPiece, g_work.count - i * kPiece), g_before); }); }   // the same for Linux
 #endif
 void help(void*, int from, int to) {
     for (int i = from; i < to; ++i) { u8 nobody = 0; if (g_leave.load() || !g_state[i].compare_exchange_strong(nobody, 1)) continue; if (g_testLate && ++g_helperPieces % g_testLate == 0) Sleep(500); help_one(i); if (!g_leave.load()) g_state[i].store(2, std::memory_order_release); }

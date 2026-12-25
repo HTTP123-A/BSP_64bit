@@ -4,7 +4,7 @@
 #include "xscenebd9e40_types.h"
 
 namespace game::xscenebd9e40 {
-constexpr u32 kTable_VFS = game::exe::var::rdata::rdata_D68380;   // table of functions
+constexpr u32 kTable_VFS = game::exe::vtable::EndedQuestion;   // table of functions
 namespace exe {
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 }

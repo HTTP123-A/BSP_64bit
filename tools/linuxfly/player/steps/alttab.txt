@@ -1,0 +1,21 @@
+# alt+tab away and back, then the window minimised and back; the pause menu must still answer afterwards
+hints off
+mark alt+tab
+focus lost
+w 6
+focus gained
+w 3
+window min
+focus lost
+w 6
+window restore
+focus gained
+w 3
+meter
+key Escape
+w 2
+row pause 0
+key Return
+w 2
+mark the pause menu answers after alt+tab
+hints on

@@ -69,7 +69,7 @@ inline s32 DeviceClassRegistry_GetSingleton(Word self) { return callVia<s32>(k3_
 inline s32 function_442190(Word self, Word a1) { return callVia<s32>(k3_00442190, game::exe::fn::other::fn_442190, self, {a1}); }
 inline s32 STL_Tree_EraseSubtree_VectorValue(Word self, Word a1) { return callVia<s32>(k3_00491330, game::exe::fn::other::STL_Tree_EraseSubtree_VectorValue_00491330, self, {a1}); }
 inline s32 HudScoreRow_Destroy(Word self) { return callVia<s32>(k3_0060DE10, game::exe::fn::hud::BSP_HudScoreRow_Destroy, self); }
-inline s32 LuaMachine_RunString(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_006B8AD0, game::exe::fn::script::BSP_LuaMachine_RunString, self, {a1, a2, a3, a4}); }
+inline s32 LuaMachine_RunString(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_006B8AD0, game::exe::fn::script::runString, self, {a1, a2, a3, a4}); }
 inline s32 MessageRecord_Destroy(Word self) { return callVia<s32>(k3_00704060, game::exe::fn::other::BSP_MessageRecord_Destroy, self); }
 inline s32 STL_Tree_DestroySubtree_MessageRecord(Word self, Word a1) { return callVia<s32>(k3_00705980, game::exe::fn::other::STL_Tree_DestroySubtree_MessageRecord_00705980, self, {a1}); }
 inline s32 TMPL_IntArray_Reserve(Word self, Word a1) { return callVia<s32>(k3_00804030, game::exe::fn::other::TMPL_IntArray_Reserve_00804030, self, {a1}); }

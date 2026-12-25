@@ -1107,7 +1107,6 @@ void UnitInstance_SEntityInit(UnitInstance* self) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::ship::init), "auto_ships", "UnitInstance_SEntityInit", GAME_MEMBER(UnitInstance_SEntityInit)},
 };
-extern "C" const x32::Fn k3a_00822C20 = GAME_MEMBER(UnitInstance_SEntityInit); extern "C" void k3_00822C20(x32::Cpu& c) { k3a_00822C20(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

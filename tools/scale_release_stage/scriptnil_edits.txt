@@ -1,0 +1,219 @@
+Read by scriptnil_layer.py; the form of the blocks stands in mislogic_layer.py. NIL name: the edit gives a value to this name (tools/checks/mission_faults.py reads it there).
+
+@@ JM02 cotp-ijn/prcpijn/prcpjm02.lua
+# SKILL_SPROOKIE and SKILL_SPREGULAR are nowhere: nil, and SetSkillLevel(unit, nil) is 0 = stunned on every difficulty. cotp-ijn/jm02.lua, the same mission, has the right names.
+<<<<
+SKILL_SPROOKIE
+====
+SKILL_SPNORMAL
+>>>>
+<<<<
+SKILL_SPREGULAR
+====
+SKILL_SPVETERAN
+>>>>
+
+@@ USN07 cotp-usn/prcpus/prcp_01_eastern.lua
+# as JM02
+<<<<
+SKILL_SPROOKIE
+====
+SKILL_SPNORMAL
+>>>>
+<<<<
+SKILL_SPREGULAR
+====
+SKILL_SPVETERAN
+>>>>
+
+@@ JM13 cotp-ijn/jm16.lua
+# as JM02, with the three words of CREW_
+<<<<
+SKILL_ROOKIE
+====
+SKILL_STUN
+>>>>
+<<<<
+SKILL_REGULAR
+====
+SKILL_SPNORMAL
+>>>>
+<<<<
+SKILL_VETERAN
+====
+SKILL_SPVETERAN
+>>>>
+
+@@ USN20 cotp-usn/prcpus/usn_16_endgame_at_kure.lua
+# as JM02; the third difficulty has its right name, SKILL_ELITE
+<<<<
+SKILL_ROOKIE
+====
+SKILL_STUN
+>>>>
+<<<<
+SKILL_NORMAL
+====
+SKILL_SPNORMAL
+>>>>
+
+@@ JM04 cotp-ijn/prcpijn/prcpjm04.lua
+<<<<
+SKILL_SPELITE
+====
+SKILL_ELITE
+>>>>
+
+@@ JM08 cotp-ijn/prcpijn/prcpjm08.lua
+# The engine film waits for a function that was lost when the script was copied from cotp-ijn/jm08.lua: neither of its two dialogues was heard.
+NIL luaEngineInit1
+<<<<
+function luaEngineInit2()
+====
+function luaEngineInit1()
+	StartDialog("Intro_dlg1", Dialogues["Intro_A"] );
+	luaDelay(luaEngineInit2, 15, "")
+end
+
+function luaEngineInit2()
+>>>>
+
+@@ JM14 cotp-ijn/prcpijn/prcpjm12.lua
+# HMS Hermione, Trinidad and Black Prince: GB is nowhere, so they came as ships of the USA.
+<<<< x3
+["Race"] = GB,
+====
+["Race"] = GREAT_BRITAIN,
+>>>>
+
+@@ MP_Escort14 multi/escort14.lua
+# "ammo" is read for the torpedo bombers only (a local of the branch before): a dive bomber without bombs never flew home.
+NIL ammo
+<<<<
+			elseif sq.Class.Type == "DiveBomber" then
+
+====
+			elseif sq.Class.Type == "DiveBomber" then
+
+				local ammo = GetProperty(sq, "ammoType")
+
+>>>>
+
+@@ IJN04 ijn/ijn_4_java.lua
+# Two ways to stand still in the first phase, both by chance (5 of 14 hidden flights): a squadron whose ship is sunk by others before it arrives gets the command "moveto" and circles
+# there with its torpedoes, while the ships left repair themselves to 100 %. After half a minute in which no armed squadron attacks they get the ships that are left (never the one
+# that the player flies). And there was one air strike only: one ship left was a mission lost. Now a second strike comes, once, half a minute after the last armed bomber:
+# G3M of the 11th Air Fleet, which flew from Kendari and Balikpapan in February 1942, three squadrons for one ship, six at most (the first strike has six and ten of Jills).
+# "BOMBA" is what their leader says ("This is G3M squadron leader. We're here to do some damage ..."). When these are gone too, the mission is lost as before.
+<<<<
+				if Mission.Bomba and table.getn(luaRemoveEmptyPlanes(luaRemoveDeadsFromTable(Mission.Bomba))) == 0 then
+====
+				luaIdleBombers()
+
+				if Mission.Bomba and table.getn(luaRemoveEmptyPlanes(luaRemoveDeadsFromTable(Mission.Bomba))) == 0 then
+>>>>
+<<<<
+					Mission.OutTicks = (Mission.OutTicks or 0) + 1
+====
+					Mission.OutTicks = (Mission.OutTicks or 0) + 1
+				
+					if Mission.OutTicks == 6 and not Mission.SecondStrike and table.getn(luaRemoveDeadsFromTable(Mission.PhaseOneTrgs)) > 0 then
+				
+						luaSecondStrike()
+				
+					end
+>>>>
+<<<<
+function luaPh1FadeOut()
+====
+function luaIdleBombers()
+
+	local armed = luaRemoveEmptyPlanes(luaRemoveDeadsFromTable(Mission.Bomba))
+	local ships = luaRemoveDeadsFromTable(Mission.PhaseOneTrgs)
+	local idle = {}
+
+	for idx,unit in pairs(armed) do
+		if GetProperty(unit, "unitcommand") == "moveto" then
+			table.insert(idle, unit)
+		end
+	end
+
+	if table.getn(ships) == 0 or table.getn(idle) == 0 or table.getn(idle) < table.getn(armed) then
+		Mission.IdleTicks = 0
+		return
+	end
+
+	Mission.IdleTicks = (Mission.IdleTicks or 0) + 1
+
+	if Mission.IdleTicks >= 6 then
+		Mission.IdleTicks = 0
+		local selected = GetSelectedUnit()
+		for idx,unit in ipairs(idle) do
+			if not selected or selected.ID ~= unit.ID then
+				NavigatorAttackMove(unit, ships[math.mod(idx - 1, table.getn(ships)) + 1])
+			end
+		end
+	end
+
+end
+
+function luaSecondStrike()
+
+	Mission.SecondStrike = true
+
+	local strike = {}
+	local left = table.getn(luaRemoveDeadsFromTable(Mission.PhaseOneTrgs))
+
+	for i = 1, math.min(6, 2 * left + 1) do
+		table.insert(strike, {["Type"] = 166, ["Name"] = "Nell", ["Skill"] = Mission.SkillLevelOwn, ["Race"] = JAPANESE, ["WingCount"] = 5, ["Equipment"] = 1,})
+	end
+
+	SpawnNew({
+		["party"] = PARTY_JAPANESE,
+		["groupMembers"] = strike,
+		["area"] = {
+			["refPos"] = {["x"] = 4000, ["y"] = 300, ["z"] = 3000},
+			["angleRange"] = {luaRAD(-90), luaRAD(90)},
+			["lookAt"] = GetPosition(luaRemoveDeadsFromTable(Mission.PhaseOneTrgs)[1]),
+		},
+		["excludeRadiusOverride"] = {
+			["ownHorizontal"] = 100,
+			["enemyHorizontal"] = 500,
+			["ownVertical"] = 75,
+			["enemyVertical"] = 150,
+			["formationHorizontal"] = 200,
+		},
+		["callback"] = "luaSecondStrikeHere",
+	})
+
+end
+
+function luaSecondStrikeHere(...)
+
+	local ships = luaRemoveDeadsFromTable(Mission.PhaseOneTrgs)
+
+	for idx,unit in ipairs(arg) do
+		if Mission.MissionPhase ~= 1 or table.getn(ships) == 0 then
+			Kill(unit, true)
+		else
+			table.insert(Mission.Bomba, unit)
+			SquadronSetTravelAlt(unit, 250, true)
+			SquadronSetAttackAlt(unit, 250, true)
+			NavigatorAttackMove(unit, ships[math.mod(idx - 1, table.getn(ships)) + 1])
+		end
+	end
+
+	Mission.OutTicks = 0
+
+	if Mission.MissionPhase == 1 and table.getn(ships) > 0 then
+		luaStartDialog("BOMBA", nil, true)
+		local selected = GetSelectedUnit()
+		if not selected or selected.Dead then
+			SetSelectedUnit(arg[1])
+		end
+	end
+
+end
+
+function luaPh1FadeOut()
+>>>>

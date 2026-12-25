@@ -24,11 +24,6 @@ void function_B284C0(u32) {
 
 }
 
-// B2ABB0
-void PooledString_ReleaseStorage(PooledString* self) {
-    as<String>(self)->destroy();
-}
-
 // B32910
 s32 NativeTaggedB3_ZeroPop04(u32) {
     return 0;
@@ -69,7 +64,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::function_B284A0), "lanec_render", "function_B284A0", GAME_STDCALL(function_B284A0)},
     {EXE_ROW(fn::render::function_B284B0), "lanec_render", "function_B284B0", GAME_STDCALL(function_B284B0)},
     {EXE_ROW(fn::render::function_B284C0), "lanec_render", "function_B284C0", GAME_STDCALL(function_B284C0)},
-    {EXE_ROW(fn::other::BSP_PooledString_ReleaseStorage_00b2abb0), "lanec_render", "PooledString_ReleaseStorage", GAME_MEMBER(PooledString_ReleaseStorage)},
     {EXE_ROW(fn::render::NativeTaggedB3_ZeroPop04), "lanec_render", "NativeTaggedB3_ZeroPop04", GAME_STDCALL(NativeTaggedB3_ZeroPop04)},
     {EXE_ROW(fn::render::NativeTaggedB3_ZeroByte), "lanec_render", "NativeTaggedB3_ZeroByte", GAME_STDCALL(NativeTaggedB3_ZeroByte)},
     {EXE_ROW(fn::render::Texture_ResetNoOp), "lanec_render", "Texture_ResetNoOp", GAME_STDCALL(Texture_ResetNoOp)},

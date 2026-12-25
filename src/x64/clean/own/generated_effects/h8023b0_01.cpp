@@ -1,12 +1,15 @@
-// by hand: fix_scene, 15.12.2026; the judge: weak
-#include "own/auto/checked_iterators.h"
+// by hand: fix_scene, 15.12.2026. Since 24.12.2026 the streaks are ours (effects/rain_streaks.h says what was wrong with the game's): the drops
+// are moved here and only what is in the picture is written, every time the model is drawn; the game's shader rain.mshd still draws them.
 #include "h8023b0_calls.h"
+#include "own/camera_input/lens.h"
+#include "own/effects/rain_streaks.h"
+#include "../../../renderer/src/host_dx11/weather_fx_packet.h"   // the flash of the storm, for the light on the streaks
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h8023b0 {
 namespace {
 // 8023B0
-constexpr u32 kPool = game::exe::var::data::data_F87478, kLightning = game::exe::var::ocean::lightning;
+constexpr u32 kPool = game::exe::var::data::data_F87478;
 enum DeviceFunction { kGetDeclaration = 14, kGetLayout = 16, kMakeVertexBuffer = 23, kMakeIndexBuffer = 24, kGetTexture = 25 };
 enum VertexBufferFunction { kLockVertices = 4, kUnlockVertices = 5 };
 enum IndexBufferFunction { kLockIndices = 3, kUnlockIndices = 4 };
@@ -23,32 +26,15 @@ RainModel* newModel() {
     return exe::RainModel_Construct(room, &name);
 }
 
-float anywhere(float radius) {
-    const float size = radius + radius;
-    return exe::Random_UniformFloatRange(0.0f, size) - size * 0.5f;
-}
-
-void scatterDrops(RainModel* model, const RainParameters& rain, s32 count) {
-    Drops& drops = model->drops;
-    exe::Drops_Resize(&drops, count, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
-    for (u32 i = 0; drops.first && i < u32(s32(drops.last.address - drops.first.address) / 20); ++i) {
-        checked::checkIndex<20>(&drops, i);
-        auto* drop = advance(drops.first, s32(i * 20));
-        drop->speed = exe::Random_UniformFloatRange(0.0f, rain.speedSpread) + rain.speed;
-        checked::checkIndex<20>(&drops, i);
-        drop = advance(drops.first, s32(i * 20));
-        drop->length = exe::Random_UniformFloatRange(0.0f, rain.lengthSpread) + rain.length;
-        checked::checkIndex<20>(&drops, i);
-        drop = advance(drops.first, s32(i * 20));
-        drop->place.y = anywhere(rain.boxRadius);
-        checked::checkIndex<20>(&drops, i);
-        drop = advance(drops.first, s32(i * 20));
-        drop->place.x = anywhere(rain.boxRadius);
-        checked::checkIndex<20>(&drops, i);
-        drop = advance(drops.first, s32(i * 20));
-        drop->place.z = anywhere(rain.boxRadius);
-    }
-}
+struct Rain {                                                             // there is one at a time
+    const RainModel* model;
+    VertexBuffer* corners;
+    DrawSection* section;
+    float lastTime;
+    rain_streaks::Shower shower;
+    u32 times, streaks, most;
+};
+Rain g_rain;
 
 IndexBuffer* makeIndices(Geometry* geometry, s32 count) {
     auto* buffer = callVirtual<IndexBuffer*>(g_device.get(), kMakeIndexBuffer, {count * 2 * 3, 1, kFormatIndex16});
@@ -61,35 +47,24 @@ IndexBuffer* makeIndices(Geometry* geometry, s32 count) {
     return buffer;
 }
 
-// four corners for each drop, all at its place: the shader makes the streak
-void fillVertices(VertexBuffer* buffer, const Drops& drops, const RainParameters& rain, s32 count) {
-    auto* vertex = callVirtual<RainVertex*>(buffer, kLockVertices, {0, 0, 0});
+// the picture of a drop, drawn out to a streak: the shader puts width across the way and height against it. Returns how many streaks there are.
+s32 fillVertices(const Rain& rain, const rain_streaks::View& view, float share, const rain_streaks::Light& light) {
+    const auto& drops = rain.shower.drops;
+    const size_t wanted = static_cast<size_t>(static_cast<float>(drops.size()) * std::clamp(share, 0.0f, 1.0f));
+    auto* vertex = callVirtual<RainVertex*>(rain.corners, kLockVertices, {0, 0, 0});
+    if (!vertex) return 0;
     constexpr float kCorners[4][2] = {{0.0f, 0.0f}, {1.0f, 0.0f}, {1.0f, 1.0f}, {0.0f, 1.0f}};
-    const float highestSpeed = rain.speedSpread + rain.speed;
-    const float x = rain.wind.x * rain.wind.x, y = rain.wind.y * rain.wind.y, z = rain.wind.z * rain.wind.z;
-    const float square = x + y + z;
-    const float gust = std::sqrt(square) / 5.0f;
-    for (s32 i = 0; i < count; ++i) {
-        Vec3 wind = rain.wind;
-        wind.x += exe::Random_UniformFloatRange(-gust, gust);
-        wind.z += exe::Random_UniformFloatRange(-gust, gust);
-        for (const auto& corner : kCorners) {
-            checked::checkIndex<20>(&drops, i);
-            vertex->place = advance(drops.first, s32(u32(i) * 20))->place;
-            vertex->color = rain.color;
-            checked::checkIndex<20>(&drops, i);
-            const float part = advance(drops.first, s32(u32(i) * 20))->speed / highestSpeed;
-            vertex->wind = {part * wind.x, wind.y * part, part * wind.z};
-            vertex->u = corner[0];
-            vertex->v = corner[1];
-            checked::checkIndex<20>(&drops, i);
-            vertex->width = advance(drops.first, s32(u32(i) * 20))->length * corner[0];
-            checked::checkIndex<20>(&drops, i);
-            vertex->height = advance(drops.first, s32(u32(i) * 20))->speed * -corner[1];
-            ++vertex;
-        }
+    s32 made = 0;
+    rain_streaks::Streak streak;
+    for (size_t i = 0; i < wanted; ++i) {
+        if (!rain.shower.streak(drops[i], view, streak)) continue;
+        ++made;
+        const u32 color = u32(streak.opacity * 255.0f + 0.5f) << 24 | u32(light.red) << 16 | u32(light.green) << 8 | light.blue;
+        for (const auto& corner : kCorners)
+            *vertex++ = {{streak.tail.x, streak.tail.y, streak.tail.z}, s32(color), corner[0], corner[1], (corner[0] - 0.5f) * streak.width, -corner[1] * streak.length, {streak.way.x, streak.way.y, streak.way.z}};
     }
-    callVirtual(buffer, kUnlockVertices);
+    callVirtual(rain.corners, kUnlockVertices);
+    return made;
 }
 
 void registerValue(Material* material, u32 name, Word value) {
@@ -107,7 +82,7 @@ Material* makeMaterial(RainModel* model, const RainParameters& rain) {
         const OwnedString name(textAt(kText_rain_mshd));
         material = exe::Material_CreateForEffectName(&name);
     }
-    registerValue(material, kText_cLightningIntensity, kLightning);
+    registerValue(material, kText_cLightningIntensity, &model->parameters.light);   // the game: its lightning, up to 51 times as bright
     registerVector(material, kText_unitspeed, model->unitSpeed);
     registerValue(material, kText_time, &model->time);
     registerVector(material, kText_box_center, model->boxCenter);
@@ -120,7 +95,7 @@ Material* makeMaterial(RainModel* model, const RainParameters& rain) {
     return material;
 }
 
-void addSection(Geometry* geometry, Declaration* declaration, Material* material, s32 dropCount) {
+DrawSection* addSection(Geometry* geometry, Declaration* declaration, Material* material, s32 dropCount) {
     void* room = exe::DrawSectionPool_AllocateStaticSlot();
     DrawSection* section = room ? exe::DrawSection_Construct(room) : nullptr;
     VertexStreams streams{};
@@ -144,6 +119,7 @@ void addSection(Geometry* geometry, Declaration* declaration, Material* material
     exe::Geometry_AppendDrawSection(geometry, section);
     letGo(section);
     letGo(geometry);
+    return section;                                                       // the geometry holds it
 }
 
 void moveToCamera(RainModel* model) {
@@ -170,8 +146,13 @@ void acquire(Ref<Effect>& to, u32 name) {
 RainModel* RainEmitter_Build(const RainParameters* self) {
     RainModel* model = newModel();
     exe::RainModelParams_Assign(&model->parameters, self);
-    const s32 count = s32(self->dropCount);
-    scatterDrops(model, *self, count);
+    model->parameters.boxRadius = 2.0f * rain_streaks::kHalfBox;          // the shader's own box: larger than ours, it moves nothing
+    model->parameters.light = 0.0f;
+    for (float& f : model->unitSpeed) f = 0.0f;
+    model->time = 0.0f;
+    g_rain.shower.start(self->dropCount, {self->wind.x, self->wind.y, self->wind.z});
+    weatherfx::g_sceneRain = weatherfx::sceneRain(self->dropCount);       // the sea's rings go with it
+    const s32 count = s32(g_rain.shower.drops.size());
 
     void* room = exe::MeshObject_AllocationContextEntry();
     Geometry* geometry = room ? exe::MeshObject_Construct(room) : nullptr;
@@ -187,10 +168,15 @@ RainModel* RainEmitter_Build(const RainParameters* self) {
     auto* vertexBuffer = callVirtual<VertexBuffer*>(g_device.get(), kMakeVertexBuffer, {g_vertexCount, 1, declaration});
     exe::Geometry_SetVertexStream(geometry, 0, vertexBuffer);
     auto* indexBuffer = makeIndices(geometry, count);
-    fillVertices(vertexBuffer, model->drops, *self, count);
     letGo(indexBuffer);
     letGo(vertexBuffer);
-    addSection(geometry, declaration, makeMaterial(model, *self), count);
+    g_rain.section = addSection(geometry, declaration, makeMaterial(model, *self), count);
+    g_rain.model = model;
+    g_rain.corners = vertexBuffer;                                        // the geometry holds it
+    g_rain.lastTime = g_gameTime;
+    g_rain.times = g_rain.streaks = g_rain.most = 0;
+    x32::glog("rain: the scene asks for %.0f drops, wind %.0f %.0f %.0f: %d streaks around the camera, %.1f %.1f %.1f m/s", self->dropCount, self->wind.x, self->wind.y, self->wind.z, count,
+              g_rain.shower.wind.x, g_rain.shower.wind.y, g_rain.shower.wind.z);
 
     exe::Node_PropagateRootRegistration(model, g_game->scene);
     moveToCamera(model);
@@ -202,7 +188,44 @@ RainModel* RainEmitter_Build(const RainParameters* self) {
     return model;
 }
 
+// 800B20: the rain is drawn for a camera
+void RainModel_SubmitDrawSections(RainModel* self, RainView* scene, float x2, s32 arg3, s32 arg4) {
+    PlayerCamera* camera = scene->camera.get();
+    if (camera->isSpecial != 0 || g_rain.model != self) return;
+    if (!(camera->flags & 2)) exe::Transform_RefreshWorldMatrix(camera);
+    const Vec3 eye = camera->place, front = camera->front;
+    const float now = g_gameTime, seconds = now - g_rain.lastTime;
+    if (seconds != 0.0f && camera == g_game->playerCamera.get()) {        // once for each picture: other cameras see the same drops
+        g_rain.shower.step(seconds, {eye.x, eye.y, eye.z});
+        g_rain.lastTime = now;
+    }
+    const float half = std::tan(0.5f * std::clamp(optics::camera(camera).angle, 0.02f, 2.6f)), aspect = std::clamp(camera->aspect, 1.0f, 4.0f);
+    const float lines = std::clamp(static_cast<float>(g_screenHeight), 480.0f, 8640.0f);
+    const rain_streaks::View view{{eye.x, eye.y, eye.z}, {front.x, front.y, front.z}, 0.5f * lines / half, half * std::sqrt(1.0f + aspect * aspect)};
+    const auto& flash = weatherfx::g_flash;
+    float air[3]{};                                                       // the light of the scene, as its ships get it
+    for (int i = 0; i < 3; ++i) air[i] = (g_game->ambient ? g_game->ambient->colour[i] : 0.0f) + rain_streaks::kOfSun * (g_game->sun ? g_game->sun->diffuse[i] : 0.0f);
+    const rain_streaks::Light light = rain_streaks::lightOf(air, weatherfx::flashLevel(flash.peak, flash.age));
+    const s32 made = fillVertices(g_rain, view, g_unitsPerDrop, light);
+    g_rain.streaks = u32(made);
+    g_rain.most = std::max(g_rain.most, u32(made));
+    if (g_rain.times++ == 600) {
+        x32::glog("rain: %d streaks in the picture (most %u), light %.3f %.3f %.3f (sun %.3f), corner colour %u %u %u x %.3f, focal %.0f", made, g_rain.most, air[0], air[1], air[2], g_game->sun ? g_game->sun->diffuse[1] : 0.0f, light.red, light.green, light.blue, 1.0f + 50.0f * light.shader, view.focal);
+    }
+    if (made == 0) return;
+    self->parameters.light = light.shader;
+    self->boxCenter[0] = eye.x + front.x * rain_streaks::kAhead;
+    self->boxCenter[1] = eye.y + front.y * rain_streaks::kAhead;
+    self->boxCenter[2] = eye.z + front.z * rain_streaks::kAhead;
+    g_rain.section->vertexCount = made * 4;
+    g_rain.section->primitiveCount = made * 2;
+    constexpr int kSetWorldMatrix = 13;
+    callVirtual(self, kSetWorldMatrix, {&camera->world});
+    exe::NativeGeneratedModel_Render(self, scene, x2, arg3, arg4);
+}
+
 x32::Rep rows[] = {
+    {EXE_ROW(fn::effects::RainModel_SubmitDrawSections), "auto_effects", "RainModel_SubmitDrawSections", GAME_MEMBER(RainModel_SubmitDrawSections)},
     {EXE_ROW(fn::effects::BSP_RainEmitter_Build), "auto_effects", "RainEmitter_Build", GAME_MEMBER(RainEmitter_Build)},
 };
 extern "C" const x32::Fn k3a_008023B0 = GAME_MEMBER(RainEmitter_Build); extern "C" void k3_008023B0(x32::Cpu& c) { k3a_008023B0(c); }   // K3 direct target

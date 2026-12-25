@@ -1,0 +1,32 @@
+aimAtTargets: width read as height	own/effects/post_effect_passes.cpp	forHeight->height()	forHeight->width()
+aimAtTargets: both sizes from the first surface	own/effects/post_effect_passes.cpp	forWidth->width()	forHeight->width()
+aimAtTargets: the model instead of the camera	own/effects/post_effect_passes.cpp	slots::kUseCamera, {pass.camera}	slots::kUseCamera, {pass.model}
+aimAtTargets: the camera instead of its viewport	own/effects/post_effect_passes.cpp	slots::kUseViewport, {viewportOf(pass)}	slots::kUseViewport, {pass.camera}
+aimAtTargets: another function of the renderer	own/effects/post_effect_passes.cpp	kBindTargets = 38	kBindTargets = 40
+aimAtTargets: targets never bound	own/effects/post_effect_passes.cpp	callVirtual(owners::renderer<Ref<void>>().get(), slots::kBindTargets, {pass.targets});	;
+drawEntry: the material instead of the entry	own/effects/post_effect_passes.cpp	slots::kDrawEntry, {entry}	slots::kDrawEntry, {pass.material}
+drawFullscreen: lock without the count	own/effects/post_effect_passes.cpp	{self->cornerCount, 0, 0}	{4, 0, 0}
+drawFullscreen: triangle for four corners	own/effects/post_effect_passes.cpp	kTriangleCorners = 3	kTriangleCorners = 4
+drawFullscreen: triangle too low	own/effects/post_effect_passes.cpp	cornerAt(-3, 5, 1)	cornerAt(-3, 3, 1)
+drawFullscreen: number of the last corner	own/effects/post_effect_passes.cpp	cornerAt(1, 1, 3)}	cornerAt(1, 1, 2)}
+drawFullscreen: texture upside down	own/effects/post_effect_passes.cpp	(1.0f - y) / 2.0f, number	(1.0f + y) / 2.0f, number
+drawFullscreen: depth	own/effects/post_effect_passes.cpp	kDepth = 0.5f	kDepth = 0.0f
+drawFullscreen: never unlocked	own/effects/post_effect_passes.cpp	callVirtual(stream, slots::kUnlockCorners);	;
+drawRectangles: the stream instead of the entry	own/effects/post_effect_passes.cpp	void drawRectangles(const RectanglesPass* self) {	void drawRectangles(const RectanglesPass* self) { if (self) { aimAtTargets(self->pass); return drawEntry(self->pass, {self->corners.address}); }
+drawRectangles: old target kept	own/effects/post_effect_passes.cpp	void drawRectangles(const RectanglesPass* self) {	void drawRectangles(const RectanglesPass* self) { if (self) return drawEntry(self->pass, self->entry);
+gaussian5x5: samples 3 steps away	own/effects/post_effect_passes.cpp	std::abs(row) > kReach) continue	std::abs(row) > kReach + 1) continue
+gaussian5x5: rows and columns swapped	own/effects/post_effect_passes.cpp	{x * texelX, y * texelY, 0.0f, 0.0f}	{y * texelX, x * texelY, 0.0f, 0.0f}
+gaussian5x5: not divided by the sum	own/effects/post_effect_passes.cpp	weights[i].x / sum * brightness	weights[i].x * brightness
+gaussian5x5: brightness lost	own/effects/post_effect_passes.cpp	weights[i].x / sum * brightness	weights[i].x / sum
+gaussian5x5: one weight not finished	own/effects/post_effect_passes.cpp	for (int i = 0; i < count; ++i)	for (int i = 1; i < count; ++i)
+gaussian: half the width	own/effects/post_effect_passes.cpp	((sigma + sigma) * sigma)	(sigma * sigma)
+gaussian: height by the root of the width	own/effects/post_effect_passes.cpp	kFullTurn * sigma * sigma	kFullTurn * sigma
+bloom15: middle without brightness	own/effects/post_effect_passes.cpp	{0.0f, 0.0f, sigma}) * brightness	{0.0f, 0.0f, sigma})
+bloom15: middle of another width	own/effects/post_effect_passes.cpp	{0.0f, 0.0f, sigma}	{0.0f, 0.0f, brightness}
+bloom15: sides without brightness	own/effects/post_effect_passes.cpp	gaussian(distance, 0.0f, sigma) * brightness	gaussian(distance, 0.0f, sigma)
+bloom15: one sample less	own/effects/post_effect_passes.cpp	kSide = 7	kSide = 6
+bloom15: zeros of the mirrored side not -0	own/effects/post_effect_passes.cpp	-offset.z, -offset.w	offset.z, offset.w
+bloom15: both sides on one side	own/effects/post_effect_passes.cpp	{-offset.x, -offset.y,	{offset.x, offset.y,
+bloom15: alpha of the middle	own/effects/post_effect_passes.cpp	{middle, middle, middle, 1.0f}	{middle, middle, middle, middle}
+sizeOf: x and y swapped	own/effects/post_effect_passes.cpp	*out = self->size;	*out = {self->size.y, self->size.x};
+sizeOf: answers its own place	own/effects/post_effect_passes.cpp	*out = self->size;	*out = self->size; if (out) return const_cast<Vec2*>(&self->size);

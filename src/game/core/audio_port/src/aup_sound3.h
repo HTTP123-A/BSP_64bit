@@ -44,7 +44,7 @@ constexpr u32 kEpGetRange = ::game::exe::fn::other::fn_C2DF6E;
 constexpr u32 kEpGetInfo = ::game::exe::fn::other::fn_C2DF68;
 constexpr u32 kStrVecReserve = ::game::exe::fn::stringArray::reserve;     // thiscall(vector<NativeString>)(n), ret 4
 constexpr u32 kStrVecResize = ::game::exe::fn::stringArray::resize;      // thiscall(vector<NativeString>)(n), ret 4
-constexpr u32 kSplitOnByte = ::game::exe::fn::other::BSP_String_SplitNonemptyOnByte;       // ecx = string, dl = separator, (vector* out), ret 4
+constexpr u32 kSplitOnByte = ::game::exe::fn::text::splitAt;       // ecx = string, dl = separator, (vector* out), ret 4
 constexpr u32 kDebugPrintf = ::game::exe::fn::planes::complain;       // cdecl (fmt, ...)
 constexpr u32 kFmtLoadGroup = ::game::exe::var::text::SOUND_s_mem_d_D5B13C;
 constexpr u32 kLuaObjSize = 0x14;
@@ -326,19 +326,34 @@ template <class E> void load_event_group_a83850(E& e, u32 s) {
     call_v(e, kStrVecReserve, vec, {8});
     const u32 sa[1] = {vec};
     e.call(kSplitOnByte, s + 0x60, sa, 1, RET_VOID, 0x2f);            // ECX = string, DL = '/'
+    // memreview: "file.fev:project/group/event" with a file, project or group that does not exist (one wrong letter in a class or effect row): the exe
+    // called through address 0. The sample keeps group 0 = no sound of its own; the caller asks the event system by the whole path and gets none
+    auto silent = [&] {
+        const u32 whole = e.r32(s + 0x5c);
+        x32::glog("sound \"%s\": there is no such file, project or group; it stays silent", whole ? reinterpret_cast<const char*>(uintptr_t(whole)) : "");
+        e.w32(s + 0x68, 0);
+        call_v(e, kStrVecResize, vec, {0});
+        call_v(e, kFree2, 0, {e.r32(vec)});
+        e.local_release(mk);
+    };
+    const u32 owner = e.r32(s + 0x78), proj = owner ? e.r32(owner + 8) : 0;
+    if (!proj || (i32)e.r32(vec + 4) < 2) return silent();
     u32 nm = e.r32(e.r32(vec) + 0xc);
     if (!nm) nm = kEmptyStrC;
-    const u32 proj = e.r32(e.r32(s + 0x78) + 8);
+    e.w32(s + 0x68, 0);                                                   // memreview: nothing found is no group, not the one asked before
     u32 r = call_i(e, vfn(e, proj, 8), nm, {proj, nm, 0, s + 0x68});   // EventProject::getGroup (ECX = name)
     fm_check_mem(e, r);
     for (i32 i = 2; i < (i32)(e.r32(vec + 4) - 1u); ++i) {
         u32 n2 = e.r32(e.r32(vec) + (u32)i * 8u + 4);
         if (!n2) n2 = kEmptyStrC;
         const u32 g = e.r32(s + 0x68);
+        if (!g) return silent();
+        e.w32(s + 0x68, 0);
         r = call_i(e, vfn(e, g, 0xc), n2, {g, n2, 0, s + 0x68});       // EventGroup::getGroup
         fm_check_mem(e, r);
     }
     const u32 g = e.r32(s + 0x68);
+    if (!g) return silent();
     r = call_i(e, vfn(e, g, 4), e.r32(vec + 4) - 1u, {g, 0, 0});       // EventGroup::loadEventData (ECX = count-1)
     fm_check_mem(e, r);
     call_i(e, kFmMemGetStats, 0, {cur1, 0});

@@ -46,6 +46,7 @@ u32 gmalloc(u32 n, bool zero) {
 void gfree(u32 p) { if (!p) return; std::lock_guard<std::mutex> l(g_mem); auto u = g_used.find(p); if (u == g_used.end()) gstop(nullptr, "gfree(%08X): no block", p); const u32 t = u->second.second; g_used.erase(u); put_free(p, t); }
 u32 gsize(u32 p) { std::lock_guard<std::mutex> l(g_mem); auto u = g_used.find(p); return u == g_used.end() ? 0 : u->second.first; }
 u32 grealloc(u32 p, u32 n, bool zero) { const u32 q = gmalloc(n, zero); if (p && q) { memcpy(gp(q), gp(p), std::min(n, gsize(p))); gfree(p); } return q; }
+bool gpages_short() { return false; }
 u32 gpages(u32 bytes, u32, bool, u32) { return gmalloc((bytes + 4095) & ~4095u, true); }
 u32 ga(const void* p) { const uintptr_t a = (uintptr_t)p; if (a >> 32) gstop(nullptr, "ga: %p is above 4 GB", p); return (u32)a; }
 u32 gstr(const char* s) { const u32 n = (u32)strlen(s) + 1; const u32 g = gmalloc(n); memcpy(gp(g), s, n); return g; }
@@ -76,6 +77,7 @@ void window_cover(u32) {}
 #include "../../../clean/clean.h"
 #include "../../../clean/jobs.h"
 #include "../../../clean/own/scene/scene_walk.h"
+#include "../../../clean/own/shared/stock.h"
 namespace x32 {
 #define L4_ABSENT(what) x32::gstop(nullptr, "d3d9_replay: %s is not in the facade test (game side)", what)
 Rep::Rep(u32 v, const char* m, const char* n, Fn f) : va(v), module(m), name(n), fn(f), next(nullptr) {}
@@ -84,6 +86,7 @@ bool rep_on(const char*, u32) { return false; }                    // every repl
 void call(Cpu&, u32 va) { gstop(nullptr, "d3d9_replay: call into the exe at %08X", va); }
 Fn core_fn(u32) { return nullptr; }
 }
+extern "C" const x32::Fn stock_00A8EA20 = [](x32::Cpu&) { L4_ABSENT("DirectionalShadowOwner_SubmitCascades"); };   // less_draws.cpp goes round it
 namespace jobs { void start(int) {} int helpers() { return 0; } bool open(int, int, void (*)(void*, int, int), void*) { return false; } bool close_in_time() { return true; } }
 namespace hot {
 OwnWalk ownWalk; TooSmall tooSmall;

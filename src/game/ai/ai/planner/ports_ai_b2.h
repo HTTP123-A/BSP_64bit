@@ -85,11 +85,13 @@ template <class M> uint32_t grp_formshape_70efd0(M& m, uint32_t t, const uint32_
     double k = m.f64(::game::exe::var::rdata::rdata_CE3D78);
     double sk = m.r((double)s * k);
     uint32_t j = 1;
+    // memreview: there are 3 shapes; 0 is asked by callers that set the places themselves. Shipped: SetFormationShape(group, 4) in chg_2_java, chg_9_coup: the game read behind the table
+    const uint32_t shape = a[0] <= 3 ? a[0] : 1;
     uint32_t e = t + 0x28;
     for (int32_t i = 0; i < (int32_t)m.u32(t + 0x4F8); ++i, e += 0x34) {
         if (m.u32(e - 0x10) == 0) continue;
         if (i == lead) { m.w32(e, 0); m.w32(e + 0x10, 0); continue; }
-        uint32_t c = (a[0] * 0x19 + j) * 8 - 0xC8;
+        uint32_t c = (shape * 0x19 + j) * 8 - 0xC8;
         ++j;
         m.wf(e, (float)((double)m.f32(c + ::game::exe::var::data::data_E08FE0) * s));
         m.wf(e + 0x10, (float)x87_reg(m, (double)m.f32(c + ::game::exe::var::data::data_E08FE4) * sk));

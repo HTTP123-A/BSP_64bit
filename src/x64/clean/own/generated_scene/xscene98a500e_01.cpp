@@ -1,10 +1,47 @@
 // xscene98a500e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include <atomic>
 #include "xscene98a500e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xscene98a500e {
+namespace {
+// memreview: the grid has 30 places for bodies wider than two cells (islands, runways) and no test: the 31st was written over their number. The ones behind
+// them stand here; SpatialIndex_QuerySegment (98ADD0, the only reader of the 30) asks for them through x64_more_large_bodies. They are written while a mission is
+// loaded or a body leaves; the job threads read: a place is filled before it counts, one that is emptied takes the last one's
+constexpr s32 kLargeBodies = 30;
+struct MoreLargeBodies {
+    static constexpr u32 kPlaces = 1024;
+    struct Place { std::atomic<u32> grid, node; } places[kPlaces];
+    std::atomic<u32> count;
+    bool add(u32 grid, u32 node) {
+        const u32 n = count.load(std::memory_order_relaxed);
+        if (n == kPlaces) return false;
+        places[n].grid = grid; places[n].node = node;
+        count.store(n + 1, std::memory_order_release);
+        return true;
+    }
+    bool take(u32 grid, u32 node) {                                        // node 0: every one of that grid
+        bool found = false;
+        for (u32 i = count; i-- != 0;) {
+            if (places[i].grid != grid || (node && places[i].node != node)) continue;
+            const u32 last = count - 1;
+            places[i].grid = places[last].grid.load(); places[i].node = places[last].node.load();
+            count.store(last, std::memory_order_release);
+            found = true;
+        }
+        return found;
+    }
+    u32 at(u32 grid, u32 k) const {
+        for (u32 i = 0, n = count.load(std::memory_order_acquire); i < n; ++i) if (places[i].grid == grid && k-- == 0) return places[i].node;
+        return 0;
+    }
+};
+MoreLargeBodies more;
+}  // namespace
+extern "C" unsigned x64_more_large_bodies(unsigned grid, unsigned k) { return more.at(grid, k); }
+extern "C" void x64_forget_large_bodies(unsigned grid) { more.take(grid, 0); }   // a new grid at this address (42D450)
 namespace {
 // 98A500
 void SpatialIndex_DetachNode(SpatialIndex* self, SpatialNode* node) {
@@ -12,7 +49,7 @@ void SpatialIndex_DetachNode(SpatialIndex* self, SpatialNode* node) {
         auto* spatialNode_108 = node->spatialNode_108.get();
         if (!spatialNode_108) {
             if (node->field_40 == 0) {
-                exe::SpatialIndex_RemoveLooseNode(self, node);
+                if (!more.take(addressOf(self), addressOf(node))) exe::SpatialIndex_RemoveLooseNode(self, node);
             }
             else {
                 exe::SpatialIndex_UnregisterNodeCells(self, node);
@@ -233,8 +270,12 @@ void SpatialIndex_AttachNode(SpatialIndex* self, SpatialNode* spatialNode, Spati
     SpatialIndex spatialIndex{};
     exe::SpatialIndex_CellOfPoint(&spatialIndex, &spatialNode->field_148);
     if (spatialIndex.vtable - spatialIndex2.vtable > 1 || spatialIndex.field_4 - spatialIndex2.field_4 > 1) {
-        self->loose[s32(self->loose[30].address)].address = addressOf(spatialNode);
-        self->loose[30].address = addressOf(advance(self->loose[30].get(), 1));
+        const s32 count = s32(self->loose[kLargeBodies].address);           // the number stands behind the 30 places
+        if (count < kLargeBodies) {
+            self->loose[count].address = addressOf(spatialNode);
+            self->loose[kLargeBodies].address = u32(count + 1);
+        }
+        else if (!more.add(addressOf(self), addressOf(spatialNode))) x32::glog("hit grid: no place for one more large body (island, runway), shots go through it");
         spatialNode->field_158 = 1;
         return;
     }

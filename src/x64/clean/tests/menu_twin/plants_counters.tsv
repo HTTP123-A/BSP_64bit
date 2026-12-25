@@ -1,0 +1,82 @@
+the row: a panel that is not in it takes one out	own/menu/hud/counters.cpp	    if (index < 0) return; 	    
+the row: the last panel stays when one goes	own/menu/hud/counters.cpp	index < list->count - 1; ++index	index < list->count - 2; ++index
+the row: the search is one short	own/menu/hud/counters.cpp	i < list->reach(); ++i	i < list->reach() - 1; ++i
+manager closed: a panel under the objectives comes back	own/menu/hud/counters.cpp	&Counter::hiddenByManager, true	&Counter::hiddenByManager, false
+map closed: the wrong reason	own/menu/hud/counters.cpp	&Counter::hiddenByMap, true	&Counter::hiddenAtEdge, true
+units closed: waits for the objectives	own/menu/hud/counters.cpp	&Counter::hiddenByUnits, false	&Counter::hiddenByUnits, true
+show again: the reason stays set	own/menu/hud/counters.cpp	        s->shown[i].get()->*reason = 0;\n	\n
+objectives: hides hidden ones too	own/menu/hud/counters.cpp	        if (!isVisible(s->shown[i]->group.get())) continue;\n        show(s->shown[i]->group, false);	        show(s->shown[i]->group, false);
+under the units: the edge itself is not covered	own/menu/hud/counters.cpp	.x >= edge &&	.x > edge &&
+under the units: wide and narrow changed over	own/menu/hud/counters.cpp	isWide() ? kUnitsEdgeWide : kUnitsEdge	isWide() ? kUnitsEdge : kUnitsEdgeWide
+under the units: does not ask for the screen	own/menu/hud/counters.cpp	 && view()->units->isWanted	
+row: a covered panel leaves it	own/menu/hud/counters.cpp	 || counter->isCovered();	;
+row: the gap is 1 per cent larger	own/menu/hud/counters.cpp	kGap = 0.0305f	kGap = 0.0308f
+row: starts beside a panel that is closed	own/menu/hud/counters.cpp	float x = managerPanelIsOpen() ?	float x = !managerPanelIsOpen() ?
+row: does not ask the support panel	own/menu/hud/counters.cpp	 || call<bool>(exe::fn::shared::fn_6529E0, view()->support.get())	
+row: a HUD that stands aside is pulled back	own/menu/hud/counters.cpp	        if (!isAside) continue;\n	        continue;\n
+row: width of the wrong part	own/menu/hud/counters.cpp	widthOf(s->shown[i]->background.get())	widthOf(s->shown[i]->group.get())
+row: covering is not looked at afterwards	own/menu/hud/counters.cpp	    call(exe::fn::hud::BSP_HudCounters_UpdateOcclusion, s);\n	
+hide: the panel stays in the row	own/menu/hud/counters.cpp	    takeOut(s, counter);\n    layOut(s);\n}\nvoid hideUnitCounter	    layOut(s);\n}\nvoid hideUnitCounter
+countdown: put into the row twice	own/menu/hud/counters.cpp	if (!isVisible(s->countdown->group.get()) && indexOf(&s->shown, &s->countdown) < 0) s->shown	s->shown
+countdown: the text leaks	own/menu/hud/counters.cpp	    layOut(s);\n    label.destroy();	    layOut(s);
+score: a negative number is taken	own/menu/hud/counters.cpp	number < 0 || number >= kMostScores	number >= kMostScores
+score: any large number is taken	own/menu/hud/counters.cpp	number < 0 || number >= kMostScores	number < 0
+score: made anew each time	own/menu/hud/counters.cpp	    if (Counter* known = s->scores[number].get()) return known;\n	
+score: the memory is not cleared	own/menu/hud/counters.cpp	    std::memset(static_cast<void*>(counter), 0, sizeof(Counter));\n	
+score: not in the row	own/menu/hud/counters.cpp	    s->shown.append(s->scores[number]);\n	
+score: the copies leak without a panel	own/menu/hud/counters.cpp	void drop() { a.destroy(); b.destroy(); }	void drop() { a.destroy(); }
+score: the texts changed over	own/menu/hud/counters.cpp	{ b.construct(textB); a.construct(textA); }	{ b.construct(textA); a.construct(textB); }
+score with values: the values changed over	own/menu/hud/counters.cpp	copies.b.characters, valueA, valueB}	copies.b.characters, valueB, valueA}
+remove score: the old address stays	own/menu/hud/counters.cpp	            s->scores[number].address = 0;\n	
+remove score: a number below 0	own/menu/hud/counters.cpp	if (number >= 0 && number < s->scores.count	if (number < s->scores.count
+end: the countdown leaks	own/menu/hud/counters.cpp	    if (s->countdown) deleteCounter(s->countdown.get());\n	
+end: the page stays	own/menu/hud/counters.cpp	    removePage(s->page.get());\n	
+units: moved as bytes	own/menu/hud/counter_panel.cpp	call(exe::fn::other::BSP_ObserverHandle_Construct_00523480, &to, {&from});	to = from;
+units: the entry is not told about its unit	own/menu/hud/counter_panel.cpp	            if (unit) callRegisters(exe::fn::entity::watch, unit.get(), &entry);\n	
+units: a list without the wanted one loses its last	own/menu/hud/counter_panel.cpp	    if (index == -1) return;\n	
+panel: flags of a new one stay	own/menu/hud/counter_panel.cpp	counter->hiddenByManager = counter->hiddenByObjectives = counter->hiddenByUnits = 0;	counter->hiddenByManager = counter->hiddenByObjectives = 0;
+panel: light and dark bar changed over	own/menu/hud/counter_panel.cpp	find(counter->barDark, names->barDark);	find(counter->barDark, names->barLight);
+panel: a clone is left to the page	own/menu/hud/counter_panel.cpp	startEmpty(counter, true);	startEmpty(counter, false);
+panel: the clone starts visible	own/menu/hud/counter_panel.cpp	    counter->textPlace = from->textPlace;\n    show(counter->group, false);	    counter->textPlace = from->textPlace;
+end of a panel: the widgets of the page are deleted	own/menu/hud/counter_panel.cpp	if (counter->ownsGroup && counter->group)	if (counter->group)
+end of a panel: the label leaks	own/menu/hud/counter_panel.cpp	    counter->label.destroy();\n	
+hit points: a sixth plane counts	own/menu/hud/counter_panel.cpp	std::min(unit->planeCount, kMostPlanes)	unit->planeCount
+hit points: a ship is asked for its planes, too	own/menu/hud/counter_panel.cpp	        *sum += unit->fullHealth;\n        return;	        *sum += unit->fullHealth;
+hit points: a ship counts twice	own/menu/hud/counter_panel.cpp	*sum += unit->fullHealth;	*sum += unit->fullHealth * 2;
+hit points: the units of before stay	own/menu/hud/counter_panel.cpp	    call(exe::fn::other::TMPL_Rec18Array_Resize_0052ae60, &counter->units, {0});\n    counter->fullHealth = 0;	    counter->fullHealth = 0;
+hit points: a unit that is gone is watched	own/menu/hud/counter_panel.cpp	        if (!unit) continue; 	        if (!unit) { watchToo(&counter->units, unit); continue; } 
+hit points: the flag of another nation	own/menu/hud/counter_panel.cpp	first->nation);	first->nation + 1);
+hit points: a label is not used	own/menu/hud/counter_panel.cpp	if (!label.isEmpty()) setTextOf	if (label.isEmpty()) setTextOf
+hit points: the frame stays on	own/menu/hud/counter_panel.cpp	    show(counter->frameMiddle, false);\n	
+message: remove is not said	own/menu/hud/counter_messages.cpp	        isRemoved = removes;	        isRemoved = 0;
+message: to nobody	own/menu/hud/counter_messages.cpp	        player = toPlayer;	        player = -1;
+message: the number is missing	own/menu/hud/counter_messages.cpp	    message.score = score;\n    message.textA	    message.textA
+message: values without their mark	own/menu/hud/counter_messages.cpp	        message.hasValues = 1;\n	
+message: the second text leaks	own/menu/hud/counter_messages.cpp	        sendScoreTexts(message, score, textA, textB);\n    }\n    textA.destroy();\n    textB.destroy();\n}\nvoid	        sendScoreTexts(message, score, textA, textB);\n    }\n    textA.destroy();\n}\nvoid
+score: the flags changed over	own/menu/hud/counter_panel.cpp	setSide(counter->scoreA, textA, counter->flagA.get(), flagA,	setSide(counter->scoreA, textA, counter->flagA.get(), flagB,
+score: the narrower text counts	own/menu/hud/counter_panel.cpp	atLeast(widthOf(counter->textB.get()), widthOf(counter->textA.get()))	widthOf(counter->textB.get())
+score: the text is not kept	own/menu/hud/counter_panel.cpp	        kept.assign(text);\n	
+score: the background is stretched too little	own/menu/hud/counter_panel.cpp	sizeOf(counter->frameMiddle.get()).x) * stretch) + kNarrow	sizeOf(counter->frameMiddle.get()).x)) + kNarrow
+score: the background goes up	own/menu/hud/counter_panel.cpp	moveBackground(counter, -kFrameLeft, 0);	moveBackground(counter, -kFrameLeft, -kFrameUp);
+score: the second text leaks	own/menu/hud/counter_panel.cpp	    textA.destroy();\n    textB.destroy();\n	    textA.destroy();\n
+score: the bar stays	own/menu/hud/counter_panel.cpp	    openGroup(counter);\n    hideBar(counter);\n    const auto	    openGroup(counter);\n    const auto
+countdown: a minute exactly shows seconds	own/menu/hud/counter_panel.cpp	seconds >= kSecondsAMinute	seconds > kSecondsAMinute
+countdown: an hour exactly shows minutes	own/menu/hud/counter_panel.cpp	seconds >= kSecondsAnHour	seconds > kSecondsAnHour
+countdown: as wide as other texts	own/menu/hud/counter_panel.cpp	kLeastClockWidth = 0.04f	kLeastClockWidth = 0.05f
+countdown: the background is not shown	own/menu/hud/counter_panel.cpp	(from + width)), true);	(from + width)));
+countdown: the start time is lost	own/menu/hud/counter_panel.cpp	    counter->secondsLeft = seconds;\n	
+clock: runs on below 0	own/menu/hud/counter_panel.cpp	if (left <= 0) {	if (left < 0) {
+clock: hours without their minutes	own/menu/hud/counter_panel.cpp	minutes / 60, minutes % 60, whole	minutes / 60, minutes, whole
+clock: does not run	own/menu/hud/counter_panel.cpp	    counter->secondsLeft = left;\n	
+group: its wish stays on	own/menu/hud/counter_panel.cpp	    counter->group->visible75 = 0;\n	
+hit points: names shorter than the least width	own/menu/hud/counter_panel.cpp	return width > least ? width : least;	return width;
+exact: a constant is the double and not the widened float	own/menu/hud/counter_panel.cpp	kFrameWider = 0.07f	kFrameWider = 0.07
+exact: the gap is the double	own/menu/hud/counters.cpp	constexpr float kGap = 0.0305f	constexpr double kGap = 0.0305
+exact: a step of the row keeps all bits	own/menu/hud/counters.cpp	float>(kept(static_cast<double>(widthOf(s->shown[i]->background.get())) + kGap) + x)	float>(static_cast<double>(widthOf(s->shown[i]->background.get())) + kGap + x)
+exact: a step of the stretch keeps all bits	own/menu/hud/counter_panel.cpp	kept(static_cast<double>(counter->rightPlace.x) - counter->leftPlace.x)	(static_cast<double>(counter->rightPlace.x) - counter->leftPlace.x)
+exact: a step of the clock's frame keeps all bits	own/menu/hud/counter_panel.cpp	kept(from - counter->leftPlace.x) + kept(from + width)	(from - counter->leftPlace.x) + (from + width)
+exact: a product of the score keeps all bits	own/menu/hud/counter_panel.cpp	kept(static_cast<double>(sizeOf(counter->frameMiddle.get()).x) * stretch)	(static_cast<double>(sizeOf(counter->frameMiddle.get()).x) * stretch)
+exact: the hit points of a squadron are summed apart	own/menu/hud/counter_panel.cpp	addFullHealth(&counter->fullHealth, unit);	{ float own = 0; addFullHealth(&own, unit); counter->fullHealth += own; }
+a covered panel stays in the row when the script hides it	own/menu/hud/counters.cpp	if (!belongsToRow(panel)) return;	if (!isVisible(panel->group.get())) return;
+a hidden panel still says that it is covered	own/menu/hud/counters.cpp	    panel->hiddenByManager = panel->hiddenByObjectives = panel->hiddenByMap = panel->hiddenByUnits = panel->hiddenAtEdge = 0;\n	    \n
+a countdown is put in the row again	own/menu/hud/counters.cpp	 && indexOf(&s->shown, &s->countdown) < 0) s->shown.append	) s->shown.append

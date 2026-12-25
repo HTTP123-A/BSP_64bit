@@ -12,139 +12,6 @@ s32 GuiMovie_SetCompletion(GuiMovie* self, s32 callback) {
     return callback;
 }
 
-// AB00C0
-void GuiMovie_ClearSubtitles(GuiMovie* self, s32 extra) {
-    auto* subtitleText = self->subtitleText.get();
-    self->subtitlesRunning = 0;
-    if (subtitleText) exe::GuiText_SetLocalisedCString(subtitleText, extra, s32(game::exe::var::strings::empty), 0);
-    auto* guiMovie = advance(self, 268);
-    self->subtitleText.address = 0;
-    const u32 layoutX = guiMovie->layoutX;
-    checked::checkIteratorRange(guiMovie->playerF0, layoutX);
-    const u32 playerF0 = guiMovie->playerF0;
-    checked::checkIteratorRange(playerF0, guiMovie->layoutX);
-    Object_3 local{};
-    exe::function_AAF580(guiMovie, &local, guiMovie, playerF0, guiMovie, layoutX);
-    auto* guiMovie2 = advance(self, 288);
-    u32 value = 0u;
-    s32 value2 = 0;
-    for (;;) {
-        const u32 playerF02 = guiMovie2->playerF0;
-        if (playerF02 == 0u) break;
-        const u32 value3 = s32(guiMovie2->layoutX - playerF02) / 36;
-        if (value >= value3) break;
-        checked::checkIndex<36>(guiMovie2, value);
-        Ref<Object_5>* p = pointer<Ref<Object_5>>(value2 + s32(guiMovie2->playerF0) + 24);
-        auto* p2 = (*p).get();
-        if (p2) {
-            callVirtual(p2, 1, {1});
-            (*p).address = 0;
-        }
-        ++value;
-        value2 += 36;
-    }
-    const u32 layoutX2 = guiMovie2->layoutX;
-    checked::checkIteratorRange(guiMovie2->playerF0, layoutX2);
-    const u32 playerF04 = guiMovie2->playerF0;
-    checked::checkIteratorRange(playerF04, guiMovie2->layoutX);
-    if (playerF04 == layoutX2) return;
-    const u32 layoutX3 = guiMovie2->layoutX;
-    part<u8>(local.field_0, 0) = 0;
-    exe::function_AAE130(layoutX2, layoutX3, playerF04);
-    const s32 value4 = s32(layoutX3 - layoutX2) / 36;
-    const u32 value5 = s32(playerF04) + value4 * 36;
-    exe::STL_inst(value5, guiMovie2->layoutX, guiMovie2, local.field_0);
-    guiMovie2->layoutX = value5;
-}
-
-// AB0220
-void GuiMovie_ResizeSubtitles(GuiMovie* self, u32 arg1, s32 arg2, char* to, u32 arg4, u32 arg5, s32 arg6) {
-    String& string = argumentObject<String>(2);
-    const u32 playerF0 = self->playerF0;
-    u32 value{};
-    if (playerF0 == 0u) {
-        value = 0u;
-    }
-    else {
-        const u32 value2 = s32(self->layoutX - playerF0) / 20;
-        value = value2;
-    }
-    if (value >= arg1) {
-        if (playerF0 != 0u) {
-            const u32 layoutX = self->layoutX;
-            const u32 value3 = s32(layoutX - playerF0) / 20;
-            if (arg1 < value3) {
-                checked::checkIteratorRange(playerF0, layoutX);
-                const u32 playerF02 = self->playerF0;
-                checked::checkIteratorRange(playerF02, self->layoutX);
-                const u32 value4 = playerF02 + arg1 * 20;
-                Object_3 local{};
-                local.field_4 = playerF02;
-                checked::checkIteratorPoint(self, value4);
-                exe::function_AAF580(self, &local, self, value4, self, layoutX);
-            }
-        }
-    }
-    else {
-        s32 value5{};
-        if (playerF0 == 0u) {
-            value5 = 0;
-        }
-        else {
-            const s32 value6 = s32(self->layoutX - playerF0) / 20;
-            value5 = value6;
-        }
-        const u32 layoutX2 = self->layoutX;
-        checked::checkIteratorRange(playerF0, layoutX2);
-        exe::function_AAF820(self, self, layoutX2, s32(arg1) - value5, &string);
-    }
-    string.destroy();
-}
-
-// AB0350
-void GuiMovie_ResizeExtratitles(GuiMovie* self, u32 arg1, s32 arg2, char* to, u32 arg4, u32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10) {
-    String& string = argumentObject<String>(2);
-    const u32 playerF0 = self->playerF0;
-    u32 value{};
-    if (playerF0 == 0u) {
-        value = 0u;
-    }
-    else {
-        const u32 value2 = s32(self->layoutX - playerF0) / 36;
-        value = value2;
-    }
-    if (value >= arg1) {
-        if (playerF0 != 0u) {
-            const u32 layoutX = self->layoutX;
-            const u32 value3 = s32(layoutX - playerF0) / 36;
-            if (arg1 < value3) {
-                checked::checkIteratorRange(playerF0, layoutX);
-                const u32 playerF02 = self->playerF0;
-                checked::checkIteratorRange(playerF02, self->layoutX);
-                const s32 value4 = playerF02 + arg1 * 36;
-                Object_6 local{};
-                local.field_4 = playerF02;
-                checked::checkIteratorPoint(self, value4);
-                exe::function_AAF620(self, &local, self, value4, self, layoutX);
-            }
-        }
-    }
-    else {
-        s32 value5{};
-        if (playerF0 == 0u) {
-            value5 = 0;
-        }
-        else {
-            const s32 value6 = s32(self->layoutX - playerF0) / 36;
-            value5 = value6;
-        }
-        const u32 layoutX2 = self->layoutX;
-        checked::checkIteratorRange(playerF0, layoutX2);
-        exe::function_AAFB20(self, self, layoutX2, s32(arg1) - value5, &string);
-    }
-    string.destroy();
-}
-
 // AB0520
 // to polish: 18 places without a name, long
 void GuiMovie_LoadSubtitles(GuiMovie* self, String* string) {
@@ -381,43 +248,6 @@ void GuiMovie_LoadSubtitles(GuiMovie* self, String* string) {
     }
     auto* singleton6 = exe::SizedStoragePool_GetSingleton(sizedStoragePool_4);
     exe::SizedStoragePool_ReturnBlock(singleton6, singleton6, sizedStoragePool_42, p, 1);
-}
-
-// AB0EB0
-void GuiMovie_Start(GuiMovie* self) {
-    auto* string = &self->button;
-    if (self->button.length != 0) {
-        if (!self->source) callVirtual(self, 30 /* LoadedHook */);
-        exe::GuiMovie_LoadSubtitles(self, string);
-        if (!callVirtual<bool>(self->source.get(), 3 /* VtordispThunk */, {string, 1, 0})) {
-            const s32 global_CE2348 = g_CE2348;
-            bool leave = false;
-            do {
-                if (call<s32>(u32(global_CE2348), 0, {0, kText_Movie_file_not_found_on_installed_locati, kText_Error, 21}) == 2) {
-                    leave = true;
-                    break;
-                }
-            } while (!callVirtual<bool>(self->source.get(), 3 /* VtordispThunk */, {string, 1, 0}));
-            if (!leave) {
-                exe::MovieDecoder_SetVolumeImmediate(self->source, 1.0f);
-                callVirtual(self->source.get(), 10 /* SetLoop */, {self->field_105});
-                callVirtual(self->source.get(), 13 /* VtordispThunk */);
-                exe::GuiMovie_BindVideoTextures(self);
-                callVirtual(self->source.get(), 7 /* SetRunning */, {1});
-            }
-            else {
-                const s32 value_F8 = self->field_F8;
-                if (value_F8 != 0) call(u32(value_F8), self);
-            }
-        }
-        else {
-            exe::MovieDecoder_SetVolumeImmediate(self->source, 1.0f);
-            callVirtual(self->source.get(), 10 /* SetLoop */, {self->field_105});
-            callVirtual(self->source.get(), 13 /* VtordispThunk */);
-            exe::GuiMovie_BindVideoTextures(self);
-            callVirtual(self->source.get(), 7 /* SetRunning */, {1});
-        }
-    }
 }
 
 // AB1680
@@ -715,16 +545,10 @@ void GuiIconState_SetDelayedPlaceholder(GuiIconState* self) {
     string.destroy();
 }
 
-// ---- functions whose arguments come in registers
-void enter_AB00C0(Cpu& c) { enterPrivate(c, 0, [&] { return GuiMovie_ClearSubtitles(incoming<GuiMovie*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::menu::GuiMovie_SetCompletion), "auto_menu", "GuiMovie_SetCompletion", GAME_MEMBER(GuiMovie_SetCompletion)},
-    {s32(game::exe::fn::guiMovie::clearSubtitles), "auto_menu", "GuiMovie_ClearSubtitles", enter_AB00C0},
-    {EXE_ROW(fn::hud::BSP_GuiMovie_ResizeSubtitles), "auto_menu", "GuiMovie_ResizeSubtitles", GAME_MEMBER(GuiMovie_ResizeSubtitles)},
-    {EXE_ROW(fn::hud::BSP_GuiMovie_ResizeExtratitles), "auto_menu", "GuiMovie_ResizeExtratitles", GAME_MEMBER(GuiMovie_ResizeExtratitles)},
     {EXE_ROW(fn::hud::BSP_GuiMovie_LoadSubtitles), "auto_menu", "GuiMovie_LoadSubtitles", GAME_MEMBER(GuiMovie_LoadSubtitles)},
-    {EXE_ROW(fn::guiMovie::start), "auto_menu", "GuiMovie_Start", GAME_MEMBER(GuiMovie_Start)},
     {EXE_ROW(fn::menu::GuiIconState_SetResolvedUV), "auto_menu", "GuiIconState_SetResolvedUV", GAME_MEMBER(GuiIconState_SetResolvedUV)},
     {EXE_ROW(fn::menu::writeIcon), "auto_menu", "GuiIcon_DescribeProperties", GAME_MEMBER(GuiIcon_DescribeProperties)},
     {EXE_ROW(fn::menu::readIcon), "auto_menu", "GuiIcon_ReadProperties", GAME_MEMBER(GuiIcon_ReadProperties)},
@@ -734,13 +558,9 @@ x32::Rep rows[] = {
 };
 extern "C" const x32::Fn k3a_00AB0520 = GAME_MEMBER(GuiMovie_LoadSubtitles); extern "C" void k3_00AB0520(x32::Cpu& c) { k3a_00AB0520(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AB2B70 = GAME_MEMBER(GuiIcon_DescribeProperties); extern "C" void k3_00AB2B70(x32::Cpu& c) { k3a_00AB2B70(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00AB0220 = GAME_MEMBER(GuiMovie_ResizeSubtitles); extern "C" void k3_00AB0220(x32::Cpu& c) { k3a_00AB0220(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00AB0350 = GAME_MEMBER(GuiMovie_ResizeExtratitles); extern "C" void k3_00AB0350(x32::Cpu& c) { k3a_00AB0350(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00AB0EB0 = GAME_MEMBER(GuiMovie_Start); extern "C" void k3_00AB0EB0(x32::Cpu& c) { k3a_00AB0EB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AB3310 = GAME_MEMBER(GuiIcon_ReadProperties); extern "C" void k3_00AB3310(x32::Cpu& c) { k3a_00AB3310(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AB3840 = GAME_MEMBER(GuiIcon_ApplyDelayedTexture); extern "C" void k3_00AB3840(x32::Cpu& c) { k3a_00AB3840(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AB3A70 = GAME_MEMBER(GuiRecord_CopyConstruct); extern "C" void k3_00AB3A70(x32::Cpu& c) { k3a_00AB3A70(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }
-extern "C" const x32::Fn k3a_00AB00C0 = &::game::xmenuaafee0e::enter_AB00C0; extern "C" void k3_00AB00C0(x32::Cpu& c) { k3a_00AB00C0(c); }   // K3 direct target (batch 6: adapter of this module)

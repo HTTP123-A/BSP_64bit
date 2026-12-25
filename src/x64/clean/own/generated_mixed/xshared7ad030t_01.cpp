@@ -142,7 +142,7 @@ at8D525A:
 at8D5281:
     eax = memory<u32>(ebp + 4);
     if (eax != ebx) goto at8D528D;
-    eax = game::exe::var::data::data_F88A3C;
+    eax = game::exe::var::mission::emptyLanguageText;
 at8D528D:
     push(c, ebx);
     push(c, eax);

@@ -21,6 +21,7 @@ Object_3* LandConvoy_ResolvePathReference(LandConvoy* self) {
         pathInterfaceForKind = exe::Entity_PathInterfaceForKind(entityByName);
     }
     self->field_344 = pathInterfaceForKind;
+    if (pathInterfaceForKind == 0) x32::glog("scene: a land convoy has the path \"%s\", which is no path of the scene: it stands still", stringValue ? as<char>(pointer<u8>(stringValue)) : "");
     auto* skill = exe::PropertyBag_GetSkill(self);
     auto* object = &self->field_394;
     auto* child_4 = object->field_4.get();

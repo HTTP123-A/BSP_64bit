@@ -1,6 +1,8 @@
 // scale_fire.h - the switches of the map scale plan (21.12: one game mode, 1 km shown = 500 m in the machine, ranges history x 0.62).
 // config/game/bsp_ultra.ini, section [scale_fire]; a missing key = the game's own behaviour (the offline tests of the exe keep passing):
 //   flat=1                     shells fly from their real V0 at the low elevation (shots/flat_fire.h), not thrown at 45 degrees
+//   high_arc=1                 a target on land behind or on a slope that the low arc strikes: the gun lifts and drops the shell on it (gun_path.h)
+//   reduced_charge=1           with high_arc: medium and heavy guns, which cannot lift that far, may fire a slower, more curved shot over the slope
 //   lead_cap=30                seconds: the longest flight the AI leads a target for (game 12; Yamato at full range flies 17-24 s)
 //   torpedo_lead_cap=660       seconds: the longest run a submarine leads its target for when it aims its torpedoes (game 12; runs now 60-603 s)
 //   fx_fade=14000              metres: the distance at which a particle layer without LODFadeOut fades (game 5000: splashes at 10 km vanished)
@@ -27,6 +29,7 @@ extern "C" inline float scale_fire_no_float(const char*, const char*, float valu
 namespace scale_fire {
 struct Settings {
     bool flat = false;
+    bool highArc = false, reducedCharge = false;
     float leadCap = 12.0f;                     // seconds
     float torpedoLeadCap = 12.0f;              // seconds
     float fxFade = 5000.0f;                    // metres
@@ -43,6 +46,8 @@ inline const Settings& settings() {
         float (*volatile keepFloat)(const char*, const char*, float) = &scale_fire_no_float;
         (void)keepInt; (void)keepFloat;
         v.flat = ultra::IniInt("scale_fire", "flat", 0) != 0;
+        v.highArc = ultra::IniInt("scale_fire", "high_arc", 0) != 0;
+        v.reducedCharge = ultra::IniInt("scale_fire", "reduced_charge", 0) != 0;
         const float lead = ultra::IniFloat("scale_fire", "lead_cap", v.leadCap);
         if (lead >= 1.0f && lead <= 60.0f) v.leadCap = lead;
         const float torpedoLead = ultra::IniFloat("scale_fire", "torpedo_lead_cap", v.torpedoLeadCap);
@@ -63,7 +68,7 @@ inline const Settings& settings() {
 // the divisor of the HUD (markers.cpp writeDistance: metres per tenth) and of the map screen: kilometres or nautical miles
 inline float tenthDivisor(bool inMiles) { return (inMiles ? 185.2f : 100.0f) * (settings().shownMetresPerKm / 1000.0f); }   // exactly the game's at 1000
 // big_map: the numbers of the three limits and the test of the ground grid (offline test: tests/scale_fire B1-B3). The bodies that run
-// (weapon_more5_f.h, lua_binding_t4_stl.h: src/game, which cannot include this file) write the same numbers; run.py checks they agree.
+// (weapon_more5_f.h: src/game, which cannot include this file) writes the same numbers; run.py checks they agree.
 constexpr float kTorpedoBound = 50000.0f, kBigTorpedoBound = 250000.0f;   // |x|, |y|, |z| of a torpedo that starts where it stands
 constexpr float kBorderReach = 50000.0f, kBigBorderReach = 300000.0f;     // how far GetBorderCross looks
 constexpr float kSpawnFar = 40000.0f;                                     // luaSpawn "near", last try: the border is looked for this far along the ray (exe double 0xD19920); big: kBigBorderReach

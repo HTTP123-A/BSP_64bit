@@ -284,8 +284,8 @@ u32 pick_bracket_8ec650(E& e, u32 s, u32 out, u32 nlen, u32 nptr) {
                 pg_str_free(e, S3C);
                 if (star) {
                     // exe pushes the dword [esp+18h]: low byte = prefix, upper 3 bytes stack garbage (harness mask)
-                    const u32 b = call_i(e, ::game::exe::fn::other::BSP_NativeString_ConstructByte, S44, {pre});   // NativeString_ConstructByte
-                    call_i(e, ::game::exe::fn::mission::NativeString_InsertAt, S24, {b, pos});              // NativeString_InsertAt
+                    const u32 b = call_i(e, ::game::exe::fn::text::constructCharacter, S44, {pre});   // NativeString_ConstructByte
+                    call_i(e, ::game::exe::fn::text::insertAt, S24, {b, pos});              // NativeString_InsertAt
                     pg_str_free(e, S44);
                     cur += 1;
                     e.w32(F + 0x10, cur);

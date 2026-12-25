@@ -103,21 +103,6 @@ FontDescriptor* FontDescriptor_Construct_Provisional(FontDescriptor* self, Strin
     return self;
 }
 
-// AEE1E0
-void NativePooledText_ReleaseBytes(SizedStoragePool* self, SizedStoragePool* storage) {
-    const s32 value = addressOf(&storage->field_1);
-    auto* sizedStoragePool = storage;
-    for (;;) {
-        self = pointer<SizedStoragePool>((addressOf(self) & 0xFFFFFF00u) | sizedStoragePool->config);
-        sizedStoragePool = advance(sizedStoragePool, 1);
-        if (u8(addressOf(self)) == 0) {
-            auto* singleton = exe::SizedStoragePool_GetSingleton(self);
-            exe::SizedStoragePool_ReturnBlock(singleton, singleton, storage, s32(addressOf(sizedStoragePool)) - value + 1, 1);
-            return;
-        }
-    }
-}
-
 // AF55F0
 void TextBuffer_Rewind(TextBuffer* self) {
     self->position = 0;
@@ -132,61 +117,6 @@ Object_13* NativeTextBuffer_Construct(Object_13* self) {
     self->field_0 = 0;
     self->field_14 = 0;
     self->field_18 = 0;
-    return self;
-}
-
-// AF5660
-// to polish: 2 places without a name
-SizedStoragePool* NativePooledText_Construct(SizedStoragePool* self, SizedStoragePool* sizedStoragePool) {
-    if (!sizedStoragePool) {
-        at<s32>(self, 0) = addressOf(sizedStoragePool);
-        return self;
-    }
-    const s32 value = addressOf(&sizedStoragePool->field_1);
-    auto* sizedStoragePool2 = sizedStoragePool;
-    auto* sizedStoragePool3 = self;
-    do {
-        sizedStoragePool3 = pointer<SizedStoragePool>((addressOf(sizedStoragePool3) & 0xFFFFFF00u) | sizedStoragePool2->config);
-        sizedStoragePool2 = advance(sizedStoragePool2, 1);
-    } while (u8(addressOf(sizedStoragePool3)) != 0);
-    auto* allocateBlock = exe::SizedStoragePool_AllocateBlock(exe::SizedStoragePool_GetSingleton(sizedStoragePool3), s32(addressOf(sizedStoragePool2)) - value + 1, 1);
-    at<s32>(self, 0) = addressOf(allocateBlock);
-    for (;;) {
-        SizedStoragePool* config = pointer<SizedStoragePool>(sizedStoragePool->config);
-        allocateBlock->config = addressOf(config);
-        sizedStoragePool = advance(sizedStoragePool, 1);
-        allocateBlock = advance(allocateBlock, 1);
-        if (u8(addressOf(config)) == 0) return self;
-    }
-}
-
-// AF56C0
-// to polish: 4 places without a name
-Ref<SizedStoragePool>* NativePooledText_Assign(Ref<SizedStoragePool>* self, SizedStoragePool* sizedStoragePool) {
-    auto* sizedStoragePool2 = (*self).get();
-    if (sizedStoragePool2) {
-        auto* singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool2);
-        exe::SizedStoragePool_ReturnBlock(singleton, singleton, sizedStoragePool2, s32(std::strlen(as<char>(sizedStoragePool2))) + 1, 1);
-    }
-    SizedStoragePool* sizedStoragePool3 = pointer<SizedStoragePool>(at<s32>(sizedStoragePool, 0));
-    if (sizedStoragePool3) {
-        const s32 value = addressOf(&sizedStoragePool3->field_1);
-        SizedStoragePool* config{};
-        do {
-            config = pointer<SizedStoragePool>(sizedStoragePool3->config);
-            sizedStoragePool3 = advance(sizedStoragePool3, 1);
-        } while (u8(addressOf(config)) != 0);
-        auto* allocateBlock = exe::SizedStoragePool_AllocateBlock(exe::SizedStoragePool_GetSingleton(config), s32(addressOf(sizedStoragePool3)) - value + 1, 1);
-        (*self).address = addressOf(allocateBlock);
-        SizedStoragePool* sizedStoragePool4 = pointer<SizedStoragePool>(at<s32>(sizedStoragePool, 0));
-        SizedStoragePool* config2{};
-        do {
-            config2 = pointer<SizedStoragePool>(sizedStoragePool4->config);
-            allocateBlock->config = addressOf(config2);
-            sizedStoragePool4 = advance(sizedStoragePool4, 1);
-            allocateBlock = advance(allocateBlock, 1);
-        } while (u8(addressOf(config2)) != 0);
-    }
     return self;
 }
 
@@ -246,15 +176,6 @@ bool TextBuffer_ReadNormalizedLine(TextBuffer* self, Ref<SizedStoragePool>* to) 
         }
     }
     return false;
-}
-
-// B40860
-void SystemParameters_PublishSlot(SystemParameters* self, Object_16* object) {
-    Object_17* object2 = pointer<Object_17>(s32(addressOf(self)) * 16 + game::exe::var::data::data_108FC30);
-    object2->field_0 = object->field_0;
-    object2->field_4 = object->field_4;
-    object2->field_8 = object->field_8;
-    object2->field_C = object->field_C;
 }
 
 // B64470
@@ -333,24 +254,17 @@ void Camera_SaveScreenshotBmp_Provisional(Camera* self, String* string, s32 arg1
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::font::hasGlyph), "auto_menu", "Font_HasGlyph", GAME_MEMBER(Font_HasGlyph)},
-    {EXE_ROW(fn::hud::BSP_FontRegistry_ReplacePath), "auto_menu", "FontRegistry_ReplacePath", GAME_MEMBER(FontRegistry_ReplacePath)},
+    {EXE_ROW(fn::fonts::replacePath), "auto_menu", "FontRegistry_ReplacePath", GAME_MEMBER(FontRegistry_ReplacePath)},
     {EXE_ROW(fn::script::BSP_FontDescriptor_Construct_Provisional), "auto_menu", "FontDescriptor_Construct_Provisional", GAME_MEMBER(FontDescriptor_Construct_Provisional)},
-    {EXE_ROW(fn::menu::NativePooledText_ReleaseBytes), "auto_menu", "NativePooledText_ReleaseBytes", GAME_MEMBER(NativePooledText_ReleaseBytes)},
     {EXE_ROW(fn::scene::toStart), "auto_menu", "TextBuffer_Rewind", GAME_MEMBER(TextBuffer_Rewind)},
     {EXE_ROW(fn::scene::beginFile), "auto_menu", "NativeTextBuffer_Construct", GAME_MEMBER(NativeTextBuffer_Construct)},
-    {EXE_ROW(fn::hud::BSP_NativePooledText_Construct), "auto_menu", "NativePooledText_Construct", GAME_MEMBER(NativePooledText_Construct)},
-    {EXE_ROW(fn::hud::BSP_NativePooledText_Assign), "auto_menu", "NativePooledText_Assign", GAME_MEMBER(NativePooledText_Assign)},
     {EXE_ROW(fn::scene::nextLine), "auto_menu", "TextBuffer_ReadNormalizedLine", GAME_MEMBER(TextBuffer_ReadNormalizedLine)},
-    {EXE_ROW(fn::other::BSP_SystemParameters_PublishSlot), "auto_menu", "SystemParameters_PublishSlot", GAME_REGISTERS(SystemParameters_PublishSlot)},
     {EXE_ROW(fn::matrix::composeEulerScaleTranslation), "auto_menu", "Matrix_ComposeEulerScaleTranslation", GAME_REGISTERS(Matrix_ComposeEulerScaleTranslation)},
     {EXE_ROW(fn::menu::Camera_SaveScreenshotBmp_Provisional), "auto_menu", "Camera_SaveScreenshotBmp_Provisional", GAME_REGISTERS(Camera_SaveScreenshotBmp_Provisional)},
 };
 extern "C" const x32::Fn k3a_00AD4500 = GAME_MEMBER(Font_HasGlyph); extern "C" void k3_00AD4500(x32::Cpu& c) { k3a_00AD4500(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AD51D0 = GAME_MEMBER(FontRegistry_ReplacePath); extern "C" void k3_00AD51D0(x32::Cpu& c) { k3a_00AD51D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AD55C0 = GAME_MEMBER(FontDescriptor_Construct_Provisional); extern "C" void k3_00AD55C0(x32::Cpu& c) { k3a_00AD55C0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00AF5660 = GAME_MEMBER(NativePooledText_Construct); extern "C" void k3_00AF5660(x32::Cpu& c) { k3a_00AF5660(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00AF56C0 = GAME_MEMBER(NativePooledText_Assign); extern "C" void k3_00AF56C0(x32::Cpu& c) { k3a_00AF56C0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00B40860 = GAME_REGISTERS(SystemParameters_PublishSlot); extern "C" void k3_00B40860(x32::Cpu& c) { k3a_00B40860(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B64470 = GAME_REGISTERS(Matrix_ComposeEulerScaleTranslation); extern "C" void k3_00B64470(x32::Cpu& c) { k3a_00B64470(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

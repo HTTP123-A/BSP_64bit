@@ -6,7 +6,7 @@
 #   win4060 stays hidden as always (w4060_run.sh); main (23.12) = the main PC on a hidden desktop, only while main_gate.py says go; the LG refuses on battery (hidden_run.ps1 -Guard). Lines are taken with mkdir-locking, so two runners cannot take the same flight.
 #   Steps with ';' are written with ';' inside the field (no tabs); the runner passes them quoted.
 main() {
-  HERE=$(cd "$(dirname "$0")" && pwd); G=${G:-C:/BSP/g2d_wt}; Q=$G/out/w4060_queue; mkdir -p "$Q"
+  HERE=$(cd "$(dirname "$0")" && pwd); G=${G:-C:/BSP/g2d_wt}; Q=$G/out/w4060_queue; mkdir -p "$Q"; . "$HERE/machine.sh"; kit_reexec "$0" "$@"   # lockfix 24.12: kit only
   case "$1" in
   add) shift; OWN=${1:?owner}; NAME=${2:?name}; PK=${3:?package}; shift 3; ON=any; ARGS=(); while [ $# -gt 0 ]; do if [ "$1" = --on ]; then ON=$2; shift 2; else ARGS+=("$1"); shift; fi; done
        printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$(date +%F_%T)" "$OWN" "$NAME" "$PK" "${ARGS[0]:-IJN12}" "${ARGS[1]:-60}" "${ARGS[2]:-}" >> "$Q/$ON.tsv"; echo "queued $NAME on $ON";;

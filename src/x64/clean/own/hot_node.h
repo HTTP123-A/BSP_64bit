@@ -7,7 +7,7 @@
 namespace hot {
 struct Matrix { float row[4][4]; };
 struct Sphere { Vec3 centre; float radius; };
-struct Plane { Vec3 normal; float distance, unknown10; };
+struct Plane { Vec3 normal; float distance; u32 kind; };                 // ? kind: 7 = a side of a camera's view
 struct PlaneSet { Plane planes[16]; s32 count; };
 AT(PlaneSet, count, 0x140);
 

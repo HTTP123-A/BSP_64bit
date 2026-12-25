@@ -60,6 +60,7 @@ inline void __fastcall pushHeapByName(PageSlot* heap, int32_t hole, int32_t top,
     heap[hole] = added;
 }
 
+inline int32_t pointerPicture = 0;                                       // 1: the pointer is over a widget that takes it
 // finds the widget under the pointer in the visible pages; with the mouse button (device slot
 // 28h: pressed, a guess) the found widget's slot 68h is called
 inline void __fastcall hitTestPointer(GuiManager* self, int /*edx*/) {
@@ -73,7 +74,8 @@ inline void __fastcall hitTestPointer(GuiManager* self, int /*edx*/) {
         const Vec3 origin = {0.0f, 0.0f, 0.0f};
         game::guiWidgetHitTestRecursive(*page, &origin);
     }
-    if (hit.widget == nullptr || hit.widget->flag84) return;
+    pointerPicture = hit.widget != nullptr && !hit.widget->flag84 ? 1 : 0;   // memreview: asked before the click, which may delete the widget (a row of the options)
+    if (pointerPicture == 0) return;
     const PointerDevice* const device = mouse();
     if (device != nullptr && vcall<bool, 0x28>(device)) vcall<void, 0x68>(hit.widget, 0);   // the game does not test the device (no mouse = crash)
 }
@@ -154,9 +156,7 @@ inline void __fastcall updatePointer(GuiManager* self, int /*edx*/) {
     game::guiWidgetSetLocalXYAndBounds(self->cursor, self->pointer.x, insideY);
 
     game::guiManagerHitTestPointer(self);
-    const GuiWidget* const under = hitTest().widget;
-    const int32_t picture = under != nullptr && !under->flag84 ? 1 : 0;
-    vcall<void, 0x88>(self->cursor, picture, 0, 1.0f);
+    vcall<void, 0x88>(self->cursor, pointerPicture, 0, 1.0f);
 }
 
 // looks straight at the GUI plane, moved by half a pixel, and hands the camera with a named pass

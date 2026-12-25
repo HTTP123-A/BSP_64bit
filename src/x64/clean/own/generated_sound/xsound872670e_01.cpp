@@ -1,6 +1,7 @@
 // xsound872670e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsound872670e_calls.h"
+#include "own/script/dead_unit.h"
 
 namespace game::xsound872670e {
 namespace {
@@ -49,7 +50,7 @@ Object_7* LuaBinding_EnableEngineSound(LuaBinding* self) {
     struct { LuaObject part; u8 rest[16]; } luaObject3_{};
     LuaObject& luaObject3 = luaObject3_.part;
     const bool boolean = exe::LuaObject_GetBoolean(exe::LuaObject_ArgumentAt(&luaObject, &luaObject3, 1));
-    fromLuaTable->field_9C4 = boolean;
+    if (!::script::gone(fromLuaTable, "EnableEngineSound")) fromLuaTable->field_9C4 = boolean;
     exe::LuaObject_Destruct(&luaObject3, boolean);
     auto* resultCount = exe::LuaObject_ResultCount(&luaObject);
     exe::LuaObject_Destruct(&luaObject, resultCount);

@@ -7,15 +7,6 @@
 
 namespace game::xrender44bcb0e {
 namespace {
-// 44BCB0
-void NativeString_ConstructCopy(String* self, String* string) {
-    if (self) {
-        self->length = 0;
-        self->characters.address = 0;
-        self->assign(*string);
-    }
-}
-
 // 475A20
 void cloud_mark_dirty(CloudEntity* self) {
     self->field_1A8 = 1;
@@ -515,27 +506,10 @@ void Library_RenderAliasListInsertBefore(Library* self, u32, Object_35* object, 
     (*allocateCopy->field_4.get()).address = addressOf(allocateCopy);
 }
 
-// 4D0990
-Object_38* RenderAliasList_EraseNode(RenderAliasList* self, Object_38* object, s32 arg2, Object_39* object2) {
-    checked::checkIteratorNode(u32(arg2), addressOf(object2));
-    auto* child_0 = object2->field_0.get();
-    if (object2 != self->field_4.get()) {
-        (*object2->field_4.get()).address = addressOf(child_0);
-        object2->field_0->field_4.address = object2->field_4.address;
-        object2->field_8.destroy();
-        exe::free(object2);
-        --self->field_8;
-    }
-    object->field_4.address = addressOf(child_0);
-    object->field_0 = arg2;
-    return object;
-}
-
 // ---- functions whose arguments come in registers
 void enter_4CA1F0(Cpu& c) { enterPrivate(c, 0, [&] { return Game_FinishRenderFrame(incoming<Game*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::other::BSP_NativeString_ConstructCopy), "auto_render", "NativeString_ConstructCopy", GAME_REGISTERS(NativeString_ConstructCopy)},
     {EXE_ROW(fn::render::cloud_mark_dirty), "auto_render", "cloud_mark_dirty", GAME_MEMBER(cloud_mark_dirty)},
     {EXE_ROW(fn::render::BSP_LightingConfiguration_ConstructDefault), "auto_render", "LightingConfiguration_ConstructDefault", GAME_MEMBER(LightingConfiguration_ConstructDefault)},
     {EXE_ROW(fn::render::RenderAliasIterator_Next), "auto_render", "RenderAliasIterator_Next", GAME_MEMBER(RenderAliasIterator_Next)},
@@ -546,14 +520,11 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_Game_Render), "auto_render", "Game_Render", GAME_MEMBER(Game_Render)},
     {EXE_ROW(fn::render::BSP_NativeRenderResourceAliasNode_AllocateCopy), "auto_render", "NativeRenderResourceAliasNode_AllocateCopy", GAME_STDCALL(NativeRenderResourceAliasNode_AllocateCopy)},
     {EXE_ROW(fn::render::Library_RenderAliasListInsertBefore), "auto_render", "Library_RenderAliasListInsertBefore", GAME_MEMBER(Library_RenderAliasListInsertBefore)},
-    {EXE_ROW(fn::render::BSP_RenderAliasList_EraseNode), "auto_render", "RenderAliasList_EraseNode", GAME_MEMBER(RenderAliasList_EraseNode)},
 };
 extern "C" const x32::Fn k3a_004B6800 = GAME_MEMBER(LightingConfiguration_ConstructDefault); extern "C" void k3_004B6800(x32::Cpu& c) { k3a_004B6800(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004BACD0 = GAME_REGISTERS(Lighting_ApplyConfiguration); extern "C" void k3_004BACD0(x32::Cpu& c) { k3a_004BACD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004CE6F0 = GAME_STDCALL(NativeRenderResourceAliasNode_AllocateCopy); extern "C" void k3_004CE6F0(x32::Cpu& c) { k3a_004CE6F0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0044BCB0 = GAME_REGISTERS(NativeString_ConstructCopy); extern "C" void k3_0044BCB0(x32::Cpu& c) { k3a_0044BCB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004C6C30 = GAME_MEMBER(Game_TryBeginRenderFrame); extern "C" void k3_004C6C30(x32::Cpu& c) { k3a_004C6C30(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_004D0990 = GAME_MEMBER(RenderAliasList_EraseNode); extern "C" void k3_004D0990(x32::Cpu& c) { k3a_004D0990(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

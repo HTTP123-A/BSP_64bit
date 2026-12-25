@@ -1,0 +1,64 @@
+{
+ "tag": "us_apc",
+ "glb": "D:/BSP_work/models_1222/stock_upgrade/us_apc/tripo/us_apc_tripo.glb",
+ "out": "D:/BSP_work/models_1222/stock_upgrade/_work/us_apc",
+ "stock": {
+  "lo": [
+   -1.2056107133339538,
+   -0.03628802299499512,
+   -3.2746268808841705
+  ],
+  "hi": [
+   1.2056475073386537,
+   2.873247776468938,
+   3.455788940191269
+  ]
+ },
+ "lod_tris": [
+  10000,
+  1500,
+  300
+ ],
+ "flip": true,
+ "keep_comps": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  8,
+  14,
+  15,
+  22,
+  23,
+  32,
+  34,
+  51,
+  99,
+  100,
+  101,
+  123,
+  124,
+  129,
+  130,
+  133,
+  135,
+  154,
+  157,
+  167,
+  169,
+  189,
+  194,
+  195
+ ],
+ "v2": {
+  "track_comps": [
+   6,
+   190
+  ],
+  "keep_all_lods": true,
+  "far_keep_stock": true,
+  "note": "stock hull kept (all LODs, stock texture); procedural front wheels + tracks replace stock comps 6,190 (track boxes) and 7,192 (wheels)"
+ }
+}

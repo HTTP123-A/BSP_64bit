@@ -60,7 +60,7 @@ at6B8AE0:
     eax -= edi;
     word1C = eax;
     word20 = esi;
-    enter(c, entry - 0x20, game::exe::fn::models::BSP_LuaMachine_RunChunk, game::exe::fn::script::BSP_LuaMachine_RunString + 0x32);  // LuaMachine_RunChunk
+    enter(c, entry - 0x20, game::exe::fn::models::BSP_LuaMachine_RunChunk, game::exe::fn::script::runString + 0x32);  // LuaMachine_RunChunk
     edi = word8;
     esi = word4;
     c.esp = entry + 0x14; return;
@@ -69,7 +69,7 @@ at6B8AE0:
 x32::Rep rows[] = {
     {EXE_ROW(fn::script::BSP_LuaVariantVector_Resize), "auto_script", "LuaVariantVector_Resize", GAME_MEMBER(LuaVariantVector_Resize)},
     {EXE_ROW(fn::script::BSP_LuaVariantVectorHolder_Reset), "auto_script", "LuaVariantVectorHolder_Reset", GAME_MEMBER(LuaVariantVectorHolder_Reset)},
-    {EXE_ROW(fn::script::BSP_LuaMachine_RunString), "auto_script", "LuaMachine_RunString", enter_6B8AD0},
+    {EXE_ROW(fn::script::runString), "auto_script", "LuaMachine_RunString", enter_6B8AD0},
 };
 extern "C" const x32::Fn k3a_006B88E0 = GAME_MEMBER(LuaVariantVector_Resize); extern "C" void k3_006B88E0(x32::Cpu& c) { k3a_006B88E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006B89C0 = GAME_MEMBER(LuaVariantVectorHolder_Reset); extern "C" void k3_006B89C0(x32::Cpu& c) { k3a_006B89C0(c); }   // K3 direct target

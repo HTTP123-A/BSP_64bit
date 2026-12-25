@@ -4,6 +4,7 @@
 # Exit 0 = the build and the runs went; read the lines (the coordinator greps RT PASS and RT PLANT CAUGHT).
 H="$(cd "$(dirname "$0")" && pwd)"; X64="$(cd "$H/../../.." && pwd)"
 MOD="${MOD:-/c/BSP/Battlestation Pacifics/MOD}"; NAME="${LB_NAME:-linux_p_boot}"
+. "$H/play_guard.sh" || exit 75   # 23.12: nothing starts on big while the owner plays on its desktop (play_guard.sh)
 S="$(mktemp -d)"; mkdir -p "$S/x64/clean/linux"
 cp -r "$X64/runtime" "$S/x64/"; cp -r "$X64/clean/linux/boot" "$X64/clean/linux/native" "$S/x64/clean/linux/"
 bash "$MOD/tools/autotest/ub.sh" big "$NAME" "cd x64 && rm -f rt_test && make -j8 -f clean/linux/boot/boot.mk rt_test > rt_make.log 2>&1 || { echo 'RT BUILD FAILED'; grep -E 'error' rt_make.log | head -20 | cut -c1-250; exit 1; }

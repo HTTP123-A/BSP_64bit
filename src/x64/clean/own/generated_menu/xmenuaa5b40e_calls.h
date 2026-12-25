@@ -6,7 +6,7 @@
 
 namespace game::xmenuaa5b40e {
 constexpr u32 kTable_GuiListbox = game::exe::vtable::MenuList;   // table of functions
-constexpr u32 kTable_GuiManager = game::exe::var::rdata::rdata_D5BFCC;   // table of functions
+constexpr u32 kTable_GuiManager = game::exe::vtable::GuiManager;   // table of functions
 constexpr u32 kTable_GuiWidget = game::exe::var::rdata::guiWidgetCopyVtable;   // table of functions
 constexpr u32 kTable_LogicalTextureBase = game::exe::vtable::EffectsCounted;   // table of functions
 constexpr u32 kText_A = game::exe::vtable::NoTable;   // "@$A"
@@ -27,8 +27,8 @@ constexpr u32 kText_Size = game::exe::var::text::Size;   // "Size"
 constexpr u32 kText_Visible = game::exe::var::text::Visible;   // "Visible"
 constexpr u32 kText_WideScreenAlign = game::exe::var::text::WideScreenAlign;   // "WideScreenAlign"
 inline s32& g_F8BC5C = global<s32>(game::exe::var::data::data_F8BC5C);
-inline float& g_F8BC74 = global<float>(game::exe::var::data::data_F8BC74);
-inline float& g_F8BC78 = global<float>(game::exe::var::data::data_F8BC78);
+inline float& g_F8BC74 = global<float>(game::exe::var::menu::pointerX);
+inline float& g_F8BC78 = global<float>(game::exe::var::menu::pointerY);
 inline float& g_F8BCCC = global<float>(game::exe::var::data::data_F8BCCC);
 inline float& g_F8BCD0 = global<float>(game::exe::var::data::data_F8BCD0);
 inline float& g_F8BCD4 = global<float>(game::exe::var::data::data_F8BCD4);

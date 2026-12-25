@@ -16,7 +16,7 @@ constexpr u32 kText_FE_xbox_xsm_saveconfirm = game::exe::var::text::FE_xbox_xsm_
 constexpr u32 kText_Options = game::exe::var::text::Options;   // "_Options"
 constexpr u32 kText_arrow_left_Icon = game::exe::var::text::arrow_left_Icon;   // "arrow_left_Icon"
 constexpr u32 kText_arrow_right_Icon = game::exe::var::text::arrow_right_Icon;   // "arrow_right_Icon"
-constexpr u32 kText_d = game::exe::var::rdata::rdata_CE3A34;   // "%d"
+constexpr u32 kText_d = game::exe::var::text::formatOfInteger;   // "%d"
 constexpr u32 kText_dodgeListboxAutoControl_Group = game::exe::var::text::dodgeListboxAutoControl_Group;   // "dodgeListboxAutoControl_Group"
 constexpr u32 kText_globals_accept = game::exe::var::text::globals_accept;   // "globals.accept"
 constexpr u32 kText_globals_back = game::exe::var::text::globals_back;   // "globals.back"
@@ -36,7 +36,7 @@ inline Ref<Object_10>& g_E198C4 = global<Ref<Object_10>>(game::exe::var::view);
 inline u8& g_F88A30 = global<u8>(game::exe::var::data::gamepadPresent);
 inline Ref<OptionsScreen>& g_F8ABE8 = global<Ref<OptionsScreen>>(game::exe::var::users);
 namespace exe {
-inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, self); }
+inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::users::hasSelectedUser, self); }
 inline s32 function_A4C2D0(Word a1) { return callVia<s32>(k3_00A4C2D0, game::exe::fn::menu::soundAnswerCall, 0, {a1}); }
 inline GuiWidget* STL_inst(Word self, Word a1) { return callVia<GuiWidget*>(k3_00A9BE00, game::exe::fn::other::STL_inst_00a9be00, self, {a1}); }
 inline s32 GuiManager_LoadPage(Word self, Word ebx_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::weaponGroups::loadPage, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3}); }

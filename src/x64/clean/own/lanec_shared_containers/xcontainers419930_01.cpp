@@ -44,12 +44,6 @@ void STL_Pod8Range_CopyBackward(Object_18* object, Object_18* object2, s32 arg3)
     }
 }
 
-// 427AE0
-s32 ControlBindingVector_ElementAddress(Object_34* self, s32 arg1) {
-    checked::checkIndexShift<3>(self, u32(arg1));
-    return s32(u32(self->field_4) + u32(arg1) * 8);
-}
-
 // 44DA70
 Object_31* DialogRecordVector_CopyConstruct(Object_31* self, Object_32* object) {
     const u32 value_4 = object->field_4;
@@ -203,7 +197,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::app::STL_Pod8Range_UninitializedCopy_00419930), "lanec_shared_containers", "STL_Pod8Range_UninitializedCopy", GAME_REGISTERS(STL_Pod8Range_UninitializedCopy)},
     {EXE_ROW(fn::other::STL_Pod8Range_Fill_0041C580), "lanec_shared_containers", "STL_Pod8Range_Fill", GAME_CDECL(STL_Pod8Range_Fill)},
     {EXE_ROW(fn::other::STL_Pod8Range_CopyBackward_0041D9F0), "lanec_shared_containers", "STL_Pod8Range_CopyBackward", GAME_CDECL(STL_Pod8Range_CopyBackward)},
-    {EXE_ROW(fn::menu::fn_427AE0), "lanec_shared_containers", "ControlBindingVector_ElementAddress", GAME_MEMBER(ControlBindingVector_ElementAddress)},
     {EXE_ROW(fn::other::STL_inst_0044da70), "lanec_shared_containers", "DialogRecordVector_CopyConstruct", GAME_MEMBER(DialogRecordVector_CopyConstruct)},
     {EXE_ROW(fn::network::STL_Tree_Buynode_TreeValue), "lanec_shared_containers", "STL_Tree_Buynode_TreeValue", GAME_STDCALL(STL_Tree_Buynode_TreeValue)},
     {EXE_ROW(fn::network::STL_StringPresetPair_CopyConstruct), "lanec_shared_containers", "STL_StringPresetPair_CopyConstruct", GAME_MEMBER(STL_StringPresetPair_CopyConstruct)},
@@ -218,7 +211,6 @@ x32::Rep rows[] = {
 extern "C" const x32::Fn k3a_00419930 = GAME_REGISTERS(STL_Pod8Range_UninitializedCopy); extern "C" void k3_00419930(x32::Cpu& c) { k3a_00419930(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0041C580 = GAME_CDECL(STL_Pod8Range_Fill); extern "C" void k3_0041C580(x32::Cpu& c) { k3a_0041C580(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0041D9F0 = GAME_CDECL(STL_Pod8Range_CopyBackward); extern "C" void k3_0041D9F0(x32::Cpu& c) { k3a_0041D9F0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00427AE0 = GAME_MEMBER(ControlBindingVector_ElementAddress); extern "C" void k3_00427AE0(x32::Cpu& c) { k3a_00427AE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0044DA70 = GAME_MEMBER(DialogRecordVector_CopyConstruct); extern "C" void k3_0044DA70(x32::Cpu& c) { k3a_0044DA70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006A3200 = GAME_REGISTERS(STL_StringVectorRange_TransferToEmpty); extern "C" void k3_006A3200(x32::Cpu& c) { k3a_006A3200(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007CD430 = GAME_REGISTERS(STL_DestroyRange); extern "C" void k3_007CD430(x32::Cpu& c) { k3a_007CD430(c); }   // K3 direct target

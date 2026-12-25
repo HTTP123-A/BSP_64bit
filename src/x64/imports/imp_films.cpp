@@ -16,6 +16,7 @@ int on() { static const int v = live("films", 0); return v; }
 bool start() {
     if (g_state) return g_state == 1; g_state = 2; namespace fs = std::filesystem; const fs::path d(x32::home());   // runtime/home.cpp
     for (const char* t : media::kBinkLib) { std::error_code e; const fs::path p = fs::absolute(d / t, e); if (e || !fs::is_regular_file(p, e)) continue; if (g_dll.load(p.c_str())) { g_state = 1; glog("films: %s", media::utf8(p.wstring()).c_str()); return true; } }
+    if (media::kBinkByName && g_dll.load(media::kBinkByName)) { g_state = 1; glog("films: %s", media::kBinkByName); return true; }
     glog("films: %s is missing or not usable. It belongs beside boot.exe or in imports/films/bink64. All films are skipped", media::kBinkLib[0]); return false;
 }
 Film* film(Cpu& c, const char* what) { auto k = g_f.find(A(0)); if (k != g_f.end()) return k->second.get(); if (A(0)) gstop(&c, "Bink: %s without an open film", what); return nullptr; }

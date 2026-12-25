@@ -1,0 +1,1 @@
+# shaders of shaders_sm5 that Microsoft's compiler refuses (index row with bytes 0): not drawn on Windows either. One file name a line.

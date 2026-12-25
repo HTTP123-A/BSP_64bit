@@ -1,6 +1,6 @@
 // sonar_arc.h - the sweep of a WWII escort's searchlight sonar ([realism] sonar_arc, job J5 22.12; MOD docs/proposals/SUBMARINE_MODEL_1222.md 2.2).
 // config/game/bsp_ultra.ini, section [realism]; a missing key = the game's (and sub_sensors') behaviour:
-//   sonar_arc=1         against a submerged boat (only where [realism] sub_sensors already hunts: lanec_planes Recon_EvaluateSensors 8048A0),
+//   sonar_arc=1         against a submerged boat (only where [realism] sub_sensors already hunts: ships/detection.cpp, row "sensor" of 8048A0),
 //                       a surface ship's sonar entries (RawType 2) work as two sets:
 //                       - ACTIVE (the entry with an Angle: the arc ahead, +-45 deg in zz_realism_x_recon.lua): a searchlight set (QC, ASDIC 128/144,
 //                         Type 93 / Type 3, QGA) does not hear the whole arc at once. Its beam steps stepDeg per ping across the arc and back;

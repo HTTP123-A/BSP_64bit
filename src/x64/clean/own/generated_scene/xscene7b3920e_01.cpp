@@ -7,12 +7,6 @@
 
 namespace game::xscene7b3920e {
 namespace {
-// 7B3920
-void EntityPath_ActivateLoadPoints(EntityPath* self) {
-    exe::Entity_InheritRaceAndActivate(self);
-    exe::ScenePath_LoadSourceHolder(&self->field_170, self->field_C0);
-}
-
 // 7D05E0
 void Node_AppendChildrenByNamePrefix(Node* self, s32 extra, Object_4* object) {
     struct { Object_5 part; u8 rest[4]; } local2_{};
@@ -192,7 +186,6 @@ bool Profile_TestUnlockRequirements(Profile* self, Object_23* requirements) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::scene::EntityPath_ActivateLoadPoints), "auto_scene", "EntityPath_ActivateLoadPoints", GAME_MEMBER(EntityPath_ActivateLoadPoints)},
     {EXE_ROW(fn::other::BSP_Node_AppendChildrenByNamePrefix), "auto_scene", "Node_AppendChildrenByNamePrefix", GAME_REGISTERS(Node_AppendChildrenByNamePrefix)},
     {EXE_ROW(fn::models::BSP_Model_CollectNumberedNoteNodes), "auto_scene", "Model_CollectNumberedNoteNodes", GAME_REGISTERS(Model_CollectNumberedNoteNodes)},
     {EXE_ROW(fn::other::BSP_World_ClampPointToMapBounds), "auto_scene", "World_ClampPointToMapBounds", GAME_MEMBER(World_ClampPointToMapBounds)},

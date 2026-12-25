@@ -82,8 +82,9 @@ inline float callFloat(Cpu& c, u32 function, std::initializer_list<u32> words, u
     return static_cast<float>(result);
 }
 // function number slot of the object's table
+inline u32 virtualFunction(const void* object, int slot) { return x32::m32(*static_cast<const u32*>(object) + 4 * slot); }
 inline u32 callVirtual(Cpu& c, const void* object, int slot, std::initializer_list<u32> words = {}) {
-    return callGame(c, x32::m32(*static_cast<const u32*>(object) + 4 * slot), words, addressOf(object));
+    return callGame(c, virtualFunction(object, slot), words, addressOf(object));
 }
 inline u32 bitsOf(float f) { return std::bit_cast<u32>(f); }
 // eax after the exe's lahf following an fucompi a, b: the compare's flags in ah (the lifter: SF 0, ZF 40h, PF 4, bit 1 set, CF 1)

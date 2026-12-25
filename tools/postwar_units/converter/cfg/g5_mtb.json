@@ -1,0 +1,25 @@
+{
+ "unit": "g5_mtb",
+ "template": "ships/japan/jap_pt.mmod",
+ "out": "models/ships/ussr/g5_mtb.mmod",
+ "items": {
+  "Jap_PT:hajotest-ep_fizika_00": "drop",
+  "Jap_PT:hajotest_09-fizika_00": "drop",
+  "Jap_PT:hajotest_10-fizika_00": "drop",
+  "Jap_PT:hajotest_11-fizika_00": "drop",
+  "Jap_PT:hajotest_12-fizika_00": "drop",
+  "Jap_PT:hajotest_13-fizika_00": "drop",
+  "Jap_PT:hajotest_17-fizika_00": "drop",
+  "Jap_PT:hajotest_18-fizika_00": "drop",
+  "Jap_PT:hajotest_19-fizika_00": "drop",
+  "Jap_PT:hajotest_20-fizika_00": "drop",
+  "Jap_PT:hajotest_22-fizika_00": "drop",
+  "Jap_PT:hajotest_23-fizika_00": "drop",
+  "Jap_PT:hajotest_26-fizika_00": "drop",
+  "Jap_PT:hajotest_28-fizika_00": "drop"
+ },
+ "mim": {
+  "item": "MeshHolder",
+  "bone": 0
+ }
+}

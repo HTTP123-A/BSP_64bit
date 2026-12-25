@@ -356,16 +356,6 @@ SkyBox* SkyBox_Construct(SkyBox* self, Object_15* object, Atmosphere* atmosphere
     }
 }
 
-// BD2F40
-float RandomThreads_DrawUnsignedFraction(RandomThreads* self) {
-    auto* state = exe::RandomThreads_GetState(self);
-    if (state->guardEnabled != 0 && state->guardAllowed == 0) g_0 = 3;
-    const s32 nextU32 = exe::RandomState_NextU32(state);
-    float x = float(nextU32);
-    if (nextU32 < 0) x += 4.2949673e+09f;
-    return x * 2.3283064e-10f;
-}
-
 // BE3380
 void Profiler_ClearHistory(Profiler* self) {
     std::memset(pointer<void>(self->field_18), 0, u32((g_E15118 * 5 + 250) * 16));
@@ -416,7 +406,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ocean::BSP_SkyBox_SetRotationDegrees), "auto_render", "SkyBox_SetRotationDegrees", GAME_MEMBER(SkyBox_SetRotationDegrees)},
     {EXE_ROW(fn::render::SkyBox_DestructBody), "auto_render", "SkyBox_DestructBody", GAME_MEMBER(SkyBox_DestructBody)},
     {EXE_ROW(fn::ocean::BSP_SkyBox_Construct), "auto_render", "SkyBox_Construct", GAME_MEMBER(SkyBox_Construct)},
-    {EXE_ROW(fn::effects::randomFraction), "auto_render", "RandomThreads_DrawUnsignedFraction", GAME_MEMBER(RandomThreads_DrawUnsignedFraction)},
     {EXE_ROW(fn::render::Profiler_ClearHistory), "auto_render", "Profiler_ClearHistory", GAME_MEMBER(Profiler_ClearHistory)},
     {EXE_ROW(fn::render::ProfilerBase_UnwindDestruct), "auto_render", "ProfilerBase_UnwindDestruct", GAME_MEMBER(ProfilerBase_UnwindDestruct)},
     {EXE_ROW(fn::render::Profiler_Destruct), "auto_render", "Profiler_Destruct", GAME_MEMBER(Profiler_Destruct)},
@@ -425,7 +414,6 @@ x32::Rep rows[] = {
 };
 extern "C" const x32::Fn k3a_00BBF8A0 = GAME_MEMBER(SkyBox_Construct); extern "C" void k3_00BBF8A0(x32::Cpu& c) { k3a_00BBF8A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BBF1A0 = GAME_MEMBER(SkyBox_SetRotationDegrees); extern "C" void k3_00BBF1A0(x32::Cpu& c) { k3a_00BBF1A0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00BD2F40 = GAME_MEMBER(RandomThreads_DrawUnsignedFraction); extern "C" void k3_00BD2F40(x32::Cpu& c) { k3a_00BD2F40(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

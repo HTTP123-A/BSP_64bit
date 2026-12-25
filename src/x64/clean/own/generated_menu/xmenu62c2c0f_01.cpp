@@ -1,6 +1,7 @@
 // xmenu62c2c0f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
+#include "own/menu/objective_pages.h"   // 25.12: objectives of more than one line, rows and frames follow
 #include "xmenu62c2c0f_calls.h"
 
 namespace game::xmenu62c2c0f {
@@ -284,7 +285,7 @@ void RewardsScreen_Enter(RewardsScreen* self) {
         }
         else {
             callVirtual(childByName8, 13 /* SetVisible */, {1});
-            auto* object2 = as<Object_27>(pointer<String>(value29)->characters.get() - 1);
+            auto* object2 = pointer<Object_27>(u32(at<s32>(pointer<String>(value29), 4)) - 1u);   // by hand: the number of the medal, 0 = none; no address (it went through the check of a pointer at 0 and 1)
             local5.field_188.field_0.address = addressOf(object2);
             local5.field_3DC.field_0.address = 0;
             auto* object3 = s32(addressOf(object2)) > 0 ? &local5.field_188 : &local5.field_3DC;
@@ -762,7 +763,7 @@ void RewardsScreen_Enter(RewardsScreen* self) {
                     exe::NativeString_Assign(&local5.field_5C0, kText_primary_Text);
                     checked::checkIterator(u32(value59) != at<u32>(value53, 4));
                     const s32 substring = exe::NativeString_Substring(value59 + 12, &local5.field_7D0, 1, 0x7fffffff);
-                    exe::GuiText_SetEllipsizedSource(exe::GuiWidget_FindChildByName(cloneSubtree4, &local5.field_5C0, 1), rewardsScreen, substring, -1.0f, 1);
+                    exe::GuiText_SetLocalisedSource(exe::GuiWidget_FindChildByName(cloneSubtree4, &local5.field_5C0, 1), rewardsScreen, substring, 1);   // 25.12: was cut with "..."; now it breaks
                     local5.field_7D0.destroy();
                     local5.field_5C0.destroy();
                     const s32 value60 = at<u8>(&string2, 11) != 0 ? kText_FE_rewards_completed : kText_FE_rewards_failed;
@@ -1127,6 +1128,7 @@ void RewardsScreen_Enter(RewardsScreen* self) {
         }
         local3.field_4 = float(at<float>(&string2, 48) + 0.013888888992369175 + local3.field_4);
     }
+    ::menu::objective_pages::fitResultPage(u32(addressOf(rewardsScreen)));
     auto* missionScoring12 = g_E188A8.get();
     g_E08C8B = 0;
     if (!missionScoring12->items_18CC[454]) {

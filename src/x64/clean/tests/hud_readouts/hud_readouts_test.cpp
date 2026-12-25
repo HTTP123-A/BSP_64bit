@@ -7,6 +7,7 @@
 //   R3 dial: the damage-depth mark turns like the game's depth arrow (650450) at the levels, between them linear, clamped outside
 //   R4 plane: climb line, stall near / stalling / not on the deck
 //   R5 distance: shown km, nautical miles (x 1.852), one decimal below 10
+//   R7 the way of the shells: the arch and the seconds, its colour; of several guns the first that fires is shown, "no way" only when none does
 //   R6 dial marks: periscope level, deepest lever level, damage depth, KillDepth each on the dial only where it reaches; the air face and label
 //      follow [realism] sub_battery (battery face + BATT, else the game's O2 face + AIR)
 //   O1 O2: under water a full store reaches the must-surface limit after (1 - need) x factor x AirRunOutTime whatever the speed, fills on the
@@ -14,21 +15,23 @@
 //   O2 store: one boat per unit, a boat not stepped for 5 s (or time running back) starts full; off = no store
 #define _CRT_SECURE_NO_WARNINGS
 #include "../../own/menu/hud_readouts.h"
+#include "../../own/menu/hud_aim.h"
 #include "../../own/ships/sub_oxygen.h"
 #include <cstdio>
 #include <cstring>
 #include <string>
 #include "../../own/weapons/shell_visuals.h"
+#ifdef _WIN32
 #define NOMINMAX
 #include <windows.h>
 #undef near
+#endif
 
-static const char* g_plant = "";
-static bool planted(const char* name) { return std::strcmp(g_plant, name) == 0; }
+#include "../test_plant.h"
 static int g_fail = 0;
 static void fail(const char* what, const std::string& row) { if (g_fail++ < 30) std::printf("FAIL %s: %s\n", what, row.c_str()); }
 static void same(const char* what, const char* got, const char* want) { if (std::strcmp(got, want)) fail(what, std::string("got \"") + got + "\", want \"" + want + "\""); }
-static bool near(float a, float b, float tol) { return std::fabs(a - b) <= tol; }
+#include "../test_near.h"
 
 static int g_o2 = 1;                                                        // bsp_ultra.ini as shipped: [sub_o2] enabled=1 factor=3
 namespace ultra {
@@ -131,6 +134,28 @@ static void distances() {
     distanceLine(b, sizeof b, -1.0f, 500.0f, false); same("R5 none", b, "--");
 }
 
+static void shellWay() {
+    using namespace hud_aim;
+    char b[32];
+    archLine(b, sizeof b, planted("arch") ? 4.5f : 45.2f); same("R7 arch and seconds", b, "/\\ 45 s");
+    archLine(b, sizeof b, -1.0f); same("R7 arch without a time", b, "/\\");
+    if (markColour(true, false).b != kAmber.b || markColour(false, true).g != kRed.g || markColour(false, false).b != kWhite.b) fail("R7 colours", "");
+    const int own = 0, other = 0;
+    float s = 0.0f;
+    if (readWay(&own, 10.0f, 0.6f, s) != kWays) fail("R7 nothing published", "");
+    publishWay(&own, kWayNone, 0.0f, 10.0f);
+    if (readWay(&own, 10.1f, 0.6f, s) != kWayNone) fail("R7 no way for the only gun", "");
+    publishWay(&own, kWayHigh, 45.0f, 10.0f);
+    if (planted("lastgun")) publishWay(&own, kWayHigh, 0.0f, -1.0f);
+    publishWay(&own, kWayNone, 0.0f, 10.1f);
+    if (readWay(&own, 10.2f, 0.6f, s) != kWayHigh || s != 45.0f) fail("R7 one of two guns throws: its time", std::to_string(s));
+    if (readWay(&own, 10.2f + (planted("stale") ? 0.0f : 5.0f), 0.6f, s) != kWays) fail("R7 old marks go", "");
+    if (readWay(&own, 9.0f, 0.6f, s) != kWays) fail("R7 a new mission: the clock is behind", "");
+    if (readWay(&other, 10.2f, 0.6f, s) != kWays) fail("R7 another ship", "");
+    publishWay(&other, kWayLow, 3.0f, 10.2f);
+    if (readWay(&other, 10.3f, 0.6f, s) != kWayLow) fail("R7 the marks of the ship before are gone", "");
+}
+
 // seconds until a full boat must surface; steps of 0.5 s
 static float toSurface(float runOut, float factor, bool under) {
     sub_oxygen::Boat b;
@@ -195,7 +220,9 @@ static void ticks() {
 }
 
 int main(int argc, char** argv) {
+#ifdef _WIN32
     SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
+#endif
     if (argc > 1) g_plant = argv[1];
     {
         using namespace shell_kinds;
@@ -217,10 +244,11 @@ int main(int argc, char** argv) {
     dial();
     plane();
     distances();
+    shellWay();
     ticks();
     oxygen();
     store();
     if (g_fail) { std::printf("hud_readouts: %d FAILED\n", g_fail); return 1; }
-    std::printf("hud_readouts: R1-R6 and O1-O2 hold\n");
+    std::printf("hud_readouts: R1-R7 and O1-O2 hold\n");
     return 0;
 }

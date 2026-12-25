@@ -7,6 +7,7 @@
 #   Plants: 2) and 3) with the stock libs: the line must be missing (CAUGHT).
 # The stock variant is a copy of the package with the stock libs, its manifest rewritten and the first-start selftest marked done (stock DXVK
 # needs GLIBC 2.38: it would not pass the selftest; it only serves as the reference here, never shipped).
+[ -f "$(dirname "$0")/play_guard.sh" ] && { . "$(dirname "$0")/play_guard.sh" || exit 75; }   # 23.12: no hidden run while the owner plays on big (play_guard.sh; a host without the guard: go)
 L=$HOME/bsp_ci/agents/${LB_NAME:-lxm1}; R=$L/dxvkchk; S=/mnt/bspfast/bsp_native/dxvk-native/lib/x86_64-linux-gnu; rm -rf $R; mkdir -p $R
 cp -r $L/pkg $R/patched; cp -r $L/pkg $R/stock; cp -L $S/libdxvk_d3d11.so.0 $S/libdxvk_dxgi.so.0 $R/stock/lib/
 python3 -B -c "import sys; sys.path.insert(0, '$R/stock/check'); import bsppkg; bsppkg.write_manifest('$R/stock')"

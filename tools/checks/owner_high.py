@@ -5,7 +5,7 @@
 #   python -B tools/checks/owner_high.py log LOG...   grade guest64.log: exactly one "native64: owner heap at 0x<hex>" line, address >= 4 GB, no "owner memory stops" line
 #                                                     (PASS / FAIL; the Lenovo tour calls it; a log without the line FAILS)
 #   python -B tools/checks/owner_high.py unit         build + run src/x64/clean/tests/native64/owner_high_test.cpp (MSVC here, g++ where there is no cl), with and without BSP_CHECK_ADDRESSES
-#   python -B tools/checks/owner_high.py --selftest   grader plants + wiring plant + unit test + the plants of the test (malloc owner, no reservation, no addressOf check): each must FAIL
+#   python -B tools/checks/owner_high.py --selftest   grader plants + wiring plant + unit test + the plants of the test (malloc owner, no reservation, no addressOf check; g++: a mapping for each owner): each must FAIL
 #   The machine can be short of memory for a moment (compilers beside it). Then the test ends with 77 / "no memory", or cl says so: that is neither a pass nor a caught plant.
 #   The case is run again after a pause, TRIES times in all; if it never gets the memory the check is red with "NO MEMORY ... not decided".
 #   (tools/build/player.py runs "--selftest" in its names step)
@@ -80,8 +80,11 @@ def builds(cases):
 def unit():
     bad = 0
     cases = [('plain', ()), ('checked', ('BSP_CHECK_ADDRESSES',))]
+    if tools()[0] == 'g++': cases += [('game', GAME), ('guarded', GUARDED)]
     for (tag, defs), (code, out) in zip(cases, builds(cases)):
         print('owner_high_test (%s): %s' % (tag, out.strip().splitlines()[-1] if out.strip() else '(no output)'))
+        for l in out.splitlines():
+            if l.startswith('mappings:'): print('  ' + l)
         if code is None: print(out); return 1
         if code: bad += 1; print(out[-1500:])
     return 1 if bad else 0
@@ -110,6 +113,13 @@ def plant3(s):
 def plant_low(s):
     a = s.index('    static const auto low =')
     return s[:a] + s[s.index('}', a):]
+
+GAME = ('BSP_LINUX_BOOT',)                                                    # the Linux game (rows.mk without SAN)
+GUARDED = ('BSP_CHECK_ADDRESSES', 'BSP_LINUX_BOOT')                           # a Linux test build without the address sanitizer: size classes, in regions that a cut pointer misses
+def plant_keep(s): return s.replace('ownerRegionEnds(void* at, std::size_t bytes) { munmap(at, bytes); }', 'ownerRegionEnds(void*, std::size_t) {}')   # Linux: the region of a large block is never given back
+def plant_region(s): return s.replace('    return ownerCheckedPage(bytes);', '    return mmap(nullptr, bytes, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);')
+def plant_pages(s): return s.replace(' || !defined(BSP_LINUX_BOOT)', ' || defined(BSP_LINUX_BOOT)')
+def plant_twice(s): return s.replace('        cache.head[bin] = p->next;\n', '')      # a block of the cache is given out again and again
 
 def wiring(main, handles):
     """-> list of what is missing in boot/main.cpp and handles.h"""
@@ -148,6 +158,7 @@ def selftest():
     nopie = kind == 'g++'; lowflags = ['/LARGEADDRESSAWARE:NO'] if kind == 'cl' else []
     cases = [('malloc owner (plant 1)', plant1, (), lowflags, nopie), ('no band (plant 3)', plant3, ('BSP_CHECK_ADDRESSES',), [], False), ('no low guard (plant 3b)', plant_low, ('BSP_CHECK_ADDRESSES',), [], False)]
     if kind == 'cl': cases.append(('no address requirement', plant_floor, (), [], False))
+    if kind == 'g++': cases += [('regions anywhere', plant_region, GUARDED, [], False), ('a mapping for each owner', plant_pages, GUARDED, [], False), ('a block given twice', plant_twice, GAME, [], False), ('large region kept', plant_keep, GAME, [], False)]
     jobs = [('planted_' + change.__name__, defs, [planted_header(change.__name__, change)], link, np)
             for name, change, defs, link, np in cases]
     # plant 2: addressOf without its check (hot.h copy): the abort test fails
@@ -158,8 +169,9 @@ def selftest():
     results = builds(jobs + [('planted_noaddr', ('BSP_CHECK_ADDRESSES',), [d])])
     for (name, change, defs, link, np), (code, out) in zip(cases, results):
         expected = {plant1: 'FAIL owner block below 4 GB', plant_floor: 'FAIL missing 8 GB requirement',
-                    plant3: 'FAIL 4-8 GB guard writable', plant_low: 'FAIL truncated pointer writable'}[change]
-        assert code == 1 and expected in out, 'planted "%s" was not caught by the unit test: exit %s\n%s' % (name, code, out[-800:])
+                    plant3: 'FAIL 4-8 GB guard writable', plant_low: 'FAIL truncated pointer writable',
+                    plant_region: 'FAIL outside truncated pointer guard', plant_pages: 'the game ends at 65530', plant_keep: 'FAIL large region retained', plant_twice: 'FAIL a block was written by another'}[change]
+        assert (code == 1 or code < 0 and change is plant_twice) and expected in out, 'planted "%s" was not caught by the unit test: exit %s\n%s' % (name, code, out[-800:])
         print('owner_high selftest: %s -> test fails: %s' % (name, [l for l in out.splitlines() if expected in l][0][:200]))
     code, out = results[-1]
     assert code not in (None, 2) and code != 0 and 'did not abort' in out, 'planted "addressOf without the check" was not caught: exit %s\n%s' % (code, out[-800:])

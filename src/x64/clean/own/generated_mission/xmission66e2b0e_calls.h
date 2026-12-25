@@ -28,7 +28,7 @@ inline s32 MissionLoad_DecodeTableByStringKey_placed(const void* arguments) { re
 inline s32 MissionLoad_DecodeTableByNumberKey_placed(const void* arguments) { return callPlaced<s32>(game::exe::fn::script::BSP_MissionLoad_DecodeTableByNumberKey, {}, {}, arguments); }
 inline s32 MissionLoad_StripVisitMarks_placed(const void* arguments) { return callPlaced<s32>(game::exe::fn::script::BSP_MissionLoad_StripVisitMarks, {}, {}, arguments); }
 inline s32 XenonSystemManager_FindSlotForInvitee(Word self) { return callVia<s32>(k3_00A3E470, game::exe::fn::other::BSP_XenonSystemManager_FindSlotForInvitee, self); }
-inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, self); }
+inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::users::hasSelectedUser, self); }
 inline s32 XenonSystemManager_GetActiveUserSlot(Word self) { return callVia<s32>(k3_00A3EAC0, game::exe::fn::other::BSP_XenonSystemManager_GetActiveUserSlot, self); }
 inline s32 InputBackend_ActivateDeviceSlot_Provisional(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A91620, game::exe::fn::inputDevices::takeInUse, self, {a1, a2}); }
 inline s32 LuaObject_Construct(Word self) { return callVia<s32>(k3_00B65F50, game::exe::fn::luaObject::construct, self); }

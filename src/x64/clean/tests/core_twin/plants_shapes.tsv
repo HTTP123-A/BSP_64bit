@@ -1,0 +1,82 @@
+smaller: of equal ones the first	own/shared/geometry.cpp	return *b > *a ? *a : *b;	return *b >= *a ? *a : *b;
+smaller: without a number the first	own/shared/geometry.cpp	return *b > *a ? *a : *b;	return *b <= *a ? *b : *a;
+smaller: the larger one	own/shared/geometry.cpp	return *b > *a ? *a : *b;	return *b > *a ? *b : *a;
+larger: of equal ones the first	own/shared/geometry.cpp	return *a > *b ? *a : *b;	return *a >= *b ? *a : *b;
+larger: without a number the first	own/shared/geometry.cpp	return *a > *b ? *a : *b;	return *a <= *b ? *b : *a;
+larger: the smaller one	own/shared/geometry.cpp	return *a > *b ? *a : *b;	return *a > *b ? *b : *a;
+length: no limit	own/shared/geometry.cpp	    return squares > 1e-10 ? std::sqrt(squares) : 0.0f;	    return std::sqrt(squares);
+length: 53 bits on every thread	own/shared/geometry.cpp	squares = worksAt24Bits() ? v->x	squares = false ? v->x
+length: 24 bits on every thread	own/shared/geometry.cpp	squares = worksAt24Bits() ? v->x	squares = true ? v->x
+length: the first part twice	own/shared/geometry.cpp	double{v->x} * v->x + double{v->y} * v->y	double{v->x} * v->x + double{v->x} * v->x
+turn about front: turned the other way	own/shared/geometry.cpp	{{{c, s, 0.0f}, {-s, c, 0.0f}	{{{c, -s, 0.0f}, {s, c, 0.0f}
+turn about front: the front is lost	own/shared/geometry.cpp	{-s, c, 0.0f}, {0.0f, 0.0f, 1.0f}}	{-s, c, 0.0f}, {0.0f, 0.0f, 0.0f}}
+turn about front: the sine of the C library	own/shared/geometry.cpp	    x32::x87_sin(&sine);	    sine = std::sin(angle);
+turn about front: the cosine of the C library	own/shared/geometry.cpp	    x32::x87_cos(&cosine);	    cosine = std::cos(angle);
+turn from angles: 53 bits on every thread	own/shared/geometry.cpp	worksAt24Bits() ? turnFromAnglesAs<float>	false ? turnFromAnglesAs<float>
+turn from angles: 24 bits on every thread (the old version)	own/shared/geometry.cpp	worksAt24Bits() ? turnFromAnglesAs<float>	true ? turnFromAnglesAs<float>
+turn from angles: heading and roll change places	own/shared/geometry.cpp	const auto [sh, ch] = ofAngle(heading);	const auto [sh, ch] = ofAngle(roll);
+turn from angles: the nose goes the other way	own/shared/geometry.cpp	kept(Real{cp} * sh), -sp,	kept(Real{cp} * sh), sp,
+turn from angles: the pitch in right is a float	own/shared/geometry.cpp	const Real rollPitch = Real{sr} * sp,	const Real rollPitch = sr * sp,
+turn from angles: the whole matrix is written	own/shared/geometry.cpp	    setTurn(*m, turnFromAngles(pitch, heading, roll));	    *m = Matrix::of({turnFromAngles(pitch, heading, roll), m->place.v});
+box: 53 bits on every thread (the old version)	own/shared/geometry.cpp	worksAt24Bits() ? touchesBoxAs<float>	false ? touchesBoxAs<float>
+box: 24 bits on every thread	own/shared/geometry.cpp	worksAt24Bits() ? touchesBoxAs<float>	true ? touchesBoxAs<float>
+box: a touched side does not count	own/shared/geometry.cpp	return std::fabs(s.apart) > Real	return std::fabs(s.apart) >= Real
+box: a touched edge does not count	own/shared/geometry.cpp	return std::fabs(across) > Real	return std::fabs(across) >= Real
+box: what is not a number keeps apart	own/shared/geometry.cpp	return std::fabs(s.apart) > Real{std::fabs(s.half)} + s.size;	return !(std::fabs(s.apart) <= Real{std::fabs(s.half)} + s.size);
+box: the way has no size of its own	own/shared/geometry.cpp	Real{std::fabs(s.half)} + s.size	Real{0.0f} + s.size
+box: crosswise to x is not looked at	own/shared/geometry.cpp	return !isApartAcross<Real>(y, z) && 	return 
+box: crosswise to y is not looked at	own/shared/geometry.cpp	 && !isApartAcross<Real>(x, z)	
+box: crosswise to z is not looked at	own/shared/geometry.cpp	 && !isApartAcross<Real>(x, y)	
+box: the sizes change places	own/shared/geometry.cpp	Real{std::fabs(b.half)} * a.size + Real{std::fabs(a.half)} * b.size	Real{std::fabs(b.half)} * b.size + Real{std::fabs(a.half)} * a.size
+furthest point: of equal ones the last	own/physics/hull_building.cpp	!(height > highest)	!(height >= highest)
+furthest point: what is not a number wins	own/physics/hull_building.cpp	!(height > highest)	height <= highest
+furthest point: every point may be used	own/physics/hull_building.cpp	if (!mayBeUsed[i]) continue;	
+furthest point: only a list entry of 1 counts	own/physics/hull_building.cpp	if (!mayBeUsed[i]) continue;	if (mayBeUsed[i] != 1) continue;
+furthest point: must lie on the side of the way	own/physics/hull_building.cpp	best != kNoPoint && !(height > highest)	!(height > highest)
+furthest point: 53 bits on every thread	own/physics/hull_building.cpp	WorkingPrecision{}.single ? furthestPoint<float>	false ? furthestPoint<float>
+furthest point: 24 bits on every thread	own/physics/hull_building.cpp	WorkingPrecision{}.single ? furthestPoint<float>	true ? furthestPoint<float>
+furthest point: summed in another order (the generated version)	own/physics/hull_building.cpp	Real{point.x} * way.x + Real{point.y} * way.y + Real{point.z} * way.z	Real{point.z} * way.z + Real{point.y} * way.y + Real{point.x} * way.x
+furthest point: the last one is forgotten	own/physics/hull_building.cpp	i < count; ++i) {	i < count - 1; ++i) {
+furthest point: one word too many is popped	own/physics/hull_building.cpp	enterPrivate(c, 2,	enterPrivate(c, 3,
+neighbour: only one way round	own/physics/hull_building.cpp	(from == a && to == b) || (from == b && to == a)	from == a && to == b
+neighbour: beyond another edge	own/physics/hull_building.cpp	(i + 2) % 3	i
+neighbour: the third edge is not looked at	own/physics/hull_building.cpp	for (int i = 0; i < 3; ++i)	for (int i = 0; i < 2; ++i)
+neighbour: no edge gives nothing	own/physics/hull_building.cpp	return &global<s32>(exe::var::data::data_E1750C);	return nullptr;
+network: moved without a message	own/ships/network_correction.cpp	    if (!self->isTold) return;	
+network: the last push counts as own speed	own/ships/network_correction.cpp	ownSpeed = {ownSpeed.x - self->correction.x, ownSpeed.z - self->correction.z};	
+network: the place is not guessed on	own/ships/network_correction.cpp	self->toldPlace.x + self->toldSpeed.x * kStep,	self->toldPlace.x,
+network: the heading is not guessed on	own/ships/network_correction.cpp	        self->toldHeading = turnedBy(self->toldHeading, self->toldSpin * kStep);	
+network: guessed on after a message, too	own/ships/network_correction.cpp	    } else {	    } {
+network: another step	own/ships/network_correction.cpp	kStep = 0.05f	kStep = 0.04f
+network: the place now, not in one second	own/ships/network_correction.cpp	here{place.x + ownSpeed.x,	here{place.x,
+network: the whole gap at once	own/ships/network_correction.cpp	kShareOfWay = 0.8f	kShareOfWay = 1.0f
+network: the whole turn at once	own/ships/network_correction.cpp	kShareOfTurn = 0.5f	kShareOfTurn = 1.0f
+network: turned away from the heading over there	own/ships/network_correction.cpp	turnBetween(headingThere, headingHere)	turnBetween(headingHere, headingThere)
+network: x and z of the heading change places	own/ships/network_correction.cpp	double{front.x}, double{front.z}	double{front.z}, double{front.x}
+network: the ship is lifted	own/ships/network_correction.cpp	self->correction.x, 0.0f, self->correction.z	self->correction.x, 1.0f, self->correction.z
+network: the spin is not brought back to a turn	own/ships/network_correction.cpp	turnedBy(motion.spin.y, turn)	motion.spin.y + turn
+waves: a wave without water goes on	own/ships/bow_and_stern_waves.cpp	            stop(wave);	
+waves: stopped after half a second	own/ships/bow_and_stern_waves.cpp	kDrySeconds = 0.8f	kDrySeconds = 0.5f
+waves: stopped at 0.8 seconds, not after	own/ships/bow_and_stern_waves.cpp	isDry > kDrySeconds	isDry >= kDrySeconds
+waves: the time without water is not kept	own/ships/bow_and_stern_waves.cpp	        isDry = 0.0f;	        ;
+waves: water only if the first point is the upper one	own/ships/bow_and_stern_waves.cpp	 || (b > height && height > a)	
+waves: water only if the second point is the upper one	own/ships/bow_and_stern_waves.cpp	(height > b && a > height) || 	
+waves: water at a point counts	own/ships/bow_and_stern_waves.cpp	(b > height && height > a)	(b >= height && height >= a)
+waves: the place of the first point	own/ships/bow_and_stern_waves.cpp	return a + (b - a) * share;	return a;
+waves: 53 bits on every thread	own/ships/bow_and_stern_waves.cpp	WorkingPrecision{}.single ? shareOfWay<float>	false ? shareOfWay<float>
+waves: 24 bits on every thread	own/ships/bow_and_stern_waves.cpp	WorkingPrecision{}.single ? shareOfWay<float>	true ? shareOfWay<float>
+waves: the height of the sea at the second point	own/ships/bow_and_stern_waves.cpp	heightOfSea(a.x, a.z)	heightOfSea(b.x, b.z)
+waves: the world is refreshed every time	own/ships/bow_and_stern_waves.cpp	if (!ship->isWorldKnown) callVia	callVia
+waves: not started again	own/ships/bow_and_stern_waves.cpp	    restart(wave);	
+waves: no speed	own/ships/bow_and_stern_waves.cpp	wave->speed = callVirtualFloat(ship, kSpeedAhead);	
+bow wave: no sea is no matter	own/ships/bow_and_stern_waves.cpp	 || !theSea()) return;	) return;
+bow wave: the rudder is not told	own/ships/bow_and_stern_waves.cpp	    wave->rudder = ship->rudder;	
+bow wave: strength by speed, not by its share	own/ships/bow_and_stern_waves.cpp	1.0f / ship->shipClass->topSpeed	1.0f
+bow wave: points along the mast	own/ships/bow_and_stern_waves.cpp	world.front.v	world.up.v
+bow wave: measures its own movement	own/ships/bow_and_stern_waves.cpp	wave->measuresMovement = 0;	wave->measuresMovement = 1;
+bow wave: width and height change places	own/ships/bow_and_stern_waves.cpp	wave->shipWidth = kind.width;	wave->shipWidth = kind.height;
+bow wave: no length	own/ships/bow_and_stern_waves.cpp	    wave->shipLength = kind.length;	
+stern wave: strength by speed, not by its share	own/ships/bow_and_stern_waves.cpp	1.0f / kind.topSpeed	1.0f
+stern wave: counts the time of the bow	own/ships/bow_and_stern_waves.cpp	ship->sternIsDry, seconds	ship->bowIsDry, seconds
+waves: the place is not set	own/ships/bow_and_stern_waves.cpp	{ callVia(k3_004842C0, exe::fn::shot::touchWater, wave, {&place}); }	{}
+stern wave: has the points of the bow	own/ships/bow_and_stern_waves.cpp	wave, kind.stern,	wave, ship->bow,

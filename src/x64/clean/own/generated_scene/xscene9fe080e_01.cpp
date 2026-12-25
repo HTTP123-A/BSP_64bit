@@ -170,17 +170,6 @@ void* StringMapNodePool_Allocate(StringMapNodePool* self) {
     return p2;
 }
 
-// A9F460
-// to polish: 2 places without a name
-String* NativeString_CopyConstruct(String* self, String* string) {
-    self->length = 0;
-    self->characters.address = 0;
-    self->assign(*string);
-    at<s32>(self, 8) = 0;
-    at<s32>(self, 12) = 0;
-    return self;
-}
-
 // AB7100
 void TMPL_NodeRefRelease(Ref<Node>* self) {
     auto* node = (*self).get();
@@ -205,7 +194,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_KeyCharMap_Translate), "auto_scene", "KeyCharMap_Translate", GAME_MEMBER(KeyCharMap_Translate)},
     {EXE_ROW(fn::menu::visibilityOfNode), "auto_scene", "Node_HierarchyFactor", GAME_MEMBER(Node_HierarchyFactor)},
     {EXE_ROW(fn::other::BSP_StringMapNodePool_Allocate), "auto_scene", "StringMapNodePool_Allocate", GAME_MEMBER(StringMapNodePool_Allocate)},
-    {EXE_ROW(fn::other::BSP_NativeString_CopyConstruct_00a9f460), "auto_scene", "NativeString_CopyConstruct", GAME_MEMBER(NativeString_CopyConstruct)},
     {EXE_ROW(fn::scene::TMPL_NodeRefRelease), "auto_scene", "TMPL_NodeRefRelease", GAME_MEMBER(TMPL_NodeRefRelease)},
     {EXE_ROW(fn::scene::Terrain_ZeroSample), "auto_scene", "Terrain_ZeroSample", GAME_STDCALL(Terrain_ZeroSample)},
 };
@@ -214,7 +202,6 @@ extern "C" const x32::Fn k3a_00A77EF0 = GAME_MEMBER(DialogChannelRecord_Copy); e
 extern "C" const x32::Fn k3a_00A78DC0 = GAME_MEMBER(DialogChannelRecords_Reserve); extern "C" void k3_00A78DC0(x32::Cpu& c) { k3a_00A78DC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A9ABD0 = GAME_MEMBER(Node_HierarchyFactor); extern "C" void k3_00A9ABD0(x32::Cpu& c) { k3a_00A9ABD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A9F0B0 = GAME_MEMBER(StringMapNodePool_Allocate); extern "C" void k3_00A9F0B0(x32::Cpu& c) { k3a_00A9F0B0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00A9F460 = GAME_MEMBER(NativeString_CopyConstruct); extern "C" void k3_00A9F460(x32::Cpu& c) { k3a_00A9F460(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A96450 = GAME_MEMBER(KeyCharMap_Translate); extern "C" void k3_00A96450(x32::Cpu& c) { k3a_00A96450(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

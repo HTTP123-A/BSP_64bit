@@ -1,12 +1,15 @@
 // hits.cpp - a ship is hit: what the shell does to the hull, to the parts near it, fire and leaks, and what the others are told.
 #include "../shared/owners.h"
 #include "ship_calls.h"
+#include "../shared/exe_fields.h"
 #include "damage_model.h"
+#include "class_name.h"
 #include "../weapons/under_keel.h"
 #include "assault.h"
 #include "own/ships/sub_realism.h"
 #include "../shared/limits.h"
 #include "../fx/hull_decals.h"
+#include "own/weapons/gunnery_log.h"
 #include <cmath>
 
 namespace ships {
@@ -40,8 +43,9 @@ float byDifficulty(const Ship* ship, float damage) {                         // 
     const bool isAlone = game->sessionMode == 0;
     if (isAlone && ship->side != (&game->players[0])[game->localPlayer]->side) return damage;
     constexpr s32 kOfNetworkGames = 2;
-    const auto* const factors = reinterpret_cast<const Ref<const float>*>(cdecl_<const u8*, ::game::exe::fn::score::settings>() + 0x20)->get();
-    return factors[isAlone ? game->difficulty : kOfNetworkGames] * damage;
+    const auto* const list = reinterpret_cast<const Ref<const float>*>(cdecl_<const u8*, ::game::exe::fn::score::settings>() + offsetof(exe_fields::ScoreSettings, damageFactors));   // first, last
+    const s32 place = isAlone ? game->difficulty : kOfNetworkGames;
+    return place >= 0 && place < list[1].get() - list[0].get() ? list[0].get()[place] * damage : damage;   // the game asks the length, too (82708B)
 }
 void rollFromTorpedo(Ship* ship, const Hit* hit) {                           // it heels over, away from the side that was hit
     if (!hit->shooter->is(Kind::Torpedo) || ship->shipClass->mass <= kRollsFrom || isGuest()) return;
@@ -49,7 +53,7 @@ void rollFromTorpedo(Ship* ship, const Hit* hit) {                           // 
     Vec3 room;
     const Vec3 way = *vcall<const Vec3*, exe::slot::entity::velocityOf>(hit->shooter.get(), &room);
     const float length = std::sqrt(dot(way, way));
-    const Vec3 forward = *reinterpret_cast<const Vec3*>(thiscall<const u8*, ::game::exe::fn::object::fieldAt8Accessor>(bodyOf(ship)->physics.get()) + 0x18);
+    const Vec3 forward = *reinterpret_cast<const Vec3*>(thiscall<const u8*, ::game::exe::fn::object::fieldAt8Accessor>(bodyOf(ship)->physics.get()) + offsetof(exe_fields::PhysicsBody, forward));
     const float cross = forward.z * (way.x / length) - forward.x * (way.z / length);
     const float side = cross < 0.0f ? -1.0f : cross > 0.0f ? 1.0f : 0.0f;
     const float roll = side * settings().torpedoRoll * damage * std::pow(ship->shipClass->mass, 1.0f / settings().torpedoRollPower);
@@ -70,6 +74,7 @@ float cappedFire(Ship* ship, float one) {
     if (n.time != now) n = {now, burning, 0.0f};
     const float add = static_cast<float>(damage_model::fireToAdd(std::max(burning, n.base + n.added), one, cap));
     n.added += add;
+    damage_model::noteFire(static_cast<u32>(reinterpret_cast<uintptr_t>(ship)), now, std::max(burning, n.base + n.added));   // the AI's choice of shell (shell_fire.h)
     static std::atomic<int> logged{0};
     if (add < one && logged.fetch_add(1) < damage_model::settings().logHits)
         x32::glog("damage model: fire cap %d on %.0f t: burning %.0f s, a fire %.0f s -> adds %.0f s", cap, ship->shipClass->mass, std::max(burning, n.base + n.added - add), one, add);
@@ -123,7 +128,7 @@ void hitHull(Ship* ship, Hit* hit, const damage_model::Effects& effects) {
     if (damage > 0.0f && effects.flash > 0.0) flashMagazine(ship, hit, damage * static_cast<float>(effects.flash));
     if (ship == owners::playerObject<Ref<Unit>>().get())
         if (Unit* const attacker = thiscall<Unit*, ::game::exe::fn::ship::hitHull>(hit)) {
-            constexpr u32 kShipScreen = 0x78, kHitMarks = 0x18C;
+            constexpr u32 kShipScreen = offsetof(exe_fields::View, shipScreen), kHitMarks = offsetof(exe_fields::ShipScreen, hitMarks);
             auto* const screen = reinterpret_cast<const Ref<u8>*>(reinterpret_cast<const u8*>(owners::view<Ref<Hud>>().get()) + kShipScreen)->get();
             thiscall<void, ::game::exe::fn::hitMarks::add>(screen + kHitMarks, &attacker->place());
         }
@@ -148,28 +153,14 @@ dm::ShipType shipTypeOf(Ship* ship) {
     if (ship->is(static_cast<Kind>(10))) return dm::kCruiser;
     return dm::kOtherShip;
 }
-// the VehicleClass id of the ship's class (class + 70h, damage_model.h classIdIn), checked against the registry list; once per class, logged
+// the VehicleClass id of the ship's class (class_name.h)
 s32 classIdOf(const Ship* ship) {
-    const u32 address = ship->shipClass.address;
-    s32 id = 0;
-    if (dm::knownShipClass(address, &id)) return id;
-    const u8* const cls = reinterpret_cast<const u8*>(ship->shipClass.get());
-    const s32 raw = dm::classIdIn(cls);
-    const u8* const list = cdecl_<const u8*, ::game::exe::fn::mission::unitClasses>();                  // 437F50: +4 the classes, +8 how many
-    const u32* const slots = list ? reinterpret_cast<const Ref<const u32>*>(list + 4)->get() : nullptr;
-    const s32 count = list ? *reinterpret_cast<const s32*>(list + 8) : 0;
-    id = dm::registryHolds(slots, count, raw, address) ? raw : 0;
-    dm::rememberShipClass(address, id);
-    const char* const key = reinterpret_cast<const Ref<const char>*>(cls + 0x54)->get();                   // the name key (mission/checkpoint.cpp)
-    dm::ClassArmour row;
-    if (!id) x32::glog("damage_model: class %d %s -> scheme rule (registry does not hold it at %d)", raw, key ? key : "?", raw);
-    else x32::glog("damage_model: class %d %s -> scheme %s", id, key ? key : "?", dm::classArmour(id, &row) ? row.scheme : "rule (no row)");
-    return id;
+    return class_name::rowOf(ship->shipClass.get(), ship->shipClass.address, [] { return cdecl_<const void*, ::game::exe::fn::mission::unitClasses>(); });
 }
 // the unit that fired a shot (the shot's launcher, as the flight of a shell below), nullptr = none
 Unit* launcherOf(Unit* shot) {
     const auto* origin = vcall<const u8*, exe::slot::entity::origin>(shot);
-    return origin ? const_cast<Unit*>(reinterpret_cast<const Ref<Unit>*>(origin + 0xAC)->get()) : nullptr;
+    return origin ? const_cast<Unit*>(reinterpret_cast<const Ref<Unit>*>(origin + offsetof(exe_fields::ShotOrigin, shooter))->get()) : nullptr;
 }
 // [realism] torpedo_underkeel (weapons/under_keel.h): the smart torpedo of a post-war launcher that meets the hull low (it ran at keel depth,
 // weapons/bombs.h) bursts under the keel: the bubble bends the hull girder, so its factor replaces the torpedo bulkhead one (a bulkhead does not
@@ -232,7 +223,7 @@ dm::Effects judgeShell(Ship* ship, Hit* hit, float armour) {
     Unit* const shot = hit->shooter.get();
     const bool torpedo = shot->is(Kind::Torpedo);
     if (!shot->is(Kind::Bullet) && !torpedo) return {};
-    const void* const shotClass = reinterpret_cast<const Ref<const s32>*>(reinterpret_cast<const u8*>(shot) + 0x174)->get();   // the bullet class
+    const void* const shotClass = reinterpret_cast<const Ref<const s32>*>(reinterpret_cast<const u8*>(shot) + offsetof(exe_fields::Shot, bulletClass))->get();   // the bullet class
     dm::Known shell;
     if (!torpedo && (!shotClass || !dm::known(shotClass, &shell))) return {};
     if (!ship->inverseIsFresh) {
@@ -254,7 +245,7 @@ dm::Effects judgeShell(Ship* ship, Hit* hit, float armour) {
     const double side = flat > 1e-6 ? std::acos(std::min(1.0, across / flat)) : 0.25 * dm::kPi;
     dm::Flight flight{0.7, flat > 1e-6 ? std::atan2(-double{localWay.y}, flat) : 0.2};
     const auto* origin = vcall<const u8*, exe::slot::entity::origin>(shot);
-    if (const Unit* const owner = origin ? reinterpret_cast<const Ref<Unit>*>(origin + 0xAC)->get() : nullptr) {
+    if (const Unit* const owner = origin ? reinterpret_cast<const Ref<Unit>*>(origin + offsetof(exe_fields::ShotOrigin, shooter))->get() : nullptr) {
         const Vec3 from = const_cast<Unit*>(owner)->place();
         const double metres = std::hypot(double{hit->place.x} - from.x, double{hit->place.z} - from.z) * dm::settings().historyPerEngineMetre;
         flight = shell.table.at(metres);
@@ -294,7 +285,7 @@ void judgeAssault(Ship* ship, Hit* hit, float armour) {
     if (!s.losses || !hit->shooter || hit->section == -1 || !hit->shooter->is(Kind::Bullet)) return;
     if (!assault::isCraft(s, dm::classIdIn(reinterpret_cast<const u8*>(ship->shipClass.get())))) return;
     const auto* origin = vcall<const u8*, exe::slot::entity::origin>(hit->shooter.get());
-    Unit* const gun = origin ? reinterpret_cast<const Ref<Unit>*>(origin + 0xAC)->get() : nullptr;                    // the unit that fired
+    Unit* const gun = origin ? reinterpret_cast<const Ref<Unit>*>(origin + offsetof(exe_fields::ShotOrigin, shooter))->get() : nullptr;                    // the unit that fired
     if (!gun || gun->side == ship->side) return;
     if (!gun->is(static_cast<Kind>(assault::kFort)) && !gun->is(static_cast<Kind>(assault::kHeadquarters)) && !gun->is(static_cast<Kind>(assault::kCoastGun))) return;
     const float health = thiscall<float, ::game::exe::fn::entity::health>(gun);
@@ -321,7 +312,7 @@ float hullTopDepthOf(Unit* boat) {
 }
 // ours [damage_fx] hull_decals (fx/hull_decals.h): the mark this hit leaves on the hull, for the renderer. Kind and calibre from the damage model's
 // shell data when it has the class (AP / APHE: a hole, SAP / HE: a scorch), else a scorch sized by the hit's damage; torpedo and bomb by their unit
-static_assert(offsetof(Repair, fire) + 0xA20 == hull_decals::kFireSecondsAt, "hull_decals reads Ship::repair.fire at unit + kFireSecondsAt");
+static_assert(offsetof(Ship, repair) == hull_decals::kRepairAt, "hull_decals asks fn_939F70 of the Repair at unit + kRepairAt");
 void markHull(Ship* ship, const Hit* hit) {
     if (!hull_decals::settings().enabled || !hit->shooter || ship->is(Kind::Submarine)) return;
     Unit* const shot = hit->shooter.get();
@@ -330,7 +321,7 @@ void markHull(Ship* ship, const Hit* hit) {
     if (shot->is(Kind::Torpedo)) kind = hulldecal::kTorpedo;
     else if (shot->is(Kind::Bomb)) kind = hulldecal::kBomb;
     else if (shot->is(Kind::Bullet)) {
-        const void* const shotClass = reinterpret_cast<const Ref<const s32>*>(reinterpret_cast<const u8*>(shot) + 0x174)->get();   // as judgeShell (fix23: damage_model keys by class pointer)
+        const void* const shotClass = reinterpret_cast<const Ref<const s32>*>(reinterpret_cast<const u8*>(shot) + offsetof(exe_fields::Shot, bulletClass))->get();   // as judgeShell (fix23: damage_model keys by class pointer)
         dm::Known shell;
         if (shotClass && dm::known(shotClass, &shell)) {
             calibre = static_cast<float>(shell.shell.calibre);
@@ -342,6 +333,21 @@ void markHull(Ship* ship, const Hit* hit) {
     const Box& box = ship->shipClass->model->box;
     const float place[3] = {hit->place.x, hit->place.y, hit->place.z}, along[3] = {way.x, way.y, way.z};
     hull_decals::onHit(static_cast<u32>(reinterpret_cast<uintptr_t>(ship)), place, along, kind, calibre, hit->hullDamage, hit->valueA > 0.0f, box.high.x - box.low.x);
+}
+// ours [realism] gunnery_log (weapons/gunnery_log.h): a ship's shell hit a ship of the other side
+void logGunnery(const Ship* ship, const Hit* hit) {
+    if (!gunnery_log::isOn() || !hit->shooter || !sub_realism::isGunShell(shellKindOf(hit->shooter.get()))) return;
+    const auto* origin = vcall<const u8*, exe::slot::entity::origin>(hit->shooter.get());
+    Unit* const by = origin ? const_cast<Unit*>(reinterpret_cast<const Ref<Unit>*>(origin + offsetof(exe_fields::ShotOrigin, shooter))->get()) : nullptr;
+    if (!by || !by->is(Kind::Ship) || by->side == ship->side) return;
+    const auto& cls = gunnery_log::seenAs<gunnery_log::ClassOfShip>(static_cast<Ship*>(by)->shipClass.get());
+    const bool cruiser = by->is(static_cast<Kind>(realism::kCruiserKind));
+    const gunnery_log::Shooter shooter{by->side, realism::typeOf(by->is(static_cast<Kind>(realism::kDestroyerKind)), cruiser, cruiser && cls.isHeavyCruiser != 0, by->is(static_cast<Kind>(realism::kBattleShipKind))),
+                                       0, cls.id};
+    const float range = gunnery_log::seenAs<gunnery_log::ClassOfShell>(reinterpret_cast<const ShellOfShot*>(hit->shooter.get())->shellClass.get()).range;
+    const float longest = gunnery_log::seenAs<gunnery_log::GunsOfUnit>(by).artilleryRange;
+    const Vec3 from = by->place();
+    gunnery_log::hit(shooter, gameTime(), std::hypot(hit->place.x - from.x, hit->place.z - from.z), range, realism::mainBattery(range, longest), hit->hullDamage);
 }
 void takeHit(Ship* ship, Hit* hit) {
     if (hit->shooter && hit->shooter->is(kDepthCharge) && !ship->is(Kind::Submarine)) return;
@@ -355,6 +361,7 @@ void takeHit(Ship* ship, Hit* hit) {
     const float armourHere = hit->place.y < 0.0f ? vcall<float, exe::slot::shipClass::underwaterArmour>(ship->shipClass.get()) : ship->armour;
     const dm::Effects effects = judgeShell(ship, hit, armourHere);
     judgeAssault(ship, hit, armourHere);
+    logGunnery(ship, hit);
     if (hit->section != -1) hitHull(ship, hit, effects);
     markHull(ship, hit);                                                      // ours [damage_fx] hull_decals (after hitHull: its fire is known)
     hitParts(ship, hit);

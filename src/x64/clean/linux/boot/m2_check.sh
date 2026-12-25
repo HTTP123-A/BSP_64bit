@@ -4,6 +4,7 @@
 # frame_N.png> the picture against the Windows golden. M2_PLANT=1: the run was the plant (empty shader cache): must FAIL (CAUGHT). Pictures stay local
 # (scratch folder), never published.
 H="$(cd "$(dirname "$0")" && pwd)"; MOD="${MOD:-/c/BSP/Battlestation Pacifics/MOD}"; T="$(grep -o '^T=[^;]*' "$MOD/tools/autotest/ub.sh" | cut -d= -f2)";   # big, as ub.sh names it
+. "$H/play_guard.sh" || exit 75   # 23.12: nothing starts on big while the owner plays on its desktop (play_guard.sh)
  X64="$(cd "$H/../../.." && pwd)"; RUN="${1:-bsp_ci/agents/${LB_NAME:-lxm1}/x64/runr}"
 D="${M2_DIR:-$(mktemp -d)}"; mkdir -p "$D/m2shots"; rm -f "$D"/m2shots/*
 scp -q "$T:$RUN/m2_out.txt" "$T:$RUN/m2_r4lib.log" "$D/" && scp -q "$T:$RUN/m2shots/*.png" "$D/m2shots/" || { echo "M2 FAIL: no run to fetch"; exit 1; }

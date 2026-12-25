@@ -34,7 +34,7 @@ inline s32 function_B0D1E0(Word self) { return callVia<s32>(k3_00B0D1E0, game::e
 inline s32 Renderer_ReloadChangedResources(Word self) { return callVia<s32>(k3_00B24FB0, game::exe::fn::render::BSP_Renderer_ReloadChangedResources, self); }
 inline s32 ApplicationSingleton_Construct(Word self) { return callVia<s32>(k3_00BEA810, game::exe::fn::app::BSP_ApplicationSingleton_Construct, self); }
 inline s32 Platform_DestructBase(Word self) { return callVia<s32>(k3_00BEA8B0, game::exe::fn::other::BSP_Platform_DestructBase, self); }
-inline s32 TextQueue_Append(Word self, Word a1) { return callVia<s32>(k3_00BED370, game::exe::fn::hud::BSP_TextQueue_Append, self, {a1}); }
+inline s32 TextQueue_Append(Word self, Word a1) { return callVia<s32>(k3_00BED370, game::exe::fn::text::queueCharacter, self, {a1}); }
 inline PhysicalDirectoryFactory* PhysicalDirectoryFactory_Delete(Word self, Word a1) { return callVia<PhysicalDirectoryFactory*>(k3_00BED950, game::exe::fn::other::BSP_PhysicalDirectoryFactory_Delete, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 function_C2DDD0(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::other::fn_C2DDD0, 0, {a1, a2, a3}); }

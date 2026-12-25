@@ -65,7 +65,7 @@ inline constexpr TypeInfo kTypes[7] = {
 // exe addresses (vanilla Steam exe = BSP_Modded exe in these functions; checked by the hook against the bytes)
 namespace exe {
 constexpr uint32_t Resolve = ::game::exe::fn::weapons::BSP_DeviceClass_ResolveFromLua, World = ::game::exe::var::theGame, WorldLuaOwner = 0x1A0C, Registry = ::game::exe::fn::weapons::BSP_DeviceClassRegistry_GetSingleton,
-                   RegistryResize = ::game::exe::fn::weapons::BSP_DeviceClassRegistry_ResizeSlots, OperatorNew = ::game::exe::fn::crt::newMemory, StrDup = ::game::exe::fn::other::BSP_NativeString_Duplicate, NsResize = ::game::exe::fn::other::BSP_NativeString_Resize,
+                   RegistryResize = ::game::exe::fn::weapons::BSP_DeviceClassRegistry_ResizeSlots, OperatorNew = ::game::exe::fn::crt::newMemory, StrDup = ::game::exe::fn::text::duplicateOnHeap, NsResize = ::game::exe::fn::other::BSP_NativeString_Resize,
                    NsFromCStr = ::game::exe::fn::other::BSP_NativeString_Assign, NsFree = ::game::exe::fn::other::BSP_NativeString_DestroyStorage, SecPushBack = ::game::exe::fn::other::BSP_DamageableSectionVector_Append, FakeResize = ::game::exe::fn::other::resize_native_damageable_fake_effect_vector_0087,
                    EmberIndex = ::game::exe::fn::script::STL_DamageableCrewTree_Subscript_0087B750, BulletsResize = ::game::exe::fn::weapons::BSP_GunRecordArray_Resize, Effect = ::game::exe::fn::units::effectByName, EffectByName = ::game::exe::fn::other::BSP_EffectHandle_AcquireByName,
                    Mesh = ::game::exe::fn::effect::load, BulletClass = ::game::exe::fn::weapons::BSP_BulletClass_GetOrCreate, Soldier = ::game::exe::fn::other::SoldierClass_GetOrLoad_004B1400, LuaGlobals = ::game::exe::fn::lua::globals,

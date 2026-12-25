@@ -227,16 +227,6 @@ s32 Win32Platform_HandleMessage(Object_3* object, s32 arg2, u32 arg3, s32 arg4, 
     }
 }
 
-// BED950
-PhysicalDirectoryFactory* PhysicalDirectoryFactory_Delete(PhysicalDirectoryFactory* self, u32 arg1) {
-    auto* p = !self ? nullptr : &self->actualFactoryPublication0109dbe8;
-    g_109DBE8 = 0;
-    *p = kText_A;
-    self->actualManagerPublication01090aa0 = kTable_FileStoreFactory;
-    if (arg1 & 1) exe::free(self);
-    return self;
-}
-
 // BEDAE0
 void FrameClock_Pause(FrameClock* self) {
     if (self->paused != 0) return;
@@ -267,13 +257,11 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mixed::Win32Platform_ApplyWindowMode), "auto_mixed", "Win32Platform_ApplyWindowMode", GAME_MEMBER(Win32Platform_ApplyWindowMode)},
     {EXE_ROW(fn::mixed::Win32Platform_GetWindowStyle_Provisional), "auto_mixed", "Win32Platform_GetWindowStyle_Provisional", GAME_STDCALL(Win32Platform_GetWindowStyle_Provisional)},
     {EXE_ROW(fn::mixed::Win32Platform_HandleMessage), "auto_mixed", "Win32Platform_HandleMessage", GAME_STDCALL(Win32Platform_HandleMessage)},
-    {EXE_ROW(fn::other::BSP_PhysicalDirectoryFactory_Delete), "auto_mixed", "PhysicalDirectoryFactory_Delete", GAME_MEMBER(PhysicalDirectoryFactory_Delete)},
     {EXE_ROW(fn::mixed::FrameClock_Pause), "auto_mixed", "FrameClock_Pause", GAME_MEMBER(FrameClock_Pause)},
     {EXE_ROW(fn::mixed::FrameClock_EnableFixedMilliseconds), "auto_mixed", "FrameClock_EnableFixedMilliseconds", GAME_MEMBER(FrameClock_EnableFixedMilliseconds)},
 };
 extern "C" const x32::Fn k3a_00BEA970 = GAME_MEMBER(ApplicationLoop_Construct); extern "C" void k3_00BEA970(x32::Cpu& c) { k3a_00BEA970(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BEA990 = GAME_MEMBER(function_BEA990); extern "C" void k3_00BEA990(x32::Cpu& c) { k3a_00BEA990(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00BED950 = GAME_MEMBER(PhysicalDirectoryFactory_Delete); extern "C" void k3_00BED950(x32::Cpu& c) { k3a_00BED950(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

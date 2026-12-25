@@ -8,12 +8,13 @@
 -- it is hit (45 s); then 4 minutes on Takanami only; its destroyers' torpedoes do not run (history: all missed). A cruiser counts as out
 -- of action when sunk or below half hull. Balance (flights R2-R5: the destroyers died in 100 s of gun duel, no torpedo hit): no flagship
 -- loss rule, 4 of 8 must survive; crews Elite vs Rookie; TF 67 does not evade torpedoes and only sees Takanami and ships within 2 km
--- (forced recon); TF 67 skill normal; until 5 min into the fight the unseen destroyers keep 35 % hull (SetInvincible floor, not Takanami);
+-- (forced recon), and gives attack orders only against those (ng2_balance: before, the orders named the nearest destroyer, seen or not:
+-- 4 of 6 flights lost, up to four destroyers sunk in 100 s from about 3 km; after: 8 of 9 won); TF 67 skill normal; until 5 min into the fight the unseen destroyers keep 35 % hull (SetInvincible floor, not Takanami);
 -- the Japanese destroyers are told to use torpedoes once the fight starts.
 -- Every visible text is in NMT (the layer translates exactly these strings, tools/newmis/loc.tsv).
 
 NMT = {
-	obj1 = "Put at least two of the five American cruisers out of action (sunk or below half hull)",
+	obj1 = "Sink or cripple (below half hull) at least two of the five US cruisers within 35 minutes",
 	obj2 = "Keep at least four of your eight destroyers afloat",
 	sec1 = "Sink at least one American cruiser",
 	sec2 = "Do not lose more than one destroyer",
@@ -134,10 +135,10 @@ end
 function luaTassaFadeIn() Blackout(false, "", 1.5) end
 function luaTassaStartDialog() luaTassaDialog("dlg_start") end
 
-function luaTassaNearestIJN(u)
+function luaTassaNearestIJN(u, seen)			-- seen: only those TF 67 sees (luaTassaNight)
 	local best, bd = nil, nil
 	for _, j in ipairs(Mission.IJN) do
-		if not j.Dead then
+		if not j.Dead and (j.Seen or not seen) then
 			local d = luaGetDistance(u, j)
 			if not bd or d < bd then best, bd = j, d end
 		end
@@ -220,15 +221,26 @@ function luaTassaWatch(this, t)
 			for _, v in ipairs(this.USVan) do if v == u then dd = true end end
 			for _, v in ipairs(this.USRear) do if v == u then dd = true end end
 			if not u.Dead and (back or not dd) then
-				UnitFreeAttack(u)
 				if luaTassaOut(u) and GetHpPercentage(u) < 0.5 then
 					-- a crippled cruiser stops fighting and limps towards Tulagi (history: three bows blown off)
 					UnitHoldFire(u)
 					SetShipMaxSpeed(u, 3)
 				else
-					local j = luaTassaNearestIJN(u)
-					if IsInFormation and IsInFormation(u) then LeaveFormation(u) end
-					if j then NavigatorAttackMove(u, j, {}) end
+					-- history: after the first minutes the American ships had no targets left and their fire died away. A ship attacks what
+					-- TF 67 sees; without that a cruiser keeps the course of the force, a destroyer comes back towards the last gun flashes
+					local j = luaTassaNearestIJN(u, true)
+					if j then
+						if IsInFormation and IsInFormation(u) then LeaveFormation(u) end
+						u.Hunting = true
+						UnitFreeAttack(u)
+						NavigatorAttackMove(u, j, {})
+					else
+						UnitFreeFire(u)
+						j = dd and luaTassaNearestIJN(u)
+						if j then NavigatorMoveToPos(u, GetPosition(j))
+						elseif u.Hunting then NavigatorMoveOnPath(u, FindEntity("TF67Route"), PATH_FM_SIMPLE, PATH_SM_JOIN) end
+						u.Hunting = false
+					end
 				end
 			end
 		end

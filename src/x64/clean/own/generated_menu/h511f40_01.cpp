@@ -1,5 +1,8 @@
 // by hand: fix_menu, 15.12.2026; the judge: weak
 #include "h511f40_calls.h"
+#include "own/scene/table_places.h"
+
+namespace menu::order_of_battle { void afterOpen(std::uint32_t screen); void afterUnlocks(std::uint32_t screen); }   // own/menu/order_of_battle.cpp (unitsel 23.12)
 
 namespace game::h511f40 {
 namespace {
@@ -34,10 +37,12 @@ void TacticalLibraryScreen_Enter(TacticalLibraryScreen* self) {
                 if (self->field_A4 == 0) {
                     self->view = 5;
                     exe::TacticalLibraryScreen_OpenEntryAsOrderOfBattle(self, child_9C, value_A0);
+                    ::menu::order_of_battle::afterOpen(addressOf(self));   // unitsel: the upgrades a row may offer (carrier, side)
                 }
                 else {
                     self->view = 6;
                     exe::TacticalLibraryScreen_OpenEntryAsUnlocks(self, child_9C, value_A0, 0);
+                    ::menu::order_of_battle::afterUnlocks(addressOf(self));   // memreview: at most 40 records
                 }
             }
         }
@@ -295,9 +300,9 @@ void TacticalLibraryScreen_Enter(TacticalLibraryScreen* self) {
                 auto* child_8C = child_9C2->field_8C.get();
                 if (!child_8C || value10 >= u32(child_9C2->field_90 - s32(addressOf(child_8C)) >> 2)) break;
                 const s32 indexById = exe::TacticalLibraryEntries_FindIndexById(object2, child_9C2->field_8C.get()[s32(value10)]);
-                auto* child_45 = object2->field_4.get();
-                auto* object3 = &object2->field_4->items_0[indexById];
                 ++value10;
+                if (!::scene::isAcademyPage(indexById, child_9C2->field_8C.get()[s32(value10 - 1)])) continue;   // memreview
+                auto* object3 = &object2->field_4->items_0[indexById];
                 object3->field_44 = 1;
                 at<s32>(&string, 8) = object3->field_40;
             }

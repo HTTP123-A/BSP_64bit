@@ -10,6 +10,7 @@
 namespace flagpk {
 constexpr uint16_t OP_FLAG_INST = 0x1BD;      // Inst[count] (count = record bytes / sizeof(Inst)): flags seen by the game's scene walk this frame
 constexpr uint16_t OP_FLAG_TEX = 0x1BE;       // Tex: texture slot `slot` is this file (sent once per name, before the first Inst that uses it)
+constexpr uint16_t OP_FLAG_VIEW = 0x1BF;      // View: how many flags the game itself had in its main view so far (flaggpu2 24/12), sent apart from the records
 constexpr uint32_t kHostCapFlags = 0x1000;    // R4Header::reserved[r7s::kHostCapsIndex] (B20.8: was 256 = sea scene; ops were 0x1B4 / 0x1B5 = splash foam / sea scene; tools/checks/ring_ids.py)
 constexpr uint32_t kMaxSlots = 16;            // flag textures (texture array slices)
 constexpr uint32_t kMaxInst = 512;            // instances the renderer keeps per frame
@@ -27,9 +28,11 @@ struct Inst {                                 // 96 bytes, world metres, y up
     float droop;                              // rad the fly end hangs down when there is no wind (0 in a breeze)
     float waves;                              // wave lengths along the flag
     uint32_t quality;                         // [flags] quality (1 low .. 3 high): grid of the near level and distances
-    float spare;
+    uint32_t seen;                            // 1 = the game's own bounds test puts it in the main view, within the quality's distance (HLSL: spare, not read)
 };
 struct Tex { uint32_t slot; char path[260]; };
+struct View { uint32_t inView, sent; };         // running totals of the sender (wrap): flags in the main view, records written. inView is counted before a record is built,
+                                              // from the game's node bounds: a record that is lost or stands in the wrong place cannot lower it (flag_wave.h judgeCoverage)
 #pragma pack(pop)
-static_assert(sizeof(Inst) == 96 && sizeof(Tex) == 264, "flag packet layout");
+static_assert(sizeof(Inst) == 96 && sizeof(Tex) == 264 && sizeof(View) == 8, "flag packet layout");
 }  // namespace flagpk

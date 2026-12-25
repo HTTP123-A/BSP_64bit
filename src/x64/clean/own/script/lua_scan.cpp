@@ -10,6 +10,9 @@
 #include "own/shared/game.h"
 #include "own/shared/owners.h"
 #include <cstdio>
+#ifdef _MSC_VER
+#include <share.h>   // _SH_DENYNO; on Linux compat_gcc.h has it
+#endif
 
 namespace x32 { void glog(const char* format, ...); Fn wrap_fn(u32 va, Fn f); }
 
@@ -31,7 +34,7 @@ Address stateOfMission() {
 }
 void scanNow(const char* when, float clock) {
     const auto report = lua_heap::scan(watch.state, Handles::get(), [](const void* object) { return Handles::get().knows(object); });
-    std::FILE* const out = std::fopen("boot\\lua_scan.txt", "a");
+    std::FILE* const out = _fsopen("boot\\lua_scan.txt", "a", _SH_DENYNO);
     char line[300];
     std::snprintf(line, sizeof line, "%s, mission clock %.1f: faults %zu (objects %zu, values %zu, handles %zu, ended %zu, none %zu, fixed %zu; live in the table %zu)", when, clock,
         report.faults.size(), report.objects, report.values, report.handles, report.stale, report.zero, report.fixed, Handles::get().live());

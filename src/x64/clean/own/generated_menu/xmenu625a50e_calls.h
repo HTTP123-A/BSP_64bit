@@ -7,8 +7,8 @@
 namespace game::xmenu625a50e {
 constexpr u32 kTable_BriefingScreen = game::exe::vtable::ListListener;   // table of functions
 constexpr u32 kTable_BriefingScreen_ = game::exe::vtable::WidgetListener;   // table of functions
-constexpr u32 kTable_HudSceneInitScreen = game::exe::var::rdata::rdata_CF569C;   // table of functions
-constexpr u32 kTable_HudSceneInitScreen_ = game::exe::var::rdata::rdata_CF5684;   // table of functions
+constexpr u32 kTable_HudSceneInitScreen = game::exe::vtable::HudSceneInitScreen;   // table of functions
+constexpr u32 kTable_HudSceneInitScreen_ = game::exe::vtable::HudSceneInitObserver;   // table of functions
 constexpr u32 kTable_RewardsScreen = game::exe::var::rdata::rdata_CF50CC;   // table of functions
 constexpr u32 kTable_RewardsScreen_ = game::exe::var::rdata::rdata_CF5098;   // table of functions
 constexpr u32 kText_A_Text = game::exe::var::text::A_Text;   // "A_Text"
@@ -30,7 +30,7 @@ constexpr u32 kText_rank_Text = game::exe::var::text::rank_Text;   // "rank_Text
 constexpr u32 kText_title_Text = game::exe::var::text::title_Text;   // "title_Text"
 constexpr u32 kText_unit_Icon = game::exe::var::text::unit_Icon;   // "unit_Icon"
 inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
-inline u32& g_E0877C = global<u32>(game::exe::var::data::data_E0877C);
+inline u32& g_E0877C = global<u32>(game::exe::var::menu::loadingHint);
 inline s32& g_E08784 = global<s32>(game::exe::var::data::data_E08784);
 inline s32& g_E08788 = global<s32>(game::exe::var::data::data_E08788);
 inline u8& g_E08798 = global<u8>(game::exe::var::data::sideFrameFlag);

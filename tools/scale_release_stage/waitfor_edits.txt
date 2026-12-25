@@ -1,0 +1,650 @@
+Edits of the layer waitfor (waitfor_layer.py; format: mislogic_layer.py). Each block: a step that waited for an event the player can make impossible.
+# W_PLANT: IJN15 IJN25 IJN29 USN06 USN09 USN11 USN14 USN16 USNCV USNRM01
+
+@@ EVERY scripts/global/commandhelpers.lua
+# At a change of phase about 70 scripts mark one ship by its name (SetSelectedUnit(FindEntity("Enterprise"))) and about 75 mark after a film the unit that was marked before it (GetSelectedUnit).
+# Is that ship sunk, or was the player's plane shot down a moment before, the unit is nil: SetSelectedUnit stops with an error, the rest of the function - the next objective, the next attack - never comes, often with a black picture.
+# Now the engine marks the next unit of the player, as it does when the ship he has is sunk.
+# The same with an order to such a unit (IJN13: SetRoleAvailable of the sunk Zuikaku, the second phase never began): it is left out, the rest goes on.
+<<<<
+-- [END SAFE ORDERS]
+====
+-- [END SAFE ORDERS]
+
+-- [SAFE SELECT] a unit that is gone cannot be marked: the next one of the player is
+local SS_select = SetSelectedUnit
+function SetSelectedUnit(unit)
+	if unit == nil or SO_dead(unit) then
+		return ForceSelectUnit()
+	end
+	return SS_select(unit)
+end
+-- an order to a unit that is not there is no order: the rest of the function goes on (a ship that is there and sinking is the engine's business)
+local function SS_wrap(name, two)
+	local orig = _G[name]
+	if type(orig) ~= "function" then
+		return
+	end
+	if two then
+		_G[name] = function(unit, trg, ...)
+			if unit == nil or trg == nil then
+				return nil
+			end
+			return orig(unit, trg, ...)
+		end
+	else
+		_G[name] = function(unit, ...)
+			if unit == nil then
+				return nil
+			end
+			return orig(unit, ...)
+		end
+	end
+end
+for _, name in pairs({ "SetRoleAvailable", "SetSkillLevel", "RepairEnable", "SetForcedReconLevel", "SetAirBaseSlotCount", "AddAirBasePlanes", "AddAirBaseStock", "SetGuiName", "SetShipSpeed", "SetShipMaxSpeed", "DisbandFormation", "AddDamage", "SetFailure" }) do SS_wrap(name, false) end
+for _, name in pairs({ "PilotSetTarget", "JoinFormation", "EntityTurnToEntity" }) do SS_wrap(name, true) end
+-- [END SAFE SELECT]
+>>>>
+
+@@ USN01 usn/usn_1_marshall.lua
+# The main attack waited for a bomb, torpedo or rocket on the leading ship. The scouts have one bomb each, guns stop at the floor of SetInvincible (0.1), so a bomb on another ship left the player with nothing to do.
+# Now the first blow against ANY ship of the convoy starts it, or a ship shot down to half its health by any weapon, or scouts that are empty or gone; the film shows the ship that was hit. "Hit the enemy convoy leader!" stays as advice.
+<<<<
+			-- the scouts dropped everything and no bomb hit the leader: the main attack comes all the same
+			if IsListenerActive("hit", "ConLeadListener") and Mission.ScoutBomba and (Mission.ScoutBomba.Dead or GetProperty(Mission.ScoutBomba, "ammoType") == 0) then
+
+				-- 15 s for the bombs on their way down
+				Mission.ScoutEmpty = Mission.ScoutEmpty or GameTime()
+
+				if GameTime() - Mission.ScoutEmpty > 15 then
+
+					luaConLeadHit()
+
+				end
+
+			end
+====
+			if IsListenerActive("hit", "ConLeadListener") then
+
+				-- guns do it too: a ship of the convoy at half its health
+				local struck
+
+				for idx,unit in pairs(luaRemoveDeadsFromTable(Mission.Convoy)) do
+
+					if not struck and GetHpPercentage(unit) < 0.5 then
+
+						struck = unit
+
+					end
+
+				end
+
+				if struck then
+
+					luaConLeadHit(struck)
+
+				-- the scouts dropped everything and hit nothing, or they are gone: the main attack comes all the same
+				elseif not Mission.ScoutBomba or Mission.ScoutBomba.Dead or GetProperty(Mission.ScoutBomba, "ammoType") == 0 then
+
+					-- 15 s for the bombs on their way down
+					Mission.ScoutEmpty = Mission.ScoutEmpty or GameTime()
+
+					if GameTime() - Mission.ScoutEmpty > 15 then
+
+						luaConLeadHit(Mission.ConLeader)
+
+					end
+
+				end
+
+			end
+>>>>
+<<<<
+		["target"] = {Mission.ConLeader}, -- entityk akiken a listener aktiv
+====
+		["target"] = Mission.Convoy, -- any ship of the convoy
+>>>>
+<<<<
+function luaConLeadHit()
+
+	HideScoreDisplay(1,0)
+====
+function luaConLeadHit(struck)
+
+	-- two bombs can hit in the same moment
+	if Mission.MainAttack then
+
+		return
+
+	end
+
+	HideScoreDisplay(1,0)
+>>>>
+<<<< in luaConLeadHit
+	local trg1 = Mission.ConLeader
+====
+	local trg1 = struck
+>>>>
+# The Katori sunk by the scouts before the main attack: her health was asked for ever after, an error at every check of the objectives, and she was "spotted" at the bottom of the sea.
+<<<<
+				if hp < 0.2 and not Mission.KatMoviePlayed then
+====
+				if hp and hp < 0.2 and not Mission.KatMoviePlayed then
+>>>>
+<<<<
+function luaKatoriSpotted()
+	
+====
+function luaKatoriSpotted()
+
+	if Mission.Katori.Dead then
+
+		return
+
+	end
+
+>>>>
+
+@@ USN14 usn/usn_14_phil_sea.lua
+# The air battle waited for a torpedo of the Albacore on the Taiho; all ships there stop at 0.75 of their health, so with her torpedoes gone (on other ships, or missed) nothing went on. Now it begins all the same, 90 s after the last one left.
+<<<<
+			if Mission.Albacore.Dead and IsListenerActive("hit", "TaihoHit") then
+
+				luaMissionFailed()
+				return
+
+			end
+====
+			if Mission.Albacore.Dead and IsListenerActive("hit", "TaihoHit") then
+
+				luaMissionFailed()
+				return
+
+			end
+
+			if IsListenerActive("hit", "TaihoHit") and GetProperty(Mission.Albacore, "TorpedoStock") == 0 then
+
+				-- 90 s for the torpedoes on their way
+				Mission.AlbacoreEmpty = Mission.AlbacoreEmpty or GameTime()
+	
+				if GameTime() - Mission.AlbacoreEmpty > 90 then
+	
+					luaTaihoHit()
+	
+				end
+
+			end
+>>>>
+
+@@ JM06 cotp-ijn/prcpijn/jm06.lua
+# The radio call of the hospital ship under fire waited for the weapon "ARTILLERY". No hit carries that name (shells are LIGHT-, MEDIUM- or HEAVYARTILLERY), so only a torpedo brought it.
+<<<<
+		["attackType"] = {"TORPEDO","ARTILLERY"}, -- BulletClasses.lua-ban a "Type" kulcsnal lathato pl Artillery ("" nelkul)
+====
+		["attackType"] = {"TORPEDO","LIGHTARTILLERY","MEDIUMARTILLERY","HEAVYARTILLERY"}, -- BulletClasses.lua-ban a "Type" kulcsnal lathato pl Artillery ("" nelkul)
+>>>>
+
+@@ USN03 usn/lomp/02_holding_ceylon.lua
+# The submarines were placed by the position of "Cargo 1" and "Cargo 2": a bomber of the first wave that sank one of them stopped the convoy phase for ever. Now by the first cargo ship afloat; with none afloat the convoy is lost.
+<<<<
+	local spawncoord = GetPosition(FindEntity("Cargo 1"))
+====
+	local afloat = luaRemoveDeadsFromTable(Mission.Cargo)[1]
+	if not afloat then
+		luaMissionFailed()
+		return
+	end
+	local spawncoord = GetPosition(afloat)
+>>>>
+<<<< in luaSubsSpawned
+	for i,v in ipairs(arg) do
+		luaPoint(v, FindEntity("Cargo 2"), luaRnd(2000,4500), 90, 360)
+====
+	local afloat = luaRemoveDeadsFromTable(Mission.Cargo)[1]
+	for i,v in ipairs(arg) do
+		luaPoint(v, FindEntity("Cargo 2") or afloat, luaRnd(2000,4500), 90, 360)
+>>>>
+<<<< in luaSubsSpawned
+		NavigatorMoveToPos(v, GetPosition(Mission.Cargo[1]))
+====
+		NavigatorMoveToPos(v, GetPosition(afloat))
+>>>>
+
+@@ USN21 usn/usn_sibuyan.lua
+# The kamikazes were sent to the Intrepid and the Cabot by name: with one of them sunk before, the last phase stopped at a black picture. Now the next carrier afloat. With all six lost nothing was left to fly from and nothing ended: lost.
+<<<<
+			PilotSetTarget(unit, FindEntity("Intrepid"))
+====
+			PilotSetTarget(unit, FindEntity("Intrepid") or luaRemoveDeadsFromTable(Mission.USCV)[1])
+>>>>
+<<<<
+			PilotSetTarget(unit, FindEntity("Cabot"))
+====
+			PilotSetTarget(unit, FindEntity("Cabot") or luaRemoveDeadsFromTable(Mission.USCV)[1])
+>>>>
+<<<<
+		elseif Mission.MissionPhase == 2 then
+====
+		elseif Mission.MissionPhase >= 2 and table.getn(luaRemoveDeadsFromTable(Mission.USCV)) == 0 then
+
+			luaMissionFailed()
+			return
+
+		elseif Mission.MissionPhase == 2 then
+>>>>
+
+@@ JM04 cotp-ijn/prcpijn/prcpjm04.lua
+# With the Shoho sunk before the Neosho the second phase could not begin (its planes are placed by her position) and nothing ended. Losing her is the failure of the second objective already: now also before it.
+<<<< in CheckPrimObjective1
+	if Mission.Neosho.Dead then 
+====
+	if Mission.Shoho.Dead then
+		FailurePrim2()
+	elseif Mission.Neosho.Dead then 
+>>>>
+
+@@ JM12 cotp-ijn/prcpijn/jm11.lua
+# With all four bases taken nobody asked any more whether the player had a ship left: with none the mission stood still. Now it is lost.
+# The Swordfish were sent to a capital ship or transport; with none afloat the function stopped and was called again for ever. Now they take any ship of the fleet, or nothing.
+<<<<
+				if table.getn(luaRemoveDeadsFromTable(Mission.Transports)) == 0 and not Mission.BasesTaken then
+====
+				if table.getn(luaRemoveDeadsFromTable(Mission.Transports)) == 0 and not Mission.BasesTaken or table.getn(luaRemoveDeadsFromTable(Mission.PlayerFleet)) == 0 then
+>>>>
+<<<< in luaSwordFishTime
+		PilotSetTarget(unit, luaPickRnd(luaRemoveDeadsFromTable(Mission.IJNCapital)))
+====
+		local trgs = luaRemoveDeadsFromTable(Mission.IJNCapital)
+
+		if table.getn(trgs) == 0 then
+
+			trgs = luaRemoveDeadsFromTable(Mission.PlayerFleet)
+
+		end
+
+		if table.getn(trgs) > 0 then
+
+			PilotSetTarget(unit, luaPickRnd(trgs))
+
+		end
+>>>>
+
+@@ JM14 cotp-ijn/prcpijn/prcpjm12.lua
+# The way to the meeting point waited for the I-52; sunk on the way the check stopped with an error and only the clock of 20 minutes ended the mission. Now she is lost at once.
+<<<< in CheckPrimaryObjective3
+		if luaGetDistance(Mission.GroupPoint, Mission.PlayerUnit) < 500 then
+====
+		if Mission.PlayerUnit.Dead then
+			CountdownCancel()
+			luaObj_Failed("primary",3)
+			luaMissionFailedNew(Mission.PlayerUnit, "Game Over")
+		elseif luaGetDistance(Mission.GroupPoint, Mission.PlayerUnit) < 500 then
+>>>>
+
+@@ IJN13 ijn/ijn_13_yorktown.lua
+# The Zuikaku sunk before the second attack wave had come: the last phase asked for the planes of that wave and stopped.
+<<<<
+	for idx,unit in pairs(Mission.SecWave) do
+	
+		if unit and not unit.Dead then
+====
+	for idx,unit in pairs(Mission.SecWave or {}) do
+	
+		if unit and not unit.Dead then
+>>>>
+
+@@ USN09 usn/usn_9_santa.lua
+# "Scuttle USS Hornet with multiple torpedoes!": one destroyer, and only a torpedo that hits lets the last battle begin; guns stop at the floor of 0.1. Her tubes empty (all missed, or fired at something else) or she herself sunk: nothing went on.
+# Now the battle begins all the same, 60 s after her last torpedo, or when she is gone.
+# The Zuiho sunk outright counts as hit. The Enterprise lost before her attackers come fails the mission at once (she was asked for only after they had come, and they come round her).
+<<<<
+		elseif Mission.MissionPhase == 2 then
+		
+			if Mission.CheckPh2Time then
+====
+		elseif Mission.MissionPhase == 2 then
+
+			if IsListenerActive("hit", "HornetSunk") then
+
+				if not Mission.Morris or Mission.Morris.Dead then
+
+					luaScuttled()
+
+				elseif GetProperty(Mission.Morris, "TorpedoStock") == 0 then
+
+					-- 60 s for the torpedoes on their way
+					Mission.MorrisEmpty = Mission.MorrisEmpty or GameTime()
+
+					if GameTime() - Mission.MorrisEmpty > 60 then
+
+						luaScuttled()
+
+					end
+
+				end
+
+			end
+			
+			if Mission.CheckPh2Time then
+>>>>
+<<<<
+			if IsListenerActive("hit", "ZuihoHit") and Mission.ScoutBomba and (Mission.ScoutBomba.Dead or GetProperty(Mission.ScoutBomba, "ammoType") == 0) then
+====
+			if Mission.Enterprise.Dead and not Mission.CheckPh1Time then
+
+				luaMissionFailed()
+
+			elseif IsListenerActive("hit", "ZuihoHit") and Mission.ScoutBomba and (Mission.Zuiho.Dead or Mission.ScoutBomba.Dead or GetProperty(Mission.ScoutBomba, "ammoType") == 0) then
+>>>>
+
+@@ IJN15 ijn/ijn_15_midway.lua
+# The first phase (three airfields to destroy) gives the player one strike wave and nothing else, all ships are led by the AI. Wave shot down, gone home or empty with an airfield left: no new wave, no end.
+# Now another wave comes a minute after the last armed plane, as often as needed. Living planes of the old wave stay with the player (and are cleared with the rest before the second phase).
+<<<<
+			if luaObj_IsActive("primary", 1) then
+				
+				if table.getn(luaRemoveDeadsFromTable(Mission.PhaseOneTrgs)) == 0 then
+====
+			if luaObj_IsActive("primary", 1) then
+				
+				if table.getn(luaRemoveEmptyPlanes(luaRemoveDeadsFromTable(Mission.JapAttackWave))) > 0 then
+				
+					Mission.OutTicks = 0
+				
+				else
+				
+					Mission.OutTicks = (Mission.OutTicks or 0) + 1
+				
+				end
+				
+				if Mission.OutTicks > 12 and table.getn(luaRemoveDeadsFromTable(Mission.PhaseOneTrgs)) > 0 then
+				
+					local rest = luaRemoveDeadsFromTable(Mission.JapAttackWave)
+				
+					luaSpawnJapAttack()
+				
+					if table.getn(rest) == 0 then
+				
+						SetSelectedUnit(Mission.JapAttackWave[1])
+				
+					end
+				
+					for idx,unit in pairs(rest) do
+				
+						table.insert(Mission.JapAttackWave, unit)
+				
+					end
+				
+					Mission.OutTicks = 0
+				
+				end
+				
+				if table.getn(luaRemoveDeadsFromTable(Mission.PhaseOneTrgs)) == 0 then
+>>>>
+
+@@ IJN02 ijn/ijn_2_force.lua
+# The fleet with the Ise comes when all six bomber squadrons are dead. Empty ones that the player keeps in the air held it back, and six squadrons cannot sink the thirteen ships of Force Z: no weapon left, nothing went on. Now empty ones count too, half a minute after the last torpedo.
+<<<<
+			if table.getn(luaRemoveDeadsFromTable(Mission.Bomba)) == 0 then
+
+				if Mission.IsePhase == false then
+====
+			if table.getn(luaRemoveEmptyPlanes(luaRemoveDeadsFromTable(Mission.Bomba))) == 0 then
+			
+				Mission.OutTicks = (Mission.OutTicks or 0) + 1
+			
+			end
+			
+			if table.getn(luaRemoveDeadsFromTable(Mission.Bomba)) == 0 or (Mission.OutTicks or 0) > 6 then
+			
+				if Mission.IsePhase == false then
+>>>>
+
+@@ IJN14 ijn/real_prelude.lua
+# "Sink the capital ships" is left to nine squadrons of Kikkas (their bombs are reloaded in the air). All shot down with the Iowa sunk and a carrier afloat: nobody threatens the transports and nobody can sink the carrier, no end. Now the mission is lost a minute after the last Kikka.
+<<<<
+					if table.getn(luaRemoveDeadsFromTable(Mission.Bruh)) == 0 then
+					
+						luaMissionFailed()
+					
+					end
+====
+					if table.getn(luaRemoveDeadsFromTable(Mission.KikkaGang)) == 0 then
+					
+						Mission.OutTicks = (Mission.OutTicks or 0) + 1
+					
+					end
+			
+					if table.getn(luaRemoveDeadsFromTable(Mission.Bruh)) == 0 or ((Mission.OutTicks or 0) > 12 and not Mission.EndMission) then
+					
+						luaMissionFailed()
+					
+					end
+>>>>
+
+@@ USN04 usn/usn_19_coralus.lua
+# Second phase (sink the Shoho): the Lexington is the player's only base, the Yorktown gets planes and slots only in the third phase, all other ships are led by the AI. The Lexington sunk by the Shoho's planes: nothing left to attack with, and nobody asked for her (the third phase does and fails the mission at once). Now it is lost here too.
+<<<<
+				luaShohoDeadMovie()
+			
+			else
+====
+				luaShohoDeadMovie()
+			
+			elseif Mission.Lex.Dead then
+			
+				luaMissionFailed()
+			
+			else
+>>>>
+
+@@ USN06 usn/usn_6_guad.lua
+# The first phase (airfield, shipyard and ten torpedo boats to destroy) gives the player eight squadrons with one bomb each and two of fighters; the carriers and all ships are led by the AI until the second phase. Bombs gone, or bombers shot down, with the airfield left: no new planes, no end.
+# Now, a minute after the last armed bomber, the carriers are opened as the second phase opens them, with dive bombers. Both carriers lost as well: the mission is lost.
+<<<<
+	NavigatorAttackMove(FindEntity("SBD8"), FindEntity("MainAirFieldEntity 01"))
+====
+	NavigatorAttackMove(FindEntity("SBD8"), FindEntity("MainAirFieldEntity 01"))
+
+	Mission.IntroSBDs = {}
+	for i = 1,8 do
+		table.insert(Mission.IntroSBDs, FindEntity("SBD"..tostring(i)))
+	end
+>>>>
+<<<<
+				if table.getn(luaRemoveDeadsFromTable(Mission.IntroTrgs)) == 0 then
+====
+				if not Mission.CarriaOpen and table.getn(luaRemoveDeadsFromTable(Mission.IntroTrgs)) > 0 and table.getn(luaRemoveEmptyPlanes(luaRemoveDeadsFromTable(Mission.IntroSBDs))) == 0 then
+
+					Mission.OutTicks = (Mission.OutTicks or 0) + 1
+
+					if Mission.OutTicks > 12 then
+
+						local cvs = luaRemoveDeadsFromTable(Mission.USCarria)
+
+						if table.getn(cvs) == 0 then
+
+							luaMissionFailed()
+							return
+
+						end
+
+						for idx,unit in pairs(cvs) do
+
+							SetRoleAvailable(unit, EROLF_ALL, PLAYER_ANY)
+							SetAirBaseSlotCount(unit, 4)
+							AddAirBaseStock(unit, 108, 40)
+
+						end
+
+						Mission.CarriaOpen = true
+
+						SetSelectedUnit(cvs[1])
+
+					end
+
+				end
+
+				if table.getn(luaRemoveDeadsFromTable(Mission.IntroTrgs)) == 0 then
+>>>>
+
+@@ USN09 usn/usn_9_santa.lua
+# The attack on the Enterprise began only after four bombs or torpedoes of one wave (seven squadrons) had hit the Hornet. The wave shot down or empty with fewer hits: nothing went on. Now it goes on all the same, 30 s after the last one of them dropped.
+<<<<
+			if Mission.CheckPh1Time then
+====
+			-- the wave dropped everything and the Hornet got fewer than four hits: the battle goes on all the same
+			if IsListenerActive("hit", "HornetHit") and table.getn(Mission.MovieValTB) > 0 and table.getn(luaRemoveEmptyPlanes(luaRemoveDeadsFromTable(Mission.MovieValTB))) == 0 then
+
+				-- 30 s for the bombs and torpedoes on their way
+				Mission.KillersEmpty = Mission.KillersEmpty or GameTime()
+
+				if GameTime() - Mission.KillersEmpty > 30 then
+
+					Mission.HitCount = 3
+
+					luaHornetHit()
+
+				end
+
+			end
+
+			if Mission.CheckPh1Time then
+>>>>
+
+@@ USN11 cotp-usn/prcpus/usn_06_guadalcanal_2nd_battle.lua
+# The hunt for the submarine, and with it all the rest, began only when one of the first three transports was hit and stayed afloat, or when the submarine was seen. All three sunk by torpedoes at once, unseen: nobody left to be hit or to see her. Now the hunt begins with the last of the three.
+<<<< in luaUSN06_CheckSub
+	if (Mission.SubWasSpotted) then
+====
+	if (Mission.SubWasSpotted) or (table.getn(Mission.Convoy) == 0) then
+>>>>
+
+@@ USN16 usn/lomp/09_samar.lua
+# When the Center Force turns away, all ships of Taffy 3 lose their protection, the Saint Lo too; 5 s later the film of her end places the kamikaze by her position. Sunk in between by the last shells: the film never came, the picture stayed black. Now she keeps hers till that film, which sinks her.
+<<<< in luaCenterForceRetreatingMovieEnd
+	luaPrepareKamikazeMovie()
+====
+	SetInvincible(Mission.SaintLo, 0.2)
+	luaPrepareKamikazeMovie()
+>>>>
+
+@@ USNCV cotp-usn/us_southpac.lua
+# The first phase gives fifteen squadrons of Skyraiders and nothing else against five big ships. The loss was asked for only when all of them were gone: with their bombs dropped and one left in the air, nothing went on. Now empty ones count too, three minutes after the last bomb.
+<<<<
+		if luaObj_IsActive("primary", 1) then
+
+				if table.getn(luaRemoveDeadsFromTable(Mission.CaptitalShipsTrgs)) == 0 then
+====
+		if luaObj_IsActive("primary", 1) and not Mission.EndMission and table.getn(luaRemoveDeadsFromTable(Mission.CaptitalShipsTrgs)) > 0 and table.getn(Mission.AD2Grp) > 0 and table.getn(luaRemoveEmptyPlanes(luaRemoveDeadsFromTable(Mission.AD2Grp))) == 0 then
+
+			Mission.EmptySince = Mission.EmptySince or GameTime()
+
+			if GameTime() - Mission.EmptySince > 180 then
+
+				luaMissionFailed()
+
+			end
+
+		end
+
+		if luaObj_IsActive("primary", 1) then
+
+				if table.getn(luaRemoveDeadsFromTable(Mission.CaptitalShipsTrgs)) == 0 then
+>>>>
+
+@@ USNRM01 usn/usnrm/usn_1_pearl.lua
+# All that follows hangs on the listener for the loss of the West Virginia, set after the opening films; in the last of them two torpedo squadrons already attack her, and she has no protection. Sunk during the film: the listener never spoke, the raid went on for ever. Now the next film comes then too.
+<<<< in luaIn
+		["lastAttackerPlayerIndex"] = {},
+	})
+====
+		["lastAttackerPlayerIndex"] = {},
+	})
+
+	if Mission.WestVirginia.Dead then
+
+		luaDelay(luaWVSunk, 3)
+
+	end
+>>>>
+
+@@ IJN25 ijn/ijn_26_phil_sea.lua
+# Four carriers are to be sunk with sixteen squadrons that carry one missile each and get no other. The mission is lost when every squadron is gone; empty ones that the player keeps in the air held that back: no weapon left, no end. Now it is lost two minutes after the last missile left its plane, too.
+<<<<
+				if table.getn(luaRemoveDeadsFromTable(Mission.CVTrgs)) > 0 and table.getn(luaRemoveDeadsFromTable(Mission.FunryuGrp)) == 0 then
+====
+				if table.getn(luaRemoveEmptyPlanes(luaRemoveDeadsFromTable(Mission.FunryuGrp))) == 0 then
+				
+					Mission.OutTicks = (Mission.OutTicks or 0) + 1
+				
+				end
+				
+				if table.getn(luaRemoveDeadsFromTable(Mission.CVTrgs)) > 0 and (table.getn(luaRemoveDeadsFromTable(Mission.FunryuGrp)) == 0 or (Mission.OutTicks or 0) > 24) then
+>>>>
+
+@@ IJN29 ijn/ijn_29_hawaii.lua
+# The second phase (thirty shore guns to destroy) gives the player three fighter squadrons and nothing else, all ships are led by the AI until the third. Planes shot down with a gun still standing: no new planes, no end.
+# Now the three squadrons come again a minute after the last plane, as often as needed.
+<<<<
+				if table.getn(luaRemoveDeadsFromTable(Mission.ShoreGuns)) == 0 then
+====
+				if table.getn(luaRemoveDeadsFromTable(Mission.Ph2Fightas)) > 0 or table.getn(luaRemoveDeadsFromTable(Mission.ShoreGuns)) == 0 then
+				
+					Mission.OutTicks = 0
+				
+				else
+				
+					Mission.OutTicks = (Mission.OutTicks or 0) + 1
+				
+				end
+				
+				if Mission.OutTicks > 12 then
+				
+					luaSpawnPh2Fightas()
+				
+					SetSelectedUnit(Mission.Ph2Fightas[1])
+				
+					Mission.OutTicks = 0
+				
+				end
+				
+				if table.getn(luaRemoveDeadsFromTable(Mission.ShoreGuns)) == 0 then
+>>>>
+<<<<
+function luaMoveToPh2()
+
+	Mission.CanMusicCheck = false
+
+	Mission.Ph2Fightas = {}
+		table.insert(Mission.Ph2Fightas, GenerateObject("J2M"))
+		table.insert(Mission.Ph2Fightas, GenerateObject("J6K_1"))
+		table.insert(Mission.Ph2Fightas, GenerateObject("J6K_2"))
+	for idx,unit in pairs(Mission.Ph2Fightas) do
+
+		NavigatorAttackMove(unit, Mission.ShoreGuns[1])
+		SquadronSetTravelAlt(unit, 50)
+	
+	end
+====
+function luaSpawnPh2Fightas()
+
+	Mission.Ph2Fightas = {}
+		table.insert(Mission.Ph2Fightas, GenerateObject("J2M"))
+		table.insert(Mission.Ph2Fightas, GenerateObject("J6K_1"))
+		table.insert(Mission.Ph2Fightas, GenerateObject("J6K_2"))
+	for idx,unit in pairs(Mission.Ph2Fightas) do
+
+		NavigatorAttackMove(unit, luaRemoveDeadsFromTable(Mission.ShoreGuns)[1])
+		SquadronSetTravelAlt(unit, 50)
+	
+	end
+
+end
+
+function luaMoveToPh2()
+
+	Mission.CanMusicCheck = false
+
+	luaSpawnPh2Fightas()
+>>>>

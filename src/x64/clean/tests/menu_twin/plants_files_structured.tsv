@@ -1,0 +1,24 @@
+head: one word stays	own/files/structured_file.cpp	r->unknown04 = r->unknown08 = r->unknown0C = 0;	r->unknown04 = r->unknown08 = 0;
+reader: the names are not made	own/files/structured_file.cpp	    for (String& name : r->names) name.construct();\n	
+reader: a part is open	own/files/structured_file.cpp	    r->openParts = 0;\n	    r->openParts = 1;\n
+reader: 0 for the unknown word	own/files/structured_file.cpp	r->unknown64 = -1	r->unknown64 = 0
+reader: the stream is not taken	own/files/structured_file.cpp	    call(exe::fn::files::BSP_StreamReader_AssignStream, r, {source});\n	
+names: nine of ten end	own/files/structured_file.cpp	static_cast<u32>(sizeof(String)), kMostOpenParts,	static_cast<u32>(sizeof(String)), kMostOpenParts - 1,
+skip: counts from the start	own/files/structured_file.cpp	{bytes, 0, kFromHere}	{bytes, 0, stream::kFromStart}
+root: nobody holds it	own/files/structured_file.cpp	rdata_D68BB4, 1}	rdata_D68BB4, 0}
+root: an old parent	own/files/structured_file.cpp	    p->parent.address = 0;\n	
+root: old name is ended	own/files/structured_file.cpp	    p->name.construct();\n	
+root: the text that was read leaks	own/files/structured_file.cpp	    name.destroy();\n	
+root: the count of the head is another	own/files/structured_file.cpp	kBytesOfHead = 1000	kBytesOfHead = 999
+root: the size is not kept	own/files/structured_file.cpp	p->size = p->bytesLeft = readNumberFor	p->bytesLeft = readNumberFor
+root: not counted as open	own/files/structured_file.cpp	r->openParts++	r->openParts
+root: the name is not noted	own/files/structured_file.cpp	r->names[place].assign(p->name);	r->names[place].assign(r->names[0]);
+root: an eleventh name	own/files/structured_file.cpp	place >= 0 && place < kMostOpenParts	place >= 0
+root: the last place is refused	own/files/structured_file.cpp	place < kMostOpenParts)	place < kMostOpenParts - 1)
+open: the handle stays empty	own/files/structured_file.cpp	    setRef(to->part, call<FilePart*>(exe::fn::other::BSP_StructuredNode_ConstructRoot, allocate(sizeof(FilePart)), {r}));	    call<FilePart*>(exe::fn::other::BSP_StructuredNode_ConstructRoot, allocate(sizeof(FilePart)), {r});
+open: a block that is too small	own/files/structured_file.cpp	allocate(sizeof(FilePart))	allocate(sizeof(FilePart) - 4)
+number: taken off the size	own/files/structured_file.cpp	readNumberFor(h->part->reader.get(), bytesLeftOf(h))	readNumberFor(h->part->reader.get(), bytesLeftOf(h) - 1)
+number B: the first function	own/files/structured_file.cpp	return call(exe::fn::files::BSP_StreamReader_ReadDwordAndDebit, h->part->reader	return call(exe::fn::files::BSP_StreamReader_ReadDwordSlot34AndDebit, h->part->reader
+text: does not give the place back	own/files/structured_file.cpp	    call(exe::fn::other::BSP_StructuredNode_ReadString, h->part, {to});\n    return to;	    call(exe::fn::other::BSP_StructuredNode_ReadString, h->part, {to});\n    return nullptr;
+text of the library: leaks	own/files/structured_file.cpp	    text.destroy();\n	
+text of the library: the whole length	own/files/structured_file.cpp	static_cast<u32>(std::strlen(characters))	static_cast<u32>(text.length)

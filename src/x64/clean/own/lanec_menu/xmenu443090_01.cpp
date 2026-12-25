@@ -1,7 +1,9 @@
 // xmenu443090_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
+#include "own/script/dead_unit.h"
 #include "xmenu443090_calls.h"
+#include "own/shared/stock.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu443090 {
@@ -149,7 +151,9 @@ Object_28* function_485920(s32 arg1, s32 arg2, s32* to) {
 // 4F05F0
 SceneUnit* SceneUnit_CreateSubmarineGen(s32 extra, s32 extra2, s32 arg1, s32 arg2, ScenePropertyBag* scenePropertyBag, u32) {
     auto* find = exe::ScenePropertyBag_Find(scenePropertyBag, kText_Type);
-    auto* result = callVirtual<SceneUnit*>(exe::VehicleClass_GetOrCreate(find->vehicleClass_C, 1, extra2), 10, {0});
+    const s32 vehicleClass = find ? s32(addressOf(exe::VehicleClass_GetOrCreate(find->vehicleClass_C, 1, extra2))) : 0;
+    if (::script::gone(pointer<void>(vehicleClass), "submarine", "its Type is no class")) return nullptr;
+    auto* result = callVirtual<SceneUnit*>(pointer<void>(vehicleClass), 10, {0});
     auto* singleton = exe::FrameJobPool_GetSingleton(0);
     if (!call<bool>(u32(singleton->field_4->field_10), &singleton->field_4)) {
         callVirtual(result, 38, {arg1, g_E188A8->field_19CC, arg2});
@@ -548,6 +552,7 @@ extern "C" const x32::Fn k3a_00712040 = GAME_MEMBER(STL_CheckedDwordVector_CopyC
 extern "C" const x32::Fn k3a_00922B90 = GAME_MEMBER(Entity_CastToLandFort); extern "C" void k3_00922B90(x32::Cpu& c) { k3a_00922B90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A6CBC0 = GAME_MEMBER(luaC_freeall); extern "C" void k3_00A6CBC0(x32::Cpu& c) { k3a_00A6CBC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B23640 = GAME_REGISTERS(ReferenceSlot_Assign); extern "C" void k3_00B23640(x32::Cpu& c) { k3a_00B23640(c); }   // K3 direct target
+extern "C" const x32::Fn stock_00443090 = GAME_REGISTERS(DeviceClass_ResolveFromLua);   // for the extension that owns the address (own/shared/stock.h)
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,0 +1,15 @@
+# started by the test (JM05), checkpoint 1 is saved (m6_tail.lua); the player leaves, and the test starts the mission again with resume=1: the save is loaded
+clock 130 600
+hints off
+mark checkpoint saved, mission left
+key Escape
+w 2
+row pause 5
+key Return
+prompt yes
+state 5 90
+state 13 300
+unit 200
+w 15
+mark continued from the checkpoint
+hints on

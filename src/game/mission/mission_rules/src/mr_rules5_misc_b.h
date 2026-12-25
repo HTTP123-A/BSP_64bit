@@ -163,6 +163,10 @@ u32 mb_repairzone_create_809880(E& e, u32 owner, u32 a, u32 props) {
         if (p == 0) return 0;
         const u32 str = call_i(e, ::game::exe::fn::sceneProperty::getStringValue, p, {});                        // GetStringValue
         if (e.r8(str) == 0) return 0;                                       // strlen == 0
+        const u32 zone = call_i(e, ::game::exe::fn::other::BSP_EntityRegistry_FindEntityByName, a, {str}), path = zone ? call_i(e, ::game::exe::fn::entity::pathOf, zone, {}) : 0;
+        if (path == 0 || (i32)call_i(e, ::game::exe::fn::script::pathPointCountCall, path, {}) < 3) {   // memreview: 809380 reads its points 0 to 2
+            x32::glog("scene: RepairZoneArea \"%s\" is no path of 3 points, there is no repair zone", x32::gp<char>(str)); return 0;
+        }
     }
     const u32 mem = call_i(e, G_NEW, 0, {0x4C});
     u32 obj = 0;
@@ -202,7 +206,7 @@ void mb_score_sync_apply_91c650(E& e, u32 m) {
     auto cp = [&](u32 dst, u32 src) { e.w32(d + dst, e.r32(m + src)); };
     auto str_index = [&](u32 off) {   // S = msg+7C; map(d+off)[S] = [msg+188]; ~S
         call_v(e, ::game::exe::fn::other::BSP_NativeString_Assign, L + 8, {m + 0x7C});
-        const u32 p = call_i(e, ::game::exe::fn::other::STL_CaseInsensitiveStringIntMap_Index, d + off, {L + 8});
+        const u32 p = call_i(e, ::game::exe::fn::awards::counterFor, d + off, {L + 8});
         e.w32(p, e.r32(m + 0x188));
         call_v(e, ::game::exe::fn::other::BSP_NativeString_DestroyStorage, L + 8, {});
     };

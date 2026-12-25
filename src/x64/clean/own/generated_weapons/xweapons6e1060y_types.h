@@ -6,12 +6,10 @@
 namespace game::xweapons6e1060y {
 #pragma pack(push, 1)
 struct DepthChargeProjectile;
-struct Matrix;
 struct Effect;
 struct Object_3;
 struct Object_5;
 struct EntityPose;
-struct BombProjectile;
 struct Object_8;
 struct Object_10;
 struct Object_9;
@@ -29,21 +27,6 @@ struct DepthChargeProjectile {
     Ref<Object_8> field_80;
 };
 static_assert(sizeof(DepthChargeProjectile) == 0x84);
-struct Matrix {
-    u8 unknown_0[0xC];
-    float w0;
-    u8 unknown_10[0xC];
-    float w1;
-    float forward;
-    float field_24;
-    float field_28;
-    float w2;
-    float place;
-    float field_34;
-    float field_38;
-    float one;
-};
-static_assert(sizeof(Matrix) == 0x40);
 struct Effect {
     s32 vtable;
 };
@@ -81,10 +64,6 @@ struct EntityPose {
     float field_104;
 };
 static_assert(sizeof(EntityPose) == 0x108);
-struct BombProjectile {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(BombProjectile) == 0x4);
 struct Object_8 {
     u8 unknown_0[0xC];
     Ref<Object_12> field_C;

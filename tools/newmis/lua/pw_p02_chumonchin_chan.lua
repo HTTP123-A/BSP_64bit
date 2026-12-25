@@ -5,7 +5,7 @@
 -- Every visible text is in NMT (the layer translates exactly these strings, tools/newmis/loc.tsv).
 
 NMT = {
-	obj1 = "Sink at least three of the four torpedo boats",
+	obj1 = "Sink at least 3 of the 4 torpedo boats within 20 minutes",
 	obj2 = "USS Juneau and HMS Jamaica must survive",
 	sec1 = "Sink at least four of the six ammunition ships before they reach the harbour",
 	sec2 = "HMS Black Swan must survive",

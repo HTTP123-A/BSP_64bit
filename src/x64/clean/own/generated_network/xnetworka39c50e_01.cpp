@@ -126,40 +126,6 @@ bool cNetworkClient_Open(BSP* self, u32) {
     return true;
 }
 
-// A3A0C0
-WideString* WideString_AssignCString(WideString* self, WideString* wideString) {
-    const s32 value = addressOf(as<Object_9>(wideString->items_2));
-    auto* wideString2 = wideString;
-    WideString* wideString3{};
-    for (;;) {
-        wideString3 = as<WideString>(as<Object_9>(wideString2->items_2));
-        if (wideString2->length == 0) break;
-        wideString2 = wideString3;
-    }
-    exe::WideString_Resize(self, s32(addressOf(wideString3)) - value >> 1, 1);
-    Object_10* object = pointer<Object_10>(part<s32>(self->items_2, 2));
-    if (object) {
-        s32 length2{};
-        do {
-            length2 = wideString->length;
-            object->field_0 = u16(length2);
-            wideString = advance(wideString, 2);
-            object = advance(object, 2);
-        } while (u16(length2) != 0);
-    }
-    return self;
-}
-
-// A3A110
-// to polish: 4 places without a name
-void WideString_AssignPadded(WideString* self, s32 length2) {
-    exe::WideString_AssignCString(&g_E1953C, self);
-    const u32 value = at<s32>(&g_E1953C, 0);
-    exe::WideString_Resize(&g_E1953C, length2, 1);
-    const u32 value2 = at<s32>(&g_E1953C, 0);
-    if (value < value2) std::memset(pointer<void>(part<s32>(g_E1953C.items_2, 2) + s32(value * 2)), 32, (value2 - value) * 2);
-}
-
 // A3A160
 void cNetworkClient_HandlePacket(BSP* self, s32 arg1, s32 arg2, WideString* wideString, u32 arg4) {
     if (arg1 != 0 && callVirtual<s32>(self, 1, {arg1 + 3444}) != 0) {
@@ -228,8 +194,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_cNetworkClient_Destruct), "auto_network", "cNetworkClient_Destruct", GAME_MEMBER(cNetworkClient_Destruct)},
     {EXE_ROW(fn::network::BSP_cNetworkClient_RemoveRemotePlayer), "auto_network", "cNetworkClient_RemoveRemotePlayer", GAME_MEMBER(cNetworkClient_RemoveRemotePlayer)},
     {EXE_ROW(fn::network::BSP_cNetworkClient_Open), "auto_network", "cNetworkClient_Open", GAME_MEMBER(cNetworkClient_Open)},
-    {EXE_ROW(fn::other::BSP_WideString_AssignCString), "auto_network", "WideString_AssignCString", GAME_MEMBER(WideString_AssignCString)},
-    {EXE_ROW(fn::other::BSP_WideString_AssignPadded), "auto_network", "WideString_AssignPadded", GAME_REGISTERS(WideString_AssignPadded)},
     {EXE_ROW(fn::network::BSP_cNetworkClient_HandlePacket), "auto_network", "cNetworkClient_HandlePacket", GAME_MEMBER(cNetworkClient_HandlePacket)},
 };
 extern "C" const x32::Fn k3a_00A39C50 = GAME_MEMBER(cNetworkClient_JoinLocalPlayer); extern "C" void k3_00A39C50(x32::Cpu& c) { k3a_00A39C50(c); }   // K3 direct target
@@ -238,8 +202,6 @@ extern "C" const x32::Fn k3a_00A39D10 = GAME_MEMBER(cNetworkClient_Update); exte
 extern "C" const x32::Fn k3a_00A39D40 = GAME_MEMBER(cNetworkClient_SetServerAddress); extern "C" void k3_00A39D40(x32::Cpu& c) { k3a_00A39D40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A39E30 = GAME_MEMBER(cNetworkClient_Destruct); extern "C" void k3_00A39E30(x32::Cpu& c) { k3a_00A39E30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A39F00 = GAME_MEMBER(cNetworkClient_RemoveRemotePlayer); extern "C" void k3_00A39F00(x32::Cpu& c) { k3a_00A39F00(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00A3A0C0 = GAME_MEMBER(WideString_AssignCString); extern "C" void k3_00A3A0C0(x32::Cpu& c) { k3a_00A3A0C0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00A3A110 = GAME_REGISTERS(WideString_AssignPadded); extern "C" void k3_00A3A110(x32::Cpu& c) { k3a_00A3A110(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A3A160 = GAME_MEMBER(cNetworkClient_HandlePacket); extern "C" void k3_00A3A160(x32::Cpu& c) { k3a_00A3A160(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

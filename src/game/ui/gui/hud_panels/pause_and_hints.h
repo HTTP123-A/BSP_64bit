@@ -163,7 +163,8 @@ inline void __cdecl applySignIn() {
             raisePrompt(promptScreen(), 0, &message, 3, 0, &title, none);
         }
         game::playerProfileRequestRead(profile, fileName, game::kPressStartScreenOnStorageComplete);
-    } else if (vcall<bool, 0x14>(storage, fileName)) {
+    } else {                                                             // memreview: the exe asked first for 1 MB of room (table +14); without it nothing was read, written or said,
+                                                                         // and the title screen waited for ever. A save that fails says so, then the title goes on
         game::inputSettingsLoadForCurrentProfile(game::inputSettingsGetSingleton());
         vcall<void, 0xC>(inputBackend());
         game::settingsSetXboxCompatibilityMode(ptr<void>(game::kSettings), vcall<uint32_t, 8>(inputBackend()));

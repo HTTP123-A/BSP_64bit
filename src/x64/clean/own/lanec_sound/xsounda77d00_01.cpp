@@ -201,19 +201,9 @@ s32 SoundEvent_GetHandle(SoundEvent* self) {
     return self->handle;
 }
 
-// A89C40
-bool SoundEvent_IsNonvirtual() {
-    return false;
-}
-
 // A89C50
 void SoundEvent_RefreshEndedNoOp() {
 
-}
-
-// A89C70
-bool SoundEvent_DidVirtualStateChange() {
-    return false;
 }
 
 // A8A9B0
@@ -464,9 +454,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::sound::SoundResource_Release), "lanec_sound", "SoundResource_Release", GAME_STDCALL(SoundResource_Release)},
     {s32(game::exe::fn::render::BSP_SoundStream_DrawDebug), "lanec_sound", "SoundStream_DrawDebug", enter_A869B0},
     {EXE_ROW(fn::sound::SoundEvent_GetHandle), "lanec_sound", "SoundEvent_GetHandle", GAME_MEMBER(SoundEvent_GetHandle)},
-    {EXE_ROW(fn::sound::SoundEvent_IsNonvirtual), "lanec_sound", "SoundEvent_IsNonvirtual", GAME_STDCALL(SoundEvent_IsNonvirtual)},
     {EXE_ROW(fn::sound::SoundEvent_RefreshEndedNoOp), "lanec_sound", "SoundEvent_RefreshEndedNoOp", GAME_STDCALL(SoundEvent_RefreshEndedNoOp)},
-    {EXE_ROW(fn::sound::SoundEvent_DidVirtualStateChange), "lanec_sound", "SoundEvent_DidVirtualStateChange", GAME_STDCALL(SoundEvent_DidVirtualStateChange)},
     {EXE_ROW(fn::sound::ShadowTargetExtents_VSlot1NoOp), "lanec_sound", "ShadowTargetExtents_VSlot1NoOp", GAME_STDCALL(ShadowTargetExtents_VSlot1NoOp)},
     {EXE_ROW(fn::sound::ShadowTargetExtents_VSlot2NoOp), "lanec_sound", "ShadowTargetExtents_VSlot2NoOp", GAME_STDCALL(ShadowTargetExtents_VSlot2NoOp)},
     {EXE_ROW(fn::render::BSP_ShadowMath_ProjectPoint), "lanec_sound", "ShadowMath_ProjectPoint", GAME_REGISTERS(ShadowMath_ProjectPoint)},

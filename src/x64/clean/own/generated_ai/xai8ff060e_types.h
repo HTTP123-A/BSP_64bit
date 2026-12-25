@@ -8,8 +8,6 @@ namespace game::xai8ff060e {
 struct GunBot;
 struct Object_2;
 struct Object_3;
-struct Gun;
-struct Object_5;
 
 struct GunBot {
     s32 field_0;
@@ -35,17 +33,5 @@ struct Object_3 {
     u8 unknown_0[0x4];
 };
 static_assert(sizeof(Object_3) == 0x4);
-struct Gun {
-    u8 unknown_0[0x1AC];
-    s32 controllingPlayer;
-    u8 unknown_1B0[0x244];
-    Ref<Object_5> gunClass;
-};
-static_assert(sizeof(Gun) == 0x3F8);
-struct Object_5 {
-    u8 unknown_0[0x80];
-    s32 field_80;
-};
-static_assert(sizeof(Object_5) == 0x84);
 #pragma pack(pop)
 }

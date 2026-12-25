@@ -1,11 +1,13 @@
 """slotview.py MMOD out.png [title] (pwunits; labels = {slot: platform name}, '-' = slot without a platform) - ship check sheet: top heightmap + side profile of the LOD0 hull with every slot (number) and prop/rudder."""
 import sys, numpy as np
-sys.path.insert(0, r'D:/BSP_work/models_1222/mmod/tools')   # mmodio of the conversion
+import os
+sys.path.insert(0, os.environ.get('PW_MMOD_TOOLS') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'converter'))   # mmodio of the conversion
 import mmodio, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 
 def hull_points(m):
     res = m.root.one('Resource').kids; out = []; parts = []
     for it in m.items:
+        if 'fizika' in it['name'].lower() and 'ep_fizika' not in it['name'].lower(): continue   # wreck / debris: hidden until the bridge is destroyed
         for r in it['res']:
             c = res[r]
             if c.name.lower() not in ('mesh', 'matrixindexedmesh'): continue

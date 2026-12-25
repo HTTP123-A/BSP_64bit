@@ -155,18 +155,27 @@ inline void __stdcall runEffectJob(EffectInstance* part) { updatePart(part, jobS
 inline void __fastcall dispatchJobs(LiveEffects* self, Edx, float dt, Camera* camera) {
     jobCamera() = camera;
     jobStep() = dt;
-    for (int32_t i = 0; i < self->jobs.count; ++i) addJob(jobQueue(), effectJob(), self->jobs[i]);
+    // The game's pool holds 10,000 jobs and its enqueue (BE3020) has no check: above that it writes past the end (T3U_HOSES2 24.12, C0000005 there).
+    // So a long list goes in batches; up to one batch nothing changes. The parts there at the start only: a batch that has run may change the list.
+    constexpr int32_t kBatch = 8192;
+    const int32_t parts = self->jobs.count;
+    for (int32_t i = 0; i < parts && i < self->jobs.count; ++i) {
+        if (i != 0 && i % kBatch == 0) waitForJobs(jobQueue());
+        addJob(jobQueue(), effectJob(), self->jobs[i]);
+    }
     waitForJobs(jobQueue());
 }
 inline void __fastcall updateLiveEffects(LiveEffects* self, Edx, float dt, Camera* camera) {
     for (int32_t i = 0; i < self->effects.count; ++i) if (self->effects[i]) advance(self->effects[i], 0, dt, camera);
     startJobs(self, dt, camera);
-    Ptr32<Ptr32<PointEffect>> cursor = self->effects.begin();
-    while (static_cast<Ptr32<PointEffect>*>(cursor) != self->effects.end()) {
-        PointEffect* const live = *static_cast<Ptr32<PointEffect>*>(cursor);
+    // An effect starts others while it is updated (the part that makes effects, 873C80): they go to the end of this list, and a full list moves to a
+    // larger block. The exe keeps an address here and then reads the old block and what lies behind it (USN08 25.12: C0000005 in updateAllParts). A number stays right.
+    for (int32_t i = 0; i < self->effects.count;) {
+        PointEffect* const live = self->effects[i];
         if (live != nullptr) updateAllParts(live, 0, dt, camera);
-        if (live == nullptr || (live->released && nothingLeft(live))) eraseEffectAt(&self->effects, &cursor);
-        else ++cursor;
+        if (live != nullptr && !(live->released && nothingLeft(live))) { ++i; continue; }
+        const Ptr32<Ptr32<PointEffect>> place = self->effects.begin() + i;    // the last one takes its place
+        eraseEffectAt(&self->effects, &place);
     }
     deleteDeferred(self);
 }

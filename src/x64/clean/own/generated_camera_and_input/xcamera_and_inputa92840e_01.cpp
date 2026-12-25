@@ -6,71 +6,6 @@
 
 namespace game::xcamera_and_inputa92840e {
 namespace {
-// A92840
-void InputActions_RetargetMouseBindings_Provisional(InputActions* self, s32 arg1) {
-    auto* child_4 = self->field_4.get();
-    if (child_4 != advance(child_4, self->field_8 * 48)) {
-        Object_3* object{};
-        Object_4* object2{};
-        s32 i{};
-        s32 j{};
-        s32 value{};
-        Object_5* object3{};
-        s32 k{};
-        s32 value2{};
-        do {
-            const s32 value3 = 0;
-            for (k = 0; k < child_4->field_14; ++k) {
-                object2 = pointer<Object_4>(child_4->field_10 + k * 52);
-                if (object2->field_4 == 1) object2->field_C = arg1;
-                value2 = 0;
-                for (j = 0; j < object2->field_1C; ++j) {
-                    object = pointer<Object_3>(object2->field_18 + j * 20);
-                    if (object->field_0 == 1) object->field_8 = arg1;
-                }
-                value = 0;
-                for (i = 0; i < object2->field_28; ++i) {
-                    object3 = pointer<Object_5>(object2->field_24 + i * 20);
-                    if (object3->field_0 == 1) object3->field_8 = arg1;
-                }
-            }
-            child_4 = advance(child_4, 48);
-        } while (child_4 != advance(self->field_4.get(), self->field_8 * 48));
-    }
-}
-
-// A92910
-// to polish: 4 places without a name
-bool InputManager_ActionsShareBinding(InputManager* self, s32 a, s32 b) {
-    const s32 value_4 = self->field_4;
-    Object_7* object = pointer<Object_7>(a * 48 + value_4 + 16);
-    const s32 value_42 = object->field_4;
-    Object_8* object2 = pointer<Object_8>(b * 48 + value_4 + 16);
-    if (value_42 > 0) {
-        Object_9* object3 = pointer<Object_9>(object->field_0 + 16);
-        s32 value = 0;
-        do {
-            if (object3->field_0 != -1 && at<s32>(object3, -12) != -1) {
-                const s32 value_43 = object2->field_4;
-                if (value_43 > 0) {
-                    Object_10* object4 = pointer<Object_10>(object2->field_0 + 16);
-                    s32 value2 = 0;
-                    do {
-                        if (object4->field_0 != -1 && at<s32>(object4, -12) != -1 && at<s32>(object3, -12) == at<s32>(object4, -12) && object3->field_0 == object4->field_0) {
-                            return true;
-                        }
-                        ++value2;
-                        object4 = advance(object4, 52);
-                    } while (value2 < value_43);
-                }
-            }
-            ++value;
-            object3 = advance(object3, 52);
-        } while (value < value_42);
-    }
-    return false;
-}
-
 // A92AA0
 void InputAction_ForcePressed(InputAction* self, float x1, s32* to) {
     self->field_1C = 0.0f;
@@ -239,8 +174,6 @@ void InputAction_RemoveMatchingBinding(::input::Action* action, const Descriptor
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::ai::BSP_InputActions_RetargetMouseBindings_Provision), "auto_camera_and_input", "InputActions_RetargetMouseBindings_Provisional", GAME_MEMBER(InputActions_RetargetMouseBindings_Provisional)},
-    {EXE_ROW(fn::camera::BSP_InputManager_ActionsShareBinding), "auto_camera_and_input", "InputManager_ActionsShareBinding", GAME_MEMBER(InputManager_ActionsShareBinding)},
     {EXE_ROW(fn::camera_and_input::InputAction_ForcePressed), "auto_camera_and_input", "InputAction_ForcePressed", GAME_MEMBER(InputAction_ForcePressed)},
     {EXE_ROW(fn::camera::BSP_InputAction_ReplaceListener), "auto_camera_and_input", "InputAction_ReplaceListener", GAME_MEMBER(InputAction_ReplaceListener)},
     {EXE_ROW(fn::camera::BSP_NativeInputModifierVector_Assign), "auto_camera_and_input", "NativeInputModifierVector_Assign", GAME_MEMBER(NativeInputModifierVector_Assign)},
@@ -252,7 +185,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::camera::BSP_InputAction_AppendDescriptorBinding), "auto_camera_and_input", "InputAction_AppendDescriptorBinding", GAME_MEMBER(InputAction_AppendDescriptorBinding)},
     {EXE_ROW(fn::camera_and_input::InputAction_RemoveMatchingBinding), "auto_camera_and_input", "InputAction_RemoveMatchingBinding", GAME_MEMBER(InputAction_RemoveMatchingBinding)},
 };
-extern "C" const x32::Fn k3a_00A92840 = GAME_MEMBER(InputActions_RetargetMouseBindings_Provisional); extern "C" void k3_00A92840(x32::Cpu& c) { k3a_00A92840(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A93500 = GAME_MEMBER(InputBindingVector_Resize); extern "C" void k3_00A93500(x32::Cpu& c) { k3a_00A93500(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A92B70 = GAME_MEMBER(InputAction_ReplaceListener); extern "C" void k3_00A92B70(x32::Cpu& c) { k3a_00A92B70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A92EE0 = GAME_MEMBER(NativeInputModifierVector_Assign); extern "C" void k3_00A92EE0(x32::Cpu& c) { k3a_00A92EE0(c); }   // K3 direct target
@@ -261,7 +193,6 @@ extern "C" const x32::Fn k3a_00A93100 = GAME_MEMBER(InputBinding_CopyConstruct);
 extern "C" const x32::Fn k3a_00A93220 = GAME_MEMBER(InputBindingVector_Reserve); extern "C" void k3_00A93220(x32::Cpu& c) { k3a_00A93220(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A93350 = GAME_MEMBER(InputBinding_ConstructFromDescriptor); extern "C" void k3_00A93350(x32::Cpu& c) { k3a_00A93350(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A93620 = GAME_MEMBER(InputAction_AppendDescriptorBinding); extern "C" void k3_00A93620(x32::Cpu& c) { k3a_00A93620(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00A92910 = GAME_MEMBER(InputManager_ActionsShareBinding); extern "C" void k3_00A92910(x32::Cpu& c) { k3a_00A92910(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

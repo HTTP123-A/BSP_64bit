@@ -6,16 +6,6 @@
 
 namespace game::xmenu4643d0 {
 namespace {
-// 4643D0
-void MovieAction_FOV_Run(u32) {
-
-}
-
-// 4643E0
-void MovieAction_FOVNow_Run(u32) {
-
-}
-
 // 464510
 SessionMessageRoot* function_464510(SessionMessageRoot* self, u32 arg1) {
     self->slots = kTable_SessionMessageRoot;
@@ -237,8 +227,6 @@ void enter_4740C0(Cpu& c) { enterPrivate(c, 1, [&] { return function_4740C0(inco
 void enter_4740D0(Cpu& c) { enterPrivate(c, 1, [&] { return function_4740D0(incoming<BuoyEntity*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<u32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::menu::MovieAction_FOV_Run), "lanec_menu", "MovieAction_FOV_Run", GAME_STDCALL(MovieAction_FOV_Run)},
-    {EXE_ROW(fn::menu::MovieAction_FOVNow_Run), "lanec_menu", "MovieAction_FOVNow_Run", GAME_STDCALL(MovieAction_FOVNow_Run)},
     {EXE_ROW(fn::menu::function_464510), "lanec_menu", "function_464510", GAME_MEMBER(function_464510)},
     {EXE_ROW(fn::menu::function_4645F0), "lanec_menu", "function_4645F0", GAME_MEMBER(function_4645F0)},
     {EXE_ROW(fn::menu::CG_scalar_deleting_dtor_464FE0), "lanec_menu", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},

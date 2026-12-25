@@ -1,0 +1,23 @@
+# the same mission again: "continue from the checkpoint?" NO: its briefing comes, and it begins anew
+key Return
+prompt no 30
+mark asked: NO
+w 4
+key Return
+w 3
+pos 316 630
+w 0.3
+click left
+w 4
+click left
+w 4
+key Return
+state 12 120
+w 2
+key Return
+state 13 60
+unit 120
+hints on
+w 110   # the film, then the first rounds of its script
+meter
+mark begun anew

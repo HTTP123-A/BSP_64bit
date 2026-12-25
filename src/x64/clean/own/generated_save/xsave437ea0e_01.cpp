@@ -19,71 +19,6 @@ void VehicleClassRegistry_Destruct(VehicleClassRegistry* self) {
     self->slots = kText_A;
 }
 
-// 43EA80
-// to polish: block left with break
-void DownloadManager_FilterKnownNames(DownloadManager* self, Object_4* object) {
-    auto* child_0 = object->field_0.get();
-    if (child_0 != child_0 + object->field_4) {
-        Object_6* object2{};
-        String* string{};
-        bool leave{};
-        String* string2{};
-        char* characters{};
-        s32 characters2{};
-        s32 value_4{};
-        s32 value{};
-        s32 packages2c{};
-        String* child_02{};
-        s32 value_0{};
-        Object_7* child_03{};
-        do {
-            do {
-                packages2c = self->packages2c;
-                if (packages2c > 0) {
-                    object2 = pointer<Object_6>(self->directories20 + 4);
-                    value = 0;
-                    leave = false;
-                    for (;;) {
-                        characters = child_0->characters.get();
-                        if (!characters) characters = pointer<char>(game::exe::var::data::data_E17BF0);
-                        child_03 = object2->field_0.get();
-                        if (child_03 && characters) {
-                            value_0 = child_03->field_0;
-                            while (u8(value_0) != 0) {
-                                characters2 = *characters;
-                                if (u8(characters2) == 0 || u8(value_0) != u8(characters2)) break;
-                                value_0 = child_03->field_1;
-                                child_03 = advance(child_03, 1);
-                                ++characters;
-                            }
-                            if (*characters == 0) break;
-                        }
-                        ++value;
-                        object2 = advance(object2, 24);
-                        if (value >= packages2c) {
-                            leave = true;
-                            break;
-                        }
-                    }
-                    if (!leave) {
-                        ++child_0;
-                        break;
-                    }
-                }
-                value_4 = object->field_4;
-                child_02 = object->field_0.get();
-                if (child_0 != advance(child_02, value_4 * 8 + -8)) {
-                    string2 = advance(child_02, value_4 * 8 + -8);
-                    child_0->assign(*string2);
-                }
-                string = advance(object->field_0.get(), object->field_4 * 8 + -8);
-                string->destroy();
-                --object->field_4;
-            } while (false);
-        } while (child_0 != object->field_0.get() + object->field_4);
-    }
-}
-
 // 43FEA0
 void DeviceEntity_SaveArchive(GunBase* self, Object_9* archive) {
     exe::UnitTickableEntity_WriteState(self, archive);
@@ -109,16 +44,6 @@ s32 Wreck_SaveArchive(Wreck* self, Object_12* object) {
     return callVirtual<s32>(object, 2);
 }
 
-// 57BDA0
-void StorageOperation_BeginUpdateGuard() {
-    if (g_E194B8 == 0) g_E194B8 = 1;
-}
-
-// 57BDC0
-void StorageOperation_EndUpdateGuard() {
-    if (g_E194B8 != 0) g_E194B8 = 0;
-}
-
 // 586150
 String* PlayerProfile_CopyMissionId68(PlayerProfile* self, String* string) {
     auto* string2 = &self->field_68;
@@ -126,20 +51,6 @@ String* PlayerProfile_CopyMissionId68(PlayerProfile* self, String* string) {
     string->characters.address = 0;
     string->assign(*string2);
     return string;
-}
-
-// 61F630
-void ProfileBonusRecord_DestroyStrings(ProfileBonusRecord* self) {
-    self->field_10.destroy();
-    self->field_8.destroy();
-    as<String>(self)->destroy();
-}
-
-// 6AD3C0
-void StorageOperation_RespondPrompt(StorageOperation* self) {
-    if (self != pointer<StorageOperation>(0x1)) self = pointer<StorageOperation>((self != nullptr) + 2);
-    exe::StorageOperation_SetResponse(g_109CECC, self);
-    exe::StorageOperation_RunContinuation(g_E198F8);
 }
 
 // 6AD3F0
@@ -241,22 +152,15 @@ void MissionSave_EncodeEntityRefByStringKey(s32 arg1, s32 arg2, s32 arg3, s32 ar
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::save::VehicleClassRegistry_Destruct), "auto_save", "VehicleClassRegistry_Destruct", GAME_MEMBER(VehicleClassRegistry_Destruct)},
-    {EXE_ROW(fn::other::BSP_DownloadManager_FilterKnownNames), "auto_save", "DownloadManager_FilterKnownNames", GAME_MEMBER(DownloadManager_FilterKnownNames)},
     {EXE_ROW(fn::files::BSP_DeviceEntity_SaveArchive), "auto_save", "DeviceEntity_SaveArchive", GAME_MEMBER(DeviceEntity_SaveArchive)},
     {EXE_ROW(fn::save::Wreck_SaveArchive), "auto_save", "Wreck_SaveArchive", GAME_MEMBER(Wreck_SaveArchive)},
-    {EXE_ROW(fn::save::StorageOperation_BeginUpdateGuard), "auto_save", "StorageOperation_BeginUpdateGuard", GAME_STDCALL(StorageOperation_BeginUpdateGuard)},
-    {EXE_ROW(fn::save::StorageOperation_EndUpdateGuard), "auto_save", "StorageOperation_EndUpdateGuard", GAME_STDCALL(StorageOperation_EndUpdateGuard)},
     {EXE_ROW(fn::script::BSP_PlayerProfile_CopyMissionId68), "auto_save", "PlayerProfile_CopyMissionId68", GAME_MEMBER(PlayerProfile_CopyMissionId68)},
-    {EXE_ROW(fn::other::BSP_ProfileBonusRecord_DestroyStrings), "auto_save", "ProfileBonusRecord_DestroyStrings", GAME_MEMBER(ProfileBonusRecord_DestroyStrings)},
-    {EXE_ROW(fn::save::StorageOperation_RespondPrompt), "auto_save", "StorageOperation_RespondPrompt", GAME_MEMBER(StorageOperation_RespondPrompt)},
     {EXE_ROW(fn::save::SingletonBase_Destruct), "auto_save", "SingletonBase_Destruct", GAME_MEMBER(SingletonBase_Destruct)},
     {EXE_ROW(fn::save::MissionSave_EmitLuaGlobal), "auto_save", "MissionSave_EmitLuaGlobal", GAME_MEMBER(MissionSave_EmitLuaGlobal)},
     {EXE_ROW(fn::script::BSP_MissionSave_EncodeEntityRefByStringKey), "auto_save", "MissionSave_EncodeEntityRefByStringKey", GAME_STDCALL(MissionSave_EncodeEntityRefByStringKey)},
 };
-extern "C" const x32::Fn k3a_0043EA80 = GAME_MEMBER(DownloadManager_FilterKnownNames); extern "C" void k3_0043EA80(x32::Cpu& c) { k3a_0043EA80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0043FEA0 = GAME_MEMBER(DeviceEntity_SaveArchive); extern "C" void k3_0043FEA0(x32::Cpu& c) { k3a_0043FEA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00586150 = GAME_MEMBER(PlayerProfile_CopyMissionId68); extern "C" void k3_00586150(x32::Cpu& c) { k3a_00586150(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0061F630 = GAME_MEMBER(ProfileBonusRecord_DestroyStrings); extern "C" void k3_0061F630(x32::Cpu& c) { k3a_0061F630(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

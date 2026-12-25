@@ -5,16 +5,6 @@
 
 namespace game::xweaponsbe5d70e {
 namespace {
-// BE5D70
-void FileStorePayload_Destroy(FileStorePayload* self) {
-    auto* child_8 = self->field_8.get();
-    if (child_8) {
-        letGo(child_8);
-        self->field_8.address = 0;
-    }
-    as<String>(self)->destroy();
-}
-
 // BE9630
 void FingerprintPayload_DecodeDefinedPrefix(s32 arg1, s32 arg2) {
     struct { Object_3 part; u8 rest[472]; } local_{};
@@ -47,10 +37,8 @@ void FingerprintPayload_DecodeDefinedPrefix(s32 arg1, s32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::weapons::BSP_FileStorePayload_Destroy), "auto_weapons", "FileStorePayload_Destroy", GAME_MEMBER(FileStorePayload_Destroy)},
     {EXE_ROW(fn::weapons::BSP_FingerprintPayload_DecodeDefinedPrefix), "auto_weapons", "FingerprintPayload_DecodeDefinedPrefix", GAME_STDCALL(FingerprintPayload_DecodeDefinedPrefix)},
 };
-extern "C" const x32::Fn k3a_00BE5D70 = GAME_MEMBER(FileStorePayload_Destroy); extern "C" void k3_00BE5D70(x32::Cpu& c) { k3a_00BE5D70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BE9630 = GAME_STDCALL(FingerprintPayload_DecodeDefinedPrefix); extern "C" void k3_00BE9630(x32::Cpu& c) { k3a_00BE9630(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

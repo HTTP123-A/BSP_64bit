@@ -1,10 +1,17 @@
-// picker.cpp - see picker.h. No guest, no Windows calls except the file write of the store.
+// picker.cpp - see picker.h. No guest, no system calls except the file of the store.
+#ifdef _WIN32
 #define NOMINMAX
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include "picker.h"
+#else
+#include "picker.h"
+#include "linux/file_posix.h"
+#include <unistd.h>
+#endif
 #include <algorithm>
 #include <cctype>
+#include <cerrno>
 #include <cmath>
 #include <cstdio>
 #include <cstring>
@@ -21,6 +28,8 @@ static std::string trim(std::string s) { while (!s.empty() && s.back() == ' ') s
 static bool goodName(const std::string& n) { if (n.empty() || n.size() > kNameMax || n.front() == ' ' || n.back() == ' ') return false; for (char c : n) if (!nameChar(c)) return false; return true; }
 static bool same(const std::string& a, const std::string& b) { return a.size() == b.size() && std::equal(a.begin(), a.end(), b.begin(), [](char x, char y) { return toupper((unsigned char)x) == toupper((unsigned char)y); }); }
 
+#ifdef _WIN32
+static bool localDay(tm* out, const time_t* at) { return localtime_s(out, at) == 0; }
 // whole small files through Win32 (no iostreams: they pull about 180 KB of CRT locale code into boot.exe)
 static bool readAll(const std::wstring& path, std::string& out) {
     out.clear(); HANDLE h = CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
@@ -29,10 +38,26 @@ static bool readAll(const std::wstring& path, std::string& out) {
     if (ok) { out.resize((size_t)n.QuadPart); DWORD got = 0; ok = out.empty() || (ReadFile(h, out.data(), (DWORD)out.size(), &got, nullptr) && got == out.size()); }
     CloseHandle(h); if (!ok) out.clear(); return ok;
 }
+// a folder that offers no flush (network) is no failure: as is_write_error of imp_kernel32_file.cpp
+static bool isWriteError(DWORD e) { return e == ERROR_DISK_FULL || e == ERROR_HANDLE_DISK_FULL || e == ERROR_DISK_QUOTA_EXCEEDED || e == ERROR_IO_DEVICE || e == ERROR_WRITE_FAULT || e == ERROR_CRC; }
 static bool writeAll(const std::wstring& path, const std::string& data) {
     HANDLE h = CreateFileW(path.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr); if (h == INVALID_HANDLE_VALUE) return false;
-    DWORD put = 0; bool ok = data.empty() || (WriteFile(h, data.data(), (DWORD)data.size(), &put, nullptr) && put == data.size()); ok = FlushFileBuffers(h) && ok; CloseHandle(h); return ok;
+    DWORD put = 0; bool ok = data.empty() || (WriteFile(h, data.data(), (DWORD)data.size(), &put, nullptr) && put == data.size()); ok = ok && (FlushFileBuffers(h) || !isWriteError(GetLastError())); CloseHandle(h); return ok;
 }
+static bool replace(const std::wstring& from, const std::wstring& to) { return MoveFileExW(from.c_str(), to.c_str(), MOVEFILE_REPLACE_EXISTING) != 0; }
+#else
+static bool localDay(tm* out, const time_t* at) { return localtime_r(at, out) != nullptr; }
+static bool readAll(const std::wstring& path, std::string& out) {
+    out.clear(); uint32_t got = 0, e = 0; const fposix::Open f = fposix::openFile(fposix::utf8(path), 0x80000000u, 3, 0); if (f.fd < 0) return false;
+    const fposix::Stat s = fposix::statFd(f.fd); bool ok = s.ok && s.size < (64 << 20); if (ok) { out.resize(s.size); ok = fposix::readAll(f.fd, out.data(), static_cast<uint32_t>(s.size), &got, &e) && got == s.size; }
+    ::close(f.fd); if (!ok) out.clear(); return ok;
+}
+static bool writeAll(const std::wstring& path, const std::string& data) {
+    uint32_t put = 0, e = 0; const fposix::Open f = fposix::openFile(fposix::utf8(path), 0x40000000u, 2, 0); if (f.fd < 0) return false;
+    bool ok = fposix::writeAll(f.fd, data.data(), static_cast<uint32_t>(data.size()), &put, &e) && put == data.size(); ok = ok && fposix::flushSave(f.fd, &e); return (::close(f.fd) == 0 || !fposix::isWriteError(errno)) && ok;
+}
+static bool replace(const std::wstring& from, const std::wstring& to) { uint32_t e = 0; return fposix::moveFile(fposix::utf8(from), fposix::utf8(to), true, &e); }
+#endif
 // file: "; comment", "last=<id>", "next=<id>", "profile=<id>,<last played>,<name>" (decimal)
 void Store::load(const std::wstring& path, std::function<bool(uint32_t)> taken) {
     path_ = path; taken_ = std::move(taken); items_.clear(); last_ = 0; next_ = 0;
@@ -60,10 +85,13 @@ bool Store::save() const {
     f += "last=" + std::to_string(last_) + "\r\nnext=" + std::to_string(next_) + "\r\n";
     for (const Profile& p : items_) f += "profile=" + std::to_string(p.id) + ',' + std::to_string(p.lastPlayed) + ',' + p.name + "\r\n";
     if (!writeAll(tmp, f)) return false;
-    return MoveFileExW(tmp.c_str(), path_.c_str(), MOVEFILE_REPLACE_EXISTING) != 0;
+    return replace(tmp, path_);
 }
 const Profile* Store::find(uint32_t id) const { for (const Profile& p : items_) if (p.id == id) return &p; return nullptr; }
 const Profile* Store::byName(const std::string& n) const { for (const Profile& p : items_) if (same(p.name, n)) return &p; return nullptr; }
+std::string Store::freeName() const {
+    std::string n = kDefaultName; for (int i = 2; byName(n); ++i) n = std::string(kDefaultName) + ' ' + std::to_string(i); return n;
+}
 int Store::add(const std::string& raw) {
     const std::string n = trim(raw); if (!goodName(n) || byName(n)) return -1;
     uint32_t id = next_; while (find(id) || (taken_ && taken_(id))) ++id;   // a removed profile's saves stay with nobody
@@ -182,7 +210,7 @@ float keycap(Pen& p, float x, float y, const char* key, const char* action, bool
     return kw + 0.012f + aw + 0.035f;
 }
 std::string when(uint64_t t) {
-    if (!t) return "never played"; const time_t tt = (time_t)t; tm l{}; localtime_s(&l, &tt);
+    if (!t) return "never played"; const time_t tt = (time_t)t; tm l{}; localDay(&l, &tt);
     char b[64]; strftime(b, sizeof b, "last played %d.%m.%Y %H:%M", &l); return b;
 }
 // list page geometry
@@ -209,8 +237,7 @@ void Ui::activate(int item) {
     }
     if (page_ == Page::Name) {
         if (item == 1) { if (store_->list().empty()) { error_ = "a profile is needed to play"; return; } page_ = Page::List; focus_ = (int)store_->list().size(); error_.clear(); return; }
-        const std::string n = trim(name_);
-        if (n.empty()) { error_ = "type a name first"; return; }
+        std::string n = trim(name_); if (n.empty()) n = store_->freeName();   // Return alone goes on (25/12): a new player need not know that a name is asked for
         if (store_->byName(n)) { error_ = "this name is used already"; return; }
         const int id = store_->add(n); if (id < 0) { error_ = "this name cannot be used"; return; }
         store_->save(); message = "created " + std::to_string(id); choose((uint32_t)id); return;
@@ -289,10 +316,12 @@ void Ui::build(const Art& art, Draw& d, double t) {
         if (cancel_) { const float k3 = x; x += keycap(p, x, barY + 0.012f, "esc", "back", false); hits_.push_back({k3, barY, x, barY + 0.066f, 1001}); }
     } else if (page_ == Page::Name) {
         const float y0 = 0.27f, y1 = 0.70f; panel(y0, y1, "new profile");
-        p.text(v, "type a name for the profile", 0.5f, y0 + 0.115f, 0.9f, Center, kGold);
+        p.text(v, "type a name for the profile", 0.5f, y0 + 0.095f, 0.9f, Center, kGold);
+        p.text(a, kWhy, 0.5f, y0 + 0.133f, 0.75f, Center, kInfo, kPanelX1 - kPanelX0 - 0.04f);
         const float fx0 = kPanelX0 + 0.06f, fx1 = kPanelX1 - 0.06f, fy0 = y0 + 0.17f, fy1 = fy0 + 0.062f;
         p.frame("common/framebox/framebox_07.tga", fx0, fy0, fx1, fy1, 0.012f, 0.016f);           // the input field: the blue framebox of the game
         const float tw = p.text(v, name_, fx0 + 0.02f, fy0 + 0.014f, 1.f, Left, kWhite);
+        if (name_.empty()) p.text(v, store_->freeName(), fx0 + 0.034f, fy0 + 0.014f, 1.f, Left, kGray);
         if (std::fmod(t, 1.0) < 0.55) p.fill(fx0 + 0.022f + tw, fy0 + 0.014f, fx0 + 0.026f + tw, fy0 + 0.014f + v.line * PY * 0.85f, kWhite);   // caret
         char cnt[16]; snprintf(cnt, sizeof cnt, "%zu/%zu", name_.size(), kNameMax); p.text(a, cnt, fx1 - 0.012f, fy1 + 0.008f, 0.75f, Right, kInfo);
         if (!error_.empty()) p.text(v, error_, 0.5f, fy1 + 0.04f, 0.8f, Center, kRed);

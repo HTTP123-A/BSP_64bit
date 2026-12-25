@@ -1,0 +1,40 @@
+write word: two bytes	own/files/streams.cpp	{&value, static_cast<u32>(sizeof value), done}); }                      //	{&value, 2, done}); }                      //
+write word: the count is lost	own/files/streams.cpp	{&value, static_cast<u32>(sizeof value), done}); }                      //	{&value, static_cast<u32>(sizeof value), 0}); }                      //
+half word: four bytes	own/files/streams.cpp	callVirtual(s, stream::kRead, {&value, static_cast<u32>(sizeof value), done});	callVirtual(s, stream::kRead, {&value, 4, done});
+half word: nothing left gives chance	own/files/streams.cpp	    u16 value = 0;  	    u16 value = 7;  
+size: the high word is lost	own/files/streams.cpp	    if (high) *high = cpu().edx;\n	
+size: asks the place	own/files/streams.cpp	stream::kSize	stream::kSeek
+all text: old text stays	own/files/streams.cpp	    to->construct();\n	
+all text: the last character is lost	own/files/streams.cpp	if (done == 0) return to;	if (done == 0 || s->users == 1) return to;
+open: holder not given back	own/files/streams.cpp	    return to;\n}\nvoid release	    return nullptr;\n}\nvoid release
+open: name and request changed over	own/files/streams.cpp	{name, how}	{how, name}
+release: an empty holder, too	own/files/streams.cpp	{ if (from->stream) letGo	{ letGo
+set stream: the same one is counted	own/files/streams.cpp	    if (old == s) return;\n	
+set stream: the old one is kept	own/files/streams.cpp	    if (old) letGo(old);\n	
+set stream: the old one goes first	own/files/streams.cpp	    if (s) hold(s);\n    if (old) letGo(old);	    if (old) letGo(old);\n    if (s) hold(s);
+seek in memory: from here is from the end	own/files/streams.cpp	from == kFromHere ? s->position.address : s->end.address	s->end.address
+seek in memory: any place	own/files/streams.cpp	std::clamp<int64_t>(place, start, std::max(start, s->end.address))	place
+seek in memory: the end itself is refused	own/files/streams.cpp	std::max(start, s->end.address)	std::max(start, s->end.address - 1)
+place in memory: an address	own/files/streams.cpp	s->position.address - s->block->bytes.address)	s->position.address)
+disk: made with nobody holding it	own/files/disk_streams.cpp	rdata_D691B0, 1}	rdata_D691B0, 0}
+disk: made open	own/files/disk_streams.cpp	    s->handle = kNoHandle;\n	
+disk: made with an old size	own/files/disk_streams.cpp	s->position = s->size = 0	s->position = 0
+disk: open asks for handle 0	own/files/disk_streams.cpp	s->handle != kNoHandle	s->handle != 0
+disk: size is the place	own/files/disk_streams.cpp	return s->size;	return s->position;
+disk: place is the size	own/files/disk_streams.cpp	return s->position;	return s->size;
+disk: seek with a short offset	own/files/disk_streams.cpp	{s->handle, offsetLow, offsetHigh,	{s->handle, offsetLow, 0,
+disk: write counts what was asked for	own/files/disk_streams.cpp	s->position += written;	s->position += bytes;
+disk: write counts below 0	own/files/disk_streams.cpp	s->position += written;	s->position += static_cast<s32>(written);
+disk: write starts its count at 0	own/files/disk_streams.cpp	u32 written = bytes;	u32 written = 0;
+disk: open with the words changed over	own/files/disk_streams.cpp	{name, how}	{how, name}
+pool: one stream stays	own/files/disk_streams.cpp	i < unused->count; ++i	i < unused->count - 1; ++i
+pool: the list keeps its count	own/files/disk_streams.cpp	    call(exe::fn::files::BSP_PhysicalStreamPool_ResizeSlots, unused, {0});\n	
+pool: made without asking again	own/files/disk_streams.cpp	    if (!made) {  	    if (true) {  
+pool: not on the list of the game's end	own/files/disk_streams.cpp	        call(exe::fn::scene::endSingleton, singletonsOfGame(), {made});	        singletonsOfGame();
+pool: made without the lock	own/files/disk_streams.cpp	    Guard guard(singletonsOfGame()->lock.get());	    singletonsOfGame();
+pool: the memory is never freed	own/files/disk_streams.cpp	flags & kFreeMemoryFlag	flags & 2
+pool: the place still names it	own/files/disk_streams.cpp	    global<Ref<DiskStreamPool>>(owners::reportingClientPlace()).address = 0;\n	
+text file: null name	own/files/disk_streams.cpp	name->characters ? name->characters.address : exe::var::data::data_109CEE5	name->characters.address
+text file: the plain table for the scrambled one	own/files/disk_streams.cpp	    f->table = table;\n	
+text file: not closed	own/files/disk_streams.cpp	    call(exe::fn::mission::closeFile, 0, {f->file});\n	
+text file: the table stays	own/files/disk_streams.cpp	    f->table = exe::vtable::WriteArchive;\n	

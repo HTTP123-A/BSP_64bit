@@ -8,7 +8,7 @@ namespace game::xcamera_and_input6ab6b0e {
 constexpr u32 kTable_CameraModifier = game::exe::var::rdata::rdata_D04414;   // table of functions
 constexpr u32 kTable_InputSettings = game::exe::var::rdata::rdata_CF81CC;   // table of functions
 constexpr u32 kTable_LuaReader = game::exe::vtable::LuaReader;   // table of functions
-constexpr u32 kTable_LuaReader_ = game::exe::var::rdata::rdata_CE374C;   // table of functions
+constexpr u32 kTable_LuaReader_ = game::exe::vtable::ReadArchive;   // table of functions
 constexpr u32 kTable_OrbitInputModifier = game::exe::var::rdata::rdata_D04448;   // table of functions
 constexpr u32 kText_ControlPresets = game::exe::var::text::ControlPresets;   // "ControlPresets"
 constexpr u32 kText_DefaultPreset = game::exe::var::text::DefaultPreset;   // "DefaultPreset"

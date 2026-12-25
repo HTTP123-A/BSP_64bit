@@ -5,6 +5,7 @@
 //   the Lua thread: claimLuaThread() once per fixed step, then takeLaunches() / takeSteps() and does the Lua work with the lock released.
 // stepShot refuses to run on any other thread (onLuaThread). No game headers here so the offline test runs the exact same code.
 #pragma once
+#include <algorithm>
 #include <atomic>
 #include <cstdint>
 #include <mutex>
@@ -22,17 +23,22 @@ inline std::atomic<uint32_t>& refusedOffLuaThread() { static std::atomic<uint32_
 // ordered: the local player's own trigger (its target is kept; others take the salvo plan's, missile_host.h launchTick)
 // sam: a SAM (shared/salvo_plan.h isSam), for the count of what one ship guides (missile_flight.cpp guidedBy)
 // side: the launcher's (0 Allied, 1 Axis), for the missiles of a side whose target is not chosen yet (missile_flight.cpp unbornOf)
-struct LaunchRequest { uint32_t flight; int32_t owner, target; bool outOfRange = false; bool ordered = false; bool sam = false; int32_t side = -1; };
+// rail: the shot left an arm launcher whose rail was drawn at yaw (clockwise from the bow) / pitch (above the deck), degrees, the
+// missile on it at x y z of the world (rail_arm_nodes.h)
+struct RailDrawn { bool isArm = false; float yaw = 0.0f, pitch = 0.0f, x = 0.0f, y = 0.0f, z = 0.0f; };
+// plane: a SAM's target as one plane (of a squadron the nearest), for the SAMs on their way to it (missile_flight.cpp committedOn)
+struct LaunchRequest { uint32_t flight; int32_t owner, target; bool outOfRange = false; bool ordered = false; bool sam = false; int32_t side = -1; int32_t plane = 0; RailDrawn rail{}; };
 // an air step: the rocket object, the fixed step it happened in (exe stepNumber; the Lua thread takes only the current one), its seconds
 struct StepRequest { uint32_t rocket; uint32_t step; float seconds; };
 
 template <int kCapacity> class ShotInbox {
 public:
     // any thread. false = full (the request is dropped and counted; the shot flies on its motor)
-    bool announce(uint32_t flight, int32_t owner, int32_t target, bool outOfRange = false, bool ordered = false, bool sam = false, int32_t side = -1) {
+    bool announce(uint32_t flight, int32_t owner, int32_t target, bool outOfRange = false, bool ordered = false, bool sam = false, int32_t side = -1,
+                  int32_t plane = 0, const RailDrawn& rail = {}) {
         const std::lock_guard<std::mutex> guard(lock_);
         if (launchCount_ >= kCapacity) { dropped_.fetch_add(1, std::memory_order_relaxed); return false; }
-        launches_[launchCount_++] = LaunchRequest{flight, owner, target, outOfRange, ordered, sam, side};
+        launches_[launchCount_++] = LaunchRequest{flight, owner, target, outOfRange, ordered, sam, side, plane, rail};
         return true;
     }
     // any thread. A rocket asked twice in one fixed step is one request with both times
@@ -58,6 +64,19 @@ public:
         int n = 0;
         for (int i = 0; i < launchCount_; ++i) n += launches_[i].side == side && !launches_[i].sam ? 1 : 0;
         return n;
+    }
+    // any thread: SAM launches of `side` at `plane` not yet taken by the fixed step
+    int waitingAt(int32_t plane, int32_t side) {
+        const std::lock_guard<std::mutex> guard(lock_);
+        int n = 0;
+        for (int i = 0; i < launchCount_; ++i) n += launches_[i].sam && launches_[i].side == side && launches_[i].plane == plane ? 1 : 0;
+        return n;
+    }
+    // any thread: this rocket is destructed: nothing of it may be asked for or entered any more (rocket: the object, flight: its Flight part)
+    void forget(uint32_t rocket, uint32_t flight) {
+        const std::lock_guard<std::mutex> guard(lock_);
+        launchCount_ = static_cast<int>(std::remove_if(launches_, launches_ + launchCount_, [flight](const LaunchRequest& r) { return r.flight == flight; }) - launches_);
+        stepCount_ = static_cast<int>(std::remove_if(steps_, steps_ + stepCount_, [rocket](const StepRequest& r) { return r.rocket == rocket; }) - steps_);
     }
     int takeLaunches(LaunchRequest (&out)[kCapacity]) {
         const std::lock_guard<std::mutex> guard(lock_);

@@ -162,17 +162,6 @@ s32 function_4C80A0(Object_17* self) {
     return value3;
 }
 
-// 4C8260
-// to polish: 6 places without a name
-void NativeString_ReleaseStorage(String* self) {
-    const s32 value = at<s32>(self, 12);
-    if (value != 0) {
-        SizedStoragePool* sizedStoragePool = pointer<SizedStoragePool>(at<s32>(self, 8) * 2 + 2);
-        auto* singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool);
-        exe::SizedStoragePool_ReturnBlock(singleton, singleton, value, sizedStoragePool, 1);
-    }
-}
-
 // 4C8900
 void Game_ClearSceneRecords(Game* self) {
     exe::SceneRecordList_DestroyAll(&self->field_5F0);
@@ -246,7 +235,6 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::game::spawnEntityByName), "auto_scene", "Game_SpawnEntityByName", enter_4C6BA0},
     {EXE_ROW(fn::scene::World_SetBorderZoneSide), "auto_scene", "World_SetBorderZoneSide", GAME_MEMBER(World_SetBorderZoneSide)},
     {EXE_ROW(fn::scene::fn_4C80A0), "auto_scene", "function_4C80A0", GAME_MEMBER(function_4C80A0)},
-    {EXE_ROW(fn::scene::NativeString_ReleaseStorage), "auto_scene", "NativeString_ReleaseStorage", GAME_MEMBER(NativeString_ReleaseStorage)},
     {EXE_ROW(fn::other::BSP_Game_ClearSceneRecords), "auto_scene", "Game_ClearSceneRecords", GAME_MEMBER(Game_ClearSceneRecords)},
     {EXE_ROW(fn::other::BSP_SceneRecordPlayerSlot_Construct), "auto_scene", "SceneRecordPlayerSlot_Construct", GAME_MEMBER(SceneRecordPlayerSlot_Construct)},
     {EXE_ROW(fn::other::BSP_SceneRecordPlayerSlot_Destroy), "auto_scene", "SceneRecordPlayerSlot_Destroy", GAME_MEMBER(SceneRecordPlayerSlot_Destroy)},

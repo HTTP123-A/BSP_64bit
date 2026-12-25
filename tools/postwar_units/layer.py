@@ -2,7 +2,7 @@ r"""layer.py - data layer "postwar_units" of scale_release_stage (B20.11 pwunits
   python -B layer.py apply --stage STAGE [--game GAME] [--private]     (a step of build_release.py, before layer 22 loc)
   python -B layer.py check --stage STAGE [--game GAME] [--plant]
 What it adds to STAGE\overlay (units.py: ids, weapons, names, translations):
-  models\...\<unit>.mmod + models\textures\pw_<unit>_c.dds   from D:\BSP_work\pwunits\mmod (fix_models.py: slots on the guns, props at the hull bottom)
+  models\...\<unit>.mmod + models\textures\pw_<unit>_c.dds   from units.MMOD_FIXED (fix_models.py: slots on the guns, props at the hull bottom)
   scripts\datatables\autoload\vehicleclasses.lua   + VehicleClass[1950..] = clone of the template's class (README of the mmod folder), own name, mesh,
                                                      race, size, speed, HP, weapons (Platforms / PlatformDirections / Equipments; stock devices only)
   universe\library\global.enums                    + the enum name in VehicleClasses and in ShipClasses / PlaneClasses / LandVehicleClasses
@@ -12,7 +12,7 @@ What it adds to STAGE\overlay (units.py: ids, weapons, names, translations):
   files.tsv (layer column postwar_units), before\ (game files replaced for the first time), postwar_units_input\ (the input of every edited file)
 PRIVATE units (units.py private=True: t34_85, junk_cn) only with --private (or env BSP_PW_PRIVATE=1), and then never in a stage inside a git work tree.
 No new device rows: every weapon is a stock device id (checked to exist).
-Checks P0-P9 (check, with --plant every plant must be caught):
+Checks P0-P12 (check, with --plant every plant must be caught):
   P0 private units only with the flag, stage outside git      P1 class ids new + unique, enum names unique, enum id = class id
   P2 every mesh path of a new class exists (overlay or game), every texture the MMOD names exists, <= 6 vertex streams per mesh
   P3 the class against its MMOD: every platform / equipment slot is a slot aux, every movie camera an aux camera, every Note of the template MMOD
@@ -20,6 +20,15 @@ Checks P0-P9 (check, with --plant every plant must be caught):
   P4 every device id of a new class is a device of the arcade table      P5 unitlib entry + ship names of every new ship
   P6 lockit: English records + a translation in all 4 languages (loc rows, or the language .lan when the stage has layer 22)
   P7 files.tsv lists every file of the layer, inputs kept       P8 lua_index_check.py of the tree passes on the overlay (B20.9 menu stop)
+  P9 unitlib (fix_unitlib 23.12): every row of UnitLib has the fields LoadUnitLib (50CE70) reads: Name text, VehicleClass number,
+     GUITextureBackGround / ForeGround texts, Description a table of >= 3 texts. More than UNITLIB_OLD_LINUX rows only with a tree whose
+     lua_arg_slot_check.py passes: the Linux packages before fix_unitlib leaked one Lua stack place per row (ReadStringField 4FDFD0 took
+     its LuaObject by value, g++ copied it) and stopped at boot past ~345 rows ("attempt to index a number value", B20.11: 349 rows).
+  P10 node spheres: the engine hides, fades and picks the LOD of a part by its node's sphere, so each holds its mesh (tools/mod/bounds; pw_polish)
+  P11 a ship on the Vampire template keeps the bridge damage set (intact ep_fizika, wreck roncs_fizika, debris piece fizika, each with a mesh);
+      a plane whose template has retracting gear has a gear mesh on every gear node (MiG-17F had none)
+  P12 landing gear of every plane (converter/gear_check.py): on the ground plane when down, inside the airframe when up (0.03 m for the units with
+      procedural gear, else 0.10), no legs left standing under the wing, flaps in the wing in flight (faults of these planes until pw_gear 24.12)
 """
 import argparse, hashlib, os, re, shutil, struct, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -28,7 +37,7 @@ import units as U
 REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(REPO, 'tools', 'loc'))
 import lan
-sys.path.insert(0, os.path.join(U.MMOD_SRC, 'tools'))
+sys.path.insert(0, os.environ.get('PW_MMOD_TOOLS') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'converter'))   # converter tools (mmodio, conv)
 
 LAYER = 'postwar_units'
 INPUT = 'postwar_units_input'
@@ -324,6 +333,29 @@ def load(stage):
     return o
 
 
+def node_spheres(m, rel):
+    """nodes whose BoundingSphere does not hold their mesh / children (same rule as game_validate.py)"""
+    for d in ('bounds', 'validate'):
+        q = os.path.join(REPO, 'tools', 'mod', d)
+        if q not in sys.path: sys.path.append(q)
+    import node_bounds
+    return [(nm, a, b) for _, nm, a, b, _ in node_bounds.measure_nodes(m.root, rel.lower().split('models/', 1)[-1])[0]]
+
+
+def part_meshes(m, res):
+    """{item name (lower, no group prefix): has a mesh with triangles}"""
+    import mmodio
+    out = {}
+    for it in m.items:
+        n = sum(s['tc'] for r in it['res'] if res[r].name.lower() in ('mesh', 'matrixindexedmesh', 'skinedmesh') for s in mmodio.mesh_parts(res[r])[2])
+        out[it['name'].lower().split(':')[-1]] = n > 0
+    return out
+
+
+GEAR = {425: ('frontgear', 'gearl', 'gearr'), 339: ('reargear', 'leftgear', 'rightgear')}   # gear nodes of the F-86F2 / AD-2 templates
+WRECK = {959: ('bridge-ep_fizika_00', 'bridge-roncs_fizika_00', 'bridge-fizika_00')}          # Vampire
+
+
 def mmod_info(o, rel):
     if rel in o['mmod']: return o['mmod'][rel]
     import mmodio, fix_models as FM
@@ -335,7 +367,7 @@ def mmod_info(o, rel):
         if c.name.lower() in ('mesh', 'matrixindexedmesh', 'skinedmesh'):
             st, idx, subs, lods, wm = mmodio.mesh_parts(c); streams = max(streams, len(st))
             tex.update(t for s in subs for _, t in s['tex'])
-    info = dict(slots={n for k, n in aux if k == 'slot'}, cameras={n for k, n in aux if k == 'camera'}, notes=notes, streams=streams, tex=tex, raw=open(p, 'rb').read())
+    info = dict(spheres=node_spheres(m, rel), parts=part_meshes(m, res), slots={n for k, n in aux if k == 'slot'}, cameras={n for k, n in aux if k == 'camera'}, notes=notes, streams=streams, tex=tex, raw=open(p, 'rb').read())
     o['mmod'][rel] = info
     return info
 
@@ -370,6 +402,9 @@ def check(o, private):
         mi = mmod_info(o, u['mmod'])
         for t in mi['tex']:
             if t.lower().startswith('pw_') and not o['exists']('models/textures/' + t): bad.append('P2 %s: texture %s missing' % (tag, t))
+        for nm, a, b in mi['spheres']: bad.append('P10 %s: node %s sphere %.2f m, its mesh needs %.2f m' % (tag, nm, a, b))
+        for nm in GEAR.get(u['template'], ()) + WRECK.get(u['template'], ()):
+            if not mi['parts'].get(nm): bad.append('P11 %s: %s has no mesh' % (tag, nm))
         if mi['streams'] > 6: bad.append('P2 %s: %d vertex streams in a mesh (game keeps 6)' % (tag, mi['streams']))
         # P3
         sp = key_span(blk.replace('\r\n', '\n'), 'Platforms'); pt = blk.replace('\r\n', '\n')[sp[0]:sp[1]] if sp else ''
@@ -410,6 +445,50 @@ def check(o, private):
     return bad
 
 
+UNITLIB_OLD_LINUX = 339   # the most rows a Linux package without fix_unitlib took (B20.10); 346 stopped on big (dup test 23.12)
+ROW_FIELDS = (('Name', r'"[^"\n]*"'), ('VehicleClass', r'-?\d+'), ('GUITextureBackGround', r'"[^"\n]*"'), ('GUITextureForeGround', r'"[^"\n]*"'))
+
+
+def unitlib_rows(text):
+    """(line, text of the row) of every UnitLib row: from one ["Name"] to the next ["Name"] / ["GroupName"] / end"""
+    marks = [m.start() for m in re.finditer(r'\["(?:Name|GroupName)"\]', text)] + [len(text)]
+    return [(text.count('\n', 0, a) + 1, text[a:b]) for a, b in zip(marks, marks[1:]) if text.startswith('["Name"]', a)]
+
+
+def arg_slot(repo=REPO):
+    tool = os.path.join(repo, 'src', 'x64', 'clean', 'lua_arg_slot_check.py')
+    if not os.path.exists(tool): return 1, 'no ' + tool
+    r = subprocess.run([sys.executable, '-B', tool], capture_output=True, text=True, encoding='utf-8', errors='replace')
+    return r.returncode, (r.stdout + r.stderr).strip()
+
+
+def check_unitlib(o):
+    bad = []; rows = unitlib_rows(o['unitlib'])
+    if not rows: return ['P9 unitlib: no rows found']
+    for line, row in rows:
+        for f, val in ROW_FIELDS:
+            if not re.search(r'\["%s"\]\s*=\s*%s\s*,' % (f, val), row): bad.append('P9 unitlib line %d: %s missing or not a %s' % (line, f, 'number' if f == 'VehicleClass' else 'text'))
+        d = re.search(r'\["Description"\]\s*=\s*\{(.*?)\}', row, re.S)
+        if not d or len(re.findall(r'"[^"\n]*"', d.group(1))) < 3: bad.append('P9 unitlib line %d: Description is not a table of >= 3 texts' % line)
+    if len(rows) > UNITLIB_OLD_LINUX:
+        rc, txt = o['argslot'] if 'argslot' in o else arg_slot()
+        if rc: bad.append('P9 unitlib: %d rows (> %d) need a tree with fix_unitlib (LuaObjectArg by reference on 64 bits); lua_arg_slot_check: %s'
+                          % (len(rows), UNITLIB_OLD_LINUX, txt[-300:]))
+    return bad
+
+
+def check_gear(o, us, plant=None):
+    import gear_check
+    bad = []
+    for u in us:
+        if '/planes/' not in u['mmod']: continue
+        p = os.path.join(HERE, 'converter', 'cfg', u['unit'] + '.json'); proc = os.path.exists(p) and 'gear_proc' in open(p, encoding='utf-8').read()
+        f = stage_file(o['ov'], u['mmod'])
+        if not f or not os.path.exists(f): bad.append('P12 %s: no model' % u['unit']); continue
+        if gear_check.check(f, plant, margin=0.03 if proc else 0.10, quiet=True) != 'PASS': bad.append('P12 %s: gear_check fails (python -B tools/postwar_units/converter/gear_check.py %s%s)' % (u['unit'], f, ' --margin 0.03' if proc else ''))
+    return bad
+
+
 def lua_index(ov):
     tool = os.path.join(REPO, 'tools', 'checks', 'lua_index_check.py')
     if not os.path.exists(tool): return 1, 'no ' + tool
@@ -417,9 +496,26 @@ def lua_index(ov):
     return r.returncode, (r.stdout + r.stderr).strip()
 
 
+def shrunk_sphere(o, rel):
+    """plant: the first mesh node of the model gets the B20.11 fault (a template sphere far smaller than its mesh)"""
+    import mmodio
+    m = mmodio.Model(stage_file(o['ov'], rel)); it = next(i for i in m.items if any(m.root.one('Resource').kids[r].name.lower() == 'mesh' for r in i['res']))
+    s = it['chunk'].one('BoundingSphere'); s.data = s.data[:12] + struct.pack('<f', struct.unpack_from('<f', s.data, 12)[0] * 0.2)
+    return node_spheres(m, rel)
+
+
+def no_mesh(o, rel, part):
+    """plant: the model as it is, but the item 'part' has lost its mesh resources"""
+    import mmodio
+    m = mmodio.Model(stage_file(o['ov'], rel)); res = m.root.one('Resource').kids
+    for it in m.items:
+        if it['name'].lower().split(':')[-1] == part: it['res'] = [r for r in it['res'] if 'mesh' not in res[r].name.lower()]
+    return dict(o['mmod'], **{rel: dict(o['mmod'][rel], parts=part_meshes(m, res))})
+
+
 def plants(o, private):
     import copy
-    pub = U.units(False); bs = next(u for u in pub if u['unit'] == 'black_swan_v2'); f9 = next(u for u in pub if u['unit'] == 'f9f5_panther')
+    pub = U.units(False); bs = next(u for u in pub if u['unit'] == 'black_swan_v2'); f9 = next(u for u in pub if u['unit'] == 'f9f5_panther'); m17 = next(u for u in pub if u['unit'] == 'mig17f_plaaf')
     def mod(**kw):
         q = dict(o); q.update(kw); return q
     vcx = o['vc']
@@ -434,15 +530,33 @@ def plants(o, private):
         'no_translation': lambda: mod(rows=dict(o['rows'], th={k: v for k, v in o['rows']['th'].items() if 'black_swan' not in k})),
         'private_leak': lambda: mod(vc=vcx + '\nVehicleClass[1961] = -- leak\n{\n}\n'),
         'equip_slot_missing': lambda: mod(vc=re.sub(r'(VehicleClass\[%d\].*?\t\t\t)\[20\] = ' % f9['id'], r'\g<1>[99] = ', vcx, count=1, flags=re.S)),
+        'node_sphere_small': lambda: mod(mmod=dict(o['mmod'], **{bs['mmod']: dict(o['mmod'][bs['mmod']], spheres=shrunk_sphere(o, bs['mmod']))})),
+        'wreck_missing': lambda: mod(mmod=no_mesh(o, bs['mmod'], 'bridge-roncs_fizika_00')),
+        'gear_missing': lambda: mod(mmod=no_mesh(o, m17['mmod'], 'gearl')),
         'files_row_missing': lambda: mod(files=re.sub(r'^%s\t.*\n' % re.escape(bs['mmod']), '', o['files'], flags=re.M | re.I)),
     }
-    missed = []
+    global N_PLANTS
+    N_PLANTS = len(P); missed = []
     for k, f in P.items():
-        q = f(); q['mmod'] = o['mmod']
+        q = f()
         if k == 'model_missing': q['mmod'] = {}
         got = check(q, private)
         print('  plant %-20s %s' % (k, 'caught' if got else 'NOT CAUGHT'))
         if not got: missed.append(k)
+    # P9 (fix_unitlib): the B20.11 case, 349 rows read by a tree whose ReadStringField takes the LuaObject by value; and a row whose Description is no table
+    P9 = {
+        'unitlib_by_value_tree': lambda: mod(argslot=(1, 'lua_cpp/lua_fields.h:37: takes LuaObjectArg passed by value (planted)')),
+        'unitlib_desc_number': lambda: mod(unitlib=re.sub(r'(\["VehicleClass"\]\s*=\s*%d,.*?\["Description"\]\s*=)\s*\{.*?\}' % bs['id'], r'\g<1> 5', o['unitlib'], count=1, flags=re.S)),
+    }
+    N_PLANTS += len(P9)
+    for k, f in P9.items():
+        got = check_unitlib(f())
+        print('  plant %-20s %s' % (k, 'caught' if got else 'NOT CAUGHT'))
+        if not got: missed.append(k)
+    for k in ('noretract', 'shallow', 'leftover', 'flapup'):   # P12
+        got = check_gear(o, [m17], k); N_PLANTS += 1
+        print('  plant %-20s %s' % ('gear_' + k, 'caught' if got else 'NOT CAUGHT'))
+        if not got: missed.append('gear_' + k)
     # lua index: a class line that indexes a nil table while loading must fail the tool on a copy of the overlay's file
     return missed
 
@@ -460,13 +574,14 @@ def main():
     o = load(a.stage); bad = check(o, priv)
     rc, txt = lua_index(o['ov'])
     if rc: bad.append('P8 lua_index_check: ' + txt[-600:])
+    bad += check_unitlib(o) + check_gear(o, U.units(priv))
     for b in bad: print('FAIL postwar_units', b)
     if not bad:
-        print('layer postwar_units checks: P0 private %s, P1 ids/enums, P2 models/textures/streams, P3 slots/cameras/notes/damage, P4 devices, P5 unitlib/ship names, P6 lockit en + 4 languages, P7 files.tsv, P8 lua_index_check: PASS (%d units)'
-              % ('included (stage outside git)' if priv else 'excluded', len(U.units(priv))))
+        print('layer postwar_units checks: P0 private %s, P1 ids/enums, P2 models/textures/streams, P3 slots/cameras/notes/damage, P4 devices, P5 unitlib/ship names, P6 lockit en + 4 languages, P7 files.tsv, P8 lua_index_check, P9 unitlib rows (%d), P10 node spheres, P11 damage / gear meshes, P12 gear down + retracted: PASS (%d units)'
+              % ('included (stage outside git)' if priv else 'excluded', len(unitlib_rows(o['unitlib'])), len(U.units(priv))))
     if a.plant and not bad:
         missed = plants(o, priv)
-        print('layer postwar_units plants: %d caught%s' % (11 - len(missed), (' MISSED ' + ', '.join(missed)) if missed else ''))
+        print('layer postwar_units plants: %d caught%s' % (N_PLANTS - len(missed), (' MISSED ' + ', '.join(missed)) if missed else ''))
         if missed: return 1
     return 1 if bad else 0
 

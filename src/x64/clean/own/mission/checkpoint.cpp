@@ -2,6 +2,7 @@
 // of the player:   BSP_Chk_Save = { mission = { __difficulty, __unlockFrom, __unlockTo, __unlockName, __playTime, what the script saved }, other missions ... }
 #include "../shared/owners.h"
 #include "archive.h"
+#include "own/shared/limits.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "profile.h"
 #include "script_value.h"
@@ -208,9 +209,12 @@ void Checkpoints::refresh() {
         copyPair(all, key, value);
         if (!value.is(ScriptValue::kTable)) return;
         OwnedCheckpoint checkpoint;
-        checkpoint.difficulty = ScriptValue(value, kDifficulty).wholeOr(0);
+        checkpoint.difficulty = std::clamp<s32>(ScriptValue(value, kDifficulty).wholeOr(0), 0, kDifficultyCount - 1);
         checkpoint.unlockFrom = ScriptValue(value, kUnlockFrom).wholeOr(kNothingUnlocked);
         checkpoint.unlockTo = ScriptValue(value, kUnlockTo).wholeOr(kNothingUnlocked);
+        // memreview: two numbers of classes, both or none (592640 writes at them)
+        const auto isClass = [](s32 number) { return number >= 0 && number < game::limits::kUnitClasses; };
+        if (!isClass(checkpoint.unlockFrom) || !isClass(checkpoint.unlockTo)) checkpoint.unlockFrom = checkpoint.unlockTo = kNothingUnlocked;
         checkpoint.unlockName.assign(ScriptValue(value, kUnlockName).textOr(""));
         player.setCheckpoint(OwnedString(key.text()), checkpoint);
     });
@@ -218,6 +222,12 @@ void Checkpoints::refresh() {
 // answers the saved table of this mission to a script, or nil
 void Checkpoints::load(const ScriptValue& to) {
     const ScriptValue all(ScriptGlobals(), kAllMissions);
+    // train 4: no BSP_Chk_Save table when refresh() never ran (a run without a profile folder: JM05, JM06 on Linux): nothing saved. The exe would
+    // index the nil: "attempt to index a nil value" in the mission's first script, and with it the rest of that script lost (as in clear() below)
+    if (!all.is(ScriptValue::kTable)) {
+        call(exe::fn::lua::pushNil, &to);
+        return;
+    }
     const ScriptValue saved(all, (*owners::game<Ref<Game>>().get()).mission.text());
     if (!saved.is(ScriptValue::kTable)) {
         call(exe::fn::lua::pushNil, &to);
@@ -230,8 +240,12 @@ void Checkpoints::load(const ScriptValue& to) {
 }
 // forgets the checkpoint of this mission, also in the file
 void Checkpoints::clear() {
-    ScriptValue all(ScriptGlobals(), kAllMissions);
-    all.setNil((*owners::game<Ref<Game>>().get()).mission.text());
+    {
+        // L20.11: no BSP_Chk_Save table in this state (refresh() never ran here; on Linux leaving the debrief of a won mission, state 13 -> 5):
+        // nothing to forget in the scripts. The exe's 437C70 would index the nil and STOP ("attempt to index a nil value") outside a protected call
+        ScriptValue all(ScriptGlobals(), kAllMissions);
+        if (all.is(ScriptValue::kTable)) all.setNil((*owners::game<Ref<Game>>().get()).mission.text());
+    }
     Profile& player = profile();
     player.eraseCheckpoint((*owners::game<Ref<Game>>().get()).mission);
     if (!player.hasSaveName() || (*owners::storage<Ref<Storage>>().get()).result != 0 || !(*owners::storage<Ref<Storage>>().get()).hasFile(player.saveName, Storage::kCheckpoint)) return;
@@ -250,6 +264,7 @@ void Checkpoints::save() {
     checkpoint.difficulty = profile().difficulty;
     findUnlock(checkpoint);
     const float playTime = scoring().playTime;
+    if (!ScriptValue(ScriptGlobals(), kAllMissions).is(ScriptValue::kTable)) ScriptGlobals().setEmptyTable(ScriptKey(kAllMissions));   // L20.11: as refresh() makes it
     {
         ScriptValue all(ScriptGlobals(), kAllMissions);
         const ScriptKey name(mission.text());

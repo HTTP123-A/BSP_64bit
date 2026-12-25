@@ -52,8 +52,8 @@ namespace exe {
 inline s32 GuiText_SetLocalisedSource(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::widget::setTextSource, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
-inline s32 ScenePropertyBag_FindByCString_A(Word self, Word a1) { return callVia<s32>(k3_004772C0, game::exe::fn::other::BSP_ScenePropertyBag_FindByCString_A, self, {a1}); }
-inline Object_11* ScenePropertyBag_FindByCString_B(Word self, Word a1) { return callVia<Object_11*>(k3_004773A0, game::exe::fn::other::BSP_ScenePropertyBag_FindByCString_B, self, {a1}); }
+inline s32 ScenePropertyBag_FindByCString_A(Word self, Word a1) { return callVia<s32>(k3_004772C0, game::exe::fn::scenePropertyBag::findByText, self, {a1}); }
+inline Object_11* ScenePropertyBag_FindByCString_B(Word self, Word a1) { return callVia<Object_11*>(k3_004773A0, game::exe::fn::scenePropertyBag::findByTextToo, self, {a1}); }
 inline s32 CloudClass_GetOrCreate(Word self) { return callVia<s32>(k3_00479970, game::exe::fn::ocean::BSP_CloudClass_GetOrCreate, self); }
 inline SceneUnit* function_47BB70(Word a1, Word a2) { return callVia<SceneUnit*>(k3_0047BB70, game::exe::fn::effects::fn_47BB70, 0, {a1, a2}); }
 inline SceneEntity* function_47BBA0(Word a1) { return callVia<SceneEntity*>(k3_0047BBA0, game::exe::fn::effects::fn_47BBA0, 0, {a1}); }

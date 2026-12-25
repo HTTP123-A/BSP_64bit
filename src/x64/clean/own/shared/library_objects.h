@@ -4,6 +4,7 @@
 #include "containers.h"
 #include "game_calls.h"
 #include "../exe/addresses.h"
+#include "../planes/pilot_turn.h"
 
 namespace game::library {
 // ---- "delete object": function 0 of most tables. flags 1 = free the memory, too
@@ -24,6 +25,7 @@ template <u32 PLACE> void* deleteSingleton(u32* object, u8 flags) {       // PLA
 // ---- one-of-a-kind objects, made when first asked for
 inline void registerSingleton(u32 object) { call(::game::exe::fn::scene::endSingleton, &singletons(), {object}); }
 template <u32 PLACE, u32 BYTES, u32 CONSTRUCT> u32 getSingleton() {
+    if constexpr (PLACE == owners::planeTuningPlace()) if (ceilings::turn.settings) return ceilings::turn.settings;   // a pilot at work: the heights of his plane's class
     u32& place = global<u32>(PLACE);
     if (place == 0) {
         Guard guard(singletons().lock.get());

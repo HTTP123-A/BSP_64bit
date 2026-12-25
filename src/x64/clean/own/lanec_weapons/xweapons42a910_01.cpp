@@ -513,22 +513,6 @@ float BotTaskDiveBomb_ConstructApproachBlock(BotTaskDiveBomb* self, Object_49* o
     return construct;
 }
 
-// BE63E0
-// to polish: 2 places without a name
-BSP* ConstructNativeFileStorePendingNode(BSP* self, s32 arg1, s32 arg2, s32 arg3, String* string, s32 arg5) {
-    auto* string2 = &self->particles;
-    self->model = arg1;
-    self->order = arg2;
-    self->field_8 = arg3;
-    string2->length = 0;
-    string2->characters.address = 0;
-    string2->assign(*string);
-    at<s32>(string2, 8) = at<s32>(string, 8);
-    self->field_18 = u8(arg5);
-    self->field_19 = 0;
-    return self;
-}
-
 // ---- functions whose arguments come in registers
 void enter_9C70A0(Cpu& c) { enterPrivate(c, 0, [&] { return BotTaskDiveBomb_DestructApproachBlock(incoming<BotTaskDiveBomb*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
@@ -556,9 +540,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mission::fn_946D70), "lanec_weapons", "function_946D70", GAME_REGISTERS(function_946D70)},
     {s32(game::exe::fn::weapons::BSP_BotTaskDiveBomb_DestructApproachBlock), "lanec_weapons", "BotTaskDiveBomb_DestructApproachBlock", enter_9C70A0},
     {EXE_ROW(fn::weapons::BSP_BotTaskDiveBomb_ConstructApproachBlock), "lanec_weapons", "BotTaskDiveBomb_ConstructApproachBlock", GAME_MEMBER(BotTaskDiveBomb_ConstructApproachBlock)},
-    {EXE_ROW(fn::files::BSP_ConstructNativeFileStorePendingNode), "lanec_weapons", "ConstructNativeFileStorePendingNode", GAME_MEMBER(ConstructNativeFileStorePendingNode)},
 };
-extern "C" const x32::Fn k3a_00BE63E0 = GAME_MEMBER(ConstructNativeFileStorePendingNode); extern "C" void k3_00BE63E0(x32::Cpu& c) { k3a_00BE63E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0042A910 = GAME_MEMBER(Entity_InheritRaceAndActivate); extern "C" void k3_0042A910(x32::Cpu& c) { k3a_0042A910(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0047F930 = GAME_MEMBER(Record54_CopyAssign); extern "C" void k3_0047F930(x32::Cpu& c) { k3a_0047F930(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004E7A40 = GAME_MEMBER(function_4E7A40); extern "C" void k3_004E7A40(x32::Cpu& c) { k3a_004E7A40(c); }   // K3 direct target

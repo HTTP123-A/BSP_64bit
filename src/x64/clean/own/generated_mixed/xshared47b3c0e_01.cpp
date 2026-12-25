@@ -9,6 +9,7 @@ namespace {
 // 47B3C0
 // to polish: 6 places without a name
 Object_4* VehicleVisualClass_GetOrCreate(VehicleVisualClass* self) {
+    if (!self) return nullptr;                                             // memreview: a vehicle class whose Type is none (964790 said so in the log)
     Object_2 local{};
     local.vehicleVisualClass_0.address = addressOf(self);
     auto* index = exe::VehicleVisualClassRegistry_Index(exe::VehicleVisualClassRegistry_GetSingleton(self) + 4, &local);

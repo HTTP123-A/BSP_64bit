@@ -6,7 +6,7 @@
 
 namespace game::xscenebbaad0e {
 constexpr u32 kTable_LogicalTextureBase = game::exe::vtable::EffectsCounted;   // table of functions
-constexpr u32 kTable_RawInflateStream = game::exe::var::rdata::rdata_D64400;   // table of functions
+constexpr u32 kTable_RawInflateStream = game::exe::vtable::PackedStream;   // table of functions
 constexpr u32 kTable_length_error_std = game::exe::var::rdata::rdata_D69260;   // table of functions
 constexpr u32 kText__1_2_1 = game::exe::var::rdata::rdata_D643F8;   // "1.2.1"
 constexpr u32 kText_vector_T_too_long = game::exe::var::text::vector_T_too_long;   // "vector<T> too long"

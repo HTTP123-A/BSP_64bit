@@ -181,7 +181,7 @@ void SceneDatabase_KillPass(SceneDatabase* self) {
             else {
                 construct = exe::ScenePropertyBagRef_Construct(allocate2, object4->field_4);
             }
-            result->field_C0 = construct;
+            if (result) result->field_C0 = construct;                     // memreview: 0 = its class makes no unit
         }
         ::game::checked::checkIterator(local3.field_4.address < self->field_24.field_8.address);
         local3.field_4.address += 4;

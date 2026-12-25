@@ -164,6 +164,7 @@ inline int32_t listOrders(HudSupportManagerScreen* self) {
     for (const ListNode<Ptr32<SupportOrder>>* node = orderList()->head->next; node != orderList()->head; node = node->next) {
         if (node->value->slot != theGame()->localPlayer) continue;
         const OrderedClass* const ordered = node->value->classes;
+        if (ordered == nullptr || ordered == node->value->classesEnd) continue;                                    // memreview: SpawnNew{player = ..., groupMembers = {}}
         VehicleClass* const c = ordered->vehicleClass;
         TempString name;                                                 // the game copies the whole entry, also the name it does not need
         resizeString(&name, ordered->name.length, true);
@@ -171,7 +172,8 @@ inline int32_t listOrders(HudSupportManagerScreen* self) {
         const void* const properties = ordered->properties;
         SlotEntry entry;
         entry.vehicleClass = c;
-        entry.equipment = isClassKind(c, 0xF) ? game::scenePropertyBagFind(properties, "Equipment")->value : 0xFFFFFFFF;
+        const auto* const equipment = isClassKind(c, 0xF) ? game::scenePropertyBagFind(properties, "Equipment") : nullptr;
+        entry.equipment = equipment != nullptr ? equipment->value : isClassKind(c, 0xF) ? 0 : 0xFFFFFFFF;   // memreview: a script's member may leave it out
         entry.value08 = node->value->value7C;
         entry.underWay = 0;
         entry.unit = nullptr;

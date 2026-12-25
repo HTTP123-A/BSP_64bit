@@ -15,10 +15,13 @@ inline constexpr Fallback fallbacks[] = {
     {"Target lock (crosshair)", {21, 22}},    // T -> Y, U
     {"Next shell kind", {49, 36}},            // B -> N, J
     {"Star shell", {50, 51}},                 // L -> M, comma
+    {"Fleet merge", {39, 71}},                // PgUp -> ;, numpad 7 (aitactics: own/ai/tactics.cpp)
+    {"Fleet split", {40, 79}},                // PgDn -> ', numpad 1
     {"Searchlight", {26, 52}},                // O -> [, full stop (P = 25 is FE_pc.cs_command / cs_pause)
     {"Air group preset 1", {67, 210}},        // F5 -> F9, Insert (fix2311: the carrier air group panel, menu/airgroup_panel.cpp)
     {"Air group preset 2", {68, 199}},        // F6 -> F10, Home
     {"Air group preset 3", {87, 211}},        // F7 -> F11, Delete
     {"Air group launch all", {88, 207}},      // F8 -> F12, End
+    {"Screenshot", {181, 55}},                // Print Screen -> numpad /, numpad * (branch shotkey 23.12; F9..F12 are the air group fallbacks, F12 is Steam's)
 };
 }

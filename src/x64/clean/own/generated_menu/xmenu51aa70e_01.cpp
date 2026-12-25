@@ -181,52 +181,6 @@ void BriefingScreen_Register(BriefingScreen* self, s32 extra) {
     string2.destroy();
 }
 
-// 51EA20
-void HudBinocularsScreen_Destruct(HudBinocularsScreen* self) {
-    auto* callbackOwner = &self->field_8;
-    self->field_0 = kTable_HudBinocularsScreen;
-    callbackOwner->field_0 = kTable_HudBinocularsScreen_;
-    auto* orCreate = exe::GuiManager_GetOrCreate(self);
-    exe::GuiManager_RemoveAndDestroyPage(orCreate, self->guiListbox_1C);
-    exe::CallbackOwner_Destroy(callbackOwner);
-    exe::FrontEndScreen_Destruct(self);
-}
-
-// 51ED60
-void HudBinocularsScreen_Register(HudBinocularsScreen* self) {
-    exe::FrontEndScreen_Register(self);
-    self->field_2C = 0;
-    self->field_2D = 0;
-    self->field_2E = 0;
-    self->field_28 = 1.0f;
-    String string{};
-    string.construct(pointer<char>(kText_GUI_binoculars));
-    self->guiListbox_1C.address = addressOf(exe::GuiManager_LoadPage(exe::GuiManager_GetOrCreate(0), 0, &string, 1, 0));
-    string.destroy();
-    self->field_38 = 1.0f;
-    self->field_30 = 0;
-    self->field_40 = 0;
-    self->field_34 = 0;
-    self->field_35 = 0;
-    self->field_24 = 0;
-    self->field_3C = 4.0f;
-}
-
-// 51EE50
-void HudBinocularsScreen_Enter(HudBinocularsScreen* self) {
-    String string{};
-    string.construct(pointer<char>(kText_Tavcso_Model));
-    auto* childByName = exe::GuiWidget_FindChildByName(self->guiListbox_1C, &string, 1);
-    auto* characters = string.characters.get();
-    self->guiListbox_20.address = addressOf(childByName);
-    if (characters) {
-        const s32 value = string.length + 1;
-        auto* singleton = exe::SizedStoragePool_GetSingleton(characters);
-        exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, value, 1);
-    }
-    exe::HudBinoculars_ApplyFov(self);
-}
-
 // 51F5E0
 s32 Singleton00E19AAC_GetOrCreate() {
     const s32 global_E19AAC = g_E19AAC;
@@ -271,9 +225,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::TMPL_DwordVector_ConstructN_0051bc10), "auto_menu", "TMPL_DwordVector_ConstructN", GAME_MEMBER(TMPL_DwordVector_ConstructN)},
     {EXE_ROW(fn::menu::BriefingMissionData_Destroy), "auto_menu", "BriefingMissionData_Destroy", GAME_MEMBER(BriefingMissionData_Destroy)},
     {s32(game::exe::fn::other::BSP_BriefingScreen_Register), "auto_menu", "BriefingScreen_Register", enter_51E280},
-    {EXE_ROW(fn::hud::BSP_HudBinocularsScreen_Destruct), "auto_menu", "HudBinocularsScreen_Destruct", GAME_MEMBER(HudBinocularsScreen_Destruct)},
-    {EXE_ROW(fn::menu::HudBinocularsScreen_Register), "auto_menu", "HudBinocularsScreen_Register", GAME_MEMBER(HudBinocularsScreen_Register)},
-    {EXE_ROW(fn::menu::HudBinocularsScreen_Enter), "auto_menu", "HudBinocularsScreen_Enter", GAME_MEMBER(HudBinocularsScreen_Enter)},
     {EXE_ROW(fn::app::BSP_Singleton00E19AAC_GetOrCreate), "auto_menu", "Singleton00E19AAC_GetOrCreate", GAME_STDCALL(Singleton00E19AAC_GetOrCreate)},
 };
 extern "C" const x32::Fn k3a_0051F5E0 = GAME_STDCALL(Singleton00E19AAC_GetOrCreate); extern "C" void k3_0051F5E0(x32::Cpu& c) { k3a_0051F5E0(c); }   // K3 direct target

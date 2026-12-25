@@ -1,8 +1,8 @@
 // night_light_test.cpp - own/fx/night_light.h ([night] of bsp_ultra.ini): star shells only at night, the flare's light rises, holds, falls off
 // and ends after its burn time, the sky cap recycles the oldest, a searchlight user is seen farther (never past the day range), the renderer
 // gets the nearest light_count lights. No game. Built and run by night_light.py: as it is (must pass), then once per plant
-// /DNIGHT_LIGHT_PLANT=1..9 (each must fail): 1 day shells, 2 no burn out, 3 no user penalty, 4 no light cap, 5 no flare cap,
-// 6 key dead, 7 no follow, 8 AA everywhere, 9 cone ignored.
+// /DNIGHT_LIGHT_PLANT=1..10 (each must fail): 1 day shells, 2 no burn out, 3 no user penalty, 4 no light cap, 5 no flare cap,
+// 6 key dead, 7 no follow, 8 AA everywhere, 9 cone ignored, 10 Morse steady.
 #include "../../own/fx/night_light.h"
 #include <cstdio>
 
@@ -24,6 +24,7 @@ void starShellsOnlyAtNight() {
     expect(!mayFire(s, true, kAllies, 100.0f, 100.0f - s.coolIjnS - 0.1f), "USN waits longer than the IJN", s.coolUsnS);
     Settings off = s; off.starShells = false;
     expect(!mayFire(off, true, kJapan, 100.0f, -1e9f), "key off: never");
+    expect(mayNotLight(false) && !mayNotLight(true), "a ship under hold fire lights nothing, another one may");
     float bx, bz; burstPlace(s, 0, 0, 0, 1000, &bx, &bz);
     expect(bx == 0.0f && bz > 1000.0f + s.beyondM - 1.0f, "the burst is beyond the target", bx, bz);
 }
@@ -143,9 +144,21 @@ void coneAndAa() {
     Settings off = s; off.searchlights = false;
     expect(aaScatterAt(off, k, 0, 700, 1500, 2.0f) == 1.0f, "key off: no AA bonus");
 }
+void morseFlashes() {
+    const Settings s = on();
+    Sky k;
+    const float lamp[3] = {0, 22, 0}, target[3] = {0, 8, 1000}, eye[3] = {0, 50, 0};
+    holdBeam(k, 0x40, kJapan, lamp, target, 10.0f);
+    k.beams[0].signalUntil = 10.0f + s.signalS;
+    int light = 0, dark = 0; Light out[kMostLights];
+    for (float t = 10.05f; t < 12.0f; t += 0.25f) (lightsFor(s, k, t, eye, 8, out) ? light : dark)++;
+    expect(light > 0 && dark > 0, "a Morse lamp flashes: light and dark", light, dark);
+    expect(lightsFor(s, k, 10.05f, eye, 8, out) == 1, "the signal starts with a flash");
+}
 }  // namespace
 
 int main() {
+    morseFlashes();
     playerLampKeys();
     coneAndAa();
     starShellsOnlyAtNight();

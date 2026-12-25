@@ -227,7 +227,7 @@ at6891ED:
 at6891F7:
     ecx = memory<u32>(game::exe::var::users);
     edi = ecx;
-    enter(c, esp, game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, game::exe::fn::hud::BSP_MultiMenu_UpdateOnlineInterface + 0x154);  // XenonSystemManager_HasSelectedUser
+    enter(c, esp, game::exe::fn::users::hasSelectedUser, game::exe::fn::hud::BSP_MultiMenu_UpdateOnlineInterface + 0x154);  // XenonSystemManager_HasSelectedUser
     if (u8(eax) == 0) goto at689218;
     ecx = edi;
     enter(c, esp, game::exe::fn::other::BSP_XenonSystemManager_GetSelectedSignInState, game::exe::fn::hud::BSP_MultiMenu_UpdateOnlineInterface + 0x15F);  // XenonSystemManager_GetSelectedSignInState

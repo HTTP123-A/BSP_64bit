@@ -3,6 +3,7 @@
 #include "own/auto/checked_iterators.h"
 #include "own/ships/role_state.h"   // the spawn request of a unit lives in the owner of the role owner layer
 #include "xmission947900e_calls.h"
+#include "own/shared/limits.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmission947900e {
@@ -382,8 +383,13 @@ void SpawnManager_EnqueueRequest(SpawnManager* self, s32 arg1, s32 arg2, s32 arg
 // 95BA60
 void VehicleClass_MarkPartyRequired(VehicleClass* self, s32 party) {
     if (party != 0 && party != 1) return;
+    if (addressOf(self) >= u32(::game::limits::kUnitClasses)) {               // memreview: LaunchClassID of a scene, LaunchedClass of a catapult, Type of a stock
+        x32::glog("there is no unit class %d (a stock or a catapult asks for it)", s32(addressOf(self)));
+        return;
+    }
     auto* singleton = exe::VehicleClassRegistry_GetSingleton(self);
     const s32 value_10 = singleton->items_10[s32(addressOf(self))];
+    if (value_10 < 0) return;
     auto* vehicleClassPartyRows = &exe::VehicleClassRegistry_GetSingleton(0)->field_4010;
     if (value_10 >= vehicleClassPartyRows->field_4) exe::VehicleClassPartyRows_Resize(vehicleClassPartyRows, value_10 + 1);
     at<u8>(vehicleClassPartyRows->field_0, value_10 * 3 + party) = 1;

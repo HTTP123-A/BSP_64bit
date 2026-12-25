@@ -59,6 +59,7 @@ inline void ReadIn(cam64::SubmarineIn& in, u32 cam, float dt) {
     if (!boat) return;
     in.shipLives = M<u8>(boat + 0x5D); in.periscopeDepth = M<float>(boat + 0x1204);
     ReadSeat(in.seat, boat);
+    in.zoomPerOffset = M<float>(Settings() + 0x450);
     if (M<u32>(cam + 0x40C) == cam64::kPeriscope) in.scope = PartWorld(M<u32>(cam + 0x3F4));
 }
 inline void ReadIn(cam64::OrbitIn& in, u32 cam, float dt) { ReadOrbitIn(in, cam, dt); }

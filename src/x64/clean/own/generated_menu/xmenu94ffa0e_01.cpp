@@ -19,55 +19,6 @@ Object_1* scene_text_writer_manipulator(Object_1* self, s32 code) {
     return self;
 }
 
-// 9500A0
-u8* SceneTextChunkList_Join(SceneTextChunkList* self) {
-    auto* new_ = exe::operator_new(self->field_1C + 1);
-    auto* child_14 = self->field_14.get();
-    u8* p{};
-    if (!child_14) {
-        p = new_;
-    }
-    else {
-        p = new_;
-        do {
-            std::memcpy(p, advance(child_14, 4), u32(child_14->field_804));
-            p = advance(p, child_14->field_804);
-            child_14 = child_14->field_808.get();
-        } while (child_14);
-    }
-    *p = 0;
-    return new_;
-}
-
-// 9502E0
-void SceneTextChunkList_AppendChunk(SceneTextChunkList* self) {
-    auto* allocate2 = as<Object_3>(allocate(2060u));
-    if (!allocate2) {
-        self->field_18.address = 0;
-        self->field_14.address = 0;
-        self->field_1C = 0;
-        return;
-    }
-    allocate2->table = kTable_SceneTextChunkList;
-    allocate2->field_804 = 0;
-    allocate2->field_808.address = 0;
-    self->field_18.address = addressOf(allocate2);
-    self->field_14.address = addressOf(allocate2);
-    self->field_1C = 0;
-}
-
-// 950320
-void SceneTextChunkList_Clear(SceneTextChunkList* self) {
-    auto* child_14 = self->field_14.get();
-    if (child_14) {
-        callVirtual(child_14, 0, {1});
-        self->field_14.address = 0;
-    }
-    self->field_18.address = 0;
-    self->field_14.address = 0;
-    self->field_1C = 0;
-}
-
 // 96E8F0
 void WarningManager_PostFriendlyFireText(WarningManager* self) {
     self->field_180 = 2;
@@ -270,9 +221,6 @@ s32 HardwareInfo_GpuDeviceId(HardwareInfo* self) {
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::menu::scene_text_writer_manipulator), "auto_menu", "scene_text_writer_manipulator", GAME_MEMBER(scene_text_writer_manipulator)},
-    {EXE_ROW(fn::menu::SceneTextChunkList_Join), "auto_menu", "SceneTextChunkList_Join", GAME_MEMBER(SceneTextChunkList_Join)},
-    {EXE_ROW(fn::menu::SceneTextChunkList_AppendChunk), "auto_menu", "SceneTextChunkList_AppendChunk", GAME_MEMBER(SceneTextChunkList_AppendChunk)},
-    {EXE_ROW(fn::models::BSP_SceneTextChunkList_Clear), "auto_menu", "SceneTextChunkList_Clear", GAME_MEMBER(SceneTextChunkList_Clear)},
     {EXE_ROW(fn::menu::WarningManager_PostFriendlyFireText), "auto_menu", "WarningManager_PostFriendlyFireText", GAME_MEMBER(WarningManager_PostFriendlyFireText)},
     {EXE_ROW(fn::menu::GuiSubscription_Load), "auto_menu", "GuiSubscription_Load", GAME_MEMBER(GuiSubscription_Load)},
     {EXE_ROW(fn::menu::GuiSubscription_Construct), "auto_menu", "GuiSubscription_Construct", GAME_MEMBER(GuiSubscription_Construct)},
@@ -282,7 +230,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::fn_98C810), "auto_menu", "function_98C810", GAME_MEMBER(function_98C810)},
     {EXE_ROW(fn::other::BSP_HardwareInfo_GpuDeviceId), "auto_menu", "HardwareInfo_GpuDeviceId", GAME_MEMBER(HardwareInfo_GpuDeviceId)},
 };
-extern "C" const x32::Fn k3a_00950320 = GAME_MEMBER(SceneTextChunkList_Clear); extern "C" void k3_00950320(x32::Cpu& c) { k3a_00950320(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00985250 = GAME_MEMBER(WarningManager_DispatchGuiChannel); extern "C" void k3_00985250(x32::Cpu& c) { k3a_00985250(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0098C7F0 = GAME_MEMBER(HardwareInfo_CpuSpeed); extern "C" void k3_0098C7F0(x32::Cpu& c) { k3a_0098C7F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0098C800 = GAME_MEMBER(HardwareInfo_MemorySize); extern "C" void k3_0098C800(x32::Cpu& c) { k3a_0098C800(c); }   // K3 direct target

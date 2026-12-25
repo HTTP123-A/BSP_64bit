@@ -777,11 +777,6 @@ Object_2* function_93A940(Object_1* self, Object_2* object) {
     return object;
 }
 
-// 93AC30
-void NativeString_ReleaseStorage(String* self) {
-    as<String>(&self->characters)->destroy();
-}
-
 // B7F1B0
 // to polish: 3 places without a name
 Object_34* STL_ResourceParserMap_ConstructNode(Object_34* self, s32 arg1, s32 arg2, s32 arg3, String* string, s32 arg5) {
@@ -867,7 +862,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ships::STL_Vector_InsertN), "lanec_ships", "STL_Vector_InsertN", GAME_MEMBER(STL_Vector_InsertN)},
     {EXE_ROW(fn::other::STL_List_Clear_008E7EB0), "lanec_ships", "STL_List_Clear", GAME_MEMBER(STL_List_Clear)},
     {EXE_ROW(fn::ships::fn_93A940), "lanec_ships", "function_93A940", GAME_MEMBER(function_93A940)},
-    {EXE_ROW(fn::other::BSP_NativeString_ReleaseStorage_0093ac30), "lanec_ships", "NativeString_ReleaseStorage", GAME_MEMBER(NativeString_ReleaseStorage)},
     {EXE_ROW(fn::files::STL_ResourceParserMap_ConstructNode), "lanec_ships", "STL_ResourceParserMap_ConstructNode", GAME_MEMBER(STL_ResourceParserMap_ConstructNode)},
     {EXE_ROW(fn::ships::STL_ResourceParserMap_AllocateNode), "lanec_ships", "STL_ResourceParserMap_AllocateNode", GAME_STDCALL(STL_ResourceParserMap_AllocateNode)},
     {EXE_ROW(fn::cloudInstance::setAlpha), "lanec_ships", "CloudInstance_SetAlpha", GAME_MEMBER(CloudInstance_SetAlpha)},
@@ -885,7 +879,6 @@ extern "C" const x32::Fn k3a_007CCDD0 = GAME_CDECL(function_7CCDD0); extern "C" 
 extern "C" const x32::Fn k3a_007CCF10 = GAME_REGISTERS(STL_UninitCopy_7CCF10); extern "C" void k3_007CCF10(x32::Cpu& c) { k3a_007CCF10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008E7EB0 = GAME_MEMBER(STL_List_Clear); extern "C" void k3_008E7EB0(x32::Cpu& c) { k3a_008E7EB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0093A940 = GAME_MEMBER(function_93A940); extern "C" void k3_0093A940(x32::Cpu& c) { k3a_0093A940(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0093AC30 = GAME_MEMBER(NativeString_ReleaseStorage); extern "C" void k3_0093AC30(x32::Cpu& c) { k3a_0093AC30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BBE490 = GAME_MEMBER(CloudInstance_SetAlpha); extern "C" void k3_00BBE490(x32::Cpu& c) { k3a_00BBE490(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

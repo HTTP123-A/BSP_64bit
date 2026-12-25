@@ -4,6 +4,8 @@
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
+#include "own/ships/landing_rows.h"
+
 namespace game::xships4a0d20c {
 namespace {
 // 4A0D20
@@ -81,7 +83,7 @@ at4A0DF4:
     memory<u32>(edi) = eax;
     goto at4A0E9D;
 at4A0E15:
-    memory<u32>(esp + esi * 4 + 0x88) = 0;
+    if (esi < 3u) memory<u32>(esp + esi * 4 + 0x88) = 0;                   // memreview: three numbers, one for a kind of soldier; esi is the number of the group
     goto at4A0E9D;
 at4A0E22:
     if (memory<u32>(ebx + 0xD4) != 0) goto at4A0E9D;
@@ -929,7 +931,7 @@ at4A1938:
     eax += edx;
     edx = memory<u32>(ecx + 0x34);
     eax = ecx;
-    eax = memory<u32>(eax + 0x34);
+    eax = u32(::ships::placesOfRow(memory<s32>(eax + 0x30), memory<s32>(eax + 0x34)));   // memreview: MininRow may be the larger one
     memory<u32>(esp + 0x28) = edx;
     ecx = 0;
     eax += 1;

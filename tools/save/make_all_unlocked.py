@@ -19,6 +19,7 @@ import os, re, sys, zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GAME = r'C:\BSP\BSP_Source\out\game'
+QUICK = os.path.join(HERE, 'quick_default')
 MASK = bytes([0xC7, 0x04, 0x0F, 0x48, 0xFE, 0x4C])
 BLOCK = 65536
 DEFAULT_DATA = r'D:\BSP_work\b2010\data_B2010b\overlay'                 # the release overlay the flights use (its missiontree has groups 0..6)
@@ -234,11 +235,14 @@ def main():
     if '--check' not in sys.argv:
         d = os.path.join(out, 'save', '0'); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'player'), 'wb').write(blob); open(os.path.join(d, 'valid'), 'wb').write(b'')
+        open(os.path.join(d, 'quick'), 'wb').write(open(QUICK, 'rb').read())   # options + key bindings as the game writes them for a new player; without this file every action has no key (no launch, no fire)
         open(os.path.join(out, 'player.txt'), 'w', encoding='latin1').write(text)
         print('profile: %d missions completed, %d unlock words, %d achievements -> %s' % (len(ids), len(unlocks), len(ach), d))
     else:
         p = os.path.join(out, 'save', '0', 'player'); blob = open(p, 'rb').read()
     bad = checks(blob, ids, ach)
+    q = os.path.join(out, 'save', '0', 'quick')
+    if not os.path.isfile(q) or '"FE_pc.cs_launch"' not in unpack(open(q, 'rb').read()): bad.append('save\\0\\quick missing or without key bindings')
     for b in bad: print('FAIL', b)
     if bad: return 1
     print('checks: unpacks, braces, %d missions completed with 3 medals, %d achievements at top: PASS' % (len(ids), len(ach)))

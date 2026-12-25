@@ -202,16 +202,31 @@ void MPKG_ParseDirectoryEntry(MPKG* self, MPKG* mpkg) {
 }
 
 // BB9700
+constexpr u32 kEntryBytes = 46;                                           // of an entry of the table without its texts (a zip archive)
 void MPKG_LoadDirectoryEntries(MPKG* self) {
-    callVirtual(self->field_C.get(), 7, {self->field_24, 0, 0});
     const s32 value = s32(self->field_10) - self->field_24;
+    // memreview: a .mpkg that is cut, empty or something else: no end record (field_1C), or a table that does not lie inside the file
+    if (self->field_1C < 0 || self->field_24 < 0 || value < s32(kEntryBytes)) {
+        if (self->field_1C < 0 || at<s32>(self, 20) != 0) x32::glog("\"%s\" is no whole package, it is not used", at<String>(self, 4).text());
+        return;
+    }
+    callVirtual(self->field_C.get(), 7, {self->field_24, 0, 0});
     auto* child_C = self->field_C.get();
     Object_5* new_ = pointer<Object_5>(exe::operator_new(value));
     MPKG mpkg{};
     mpkg.field_0.address = addressOf(new_);
     callVirtual(child_C, 9, {new_, value, &mpkg.field_4});
     mpkg.field_8.address = mpkg.field_0.address;
-    for (u32 i = 0u; i < u32(at<s32>(self, 20)); ++i) exe::MPKG_ParseDirectoryEntry(self, &mpkg);
+    const u8* const end = as<u8>(new_) + value;
+    for (u32 i = 0u; i < u32(at<s32>(self, 20)); ++i) {
+        const u8* const entry = as<u8>(mpkg.field_8.get());
+        const auto length = [entry](u32 at) { return u32(entry[at] | entry[at + 1] << 8); };   // name, extra field, comment
+        if (end - entry < s32(kEntryBytes) || u32(end - entry) < kEntryBytes + length(28) + length(30) + length(32)) {
+            x32::glog("package: its table ends after %u of %u files", i, u32(at<s32>(self, 20)));
+            break;
+        }
+        exe::MPKG_ParseDirectoryEntry(self, &mpkg);
+    }
     exe::free(mpkg.field_0);
 }
 

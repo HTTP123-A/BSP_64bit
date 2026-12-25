@@ -5,6 +5,7 @@
 // child ST0 is combined with game data. Checked-iterator traps that compare a node with a value it is already known
 // to differ from are dropped (same policy as turn 1).
 #pragma once
+#include "mr_spawn_ending.h"
 
 namespace mr {
 
@@ -703,7 +704,7 @@ void spawn_drain_94c490_t(E& e, u32 s) {
     call_v(e, ::game::exe::fn::scene::fn_9439B0, s, {out, s, node});   // list::erase(out, {cont, node})
     e.w32(s + 0xC, e.r32(G_TIME));
     call_v(e, ::game::exe::fn::other::BSP_SpawnRequest_SolvePlacement, r, {});                // SpawnRequest_SolvePlacement
-    if (e.r8(r + 0xC0) == 0) {
+    if (e.r8(r + 0xC0) == 0 && !spawn_ending::lookFurther(e, r)) {        // ours: the game waited for ever
         call_v(e, ::game::exe::fn::mission::SpawnManager_RequeueRequest, s, {rslot});       // RequeueRequest(&r)
         e.local_release(mk);
         return;

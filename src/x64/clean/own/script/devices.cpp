@@ -167,11 +167,16 @@ void overrideHp(Call& call) {
 }
 void getEntitySpeed(Call& call) { const Unit* const unit = call.object(0); call.push(unit != nullptr ? speedOf(unit) : 0.0f); }
 void setRoleHack(Call& call) { if (Unit* const unit = call.object(0)) offerRole(unit, call.integer(1), call.integer(2)); }
+// memreview: a squadron or a group ends before the place of the animation; the game wrote behind it
+Animated* animated(Call& call) {
+    const Unit* const unit = call.object(0);
+    return unit == nullptr || unit->is(Kind::Squadron) || unit->is(Kind::Group) ? nullptr : call.object<Animated>(0);
+}
 // StartVehicleAnim(unit [, name [, seconds that are over already]])
 void startVehicleAnim(Call& call) {
-    if (Animated* const unit = call.object<Animated>(0)) startAnimation(unit, game::OwnedString(call.isString(1) ? call.text(1) : ""), call.number(2, 0.0f));
+    if (Animated* const unit = animated(call)) startAnimation(unit, game::OwnedString(call.isString(1) ? call.text(1) : ""), call.number(2, 0.0f));
 }
-void stopVehicleAnim(Call& call) { if (Animated* const unit = call.object<Animated>(0)) unit->isRunning = 0; }
+void stopVehicleAnim(Call& call) { if (Animated* const unit = animated(call)) unit->isRunning = 0; }
 void removeTrigger(Call& call) {
     Unit* const unit = call.object(0);
     call.push(unit != nullptr && fireTriggers(triggersOf(unit), Text(call, 1)));

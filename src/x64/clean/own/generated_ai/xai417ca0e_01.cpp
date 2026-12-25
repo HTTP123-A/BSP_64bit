@@ -12,6 +12,10 @@ Object_3* AvoidZoneManager_GroupForLayerOrCreate(AvoidZoneManager* self, s32 lay
     for (s32 i = 0; i < self->groupCount; ++i) {
         if (at<s32>(pointer<u8>(at<s32>(object, i * 4)), 16) == layer) return pointer<Object_3>(at<s32>(&self->groupSlots, i * 4));
     }
+    if (self->groupCount >= 20) {                                            // memreview: the count itself is the next word
+        x32::glog("scene: avoid zones have more than 20 layers, layer %d goes to the last one", layer);
+        return pointer<Object_3>(at<s32>(&self->groupSlots, 19 * 4));
+    }
     auto* allocate2 = as<Object_3>(allocate(20u));
     if (!allocate2) {
         allocate2 = nullptr;

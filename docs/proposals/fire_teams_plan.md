@@ -1,42 +1,39 @@
-# Fire teams: rollout plan (owner 23.12)
+# Fire teams: hydrants and hoses for every warship (owner 23.12)
 
-> "Fletcher first, then plan for the other ships; bigger ships get a few more hoses."
+> Destroyers as Fletcher, cruisers 4-6 hoses, battleships and carriers 8-12, both sides. Fixed hydrants on the deck; the hose comes from the
+> hydrant nearest the fire.
 
-Status 23.12: branch `fireteam` (from `crewaa` 05f5c2e8f); rollout rows 2-12 on `fireteam2` (from `b20_9`). The Fletcher family is done (VehicleClass 23, 48, 353, 381). Two classes came almost
-for free and are in the table too: Northampton (19, heavy cruiser) and Hornet (2, Yorktown-class carrier). The build is compile-only. It has
-not been flown yet: it rides B20.9.
+Status 23.12, branch `hoses` (from `shipproof` f34e48a6a): 183 classes in the table. Offline tests and the MSVC single units pass. **Not flown
+yet, not compiled with g++ yet.** Left out: the 10 modern missile ships (EXCLUDED in `stations.py`).
 
-## What is in place (the same for every class, no per-class code)
+## What is in place (no per-class code)
 
-- **Rules:** `src/x64/clean/own/ships/fire_team.h`. Plain C++, tested offline by `src/x64/clean/tests/fire_team/run.py --plant` (9 rule
-  plants and 3 site plants).
-- **Game side:** `own/ships/deck_crew.cpp` (module `ship_deckcrew`) handles the posts, the hoses, the effects and the frame check.
-  `own/ships/repair.cpp` notes where the game hangs a section fire.
-- **Data:** `own/ships/fire_team_classes.h` is written from each ship's model by `tools/mod/fire_team/stations.py`. That script holds one row
-  per class (VehicleClass id, model, kind) and an `OVERRIDES` table for hand fixes. It picks:
-  - stations: plugs on the main deck at both sides, flat and open;
-  - fire points: the model's own aux `fire` / `explosion` points;
-  - the best plugs for each fire point, with the hose run checked against the deck;
-  - idle points, used for the frame check.
-  `stations.py check` fails when the header and the models disagree. `--png DIR` draws a top and a side preview. These previews stay
-  private and are not committed.
-- **Looks:** Effects 1170 `FireHoseSegment` and 1171 `FireHoseSpray` (block 1170-1179; B20.9 moved them off fire_fx's reserved 1131-1139) come from `tools/fx/fireteam/fireteam_layer.py` (stage / check /
-  plants: 8 plants). Rows 1172-1179 are still free for fire teams.
-- **Performance cap, global for all ships:** hoses only on the `fire_ships` (2) nearest burning ships within `fire_cull_m` (600 m). At most
-  `fire_hoses_most` (6) hoses per ship. The plan runs every 0.5 s per burning ship in the table, and nothing runs per frame.
+- **Rules:** `src/x64/clean/own/ships/fire_team.h`, plain C++. Test: `src/x64/clean/tests/fire_team/run.py --plant` (17 rule plants, 4 site plants).
+- **Game side:** `own/ships/deck_crew.cpp` (posts, hoses, effects, frame check), `own/ships/repair.cpp` (where a section burns).
+- **Data:** `own/ships/fire_team_classes.h`, written from the ship models by `tools/mod/fire_team/stations.py write`. `verify` holds it against the
+  models, `verify --plant` runs 10 plants, `png DIR ids` draws top views (private: stock models, never into the repo).
+- **Which hydrant, which stream (F5, 24.12):** each fire point has a list written from the ship model: per hydrant the hose, the arc and where the
+  stream ends (at the first thing it meets, so never through the ship), ordered by metres of hose way + 3 x metres it ends short + 8 for a long stream.
+  The game takes the first usable one. The stream is a chain of 3 m pieces along the arc (Effects 1172) with a splash at its end (1173).
+- **Which hydrant, a fire near no fire point:** at run time the nearest free one within 25 m from which a hose can be laid with the nozzle within 12 m of the fire. When there
+  is none, the nearest within 32 m, its stream reaching 30 m ("far"). A fire beyond that gets no hose. Before, the hydrants of each fire were fixed offline.
+- **The deck under a hose:** each hydrant carries the free run (0-27 m) in 32 directions, measured on the model. No hose lies through a
+  deckhouse, over an edge or in the turning circle of a gunhouse.
+- **Budget:** hoses only on the 2 burning ships nearest the camera, within 600 m; at most `fire_hoses_total` (12) hoses over all ships, the nearer
+  ship first. A hose is at most 16 strips. The plan runs every 0.5 s per burning ship.
 
-## Hoses and teams by ship size
+## Hoses and hydrants by ship size
 
-One hose = one team of two men: a nozzleman and a plugman at the hydrant. The real ships had more men per hose (a 2.5 in line had 3-4 men on
-it), but the game's figures cannot kneel or hold a hose, so two standing figures are enough to read as a team.
+One hose = one team of two men, a nozzleman and a plugman at the hydrant.
 
-| kind | hoses at once | stations (auto) | posts per class (2 ships x hoses x 2) | basis |
-|---|---|---|---|---|
-| destroyer / escort | 2 | 8 | 8 | 3 repair parties (I forward, II amidships / engineering, III aft) |
-| light cruiser | 3 | 10 | 12 | 3-4 repair parties plus engineering |
-| heavy cruiser | 4 | 10 (+ added for unreached fires) | 16 | 4-5 repair parties |
-| carrier | 5 | 14 | 20 | Repair I-V, Repair VII (gallery deck / island), hangar deck fire parties |
-| battleship | 6 | 14 | 24 | Repair I-V and engineering repair |
+| kind | hoses at once | hoses on one fire | hydrants |
+|---|---|---|---|
+| destroyer / escort | 2 | 1 | 8 (4 on the 51 m PC-461) |
+| cruiser | 4 under 170 m, 5 under 195 m, 6 above | 2 | hoses + 8 |
+| battleship, carrier | 8 under 215 m, 10 under 245 m, 12 above | 3 | 2 x hoses |
+
+Up to 4 more hydrants are added beside fires that none of them reaches. Carriers have them on the catwalks where the model has one, else at the
+deck edge, never in the landing strip; hybrid carriers also on the open bow or stern.
 
 Sources for the size of the damage-control organisation:
 - The destroyer battle bills (BuPers *Destroyers, Enlisted Billet Descriptions*, ch. 3 "Typical Battle, Watch, and Routine Bills", complements
@@ -49,64 +46,12 @@ Sources for the size of the damage-control organisation:
   (https://history.navy.mil/research/library/online-reading-room/title-list-alphabetically/w/war-damage-reports/destroyer-report-gunfire-bomb-kamikaze-damage.html)
   and the index at https://ibiblio.org/hyperwar/USN/rep/WDR/index.html. Also "You Can't Beat 'Em If You Can't Sink 'Em", USNI
   *Proceedings*, March 1946.
-- I have not found a WWII source giving a fixed count of repair parties for battleships and carriers. The 5-6 hoses are scaled from the
+- I have not found a WWII source giving a fixed count of repair parties for battleships and carriers. The hoses are the owner's numbers (8-12), not from a source; the first 5-6 were scaled from the
   destroyer figure (3 parties, 2 hoses shown) and the bigger ship's longer deck. **This needs a check against a BB / CV battle bill.**
 
-The table's `hoses` per class can be changed in `stations.py` KIND, or per class in CLASSES, without touching any C++.
+## Open points
 
-## Rollout order (by mission count)
-
-Mission counts are the number of `.scn` scenes under `assets/universe/scenes/missions` that place the template. The scenes include package
-copies, so only the order matters.
-
-| # | template (missions) | VehicleClass / model | kind | state | est. hours |
-|---|---|---|---|---|---|
-| 1 | Fletcher-class (98) | 23 fletcher, 48 erben, 353 kidd, 381 pringle | DD | **done** | - |
-| 2 | Fubuki-class (100) | 73 fubuki | DD (IJN posts: JPMatroz) | **in the table** (8 plugs, all 7 fires reached) | - |
-| 3 | Northampton-class (65) | 19 NorthamptonREAL | CA | **in the table** (one fire point on the bridge top, aloft: no plug reaches it) | 0.5 to check |
-| 4 | Yorktown-class (53) | 2 Hornet (also 890 yorktown) | CV | **in the table** (Hornet; 890: 16 plugs, island top aloft) | - |
-| 5 | Mogami-class (65) | 67 mogami | CA | **in the table** (10 plugs, all reached) | - |
-| 6 | Yamato-class (70) | 59 musashi, 255 yamma45, 388 a150 | BB | **in the table** (16-18 plugs; tower fires aloft, 388 one on the aft superstructure) | - |
-| 7 | Kuma-class (59) | 70 kuma | CL | **in the table** (10 plugs, all reached) | - |
-| 8 | Farragut-class (54) | 288 Farragut | DD | **in the table** (6 plugs: no open deck amidships; bridge roof aloft) | - |
-| 9 | Bogue-class (54) | 24 bogue | CVE (as CV, 3 hoses) | **in the table** (14 plugs, 3 moved off gun tubs by OVERRIDES) | - |
-| 10 | Tone / Takao (52 / 51) | 68 tone, 69 Takao | CA | **in the table** (10 plugs each, all reached) | - |
-| 11 | Clemson-class (51) | 25 clemson | DD | **in the table** (8 plugs, all 6 reached) | - |
-| 12 | Cleveland / Atlanta / Agano (44 / 42 / 43) | 18 Cleveland, 17 atlanta, 71 agano | CL | **in the table** (bridge tops of 18 / 17 aloft) | - |
-| 13 | Akizuki (41), New York (37), Essex (34), Fuso, Kaga, Zuiho, Hakuryu (33 each) | 14 akizuki2, 13 texas (New York), 256 Essex, 61 fuso, 51 kaga, 57 zuiho, 291 hakuryu | DD / BB / CV | **in the table** (fireteam3: Akizuki 8 plugs all 8 fires; New York 14, 1 deep + 1 aloft unreached; Essex 18, 3 aloft; Fuso 17, 1 deep + 1 aloft; Kaga 16 all; Zuiho 14 all, 4 hoses; Hakuryu 17, 3 plugs by OVERRIDES on the flight deck, all reached) | - |
-| 14 | Extra, same templates place them: Kagero (276), Gearing (308), Iowa 1944 / 1945 (15 / 940), South Dakota (7), Nagato (254), Zuikaku = Shokaku class (257) | 276 kagero, 308 gearing, 15 iowa, 940 Iowa45, 7 uss_south_dakota, 254 nagato, 257 Zuikaku | DD / BB / CV | **in the table** (Kagero 8, Gearing 8: all reached; Iowa 18 (1 deep, 2 aloft), Iowa 1945 17 (1 unreached, model has no idle points), South Dakota 16 (1 aloft), Nagato 18 (2 aloft), Zuikaku 17 (1 unreached)) | - |
-| - | transports, PT boats, submarines | | | not planned (no damage-control parties of this kind; Elco too small) | - |
-
-Template and VehicleClass are not the same thing: a scene entity names a template (`Japan\SEA\Fubuki-class`) and its own class
-(`Type = E ShipClasses : Kagero`, ids in `universe/library/global.enums`). Counted over all mission scenes, each template above places its
-own class most often (Fubuki-class 206 Fubuki, Mogami-class 83 Mogami, Kuma-class 49, Bogue-class 55 + 23 Bogue, Farragut-class 26,
-Clemson-class 106, Tone-class 56, Takao-class 59, Cleveland-class 56, Atlanta-class 61, Agano-class 53), but the same templates also place
-Kagero, Essex, Fletcher, Gearing and many others. The table is keyed by the class id, so those get no teams until they have their own row.
-
-Rules added 23.12 (fireteam2): many models (all the IJN ones, Clemson, Farragut) merge their aerials and wires into the superstructure mesh,
-so `stations.py` leaves thin things more than 3 m above the main deck out of what stands in a hose's way (a solid body up there, such as a
-carrier island, still counts); a fire point more than 6 m above the main deck under it (bridge roof, tower) is *aloft* and may go unreached
-on any ship; `OVERRIDES` now places a plug on the nearest open deck cell to its (x, z) and can add plugs; a class row may carry its own
-hose count (Bogue 3: scaled by length like the big ships, no CVE battle bill found yet - check).
-
-Hours per class: about 0.3 h to add the row, run `stations.py write --png` and look at the two views. Then 0.2-0.7 h for `OVERRIDES` where
-the model is unusual: cut-up hulls like Northampton's bow, flight decks, IJN deckhouses that cover the whole beam. Each class also needs
-one flight check in a mission where it burns. The checks batch into one flight per B20.x, so they add no separate cost.
-
-Before each Japanese class, map template to VehicleClass id: the table is keyed by id (class + 70h), not by template name. For example,
-the "Yorktown-class" template places Hornet (2). Check it with the flight log line
-`deck_crew: fire teams: class ... (VehicleClass N ...) gets ...`.
-
-## Open points for the B20.9 flight
-
-1. **`fire_axis`.** Which effect-frame row the cone emitter / axial strip follows (2 = front by default). If the hose strips stand
-   upright, set `fire_axis=1`.
-2. **Section fire places.** Check that they really sit in the model frame. They come from `effectPlace` of the class's DamageSection, and
-   the log shows each fire snapping to a table point. A class whose own posts are not on its model idle points gets no teams (logged).
-3. **The spray.** It is white jets and drops plus mist, at most 2 hoses x 2 ships. Check the look on the 3080, and that the stream does
-   not show through the superstructure. Stream lengths are 9-12 m from the nozzle.
-4. **Data layer.** `fireteam_layer.py stage` must go into the B20.9 data overlay, like `fire_layer.py`. Without it the men still come and
-   the log says once that the rows are not loaded. Until then, `tools/checks/kept_effects.py` reports the 2 new kept names as missing in
-   effects.lua, the same way fire_fx did before its layer was staged.
-5. **`fire_spray_cut`.** It stays 0. Above 0, a sprayed fire burns down faster. That changes the damage model, is flagged in the log, and
-   is not for MP.
+- See it in a flight: burning cruiser, battleship and carrier (line `hoses` of the train queue).
+- The stream is not checked against the superstructure: on a big ship it may pass through a deckhouse.
+- Two fire points of 1298 stay out of reach (Clemson's after deckhouse, Yugumo's bridge top).
+- NorthamptonREAL has a hole in its deck at z 57-71 m (the model itself).

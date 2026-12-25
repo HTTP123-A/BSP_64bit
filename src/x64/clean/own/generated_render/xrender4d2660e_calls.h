@@ -123,8 +123,8 @@ inline String* NativeString_Assign(Word self, Word a1) { return callVia<String*>
 inline String* NativeString_Concat(Word self, Word a1, Word a2) { return callVia<String*>(k3_004261A0, game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
 inline s32 Geometry_NormalizeVectorWithFloor(Word self) { return callVia<s32>(k3_0042B260, game::exe::fn::math::normalize, self); }
 inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return callVia<String*>(k3_00469840, game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
-inline SceneProperty* ScenePropertyBag_FindByCString_A(Word self, Word a1) { return callVia<SceneProperty*>(k3_004772C0, game::exe::fn::other::BSP_ScenePropertyBag_FindByCString_A, self, {a1}); }
-inline Object_15* ScenePropertyBag_FindByCString_B(Word self, Word a1) { return callVia<Object_15*>(k3_004773A0, game::exe::fn::other::BSP_ScenePropertyBag_FindByCString_B, self, {a1}); }
+inline SceneProperty* ScenePropertyBag_FindByCString_A(Word self, Word a1) { return callVia<SceneProperty*>(k3_004772C0, game::exe::fn::scenePropertyBag::findByText, self, {a1}); }
+inline Object_15* ScenePropertyBag_FindByCString_B(Word self, Word a1) { return callVia<Object_15*>(k3_004773A0, game::exe::fn::scenePropertyBag::findByTextToo, self, {a1}); }
 inline s32 LightingConfiguration_ConstructDefault(Word self) { return callVia<s32>(k3_004B6800, game::exe::fn::render::BSP_LightingConfiguration_ConstructDefault, self); }
 inline Object_3* NativeRenderResourceAliasNode_AllocateCopy(Word a1, Word a2, Word a3) { return callVia<Object_3*>(k3_004CE6F0, game::exe::fn::render::BSP_NativeRenderResourceAliasNode_AllocateCopy, 0, {a1, a2, a3}); }
 inline s32 NativeAliasList_GrowCount(Word self, Word a1) { return callVia<s32>(k3_004CE780, game::exe::fn::other::BSP_NativeAliasList_GrowCount, self, {a1}); }

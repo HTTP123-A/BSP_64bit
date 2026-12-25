@@ -31,10 +31,10 @@ void enter_43BC30(Cpu& c) {
     edi = edx;
     word28 = ebp;
     word2C = 0;
-    enter(c, entry - 0x3C, game::exe::fn::other::BSP_FixedStringBuilder_Construct, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x39);  // FixedStringBuilder_Construct
+    enter(c, entry - 0x3C, game::exe::fn::text::constructFixedText, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x39);  // FixedStringBuilder_Construct
     ecx = game::exe::var::settingsObject;
     word4 = 1;
-    enter(c, entry - 0x38, game::exe::fn::other::BSP_GameSettings_GetLanguageName, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x4B);  // GameSettings_GetLanguageName
+    enter(c, entry - 0x38, game::exe::fn::settings::languageName, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x4B);  // GameSettings_GetLanguageName
     word3C = eax;
     ecx = entry - 0x24;
     enter(c, entry - 0x3C, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x55);  // NativeString_Assign
@@ -85,11 +85,11 @@ at43BD19:
     word48 = game::exe::var::rdata::rdata_CE4304;
     word4C = edx;
     ecx = entry - 0x1C;
-    enter(c, entry - 0x4C, game::exe::fn::other::BSP_FixedStringBuilder_AppendCString, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x10D);  // FixedStringBuilder_AppendCString
+    enter(c, entry - 0x4C, game::exe::fn::text::fixedTextAppend, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x10D);  // FixedStringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0x48, game::exe::fn::other::BSP_FixedStringBuilder_AppendCString, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x114);  // FixedStringBuilder_AppendCString
+    enter(c, entry - 0x48, game::exe::fn::text::fixedTextAppend, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x114);  // FixedStringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0x44, game::exe::fn::other::BSP_FixedStringBuilder_AppendInteger, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x11B);  // FixedStringBuilder_AppendInteger
+    enter(c, entry - 0x44, game::exe::fn::text::fixedTextAppendInteger, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x11B);  // FixedStringBuilder_AppendInteger
     goto at43BD80;
 at43BD4D:
     eax = arg1;
@@ -102,16 +102,16 @@ at43BD64:
     edx = arg2;
     word4C = edx;
     ecx = entry - 0x1C;
-    enter(c, entry - 0x4C, game::exe::fn::other::BSP_FixedStringBuilder_AppendInteger, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x142);  // FixedStringBuilder_AppendInteger
+    enter(c, entry - 0x4C, game::exe::fn::text::fixedTextAppendInteger, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x142);  // FixedStringBuilder_AppendInteger
     ecx = eax;
-    enter(c, entry - 0x48, game::exe::fn::other::BSP_FixedStringBuilder_AppendCString, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x149);  // FixedStringBuilder_AppendCString
+    enter(c, entry - 0x48, game::exe::fn::text::fixedTextAppend, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x149);  // FixedStringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0x44, game::exe::fn::other::BSP_FixedStringBuilder_AppendCString, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x150);  // FixedStringBuilder_AppendCString
+    enter(c, entry - 0x44, game::exe::fn::text::fixedTextAppend, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x150);  // FixedStringBuilder_AppendCString
 at43BD80:
     ecx = eax;
-    enter(c, entry - 0x40, game::exe::fn::other::BSP_FixedStringBuilder_AppendCString, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x157);  // FixedStringBuilder_AppendCString
+    enter(c, entry - 0x40, game::exe::fn::text::fixedTextAppend, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x157);  // FixedStringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0x3C, game::exe::fn::other::BSP_FixedStringBuilder_AppendInteger, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x15E);  // FixedStringBuilder_AppendInteger
+    enter(c, entry - 0x3C, game::exe::fn::text::fixedTextAppendInteger, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x15E);  // FixedStringBuilder_AppendInteger
     eax = word18;
     word3C = eax;
     ecx = ebp;
@@ -131,7 +131,7 @@ at43BD80:
 at43BDC2:
     ecx = entry - 0x1C;
     part<u8>(word4, 0) = u8(0);
-    enter(c, entry - 0x38, game::exe::fn::other::BSP_FixedStringBuilder_Destruct, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x1A0);  // FixedStringBuilder_Destruct
+    enter(c, entry - 0x38, game::exe::fn::text::destroyFixedText, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x1A0);  // FixedStringBuilder_Destruct
     ecx = wordC;
     edi = word38;
     esi = word34;

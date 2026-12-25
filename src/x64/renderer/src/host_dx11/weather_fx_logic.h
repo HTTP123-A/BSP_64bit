@@ -25,8 +25,30 @@ inline Keys clampKeys(Keys k) {
     k.rings = std::clamp(k.rings, 0, 3); k.sea = std::clamp(k.sea, 0, 1); k.lightning = std::clamp(k.lightning, 0, 2); k.kick = std::clamp(k.kick, 0, 400);
     return k;
 }
+// factor on the final pass's exposure (hdrfinalpass c80.x) and on the sky / cloud brightness constants for this frame's flash,
+// before the limit below
+inline float exposureGain(const Packet& p, bool fresh, const Keys& k) { return fresh && k.lightning >= 1 && p.flash > 0.f ? 1.f + k.kick / 100.f * std::min(p.flash, 1.f) : 1.f; }
+inline float skyGain(const Packet& p, bool fresh, const Keys& k) { return fresh && k.lightning >= 2 && p.flash > 0.f ? 1.f + kSkyLift * std::min(p.flash, 1.f) : 1.f; }
+// The limit (25.12). Both together are x 5.4 at a full flash. A dark picture can take that; a storm sky that is grey-white already became one white sheet without a
+// cloud (IJN23). A tone curve goes to white as 1 - exp(-x): the bright part of the picture, at the level `bright` (0 .. 1, bsp_r4host_flashmeter.inl: all but the
+// brightest kBrightShare of the picture is darker), may be lifted until it stands at kWhiteEdge, no further: this is the room, x 1.15 at least so that a flash is
+// always seen. A weaker flash goes toward the room, it is not cut at it, so that a flash still rises and decays. The exposure (ships, sea and sky) comes first,
+// the sky alone gets what is left; the sea mirrors that sky, so its own lift goes down with it.
+constexpr float kBrightShare = 0.04f, kWhiteEdge = 0.965f, kLeastRoom = 1.15f, kUnknownBright = 0.9f;
+struct FlashGain { float exposure, sky, sea; };                              // sea: share of kSeaFlash
+inline float flashRoom(float bright) {
+    const float b = std::isfinite(bright) && bright >= 0.f ? std::clamp(bright, 0.02f, 0.99f) : kUnknownBright;
+    return std::max(std::log(1.f - kWhiteEdge) / std::log(1.f - b), kLeastRoom);
+}
+inline FlashGain flashGain(const Packet& p, bool fresh, const Keys& k, float bright) {
+    const float e = exposureGain(p, fresh, k), s = skyGain(p, fresh, k), over = flashRoom(bright) - 1.f;
+    const float total = 1.f + over * (1.f - std::exp(-(e * s - 1.f) / over));
+    const float exposure = std::min(e, total), sky = total / exposure;
+    return {exposure, sky, s > 1.f ? std::max((sky - 1.f) / (s - 1.f), 0.15f) : 1.f};
+}
+
 // the constants of the sea draw; false = nothing to do (dry and no flash): the host then leaves b5 unbound (reads 0)
-inline bool seaConstants(const Packet& p, bool fresh, const Keys& k, float seconds, RainCb& cb) {
+inline bool seaConstants(const Packet& p, bool fresh, const Keys& k, float seconds, float bright, RainCb& cb) {
     std::memset(&cb, 0, sizeof cb);
     if (!fresh) return false;
     const float rain = std::isfinite(p.rain) ? std::clamp(p.rain, 0.f, 1.f) : 0.f;
@@ -37,14 +59,10 @@ inline bool seaConstants(const Packet& p, bool fresh, const Keys& k, float secon
     const float flash = std::isfinite(p.flash) ? std::clamp(p.flash, 0.f, 1.f) : 0.f;
     if (flash > 0.f && k.lightning > 0) {
         float d[3] = {p.dirX, p.dirY, p.dirZ}; const float n = std::sqrt(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
-        if (n > 1e-4f) { cb.flash[0] = d[0] / n; cb.flash[1] = d[1] / n; cb.flash[2] = d[2] / n; cb.flash[3] = flash; cb.sea[2] = kSeaFlash; }
+        if (n > 1e-4f) { cb.flash[0] = d[0] / n; cb.flash[1] = d[1] / n; cb.flash[2] = d[2] / n; cb.flash[3] = flash; cb.sea[2] = kSeaFlash * flashGain(p, fresh, k, bright).sea; }
     }
     return cb.rain[0] > 0.f || cb.flash[3] > 0.f;
 }
-// factor on the final pass's exposure (hdrfinalpass c80.x) and on the sky / cloud brightness constants for this frame's flash
-inline float exposureGain(const Packet& p, bool fresh, const Keys& k) { return fresh && k.lightning >= 1 && p.flash > 0.f ? 1.f + k.kick / 100.f * std::min(p.flash, 1.f) : 1.f; }
-inline float skyGain(const Packet& p, bool fresh, const Keys& k) { return fresh && k.lightning >= 2 && p.flash > 0.f ? 1.f + kSkyLift * std::min(p.flash, 1.f) : 1.f; }
-
 // what a draw's constants get during a flash (names = the game's shader files): 0 nothing; 1 final pass (PS c80.x x exposureGain);
 // 2 sky box (PS c78.x = sky brightness x skyGain); 3 cloud8 / cloud10 (VS c91.xyz ambient-cube scale and c93.xyz added colour x skyGain)
 inline int kickKind(const char* ps, const char* vs) {

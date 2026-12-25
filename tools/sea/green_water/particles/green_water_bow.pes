@@ -1,14 +1,15 @@
 ParticleSystem System0
 {
-	Param MaxEmitters 0.0000 Const 1.0000
+	Param MaxEmitters 0.0000 Const 2.0000
 	Param FrameRate 0.0000 Const 60.0000
 	Param LocalSpace 0
 	Param UnderWater 0
 	Param PerPixelNormal 0
 	Param SoftParticle 1
+	Param SceneLight 1
 	Param HasReflection 0
-	Param LODInnerDistance 0 Const 2400
-	Param LODOuterDistance 0 Const 3000
+	Param LODInnerDistance 0.0000 Const 2400.0000
+	Param LODOuterDistance 0.0000 Const 2600.0000
 	Param ExtraRadius 0.0000 Const 0.0000
 	Param ColorBurn 0.0000 Const 60.0000
 	Param Ambient:R 0.0000 Const 128.0000
@@ -22,67 +23,151 @@ ParticleSystem System0
 	Param Background:G 0.0000 Const 128.0000
 	Param Background:B 0.0000 Const 128.0000
 	Param FogDensity 0.0000 Const 0.0000
-	Param MaxParticleSize 12.0000
-	Layer Layer2
+	Param MaxParticleSize 7.5400
+	Layer Water
 	{
-		Param MaxParticles 0 Const 10
+		Param MaxParticles 0.0000 Const 82.0000
 		Param Sort 0
 		Param RenderPriority 0.0000 Const 5.0000
 		Param LODFadeIn 0.0000 Const 0.0000
 		Param LODFadeInWidth 0.0000 Const 0.0000
-		Param LODFadeOut 0 Const 3000
-		Param LODFadeOutWidth 0 Const 400
+		Param LODFadeOut 0.0000 Const 2600.0000
+		Param LODFadeOutWidth 0.0000 Const 400.0000
 	}
-	Emitter frocss SmartAreaEmitter
+	Emitter Bow SmartAreaEmitter
 	{
 		Param EmittedSpeed 0.0000 Const 1.0000
-		Param Radius 0 Const 0.6
+		Param Radius 0.0000 Const 3.0000
 		Param RadiusSpeed 0.0000 Const 1.0000
-		Param RadiusAngle 0 Const 14
+		Param RadiusAngle 0.0000 Const 62.0000
 		Param Looping 0
 		Param FollowDirection 1
 		Param Stops 0
 		Param BornRatio 0.0000 Const 1.0000
-		Param Lifetime 0.0000 Const 0.1000
+		Param Lifetime 0.0000 Const 0.2000
 		Param PartEmissionType PerSec
-		Param ParticleEmission 0 Const 90
+		Param ParticleEmission 0.0000 Const 260.0000
 		Param EmitEmissionType PerSec
 		Param EmitterEmission 0.0000 Const 0.0000
 		Param Speed 0.0000 Const 0.0000
 		Param VerticalSpeed 0.0000 Const 0.0000
 		Param InheritedSpeed 0.0000 Const 0.0000
 		Param WindSensitivity 0.0000 Const 0.0000
-		Particle Particle0 AxialParticle
+		Particle sheet AxialParticle
 		{
 			Param FollowDirection 1
 			Param AxialScaleType Center
-			Param AngleElevation 0 Const 12
+			Param AngleElevation 0.0000 Const 90.0000
 			Param AngleHeading 0.0000 Const 0.0000
-			Param Length 10 Const 4.5
-			Param Width 10 Const 5.5
-			Param Layer Layer2
+			Param Length 25.0000 Linear 2 0.0000 1.1000 100.0000 2.9000
+			Param Width 20.0000 Linear 2 0.0000 0.4800 100.0000 1.3500
+			Param Layer Water
 			Param Shader Alpha
-			Param Texture p_water_0000.tga
-			Param AnimOnOff 1
+			Param Texture p_water_0002.tga
+			Param AnimOnOff 0
 			Param AnimStartFrame 0.0000 Const 0.0000
-			Param AnimEndFrame 0.0000 Const 1.0000
-			Param AnimPlaySpeed 30.0000 Const 3.0000
-			Param AnimRndStartFrame 1
+			Param AnimEndFrame 0.0000 Const 0.0000
+			Param AnimPlaySpeed 0.0000 Const 0.0000
+			Param AnimRndStartFrame 0
 			Param AnimRandomPlay 0
 			Param AnimLoop 0
-			Param AnimFade 1
+			Param AnimFade 0
 			Param Stops 0
-			Param BornRatio 0.0000 Const 2.0000
-			Param Lifetime 5.0000 Const 1.4500
+			Param BornRatio 0.0000 Const 0.6154
+			Param Lifetime 15.0000 Const 1.1000
 			Param TerminateAfter 0.0000 Const 100.0000
 			Param WindSensitivity 0.0000 Const 0.0000
-			Param Speed 10 Const 8.5
-			Param VerticalSpeed 5 Hermite 2 0 5.5 0 0 0.990 -0.144 100 -9.0 -0.990 0.144 0 0
+			Param Speed 55.0000 Linear 3 0.0000 8.5000 35.0000 6.7000 100.0000 5.5000
+			Param VerticalSpeed 20.0000 Linear 2 0.0000 4.0000 100.0000 -8.0000
 			Param InheritedSpeed 0.0000 Const 0.0000
-			Param Alpha 20.0000 Hermite 3 0.0000 1.0000 0.0000 0.0000 1.0000 0.0074 19.6970 1.0000 -1.0000 0.0000 0.9996 -0.0282 100.0000 0.0000 -1.0000 0.0000 0.0000 0.0000
-			Param Color_R 0 Const 0.18
-			Param Color_G 0 Const 0.57
-			Param Color_B 0 Const 0.54
+			Param Alpha 25.0000 Linear 4 0.0000 0.0000 6.0000 0.5000 70.0000 0.3750 100.0000 0.0000
+			Param Color_R 0.0000 Const 0.9000
+			Param Color_G 0.0000 Const 0.9600
+			Param Color_B 0.0000 Const 0.9700
+		}
+		Particle threads AxialParticle
+		{
+			Param FollowDirection 1
+			Param AxialScaleType Center
+			Param AngleElevation 0.0000 Const 90.0000
+			Param AngleHeading 0.0000 Const 0.0000
+			Param Length 25.0000 Linear 2 0.0000 0.5000 100.0000 1.4000
+			Param Width 20.0000 Linear 2 0.0000 0.0800 100.0000 0.2000
+			Param Layer Water
+			Param Shader Alpha
+			Param Texture p_water_0002.tga
+			Param AnimOnOff 0
+			Param AnimStartFrame 0.0000 Const 0.0000
+			Param AnimEndFrame 0.0000 Const 0.0000
+			Param AnimPlaySpeed 0.0000 Const 0.0000
+			Param AnimRndStartFrame 0
+			Param AnimRandomPlay 0
+			Param AnimLoop 0
+			Param AnimFade 0
+			Param Stops 0
+			Param BornRatio 0.0000 Const 0.3846
+			Param Lifetime 15.0000 Const 1.1500
+			Param TerminateAfter 0.0000 Const 100.0000
+			Param WindSensitivity 0.0000 Const 0.0000
+			Param Speed 55.0000 Linear 3 0.0000 11.0000 35.0000 8.6000 100.0000 7.0000
+			Param VerticalSpeed 20.0000 Linear 2 0.0000 5.0000 100.0000 -8.0000
+			Param InheritedSpeed 0.0000 Const 0.0000
+			Param Alpha 25.0000 Linear 4 0.0000 0.0000 6.0000 0.5500 70.0000 0.4125 100.0000 0.0000
+			Param Color_R 0.0000 Const 0.9600
+			Param Color_G 0.0000 Const 1.0000
+			Param Color_B 0.0000 Const 1.0000
+		}
+	}
+	Emitter Run SmartAreaEmitter
+	{
+		Param EmittedSpeed 0.0000 Const 1.0000
+		Param Radius 0.0000 Const 2.6000
+		Param RadiusSpeed 0.0000 Const 1.0000
+		Param RadiusAngle 0.0000 Const 8.0000
+		Param Looping 0
+		Param FollowDirection 1
+		Param Stops 0
+		Param BornRatio 0.0000 Const 1.0000
+		Param Lifetime 0.0000 Const 0.2500
+		Param PartEmissionType PerSec
+		Param ParticleEmission 0.0000 Const 112.0000
+		Param EmitEmissionType PerSec
+		Param EmitterEmission 0.0000 Const 0.0000
+		Param Speed 0.0000 Const 0.0000
+		Param VerticalSpeed 0.0000 Const 0.0000
+		Param InheritedSpeed 0.0000 Const 0.0000
+		Param WindSensitivity 0.0000 Const 0.0000
+		Particle run AxialParticle
+		{
+			Param FollowDirection 1
+			Param AxialScaleType Center
+			Param AngleElevation 0.0000 Const 90.0000
+			Param AngleHeading 0.0000 Const 0.0000
+			Param Length 25.0000 Linear 2 0.0000 0.8000 100.0000 2.2000
+			Param Width 20.0000 Linear 2 0.0000 0.2800 100.0000 0.7800
+			Param Layer Water
+			Param Shader Alpha
+			Param Texture p_water_0002.tga
+			Param AnimOnOff 0
+			Param AnimStartFrame 0.0000 Const 0.0000
+			Param AnimEndFrame 0.0000 Const 0.0000
+			Param AnimPlaySpeed 0.0000 Const 0.0000
+			Param AnimRndStartFrame 0
+			Param AnimRandomPlay 0
+			Param AnimLoop 0
+			Param AnimFade 0
+			Param Stops 0
+			Param BornRatio 0.0000 Const 1.0000
+			Param Lifetime 15.0000 Const 1.0500
+			Param TerminateAfter 0.0000 Const 100.0000
+			Param WindSensitivity 0.0000 Const 0.0000
+			Param Speed 55.0000 Linear 3 0.0000 8.5000 35.0000 7.6000 100.0000 7.0000
+			Param VerticalSpeed 20.0000 Linear 2 0.0000 0.4000 100.0000 -10.8000
+			Param InheritedSpeed 0.0000 Const 0.0000
+			Param Alpha 25.0000 Linear 4 0.0000 0.0000 6.0000 0.5500 70.0000 0.4125 100.0000 0.0000
+			Param Color_R 0.0000 Const 0.9000
+			Param Color_G 0.0000 Const 0.9600
+			Param Color_B 0.0000 Const 0.9700
 		}
 	}
 }

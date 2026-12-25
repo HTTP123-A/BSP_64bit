@@ -7,7 +7,7 @@
 namespace game::xscript8d2d60e {
 constexpr u32 kFunction_NativeString_DestroyStorage = game::exe::fn::other::BSP_NativeString_DestroyStorage;
 constexpr u32 kTable_LuaReader = game::exe::vtable::LuaReader;   // table of functions
-constexpr u32 kTable_LuaReader_ = game::exe::var::rdata::rdata_CE374C;   // table of functions
+constexpr u32 kTable_LuaReader_ = game::exe::vtable::ReadArchive;   // table of functions
 constexpr u32 kText_A = game::exe::var::rdata::rdata_D16244;   // "A*"
 constexpr u32 kText_JapPUMicon = game::exe::var::text::JapPUMicon;   // "JapPUMicon"
 constexpr u32 kText_PUMicon = game::exe::var::text::PUMicon;   // "PUMicon"

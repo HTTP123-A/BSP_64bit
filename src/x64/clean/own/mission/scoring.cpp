@@ -20,6 +20,7 @@ bool isPlayer(u32 player) { return player < kPlayerCount; }
 }  // namespace
 
 void Scoring::setCompleted(u32 player, bool completed) {
+    if (!isPlayer(player)) return;                                          // the number comes from the mission script in a network game
     ScoreRecord& record = records[player];
     if (!record.isCompleted() && completed) record.completionTime = now();
     record.completed = completed;
@@ -28,19 +29,21 @@ void Scoring::setCompleted(u32 player, bool completed) {
 }
 
 void Scoring::setMissionScore(u32 player, const String& name, s32 points) {
+    if (!isPlayer(player)) return;
     showScoresAgain();
     valueOf(records[player].missionScores, name) = static_cast<s32>(static_cast<float>(points) * scoreFactor());
 }
 void Scoring::addMissionScore(u32 player, const String& name, s32 points) {
+    if (!isPlayer(player)) return;
     showScoresAgain();
     s32& score = valueOf(records[player].missionScores, name);
     score = static_cast<s32>(static_cast<float>(points) * scoreFactor() + static_cast<float>(score));
 }
-void Scoring::setActionScore(u32 player, const String& name, s32 points) { showScoresAgain(); valueOf(records[player].actionScores, name) = points; }
-void Scoring::addActionScore(u32 player, const String& name, s32 points) { showScoresAgain(); valueOf(records[player].actionScores, name) += points; }
-void Scoring::setCommandScore(u32 player, const String& name, s32 points) { showScoresAgain(); valueOf(records[player].commandScores, name) = points; }
-void Scoring::addCommandScore(u32 player, const String& name, s32 points) { showScoresAgain(); valueOf(records[player].commandScores, name) += points; }
-void Scoring::setMissionMedal(u32 player, const String& name, u8 medal) { valueOf(records[player].missionMedals, name) = medal; }
+void Scoring::setActionScore(u32 player, const String& name, s32 points) { if (!isPlayer(player)) return; showScoresAgain(); valueOf(records[player].actionScores, name) = points; }
+void Scoring::addActionScore(u32 player, const String& name, s32 points) { if (!isPlayer(player)) return; showScoresAgain(); valueOf(records[player].actionScores, name) += points; }
+void Scoring::setCommandScore(u32 player, const String& name, s32 points) { if (!isPlayer(player)) return; showScoresAgain(); valueOf(records[player].commandScores, name) = points; }
+void Scoring::addCommandScore(u32 player, const String& name, s32 points) { if (!isPlayer(player)) return; showScoresAgain(); valueOf(records[player].commandScores, name) += points; }
+void Scoring::setMissionMedal(u32 player, const String& name, u8 medal) { if (isPlayer(player)) valueOf(records[player].missionMedals, name) = medal; }
 
 void Scoring::addLoss(s32 party, const String& name, s32 count) {
     if (party != 0 && party != 1) return;

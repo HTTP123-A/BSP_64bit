@@ -5,13 +5,14 @@ import os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); C = os.path.dirname(os.path.dirname(HERE)); REPO = os.path.dirname(os.path.dirname(os.path.dirname(C)))
 sys.path.insert(0, os.path.join(REPO, 'tools', 'build')); import toolchain
 # flaps in cruise, dive brakes with the gear down, no travel time, angles past 60 degrees, upper dive flap turning down, drag without flaps
-PLANTS = ['cruise_flaps', 'dive_on_landing', 'instant', 'too_far', 'upper_down', 'combat_drag']
+PLANTS = ['cruise_flaps', 'dive_on_landing', 'instant', 'too_far', 'upper_down', 'combat_drag',
+          'fixed_gear_minute', 'level_brakes', 'lever_only_dive', 'player_auto', 'folded_hinge']
 OWN = 'src/x64/clean/own/planes/'
 # the places in the game code that run the rules: each must still call them
 SITES = [(OWN + 'plane_body.cpp', ['flaps::step(p, seconds);']),
          (OWN + 'flight_controller.cpp', ['flaps::share(f->plane.address)', 'plane_flaps::slowedSpeed(', 'plane_flaps::stallScale(flapShare)']),
          (OWN + 'plane_unit_instance_destruct.cpp', ['planes::flaps::forget(self);']),
-         (OWN + 'flaps.h', ['rules::wanted(inputsOf(p, f), f.flap)', 'rules::angleOf(f.panels[i].role, f.flap, f.dive)', 'callVirtual(panel.node, kSetPlace, {&m});'])]
+         (OWN + 'flaps.h', ['rules::wanted(inputsOf(p, f), f.flap)', 'f.secondsSpread >= rules::kSpreadSeconds) scan(f, p, root);', 'rules::hingeAxis(alongX, alongY, alongZ)', 'in.gearLever = landingOf(p).gearIsOut != 0;', 'in.nose = noseOf(p);', 'in.diveWanted = f.diveWanted;', 'in.playerSteers = owners::playerObject<u32>() == keyOf(p);', 'rules::angleOf(f.panels[i].role, f.flap, f.dive)', 'callVirtual(panel.node, kSetPlace, {&m});'])]
 def sites(read):
     return ['%s: lost "%s"' % (f, w) for f, want in SITES for w in want if w not in (read(f) or '')]
 def main():

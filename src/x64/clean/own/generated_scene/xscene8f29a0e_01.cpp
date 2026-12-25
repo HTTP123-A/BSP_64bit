@@ -37,31 +37,6 @@ void SceneNameHash_InsertOrReplace(SceneNameHash* self, String* string, Object_3
     ++self->field_4;
 }
 
-// 8F2B90
-void EnumTable_InsertOrReplaceCEnumByName(EnumTable* self, String* string, s32 arg2) {
-    String string2{};
-    exe::NativeString_Assign(&string2, string);
-    exe::EnumTable_InsertOrReplaceCEnum(advance(self, 4), &string2, arg2);
-    string2.destroy();
-}
-
-// 8F2C10
-u8 EnumTable_ContainsName(EnumTable* self, String* string) {
-    Ref<String> local{};
-    local.address = addressOf(string);
-    String string2{};
-    exe::NativeString_Assign(&string2, local);
-    const s32 node = exe::EnumTable_FindNode(advance(self, 4), &string2, &local);
-    auto* characters = string2.characters.get();
-    const bool yes = node != 0;
-    if (characters) {
-        SizedStoragePool* sizedStoragePool = pointer<SizedStoragePool>(string2.length + 1);
-        auto* singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool);
-        exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, sizedStoragePool, 1);
-    }
-    return yes;
-}
-
 // 8F2CF0
 void PropertyMap_RenameKeyCString(PropertyMap* self, String* string, String* string2) {
     String string4{};
@@ -116,21 +91,6 @@ void SceneEnum_InsertID(SceneEnum* self, String* string, s32 arg2) {
     exe::NativeString_Assign(&string2, string);
     exe::EnumSymbolMap_InsertWord(enumSymbol, &string2, arg2);
     string2.destroy();
-}
-
-// 8F3370
-SceneProperty* SceneProperty_SetValueFromToken(SceneProperty* self, s32 extra, String* string) {
-    if (self->type != 2) {
-        self->field_C = exe::EnumSymbol_ReadWord(self->enumSymbol_28, extra, string);
-        return self;
-    }
-    const s32 value_C = self->field_C;
-    if (value_C != 0) {
-        exe::free(value_C);
-        self->field_C = 0;
-    }
-    self->field_C = exe::NativeString_Duplicate(string);
-    return self;
 }
 
 // 8F33F0
@@ -188,19 +148,15 @@ void ScenePropertyBag_AddIntArrayProperty(ScenePropertyBag* self, s32 extra, Str
 }
 
 // ---- functions whose arguments come in registers
-void enter_8F3370(Cpu& c) { enterPrivate(c, 1, [&] { return SceneProperty_SetValueFromToken(incoming<SceneProperty*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<String*>(c, 0)); }); }
 void enter_8F3490(Cpu& c) { enterPrivate(c, 4, [&] { return ScenePropertyBag_AddByteArrayProperty(incoming<ScenePropertyBag*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<String*>(c, 0), incomingArgument<s32>(c, 1), incomingArgument<s32>(c, 2), incomingArgument<s32>(c, 3)); }); }
 void enter_8F3510(Cpu& c) { enterPrivate(c, 4, [&] { return ScenePropertyBag_AddFloatArrayProperty(incoming<ScenePropertyBag*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<String*>(c, 0), incomingArgument<s32>(c, 1), incomingArgument<s32>(c, 2), incomingArgument<s32>(c, 3)); }); }
 void enter_8F3590(Cpu& c) { enterPrivate(c, 4, [&] { return ScenePropertyBag_AddIntArrayProperty(incoming<ScenePropertyBag*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<String*>(c, 0), incomingArgument<s32>(c, 1), incomingArgument<s32>(c, 2), incomingArgument<s32>(c, 3)); }); }
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_SceneNameHash_InsertOrReplace), "auto_scene", "SceneNameHash_InsertOrReplace", GAME_MEMBER(SceneNameHash_InsertOrReplace)},
-    {EXE_ROW(fn::other::BSP_EnumTable_InsertOrReplaceCEnumByName), "auto_scene", "EnumTable_InsertOrReplaceCEnumByName", GAME_MEMBER(EnumTable_InsertOrReplaceCEnumByName)},
-    {EXE_ROW(fn::other::BSP_EnumTable_ContainsName), "auto_scene", "EnumTable_ContainsName", GAME_MEMBER(EnumTable_ContainsName)},
     {EXE_ROW(fn::scene::PropertyMap_RenameKeyCString), "auto_scene", "PropertyMap_RenameKeyCString", GAME_MEMBER(PropertyMap_RenameKeyCString)},
     {EXE_ROW(fn::other::BSP_SceneNameHash_ContainsName), "auto_scene", "SceneNameHash_ContainsName", GAME_MEMBER(SceneNameHash_ContainsName)},
     {EXE_ROW(fn::other::BSP_SceneEnum_InsertID), "auto_scene", "SceneEnum_InsertID", GAME_MEMBER(SceneEnum_InsertID)},
-    {s32(game::exe::fn::other::BSP_SceneProperty_SetValueFromToken), "auto_scene", "SceneProperty_SetValueFromToken", enter_8F3370},
     {EXE_ROW(fn::other::BSP_ScenePropertyBag_Insert), "auto_scene", "ScenePropertyBag_Insert", GAME_MEMBER(ScenePropertyBag_Insert)},
     {s32(game::exe::fn::other::BSP_ScenePropertyBag_AddByteArrayProperty), "auto_scene", "ScenePropertyBag_AddByteArrayProperty", enter_8F3490},
     {s32(game::exe::fn::other::BSP_ScenePropertyBag_AddFloatArrayProperty), "auto_scene", "ScenePropertyBag_AddFloatArrayProperty", enter_8F3510},

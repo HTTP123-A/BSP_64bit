@@ -240,6 +240,7 @@ void MNetwork_ReceivePacket(MNetwork* self, SessionTarget* sessionTarget, s32 ar
         do {
             do {
                 fromBitStream = exe::SessionMessage_CreateFromBitStream(&local.field_10);
+                if (!fromBitStream) break;                                 // memreview: no such message: nobody knows where the next one begins
                 if (self->field_48 > 0.0f) {
                     child_03 = self->field_8.field_4->field_0.get();
                     leave = false;
@@ -294,7 +295,7 @@ void MNetwork_ReceivePacket(MNetwork* self, SessionTarget* sessionTarget, s32 ar
                 }
             } while (false);
             value_03 = local.field_14.field_0;
-        } while (u32(((local.field_20 & 7) != 0) - value_03 + local.field_1C) < local2.field_4);
+        } while (fromBitStream && u32(((local.field_20 & 7) != 0) - value_03 + local.field_1C) < local2.field_4);
     }
     local.field_10.vtable = kTable_Session;
     if (local.field_24 != 0) exe::free(value_03);

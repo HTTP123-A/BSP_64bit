@@ -1,5 +1,5 @@
 #!/bin/bash
-# NEWMIS.sh PACKAGE_DIR DATA_DIR [MISSIONS="WW2SAVO WW2RPLT PW02"; round 2 (newmis2): WW2TASS WW2DMST PW04] [RUN=RUN]  - hidden flights of the new missions (tools/newmis, B20.8 NEWMIS).
+# NEWMIS.sh PACKAGE_DIR DATA_DIR [MISSIONS="WW2SAVO WW2RPLT PW02"; round 2 (newmis2): WW2TASS WW2DMST PW04; round 3 (newmis3): WW2JAVA WW2CESP WW2KMDR] [RUN=RUN]  - hidden flights of the new missions (tools/newmis, B20.8 NEWMIS).
 #   PACKAGE_DIR: a game package with BSP64 (exe), e.g. C:/BSP/g2d_wt/out/package/B20.7. DATA_DIR: the stage folder of the newmis layer
 #   (D:/BSP_work/b208/data_newmis): its overlay\ becomes the package's BSP64\user overlay (the whole B20.8 data, user_folders of the package kept).
 #   Each mission script in the test package gets NMA = { think, own, foe } + tools/win4060/flights/newmis_tail.lua: auto-play for the player's side
@@ -29,6 +29,11 @@ declare -A STAND=([WW2SAVO]=3000 [WW2RPLT]=5000 [PW02]=2500 [WW2TASS]=5000 [WW2D
 for m in "${!FILE[@]}"; do
   S="$T/BSP64/user/scripts/missions/newmis/${FILE[$m]}.lua"; [ -f "$S" ] || { echo "NEWMIS: no $S"; exit 2; }
   printf '\n-- ==== NEWMIS flight tail ====\nNMA = { think = "%s", own = { %s }, foe = { %s }, prio = { %s }, stand = %s, nomove = %s }\n' "${THINK[$m]}" "${OWN[$m]}" "${FOE[$m]}" "${PRIO[$m]}" "${STAND[$m]}" "${NOMOVE[$m]:-false}" >> "$S"; cat "$SELF/newmis_tail.lua" >> "$S"
+done
+for m in $MS; do   # B20.12 NEWMIS3: round-3 missions (tools/newmis/r3_*.py) bring their own auto-play config (FLIGHT, tools/newmis/flight_tail.py)
+  [ -n "${FILE[$m]:-}" ] && continue
+  S=$(grep -l "NEWMIS $m start" "$T"/BSP64/user/scripts/missions/newmis/*.lua 2>/dev/null | head -1); [ -n "$S" ] || { echo "NEWMIS: no script of $m"; exit 2; }
+  python -B "$G/tools/newmis/flight_tail.py" $m >> "$S" || exit 2
 done
 # the package is cached on the machine by the hash of SHA256.txt: hash every overlay file (R2 of 23/12 reused the R1 package with the old scenes)
 echo "newmis $(cd "$T/BSP64/user" && find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-16) data $(basename "$DATA")" >> "$T/SHA256.txt"

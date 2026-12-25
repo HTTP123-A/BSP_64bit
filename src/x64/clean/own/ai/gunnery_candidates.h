@@ -46,5 +46,15 @@ public:
         }
         std::stable_sort(order.begin(), order.begin() + n, [&](int32_t a, int32_t b) { return rank[a] != rank[b] ? rank[a] > rank[b] : later[a] > later[b]; });
     }
+    // ours ([ddshore], dd_shore.h): of the first n places (the ranked ones, before the director's target) those that `first` picks come before all
+    // others, in the order they had. Returns how many
+    template <class Pick> int32_t putFirst(int32_t n, Pick first) {
+        if (n > count()) n = count();
+        std::vector<int32_t> rest, picked;
+        for (int32_t p = 0; p < count(); ++p) (p < n && first(candidates[order[p]].target) ? picked : rest).push_back(order[p]);
+        rest.insert(rest.end(), picked.begin(), picked.end());
+        order = rest;
+        return static_cast<int32_t>(picked.size());
+    }
 };
 }

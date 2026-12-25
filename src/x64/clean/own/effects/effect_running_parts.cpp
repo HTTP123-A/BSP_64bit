@@ -33,8 +33,8 @@ Part* deletePart(Part* part, u32 flags) {
 
 // ---- particle model
 struct ModelPart : Part { Ref<ParticleModel> model; };
-u32 stopModel(ModelPart* part) { return call(::game::exe::fn::effects::stopModel, part->model); }
-u32 isModelDone(ModelPart* part) { return call(::game::exe::fn::effects::modelIsDone, part->model); }
+u32 stopModel(ModelPart* part) { return !part->model ? 0 : call(::game::exe::fn::effects::stopModel, part->model); }
+u32 isModelDone(ModelPart* part) { return !part->model ? 1 : call(::game::exe::fn::effects::modelIsDone, part->model); }
 void leaveJobs(Part* part) { callVia<u32>(k3_00866B00, ::game::exe::fn::effectManager::unregisterEvent, call<void*>(::game::exe::fn::effects::allEffects, 0), {part}); }
 void destroyModelPart(ModelPart* part) {
     useTable(part, exe::vtable::EffectRunningPartsModel);

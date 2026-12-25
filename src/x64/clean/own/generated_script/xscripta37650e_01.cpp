@@ -1,6 +1,7 @@
 // xscripta37650e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscripta37650e_calls.h"
+#include "own/script/dead_unit.h"
 
 namespace game::xscripta37650e {
 namespace {
@@ -30,7 +31,7 @@ s32 LuaBinding_AIEnableGrouping(LuaBinding* self) {
     exe::LuaObject_ArgumentAt(&luaObject2, &luaObject, 0);
     auto* fromLuaEntityArgument = exe::AiGroup_FromLuaEntityArgument_placed(&luaObject);
     const bool boolean = exe::LuaObject_GetBoolean(argumentAt);
-    fromLuaEntityArgument->field_5648 = boolean;
+    if (!::script::gone(fromLuaEntityArgument, "AIEnableGrouping", "the unit has no group")) fromLuaEntityArgument->field_5648 = boolean;
     exe::LuaObject_Destruct(&luaObject3, boolean);
     const s32 resultCount = exe::LuaObject_ResultCount(&luaObject2);
     exe::LuaObject_Destruct(&luaObject2, resultCount);
@@ -62,8 +63,11 @@ s32 LuaBinding_AIMergeGroups(LuaBinding* self) {
     exe::LuaObject_ArgumentAt(&luaObject2, &luaObject, 0);
     auto* fromLuaEntityArgument = exe::AiGroup_FromLuaEntityArgument_placed(&luaObject);
     exe::LuaObject_ArgumentAt(&luaObject2, &luaObject, 1);
-    exe::AiGroup_Merge(fromLuaEntityArgument, exe::AiGroup_FromLuaEntityArgument_placed(&luaObject));
-    fromLuaEntityArgument->field_5648 = 0;
+    auto* other = exe::AiGroup_FromLuaEntityArgument_placed(&luaObject);
+    if (!::script::gone(fromLuaEntityArgument, "AIMergeGroups", "the unit has no group") && !::script::gone(pointer<void>(addressOf(other)), "AIMergeGroups", "the unit has no group")) {
+        exe::AiGroup_Merge(fromLuaEntityArgument, other);
+        fromLuaEntityArgument->field_5648 = 0;
+    }
     const s32 resultCount = exe::LuaObject_ResultCount(&luaObject2);
     exe::LuaObject_Destruct(&luaObject2, resultCount);
     exe::LuaStateOwner_Close(&luaStateOwner);
@@ -95,7 +99,7 @@ s32 LuaBinding_AIGetGroupInfo(LuaBinding* self, s32 extra) {
     auto* fromLuaEntityArgument = exe::AiGroup_FromLuaEntityArgument_placed(&luaObject);
     LuaObject luaObject3{};
     exe::LuaObject_NewTable(&luaObject2, &luaObject3);
-    exe::AiGroup_FillLuaInfo(fromLuaEntityArgument, extra, &luaObject3);
+    if (!::script::gone(fromLuaEntityArgument, "AIGetGroupInfo", "the unit has no group")) exe::AiGroup_FillLuaInfo(fromLuaEntityArgument, extra, &luaObject3);
     const s32 resultCount = exe::LuaObject_ResultCount(&luaObject2);
     exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_Destruct(&luaObject3, resultCount));
     exe::LuaStateOwner_Close(&luaStateOwner);

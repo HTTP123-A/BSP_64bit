@@ -3,6 +3,7 @@
 #include "gui_rows.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "weapons/aiming.h"
+#include "weapons/artillery_crew.h"
 #include "weapons/bombs.h"
 #include "weapons/gun.h"
 #include "weapons/gun_fire.h"
@@ -16,6 +17,8 @@ const x32::GuiRow kRows[] = {
     X64_GUI_ROW(0x8FBB00, CC_FASTCALL, weapon_cpp::aiming::meetingPoint, "Math_SolveInterceptPoint", 0, 0x00),
     X64_GUI_ROW(0x901C20, CC_FASTCALL, weapon_cpp::aiming::leadPoint, "GunBot_InterceptSolution", 0, 0x00),
     X64_GUI_ROW(0x955630, CC_FASTCALL, weapon_cpp::aiming::gravityArc, "Gun_SolveGravityArc", 0, 0x00),
+    X64_GUI_ROW(0x6DEF30, CC_FASTCALL, weapon_cpp::artillery_crew::accepts, "ArtilleryGunnerBot_AcceptsTarget", 0, 0x00),
+    X64_GUI_ROW(0x6DF520, CC_FASTCALL, weapon_cpp::artillery_crew::step, "GunBot_MuzzleSolutionAimTick", 0, 0x00),
     X64_GUI_ROW(0x6E1510, CC_FASTCALL, weapon_cpp::bombs::fall, "BombProjectile_AdvanceInAir", 0, 0x00),
     X64_GUI_ROW(0x6E1300, CC_FASTCALL, weapon_cpp::bombs::bombStep, "BombProjectile_TickAdvance", 0, 0x00),
     X64_GUI_ROW(0x856BB0, CC_FASTCALL, weapon_cpp::bombs::steer, "TorpedoProjectile_Steer", 0, 0x00),

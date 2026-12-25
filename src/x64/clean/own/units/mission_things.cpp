@@ -2,6 +2,7 @@
 #include "../shared/owners.h"
 #include "units.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include "own/shared/limits.h"
 
 namespace units {
 namespace {
@@ -136,7 +137,7 @@ void keepPlaceOnly(PathReference* reference) {                            // fro
 }
 u32 skillOf(const Entity* thing) {                                        // by the mission file: 1 unless it says something else
     const Properties* said = thing->scene->properties.get();
-    if (const Property* skill = said->find("Skill")) return static_cast<u32>(skill->number);
+    if (const Property* skill = said->find("Skill")) return static_cast<u32>(std::clamp<s32>(skill->number, 0, ::game::limits::kSkillLevels - 1));
     if (const Property* crew = said->find("Crew")) return call(::game::exe::fn::units::skillOfCrew, crew->number);
     return 1;
 }

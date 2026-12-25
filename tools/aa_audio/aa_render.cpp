@@ -142,7 +142,7 @@ void tick(double t, double dt) {   // fmod_events.h aa_tick
         aamix::Cluster& K = M.cl[c]; auto b = g_beds.find((int)c); const bool want = M.cfg.bed && K.alive && K.bed > 1e-4f;
         if (!want) { if (b != g_beds.end()) { E.Stop(b->second.ch); dsp(b->second.lp, au::DS_RELEASE); group(b->second.grp, au::GR_RELEASE); g_beds.erase(b); } K.bedCh = 0; continue; }
         const aamix::Family& Fm = aamix::kFamilies[K.fam]; const int def = F.byName[Fm.event];
-        const float x = K.c[0] - g_ear[0], y = K.c[1] - g_ear[1], z = K.c[2] - g_ear[2], d = sqrtf(x * x + y * y + z * z), vol = K.bed * dist_gain(F.e[def], d) * aamix::DistMakeup(d), cut = aamix::DistCutoff(d);
+        const float x = K.c[0] - g_ear[0], y = K.c[1] - g_ear[1], z = K.c[2] - g_ear[2], d = sqrtf(x * x + y * y + z * z), vol = K.bed * K.vol * dist_gain(F.e[def], d) * aamix::DistMakeup(d), cut = aamix::DistCutoff(d);
         if (b == g_beds.end()) {
             u32& sid = g_bedSnd[K.fam];
             if (!sid) {   // aa_bed_sound
@@ -179,6 +179,10 @@ std::vector<Gun> scene(const std::string& name) {
         ship(-450, 400, 115, 7, 4, 0, 0); ship(600, 550, 160, 10, 0, 0, 0); ship(-800, -350, 115, 7, 4, 0, 0); ship(900, -200, 115, 6, 0, 0, 0);
     } else if (name == "bofors") {   // the worst one-shot case: an Essex-like ship, 17 quad Bofors (4 barrels) close by
         ship(0, 0, 250, 0, 17, 0, 0); for (auto& x : g) if (!strcmp(x.ev, "muzzle_bofors")) x.barrels = 4;
+    }
+    else if (name.rfind("one:", 0) == 0) {   // GUNSND_1224: "one:<event>:<metres>" one destroyer's guns of one family (5 twin 40 mm / 7 x 20 mm / a salvo of 5 x 5", one voice as in the game) at that distance from the ear, alone
+        const size_t k = name.find(':', 4); const std::string ev = name.substr(4, k - 4); const float z = (float)atof(name.c_str() + k + 1) - 170.f;
+        ship(0, z, 115, ev == "muzzle_oerlikon" ? 7 : 0, ev == "muzzle_bofors" ? 5 : 0, ev == "muzzle_5_inch" ? 1 : 0, 0); if (ev == "muzzle_5_inch") g.back().barrels = 5;
     }
     if (const char* only = getenv("AA_ONLY")) g.erase(std::remove_if(g.begin(), g.end(), [&](const Gun& x) { return !strstr(only, x.ev); }), g.end());   // diagnosis: only these families
     return g;
@@ -327,6 +331,12 @@ int main(int argc, char** argv) {
         printf("%s %-9s silence %.1f %% (7-30 %%), gap p90 %.2f s (0.25-1.2 s), burst median %.2f s -> %s\n", pass ? "plant continuous:" : "bursts", sc, 100 * a.silence, a.gapP90, a.burstMed, pass ? (ok ? "NOT CAUGHT" : "CAUGHT") : (ok ? "PASS" : "FAIL"));
         if (!pass) bad += !ok; else if (!strcmp(sc, "distant")) bad += ok;   // the plant must be caught where background fire is all there is
     }
+    // GUNSND_1224: the ladder holds for whole batteries too, not only gun against gun: with the layer on a destroyer's 5" salvo stands over the barrage of its
+    // 40 mm and 20 mm at the same distance (highest 400 ms). Plant "bedloud" = the bed without the layer's trim, as flown on 24.12
+    if (M.cfg.layer) for (int pass = 0; pass < 2; ++pass) { plant(pass ? "bedloud" : nullptr); bool ok = true;
+        for (const char* d : {"150", "400"}) { double v[3]; int i = 0; for (const char* ev : {"muzzle_5_inch", "muzzle_bofors", "muzzle_oerlikon"}) v[i++] = render(game, std::string("one:") + ev + ":" + d, 1, 20, "").momMax;
+            const bool o = v[0] >= v[1] + 3 && v[0] >= v[2] + 3; ok = ok && o; printf("%s at %s m: 5\" salvo %.1f, 40 mm barrage %.1f, 20 mm barrage %.1f LUFS (5\" >= 3 dB over both) -> %s\n", pass ? "plant bedloud:" : "battery ladder", d, v[0], v[1], v[2], o ? "PASS" : pass ? "over" : "FAIL"); }
+        if (pass) printf("plant bedloud -> %s\n", ok ? "NOT CAUGHT" : "CAUGHT"); bad += pass ? ok : !ok; }
     // cadence: the bed of each AA family has its gun's rhythm (envelope autocorrelation peak at the mount's period); plant "rain" = the first bed
     plant(nullptr); render(game, "fletcher", 1, 1, "");   // loads the banks
     for (int pass = 0; pass < 2; ++pass) for (const char* ev : {"muzzle_bofors", "muzzle_oerlikon", "muzzle_50calAA"}) {

@@ -1,21 +1,35 @@
 // scene_walk.h (module hot_scene) - the walk over the scene tree, for code that walks in its own way (one walk for several shadow cameras).
 #pragma once
 #include "../hot_entry.h"
+#include "own/shared/strings.h"
+
+namespace game { struct MeshLevel; }                                       // shared/mesh_levels.h: the renderer's side of the Linux lane has only this header
 
 namespace hot {
 struct EntryList { Ref<Ref<DrawEntry>> entries; s32 count, capacity; };
 struct Batch { u8 unknown00[0x0C]; EntryList list; };
-struct InstanceGroup { u8 unknown00[0x0C]; u32 solid, faded; u8 unknown14[0x10]; EntryList solidList, fadedList; };
-AT(InstanceGroup, solidList, 0x24);
+// the things of one kind in the picture that are drawn as copies in one go: each side (solid, faded) has one draw entry and one model for all of its copies
+struct InstanceGroup {
+    Ref<InstanceKind> kind;
+    game::String name;                                                    // "<effect> - <first thing>"
+    u32 solid, faded;                                                     // copies in this picture
+    Ref<DrawEntry> drawnAs[2];
+    Ref<Node> models[2];
+    EntryList solidList, fadedList;
+    u8 unknown3C[0x10];
+};
+AT(InstanceGroup, solid, 0x0C); AT(InstanceGroup, drawnAs, 0x14); AT(InstanceGroup, solidList, 0x24);
+static_assert(sizeof(InstanceGroup) == 0x4C);
+struct GroupList { Ref<Ref<InstanceGroup>> items; s32 count, capacity; };
 struct Walk;
 struct Renderer {
     u8 unknown00[0x0C];
     Ref<Batch> batches[7];                                                // [1] = the blended one
     Ref<Walk> walk;
-    Ref<Ref<InstanceGroup>> groups;
-    s32 groupCount;
+    GroupList groups;                                                     // by the number of the kind; null = nothing of that kind was seen yet
+    GroupList madeGroups;                                                 // the same without gaps, in the order they were made
 };
-AT(Renderer, walk, 0x28); AT(Renderer, groupCount, 0x30);
+AT(Renderer, walk, 0x28); AT(Renderer, groups, 0x2C); AT(Renderer, madeGroups, 0x38);
 struct Walk { u8 unknown00[8]; Ref<Camera> camera, sizeCamera; Ref<Renderer> renderer; };   // sizeCamera decides how large a thing looks
 struct Scene { u8 unknown00[0x0C]; Ref<Node> first; u8 unknown10[8]; float size; };
 AT(Scene, size, 0x18);
@@ -42,6 +56,10 @@ extern OwnWalk ownWalk;
 // asked for every mesh in sight of the camera; true = leave it out (d3d9/less_draws.cpp)
 using TooSmall = bool (*)(Cpu& c, Camera& camera, const Sphere& sphere);
 extern TooSmall tooSmall;
+// asked for a mesh of the main view that is smaller than its smallest detail level reaches (the game draws nothing then); true = draw that level all the
+// same (menu/aids/aa_aids.cpp: the planes the player's side knows, so that a dot and a model meet without a jump)
+using KeepsLastLevel = bool (*)(const Node& node, float size, const game::MeshLevel& last);
+extern KeepsLastLevel keepsLastLevel;
 
 // ---- the parts of a walk
 const Sphere& boundsOf(Cpu& c, Node& node);                               // in the world, made when needed

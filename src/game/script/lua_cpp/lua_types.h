@@ -1,6 +1,7 @@
 // lua_types.h - short and safe ways to work with Lua values: read an argument, find the unit, give a result back.
 #pragma once
 #include "game_calls.h"
+#include <cstdint>                                                           // UINTPTR_MAX (PassedLuaObject)
 
 namespace lua_cpp {
 // A local LuaObject, given back at the end of the block. A forgotten one would be written to later: the owner corrects the index of all objects in its list.
@@ -13,6 +14,17 @@ struct LuaValue : LuaObject {
 };
 // LuaObject and NativeString parameters that the game passes by value: the called function gives them back
 struct LuaObjectArg { uint32_t words[5]; };
+// The called function must end the CALLER's words: a LuaObject hangs in its owner's slot list by its address. 32 bits: by value, as the exe.
+// 64 bits: by reference to the guest's argument words. g++ (Linux) copies a struct taken by value into a host copy; ending that copy left the
+// guest copy listed, so its Lua stack slot was never popped (one slot per call): B20.11 unitlib (349 units) ran the owner past its 340 slots
+// and LoadUnitLib stopped with "attempt to index a number value" (fix_unitlib 23.12). MSVC x64 hands a reference the same way (hidden pointer).
+#if !defined(UINTPTR_MAX)
+#error "UINTPTR_MAX: <cstdint> missing"
+#elif UINTPTR_MAX > 0xFFFFFFFFu
+using PassedLuaObject = LuaObjectArg&;
+#else
+using PassedLuaObject = LuaObjectArg;
+#endif
 struct TakenArgument {
     LuaObject* object;
     explicit TakenArgument(LuaObjectArg& passed) : object(reinterpret_cast<LuaObject*>(&passed)) {}
@@ -120,6 +132,12 @@ struct BindingCall {
     template <class Kind> Kind* unitAs(int32_t k) const { return static_cast<Kind*>(unit(k)); }
     float number(int32_t k) const { return read(k, [](const LuaObject* o) { return toFloat(o); }); }
     int32_t integer(int32_t k) const { return read(k, [](const LuaObject* o) { return toInteger(o); }); }
+    // a number that chooses one of `count` things, the first called `first`: its place 0 .. count - 1, or -1 when there is no such thing (then the
+    // function does nothing; the exe read or wrote beside the list)
+    int32_t place(int32_t k, int32_t count, int32_t first = 0) const {
+        const int64_t at = int64_t(integer(k)) - first;
+        return at >= 0 && at < count ? static_cast<int32_t>(at) : -1;
+    }
     bool boolean(int32_t k) const { return read(k, [](const LuaObject* o) { return toBoolean(o); }); }
     void* pointer(int32_t k) const { return read(k, [](const LuaObject* o) { return toPointer(o); }); }
     void* pointerField(int32_t k) const { return read(k, [](const LuaObject* o) { return toPointerField(o); }); }

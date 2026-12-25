@@ -493,14 +493,6 @@ extern "C" void k3_007EF9D0(x32::Cpu& c) { k3a_007EF9D0(c); }
 
 extern "C" const x32::Fn k3a_007F16D0 = GAME_MEMBER(findWayHome); extern "C" void k3_007F16D0(x32::Cpu& c) { k3a_007F16D0(c); }   // K3 direct target
 
-// 7F0280 (the near-field probe of a bot) stays the exe's code, and it reads the roster in the shell (+3CC count, +3D0 planes): the owner's roster is put
-// there first, so the probe sees what our rows changed (owned_fields: a row of the owner needs a body of ours). K3 calls come here, too.
-void keepApartFromShell(x32::Cpu& c) {
-    if (SquadronRecord* const record = squadrons().of(c.ecx)) x32::gp<Squadron>(c.ecx)->planes = static_cast<PlaneList>(record->roster);
-    x32::core_fn(::game::exe::fn::ai::BSP_Bot_NearFieldUnitAvoidanceProbe)(c);
-}
-extern "C" const x32::Fn k3a_007F0280 = keepApartFromShell; extern "C" void k3_007F0280(x32::Cpu& c) { k3a_007F0280(c); }   // K3 direct target
-
 x32::Rep rows[] = {
     {EXE_ROW(fn::planes::BSP_plane_squadron_follow_leader_pose_007f22e0), "planes_flock", "followLeaderPose", GAME_MEMBER(followLeaderPose)},
     {EXE_ROW(fn::planes::makeSquadron), "planes_flock", "beginSquadron", k3a_007F2C60},
@@ -511,7 +503,6 @@ x32::Rep rows[] = {
     {0x7F3500, "planes_flock", "makeOneLike", GAME_MEMBER(makeOneLike)}, {0x7F3820, "planes_flock", "setName", GAME_MEMBER(setName)}, {0x7F3970, "planes_flock", "removePlane", GAME_MEMBER(removePlane)},
     {0x7F3A60, "planes_flock", "endControl", GAME_MEMBER(endControl)}, {0x7F3B10, "planes_flock", "onKilled", GAME_MEMBER(onKilled)}, {0x7F3BA0, "planes_flock", "step", GAME_MEMBER(step)},
     {0x7F44E0, "planes_flock", "appendPlanes", GAME_MEMBER(appendPlanes)},
-    {EXE_ROW(fn::ai::BSP_Bot_NearFieldUnitAvoidanceProbe), "planes_flock", "keepApart", keepApartFromShell},
 };
 const bool installed = game::install(rows);
 }  // namespace

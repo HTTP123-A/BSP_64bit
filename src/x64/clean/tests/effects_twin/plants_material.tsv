@@ -1,0 +1,38 @@
+draw: shadow pass ignored	own/effects/material_effect_draw.cpp	if (view == hot::kShadow && self->shadowPass)	if (view == hot::kReflection && self->shadowPass)
+draw: shadow draw without its pass	own/effects/material_effect_draw.cpp	if (view == hot::kShadow && self->shadowPass)	if (view == hot::kShadow)
+draw: opacity 1 counts as faded	own/effects/material_effect_draw.cpp	kSolid > entry.opacity	kSolid >= entry.opacity
+draw: NaN opacity counts as faded	own/effects/material_effect_draw.cpp	kSolid > entry.opacity	!(kSolid <= entry.opacity)
+draw: geometry view without the fades flag	own/effects/material_effect_draw.cpp	self->parameters->fades && isFaded(*entry) && view	isFaded(*entry) && view
+draw: geometry view skipped when solid	own/effects/material_effect_draw.cpp	self->parameters->fades && isFaded(*entry) && view	self->parameters->fades && view
+draw: bounds sphere in every view	own/effects/material_effect_draw.cpp	if (self->showsBounds && view == kMainView)	if (self->showsBounds)
+draw: sphere arguments swapped	own/effects/material_effect_draw.cpp	entry->camera, entry->sides	entry->sides, entry->camera
+draw: wrong renderer slot	own/effects/material_effect_draw.cpp	kShowSphereSlot = 50	kShowSphereSlot = 49
+draw: faded pass in every view	own/effects/material_effect_draw.cpp	(isFaded(entry) && view == kMainView ? 	(isFaded(entry) ? 
+draw: faded pass never	own/effects/material_effect_draw.cpp	(isFaded(entry) && view == kMainView ? 	(false ? 
+draw: no light list draws nothing	own/effects/material_effect_draw.cpp	if (MaterialPass* pass = passFor(*self, *entry)) draw(pass, entry, nullptr);	;
+draw: only one turn of the loop	own/effects/material_effect_draw.cpp	for (u32 i = 0; i < lights->count; ++i)	for (u32 i = 0; i < lights->count && i < 1; ++i)
+draw: broken list not reported	own/effects/material_effect_draw.cpp	if (first == end) call(exe::fn::crt::invalidParameter, 0);	
+draw: any light draws	own/effects/material_effect_draw.cpp	if (!isSun(light)) continue;	isSun(light);
+draw: light not handed on	own/effects/material_effect_draw.cpp	draw(pass, entry, light);	draw(pass, entry, nullptr);
+draw: missing pass skips the question to the light	own/effects/material_effect_draw.cpp	if (!isSun(light)) continue;	if (!passFor(*self, *entry) || !isSun(light)) continue;
+draw: the pass is chosen once for all turns	own/effects/material_effect_draw.cpp	if (MaterialPass* pass = passFor(*self, *entry)) draw(pass, entry, light);	static MaterialPass* once; if (i == 0) once = passFor(*self, *entry); if (once) draw(once, entry, light);
+bind: lengths not compared	own/effects/material_effect_draw.cpp	a.length == b.length && (	(
+bind: empty names never match	own/effects/material_effect_draw.cpp	(a.length == 0 || call<s32>	(a.length != 0 && call<s32>
+bind: last constant skipped	own/effects/material_effect_draw.cpp	i != map.constantCount;	i + 1 < map.constantCount;
+bind: registers swapped	own/effects/material_effect_draw.cpp	parameter->vertexRegister[view] = vertex;	parameter->vertexRegister[view] = pixel;
+bind: pixel register alone not enough	own/effects/material_effect_draw.cpp	vertex <= kNoRegister && pixel <= kNoRegister	vertex <= kNoRegister || pixel <= kNoRegister
+bind: register -2 counts as used	own/effects/material_effect_draw.cpp	vertex <= kNoRegister && pixel <= kNoRegister	vertex == kNoRegister && pixel == kNoRegister
+bind: filled again for every pass	own/effects/material_effect_draw.cpp	filled = true;	
+bind: new parameter not counted	own/effects/material_effect_draw.cpp	material.parameterCount++	material.parameterCount
+bind: new pixel registers not cleared	own/effects/material_effect_draw.cpp	std::fill_n(made->pixelRegister, kViewKinds, kNoRegister);	
+bind: own name copied onto itself	own/effects/material_effect_draw.cpp	if (&to == &from) return;	
+bind: empty name copied	own/effects/material_effect_draw.cpp	if (from.length != 0) call(	call(
+bind: matrix flag lost	own/effects/material_effect_draw.cpp	parameter->isMatrix = isMatrix;	
+attach: any name takes the generic one	own/effects/material_effect_draw.cpp	else if (isCalled(name, exe::var::text::generic))	else if (isCalled(name, exe::var::text::generic) || true)
+attach: constructors swapped	own/effects/material_effect_draw.cpp	exe::fn::other::BSP_BuildingInstanceGenerator_Construct	exe::fn::other::BSP_ConstructNativeGenericInstanceGenerator_00b4
+attach: constructor on no memory	own/effects/material_effect_draw.cpp	return memory ? call	return true ? call
+attach: binding number not counted	own/effects/material_effect_draw.cpp	exe::var::data::data_108FD30)++	exe::var::data::data_108FD30)
+attach: wrong class table	own/effects/material_effect_draw.cpp	exe::var::rdata::rdata_D619F8	exe::vtable::EffectsCounted
+attach: generator not let go	own/effects/material_effect_draw.cpp	letGo(generator);	
+attach: null binding let go	own/effects/material_effect_draw.cpp	if (binding) letGo(binding);	letGo(binding);
+attach: deleted while in use	own/effects/material_effect_draw.cpp	{&object->users}) == 0)	{&object->users}) >= 0)

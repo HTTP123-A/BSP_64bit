@@ -213,7 +213,7 @@ s32 PlaneCockpitCamera_Reset(PlaneCockpitCamera* self) {
     const float x_2C = local.field_2C;
     self->field_45C = x_2C;
     self->field_460 = x_2C;
-    const float x_302 = local.field_30;
+    const float x_302 = local.field_30 > 0.001f ? local.field_30 : 0.001f;   // memreview: CockpitGunfireEffectTime of planeglobals.lua; the step of the shake takes it from the time that is left until none is, 0 never ends
     self->field_468 = x_302;
     self->field_46C = x_302;
     self->field_458 = x_30 + 0.2f;

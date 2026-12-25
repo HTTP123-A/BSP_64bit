@@ -21,7 +21,7 @@ inline s32 WeaponDirector_SendSubKind2Message(Word self, Word a1) { return callV
 inline s32 Gun_DebugDumpFields(Word self, Word a1) { return callVia<s32>(k3_0072ADC0, game::exe::fn::weapons::BSP_Gun_DebugDumpFields, self, {a1}); }
 inline s32 NetEntityHolder_StampSyncTick(Word a1) { return callVia<s32>(k3_00779F80, game::exe::fn::other::BSP_NetEntityHolder_StampSyncTick, 0, {a1}); }
 inline s32 Entity_SendMessageToPeer(Word self, Word a1, Word a2) { return callVia<s32>(k3_00779FC0, game::exe::fn::network::BSP_Entity_SendMessageToPeer, self, {a1, a2}); }
-inline s32 UnitInstance_SEntityInit(Word self) { return callVia<s32>(k3_00822C20, game::exe::fn::ship::init, self); }
+inline s32 UnitInstance_SEntityInit(Word self) { return call<s32>(game::exe::fn::ship::init, self); }
 inline s32 SessionMessage_T_GUN_TURN_SYNC_ConstructFromGun(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return callVia<s32>(k3_00859410, game::exe::fn::weapons::BSP_SessionMessage_T_GUN_TURN_SYNC_ConstructFrom, self, {a1, a2, a3, a4, a5, a6, a7}); }
 }
 }

@@ -9,10 +9,10 @@
 -- Every visible text is in NMT (the layer translates exactly these strings, tools/newmis/loc.tsv).
 
 NMT = {
-	obj1 = "Sink HMS Hood",
+	obj1 = "Sink HMS Hood within 30 minutes",
 	obj2 = "Bismarck must survive",
 	sec1 = "Sink or drive off HMS Prince of Wales",
-	sec2 = "Keep Bismarck's hull above 80%",
+	sec2 = "Keep Bismarck's hull at 80% or more",
 	score1 = "Bismarck hull: #Mission.BisHp#%",
 	score2 = "HMS Hood hull: #Mission.HoodHp#%",
 	dlg_start = "Smoke on the port beam, closing fast: two heavy ships. Lutjens to the squadron: hold your course, fire when they are in range.",
@@ -175,7 +175,7 @@ function luaDStraitHood(this, t)
 	local hp = GetHpPercentage(h)
 	if this.Open and t >= (this.NextMag or 0) and hp < 0.85 then
 		this.NextMag = t + 20
-		local rnd = (random and random()) or 0.5		-- the game's global random() (the math table has no random here: flight R2, 5 Lua errors)
+		local rnd = random(0, 1000) / 1000		-- the game's global random(): whole numbers, random() alone gives 0..32767 (the math table has no random here: flight R2, 5 Lua errors)
 		if hp < 0.6 or rnd < 0.3 then
 			this.HoodGone = true
 			this.HoodT = t

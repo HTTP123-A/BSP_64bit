@@ -1,131 +1,34 @@
 // camera_particles.cpp (module hot_particle) - one particle that always faces the camera: where it is by now, how it looks, and its four corners in the vertex buffer.
-// Every property of a particle kind is a curve over the share of its life (0 .. 100).
+// Every property of a particle kind is a curve over the share of its life (0 .. 100). The objects and the pure steps are in sprite_jobs.h, with the
+// drawing of a whole store on the jobs helpers ([perf] particle_jobs=1): drawStore() below, called by particle_layers.cpp ParticleStore::draw.
 #include "../shared/owners.h"
 #include "../hot_entry.h"
+#include "sprite_jobs.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../exe/addresses.h"
+#include <atomic>
+#include <chrono>
+#include <cstring>
+#include <vector>
 
 namespace {
 using namespace hot;
+using namespace hot::sprite;
+using hot::sprite::Curve; using hot::sprite::Particle; using hot::sprite::SpriteKind;   // the names the rows below use
 
-// a piece of a curve: from + x, x below length. Straight pieces use slope, the others a cubic
-struct StraightPiece { float from, to, value, slope, area; };
-struct CubicPiece { float from, to, area, cubic, square, slope, value; };
-struct Curve {
-    enum Kind : u16 { kConstant, kStraight, kCubic };
-    u32 unknown00;
-    union { float constant; u32 pieces; };
-    u16 unknown08, kind;
-    template <class Piece> const Piece& pieceAt(float time) const {
-        const Piece* piece = x32::gp<Piece>(pieces);
-        while (piece->to < time) ++piece;
-        return *piece;
-    }
-    float straightAt(float time) const {
-        const StraightPiece& p = pieceAt<StraightPiece>(time);
-        return p.value + (time - p.from) * p.slope;
-    }
-    float cubicAt(float time) const {
-        const CubicPiece& p = pieceAt<CubicPiece>(time);
-        const float x = time - p.from;
-        return x == 0.0f ? p.area : ((p.cubic * x + p.square) * x + p.slope) * x + p.value;   // sic: the wrong field at the start of a piece
-    }
-    float straightArea(float time) const {
-        const StraightPiece& p = pieceAt<StraightPiece>(time);
-        const float x = time - p.from;
-        return (x * p.slope * 0.5f + p.value) * x + p.area;
-    }
-    float cubicArea(float time) const {
-        const CubicPiece& p = pieceAt<CubicPiece>(time);
-        const float x = time - p.from;
-        return (((p.cubic * x * 0.25f + p.square / 3.0f) * x + p.slope * 0.5f) * x + p.value) * x + p.area;
-    }
-    float at(float time) const { return kind == kConstant ? constant : kind == kStraight ? straightAt(time) : cubicAt(time); }
-    float areaUntil(float time) const {                                   // sum since the birth: speed -> way
-        return kind == kConstant ? constant * time : kind == kStraight ? straightArea(time) : cubicArea(time);
-    }
-};
-AT(Curve, constant, 4); AT(Curve, kind, 0x0A);
-
-struct Picture { u8 unknown00[0x10]; u16 left, top, right, bottom, unknown18[2]; };   // place in the texture, half floats
-static_assert(sizeof(Picture) == 28);
-struct SpriteKind {
-    u8 unknown00[0x2C];
-    Ref<Curve> ownSpeed, cameraSpeed, windSpeed, opacity, red, green, blue, secondSpeed;
-    u8 animated, unknown4D[3];
-    s32 firstPicture, lastPicture;
-    u32 unknown58;
-    Ref<Curve> pictureSpeed;
-    u8 unknown60, randomPictures, picturesRepeat, unknown63[2], inSecondStream, unknown66[2];
-    Ref<Picture> pictures;
-    u8 unknown6C[0x10];
-    u32 blend;
-    u32 unknown80;
-    Ref<Curve> turning, size;
-};
-AT(SpriteKind, secondSpeed, 0x48); AT(SpriteKind, firstPicture, 0x50); AT(SpriteKind, pictureSpeed, 0x5C); AT(SpriteKind, picturesRepeat, 0x62);
-AT(SpriteKind, pictures, 0x68); AT(SpriteKind, blend, 0x7C); AT(SpriteKind, turning, 0x84);
-constexpr u32 kAdditive = 1;
-
-struct Corner {
-    Vec3 centre;
-    float angle;
-    u32 colour;
-    float one[3], pictureMix;
-    u16 u, v, nextU, nextV;
-    float size, turn;
-    u16 zero, additive;
-};
-static_assert(sizeof(Corner) == 0x38);
-struct QuadStream { s32 left; u32 unknown04; Ref<Corner> next; };
-struct SpriteModel : Node {
-    u8 unknown14C[0x64];
-    u8 moves, unknown1B1[7];
-    QuadStream quads;
-    u8 unknown1C4[0x8];
-    s32 secondLeft;
-    Ref<Corner> secondNext;
-};
-AT(SpriteModel, moves, 0x1B0); AT(SpriteModel, quads, 0x1B8); AT(SpriteModel, secondLeft, 0x1CC);
-struct SpriteLight : Node { u8 unknown14C[0xA0]; Vec3 at; float radius; };
-AT(SpriteLight, at, 0x1EC);
-struct Emitter { u8 unknown00[8]; Ref<SpriteModel> model; u8 unknown0C[0x18]; float opacity; };
-struct Particle {
-    Vec3 place, start, direction, secondDirection;
-    float picture, pictureStart, nextPicture, pictureShare, age, life, cameraShare, windShare, angle, turnShare, size, opacity;
-    Ref<SpriteLight> light;
-    Ref<SpriteKind> kind;
-    Ref<Emitter> emitter;
-};
-AT(Particle, picture, 0x30); AT(Particle, light, 0x60); static_assert(sizeof(Particle) == 0x6C);
-struct ViewAxis { u8 unknown00[0x10]; Vec3 towardsCamera; };
-struct Scenery { u8 unknown00[0x1C]; Ref<Camera> camera; };
-
-constexpr float kPi = 3.14159274f, kDegree = kPi / 180.0f, kFaintest = 0.004f, kNotWorthDrawing = 0.007f, kSmallestLight = 0.01f;
-constexpr u16 kHalfFloatOneBits = 0x3C00;                               // 1.0 as a half float
-
-const Picture& pictureAt(const SpriteKind& kind, float number) {
-    s32 index = static_cast<s32>(std::floor(number));
-    const s32 count = kind.lastPicture - kind.firstPicture + 1;
-    if (!kind.picturesRepeat) index = index < kind.firstPicture ? kind.firstPicture : std::min(index, kind.lastPicture);
-    else index = count > 0 ? (index - kind.firstPicture) % count + kind.firstPicture : kind.firstPicture;
-    return kind.pictures[index];
-}
-void moveParticle(Particle& p, const SpriteKind& kind, const Vec3& towardsCamera, float time, float life) {
-    const auto way = [&](const Ref<Curve>& speed, float share) { return splat(speed->areaUntil(time) * life * share); };
-    __m128 place = _mm_add_ps(load3(&p.start), _mm_mul_ps(load3(&p.direction), way(kind.ownSpeed, 1.0f)));
-    place = _mm_add_ps(place, _mm_mul_ps(load3(&towardsCamera), way(kind.cameraSpeed, p.cameraShare)));
-    place = _mm_add_ps(place, _mm_mul_ps(load3(&global<Vec3>(::game::exe::var::effects::wind)), way(kind.windSpeed, p.windShare)));
-    if (kind.secondSpeed) place = _mm_add_ps(place, _mm_mul_ps(load3(&p.secondDirection), way(kind.secondSpeed, 1.0f)));
-    store3(&p.place, place);
-}
-// a particle that fills the screen is not drawn: 1 far away .. 0. The exe asks the camera's view (B6FCB0 checks its own flag) every time
-float nearFade(Cpu& c, const Vec3& place, float size, float scale) {
-    Camera& camera = *owners::particleWorld<Ref<Scenery>>()->camera.get();
+// ---- what one particle and a whole store both ask the game for
+const Vec3& windNow() { return global<Vec3>(::game::exe::var::effects::wind); }
+Camera& particleCamera() { return *owners::particleWorld<Ref<Scenery>>()->camera.get(); }
+const Matrix& freshView(Cpu& c, Camera& camera) {                        // B6FCB0 checks its own flag
     callGame(c, ::game::exe::fn::cameraInput::viewOfCamera, {}, addressOf(&camera));
-    const float clear = 1.0f - limit(size * scale / depthOf(place, camera.inverseWorld));
-    return clear * clear;
+    return camera.inverseWorld;
 }
+
+void moveParticle(Particle& p, const SpriteKind& kind, const Vec3& towardsCamera, float time, float life) {
+    store3(&p.place, movedPlace(p, kind, towardsCamera, windNow(), time, life));
+}
+// a particle that fills the screen is not drawn: 1 far away .. 0. The exe asks the camera's view every time
+float nearFade(Cpu& c, const Vec3& place, float size, float scale) { return nearFadeOf(place, size, scale, freshView(c, particleCamera())); }
 void shineLight(Cpu& c, const Particle& p, SpriteModel& model, const float (&colour)[4], float size) {
     SpriteLight& light = *p.light.get();
     __m128 at = load3(&p.place);
@@ -137,32 +40,13 @@ void shineLight(Cpu& c, const Particle& p, SpriteModel& model, const float (&col
     callGame(c, ::game::exe::fn::effects::lightColour, {addressOf(colour)}, addressOf(&light));
     light.radius = std::max(size, kSmallestLight);
 }
-u32 packColour(const float (&colour)[4], float opacity, bool additive) {
-    const auto byte = [](float v) { return static_cast<u32>(static_cast<s32>(v < 0.0f ? 0.0f : v > 255.0f ? 255.0f : v)); };
-    const float scale = opacity * 255.0f;
-    return byte(colour[2] * scale) | byte(colour[1] * scale) << 8 | byte(colour[0] * scale) << 16 | (additive ? 1u : byte(scale)) << 24;
-}
-struct Look { float size, turn; u32 colour; bool additive; };
-void writeCorners(Corner* corners, const Particle& p, const SpriteKind& kind, const Look& look) {
-    const Picture &now = pictureAt(kind, p.picture), &next = pictureAt(kind, p.nextPicture);
-    const float mix = std::fmod(p.picture, 1.0f);
-    constexpr float kAngle[4] = {-0.75f * kPi, -0.25f * kPi, 0.75f * kPi, 0.25f * kPi};
-    for (int i = 0; i < 4; ++i) {
-        const bool right = i & 1, top = i & 2;
-        corners[i] = {p.place, look.turn + kAngle[i], look.colour, {1.0f, 1.0f, 1.0f}, mix,
-                      right ? now.right : now.left, top ? now.top : now.bottom, right ? next.right : next.left, top ? next.top : next.bottom,
-                      look.size, look.turn, 0, look.additive ? kHalfFloatOneBits : u16(0)};
-    }
-}
 // kind is the drawing kind (this); the stream and the second-stream test come from the particle's own kind, as in the exe (B0954D)
 bool emit(Cpu& c, const SpriteKind& kind, Particle& p, float time, const ViewAxis& view, float scale) {
     const Emitter& emitter = *p.emitter.get();
     if (emitter.opacity < kFaintest) return false;
     SpriteModel& model = *emitter.model.get();
     const bool second = p.kind->inSecondStream != 0;
-    s32& left = second ? model.secondLeft : model.quads.left;
-    Ref<Corner>& corners = second ? model.secondNext : model.quads.next;
-    if (left <= 0) return false;
+    if (model.roomIn(second) <= 0) return false;
 
     const float life = p.life / 100.0f;
     Look look;
@@ -178,9 +62,7 @@ bool emit(Cpu& c, const SpriteKind& kind, Particle& p, float time, const ViewAxi
     const float colour[4] = {kind.red->at(time), kind.green->at(time), kind.blue->at(time), 1.0f};
     if (p.light) shineLight(c, p, model, colour, look.size);
     look.colour = packColour(colour, opacity, look.additive);
-    writeCorners(corners.get(), p, kind, look);
-    corners.address += 4 * sizeof(Corner);
-    --left;
+    writeCorners(model.takeQuad(second), p, kind, look);
     return true;
 }
 
@@ -199,7 +81,80 @@ x32::Rep replaced[] = {
     {0xAFFCB0, "hot_particle", "cubicArea", curveAlone<&Curve::cubicArea>},
 };
 const bool registered = [] { for (x32::Rep& r : replaced) x32::rep_own(&r); return true; }();
+
+// ---- a whole store on the jobs helpers (sprite_jobs.h): which functions run at the store's game calls now
+constexpr int kDrawSlot = 10;
+u32 emitInExe() { return replaced[0].va; }                                // the row "emit" above is the one place that has its address
+bool emitIsOurs() { return x32::find(emitInExe()) == &emitAlone; }        // switched on, and nobody wraps it
+x32::Fn effectPictures() {                                                // effect_cpp's row of 0xB0C8B0 (curve.h advancePicture), if it has one
+    static const x32::Fn row = [] {
+        for (const x32::Rep* r = x32::rep_list(); r; r = r->next)
+            if (r->va == ::game::exe::fn::effects::nextPictures && r->module && !std::strcmp(r->module, "effect_cpp")) return r->fn;
+        return x32::Fn(nullptr);
+    }();
+    return row;
+}
+bool picturesAreOurs() { const x32::Fn row = effectPictures(); return row && x32::find(::game::exe::fn::effects::nextPictures) == row; }
+
+// the cost line: one every 3600 big stores (guest64.log "particle jobs:"), for [perf] A/B flights. Both arms count: 0 = the old loop, 1 = the phases
+struct Cost { std::atomic<unsigned long long> busy{0}, stores{0}, sprites{0}, fallbacks{0}, helped{0}, onHelpers{0}, ns{0}, oldStores{0}, oldSprites{0}, oldNs{0}; };
+Cost g_cost;
+using Clock = std::chrono::steady_clock;
+long long nowNs() { return std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now().time_since_epoch()).count(); }
+void tell() {
+    const unsigned long long s = g_cost.stores.load(), o = g_cost.oldStores.load();
+    if (s + o == 0 || (s + o) % 3600 != 0) return;
+    const double n = static_cast<double>(std::max(s, 1ull)), m = static_cast<double>(std::max(o, 1ull));
+    const double sprites = static_cast<double>(std::max(g_cost.sprites.load(), 1ull)), oldSprites = static_cast<double>(std::max(g_cost.oldSprites.load(), 1ull));
+    x32::glog("particle jobs: [perf] particle_jobs=%d | %llu stores of %d+ sprites by the phases: %.0f sprites, %.1f us each, %.2f us per 100 sprites, "
+              "%.1f %% fallbacks, helpers in %.0f %% of the stores, %.1f %% of the sprites by helpers | %llu by the old loop (%llu of them: jobs pool busy): %.0f sprites, %.1f us each, %.2f us per 100",
+              perf::particleJobs.load(), s, kParallelSprites, g_cost.sprites.load() / n, g_cost.ns.load() / n / 1000.0, g_cost.ns.load() / 10.0 / sprites,
+              100.0 * g_cost.fallbacks.load() / sprites, 100.0 * g_cost.onHelpers.load() / n, 100.0 * g_cost.helped.load() / sprites,
+              o, g_cost.busy.load(), g_cost.oldSprites.load() / m, g_cost.oldNs.load() / m / 1000.0, g_cost.oldNs.load() / 10.0 / oldSprites);
+}
 }  // namespace
+
+namespace hot::sprite {
+// [perf] particle_jobs: -1 (not given) = as before; 0 = the old loop with the cost line; 1 = the phases for stores of kParallelSprites and more
+int modeFor(int count) {
+    const int mode = perf::particleJobs.load(std::memory_order_relaxed);
+    return mode < 0 || count < kParallelSprites ? -1 : mode > 0 && jobs::helpers() > 0 ? 1 : 0;
+}
+long long oldLoopBegins() { return nowNs(); }
+void oldLoopEnded(int count, long long began) {
+    g_cost.oldNs += static_cast<unsigned long long>(nowNs() - began);
+    g_cost.oldSprites += static_cast<unsigned long long>(count);
+    ++g_cost.oldStores;
+    tell();
+}
+// the store's particles and rows (particle_model.h ParticleStore), the space matrix the old loop hands every particle (ViewAxis at +10h), and
+// oldCall = the old loop's call of the kind's slot 10 for one particle (particle_layers.cpp). -1 = not taken: the caller runs the old loop
+int drawStore(void* particles, const void* rows, int count, const void* space, float scale, int (*oldCall)(void* particle, float share, const void* space, float scale)) {
+    if (!emitIsOurs()) return -1;
+    const long long began = nowNs();
+    Cpu& c = *x32::cur();
+    Camera& camera = particleCamera();
+    const Store store{static_cast<Particle*>(particles), static_cast<const Row*>(rows), count, static_cast<const ViewAxis*>(space), scale,
+                      windNow(), &camera.inverseWorld, picturesAreOurs()};
+    static thread_local std::vector<Prepared> scratch;                    // buildFrame runs on the frame pool's threads too
+    if (scratch.size() < static_cast<size_t>(count)) scratch.resize(static_cast<size_t>(count));
+    int fallbacks = 0, helped = 0;
+    const auto ours = [emit = emitInExe()](const SpriteKind& kind) { return virtualFunction(&kind, kDrawSlot) == emit; };
+    const auto view = [&] { freshView(c, camera); };
+    const auto old = [&](Particle& p, float share) { ++fallbacks; return oldCall(&p, share, space, scale); };
+    const int total = draw(store, scratch.data(), ours, view, old, true, &helped);
+    if (total == -2) { ++g_cost.busy; return -1; }                        // the jobs pool was busy: the old loop (counted there)
+    if (total < 0) return -1;
+    g_cost.ns += static_cast<unsigned long long>(nowNs() - began);
+    g_cost.sprites += static_cast<unsigned long long>(count);
+    g_cost.fallbacks += static_cast<unsigned long long>(fallbacks);
+    g_cost.helped += static_cast<unsigned long long>(helped);
+    g_cost.onHelpers += helped > 0 ? 1u : 0u;
+    ++g_cost.stores;
+    tell();
+    return total;
+}
+}  // namespace hot::sprite
 extern "C" int x64_keep_hot_particle() { return registered; }
 extern "C" const x32::Fn k3a_00AFFA70 = &::curveAlone<&Curve::straightAt>; extern "C" void k3_00AFFA70(x32::Cpu& c) { k3a_00AFFA70(c); }   // K3 direct target (batch 6: adapter of this module)
 extern "C" const x32::Fn k3a_00AFFAE0 = &::curveAlone<&Curve::cubicAt>; extern "C" void k3_00AFFAE0(x32::Cpu& c) { k3a_00AFFAE0(c); }   // K3 direct target (batch 6: adapter of this module)

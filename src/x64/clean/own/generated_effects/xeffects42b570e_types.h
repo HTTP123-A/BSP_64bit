@@ -9,7 +9,6 @@ struct ContactPointList;
 struct PointEffect;
 struct Object_3;
 struct Vector3f;
-struct LensFlare;
 struct MovieAction;
 struct Object_7;
 struct WreckEffectItem;
@@ -19,7 +18,6 @@ struct CloudManager;
 struct CloudClass;
 struct ClassEntity37;
 struct Atmosphere;
-struct RenderService;
 
 struct ContactPointList {
     u8 pointNormal[8];
@@ -44,12 +42,6 @@ struct Vector3f {
     float field_8;
 };
 static_assert(sizeof(Vector3f) == 0xC);
-struct LensFlare {
-    u8 value04;
-    u8 unknown_1[0x3];
-    float value08;
-};
-static_assert(sizeof(LensFlare) == 0x8);
 struct MovieAction {
     s32 vtable;
     u8 unknown_4[0xC];
@@ -115,9 +107,5 @@ struct Atmosphere {
     u8 unknown_0[0x4];
 };
 static_assert(sizeof(Atmosphere) == 0x4);
-struct RenderService {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(RenderService) == 0x4);
 #pragma pack(pop)
 }

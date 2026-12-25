@@ -5,6 +5,7 @@
 #include "ship_navigation.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "own/native64/marshal_tube_cache.h"
+#include "own/ships/depth_speed.h"
 #include "own/ships/sub_realism.h"
 
 namespace game::ai {
@@ -382,7 +383,7 @@ Helm helmFor(const FireState* state, const Point& direction, float range) {
     const Vec3 velocity = velocityOfTarget(brain);
     const Arithmetic p;
     const float leaves = static_cast<float>(p(p(double{velocity.x} * direction.x) + p(double{velocity.z} * direction.y)));
-    const float topSpeed = brain->type->topSpeed, comes = topSpeed > 0.0f ? -leaves / topSpeed : 0.0f;
+    const float topSpeed = ::ships::speedAtDepth(brain->submarine.get(), brain->type->topSpeed), comes = topSpeed > 0.0f ? -leaves / topSpeed : 0.0f;   // ours [realism] sub_speed: at its depth
     helm.throttle -= std::clamp(comes, -kMostLead, kMostLead);
     if (!showsBow) helm.throttle = -helm.throttle;
     if (helm.throttle < 0.0f) {                                              // astern: the other end leads

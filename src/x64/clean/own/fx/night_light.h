@@ -1,6 +1,6 @@
 // night_light.h - night searchlights and star shells ([night] of bsp_ultra.ini; idea 3 of MOD docs/proposals/ideas_other_games_1222.md).
 // Pure numbers, no game: the game side is fx/night_light.cpp (module "night_light"), the detection side is the recon rule
-// (lanec_planes/xplanes4011d0_01.cpp Recon_EvaluateSensors 8048A0), the picture is the renderer (host_dx11/bsp_r4host_night.inl, OP_NIGHT_LIGHT).
+// (ships/detection.cpp, row "sensor" of 8048A0), the picture is the renderer (host_dx11/bsp_r4host_night.inl, OP_NIGHT_LIGHT).
 //
 // History the numbers come from (Morison vol. V; Hornfischer, Neptune's Inferno; Lacroix & Wells, Japanese Cruisers of the Pacific War;
 // navweaps.com "Japanese Night Fighting"): the IJN trained for night battle with star shells and searchlights: Savo (cruisers lit
@@ -33,6 +33,8 @@
 //   7 no follow        the player's beam ignores the selected unit (always along the camera)
 //   8 AA everywhere    the AA bonus is given to planes outside the beam too
 //   9 cone ignored     a target beside a beam counts as lit
+//  10 Morse steady     the Morse lamp never goes dark between the flashes
+//  11 hold fire      a ship told to hold its fire lights the sea all the same
 // Owner 22.12 (second request): the player's searchlight key; the beam follows the selected unit (the player's target, else the unit under the
 // crosshair: ships, squadrons, planes) and the lookouts see farther along it; Morse signalling (a second press within signal_tap_s flashes the
 // lamp in Morse for signal_s: a look only, it still shows the ship); searching for aircraft at night (the beam rises to a plane; AA guns firing at
@@ -110,6 +112,12 @@ inline bool mayFire(const Settings& s, bool night, int side, float now, float la
     if (!s.starShells || !night) return false;
     const float cool = side == kJapan ? s.coolIjnS : s.coolUsnS;
     return !(now >= lastShot && now - lastShot < cool);
+}
+inline bool mayNotLight(bool mayFire) {                               // a ship under "hold fire": no star shell and no searchlight of its own accord
+#if NIGHT_LIGHT_PLANT == 11
+    return false;                                                     // plant: the order is not heard
+#endif
+    return !mayFire;
 }
 // where the flare bursts: beyond the target as seen from the shooter
 inline void burstPlace(const Settings& s, float sx, float sz, float tx, float tz, float* bx, float* bz) {
@@ -317,7 +325,12 @@ inline int lightsFor(const Settings& s, const Sky& k, float now, const float* ey
         float dir[3], len;
         if (!beamOf(s, b, dir, &len)) continue;
         // carbon arc: cold white
-        const float level = b.signalUntil > now ? morseLevel(now, b.signalUntil) : 1.0f;
+#if NIGHT_LIGHT_PLANT == 10
+        const float since = b.signalUntil;                            // plant: the END of the signal as its start (24.12, cx_tests4: no dark intervals)
+#else
+        const float since = b.signalUntil - s.signalS;
+#endif
+        const float level = b.signalUntil > now ? morseLevel(now, since) : 1.0f;
         if (level <= 0.0f) continue;                                  // Morse: dark between the flashes
         all[n] = Light{b.ox, b.oy, b.oz, b.signalUntil > now ? 60.0f : len, 0.86f, 0.92f, 1.0f, level, dir[0], dir[1], dir[2],
                        b.signalUntil > now ? std::cos(6.0f * 3.14159265f / 180.0f) : cosHalf, b.signalUntil > now ? 60.0f : len, 1};

@@ -123,7 +123,7 @@ inline Object_10* function_93A910(Word self, Word a1) { return callVia<Object_10
 inline Object_2* function_93A940(Word self, Word a1) { return callVia<Object_2*>(k3_0093A940, game::exe::fn::ships::fn_93A940, self, {a1}); }
 inline s32 named_row_find_iterator(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_0093A9E0, game::exe::fn::other::named_row_find_iterator_0093a9e0, self, edx_, {a1, a2, a3, a4}); }
 inline Object_9* ShipGlobals_FindFailureRowByKind(Word self, Word a1) { return callVia<Object_9*>(k3_0093AA00, game::exe::fn::ships::BSP_ShipGlobals_FindFailureRowByKind, self, {a1}); }
-inline s32 NativeString_ReleaseStorage(Word self) { return callVia<s32>(k3_0093AC30, game::exe::fn::other::BSP_NativeString_ReleaseStorage_0093ac30, self); }
+inline s32 NativeString_ReleaseStorage(Word self) { return callVia<s32>(k3_0093AC30, game::exe::fn::text::destroyTextAt4, self); }
 inline s32 function_93BC30(Word self, Word a1) { return callVia<s32>(k3_0093BC30, game::exe::fn::other::fn_93BC30, self, {a1}); }
 inline s32 WarningManager_FireFailure(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00982C50, game::exe::fn::other::BSP_WarningManager_FireFailure, self, {a1, a2, a3}); }
 }

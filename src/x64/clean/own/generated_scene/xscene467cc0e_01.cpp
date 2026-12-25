@@ -6,13 +6,6 @@
 
 namespace game::xscene467cc0e {
 namespace {
-// 467CC0
-bool SceneTokenizer_MatchAndConsumeKeyword(SceneTokenizer* self, s32 arg1) {
-    if (exe::CString_CompareInsensitive(exe::SceneTokenizer_PeekToken(self), arg1) != 0) return false;
-    exe::SceneTokenizer_ConsumeToken(self);
-    return true;
-}
-
 // 467D90
 s32 NativeDword_MoveRange(s32 arg1, s32 arg2, s32 arg3) {
     const s32 value = arg2 - arg1 >> 2;
@@ -218,7 +211,6 @@ s32 SceneDatabase_FindHiddenEntityRecord(SceneDatabase* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::other::BSP_SceneTokenizer_MatchAndConsumeKeyword), "auto_scene", "SceneTokenizer_MatchAndConsumeKeyword", GAME_MEMBER(SceneTokenizer_MatchAndConsumeKeyword)},
     {EXE_ROW(fn::other::BSP_NativeDword_MoveRange_00467D90), "auto_scene", "NativeDword_MoveRange", GAME_CDECL(NativeDword_MoveRange)},
     {EXE_ROW(fn::scene::SceneFile_ReadGroupsBlock), "auto_scene", "SceneFile_ReadGroupsBlock", GAME_STDCALL(SceneFile_ReadGroupsBlock)},
     {EXE_ROW(fn::scene::SceneNameHash_FindByValue), "auto_scene", "SceneNameHash_FindByValue", GAME_MEMBER(SceneNameHash_FindByValue)},
@@ -231,7 +223,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::SceneCommandRecord_Construct), "auto_scene", "SceneCommandRecord_Construct", GAME_MEMBER(SceneCommandRecord_Construct)},
     {EXE_ROW(fn::sceneDatabase::findHiddenEntityRecord), "auto_scene", "SceneDatabase_FindHiddenEntityRecord", GAME_MEMBER(SceneDatabase_FindHiddenEntityRecord)},
 };
-extern "C" const x32::Fn k3a_00467CC0 = GAME_MEMBER(SceneTokenizer_MatchAndConsumeKeyword); extern "C" void k3_00467CC0(x32::Cpu& c) { k3a_00467CC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00467D90 = GAME_CDECL(NativeDword_MoveRange); extern "C" void k3_00467D90(x32::Cpu& c) { k3a_00467D90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004683B0 = GAME_MEMBER(RawList_ClearStorage); extern "C" void k3_004683B0(x32::Cpu& c) { k3a_004683B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00468660 = GAME_MEMBER(SceneDatabase_ClassIdToName); extern "C" void k3_00468660(x32::Cpu& c) { k3a_00468660(c); }   // K3 direct target

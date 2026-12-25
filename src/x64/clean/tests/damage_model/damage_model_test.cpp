@@ -30,8 +30,7 @@
 #include <vector>
 
 namespace dm = damage_model;
-static const char* g_plant = "";
-static bool planted(const char* name) { return std::strcmp(g_plant, name) == 0; }
+#include "../test_plant.h"
 static int g_fail = 0;
 static void fail(const char* what, const std::string& row) { if (g_fail++ < 20) std::printf("FAIL %s: %s\n", what, row.c_str()); }
 

@@ -35,7 +35,7 @@ inline Object_41* function_4C2A80() { return callVia<Object_41*>(k3_004C2A80, ga
 inline Object_43* function_4C2AD0() { return callVia<Object_43*>(k3_004C2AD0, game::exe::fn::other::fn_4C2AD0, 0); }
 inline s32 PooledStringList_AllocateSentinel() { return callVia<s32>(k3_004C3020, game::exe::fn::other::BSP_PooledStringList_AllocateSentinel, 0); }
 inline s32 HintDefinition_Destruct(Word self) { return callVia<s32>(k3_004C8F00, game::exe::fn::app::BSP_HintDefinition_Destruct_004c8f00, self); }
-inline s32 LocalisedEntryVector_Destruct(Word self) { return callVia<s32>(k3_004CC650, game::exe::fn::other::BSP_LocalisedEntryVector_Destruct, self); }
+inline s32 LocalisedEntryVector_Destruct(Word self) { return callVia<s32>(k3_004CC650, game::exe::fn::text::destroyNamedHint, self); }
 inline s32 Game_SetCinematicMode(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_004CD0F0, game::exe::fn::session::setCinematic, self, {a1, a2, a3}); }
 inline s32 function_4CEDC0() { return callVia<s32>(k3_004CEDC0, game::exe::fn::menu::fn_4CEDC0, 0); }
 inline s32 function_4CF4F0(Word self, Word a1) { return callVia<s32>(k3_004CF4F0, game::exe::fn::other::fn_4CF4F0, self, {a1}); }

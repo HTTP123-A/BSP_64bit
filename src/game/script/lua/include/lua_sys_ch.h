@@ -30,7 +30,9 @@ template <class A> void SmokeV2Init(Ctx<A>& c) {
     if (!c.Truthy(c.Field(m, "SmokeNextTick"))) c.SetFieldNum(m, "SmokeNextTick", 0);
 }
 
-// luaSmokeV2RadarQ(u) -> pushes the result (number)
+// How well the radar of ship u sees through smoke, 0 .. 1; pushes it. The script's luaSmokeV2RadarQ knows the range of the class over the longest radar there is
+// (one home for that rule: a second copy here still divided by 8 km). Ours: the surface radar of the day of the battle ([realism] radar_date) limits it, so a
+// destroyer of 1942 does not see through smoke as if it had SG. Asked once per ship: u.SmokeRadarQ
 template <class A> int SmokeV2RadarQ(Ctx<A>& c, int u) {
     using M = typename A::Arith;
     const int base = c.Top();
@@ -38,43 +40,14 @@ template <class A> int SmokeV2RadarQ(Ctx<A>& c, int u) {
         const int cached = c.Field(u, "SmokeRadarQ");   // = base + 1
         if (c.Truthy(cached)) { c.SetTop(cached); return cached; }
     }
-    double q = 0;
-    int rc = c.PushNil();
-    {
-        const int rcT = c.Global("ReconClass");
-        if (c.Truthy(rcT)) {
-            const int cls = c.Field(u, "Class");
-            if (c.Truthy(cls)) {
-                const int rk = c.Field(cls, "ReconClass");
-                if (c.Truthy(rk)) { const int v = c.Index(rcT, rk); A::replace(c.L, rc); (void)v; }
-            }
-        }
-        c.SetTop(rc);
+    double q = c.Num(c.Call("luaSmokeV2RadarQ", {u}, 1));
+    const int ultra = c.Global("Ultra");
+    const int cls = c.Field(u, "Class");
+    const int asks = c.Truthy(ultra) ? c.Field(ultra, "SurfaceRadarMost") : ultra;
+    if (q > 0 && c.Truthy(asks) && c.Truthy(cls)) {
+        const int most = c.CallAt(asks, {c.Field(cls, "ID"), c.Field(u, "Name")}, 1);
+        if (c.Truthy(most)) q = std::min(q, M::Div(c.Num(most), c.Num(c.Call("luaSmokeV2RadarFull", {}, 1))));
     }
-    if (c.Truthy(rc)) {
-        const int det = c.Field(rc, "Details");
-        if (c.Truthy(det)) {
-            const int os = c.Field(det, "ObserverSurface");
-            if (c.Truthy(os)) {
-                const int ss = c.Field(os, "SubjectSurface");
-                if (c.Truthy(ss)) {
-                    const int radar = c.Global("RRT_RADAR");
-                    c.Pairs(ss, [&](int, int e) {
-                        const int rt = c.Field(e, "RawType");
-                        if (c.Eq(rt, radar)) {
-                            const int dist = c.Field(e, "Dist");
-                            if (c.Truthy(dist)) {
-                                const double r = M::Div(c.Num(dist), 8000);
-                                if (r > q) q = M::Div(c.Num(dist), 8000);
-                            }
-                        }
-                        return true;
-                    });
-                }
-            }
-        }
-    }
-    if (q > 1) q = 1;
     c.SetTop(base);
     c.SetFieldNum(u, "SmokeRadarQ", q);
     return c.PushNum(q);

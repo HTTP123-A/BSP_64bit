@@ -6,62 +6,6 @@
 
 namespace game::xmenu734e50e {
 namespace {
-// 734E50
-void NarrativeList_ReplaceAll(NarrativeList* self, String* string, String* string2, s32 arg3) {
-    auto* narrativeList = as<NarrativeList>(&self->field_4);
-    exe::NarrativeList_Clear(narrativeList);
-    NarrativeEntry narrativeEntry{};
-    narrativeEntry.field_0 = kTable_NarrativeList;
-    narrativeEntry.field_4 = 0;
-    narrativeEntry.field_8 = 0;
-    narrativeEntry.field_C = 0;
-    narrativeEntry.field_10 = 0;
-    narrativeEntry.field_14 = 0;
-    auto* child_4 = narrativeList->field_4.get();
-    auto* buyNode = exe::NarrativeList_BuyNode(child_4, child_4->field_4, &narrativeEntry);
-    exe::STL_NarrativeList_Incsize(narrativeList, 1);
-    child_4->field_4.address = addressOf(buyNode);
-    (*buyNode->field_4.get()).address = addressOf(buyNode);
-    exe::NarrativeEntry_Destruct(&narrativeEntry);
-    auto* child_42 = narrativeList->field_4.get();
-    auto* child_43 = child_42->field_4.get();
-    checked::checkIterator(addressOf(child_43) != addressOf(child_42));
-    checked::checkIterator(addressOf(child_43) != at<u32>(narrativeList, 4));
-    auto* string3 = &child_43->field_C;
-    string3->assign(*string);
-    auto* string4 = &child_43->field_14;
-    string4->assign(*string2);
-    child_43->field_1C = arg3;
-}
-
-// 735030
-MissionNarrative* MissionNarrative_Construct(MissionNarrative* self) {
-    auto* narrativeList = &self->field_4;
-    self->field_0 = kText_Ts;
-    narrativeList->field_4.address = addressOf(exe::MissionNarrativeList_BuyHeadNode());
-    narrativeList->field_8 = 0;
-    self->field_10.field_0 = kTable_CountdownCallbackHolder;
-    self->field_2C.length = 0;
-    self->field_2C.characters.address = 0;
-    self->field_34 = 0;
-    self->field_38.field_0 = kTable_NarrativeCallbackHolder;
-    self->field_4C.length = 0;
-    self->field_4C.characters.address = 0;
-    self->field_54 = 0;
-    return self;
-}
-
-// 735080
-void MissionNarrative_Destruct(MissionNarrative* self) {
-    self->field_0 = kText_Ts;
-    exe::NarrativeCallbackHolder_Destruct(&self->field_38);
-    exe::CountdownCallbackHolder_Destruct(&self->field_10);
-    auto* narrativeList = &self->field_4;
-    exe::NarrativeList_Clear(narrativeList);
-    exe::free(narrativeList->field_4);
-    narrativeList->field_4.address = 0;
-}
-
 // 735100
 // to polish: block left with break
 u8 MissionNarrative_Update(MissionNarrative* self, u32) {
@@ -253,17 +197,6 @@ void Singleton_Destroy_0109cf14() {
     }
 }
 
-// 737730
-// to polish: 2 places without a name
-void* MovieFactory_CreateDecoder(u32) {
-    auto* allocate2 = as<MovieDecoder>(allocate(56u));
-    if (allocate2) {
-        auto* construct = exe::MovieDecoder_Construct(allocate2, 1);
-        if (construct) return as<void>(&construct->items_0[at<s32>(pointer<u8>(at<s32>(construct, 0)), 4)]);
-    }
-    return nullptr;
-}
-
 // 73BAE0
 // to polish: 3 places without a name
 void FontSystem_LoadDefinitions() {
@@ -396,22 +329,17 @@ void SystemOptions_ProbeHardware() {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::narrativeList::replaceAll), "auto_menu", "NarrativeList_ReplaceAll", GAME_MEMBER(NarrativeList_ReplaceAll)},
-    {EXE_ROW(fn::menu::MissionNarrative_Construct), "auto_menu", "MissionNarrative_Construct", GAME_MEMBER(MissionNarrative_Construct)},
-    {EXE_ROW(fn::menu::MissionNarrative_Destruct), "auto_menu", "MissionNarrative_Destruct", GAME_MEMBER(MissionNarrative_Destruct)},
     {EXE_ROW(fn::menu::MissionNarrative_Update), "auto_menu", "MissionNarrative_Update", GAME_MEMBER(MissionNarrative_Update)},
     {EXE_ROW(fn::app::BSP_Singleton_Destroy_00f8bbf8), "auto_menu", "Singleton_Destroy_7361A0", GAME_STDCALL(Singleton_Destroy_7361A0)},
     {EXE_ROW(fn::app::BSP_Singleton_Destroy_00f8bc5c), "auto_menu", "Singleton_Destroy_736250", GAME_STDCALL(Singleton_Destroy_736250)},
     {EXE_ROW(fn::app::BSP_Singleton_Destroy_00f8bf44), "auto_menu", "Singleton_Destroy_736300", GAME_STDCALL(Singleton_Destroy_736300)},
     {EXE_ROW(fn::app::BSP_Singleton_Destroy_0109cf14), "auto_menu", "Singleton_Destroy_0109cf14", GAME_STDCALL(Singleton_Destroy_0109cf14)},
-    {EXE_ROW(fn::menu::MovieFactory_CreateDecoder), "auto_menu", "MovieFactory_CreateDecoder", GAME_STDCALL(MovieFactory_CreateDecoder)},
     {EXE_ROW(fn::hud::BSP_FontSystem_LoadDefinitions), "auto_menu", "FontSystem_LoadDefinitions", GAME_STDCALL(FontSystem_LoadDefinitions)},
     {EXE_ROW(fn::menu::fn_73C340), "auto_menu", "function_73C340", GAME_STDCALL(function_73C340)},
     {EXE_ROW(fn::other::BSP_SystemOptions_ProbeHardware), "auto_menu", "SystemOptions_ProbeHardware", GAME_STDCALL(SystemOptions_ProbeHardware)},
 };
 extern "C" const x32::Fn k3a_007363B0 = GAME_STDCALL(Singleton_Destroy_0109cf14); extern "C" void k3_007363B0(x32::Cpu& c) { k3a_007363B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0073C3B0 = GAME_STDCALL(SystemOptions_ProbeHardware); extern "C" void k3_0073C3B0(x32::Cpu& c) { k3a_0073C3B0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00734E50 = GAME_MEMBER(NarrativeList_ReplaceAll); extern "C" void k3_00734E50(x32::Cpu& c) { k3a_00734E50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007361A0 = GAME_STDCALL(Singleton_Destroy_7361A0); extern "C" void k3_007361A0(x32::Cpu& c) { k3a_007361A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00736250 = GAME_STDCALL(Singleton_Destroy_736250); extern "C" void k3_00736250(x32::Cpu& c) { k3a_00736250(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00736300 = GAME_STDCALL(Singleton_Destroy_736300); extern "C" void k3_00736300(x32::Cpu& c) { k3a_00736300(c); }   // K3 direct target

@@ -1,0 +1,71 @@
+# options_input.txt - linuxopts 23.12: Options > Graphics / Sea and weather / Realism / Game on Linux by input only (options_fly.sh, window 1280x720).
+# The clicks are those of tools/win4060/flights/menu_video_steps.txt (picture 620x465 -> window x*1280/620, y*720/465); back = Escape (graphics_esc there).
+# options_fly.sh takes a picture every second (shots/): if a click misses, the pictures show where it landed.
+state 5 60
+w 3
+mark title: Return
+key Return
+w 6
+mark main menu: OPTIONS
+move -3000 -3000 1
+w 0.5
+move 300 170 30
+w 1
+pos 650 347
+w 0.5
+click left
+w 4
+mark options list: Graphics
+pos 165 331
+w 0.5
+click left
+w 4
+mark graphics: preset right arrow, then anti-aliasing right arrow (written into boot/bsp_user.ini)
+pos 941 257
+w 0.5
+click left
+w 3
+pos 941 338
+w 0.5
+click left
+w 3
+mark graphics: back by Escape
+key Escape
+w 4
+mark options list: Sea and weather
+pos 165 359
+w 0.5
+click left
+w 4
+key Escape
+w 4
+mark options list: Realism
+pos 165 386
+w 0.5
+click left
+w 4
+key Escape
+w 4
+mark options list: Game, the tenth row (Performance Overlay) right arrow twice: on, then off
+pos 165 251
+w 0.5
+click left
+w 4
+pos 941 499
+w 0.5
+click left
+w 3
+click left
+w 3
+key Escape
+w 4
+mark options list: Graphics again (values read back from bsp_user.ini)
+pos 165 331
+w 0.5
+click left
+w 4
+key Escape
+w 4
+key Escape
+w 3
+end

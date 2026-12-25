@@ -26,22 +26,6 @@ ShipyardSlot* function_846FD0(Object_3* self, ShipyardSlot* out, s32 index) {
     return out;
 }
 
-// 851E90
-FixedStringBuilder* FixedStringBuilder_Construct(FixedStringBuilder* self, u32 arg1) {
-    self->field_0 = kTable_FixedStringBuilder;
-    const s32 new_ = exe::operator_new(arg1 + 1);
-    self->room = arg1;
-    self->characters = new_;
-    self->used = 0;
-    return self;
-}
-
-// 851EC0
-void FixedStringBuilder_Destruct(FixedStringBuilder* self) {
-    self->field_0 = kTable_FixedStringBuilder;
-    exe::free(self->characters);
-}
-
 // 851F20
 FixedStringBuilder* function_851F20(FixedStringBuilder* self, u32 arg1) {
     self->field_0 = kTable_FixedStringBuilder;
@@ -57,20 +41,6 @@ static void append(FixedStringBuilder* self, const void* text, u32 length) {    
     pointer<u8>(self->characters)[self->used] = 0;
 }
 
-// 851F50
-FixedStringBuilder* FixedStringBuilder_AppendCString(FixedStringBuilder* self, s32 arg1) {
-    append(self, pointer<void>(arg1), u32(std::strlen(as<char>(pointer<void>(arg1)))));
-    return self;
-}
-
-// 851FA0
-FixedStringBuilder* FixedStringBuilder_AppendInteger(FixedStringBuilder* self, s32 arg1) {
-    char digits[32]{};
-    exe::function_BF9010(arg1, digits, 10);
-    append(self, digits, u32(std::strlen(digits)));
-    return self;
-}
-
 // 8520D0
 s32 text_buffer_append_format(BSP* self, s32 arg1, s32 arg2) {
     u32 local[256]{};
@@ -82,12 +52,6 @@ s32 text_buffer_append_format(BSP* self, s32 arg1, s32 arg2) {
     const s32 particles2 = self->particles;
     self->order.get()[particles2] = 0;
     return particles2;
-}
-
-// 852140
-FixedStringBuilder* FixedStringBuilder_AppendNativeString(FixedStringBuilder* self, Object_7* object) {
-    append(self, pointer<void>(object->field_4 ? object->field_4 : s32(game::exe::var::data::data_F8756C)), u32(object->field_0));
-    return self;
 }
 
 // 885470
@@ -494,46 +458,18 @@ at885A18:
     c.esp = entry + 8; return;
 }
 
-// 89A390
-void Game_PlayNamedMovie(Game* self, s32 goToDebrief) {
-    String string{};
-    string.construct(pointer<char>(kText_movies));
-    auto* characters = string.characters.get();
-    String string2{};
-    const s32 concat = exe::NativeString_Concat(&string, &string2, self);
-    exe::Game_SetEndOfMissionMovie(g_E188A8, concat, goToDebrief);
-    string2.destroy();
-    if (characters) {
-        Object_12* object = pointer<Object_12>(string.length + 1);
-        auto* singleton = exe::SizedStoragePool_GetSingleton(0);
-        exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, object, 1);
-    }
-    if (u8(goToDebrief) != 0) exe::Game_EndScene(g_E188A8, 0);
-}
-
 // ---- functions whose arguments come in registers
 void enter_885470(Cpu& c) { enterPrivate(c, 1, [&] { return variant_to_short_text(incoming<Object_8*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<String*>(c, 0)); }); }
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::menu::Unit_BroadcastControlledPartFlag), "auto_menu", "Unit_BroadcastControlledPartFlag", GAME_MEMBER(Unit_BroadcastControlledPartFlag)},
     {EXE_ROW(fn::menu::fn_846FD0), "auto_menu", "function_846FD0", GAME_MEMBER(function_846FD0)},
-    {EXE_ROW(fn::other::BSP_FixedStringBuilder_Construct), "auto_menu", "FixedStringBuilder_Construct", GAME_MEMBER(FixedStringBuilder_Construct)},
-    {EXE_ROW(fn::other::BSP_FixedStringBuilder_Destruct), "auto_menu", "FixedStringBuilder_Destruct", GAME_MEMBER(FixedStringBuilder_Destruct)},
     {EXE_ROW(fn::menu::function_851F20), "auto_menu", "function_851F20", GAME_MEMBER(function_851F20)},
-    {EXE_ROW(fn::other::BSP_FixedStringBuilder_AppendCString), "auto_menu", "FixedStringBuilder_AppendCString", GAME_MEMBER(FixedStringBuilder_AppendCString)},
-    {EXE_ROW(fn::other::BSP_FixedStringBuilder_AppendInteger), "auto_menu", "FixedStringBuilder_AppendInteger", GAME_MEMBER(FixedStringBuilder_AppendInteger)},
     {EXE_ROW(fn::menu::text_buffer_append_format), "auto_menu", "text_buffer_append_format", GAME_MEMBER(text_buffer_append_format)},
-    {EXE_ROW(fn::other::BSP_FixedStringBuilder_AppendNativeString), "auto_menu", "FixedStringBuilder_AppendNativeString", GAME_MEMBER(FixedStringBuilder_AppendNativeString)},
     {s32(game::exe::fn::hud::variant_to_short_text_00885470), "auto_menu", "variant_to_short_text", enter_885470},
     {EXE_ROW(fn::hud::variant_append_text_008855b0), "auto_menu", "variant_append_text", enter_8855B0},
-    {EXE_ROW(fn::game::playNamedMovie), "auto_menu", "Game_PlayNamedMovie", GAME_REGISTERS(Game_PlayNamedMovie)},
 };
 extern "C" const x32::Fn k3a_00846FD0 = GAME_MEMBER(function_846FD0); extern "C" void k3_00846FD0(x32::Cpu& c) { k3a_00846FD0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00851E90 = GAME_MEMBER(FixedStringBuilder_Construct); extern "C" void k3_00851E90(x32::Cpu& c) { k3a_00851E90(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00851EC0 = GAME_MEMBER(FixedStringBuilder_Destruct); extern "C" void k3_00851EC0(x32::Cpu& c) { k3a_00851EC0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00851F50 = GAME_MEMBER(FixedStringBuilder_AppendCString); extern "C" void k3_00851F50(x32::Cpu& c) { k3a_00851F50(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00851FA0 = GAME_MEMBER(FixedStringBuilder_AppendInteger); extern "C" void k3_00851FA0(x32::Cpu& c) { k3a_00851FA0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00852140 = GAME_MEMBER(FixedStringBuilder_AppendNativeString); extern "C" void k3_00852140(x32::Cpu& c) { k3a_00852140(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

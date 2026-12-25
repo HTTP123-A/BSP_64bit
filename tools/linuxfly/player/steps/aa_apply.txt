@@ -1,0 +1,11 @@
+# Options > Video: another anti-aliasing step, ACCEPT (in a mission the size and full screen are locked, this row is not: the picture buffers are made new)
+row options 2
+key Return
+screen options 3
+row page 2
+key Right
+w 0.6
+mark ACCEPT the anti-aliasing
+key Return
+screen options 0 30
+w 3

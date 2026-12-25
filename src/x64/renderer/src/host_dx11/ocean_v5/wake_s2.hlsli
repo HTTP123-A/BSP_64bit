@@ -125,11 +125,30 @@ float wkHalfBeam(float u, float L, float B) {
     return 0.5 * B * exp2(log2(max(saturate(uc / (0.3 * L)), 1e-6)) * 0.6) * (1.0 - 0.25 * smoothstep(0.75 * L, L, uc));
 }
 
+// ---- bow wave (25/12): one crest for the height (wkShipT) and the foam (wkNearParts), in hull coordinates (u behind the bow record, v across).
+// Before: two straight ridges |v| = 0.15 B + s u ran on ahead of the stem and met at v = 0 with a kink, on a round
+// mound 0.7 B wide ahead of the ship, all of it under a foam amount cut at 1: a flat white wedge (the hard crease in it
+// = the edge of the ship's own shadow on that sheet: gone with shadows off). Now the crest starts at the stem (smooth |v|: no kink),
+// curls round it and leaves to both sides; steep outside (it breaks there), soft toward the hull; it grows wider aft and sinks along lR.
+//   q = metres across the crest / its width (> 0 outside), dq = (dq/du, dq/dv), am = height along the crest 0..1, dam = its derivative
+#define WK_STEM 0.03   // the raked stem meets the water this far (of L) behind the bow record (Fubuki 4 m, Yamato 7 m)
+void wkBowCrest(int i, float u, float v, out float q, out float2 dq, out float am, out float dam) {
+    float L = wkB[i].x, B = wkB[i].y, sR = wkRidgeS(i), lR = 1.2 * wkRidgeL(i);
+    float us = u - WK_STEM * L, e = 0.01 * L, rt = sqrt(us * us + e * e), s = 0.5 * (us + rt), ds = s / rt;         // smooth max(us, 0)
+    float r = 0.06 * B + 0.3, ra = sqrt(v * v + r * r), k = 0.03 * L + 0.1 * B, ek = exp(-s / k), ew = exp(-s / (0.08 * L));
+    float c = 0.15 * B * (1.0 - ek) + sR * s, dc = 0.15 * B / k * ek + sR;
+    float w = wkD[i].x * (1.0 - 0.5 * ew), dw = wkD[i].x * 0.5 * ew / (0.08 * L);
+    q = (ra - r - c) / w; dq = float2(-(dc + q * dw) * ds / w, v / (ra * w));
+    float t = saturate((us + 0.008 * L) / (0.04 * L)), a0 = t * t * (3.0 - 2.0 * t), a1 = exp(-s / lR);
+    am = a0 * a1; dam = 6.0 * t * (1.0 - t) / (0.04 * L) * a1 - am * ds / lR;
+}
+float wkBowSide(float q) { return q > 0.0 ? 2.8 : 1.0; }   // 1 / sigma^2 of the crest: the outer face 0.6 of the inner one (height and slope 0 meet at the crest)
+
 // ---- structural height of ship i at p: (h, dh/dx, dh/dz) in world space. Cheap reject outside the bounding circle.
 // x, y, gx, gy: wkTrail of p (computed once by the caller for the arms too)
 float3 wkShipT(int i, float2 p, float aa, float x, float y, float2 gx, float2 gy) {
     float L = wkB[i].x, B = wkB[i].y, k0 = wkB[i].w;
-    float CK = wkC[i].x, sigh = wkC[i].y, hb = wkC[i].z, hm = wkC[i].w, wr = wkD[i].x;
+    float CK = wkC[i].x, sigh = wkC[i].y, hb = wkC[i].z, hm = wkC[i].w;
     float2 F = wkA[i].zw, n = float2(F.y, -F.x);
     float3 o = 0.0;
     // Kelvin: bow source minus 0.6 x the stern source, in trail coordinates
@@ -152,13 +171,13 @@ float3 wkShipT(int i, float2 p, float aa, float x, float y, float2 gx, float2 gy
     float u = -dot(d, F), v = dot(d, n), sv = v >= 0.0 ? 1.0 : -1.0, av = abs(v);
     [branch] if (u > -0.3 * L && u < 1.4 * L && av < 2.0 * B + 0.3 * L) {
         float hbw = wkHalfBeam(u, L, B), out_ = max(av - hbw, 0.0);
-        float su = 0.05 * L + 0.3 * B, du = u + 0.02 * L, b7 = 0.7 * B;
-        float h1 = hb * exp(-(du * du) / (su * su) - (v * v) / (b7 * b7));
+        // the water piled up against the stem: short ahead of it, long along the hull (both halves level at du = 0)
+        float du = u - (WK_STEM + 0.025) * L, su = du < 0.0 ? 0.02 * L + 0.12 * B : 0.05 * L + 0.3 * B, b7 = 0.3 * B + 0.5;
+        float h1 = 0.7 * hb * exp(-(du * du) / (su * su) - (v * v) / (b7 * b7));
         float hu = h1 * (-2.0 * du / (su * su)), hv = h1 * (-2.0 * v / (b7 * b7)), h = h1;
-        float sR = wkRidgeS(i), lR = 1.2 * wkRidgeL(i);
-        float dr = av - (0.15 * B + sR * u), er = exp(-max(u, 0.0) / lR), ss = smoothstep(-0.03 * L, 0.02 * L, u);
-        float h2 = 0.85 * hb * exp(-(dr * dr) / (wr * wr)) * er * ss, dd = -2.0 * dr / (wr * wr);
-        h += h2; hv += h2 * dd * sv; hu += h2 * (dd * -sR - (u > 0.0 ? 1.0 / lR : 0.0));
+        float q, am, dam; float2 dq; wkBowCrest(i, u, v, q, dq, am, dam);
+        float gq = wkBowSide(q), e2 = 0.85 * hb * exp(-gq * q * q), h2 = e2 * am;
+        h += h2; hv += h2 * -2.0 * gq * q * dq.y; hu += h2 * -2.0 * gq * q * dq.x + e2 * dam;
         float w3 = smoothstep(0.03 * L, 0.15 * L, u) * (1.0 - smoothstep(0.75 * L, 0.98 * L, u));   // v8b: the trough starts right behind the bow crest (relief)
         float h3 = -hm * w3 * exp(-out_ / (0.6 * B));
         h += h3; hv += h3 * (out_ > 0.0 ? -1.0 / (0.6 * B) : 0.0) * sv;
@@ -198,17 +217,25 @@ float3 wkFlow(int i, float x, float y, float age, float2 tg) {
 }
 // value noise with its derivative (world-fixed churn of the stern wash): (n 0..1, dn/dx, dn/dz)
 float wkHash(float2 p) { p -= 512.0 * round(p / 512.0); p = frac(p * float2(123.34, 456.21)); p += dot(p, p + 45.32); return frac(p.x * p.y); }
-// oceanopt 19/12 (hash lattice): the sea PS (WK_LATTICE, ocean_v5_game.hlsl) reads wkHash of INTEGER points from a 513 x 513 R32F table
-// filled once by CS_HashLattice with this very function: entry (x + 256, y + 256) = wkHash(x, y) for the wrapped point x, y in -256..256.
-// wkHash wraps p first (p - 512 round(p / 512)); for an integer p that step is exact, so the PS does the same wrap and loads the entry:
-// the same value without ~10 ALU per hash (value noise = 4 hashes, Worley = 9). Off-lattice points (Worley's second hash, c + seed + 17.3:
-// its rounding depends on |c|) keep the ALU hash: wkHashOff. Shaders without WK_LATTICE (CS_WakeFoam, the sea VS) use the ALU hash.
+// Hash of INTEGER points, two independent values: the sea PS (WK_LATTICE, ocean_v5_game.hlsl) reads them from the 513 x 513 table that CS_HashLattice
+// fills with hash22; shaders without the table (the sea VS) compute the same function, so both sides see one churn. 25.12: no longer wkHash,
+// which repeats after 50 x 100 cells at integer points (see hash22); wkHash stays for the dither of CS_WakeFoam.
 #ifdef WK_LATTICE
-float wkHashL(float2 i) { return latticeHash(i); }   // i: integer-valued (ocean_v5_game.hlsl: tHashLattice at t11)
+float2 wkHash2L(float2 i) { return latticeHash2(i); }   // i: integer-valued (tHashLattice at t11)
 #else
-float wkHashL(float2 i) { return wkHash(i); }
+float2 wkHash2L(float2 i) {
+    uint2 v = (uint2(int2(i)) & 511u) * 1664525u + 1013904223u;
+    v.x += v.y * 1664525u; v.y += v.x * 1664525u; v ^= v >> 16u; v.x += v.y * 1664525u; v.y += v.x * 1664525u; v ^= v >> 16u;
+    return float2(v >> 8u) / 16777216.0;
+}
 #endif
-float wkHashOff(float2 p) { return wkHash(p); }   // not on the lattice: ALU only
+float wkHashL(float2 i) { return wkHash2L(i).x; }
+// how well pixels of fp metres resolve cells of c metres: 1 = drawn, 0 = the pattern gives its mean (from 3 pixels a cell down to 1: no shimmering dots)
+float wkSeen(float c, float fp) { return smoothstep(1.0 * fp, 3.0 * fp, c); }
+float2 wkNoise2(float2 p) {   // two independent value noises
+    float2 i = floor(p), f = p - i, w = f * f * (3.0 - 2.0 * f);
+    return lerp(lerp(wkHash2L(i), wkHash2L(i + float2(1, 0)), w.x), lerp(wkHash2L(i + float2(0, 1)), wkHash2L(i + float2(1, 1)), w.x), w.y);
+}
 float3 wkNoiseD(float2 p) {
     float2 i = floor(p), f = frac(p);
     float2 w = f * f * (3.0 - 2.0 * f), dw = 6.0 * f * (1.0 - f);
@@ -225,7 +252,7 @@ float3 wkRuffle(float2 p, float slope, float aa) {
     float3 r = wkNoiseD(p / 1.6 + float2(0.23, 0.13) * wkMap2.w);
     // v12 (render_replay B10.63: patchy foam over the whole bow-wave field): the chop starts at slope 0.06, but water only breaks white
     // near the steepness limit of a crest (slope ~0.3-0.45, Stokes 0.44)
-    return float3(0.6 * smoothstep(0.25, 0.40, slope) * smoothstep(0.6, 0.85, r.x), brk * 0.08 * r.yz / 1.6 * exp(-(aa / 1.6) * (aa / 1.6)));
+    return float3(0.6 * smoothstep(0.25, 0.40, slope) * lerp(0.13, smoothstep(0.6, 0.85, r.x), wkSeen(1.6, aa / 0.6)), brk * 0.08 * r.yz / 1.6 * exp(-(aa / 1.6) * (aa / 1.6)));
 }
 // churned water: height a_churn F^0.8 (2n - 1) with n at cells 4 m and 1.7 m (here: one weighted pair), returns (h, dh/dx, dh/dz)
 float3 wkChurn1(float2 p, float thick, float aChurn, float aa) {
@@ -249,34 +276,36 @@ float3 wkChurn(float2 p, float thick, float aChurn, float aa) { return wkChurn1(
 // world-space wake buffer (wake_buf.hlsli) can store them per texel and the sea PS evaluates the sharp profile from the interpolated
 // coordinate (a bilinear read of a linear coordinate is exact: the 1-pixel crest and hull lines keep their width at any texel size).
 // The per-pixel loop path uses the very same two functions: wkNearFoam = wkNearEval(wkNearParts(...)).
-//   Ar = roll amplitude, qR = dr / wr (crest line coordinate), Ah = hull-line amplitude, qH = out_ / (0.3 + 0.02 B), rest = max(stem, quarter)
+//   Ar = roll amplitude, qR = q of wkBowCrest (crest line coordinate), Ah = hull-line amplitude, qH = out_ / (0.3 + 0.02 B), rest = max(stem, quarter)
 // Returns false outside the near box (amplitudes 0; the coordinates are still those of this ship).
 bool wkNearParts(int i, float2 p, out float Ar, out float qR, out float Ah, out float qH, out float rest) {
-    float L = wkB[i].x, B = wkB[i].y, sb = wkE[i].w, sw = wkF[i].x, wr = wkD[i].x;
+    float L = wkB[i].x, B = wkB[i].y, sb = wkE[i].w, sw = wkF[i].x;
     float2 F = wkA[i].zw, n = float2(F.y, -F.x), d = p - wkA[i].xy;
     float u = -dot(d, F), v = dot(d, n), av = abs(v);
     float out_ = max(av - wkHalfBeam(u, L, B), 0.0);
-    float dr = av - (0.15 * B + wkRidgeS(i) * u);   // metres outside the bow-wave crest line (v6: per hull)
-    qR = dr / wr; qH = out_ / (0.3 + 0.02 * B);
+    float am, dam; float2 dq; wkBowCrest(i, u, v, qR, dq, am, dam);
+    qH = out_ / (0.3 + 0.02 * B);
     Ar = 0.0; Ah = 0.0; rest = 0.0;
     if (u < -0.1 * L || u > 1.1 * L || av > 2.0 * B + 0.35 * L) return false;
     // v8b (owner on B10.43 Iowa 33 kn: "the bow wave height is not readable", flat white): white water on the crest line and a lighter spill
     // down the outer face only; the inner slope toward the hull and the trough behind stay clear water, so the light (wave normal) shows relief
     // v12 (render_replay B10.63: near foam ~1 B wide along the whole hull): crest line 0.25 wr, spill 0.4 wr x 0.35; hull line e-fold 0.3 + 0.02 B
-    Ar = wkKa(i) * sb * exp(-max(u, 0.0) / (0.8 * wkRidgeL(i))) * smoothstep(-0.01 * L, 0.005 * L, u);
-    float su = (u + 0.01 * L) / (0.025 * L + 0.1 * B), sv = v / (0.45 * B);
-    float stem = sb * exp(-su * su - sv * sv) * (1.0 + 0.6 * smoothstep(0.25, 0.4, wkH[i].y));   // v8b: whiter stem at high Froude
+    // 25/12: every amount stays below 1 (it was up to 2.2 and cut: one flat white sheet); sb (host: grows with the bow wave's height) carries speed and size
+    Ar = sb * am;
+    float us = u - WK_STEM * L, su = us < 0.0 ? us / (0.006 * L + 0.02 * B) : us / (0.06 * L), sv = out_ / (0.05 * B + 0.4);
+    float stem = 0.85 * sb * exp(-su * su - sv * sv);   // the collar round the stem, along the hull; nothing lies ahead of the ship
     // v11 (references): the waterline band is strongest over the forward third, where the bow wave runs along the side
-    Ah = 0.75 * sb * lerp(1.0, 0.45, smoothstep(0.3 * L, 0.8 * L, u)) * smoothstep(0.03 * L, 0.12 * L, u) * (1.0 - smoothstep(0.9 * L, 1.02 * L, u)) * (av > 0.3 * B ? 1.0 : 0.0);
+    Ah = 0.75 * sb * lerp(1.0, 0.45, smoothstep(0.3 * L, 0.8 * L, u)) * smoothstep(0.03 * L, 0.12 * L, u) * (1.0 - smoothstep(0.9 * L, 1.02 * L, u)) * smoothstep(0.15 * B, 0.35 * B, av);
     float qo = out_ / (0.15 * B + 0.3), qu = (u - 0.92 * L) / (0.08 * L);
     float quarter = 0.6 * sw * exp(-qo * qo - qu * qu);
     rest = max(stem, quarter);
     return true;
 }
-// the sharp profiles: roll = crest line (0.25 wr) + spill (0.4 wr x 0.35), hull line e-fold 0.3 + 0.02 B
+// the sharp profiles: roll = crest line + the sheet behind it, hull line e-fold 0.3 + 0.02 B
 float wkNearEval(float Ar, float qR, float Ah, float qH, float rest) {
-    float rc = (qR - 0.1) / 0.25, rs = (qR - 0.5) / 0.4;
-    float roll = Ar * (1.4 * exp(-rc * rc) + 0.35 * exp(-rs * rs));
+    // 25/12: the breaking crest (its outer edge falls faster), and the foam it leaves on the water between crest and hull
+    float rc = (qR - 0.15) / (qR > 0.15 ? 0.28 : 0.42), rs = (qR + 0.7) / 0.7;
+    float roll = Ar * (0.95 * exp(-rc * rc) + 0.50 * exp(-rs * rs));
     float hull = Ah * exp(-qH);
     return saturate(max(max(roll, rest), hull));
 }
@@ -381,6 +410,7 @@ float wkStreakAxis(float2 p, float ang, float fp, float stretch) {
     float n1 = wkNoiseD(q / 2.5 + 1.0).x, n2 = wkNoiseD(q / 1.1 + 8.3).x, n3 = wkNoiseD(q / 0.5 + 14.1).x;
     float o2 = smoothstep(1.0 * fp, 3.0 * fp, 1.1), o3 = smoothstep(1.0 * fp, 3.0 * fp, 0.5), o4 = smoothstep(1.0 * fp, 3.0 * fp, 0.22);
     float n4 = o4 > 0.0 ? wkNoiseD(q / 0.22 + 30.7).x : 0.5;
+    n1 = lerp(0.5, n1, wkSeen(2.5, fp));
     return 0.45 * n1 + 0.28 * lerp(0.5, n2, o2) + 0.16 * lerp(0.5, n3, o3) + 0.11 * lerp(0.5, n4, o4);
 }
 float wkStreakFixed(float2 p, float th, float fp, float stretch) {
@@ -469,16 +499,18 @@ WkSum wkSumShips(float2 p, float aa, bool farWash) {
     o.U = u3.xy;
     return o;
 }
-// nearest point of a jittered grid (3 x 3): x = F1 distance / cell, y = 0..1 id of that point
-float2 wkWorley(float2 p, float cell, float seed) {
-    float2 q = p / cell, iq = floor(q); float f1 = 9.0, id = 0.0;
+// nearest point of a jittered grid (3 x 3), q in cells: x = F1 distance, y = 0..1 id of that point. uneven > 0: every point has its own size (its
+// squared distance starts at 0 .. uneven), so the holes are of all sizes and some points make none.
+float2 wkWorley(float2 q, float seed, float uneven) {
+    float2 iq = floor(q); float f1 = 9.0, id = 0.0;
     [unroll] for (int dz = -1; dz <= 1; dz++) [unroll] for (int dx = -1; dx <= 1; dx++) {
-        float2 c = iq + float2(dx, dz), h = float2(wkHashL(c + seed), wkHashOff(c + seed + 17.3));   // seed: an integer at every call (3, 7, 5, 8, 7, 10, 11, 14, 23, 26)
-        float2 d = q - (c + 0.15 + 0.7 * h); float dd = dot(d, d);
+        float2 c = iq + float2(dx, dz), h = wkHash2L(c + seed);   // seed: an integer at every call
+        float2 d = q - c - h; float dd = dot(d, d) + uneven * frac(h.x * 13.7 + h.y * 5.3);
         if (dd < f1) { f1 = dd; id = h.x * 0.618 + h.y * 0.382; }
     }
     return float2(sqrt(f1), id);
 }
+float2 wkTurn(float2 q) { return float2(0.8 * q.x + 0.6 * q.y, 0.8 * q.y - 0.6 * q.x); }   // 37 deg: two octaves never share their grid lines
 // bubbly break-up: the foam film opened by round holes of water (random radius 0.10-0.42 cell, 35 % of the points none), 2 octaves
 // 0.45 / 0.18 m, more and larger holes with age, none in the fresh core; it drifts 0.25 m/s along the flow with a 2-phase cross-fade
 // (flow-map style: the offset never grows, no swimming); an octave a pixel cannot resolve gives its mean cover (no shimmer).
@@ -493,7 +525,7 @@ float wkBubbles(float2 p, float age, float core, float fp, float t, float2 u) {
         [unroll] for (int o = 0; o < 2; o++) {
             float cell = o == 0 ? 0.45 : 0.18, w8 = o == 0 ? 1.0 : 0.7, res = smoothstep(1.0 * fp, 3.0 * fp, cell), hole = 0.0;
             [branch] if (res > 0.0) {
-                float2 wv = wkWorley(q, cell, 3.0 + 4.0 * o);
+                float2 wv = wkWorley((o == 0 ? q : wkTurn(q)) / cell, 3.0 + 4.0 * o, 0.0);
                 float r = (0.10 + 0.32 * frac(wv.y * 7.13)) * (0.7 + 0.6 * age);
                 hole = (wv.y > 0.35 ? 1.0 : 0.0) * (1.0 - smoothstep(r - 0.06, r + 0.04, wv.x));
             }
@@ -509,28 +541,38 @@ float wkBubbles(float2 p, float age, float core, float fp, float t, float2 u) {
 // pattern, not a dimmer white. P = froth pattern in 0..1 (cell borders and streaks high, hole centres low); a pixel is foam where
 // P > 1 - density, with a soft band w (no hard threshold: no stair steps of the 2 m history texels). Thin foam = lace along the cell
 // borders, dense foam = a film with a few holes. Where a pixel spans several cells the pattern averages out: the coverage tends to the density.
-float wkFroth(float2 p, float cell, float seed, float s) {   // Worley lace (F1: 0 in a hole, ~0.7 on the borders) + streaks s
-    float a = saturate(wkWorley(p, cell, seed).x / 0.62), b = saturate(wkWorley(p, 0.42 * cell, seed + 3.0).x / 0.62);
-    return saturate(0.45 * a + 0.25 * b + 0.30 * s);
+// 25.12 the stars (owner: from above the wake is a grid of one star / cross): both octaves were round holes of ONE size round points that kept within
+// +-0.35 cell of the SAME axis-aligned grid; each coarse hole was cut by the four fine points round it = a cross in every cell, in rows and columns
+// (a perfect hash shows the same). Now the plane is bent (about half a cell over 2.7 cells), the points take their whole cell and their own size, and the
+// fine octave is turned by 37 degrees. A fine octave the pixels cannot resolve gives its mean (0.663). 1.476 / 0.234 and 1.485 / 0.340 keep the
+// mean and the spread of the old pattern: the amount of foam for a density is the old one to 0.01.
+float2 wkFrothCells(float2 q, float ratio, float seed, float fp) {   // q, fp in coarse cells; ratio = size of the fine cells
+    q += wkNoise2(q / 2.7 + seed * 0.31) - 0.5;
+    float b = 0.663, k = wkSeen(ratio, fp);
+    [branch] if (k > 0.0) b = lerp(b, saturate(wkWorley(wkTurn(q) / ratio, seed + 3.0, 0.45).x / 0.95), k);
+    return float2(saturate(wkWorley(q, seed, 0.45).x / 0.95), b);
+}
+float wkFroth(float2 p, float cell, float seed, float s, float fp) {   // Worley lace (F1: 0 in a hole, high on the borders) + streaks s
+    return saturate(1.476 * dot(wkFrothCells(p / cell, 0.42, seed, fp / cell), float2(0.45, 0.25)) - 0.234 + 0.30 * s);
 }
 // v12b (coordinator on fix9: the Iowa race = round dark holes on white, a cow pattern): the race froth is churned and drawn out by the
 // flow. Cells stretched 2.5:1 along the flow + a fine isotropic octave (0.35 cell). The flow axis is quantised to 4 fixed angles and
 // blended (as wkStreakAged): never a world coordinate rotated by a per-pixel angle (the v8 rings).
-float wkFrothAxis(float2 p, float a, float cell, float seed) {   // both octaves stretched: no round holes from an isotropic octave
+float wkFrothAxis(float2 p, float a, float cell, float seed, float fp) {   // both octaves stretched: no round holes from an isotropic octave
     float c = cos(a), sn = sin(a);
     float2 q = float2((c * p.x + sn * p.y) / 2.5, -sn * p.x + c * p.y);
-    return 0.62 * saturate(wkWorley(q, cell, seed).x / 0.62) + 0.38 * saturate(wkWorley(q, 0.35 * cell, seed + 3.0).x / 0.62);
+    return saturate(1.485 * dot(wkFrothCells(q / cell, 0.35, seed, fp / cell), float2(0.62, 0.38)) - 0.340);
 }
-float wkFrothFlow(float2 p, float th, float cell, float seed, float s) {   // streaks weigh most: churned streaky froth, not spots
+float wkFrothFlow(float2 p, float th, float cell, float seed, float s, float fp) {   // streaks weigh most: churned streaky froth, not spots
     float k = frac(th) * 4.0, i0 = floor(k), w = k - i0, a0 = i0 * 0.7853982;
-    float A = lerp(wkFrothAxis(p, a0, cell, seed), wkFrothAxis(p, a0 + 0.7853982, cell, seed), w);
+    float A = lerp(wkFrothAxis(p, a0, cell, seed, fp), wkFrothAxis(p, a0 + 0.7853982, cell, seed, fp), w);
     return saturate(0.55 * A + 0.45 * s);
 }
 float wkCover(float D, float P, float fp, float cell, float soft) {   // soft = half width of the edge band in pattern units
-    float far_ = smoothstep(0.25 * cell, 1.0 * cell, fp);        // pixel wider than a cell: the pattern is not resolved
+    float far_ = smoothstep(0.18 * cell, 0.55 * cell, fp);       // fewer than ~2 pixels a cell: the pattern is not resolved (25.12: was 1 pixel: dots)
     float w = soft + 0.12 * far_;
     float a = smoothstep(1.0 - D - w, 1.0 - D + w, P);
-    a = lerp(a, saturate(D * 0.9), far_);
+    a = lerp(a, smoothstep(0.02 - 0.44 * (soft - 0.12), 0.78 + 0.75 * (soft - 0.12), D), far_);   // 25.12: the mean cover of the drawn pattern (was 0.9 D: a third too thin from far at D 0.5)
     return a * smoothstep(0.03, 0.22 + 2.0 * (soft - 0.12), D);   // thin edge of the foam: fades out, never a hard rim
 }
 #endif

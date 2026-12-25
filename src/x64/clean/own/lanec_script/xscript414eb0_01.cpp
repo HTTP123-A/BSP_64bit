@@ -55,7 +55,7 @@ void enter_6DEFF0(Cpu& c) {
     eax = memory<u32>(esi + 0x34);
     fpu.push(0.0);
     fpu.push(part<float>(wordC, 0));
-    edx = memory<u32>(game::exe::var::data::data_E19990);
+    edx = memory<u32>(game::exe::var::skills::artillery);
     ecx = eax * 8;
     ecx -= eax;
     { const u32 bits = memory<u32>(edx + ecx * 4 + 0x10); x0 = {}; x0.u[0] = bits; }
@@ -91,7 +91,7 @@ at6DF065:
     { const u32 bits = word8; x0 = {}; x0.u[0] = bits; }
 at6DF08B:
     eax = memory<u32>(esi + 0x34);
-    edx = memory<u32>(game::exe::var::data::data_E19990);
+    edx = memory<u32>(game::exe::var::skills::artillery);
     ecx = eax * 8;
     ecx -= eax;
     fpu.push(memory<float>(edx + ecx * 4 + 0xC));
@@ -325,50 +325,6 @@ s32 luaM_toobig(s32 value) {
     return 0;
 }
 
-// AD3E70
-s32 function_AD3E70(Object_25* self) {
-    checked::checkIterator(at<u32>(self, 0) != 0);
-    checked::checkIterator(u32(self->field_4) != at<u32>(at<u32>(self, 0), 4));
-    return self->field_4 + 12;
-}
-
-// AD4370
-Object_27* STL_Tree_LboundU16(Object_26* self, Object_27* actualOutput8, u16* actualKey) {
-    auto* child_4 = self->field_4.get();
-    auto* child_42 = child_4->field_4.get();
-    if (child_42->field_15 == 0) {
-        const u32 actualKey2 = *actualKey;
-        do {
-            if (child_42->field_C >= u16(actualKey2)) {
-                auto* child_0 = child_42->field_0.get();
-                child_4 = child_42;
-                child_42 = child_0;
-            }
-            else {
-                child_42 = child_42->field_8.get();
-            }
-        } while (child_42->field_15 == 0);
-    }
-    auto* child_43 = self->field_4.get();
-    Object_28 local{};
-    local.field_4.address = addressOf(child_4);
-    local.field_0.address = addressOf(self);
-    Object_28 local2{};
-    Object_28* object{};
-    if (child_4 != child_43 && *actualKey >= child_4->field_C) {
-        object = &local;
-    }
-    else {
-        local2.field_0.address = addressOf(self);
-        local2.field_4.address = addressOf(child_43);
-        object = &local2;
-    }
-    auto* child_44 = object->field_4.get();
-    actualOutput8->field_0.address = object->field_0.address;
-    actualOutput8->field_4.address = addressOf(child_44);
-    return actualOutput8;
-}
-
 // B1F6E0
 s32 FrameTargets_GetDepthSurface(FrameTargets* self) {
     return self->field_18;
@@ -405,8 +361,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::script::luaF_getlocalname), "lanec_script", "luaF_getlocalname", GAME_REGISTERS(luaF_getlocalname)},
     {EXE_ROW(fn::script::luaZ_openspace), "lanec_script", "luaZ_openspace", GAME_REGISTERS(luaZ_openspace)},
     {EXE_ROW(fn::script::luaM_toobig), "lanec_script", "luaM_toobig", GAME_MEMBER(luaM_toobig)},
-    {EXE_ROW(fn::script::function_AD3E70), "lanec_script", "function_AD3E70", GAME_MEMBER(function_AD3E70)},
-    {EXE_ROW(fn::other::STL_Tree_LboundU16_00ad4370), "lanec_script", "STL_Tree_LboundU16", GAME_MEMBER(STL_Tree_LboundU16)},
     {EXE_ROW(fn::render::depthOf), "lanec_script", "FrameTargets_GetDepthSurface", GAME_MEMBER(FrameTargets_GetDepthSurface)},
     {EXE_ROW(fn::menu::elements), "lanec_script", "MeshObject_GetCount58", GAME_MEMBER(MeshObject_GetCount58)},
     {EXE_ROW(fn::render::BSP_AmbientLight_GetColor), "lanec_script", "AmbientLight_GetColor", GAME_MEMBER(AmbientLight_GetColor)},
@@ -419,7 +373,6 @@ extern "C" const x32::Fn k3a_00A70070 = GAME_REGISTERS(luaF_close); extern "C" v
 extern "C" const x32::Fn k3a_00A70230 = GAME_REGISTERS(luaF_getlocalname); extern "C" void k3_00A70230(x32::Cpu& c) { k3a_00A70230(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A70400 = GAME_REGISTERS(luaZ_openspace); extern "C" void k3_00A70400(x32::Cpu& c) { k3a_00A70400(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A709F0 = GAME_MEMBER(luaM_toobig); extern "C" void k3_00A709F0(x32::Cpu& c) { k3a_00A709F0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00AD4370 = GAME_MEMBER(STL_Tree_LboundU16); extern "C" void k3_00AD4370(x32::Cpu& c) { k3a_00AD4370(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B84C60 = GAME_MEMBER(AmbientLight_GetColor); extern "C" void k3_00B84C60(x32::Cpu& c) { k3a_00B84C60(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

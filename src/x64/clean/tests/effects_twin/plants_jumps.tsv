@@ -1,0 +1,3 @@
+wrong slot	own/shared/import_jumps.cpp	{0xC2DE0C, "import_jumps", "fmodex_Channel_stop", jump<library::fmodex_Channel_stop>}	{0xC2DE0C, "import_jumps", "fmodex_Channel_stop", jump<library::fmodex_Channel_isVirtual>}
+ecx lost	own/shared/import_jumps.cpp	{ x32::call(c, x32::m32(SLOT)); }	{ c.ecx = 0; x32::call(c, x32::m32(SLOT)); }
+called instead of jumped to	own/shared/import_jumps.cpp	{ x32::call(c, x32::m32(SLOT)); }	{ c.esp -= 4; x32::m32(c.esp) = 0; x32::call(c, x32::m32(SLOT)); }

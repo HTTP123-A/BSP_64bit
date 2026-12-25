@@ -20,7 +20,6 @@ advance 0) where the translation marks them with '|'.
 """
 import os, struct, unicodedata
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
 import style
 
 FONT_DIR = os.environ.get('BSP_LOC_FONTS', r'C:\BSP\BSP_Source\assets\loc_fonts\download')
@@ -50,6 +49,7 @@ def dat_bytes(line, glyphs):
 
 
 def read_tga(path):
+    from PIL import Image
     return np.array(Image.open(path).convert('RGBA'))
 
 
@@ -68,6 +68,7 @@ _fonts = {}
 def font(name, size, weight=400, width=100):
     key = (name, size, weight, width)
     if key not in _fonts:
+        from PIL import ImageFont
         f = ImageFont.truetype(os.path.join(FONT_DIR, FILES[name]), size)
         axes = f.get_variation_axes()
         vals = []
@@ -106,6 +107,7 @@ OUTSIDE = [0]                                                             # ink 
 def raster(f, text, baseline):
     """alpha (CELL x W) of text drawn with its pen at x = PAD, and its advance; OUTSIDE[0] = ink that fell outside the cell"""
     w = PAD * 2 + int(f.getlength(text)) + f.size * 2
+    from PIL import Image, ImageDraw
     im = Image.new('L', (w, CELL + 2 * MARGIN), 0)
     ImageDraw.Draw(im).text((PAD, baseline + MARGIN), text, font=f, fill=255, anchor='ls')
     full = np.array(im)
@@ -238,12 +240,12 @@ def thai_cluster_alpha(f, cluster, baseline):
 
 
 # ---------------------------------------------------------------- one atlas
-SPEC = {   # (language, font) -> [(font name, size, weight, width)] in order of preference; the last ones only for the names of the other languages
+SPEC = {   # tried in this order; zh-TW ends with the Japanese font: names of Japanese ships have signs the Chinese font lacks (Asanagi, Yunagi, Sakawa; 24.12)   # (language, font) -> [(font name, size, weight, width)] in order of preference; the last ones only for the names of the other languages
     # weights / sizes chosen so that stroke width and body height match the game's letters (style.py, check S1)
     ('ja', 'arial18'): [('ja', 18, 430, 100), ('sans', 18, 470, 100), ('th', 18, 480, 100)],
     ('ja', 'viper19'): [('ja', 18, 455, 100), ('sans', 21, 500, 62.5), ('th', 18, 550, 100)],
-    ('zh-TW', 'arial18'): [('zh-TW', 18, 430, 100), ('sans', 18, 470, 100), ('th', 18, 480, 100)],
-    ('zh-TW', 'viper19'): [('zh-TW', 18, 455, 100), ('sans', 21, 500, 62.5), ('th', 18, 550, 100)],
+    ('zh-TW', 'arial18'): [('zh-TW', 18, 430, 100), ('sans', 18, 470, 100), ('th', 18, 480, 100), ('ja', 18, 430, 100)],
+    ('zh-TW', 'viper19'): [('zh-TW', 18, 455, 100), ('sans', 21, 500, 62.5), ('th', 18, 550, 100), ('ja', 18, 455, 100)],
     ('th', 'arial18'): [('th', 18, 480, 100), ('sans', 18, 470, 100), ('ja', 18, 430, 100), ('zh-TW', 18, 430, 100)],
     ('th', 'viper19'): [('th', 18, 550, 100), ('sans', 21, 500, 62.5), ('ja', 18, 455, 100), ('zh-TW', 18, 455, 100)],
     ('vi', 'arial18'): [('sans', 18, 470, 100), ('ja', 18, 430, 100), ('zh-TW', 18, 430, 100), ('th', 18, 480, 100)],

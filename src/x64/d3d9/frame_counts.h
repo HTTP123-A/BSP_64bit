@@ -31,9 +31,15 @@ struct Row {
     void add(const Row& row) {
         for (int i=0; i<Fields; ++i) n[i] += row.n[i];
     }
+    int text(char* line,size_t size) const {                               // without a line end; at most 1 + 20 digits a field
+        int at=0;
+        for (auto v : n) at+=snprintf(line+at,size-at,",%llu",v);
+        return at;
+    }
     void print(FILE* f) const {
-        for (auto v : n) fprintf(f,",%llu",v);
-        fputc('\n',f);
+        char line[Fields*21+1];
+        text(line,sizeof line);
+        fprintf(f,"%s\n",line);
     }
     void draw(unsigned type, unsigned count, unsigned copies=1) {
         ++n[Draws];

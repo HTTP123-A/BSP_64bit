@@ -39,7 +39,7 @@ void constructBase(Legacy32_OceanLife* sea, Scene* scene) { call(::game::exe::fn
 void createPictures(Legacy32_OceanLife* sea, Format format, Size size) { call(::game::exe::fn::ocean::createPictures, sea, {format, &size}); }
 void createMaterials(Legacy32_OceanLife* sea) { call(::game::exe::fn::ocean::fieldPictures, sea); }
 void endWatched(Legacy32_OceanLife* sea) { call(::game::exe::fn::render::endLinked, &sea->watched); }
-void takeSettings() { settings().hasHalfFloats = global<u8>(::game::exe::var::ocean::hasHalfFloats); }   // written by 73D410, which runs as the translated code (boot/hooks.cpp owns it)
+void takeSettings() { settings().hasHalfFloats = global<u8>(::game::exe::var::ocean::hasHalfFloats); }   // written by 73D410, the start of the program
 }  // namespace bridge
 
 namespace {

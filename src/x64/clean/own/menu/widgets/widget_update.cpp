@@ -83,7 +83,7 @@ void takeRow(ListBox* w) {
 void updateList(ListBox* w, float seconds) {
     if (w->isDisabled || !w->isActive || !isVisible(w) || field<u8>(guiManager(), 0x70)) return;
     call(exe::fn::menu::updateWidget, w, {seconds});
-    if (w->highlightIsHigh && w->unknown168 > 0) w->unknown168 -= seconds;
+    if (w->hasPages && w->arrowWait > 0) w->arrowWait -= seconds;
     if (!callVirtual<bool>(w, 35)) { chooseNone(w); redrawRows(w); }      // no row can be chosen
     else if (w->chosen.address == w->rows.head.address) call(exe::fn::menu::firstUsableRow, w);
 
@@ -96,7 +96,7 @@ void updateList(ListBox* w, float seconds) {
             lookOfRow(w, node, node == w->chosen.get() ? RowLook::kChosen : node->value->isDisabled ? RowLook::kOutOfUse : RowLook::kNormal);
     Widget* row = chosenRow(w);
     Widget* highlight = highlightOf(w);
-    if (w->hasOwnHighlight) { call(exe::fn::menu::placeHighlight, w, {row, w->highlightIsHigh, placeOf(highlight).z}); return; }
+    if (w->hasOwnHighlight) { call(exe::fn::menu::placeHighlight, w, {row, w->hasPages, placeOf(highlight).z}); return; }
     show(highlight, row != nullptr);
     if (row) callRegisters(exe::fn::menu::fitHighlight, row, highlight, {0.0f});
 }
@@ -111,7 +111,7 @@ void placeHighlight(ListBox* w, Widget* row, bool isHigh, float depth) {
     const void* above = field<Ref<void>>(node, 0x30).get();
     const float own = field<float>(node, 0xAC);
     show(h, (above ? callFloat(exe::fn::menu::visibilityOfNode, above) * own : own) != 0);
-    callRegisters(exe::fn::menu::fitHighlight, row, h, {w->unknown124});
+    callRegisters(exe::fn::menu::fitHighlight, row, h, {w->rowWidth});
     w->highlightPlace = placeOf(h);
     const float up = isHigh ? 0.001f : -0.002f, higher = isHigh ? -0.002f : -0.006f;
     const Vec3 to{w->highlightPlace.x + w->highlightOffset.x, w->highlightPlace.y + w->highlightOffset.y, w->highlightPlace.z + w->highlightOffset.z};

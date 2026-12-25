@@ -36,24 +36,10 @@ atBEBF57:
     c.esp = entry + 8; return;
 }
 
-// BEE8C0
-// to be polished: plain form, because: plain form asked for
-void enter_BEE8C0(Cpu& c) {
-    using namespace plain;
-    u32 &eax = c.eax, &ecx = c.ecx;
-    const u32 entry = c.esp;
-    setLow(eax, memory<u8>(ecx + 0x803));
-    memory<u8>(ecx + 0x802) = u8(u8(eax));
-    memory<u8>(ecx + 0x804) = u8(0);
-    { leaveTo(c, entry, game::exe::fn::hud::BSP_TextScanner_PeekByte); return; }  // TextScanner_PeekByte
-}
-
 x32::Rep rows[] = {
     {s32(game::exe::fn::weapons::BSP_InputBackend_DeleteDeviceClass_Provisional), "auto_camera_and_input", "InputBackend_DeleteDeviceClass_Provisional", enter_BEBF30},
-    {s32(game::exe::fn::hud::BSP_TextScanner_AdvanceByte), "auto_camera_and_input", "TextScanner_AdvanceByte", enter_BEE8C0},
 };
 const bool installed = install(rows);
 }  // namespace
 }
 extern "C" const x32::Fn k3a_00BEBF30 = &::game::xcamera_and_inputbebf30b::enter_BEBF30; extern "C" void k3_00BEBF30(x32::Cpu& c) { k3a_00BEBF30(c); }   // K3 direct target (batch 6: adapter of this module)
-extern "C" const x32::Fn k3a_00BEE8C0 = &::game::xcamera_and_inputbebf30b::enter_BEE8C0; extern "C" void k3_00BEE8C0(x32::Cpu& c) { k3a_00BEE8C0(c); }   // K3 direct target (batch 6: adapter of this module)

@@ -321,7 +321,7 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::sound::BSP_Session_ServerReceiveRemoveRemoteVoice), "auto_network", "Session_ServerReceiveRemoveRemoteVoice", enter_772D80},
     {EXE_ROW(fn::network::BSP_Session_OnPeerRemoved), "auto_network", "Session_OnPeerRemoved", GAME_MEMBER(Session_OnPeerRemoved)},
     {EXE_ROW(fn::network::Session_HostClearAllSelections), "auto_network", "Session_HostClearAllSelections", GAME_MEMBER(Session_HostClearAllSelections)},
-    {EXE_ROW(fn::network::fn_7740B0), "auto_network", "function_7740B0", GAME_STDCALL(function_7740B0)},
+    {EXE_ROW(fn::text::allocateNetworkName), "auto_network", "function_7740B0", GAME_STDCALL(function_7740B0)},
     {EXE_ROW(fn::network::fn_774280), "auto_network", "function_774280", GAME_MEMBER(function_774280)},
     {EXE_ROW(fn::network::BSP_Session_ReceiveSessionManager), "auto_network", "Session_ReceiveSessionManager", GAME_MEMBER(Session_ReceiveSessionManager)},
 };

@@ -2,7 +2,9 @@
 #include "own/camera_input/lens.h"
 // particle_layers.cpp - the particles of a model, layer by layer: their places, their order from far to near, and what a model gives back at its end.
 #include "../shared/owners.h"
-#include "particle_model.h"
+#include "effect_parts.h"
+#include "flame_share.h"
+#include "../weapons/missiles/missile_look_marks.h"
 #include "../scene/camera.h"
 #include "../scene/sprite_bounds.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -11,6 +13,12 @@
 #include "../exe/addresses.h"
 
 namespace effects { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
+namespace hot::sprite {                                                   // camera_particles.cpp / sprite_jobs.h ([perf] particle_jobs)
+int modeFor(int count);
+long long oldLoopBegins();
+void oldLoopEnded(int count, long long began);
+int drawStore(void* particles, const void* rows, int count, const void* space, float scale, int (*oldCall)(void* particle, float share, const void* space, float scale));
+}
 namespace effects {
 
 // ---- the store of a layer
@@ -68,20 +76,35 @@ void ParticleStore::sort(const Matrix& view) {
     }
     if (rows.count > 1 && count >= 2) sortFarthestFirst(rows.items.get(), 0, count - 1);
 }
+namespace {
+constexpr int kDraw = 10;
+// the game's draw of one particle: the loop below for all of them, camera_particles.cpp drawStore for those it leaves to the game (lights, random pictures)
+int drawOne(void* particle, float share, const void* space, float scale) {
+    Particle& p = *static_cast<Particle*>(particle);
+    return callVirtual<s32>(p.kind.get(), kDraw, {&p, share, 0, static_cast<const Matrix*>(space), scale});
+}
+}  // namespace
 void ParticleStore::draw(const Matrix& view, float scale) {
-    constexpr int kDraw = 10;
     drawn = 0;
     if (room == 0) return;
     const LayerKind& kindOfLayer = *layer->kind.get();
     if (!kindOfLayer.unknown2C) return;
     if (kindOfLayer.isSorted) sort(view);
+    const int mode = hot::sprite::modeFor(count);                         // [perf] particle_jobs: -1 = as before (sprite_jobs.h)
+    if (mode > 0 && !x32::call_check) {                                   // the phases: big stores of sprites only, the same bytes as the loop below
+        const Matrix space = model->space();
+        const int total = hot::sprite::drawStore(particles.get(), rows.items.get(), count, &space, scale, drawOne);
+        if (total >= 0) { drawn = total; return; }
+    }
+    const long long began = mode >= 0 ? hot::sprite::oldLoopBegins() : 0;
     s32 total = 0;                                                        // 0xB05550 writes the sum once, after the loop
     for (s32 i = 0; i < count; ++i) {
         const Matrix space = model->space();                              // made again for every particle, as the exe does
         Particle& p = at(i);
-        total += callVirtual<s32>(p.kind.get(), kDraw, {&p, p.share(), 0, &space, scale});
+        total += drawOne(&p, p.share(), &space, scale);
     }
     drawn = total;
+    if (mode >= 0) hot::sprite::oldLoopEnded(count, began);
 }
 
 // ---- a layer
@@ -113,6 +136,8 @@ s32 Layer::draw(const Matrix& view, float distance, float scale) {
 // ---- a model
 void ParticleModel::destroy() {
     sprites::buffers.erase(this);
+    flame_share::forget(::game::addressOf(this));
+    weapons::missile::look::forgetModel(::game::addressOf(this));
     table = ::game::exe::vtable::EffectsModel;
     if (emitters) {
         emitters->destroy();
@@ -170,6 +195,48 @@ void setCount(CountedObject* mesh, s32 sprites) {
     part->corners = sprites * 4;
     part->triangles = sprites * 2;
 }
+// the glow over the fire of a missile (weapons/missiles/missile_look.h): two additive pictures more at the end of the model's sprites, in its middle. The game's
+// own shader draws them, so they are hidden behind a ship or a hill and are seen by an upscaler as every other particle; deep in the haze: look::drawnAt
+void addMissileGlow(ParticleModel* model, SceneNode* camera, int row) {
+    namespace look = weapons::missile::look;
+    const void* const found = findPicture("p_glow_add.tga");             // a soft disc in the atlas of the particles (43 effects of the game use it). tr_glow_add is in the atlas of the trace lines
+    if (!found || !model->nextSprite) return;
+    const auto& toTail = look::marks[row].toTail;
+    const Vec3 place = model->world().place.v + Vec3{toTail[0].load(std::memory_order_relaxed), toTail[1].load(std::memory_order_relaxed), toTail[2].load(std::memory_order_relaxed)};
+    const Matrix& eye = camera->world();
+    const float depth = dot(place - eye.place.v, eye.front.v);
+    const float focal = look::focalOf(global<s32>(exe::var::menu::screenHeight), optics::camera(camera).angle);
+    look::Haze haze;
+    float lowHaze = 0.0f, share = 1.0f;                                   // the low haze over the sea takes a share by the height alone
+    Vec3 at = place;
+    if (const void* const fog = optics::camera(camera).fog) {
+        const auto& f = optics::fog(fog);
+        haze = {f.start, f.end, f.density};
+        const Vec3 way = place - eye.place.v;
+        const float distance = length(way);
+        if (distance > 1.0f && !look::marks[row].isBehindLand.load(std::memory_order_relaxed)) share = look::drawnAt(haze, distance) / distance;
+        at = eye.place.v + way * share;
+        if (f.height > 0.0f) lowHaze = f.verticalDensity * std::clamp((f.height - at.y) / f.height, 0.0f, 1.0f);
+        lowHaze = std::max(lowHaze, look::hazeAt(haze, distance * share));
+    }
+    const look::Glows glows = look::glowsOf(static_cast<look::Flame>(look::marks[row].flame.load(std::memory_order_relaxed)), depth, focal,
+                                            look::night.load(std::memory_order_relaxed), share, lowHaze);
+    const Vec3 centre = model->isLocal ? model->world().pose().toLocal(at) : at;
+    const Picture shown = pictureFrom(found);
+    constexpr u16 kOne = 15360;                                          // 1 as a half float
+    constexpr float kQuarter = 0.785398163f;
+    constexpr float kAngles[4] = {-3.0f * kQuarter, -kQuarter, 3.0f * kQuarter, kQuarter};   // as camera_particles writeCorners
+    SpriteCorner* corner = model->nextSprite.get();
+    for (int i = 0; i < glows.count && model->spritesLeft > 0; ++i, --model->spritesLeft) {
+        for (int k = 0; k < 4; ++k, ++corner) {
+            const int u = k & 1 ? 2 : 0, v = k & 2 ? 1 : 3;
+            *corner = {centre, kAngles[k], glows.picture[i].colour, {1.0f, 1.0f, 1.0f}, 0.0f,
+                       shown.half[u], shown.half[v], shown.half[u], shown.half[v], glows.picture[i].size, 0.0f, 0, kOne};
+        }
+    }
+    setRef(model->nextSprite, corner);
+    if (glows.count) look::marks[row].glowDrawn.store(1, std::memory_order_relaxed);
+}
 void drawLayers(ParticleModel* model, const Matrix* view, float scale) {
     for (Ref<Layer>& layer : model->layers) layer->draw(*view, model->distance, scale);
 }
@@ -177,7 +244,9 @@ void drawLayers(ParticleModel* model, const Matrix* view, float scale) {
 void ParticleModel::buildFrame(SceneNode* camera) {
     auto& world = *owners::particleWorld<Ref<ParticleWorld>>().get();
     opacity = callFloat(exe::fn::effects::modelFade, this, {camera}) * intensity;
-    sprites = std::min(sprites, kMostSprites);
+    const int glowRow = weapons::missile::look::glowRowOf(::game::addressOf(this));   // the fire of a missile: room for its glow
+    const s32 livingSprites = std::min(sprites, kMostSprites);
+    sprites = std::min(sprites + (glowRow >= 0 ? weapons::missile::look::kGlowPictures : 0), kMostSprites);
     distorting = std::min(distorting, kMostSprites);
     nextSprite.address = nextDistorting.address = 0;
     if (sprites || distorting) {
@@ -198,6 +267,16 @@ void ParticleModel::buildFrame(SceneNode* camera) {
     const float viewAngle = optics::camera(camera).angle;                    // ?
     const auto firstSprite=nextSprite, firstDistorting=nextDistorting;
     drawLayers(this, &view, 1.0f / viewAngle);
+    if (const float share = flame_share::of(::game::addressOf(this)); share < 1.0f) {   // [crew] fire_shrink: a fire under water, towards its foot
+        const Vec3 foot = isLocal ? Vec3{0.0f, 0.0f, 0.0f} : this->world().place.v;
+        flame_share::drawIn(firstSprite.get(), 4 * (sprites - spritesLeft), foot.x, foot.y, foot.z, share);
+        flame_share::drawIn(firstDistorting.get(), 4 * (distorting - distortingLeft), foot.x, foot.y, foot.z, share);
+    }
+    if (glowRow >= 0) {
+        constexpr float kStillWalked = 0.0036f;                           // scene_walk.cpp drawParticles leaves out what is fainter; the layers above are drawn from 0.004 on
+        addMissileGlow(this, camera, glowRow);
+        opacity = std::max(opacity, kStillWalked);
+    }
     sprites::update(this, spriteMesh.get(), firstSprite.get(), isLocal || isFakeLocal ? 0 : sprites - spritesLeft);
     if (frameaudit::enabled && !isLocal) {
         const auto& eye=*reinterpret_cast<const game::Camera*>(camera);
@@ -232,7 +311,24 @@ void ParticleModel::buildFrame(SceneNode* camera) {
     if (floating) goForward(&world, floating * 4);
     setCount(spriteMesh.get(), drawnSprites);
     setCount(distortingMesh.get(), drawnDistorting);
+    sprites = livingSprites;
 }
+
+namespace flame_share {
+int ofEffect(std::uint32_t effect, float share) {
+    struct ModelPart : Part { Ref<ParticleModel> model; };                // effect_running_parts.cpp
+    const Effect& e = *Ref<Effect>{effect}.get();
+    int models = 0;
+    for (const auto* parts : {&e.running, &e.fading})
+        for (s32 i = 0; i < parts->count; ++i) {
+            const Part* const part = parts->items.get()[i].get();
+            if (!part || part->type != Part::kModel || !static_cast<const ModelPart*>(part)->model) continue;
+            set(static_cast<const ModelPart*>(part)->model.address, share);
+            ++models;
+        }
+    return models;
+}
+}  // namespace flame_share
 
 namespace {
 void buildFrameForView(ParticleModel* model) { model->buildFrame(owners::particleWorld<Ref<ParticleWorld>>()->camera.get()); }

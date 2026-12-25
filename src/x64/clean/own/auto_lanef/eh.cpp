@@ -2043,54 +2043,6 @@ atC07A70:
     c.esp = entry + 4; return;
 }
 
-// C07C00 __SEH_prolog4: the frame setup of every function with a __try/__except or C++ cleanup (MSVC 8 CRT). On entry [esp] = the return address,
-// [esp+4] = the function's scope table, [esp+8] = the size of its locals. Builds the frame, links the exception record into fs:0, saves the cookie-xored
-// scope table. Leaves ebp = the frame, eax = the new fs:0 record; returns through the saved return address. (The epilog is C07C45.)
-void enter_C07C00(Cpu& c) {
-    using namespace plain;
-    u32 &eax = c.eax, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
-    u32& esp = c.esp;
-    push(c, 0xC07C90u);                                // __except_handler4
-    push(c, memory<u32>(x32::g_fs));                   // the previous record
-    eax = memory<u32>(esp + 0x10);                     // the size of the locals
-    memory<u32>(esp + 0x10) = ebp;                     // its slot keeps the caller's ebp
-    ebp = esp + 0x10;
-    esp -= eax;
-    push(c, ebx);
-    push(c, esi);
-    push(c, edi);
-    eax = memory<u32>(0xE15590u);                      // __security_cookie
-    memory<u32>(ebp - 4) ^= eax;
-    eax ^= ebp;
-    push(c, eax);
-    memory<u32>(ebp - 0x18) = esp;
-    push(c, memory<u32>(ebp - 8));                     // the return address, taken by the ret below
-    eax = memory<u32>(ebp - 4);
-    memory<u32>(ebp - 4) = 0xFFFFFFFEu;                // the try level: none
-    memory<u32>(ebp - 8) = eax;
-    eax = ebp - 0x10;
-    memory<u32>(x32::g_fs) = eax;
-    c.esp = esp + 4; return;
-}
-
-// C07C45 __SEH_epilog4
-void enter_C07C45(Cpu& c) {
-    using namespace plain;
-    u32 &ecx = c.ecx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
-    u32& esp = c.esp;
-    ecx = memory<u32>(ebp - 0x10);
-    memory<u32>(x32::g_fs) = ecx;
-    ecx = pop(c);
-    edi = pop(c);
-    edi = pop(c);
-    esi = pop(c);
-    ebx = pop(c);
-    esp = ebp;
-    ebp = pop(c);
-    push(c, ecx);
-    c.esp = esp + 4; return;
-}
-
 // BF7C6E __ehvec_dtor (stdcall, ret 10h): ptr, element size, count, destructor (thiscall). Destroys the elements from the last one to the first.
 // The exe's scope table also has a termination handler (BF7CB9) that finishes the loop through BF7C10 when a destructor throws; here a throwing
 // destructor is not continued (the game's destructors do not throw; the handler was only ever run on the normal exit, where it does nothing).
@@ -14803,8 +14755,6 @@ x32::Rep rows[] = {
     {0x00BFE4AF, "lanef_plain", "__endstdio", enter_BFE4AF},
     {0x00C03B44, "lanef_plain", "_threadstartex", enter_C03B44},
     {0x00C07991, "lanef_plain", "___InternalCxxFrameHandler", enter_C07991},
-    {0x00C07C00, "lanef_plain", "__SEH_prolog4", enter_C07C00},
-    {0x00C07C45, "lanef_plain", "__SEH_epilog4", enter_C07C45},
     {0x00C0DBC4, "lanef_plain", "__local_unwind4", enter_C0DBC4},
     {0x00C0DC54, "lanef_plain", "BSP_CrtSeh4NestedLocalUnwindHandler", enter_C0DC54},
     {0x00C0DCB6, "lanef_plain", "_EH4_CallFilterFunc", enter_C0DCB6},

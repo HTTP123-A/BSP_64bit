@@ -774,23 +774,6 @@ void DYN_Vector4_PushBack_410060(Object_43* object) {
     object->field_0.address = addressOf(new_);
 }
 
-// 410820
-s32 ArchiveWriterRef_ForwardSlot04(ArchiveWriterRef* self, s32 arg1, s32 arg2) {
-    return callVirtual<s32>(self->field_8.get(), 1, {arg1, arg2});
-}
-
-// 410840
-// to be polished: plain form, because: jump at the end, arguments unknown
-void enter_410840(Cpu& c) {
-    using namespace plain;
-    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx;
-    const u32 entry = c.esp;
-    ecx = memory<u32>(ecx + 8);
-    eax = memory<u32>(ecx);
-    edx = memory<u32>(eax + 8);
-    { leaveTo(c, entry, edx); return; }
-}
-
 // 4117C0
 Length_error_std* NativeLegacyLogicError_ScalarDelete(Length_error_std* self, u32 arg1) {
     self->field_0 = kTable_logic_error_std;
@@ -918,8 +901,6 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::other::DYN_Vector4_PushBack_0040FFC0), "lanec_physics", "DYN_Vector4_PushBack_40FFC0", enter_40FFC0},
     {s32(game::exe::fn::other::DYN_Vector4_PushBack_00410010), "lanec_physics", "DYN_Vector4_PushBack_410010", enter_410010},
     {s32(game::exe::fn::other::DYN_Vector4_PushBack_00410060), "lanec_physics", "DYN_Vector4_PushBack_410060", enter_410060},
-    {EXE_ROW(fn::physics::ArchiveWriterRef_ForwardSlot04), "lanec_physics", "ArchiveWriterRef_ForwardSlot04", GAME_MEMBER(ArchiveWriterRef_ForwardSlot04)},
-    {s32(game::exe::fn::files::BSP_ArchiveWriterRef_ForwardSlot08), "lanec_physics", "ArchiveWriterRef_ForwardSlot08", enter_410840},
     {EXE_ROW(fn::physics::NativeLegacyLogicError_ScalarDelete), "lanec_physics", "NativeLegacyLogicError_ScalarDelete", GAME_MEMBER(NativeLegacyLogicError_ScalarDelete)},
     {EXE_ROW(fn::physics::Float_Equals), "lanec_physics", "Float_Equals", GAME_MEMBER(Float_Equals)},
     {EXE_ROW(fn::physics::Mit_Mat44_Multiply), "lanec_physics", "Mit_Mat44_Multiply", GAME_REGISTERS(Mit_Mat44_Multiply)},

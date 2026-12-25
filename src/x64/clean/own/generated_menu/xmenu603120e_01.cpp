@@ -342,26 +342,6 @@ void update_phase_widgets(BSP* self, s32 arg1) {
     callVirtual(child_8, 17, {math.field_0});
 }
 
-// 60D430
-void PleaseWaitScreen_Register(PleaseWaitScreen* self, s32 extra) {
-    exe::FrontEndScreen_Register(self);
-    String string{};
-    string.construct(pointer<char>(kText_PleaseWait));
-    self->background0c.address = addressOf(exe::GuiManager_LoadPage(exe::GuiManager_GetOrCreate(0), extra, &string, 1, 0));
-    string.destroy();
-    String string2{};
-    string2.construct(pointer<char>(kText_Background_Icon));
-    auto* childByName = exe::GuiWidget_FindChildByName(self->background0c, &string2, 1);
-    auto* characters = string2.characters.get();
-    self->progress.address = addressOf(childByName);
-    if (characters) {
-        Object_14* object = pointer<Object_14>(string2.length + 1);
-        auto* singleton = exe::SizedStoragePool_GetSingleton(characters);
-        exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, object, 1);
-    }
-    self->field_10 = -1.0f;
-}
-
 // 60D570
 void PleaseWaitScreen_RenderFrameNow() {
     auto* object_40 = g_E19698.get();
@@ -384,23 +364,6 @@ void PleaseWaitScreen_RenderFrameNow() {
         const s32 value_8 = local2.field_8;
         if (value_8 != 0) exe::free(value_8);
     }
-}
-
-// 60D650
-void PleaseWaitScreen_WorkerFrame(PleaseWaitScreen* self) {
-    Object_42 local2{};
-    local2.field_8 = 0;
-    local2.field_C = 0;
-    local2.field_10 = 0;
-    local2.pleaseWaitScreen_0.address = addressOf(self);
-    exe::function_4D6790(&local2.field_4, &local2);
-    Object_38 local{};
-    local.field_10 = 0.1f;
-    exe::function_4D35D0(&local, &local2.field_4);
-    auto* orCreate = exe::GuiManager_GetOrCreate(0);
-    exe::GuiManager_UpdatePageList(orCreate, local.field_0, local.field_4, local.field_8, local.field_C, local.field_10);
-    const s32 value_8 = local2.field_8;
-    if (value_8 != 0) exe::free(value_8);
 }
 
 // 60D980
@@ -530,7 +493,6 @@ void HudScoringScreen_Close(HudScoringScreen* self) {
 
 // ---- functions whose arguments come in registers
 void enter_604890(Cpu& c) { enterPrivate(c, 0, [&] { return HudPauseCheatScreen_Register(incoming<HudPauseCheatScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
-void enter_60D430(Cpu& c) { enterPrivate(c, 0, [&] { return PleaseWaitScreen_Register(incoming<PleaseWaitScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::menu::HudPauseScreen_Update), "auto_menu", "HudPauseScreen_Update", GAME_MEMBER(HudPauseScreen_Update)},
@@ -538,9 +500,7 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::hud::BSP_HudPauseCheatScreen_Register), "auto_menu", "HudPauseCheatScreen_Register", enter_604890},
     {EXE_ROW(fn::hud::BSP_HudGaugeNeedle_SetValue), "auto_menu", "HudGaugeNeedle_SetValue", GAME_MEMBER(HudGaugeNeedle_SetValue)},
     {EXE_ROW(fn::menu::update_phase_widgets), "auto_menu", "update_phase_widgets", GAME_MEMBER(update_phase_widgets)},
-    {s32(game::exe::fn::other::BSP_PleaseWaitScreen_Register), "auto_menu", "PleaseWaitScreen_Register", enter_60D430},
     {EXE_ROW(fn::render::BSP_PleaseWaitScreen_RenderFrameNow), "auto_menu", "PleaseWaitScreen_RenderFrameNow", GAME_STDCALL(PleaseWaitScreen_RenderFrameNow)},
-    {EXE_ROW(fn::hud::waitWorker), "auto_menu", "PleaseWaitScreen_WorkerFrame", GAME_MEMBER(PleaseWaitScreen_WorkerFrame)},
     {EXE_ROW(fn::menu::HudScoringScreen_Exit), "auto_menu", "HudScoringScreen_Exit", GAME_MEMBER(HudScoringScreen_Exit)},
     {s32(game::exe::fn::camera::BSP_HudScoringScreen_ListboxInputFilter), "auto_menu", "HudScoringScreen_ListboxInputFilter", enter_60DBC0},
     {EXE_ROW(fn::hud::BSP_HudScoringScreen_Close), "auto_menu", "HudScoringScreen_Close", GAME_MEMBER(HudScoringScreen_Close)},

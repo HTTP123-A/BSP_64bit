@@ -162,6 +162,10 @@ at7D5F95:
     enter(c, entry - 0x760, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x27A);  // LIBCRT_unmatched_00bf6713
 at7D5F9A:
     if (word74C == ebx) goto at7D60B2;
+    if (word6A0 >= 20u) {                                                    // memreview: there is room for the shapes of 20 ConvexObjects
+        x32::glog("plane: its model has %u convex parts, the first 20 are used", (ebx - memory<u32>(ebp + 4)) / 8);
+        goto at7D60B2;
+    }
     if (word750 != 0) goto at7D5FB0;
     enter(c, entry - 0x760, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x290);  // LIBCRT_unmatched_00bf6713
 at7D5FB0:

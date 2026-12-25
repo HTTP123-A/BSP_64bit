@@ -1,0 +1,47 @@
+find: the row is not told	own/settings/scene_values.cpp	    *bucket = call<s32>(exe::fn::namedTable::bucketOf, 0, {name});\n    NamedValue* node = t->buckets[*bucket].get();	    const s32 row = call<s32>(exe::fn::namedTable::bucketOf, 0, {name});\n    NamedValue* node = t->buckets[row].get();
+find: only the first of a row	own/settings/scene_values.cpp	node = node->next.get();	node = nullptr;
+find: the length is enough	own/settings/scene_values.cpp	node->name.length == name->length && compareNames(node->name.text(), name->text()) == 0	node->name.length == name->length
+find: letter for letter	own/settings/scene_values.cpp	compareNames(node->name.text(), name->text()) == 0	std::strcmp(node->name.text(), name->text()) == 0
+replace: the old value stays	own/settings/scene_values.cpp	        if (node->value) callVirtual(node->value.get(), 0, {1});\n	
+replace: nothing is deleted, too	own/settings/scene_values.cpp	if (node->value) callVirtual	callVirtual
+replace: the new one is lost	own/settings/scene_values.cpp	        node->value.address = value;\n        return t->count;	        return t->count;
+replace: counted again	own/settings/scene_values.cpp	        return t->count;\n	        return ++t->count;\n
+add: not counted	own/settings/scene_values.cpp	return ++t->count;\n}	return t->count;\n}
+add: without its name	own/settings/scene_values.cpp	node->name.construct(*name);	node->name.construct();
+add: the others of the row are lost	own/settings/scene_values.cpp	node->next = t->buckets[bucket];	node->next.address = 0;
+add: not in the row	own/settings/scene_values.cpp	    setRef(t->buckets[bucket], node);\n	
+add: without its value	own/settings/scene_values.cpp	    node->value.address = value;\n    node->next	    node->value.address = 0;\n    node->next
+value: the node itself	own/settings/scene_values.cpp	return node ? node->value.address : 0;	return addressOf(node);
+value: a name that is not there	own/settings/scene_values.cpp	return node ? node->value.address : 0;	return node ? node->value.address : 1;
+set: a word that no one knows counts	own/settings/scene_values.cpp	if (!names || !(call(exe::fn::other::BSP_EnumSymbol_Contains, names, {word}) & 0xFF)) {	if (!names) {
+set: only the low byte is the answer	own/settings/scene_values.cpp	names, {word}) & 0xFF)) {	names, {word}))) {
+set: every word is unknown	own/settings/scene_values.cpp	if (!names || !(call(exe::fn::other::BSP_EnumSymbol_Contains, names, {word}) & 0xFF)) {	if (true) {
+replace by name: a value of nothing	own/settings/scene_values.cpp	replaceNode(&t->names, &wanted, value);	replaceNode(&t->names, &wanted, 0);
+contains: the opposite	own/settings/scene_values.cpp	findNode(&t->names, &wanted, &bucket) != nullptr	findNode(&t->names, &wanted, &bucket) == nullptr
+search: once is enough	own/settings/scene_values.cpp	const bool isThere = call(exe::fn::scenePropertyBag::find, bag, {text}) != 0;	const bool isThere = true;
+search: the copy both times	own/settings/scene_values.cpp	call(exe::fn::scenePropertyBag::find, bag, {name});	call(exe::fn::scenePropertyBag::find, bag, {text});
+search: an empty name is nothing	own/settings/scene_values.cpp	copy.characters ? copy.characters.address : exe::var::text::emptySceneText	copy.characters.address
+construct: another table	own/settings/scene_values.cpp	p->table = exe::var::text::scenePropertyTable;	p->table = 0;
+construct: the type	own/settings/scene_values.cpp	p->type = kText;	p->type = kComment;
+construct: a remark stays	own/settings/scene_values.cpp	p->unknown18 = p->comment = p->unknown20	p->unknown18 = p->unknown20
+construct: the size stays	own/settings/scene_values.cpp	    p->size = 0;\n	
+construct: not the owner	own/settings/scene_values.cpp	p->isOwner = 1;	p->isOwner = 0;
+construct: the text itself	own/settings/scene_values.cpp	p->value.text = duplicate(text);	p->value.text = addressOf(text);
+set: a text is a number, too	own/settings/scene_values.cpp	if (p->type != kText) {	if (p->type == kEnumeration) {
+set: the old text stays	own/settings/scene_values.cpp	    if (p->value.text) call(exe::fn::crt::free, 0, {p->value.text});\n	
+set: nothing is given back, too	own/settings/scene_values.cpp	if (p->value.text) call(exe::fn::crt::free	call(exe::fn::crt::free
+string: an enumeration gives its remark	own/settings/scene_values.cpp	    if (p->type == kEnumeration) return nameOfValue(p);\n    return p->comment ?	    return p->comment ?
+string: no remark is nothing	own/settings/scene_values.cpp	return p->comment ? p->comment : exe::var::strings::empty;	return p->comment;
+string: a text gives its remark	own/settings/scene_values.cpp	    if (p->type == kText) return p->value.text;\n	
+format: the format itself is the answer	own/settings/scene_values.cpp	    return exe::var::text::formatted;\n}\nWord low	    return how;\n}\nWord low
+text: low and high	own/settings/scene_values.cpp	case kNumber: return format(exe::var::text::formatOfOneFloat, low(n[0]), high(n[0]));	case kNumber: return format(exe::var::text::formatOfOneFloat, high(n[0]), low(n[0]));
+text: y twice	own/settings/scene_values.cpp	low(n[2]), high(n[2])	low(n[1]), high(n[1])
+text: yes and no	own/settings/scene_values.cpp	p->value.flag ? exe::var::text::trueWord : exe::var::text::falseWord	p->value.flag ? exe::var::text::falseWord : exe::var::text::trueWord
+text: the flag is a word	own/settings/scene_values.cpp	p->value.flag ? exe::var	p->value.integer ? exe::var
+text: an empty remark	own/settings/scene_values.cpp	p->comment && global<char>(p->comment) ? p->comment	p->comment ? p->comment
+text: a bag keeps the old text	own/settings/scene_values.cpp	case kBag: global<char>(exe::var::text::formatted) = 0; break;	case kBag: break;
+text: the size of a binary value	own/settings/scene_values.cpp	formatOfBinary, p->size)	formatOfBinary, p->value.integer)
+text: numbers for integers	own/settings/scene_values.cpp	formatOfInts, elementCount(p)	formatOfFloats, elementCount(p)
+text: vectors for numbers	own/settings/scene_values.cpp	formatOfFloats, elementCount(p)	formatOfVectors, elementCount(p)
+text: a number of vectors	own/settings/scene_values.cpp	formatOfVectors, elementCount(p)	formatOfVectors, p->size
+text: an integer as a size	own/settings/scene_values.cpp	formatOfInt, p->value.integer	formatOfBinary, p->value.integer

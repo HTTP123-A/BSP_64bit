@@ -13,7 +13,7 @@ int Run(const Args& a) {
     g_ownTop = a.window;
     std::vector<char*> p; for (auto& s : v) p.push_back(s.data());
     const int rc = hostMain(static_cast<int>(p.size()), p.data());
-    if (g_logf) { fclose(g_logf); g_logf = nullptr; }
+    if (g_logf) { x32::alog::close_file(g_logTo); g_logTo = 0; fclose(g_logf); g_logf = nullptr; }
     return rc;
 }
 void Stop() { g_quit = true; }

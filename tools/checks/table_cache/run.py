@@ -45,6 +45,8 @@ with tempfile.TemporaryDirectory(dir=repo / 'out') as temp:
             source = assets / 'tables' / folder / (name + '.lua')
             if source.exists():
                 shutil.copyfile(source, dest / source.name)
+    for source in (assets / 'tables/classtables').glob('*.lua'):               # the extra files deviceclasses.lua reads since layer iowa_abl
+        shutil.copyfile(source, work / 'scripts/datatables/classtables' / source.name)
     env = dict(os.environ, TEMP=temp, TMP=temp, CL='', _CL_='',
                PATH=str(installer) + os.pathsep + os.environ['PATH'])
     flags = subprocess.IDLE_PRIORITY_CLASS | subprocess.CREATE_NO_WINDOW

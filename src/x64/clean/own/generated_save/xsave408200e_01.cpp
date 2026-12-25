@@ -5,17 +5,6 @@
 
 namespace game::xsave408200e {
 namespace {
-// 408200
-s32 LegacySboString_AssignCString(LegacySboString* self, u8* to) {
-    const s32 value = addressOf(to + 1);
-    auto* p = to;
-    for (;;) {
-        auto* p2 = p + 1;
-        if (*p == 0) return exe::CharacterString_AssignCounted(self, to, s32(addressOf(p2)) - value);
-        p = p2;
-    }
-}
-
 // 410CD0
 // to polish: 7 places without a name
 s32 EnumNodePool_Trim14h(EnumNodePool* self) {
@@ -224,7 +213,6 @@ void enter_414DB0(Cpu& c) { enterPrivate(c, 0, [&] { return EntityPose_RefreshWo
 void enter_414E10(Cpu& c) { enterPrivate(c, 0, [&] { return EntityPose_GetDerivedAffineInverse(incoming<EntityPose*>(c.ecx), incoming<s32>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::save::LegacySboString_AssignCString), "auto_save", "LegacySboString_AssignCString", GAME_MEMBER(LegacySboString_AssignCString)},
     {EXE_ROW(fn::save::EnumNodePool_Trim14h), "auto_save", "EnumNodePool_Trim14h", GAME_MEMBER(EnumNodePool_Trim14h)},
     {EXE_ROW(fn::save::ByteGrid_SampleNeighbor), "auto_save", "ByteGrid_SampleNeighbor", GAME_REGISTERS(ByteGrid_SampleNeighbor)},
     {EXE_ROW(fn::other::BSP_Vector3f_TransformAffinePointCopy), "auto_save", "Vector3f_TransformAffinePointCopy", GAME_REGISTERS(Vector3f_TransformAffinePointCopy)},

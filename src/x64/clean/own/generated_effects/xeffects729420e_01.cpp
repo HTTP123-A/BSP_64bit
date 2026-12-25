@@ -55,49 +55,6 @@ DecalDefinition* DecalDefinition_Ctor(DecalDefinition* self) {
     return self;
 }
 
-// 7404D0
-// to polish: 8 places without a name
-void DecalListCFF230_Destruct(DecalListCFF230* self) {
-    self->vtable = kTable_DecalListCFF230;
-    for (u32 i = 0u; i < self->field_C; ++i) {
-        const s32 value = i * 4;
-        Object_9* object = pointer<Object_9>(at<s32>(self->field_8, value));
-        exe::RefChain_UnlinkAndRelease(object->field_20, object->field_1C);
-        Object_9* object2 = pointer<Object_9>(at<s32>(self->field_8, value));
-        auto* child_20 = object2->field_20.get();
-        auto* p = &object2->field_20;
-        if (child_20) {
-            letGo(child_20);
-            (*p).address = 0;
-        }
-        Object_9* object3 = pointer<Object_9>(at<s32>(self->field_8, value));
-        auto* child_10 = object3->field_10.get();
-        auto* p2 = &object3->field_10;
-        if (child_10) {
-            letGo(child_10);
-            (*p2).address = 0;
-        }
-        Object_9* object4 = pointer<Object_9>(at<s32>(self->field_8, value));
-        auto* child_1C = object4->field_1C.get();
-        auto* p3 = &object4->field_1C;
-        if (child_1C) {
-            letGo(child_1C);
-            (*p3).address = 0;
-        }
-        auto* p4 = as<Ref<Object_13>>(&self->field_8->items_0[value]);
-        auto* p42 = (*p4).get();
-        if (p42) {
-            letGo(p42);
-            (*p4).address = 0;
-        }
-    }
-    auto* p5 = &self->field_8;
-    exe::NativeDwordVector_Resize(p5, 0);
-    exe::NativeDwordVector_Resize(p5, 0);
-    exe::free(*p5);
-    exe::RefCounted_DestroyBase(self);
-}
-
 // 7407C0
 void DecalList_AddDecal(u32, u32, u32, u32) {
     if (!(g_E1AEA8 & 1)) {
@@ -239,25 +196,6 @@ DecalSystem* DecalSystem_LoadDefinitions(DecalSystem* self) {
     exe::LuaObject_Destruct(advance(&string, 88), exe::LuaObject_Destruct(advance(&string, 68), exe::LuaObject_Destruct(advance(&string, 48), isUnbound)));
     exe::LuaStateOwner_Close(&luaStateOwner);
     return self;
-}
-
-// 740E10
-void DecalManager_Update(DecalManager* self, u32) {
-    if (!(g_E1AEB0 & 1)) {
-        global<u32>(game::exe::var::data::data_E1AEB0) |= 1;
-        String string{};
-        exe::NativeString_Assign(&string, kText_cDecalManager_Update);
-        auto* characters = string.characters.get();
-        g_E1AEAC = 0;
-        if (characters) {
-            char* p = pointer<char>(string.length + 1);
-            auto* singleton = exe::SizedStoragePool_GetSingleton(p);
-            exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, p, 1);
-        }
-    }
-    s32 decals = self->decals;
-    const s32 value = decals + self->field_8 * 4;
-    while (decals != value) decals += 4;
 }
 
 // 740F10
@@ -534,10 +472,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::effects::NativeParticlePopulationLock_ClearBase), "auto_effects", "NativeParticlePopulationLock_ClearBase", GAME_MEMBER(NativeParticlePopulationLock_ClearBase)},
     {EXE_ROW(fn::other::BSP_RefPairHolder_ReleaseAll), "auto_effects", "RefPairHolder_ReleaseAll", GAME_MEMBER(RefPairHolder_ReleaseAll)},
     {EXE_ROW(fn::effects::BSP_DecalDefinition_Ctor), "auto_effects", "DecalDefinition_Ctor", GAME_MEMBER(DecalDefinition_Ctor)},
-    {EXE_ROW(fn::effects::DecalListCFF230_Destruct), "auto_effects", "DecalListCFF230_Destruct", GAME_MEMBER(DecalListCFF230_Destruct)},
     {EXE_ROW(fn::effects::BSP_DecalList_AddDecal), "auto_effects", "DecalList_AddDecal", GAME_STDCALL(DecalList_AddDecal)},
     {EXE_ROW(fn::effects::BSP_DecalSystem_LoadDefinitions), "auto_effects", "DecalSystem_LoadDefinitions", GAME_MEMBER(DecalSystem_LoadDefinitions)},
-    {EXE_ROW(fn::effects::DecalManager_Update), "auto_effects", "DecalManager_Update", GAME_MEMBER(DecalManager_Update)},
     {EXE_ROW(fn::effects::DecalListCFF2A0_Destruct), "auto_effects", "DecalListCFF2A0_Destruct", GAME_MEMBER(DecalListCFF2A0_Destruct)},
     {EXE_ROW(fn::effects::thunk_BSP_Unit_ReleaseEffects), "auto_effects", "thunk_BSP_Unit_ReleaseEffects", GAME_MEMBER(thunk_BSP_Unit_ReleaseEffects)},
     {EXE_ROW(fn::landFort::setEffectAnchor), "auto_effects", "LandFort_SetEffectAnchor", GAME_MEMBER(LandFort_SetEffectAnchor)},

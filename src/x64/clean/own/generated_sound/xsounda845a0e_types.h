@@ -12,15 +12,11 @@ struct Object_5;
 struct Object_4;
 struct Object_6;
 struct Object_8;
-struct SoundResource;
-struct Object_10;
 struct SoundResourceOwner;
 struct Object_12;
 struct SoundSampleParameters;
 struct Object_14;
 struct Object_15;
-struct Object_16;
-struct SoundSystem;
 
 struct SoundResourceCache {
     u32 table;
@@ -73,23 +69,6 @@ struct Object_8 {
     s32 field_C;
 };
 static_assert(sizeof(Object_8) == 0x10);
-struct SoundResource {
-    s32 nativeVtable00;
-    u8 unknown_4[0x4];
-    Ref<Object_16> field_8;
-    s32 field_C;
-    s32 field_10;
-    String field_14;
-    u8 unknown_1C[0xC];
-    s32 field_28;
-};
-static_assert(sizeof(SoundResource) == 0x2C);
-struct Object_10 {
-    s32 field_0;
-    s32 field_4;
-    Ref<SoundResource> soundResource_8;
-};
-static_assert(sizeof(Object_10) == 0xC);
 struct SoundResourceOwner {
     s32 nativeVtable00;
     s32 field_4;
@@ -138,13 +117,5 @@ struct Object_15 {
     u8 unknown_0[0x4];
 };
 static_assert(sizeof(Object_15) == 0x4);
-struct Object_16 {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Object_16) == 0x4);
-struct SoundSystem {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(SoundSystem) == 0x4);
 #pragma pack(pop)
 }

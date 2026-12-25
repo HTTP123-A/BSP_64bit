@@ -6,6 +6,7 @@
 // Helpers of this part: prefix mrc_ / MRC_.
 #pragma once
 #include "mr_rules.h"
+#include "own/shared/named_keys.h"
 
 namespace mr {
 
@@ -136,7 +137,7 @@ void msg_load_actors_706160_t(E& e, u32 s, u32 full, u32 script, u32 vdirs, u32 
     call_v(e, MRC_VEC_COPY, RD + 4, {r + 4});
     e.w32(TMP, ::game::exe::vtable::LuaReader);                       // temporary reader dtor (inline)
     call_v(e, MRC_VEC_TIDY, TMP + 4, {});
-    e.w32(TMP, ::game::exe::var::rdata::rdata_CE374C);
+    e.w32(TMP, ::game::exe::vtable::ReadArchive);
     if ((call_i(e, MRC_RD_HAS, RD, {0, MRC_S_ACTORS}) & 0xFF) != 0) {
         call_v(e, MRC_RD_ENTER, RD, {0, MRC_S_ACTORS});
         mrc_keylist_reset(e, K1);
@@ -154,6 +155,7 @@ void msg_load_actors_706160_t(E& e, u32 s, u32 full, u32 script, u32 vdirs, u32 
     if (index != 0xFFFFFFFFu) call_v(e, MRC_RD_ENTER, RD, {1, index});
     mrc_keylist_reset(e, K2);
     call_v(e, MRC_RD_ENUM, RD, {K2});
+    ::game::dropUnnamedKeys(K2, "messages");                          // memreview: the exe took the number of such an entry for the address of its name
     const i32 cnt = (i32)e.r32(K2 + 0x7D0);   // cached by the exe (E+10)
     if (cnt > 0) {
         const u32 map = s + 4;
@@ -214,7 +216,7 @@ void msg_load_actors_706160_t(E& e, u32 s, u32 full, u32 script, u32 vdirs, u32 
     e.w32(RD + 8, 0);
     e.w32(RD + 0xC, 0);
     e.w32(RD + 0x10, 0);
-    e.w32(RD, ::game::exe::var::rdata::rdata_CE374C);
+    e.w32(RD, ::game::exe::vtable::ReadArchive);
     call_v(e, MRC_LSO_CLOSE, LSO, {});
     e.local_release(mk);
 }
@@ -260,7 +262,7 @@ void msg_unload_map_706fc0(E& e, u32 s, u32 name, u32 index) {
 // NativeStrings +C and +4 back to the pool.
 template <class E>
 void narrative_entry_dtor_733dc0(E& e, u32 s) {
-    e.w32(s, ::game::exe::var::rdata::rdata_CFE960);
+    e.w32(s, ::game::exe::vtable::MissionText);
     const u32 v = e.r32(s + 0x14);
     if (v) {
         call_v(e, ::game::exe::fn::script::BSP_LuaVariantVector_Resize, v, {0});             // LuaVariantVector_Resize(0)

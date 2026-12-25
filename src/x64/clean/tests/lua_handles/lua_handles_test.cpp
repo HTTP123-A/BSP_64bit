@@ -7,6 +7,8 @@
 #include <chrono>
 #include <thread>
 
+namespace script_lua_slot_patches { int endDyingTrackers(unsigned, unsigned, unsigned, unsigned) { return 0; } }   // script/lua_slot_patches.cpp: this program has no frames of the game with tracked objects
+
 namespace {
 using script::HandleTable;
 int failures = 0;

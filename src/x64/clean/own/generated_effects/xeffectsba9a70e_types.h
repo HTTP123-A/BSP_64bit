@@ -13,17 +13,11 @@ struct Node;
 struct Object_6;
 struct TracerParameterCurve;
 struct Object_8;
-struct Object_9;
-struct Object_10;
 struct Object_11;
 struct Material;
 struct Object_13;
 struct TaggedLeaf;
-struct Object_16;
-struct MeshObject;
 struct Geometry;
-struct Object_19;
-struct DrawSection;
 struct CloudManager;
 struct Object_22;
 struct Effect;
@@ -138,16 +132,6 @@ struct Object_8 {
     u8 unknown_0[0x4];
 };
 static_assert(sizeof(Object_8) == 0x4);
-struct Object_9 {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Object_9) == 0x4);
-struct Object_10 {
-    float field_0;
-    float field_4;
-    s32 field_8;
-};
-static_assert(sizeof(Object_10) == 0xC);
 struct Object_11 {
     u8 unknown_0[0x4];
 };
@@ -174,15 +158,6 @@ struct TaggedLeaf {
     u8 unknown_0[0x4];
 };
 static_assert(sizeof(TaggedLeaf) == 0x4);
-struct Object_16 {
-    u8 unknown_0[0x4];
-    s32 field_4;
-};
-static_assert(sizeof(Object_16) == 0x8);
-struct MeshObject {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(MeshObject) == 0x4);
 struct Geometry {
     u8 unknown_0[0x4];
     u32 field_4;
@@ -190,20 +165,6 @@ struct Geometry {
     s32 field_60;
 };
 static_assert(sizeof(Geometry) == 0x64);
-struct Object_19 {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Object_19) == 0x4);
-struct DrawSection {
-    u8 unknown_0[0x4];
-    s32 references;
-    s32 primitiveType;
-    s32 threshold;
-    s32 adoptedSubstreams;
-    s32 actualFileTypeIds0109db58;
-    s32 depth;
-};
-static_assert(sizeof(DrawSection) == 0x1C);
 struct CloudManager {
     u8 unknown_0[0x60];
     s32 field_60;

@@ -1,0 +1,20 @@
+# Options > Controls: a group of actions, ENTER on its first action, a new key, back: the game asks (cancel / discard / accept, 560210) only when a key was really changed
+row options 6
+key Return
+w 4
+key Down
+w 0.6
+key Return
+w 2
+key Return
+w 1.5
+mark a key bound anew
+key K
+w 1.5
+key Escape
+# the last button: accept the changes
+prompt no
+prompt gone
+w 2
+back main 1 30
+mark Controls left

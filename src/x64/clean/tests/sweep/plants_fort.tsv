@@ -1,0 +1,4 @@
+# NAME<TAB>FILE<TAB>OLD TEXT<TAB>NEW TEXT: a wrong change that cases_fort.cpp must catch
+no effect: divides by 0	own/generated_ships/xships745a80e_01.cpp	    if (edi == 0) goto at7465CD;                                             // by hand: no effect to choose from, no fire (the exe divided by 0)	    // nothing asked
+no place: the fire burns at the null entry	own/generated_ships/xships745a80e_01.cpp	    // The exe's range check of the list ended the game here (STOP C000000D at 00BF671F)	    goto at7463FC;
+a fire with effects does not burn	own/generated_ships/xships745a80e_01.cpp	    if (edi == 0) goto at7465CD; 	    goto at7465CD; 

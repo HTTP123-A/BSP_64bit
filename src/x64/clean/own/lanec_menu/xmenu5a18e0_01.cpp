@@ -280,11 +280,6 @@ at5CAA38:
     c.esp = entry + 8; return;
 }
 
-// 5CAF60
-void HudMovieCameraDebugScreen_UpdateNoOp(u32) {
-
-}
-
 // 5CB8C0
 HudMovieScreen* SessionMessage52_ScalarDelete(HudMovieScreen* self, u32 arg1) {
     self->vtable = kTable_SessionMessageRoot;
@@ -318,19 +313,9 @@ VehicleCameraArray* VehicleCameraArray_Construct(VehicleCameraArray* row) {
     return row;
 }
 
-// 5CDF30
-s32 HudMovieScreen_CollectChildren(HudMovieScreen* self, s32 arg1) {
-    return exe::function_4D6790(arg1, &self->camera);
-}
-
 // 5CDF40
 s32 HudEngineMovieScreen_CollectChildren(HudEngineMovieScreen* self, s32 arg1) {
     return exe::function_4D6790(arg1, &self->field_18);
-}
-
-// 5CE5D0
-s32 HudMovieCameraDebugScreen_CollectChildren(HudMovieCameraDebugScreen* self, s32 arg1) {
-    return exe::function_4D6790(arg1, &self->field_1C);
 }
 
 // 5CE6D0
@@ -374,13 +359,10 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::shared::fn_5C81B0), "lanec_menu", "sub_5C81B0", enter_5C81B0},
     {EXE_ROW(fn::menu::MissionTreeScreen_GetScreenId), "lanec_menu", "MissionTreeScreen_GetScreenId", GAME_STDCALL(MissionTreeScreen_GetScreenId)},
     {s32(game::exe::fn::shared::fn_5CAA20), "lanec_menu", "sub_5CAA20", enter_5CAA20},
-    {EXE_ROW(fn::menu::HudMovieCameraDebugScreen_UpdateNoOp), "lanec_menu", "HudMovieCameraDebugScreen_UpdateNoOp", GAME_STDCALL(HudMovieCameraDebugScreen_UpdateNoOp)},
     {EXE_ROW(fn::menu::SessionMessage52_ScalarDelete), "lanec_menu", "SessionMessage52_ScalarDelete", GAME_MEMBER(SessionMessage52_ScalarDelete)},
     {s32(game::exe::fn::shared::fn_5CBAD0), "lanec_menu", "sub_5CBAD0", enter_5CBAD0},
     {EXE_ROW(fn::menu::VehicleCameraArray_Construct), "lanec_menu", "VehicleCameraArray_Construct", GAME_MEMBER(VehicleCameraArray_Construct)},
-    {EXE_ROW(fn::menu::HudMovieScreen_CollectChildren), "lanec_menu", "HudMovieScreen_CollectChildren", GAME_MEMBER(HudMovieScreen_CollectChildren)},
     {EXE_ROW(fn::menu::HudEngineMovieScreen_CollectChildren), "lanec_menu", "HudEngineMovieScreen_CollectChildren", GAME_MEMBER(HudEngineMovieScreen_CollectChildren)},
-    {EXE_ROW(fn::menu::HudMovieCameraDebugScreen_CollectChildren), "lanec_menu", "HudMovieCameraDebugScreen_CollectChildren", GAME_MEMBER(HudMovieCameraDebugScreen_CollectChildren)},
     {s32(game::exe::fn::shared::fn_5CE6D0), "lanec_menu", "sub_5CE6D0", enter_5CE6D0},
     {EXE_ROW(fn::menu::MultiChatScreen_EnterNoOp), "lanec_menu", "MultiChatScreen_EnterNoOp", GAME_STDCALL(MultiChatScreen_EnterNoOp)},
 };

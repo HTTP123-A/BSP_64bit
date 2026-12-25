@@ -166,7 +166,7 @@ bool containerIsWhole(const std::string& path, std::string& bytes) {
     return isWhole;
 }
 }  // namespace
-// A profile whose files are not whole is not offered to the game: before the game reads anything, all its files (and the mark "valid") are set aside as
+// A profile whose player file is not whole is not offered to the game: before the game reads anything, all its files (and the mark "valid") are set aside as
 // *.bad, so it starts as a new player, the state of a first start (B10.47 damaged-save runs: a failed load in the title flow left the game in
 // XenonSystemManager state 7 for ever, the message of the failed load can not be shown yet; the owner's second PC shows the same stop). Looked at once per name.
 bool Storage::profileIsSound(const String& name) const {
@@ -174,10 +174,11 @@ bool Storage::profileIsSound(const String& name) const {
     const std::string key(name.text());
     if (!looked.insert(key).second) return true;
     bool isSound = files::exists(pathOf(name, "player"));                       // "valid" without a player file is no profile (writeAll makes quick, player, then valid)
-    for (const char* file : {"quick", "player", "game"}) {
-        std::string bytes;
-        if (!containerIsWhole(pathOf(name, file), bytes)) isSound = false;
-    }
+    std::string bytes;
+    if (!containerIsWhole(pathOf(name, "player"), bytes)) isSound = false;
+    // The options or the checkpoints alone: without that file the game goes on with the usual options, without a checkpoint (8D7A50 and Checkpoints::refresh ask hasFile first).
+    // The progress of the player is in "player", it stays
+    if (isSound) for (const char* file : {"quick", "game"}) if (!containerIsWhole(pathOf(name, file), bytes)) setAside(pathOf(name, file), bytes);
     if (isSound) return true;
     for (const char* file : {"quick", "player", "game"}) {
         const std::string path = pathOf(name, file);
@@ -186,8 +187,22 @@ bool Storage::profileIsSound(const String& name) const {
         if (!bytes.empty() || !isWhole) setAside(path, bytes);                  // not a file that cannot be read now (locked): that one stays
     }
     files::erase(pathOf(name, "valid"));
-    ultra::Log("storage: profile %s has a broken file: all its files and the mark valid are set aside as .bad, it starts as a new player", key.c_str());
+    ultra::Log("storage: profile %s has a broken player file: all its files and the mark valid are set aside as .bad, it starts as a new player", key.c_str());
     return false;
+}
+
+// The mark "valid" is away while a player is written (updateWriting). The exe wrote into the old file, so without the mark there was half a file. Ours takes
+// the place of the old one only when it is whole (imports: close_save), so a write that failed (disk full) or a game that was killed in between leaves whole
+// files, and only the mark is missing: without it the player and all his progress were gone from the list.
+void Storage::giveBackValid(const String& name) {
+    if (files::exists(pathOf(name, "valid"))) return;
+    for (const char* file : {"quick", "player"}) {
+        std::string bytes;
+        if (std::string_view(file) == "player" && !files::exists(pathOf(name, file))) return;                              // a new player whose first save failed, or one half erased
+        if (!containerIsWhole(pathOf(name, file), bytes)) return;             // "quick" may be missing: a cut one was set aside
+    }
+    const bool isBack = files::touch(pathOf(name, "valid"));
+    ultra::Log("storage: the last save of profile %s did not end; its files are whole: mark valid %s", name.text(), isBack ? "given back" : "COULD NOT BE GIVEN BACK");
 }
 
 void Storage::loadFile() {

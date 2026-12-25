@@ -1,0 +1,497 @@
+# test	file under clean/	good text	planted text
+scene_tokens	own/scene/scene_tokenizer.cpp	if (c == 0 || length_ >= kTokenLetters) return;	if (c == 0) return;
+scene_properties	src/game/world/scene_data/src/scd_port3.h	const u8 c = n + 1 < kNamePlaces ? e.r8(src + n) : 0;	const u8 c = e.r8(src + n); if (c && n + 1 == kNamePlaces) { strcpy_(e, dst + kNamePlaces, src + kNamePlaces); return; }
+scene_properties	src/game/world/scene_data/src/scd_port3.h	if (written != kNoLetter && !fits(written, has)) {	if (false) {
+scene_properties	src/game/world/scene_data/src/scd_port3.h	if (pr && e.r32(pr + 4) != kGroup) {	if (false) {
+scene_properties	src/game/world/scene_data/src/scd_port3.h	if (n <= left) return n;	return n;
+scene_properties	src/game/world/scene_data/src/scd_port5.h	if (a0 == 0) return;	
+scene_properties	own/settings/scene_values.cpp	return node ? node->value.address : 0;	return node->value.address;
+scene_properties	own/settings/scene_values.cpp	if (!names || !(call(exe::fn::other::BSP_EnumSymbol_Contains, names, {word}) & 0xFF)) {	if (false) {
+scene_entity	src/game/core/vfs_asset/src/vfsa_r4_1_sfent.h	e.w32(F + 0x24, node ? e.r32(node + 8) : 0);	e.w32(F + 0x24, e.r32(node + 8));
+scene_entity	src/game/core/vfs_asset/src/vfsa_r4_1_sfent.h	return p != 0 && e.r8(p + 0xC) != 0; };	return e.r8(p + 0xC) != 0; };
+scene_entity	src/game/core/vfs_asset/src/vfsa_r4_1_sfent.h	party = found ? e.r32(found + 0xC) : 0;	party = e.r32(found + 0xC);
+scene_entity	own/generated_scene/xscene469300e_01.cpp	const s32 value_8 = node ? node->field_8 : 0;	const s32 value_8 = node->field_8;
+traffic	own/generated_scene/xscene4969d0e_01.cpp	        if (value2 != 0) {  	        if (true) {  
+traffic	own/generated_scene/xscene4969d0e_01.cpp	if (kind == Kind::none || (all != Kind::none && kind != all)) {	if (false) {
+traffic	own/generated_scene/xscene49f9b0e_01.cpp	if (const char* no = pointer<traffic::Record>(value_0)->missing()) {	if (const char* no = nullptr) {
+traffic	own/generated_scene/xscene49f9b0e_01.cpp	        pointer<traffic::Record>(value_0)->keepOnPath();\n	
+traffic	own/generated_scene/xscene4a6830e_01.cpp	u32(value_4C) < paths ?	true ?
+landing_jobs	own/ships/settlements.h	Value* find(const Craft* craft) { const std::lock_guard hold(lock); 	Value* find(const Craft* craft) { 
+landing_jobs	own/ships/settlements.h	void forget(const Craft* craft) { const std::lock_guard hold(lock); 	void forget(const Craft* craft) { 
+convoy	own/units/land.cpp	    if (!convoy->road) return; 	    
+convoy	own/units/land.cpp	!convoy->stands && length > 0.0f) {	!convoy->stands) {
+convoy	own/ships/buildings.cpp	{ return bool(truck); });	{ return true; });
+landing_troops	own/ships/landing_troop_group_tick.cpp	if (self->ship && !::units::alive(self->ship.get())) self->ship.address = 0;	
+squadron_size	own/generated_script/xscript7aaf50e_01.cpp	if (value_C2 > game::planes::kMostInFormation) {	if (false) {
+squadron_size	own/planes/air_base.h	s->planes = std::min(planes, kMostInFormation);	s->planes = planes;
+script_places	own/script/bases.cpp	base != nullptr && base->slots ? call.place(1, base->slotCount, 1) : -1;	base != nullptr && base->slots ? call.integer(1) - 1 : -1;
+script_places	src/game/script/lua_cpp/lua_types.h	at >= 0 && at < count ?	at < count ?
+script_places	own/generated_script/xscript8566b0e_01.cpp	    if (u32(column) >= 97u || row >= 12) return; 	    if (row >= 12) return; 
+script_places	own/generated_script/xscript8566b0e_01.cpp	    if (u32(column) >= 97u || row >= 12) return; 	    if (u32(column) >= 97u) return; 
+script_places	src/game/script/game_calls.h	number - start >= entries) return nullptr;	false) return nullptr;
+script_places	own/mission/scoring.cpp	if (isPlayer(player)) valueOf(records[player].missionMedals, name) = medal;	valueOf(records[player].missionMedals, name) = medal;
+script_places	own/mission/scoring.h	if (player < kPlayerCount) records[player].ranking = ranking;	records[player].ranking = ranking;
+key_binding	own/input/devices.cpp	key < static_cast<u32>(limits::kKeys) && 	
+key_binding	own/input/devices.cpp	if (static_cast<u32>(deviceClass) >= static_cast<u32>(limits::kDeviceClasses)) return nullptr;	
+lua_limits	own/lua64/lstrlib.c	while (*p != '\0' && strchr(FLAGS, *p)) p++;	while (strchr(FLAGS, *p)) p++;
+lua_limits	own/lua64/lapi.c	size > LUAI_MAXCSTACK || (guestbytes	(guestbytes
+archive	src/game/core/vfs_asset/src/vfsa_r2.h	if (!mpak_table_fits(e, buf + 4, buf + 4 + size, nfiles, ndirs)) {	if (false) {
+archive	src/game/core/vfs_asset/src/vfsa_r2.h	whole > kMpakTableMost) {	false) {
+archive	src/game/core/vfs_asset/src/vfsa_r4_4_sessmsg.h	        e.local_release(mark);\n        return 0;\n	        msg = e.r32(loc + 4);\n        break;\n
+unit_class	src/game/world/scene_data/src/scd_port.h	if (!cls) return 0;                                                     // memreview: no such class	 // memreview: no such class
+unit_class	src/game/world/scene_data/src/scd_port.h	if (!cls) return 0;                                                 // memreview: as in 4F0520	 // memreview: as in 4F0520
+sound_group	src/game/core/audio_port/src/aup_sound3.h	if (!proj || (i32)e.r32(vec + 4) < 2) return silent();	
+sound_group	src/game/core/audio_port/src/aup_sound3.h	        if (!g) return silent();	
+tracer	own/generated_script/h86d180_01.cpp	std::max(s32(numberOr(kText_BoneCount, 25.0f)), 2)	s32(numberOr(kText_BoneCount, 25.0f))
+numbers	own/units/mission_things.cpp	std::clamp<s32>(skill->number, 0, ::game::limits::kSkillLevels - 1)	skill->number
+numbers	own/generated_script/xscript6e6360e_01.cpp	std::clamp(local, 0, limits::kSkillLevels - 1)	local
+numbers	own/generated_ai/xai70ecf0e_01.cpp	std::clamp(index, 0, limits::kSkillLevels - 1);	index;
+numbers	own/script/units.cpp	std::clamp(call.integer(1), 0, game::limits::kSkillLevels - 1)	call.integer(1)
+numbers	own/script/units.cpp	if (side < 0 || side >= kSides)	if (false)
+numbers	own/generated_ships/xships853030e_01.cpp	std::clamp(s32(find2->field_C), 0, 3);	s32(find2->field_C);
+numbers	own/generated_ships/xships853030e_01.cpp	std::clamp(s32(find->field_C), 0, 3);	s32(find->field_C);
+engine_share	own/planes/plane_control.cpp	if (!hasEngine(p, engine)) return true;	
+engine_share	own/planes/plane_control.cpp	hasEngine(p, engine) ? p->shares.engine[engine] : 0.0f;	p->shares.engine[engine];
+plane_parts	own/weapons/racks/racks.cpp	loadout ? loadout->first.get() : nullptr;	loadout->first.get();
+plane_parts	own/generated_planes/h7d3e60_01.cpp	if (self->field_5A0 >= 4) {	if (false) {
+plane_parts	own/generated_planes/h7d3e60_01.cpp	        if (lastNamedPointGroup3) {	        if (true) {
+formation	own/generated_ai/xai77ca60e_01.cpp	std::min(singleton->field_420, kPlaces)	singleton->field_420
+formation	own/generated_network/h77fe80_01.cpp	std::min(pointer<UnitGroup>(::units::roleOf(self).group)->memberCount, at<s32>(object, 0x24));	pointer<UnitGroup>(::units::roleOf(self).group)->memberCount;
+mission_end	own/effects/live_effects.cpp	if (effect && effect->users > 1) effect->end();	;
+kamikaze	own/mission/scoring_combat.cpp	if (shot && !shot->isFailureCounted	if (!shot->isFailureCounted
+large_bodies	own/generated_scene/xscene98a500e_01.cpp	constexpr s32 kLargeBodies = 30;	constexpr s32 kLargeBodies = 31;
+large_bodies	own/generated_scene/xscene98a500e_01.cpp	if (!more.take(addressOf(self), addressOf(node))) exe::	exe::
+large_bodies	own/generated_scene/xscene418140e_01.cpp	    x64_forget_large_bodies(addressOf(self)); 	    
+large_bodies	src/game/world/game_world/src/gw_world2.h	for (u32 k = 0, n; (n = x64_more_large_bodies(s, k)) != 0; ++k) visit(n);	
+render_entries	own/scene/scene_walk.cpp	::game::render::takeRenderPlace(pool.count)	u32(_InterlockedIncrement(reinterpret_cast<volatile WinLong*>(&pool.count))) - 1
+missile_list	own/generated_weapons/xweapons80acf0e_01.cpp	    ::weapons::missile::ended(addressOf(self));	    
+missile_list	own/weapons/missiles/missile_inbox.cpp	    missileInbox().forget(rocket, rocket + static_cast<uint32_t>(offsetof(Rocket, flight)));\n	
+script_places	own/generated_script/xscript8bbe00e_01.cpp	if (number >= 0 && number < at<s32>(singleton2, 8)) {	if (true) {
+saved_names	own/mission/archive.h	if (all) return;	return;
+saved_names	own/mission/score_archive.cpp	if (keys[depth] >= levels[depth].count) {	if (false) {
+saved_names	own/mission/profile_limits.h	x32::m32(place) = n < 0 ? 0u : x32::u32(highest);	;
+scene_groups	own/files/scene_paths.cpp	if (!pos) {	if (false) {
+scene_groups	own/files/scene_paths.cpp	group && group->type == Property::kList ? group->list.get() : nullptr	group->list.get()
+scene_groups	own/scene/property_or_zero.h	if (found) return found;	return found;
+scene_groups	own/generated_scene/xscene46bd10e_01.cpp	auto* find15 = scenePropertyBag2 ? exe	auto* find15 = true ? exe
+scene_groups	own/generated_mission/xmission947900e_01.cpp	if (addressOf(self) >= u32(::game::limits::kUnitClasses)) {	if (false) {
+scene_groups	own/generated_scene/xscene95ba30e_01.cpp	if (addressOf(self) >= u32(::game::limits::kUnitClasses)) {	if (false) {
+scene_groups	own/shared/copy_word.h	const size_t kept = length < room ? length : room - 1;	const size_t kept = strlen(from);
+scene_groups	own/scene/enum_read_symbols.cpp	if (at<u8>(tokens, kIsAtEnd) != 0) {	if (false) {
+model_files	src/game/core/vfs_asset/src/vfsa_r4_7_res.h	if (number < items) e.w32	if (true) e.w32
+model_files	src/game/core/vfs_asset/src/vfsa_r4_7_res.h	if ((i32)e.r32(node) >= (i32)nodes || (i > 0 && e.r32(node) == i)) {	if (false) {
+model_files	own/scene/mesh.cpp	level.firstSection = std::max(static_cast<s32>(file->readNumber()), 0);	level.firstSection = static_cast<s32>(file->readNumber());
+model_files	own/scene/mesh.cpp	if (texture && _Inter	if (_Inter
+model_files	own/scene/models.cpp	else while (m.frames.count < bones)	else while (false)
+model_files	own/scene/models.cpp	if (self->number < 1 || self->number > kMostBones) {	if (false) {
+mission_rules	src/game/mission/mission_rules/src/mr_rules5_msgrecon.h	    ::game::dropUnnamedKeys(K2, "messages");	    
+mission_rules	src/game/mission/mission_rules/src/mr_rules5_warn_load.h	    if (obj == 0) {\n	    if (false) {\n
+mission_rules	own/generated_mission/xmission97efa0e_01.cpp	if (made) *exe::	*exe::
+mission_rules	src/game/mission/mission_rules/src/mr_rules3.h	if (!is2 || (i32)e.r32(item) < 0) e.w32(item, 0);	e.w32(item, 0);
+border	src/game/world/game_world/src/gw_world3.h	z = a == most ? 0 : b == most ? 2 : c == most ? 1 : 3;	z = p;
+border	src/game/world/game_world/src/gw_world4.h	    if (a >= 0x800 || b >= 0x800) {\n	    if (false) {\n
+package	own/generated_save/xsavebb4db0e_01.cpp	if (self->field_1C < 0 || self->field_24 < 0 || value < s32(kEntryBytes)) {	if (false) {
+package	own/generated_save/xsavebb4db0e_01.cpp	if (end - entry < s32(kEntryBytes) || u32(end - entry) < kEntryBytes + length(28) + length(30) + length(32)) {	if (false) {
+particles	own/effects/particle_files.cpp	makeKind<AreaKind>(name, system, parent)\n        : nullptr;	makeKind<AreaKind>(name, system, parent)\n        : parent;
+particles	own/effects/particle_looks.cpp	        : nullptr;	        : reinterpret_cast<ParticleKind*>(emitter);
+particles	own/effects/particle_kinds.h	    setRef(place, curveOf(missingValue(name)));	    ;
+particles	own/effects/particle_files.cpp	    giveMissing(kind, Description<KIND>::kCurves);\n	\n
+particles	own/effects/particle_looks.cpp	    giveOwnMissing(kind);	    ;
+particles	own/effects/particle_files.cpp	mostEmitters = std::clamp(curve.firstWhole(), 1, 256);	mostEmitters = curve.firstWhole();
+particles	own/effects/particle_files.cpp	stepsPerSecond = std::max(curve.firstWhole(), 1);	stepsPerSecond = curve.firstWhole();
+particles	own/effects/particle_looks.cpp	firstPicture = std::clamp(firstPicture, 0, lastPicture);	firstPicture = std::min(firstPicture, lastPicture);
+model_draw	own/hot_draw.cpp	const s32 count = bonesThatFit(d.vertexMap.bones, d.model.boneCount);	const s32 count = d.model.boneCount;
+model_draw	own/hot_draw.cpp	const s32 count = bonesThatFit(d.vertexMap.skin, d.model.boneCount);	const s32 count = d.model.boneCount;
+model_draw	own/hot_draw.cpp	bonesThatFit(d.vertexMap.skin, static_cast<s32>(x32::m32(animator->skeleton + 8)))	static_cast<s32>(x32::m32(animator->skeleton + 8))
+model_draw	own/scene/resources.cpp	            x32::glog("model: a mesh names the bone	            call(::game::exe::fn::scene::setBone, model, {i, static_cast<SceneNode*>(model)}); x32::glog("model: a mesh names the bone
+model_draw	own/scene/resources.cpp	if (!(number > -1.0f && number < static_cast<float>(bones)))	if (false)
+model_draw	own/render/geometry.cpp	if (i >= std::size(self->textures)) {	if (false) {
+model_draw	own/effects/sprite_jobs.h	kind.pictures[std::clamp(index, kind.firstPicture, std::max(kind.firstPicture, kind.lastPicture))]	kind.pictures[index]
+shader_tables	own/render/shader_descriptor_read_combiner_entry.cpp	if (number >= 0 && number < kCombiners)	if (true)
+shader_tables	own/render/passes.cpp	if (self->bindingCount >= std::size(self->bindings)) {	if (false) {
+pictures	src/x64/d3d9/picture.h	return {row, rows, (u64)row * rows * d}; }	return {row, rows, row * rows * d}; }
+pictures	src/x64/d3d9/picture.h	if (im.d > 2048) return false;	
+pictures	src/x64/d3d9/picture.h	conv ? (u64)w * hh * d * (raw / 8)	conv ? w * hh * d * (raw / 8)
+pictures	src/x64/d3d9/picture.h	if (w > 16384 || h > 16384 || (u64)w * h	if ((u64)w * h
+pictures	src/x64/d3d9/upload_box.h	box.right = std::min<uint32_t>(box.right, box.left + rowBytes / bytesPerBlock * blockSize);	;
+pictures	src/x64/d3d9/upload_box.h	box.bottom = std::min<uint32_t>(box.bottom, box.top + rowCount * blockSize);	;
+unpack	own/lanec_ocean/xoceanb95750_lc5_01.cpp	if (word78 == 1) goto atBCD3BD;	if (ebp - part<u16>(word40, 0) == 1) goto atBCD3BD;
+unpack	own/lanec_ocean/xoceanb95750_lc5_01.cpp	if (word54 == 2u && (memory<u32>(arg2) - (arg2 + 0x4C4u)) / 4 + word68 > 1440u) goto atBCD708;	
+lua_numbers	own/generated_sound/xsounda782e0e_01.cpp	if (u32(arg1) > 8 || u32(self->field_210) > 1) {	if (false) {
+lua_numbers	src/game/mission/mission_rules/src/mr_rules3.h	    if (side >= 8) {	    if (false) {
+lua_numbers	src/game/mission/mission_rules/src/mr_rules3.h	    if (e.r32(it + 4) == 0) {	    if (false) {
+lua_numbers	src/game/physics/physics_port/src/phy_port6_a831840.h	if (i == 1 || (i32)e.r32(s + 0x660) < 0) e.w32(s + 0x660, 0);	
+world_data	own/generated_scene/xscene4f0eb0e_01.cpp	::scene::numberWithin(s32(addressOf(vehicleClass_C)), 0, 2, "CompetitiveModeParty")	s32(addressOf(vehicleClass_C))
+world_data	own/generated_scene/xscene4f0eb0e_01.cpp	::scene::numberWithin(s32(find12->vehicleClass_C.address), 1, 8, "MaxPlayerNum")	s32(find12->vehicleClass_C.address)
+world_data	own/generated_scene/xscene4f0eb0e_01.cpp	if (!result) return nullptr;   // memreview: a class that makes no unit, as in the sisters of this function	
+world_data	own/generated_scene/xscene4e7ef0e_01.cpp	::scene::numberWithin(s32(addressOf(scenePropertyBag_C2)), 0, 2, "Party")	s32(addressOf(scenePropertyBag_C2))
+world_data	own/generated_scene/h879ad0_01.cpp	if (!namedPointGroup || !namedPointGroup->field_48 || at<u32>(namedPointGroup, 0x4C) - namedPointGroup->field_48.address < 36u) {	if (!namedPointGroup) {
+world_data	own/generated_scene/h879ad0_01.cpp	if (!namedPointGroup || !namedPointGroup->field_48	if (!namedPointGroup->field_48
+world_data	own/generated_scene/xsceneadd1b0e_01.cpp	    if (esi == 0) { x32::glog("terrain: the file	    if (false) { x32::glog("terrain: the file
+world_data	own/generated_scene/xsceneadd1b0e_01.cpp	if (esi > 1024u || edi > 1024u || esi == 0 || edi == 0) {	if (false) {
+world_data	own/generated_scene/xsceneadd1b0e_01.cpp	if (esi >= memory<u32>(ebx) || edi >= memory<u32>(ebx + 4)) {	if (false) {
+world_data	own/generated_scene/xscene7ada60e_01.cpp	if (callVirtual<s32>(self->field_4.get(), 3) < 2) return 0;	
+world_data	own/generated_scene/xscene7ada60e_01.cpp	    if (exe::function_415870(self) < 1) {	    if (false) {
+world_data	own/generated_scene/h727310_01.cpp	u32(value_0) >= u32(std::max(u32_, 0)) || 	
+world_data	own/generated_scene/h727310_01.cpp	u32(local3.field_4.field_4) >= corners || 	
+world_data	own/generated_scene/h727310_01.cpp	std::clamp(u32_3, 0, 32768)	std::max(u32_3, 0)
+world_data	own/generated_scene/xscene46bd10e_01.cpp	            if (!result) return nullptr;                                  // memreview: its class makes no unit\n            SceneDatabase* sceneDatabase2	            SceneDatabase* sceneDatabase2
+world_data	own/generated_script/xscript945450e_01.cpp	    if (spawnEntityByName) {\n	    if (true) {\n
+model_files	src/game/core/vfs_asset/src/vfsa_r4_7_res.h	if (!stream) stand_in_for_missing_model(e, e.r32(s + 0x24), name);	if (false) {}
+model_files	src/game/core/vfs_asset/src/vfsa_r4_7_res.h	    e.w32(item, 0xFFFFFFFFu);  	
+world_use	own/generated_scene/xscene95ba30e_01.cpp	value4 >= 0 && value4 < vehicleClassModelData_BC->field_4	value4 < vehicleClassModelData_BC->field_4
+world_use	own/weapons/director/director_queue.cpp	path && call<s32>(exe::fn::script::pathPointCountCall, path) > 0	path
+world_use	own/generated_ships/xships815600e_01.cpp	if (memory<u32>(edi + 0x7FC) == memory<u32>(edi + 0x7F8)) goto at81A4D4;	
+world_use	own/generated_ships/xships815600e_01.cpp	if (memory<u32>(eax + 0x7FC) == ecx) goto at81A4D4;	
+world_use	own/generated_ships/xships4a0d20c_01.cpp	if (esi < 3u) memory<u32>(esp + esi * 4 + 0x88) = 0;	memory<u32>(esp + esi * 4 + 0x88) = 0;
+world_use	own/ships/landing_rows.h	std::max({mininRow, maxinRow, 0})	maxinRow
+dead_units	own/generated_script/xscript894c00e_01.cpp	if (!::script::gone(fromLuaTable, "RemoveAllAirBasePlanes"))	if (true)
+dead_units	own/generated_script/xscript898490e_01.cpp	if (!::script::gone(fromLuaTable, "ClearThink"))	if (true)
+dead_units	own/generated_script/xscript898490e_01.cpp	if (!::script::gone(fromLuaTable, "JoinFormation") && !::script::gone(fromLuaTable2, "JoinFormation", "the leader is dead or was never there"))	if (true)
+dead_units	own/generated_script/xscript898490e_01.cpp	if (!::script::gone(fromLuaTable, "Order") && !::script::gone(byName, "Order", "there is no order of that name"))	if (true)
+dead_units	own/generated_script/xscript89faf0e_01.cpp	if (!::script::gone(fromLuaTable, "SquadronSetBaseUnsupported") && !::script::gone(fromLuaTable2, "SquadronSetBaseUnsupported", "the base is gone"))	if (true)
+dead_units	own/generated_script/xscript89faf0e_01.cpp	if (::script::gone(fromLuaTable2, "EntityTurnToEntity") || ::script::gone(fromLuaTable, "EntityTurnToEntity", "the unit to look at is gone"))	if (false)
+dead_units	own/generated_script/xscript8a4300e_01.cpp	if (::script::gone(fromLuaTable, "PilotRetreat"))	if (false)
+dead_units	own/generated_script/xscript8ab850e_01.cpp	if (::script::gone(ptrField, "SetRoleAvailable"))	if (false)
+dead_units	own/generated_script/xscript8ab850e_01.cpp	if (::script::gone(fromLuaTable, "FailureRepairEnable"))	if (false)
+dead_units	own/generated_script/xscript8bbe00e_01.cpp	if (::script::gone(fromLuaTable, "GetCameraRelPosL"))	if (false)
+dead_units	own/generated_sound/xsound872670e_01.cpp	if (!::script::gone(fromLuaTable, "EnableEngineSound"))	if (true)
+dead_units	own/generated_script/xscript8ae760e_01.cpp	if (!::script::gone(block, "GetAirbaseOrders", "that is no living air base"))	if (true)
+dead_units	own/generated_script/xscript8ae760e_01.cpp	if (::script::gone(block, "SetAirbaseOrders", "that is no living air base"))	if (false)
+dead_units	own/lanec_script/xscript88a720_01.cpp	if (::script::gone(fromLuaTable, "SortByDistance"))	if (false)
+dead_units	own/generated_script/xscripta38a50m_01.cpp	if (::script::gone(child_422, "AICreateGroup"))	if (false)
+dead_units	own/generated_script/xscripta37650e_01.cpp	if (!::script::gone(fromLuaEntityArgument, "AIEnableGrouping", "the unit has no group"))	if (true)
+dead_units	own/generated_script/xscripta37650e_01.cpp	if (!::script::gone(fromLuaEntityArgument, "AIMergeGroups", "the unit has no group") && !::script::gone(pointer<void>(addressOf(other)), "AIMergeGroups", "the unit has no group"))	if (true)
+dead_units	own/generated_script/xscripta37a00e_01.cpp	if (::script::gone(fromLuaEntityArgument, "AISetCommand", "the unit has no group"))	if (false)
+dead_units	own/generated_script/xscripta13a60e_01.cpp	::script::gone(fromLuaTable, "AI group") ? 0 : fromLuaTable->field_16C	fromLuaTable->field_16C
+script_use	own/generated_network/xnetwork9d6650e_01.cpp	hasUnit[value] = u8(value2);	at<u8>(&local, value + -8) = u8(value2);
+script_use	src/game/world/game_world/src/gw_world3.h	if (f == 0 || f == 1 || f == -1) return 0;	if (f == 0 || f == 1) return 0;
+script_use	src/game/world/scene_data/src/scd_port4_main.h	p ? e.r32(p + 0xC) : 0	e.r32(p + 0xC)
+script_use	src/game/world/scene_data/src/scd_port4_main.h	if (!p) return 0; 	 
+script_use	own/generated_ai/xai9c8200e_01.cpp	if (!closestBorderZone) {	if (false) {
+dead_units	own/generated_script/xscript8a4300e_01.cpp	if (::script::gone(closestBorderZone, "PilotRetreat", "the map has no way out")) {	if (false) {
+script_use	own/generated_sound/xsound8d16b0e_01.cpp	if (u32(arg1) >= 6u) {	if (false) {
+script_use	own/generated_script/xscript6e02c0e_01.cpp	if (self->field_188 < 40)	if (true)
+script_use	own/generated_script/xscript8cc850e_01.cpp	::script::noPlayer(s32(addressOf(sizedStoragePool_44)), "DisplayWarning") ? nullptr : 	
+script_use	own/generated_script/xscript8bbe00e_01.cpp	if (::script::noPlayer(s32(addressOf(integerOrDefault)), "Scoring_GetPlayerShotDown"))	if (false)
+script_use	own/generated_script/xscripta13a60e_01.cpp	if (::script::noPlayer(s32(addressOf(integer)), "AIEnable"))	if (false)
+script_use	own/generated_script/xscript6fd8b0e_01.cpp	if (::script::gone(pointer<void>(orCreate), "device classes", "KamikazePlaneClass is no class"))	if (false)
+script_use	own/generated_script/xscript700e40e_01.cpp	if (::script::gone(pointer<void>(orCreate), "device classes", "DummyTargetVehicleClass is no class"))	if (false)
+script_use	own/generated_script/xscript7aaf50e_01.cpp	 || ::script::gone(pointer<void>(orCreateThunk), "squadron", "its Type is no class")	
+script_use	own/lanec_menu/xmenu443090_01.cpp	if (::script::gone(pointer<void>(vehicleClass), "submarine", "its Type is no class"))	if (false)
+script_use	own/generated_script/xscript945a20e_01.cpp	if (isWhole) exe::SpawnManager_EnqueueRequest(	exe::SpawnManager_EnqueueRequest(
+script_use	own/generated_script/xscript980e00e_01.cpp	else allocate2 = exe::AiCommand_MoveToAttack_Construct(allocate7, self, target);	allocate2 = exe::AiCommand_MoveToAttack_Construct(allocate7, self, target);
+script_use	own/generated_script/xscript980e00e_01.cpp	else allocate2 = exe::AiCommand_CautiousAttack_Construct(allocate6, self, target);	allocate2 = exe::AiCommand_CautiousAttack_Construct(allocate6, self, target);
+script_use	own/generated_script/xscript980e00e_01.cpp	else allocate2 = exe::AiCommand_CloseAttack_Construct(allocate5, self, target);	allocate2 = exe::AiCommand_CloseAttack_Construct(allocate5, self, target);
+script_use	own/generated_script/xscript7a0eb0f_01.cpp	if (!self->startF0.observer_14) {	if (false) {
+script_use	own/generated_script/xscript887d90e_01.cpp	if (name[std::strspn(name, ".")] == 0) {	if (false) {
+script_use	own/generated_shared_scene/xscene412010e_01.cpp	if (!find || !find2) {	if (false) {
+script_use	own/generated_shared_scene/xscene412010e_01.cpp	if (!acquireAndFinalise2) {	if (false) {
+script_use	own/generated_menu/xmenu451c90e_01.cpp	if (killed != ::menu::runningDialogsKilled) return;              // memreview: the script ended this dialog, its record is freed	
+script_use	own/generated_menu/xmenu451c90e_01.cpp	if (killed != ::menu::runningDialogsKilled) return;                      // memreview: as in 452360	
+script_use	own/generated_menu/xmenu58f5b0m_01.cpp	if (!index2) {	if (false) {
+unit_counter	own/script/objective_targets.cpp	if (unit.address != 0) units.append(unit);	units.append(unit);
+unit_counter	own/script/objective_targets.cpp	if (units.count != 0) showHealthOf	showHealthOf
+unit_counter	src/game/ui/gui/pick_counters/hud_counters.h	if (unit == nullptr) continue;	
+unit_counter	src/game/ui/gui/pick_counters/hud_counters.h	if (units.size == 0) { game::freeArray(static_cast<Ptr32<void>*>(units.data)); return; }	
+tables	own/scene/table_places.h	key >= 1 && key <= kMostCameraPlaces	key <= kMostCameraPlaces
+tables	own/scene/table_places.h	if (index >= 0) return true;	return true;
+dead_units	own/lanec_script/xscript88a720_01.cpp	if (!toUserdata) x = 1e30f; 	if (false) x = 1e30f; 
+yard	own/generated_ships/h849f70_01.cpp	if (!find2 || !find3) {	if (false) {
+yard	own/generated_ships/h849f70_01.cpp	if (const char* fault = ::ships::faultOfHangar(entityByName, u32(pathInterfaceForKind))) {	if (const char* fault = nullptr) {
+yard	own/generated_ships/h849f70_01.cpp	if (find5 && find5->type == 5) {	if (find5->type == 5) {
+yard	own/generated_ships/h849f70_01.cpp	find7 ? find7->scenePropertyBag_C.address : 0;	find7->scenePropertyBag_C.address;
+yard	own/generated_ships/h849f70_01.cpp	object9->shipyard_8.get()) break;\n                                            checked::checkIterator(addressOf(vehicleClass_4) < object5->vehicleClass_8.address);\n                                            vehicleClass_4 = advance(vehicleClass_4, 32);\n                                        }\n                                        checked::checkIterator(object5 != nullptr);\n                                        checked::checkIterator(addressOf(vehicleClass_4) < object5->vehicleClass_8.address);\n                                        if (vehicleClass_4 != vehicleClass2.vtable.get())	object9->shipyard_8.get()) break;\n                                            checked::checkIterator(addressOf(vehicleClass_4) < object5->vehicleClass_8.address);\n                                            vehicleClass_4 = advance(vehicleClass_4, 32);\n                                        }\n                                        checked::checkIterator(object5 != nullptr);\n                                        checked::checkIterator(addressOf(vehicleClass_4) < object5->vehicleClass_8.address);\n                                        if (true)
+yard	own/generated_ships/h849f70_01.cpp	object6->shipyard_8.get()) break;\n                                        checked::checkIterator(addressOf(vehicleClass_4) < object5->vehicleClass_8.address);\n                                        vehicleClass_4 = advance(vehicleClass_4, 32);\n                                    }\n                                    checked::checkIterator(object5 != nullptr);\n                                    checked::checkIterator(addressOf(vehicleClass_4) < object5->vehicleClass_8.address);\n                                    if (vehicleClass_4 != vehicleClass2.vtable.get())	object6->shipyard_8.get()) break;\n                                        checked::checkIterator(addressOf(vehicleClass_4) < object5->vehicleClass_8.address);\n                                        vehicleClass_4 = advance(vehicleClass_4, 32);\n                                    }\n                                    checked::checkIterator(object5 != nullptr);\n                                    checked::checkIterator(addressOf(vehicleClass_4) < object5->vehicleClass_8.address);\n                                    if (true)
+yard	own/ships/yard_parts.h	if (!object) return	if (false) return
+yard	own/ships/yard_parts.h	{kLandFort})) return	{kLandFort}) && false) return
+yard	own/ships/yard_parts.h	if (!path) return	if (false) return
+yard	own/ships/yard_parts.h	path) < 2) return	path) < 1) return
+yard	own/generated_ships/xships8434d0e_01.cpp	if (addressOf(child_7742) != self->field_778.address) ++	++
+yard	own/generated_ships/xships8434d0e_01.cpp	if (!freeLiveHangar) return;	if (false) return;
+yard	own/generated_ai/xai417ca0e_01.cpp	if (self->groupCount >= 20) {	if (self->groupCount >= 21) {
+yard	own/generated_shared_units/xunits733b10e_01.cpp	::scene::orZero(exe::ScenePropertyBag_Find(child_C0->field_8, kText_Reverse), "Reverse")	exe::ScenePropertyBag_Find(child_C0->field_8, kText_Reverse)
+yard	own/generated_shared_units/xunits733b10e_01.cpp	::scene::orZero(exe::ScenePropertyBag_Find(self->field_C0->field_8, kText_Columns), "Columns")	exe::ScenePropertyBag_Find(self->field_C0->field_8, kText_Columns)
+yard	own/generated_planes/xplanes6ceb70e_01.cpp	::scene::orZero(exe::ScenePropertyBag_Find(self->field_C0->scenePropertyBag_8, kText_RunwayWidth), "RunwayWidth")	exe::ScenePropertyBag_Find(self->field_C0->scenePropertyBag_8, kText_RunwayWidth)
+yard	own/generated_planes/xplanes6ceb70e_01.cpp	::scene::orZero(exe::ScenePropertyBag_Find(self->field_C0->scenePropertyBag_8, kText_RunwayLength), "RunwayLength")	exe::ScenePropertyBag_Find(self->field_C0->scenePropertyBag_8, kText_RunwayLength)
+yard	own/generated_planes/xplanes7f3500e_01.cpp	if (eax == 0) { x32::glog("scene: a squadron has a SpawnPoint	if (false) { x32::glog("scene: a squadron has a SpawnPoint
+yard	own/generated_ships/xships759090e_01.cpp	::scene::pointsOrMiddle(exe::GameResource_FindLastNamedPointGroup(self->gameResource_50, &characterString, 2), "liftexitpoint2")	exe::GameResource_FindLastNamedPointGroup(self->gameResource_50, &characterString, 2)
+yard	own/generated_ships/xships759090e_01.cpp	::scene::pointsOrMiddle(exe::GameResource_FindLastNamedPointGroup(self->gameResource_50, &characterString2, 0), "runwaycenter")	exe::GameResource_FindLastNamedPointGroup(self->gameResource_50, &characterString2, 0)
+yard	own/generated_ships/xships82fe30f_01.cpp	::scene::pointsOrMiddle(exe::GameResource_FindLastNamedPointGroup(self->damageToDeath, &characterString, 0), "deckline")	exe::GameResource_FindLastNamedPointGroup(self->damageToDeath, &characterString, 0)
+yard	own/generated_ships/xships82fe30f_01.cpp	::scene::pointsOrMiddle(exe::GameResource_LookupNamedPointGroup(self->damageToDeath, &characterString, 0), "wave", 2)	exe::GameResource_LookupNamedPointGroup(self->damageToDeath, &characterString, 0)
+yard	own/scene/points_or_middle.h	>= 12u * x32::u32(most)) return	>= 12u) return
+yard	own/scene/points_or_middle.h	x32::u32(first % 3)	x32::u32(0)
+plane_model	own/generated_planes/h7d3e60_01.cpp	::scene::pointsOrMiddle(exe::GameResource_FindLastNamedPointGroup(part<s32>(self->items_0, 80), &characterString, value4), "groundpoint", 1, value4)	exe::GameResource_FindLastNamedPointGroup(part<s32>(self->items_0, 80), &characterString, value4)
+plane_model	own/generated_planes/h7d3e60_01.cpp	::scene::pointsOrMiddle(exe::GameResource_FindLastNamedPointGroup(part<s32>(self->items_0, 80), &characterString, value7), "wave")	exe::GameResource_FindLastNamedPointGroup(part<s32>(self->items_0, 80), &characterString, value7)
+plane_model	own/generated_planes/xplanes7cd520e_01.cpp	self->items_DDC[indexFromName] >= 4)	self->items_DDC[indexFromName] >= 5)
+plane_model	src/game/mission/mission_rules/src/mr_rules5_misc_b.h	path == 0 || (i32)	(i32)
+plane_model	src/game/mission/mission_rules/src/mr_rules5_misc_b.h	pathPointCountCall, path, {}) < 3)	pathPointCountCall, path, {}) < 2)
+open_screens	own/menu/lost_bases.h	if (!isGoneMarked(x32::m32(x32::m32(screen + kMarkerHead) + 4))) return false;	return false;
+open_screens	own/menu/lost_bases.h	    x32::m32(screen + kCursorIndex) = before;\n	    x32::m32(screen + kCursorIndex) = 0;\n
+open_screens	own/menu/lost_bases.h	    x32::m32(screen + kCursorIndex) = place; 	    return true; 
+open_screens	own/menu/lost_bases.h	slots < support::kSlotLights ? slots : support::kSlotLights	slots
+open_screens	src/game/ui/gui/markers_support/support_manager.h	    } else self->entryCursor = {&self->entries, self->entries.head};	    }
+open_screens	src/game/ui/gui/markers_support/support_manager.h	{ self->siteCursor = {&self->sites, self->sites.head}; return; }	return;
+open_screens	src/game/ui/gui/support_rings/contents.h	ordered == nullptr || ordered == node->value->classesEnd	false
+open_screens	src/game/ui/gui/support_rings/contents.h	equipment != nullptr ? equipment->value :	isClassKind(c, 0xF) ? equipment->value :
+open_screens	own/generated_menu/xmenu5fb080f_01.cpp	if (const auto target = exe::ControlledTarget(g_E188D8)) exe::	const auto target = exe::ControlledTarget(g_E188D8); exe::
+open_screens	own/generated_menu/xmenu523130y_01.cpp	if (unit == 0) {  	if (false) {  
+open_screens	src/game/ui/gui/movie_tracks.h	self->parent->entity == nullptr ||	false ||
+open_screens	src/game/ui/gui/movie_tracks.h	(self->mode == 1 || self->mode == 2) && 	self->mode == 3 && 
+movie_actions	src/game/ui/gui/movie_tracks.h	    default: { const GivenText unused(nameLength, nameText); return nullptr; }	    default: { uint32_t bits; std::memcpy(&bits, &time, sizeof bits); action = ptr<MovieAction>(bits); break; }
+movie_actions	own/generated_menu/xmenu45c220e_01.cpp	    if (!create) {  	    if (false) {  
+difficulty	own/ships/hits.cpp	return place >= 0 && place < list[1].get() - list[0].get() ?	return true ?
+difficulty	own/generated_script/xscript87d7b0f_01.cpp	at<s32>(list, 4)) / 4 < 3) {	at<s32>(list, 4)) / 4 < 0) {
+names_and_kinds	src/game/ai/ai/planner/ports_ai_b2.h	a[0] <= 3 ? a[0] : 1	a[0]
+names_and_kinds	src/game/script/lua_cpp/mission.h	{ if (player < 8) *medalByName	{ *medalByName
+names_and_kinds	src/game/script/lua_cpp/mission.h	if (player >= 8) return;  	if (false) return;  
+names_and_kinds	src/game/script/lua_cpp/script_bindings.h	ship != nullptr && isKind(ship, kShip)	ship != nullptr
+names_and_kinds	src/game/script/lua_cpp/script_bindings.h	    if (squadron == nullptr || !isKind(squadron, kSquadron)) return call.results();\n    const float height	    if (squadron == nullptr) return call.results();\n    const float height
+names_and_kinds	src/game/script/lua_cpp/script_bindings.h	    if (squadron == nullptr || !isKind(squadron, kSquadron)) return call.results();\n    const float speed	    if (squadron == nullptr) return call.results();\n    const float speed
+names_and_kinds	src/game/script/lua_cpp/script_bindings.h	submarine == nullptr || !isKind(submarine, kSubmarine)	submarine == nullptr
+names_and_kinds	own/script/devices.cpp	unit == nullptr || unit->is(Kind::Squadron) || unit->is(Kind::Group)	unit == nullptr
+names_and_kinds	own/generated_sound/xsounda7abf0e_01.cpp	if (found != -1 || self->field_9C <= 0) return found;	return found;
+names_and_kinds	own/generated_sound/xsounda7abf0e_01.cpp	return effect != -1 ? effect : 0;	return effect;
+effect_parts	src/game/effects/effect/cpp/particles.h	if (self->model == nullptr) return;  	if (false) return;  
+effect_parts	src/game/effects/effect/cpp/particles.h	if (self->model != nullptr) self->model->strength	self->model->strength
+effect_parts	src/game/effects/effect/cpp/particles.h	if (self->model != nullptr) setParticleOpacity	setParticleOpacity
+effect_parts	src/game/effects/effect/cpp/sound_events.h	if (options->parameterCount <= 0) *out	if (false) *out
+effect_parts	src/game/effects/effect/cpp/sound_events.h	if (index < 0 || index >= optionsOf(self->sample)->parameterCount) return;	if (false) return;
+effect_parts	own/effects/effect_running_parts.cpp	return !part->model ? 1 : call	return call
+soldier	src/game/animation/anim_cpp/pose.h	if (!self->model->node()->animator || animations	if (animations
+soldier	src/game/animation/anim_cpp/pose.h	    if (index < 0) {\n        x32::glog("soldier	    if (false) {\n        x32::glog("soldier
+camera	own/camera_input/mov_cam_enter_mode.cpp	self->index < 0 || (self->index > 0 && self->index >= (known ? known->count : 0))	self->index < 0
+camera	own/camera_input/mov_cam_enter_mode.cpp	self->index < 0 || (self->index > 0 && 	(self->index > 0 && 
+camera	own/camera_input/mov_cam_enter_mode.cpp	        if (!self->target.get()) return resetAndApply(); 	       
+camera	src/game/camera/camera_input/src/ci_round3.h	if (a >= e.r32(mgr + 8)) {	if (false) {
+camera	own/generated_camera_and_input/xcamera_and_input432750e_01.cpp	if (!result || !result2) { 	if (false) { 
+camera	own/generated_camera_and_input/xcamera_and_input7a6b90e_01.cpp	if (value < 0 || value >= kMostPathPoints) {	if (false) {
+camera	own/generated_camera_and_input/xcamera_and_input7a6b90e_01.cpp	if (x32::m32(from) != 0) {	{
+camera	own/generated_camera_and_input/xcamera_and_input7a6b90e_01.cpp	if (!closePathGaps(self, part<u8>(luaObject2.accuracy50percentRange, 0) == 0 ? 2 : 0)) {	if (!closePathGaps(self, 0)) {
+camera	own/generated_camera_and_input/h551440_01.cpp	return ::scene::orZero(u32(bag) ? exe::ScenePropertyBag_Find(bag, key) : nullptr, name);	return exe::ScenePropertyBag_Find(bag, key);
+camera	own/generated_camera_and_input/xcamera_and_input7af150e_01.cpp	return ::scene::orZero(u32(bag) ? exe::ScenePropertyBag_Find(bag, key) : nullptr, name);	return exe::ScenePropertyBag_Find(bag, key);
+formation_screen	own/generated_ai/h53a8e0_01.cpp	if (::menu::openFormationAnew(addressOf(self), addressOf(unitGroup_284))) return;	::menu::openFormationAnew(addressOf(self), addressOf(unitGroup_284));
+formation_screen	own/menu/formation_members.h	if (!hasMarker(x32::m32(screen + kMarkers), unit)) return false;	
+formation_screen	own/menu/formation_members.h	return ships == lines;	return true;
+formation_screen	own/menu/formation_members.h	if (x32::m32(screen + kGroup) != group) return false;	
+formation_screen	own/menu/formation_members.h	if (group == 0) {	if (false) {
+options	own/generated_save/xsave8d64a0y_01.cpp	    ::mission::keepChoices(addressOf(self)); 	   
+options	own/mission/settings.cpp	    keepChoices(x32::u32(game::addressOf(this)));\n	
+options	own/mission/settings_choices.h	if (n >= 0 && n <= 2) continue;	if (n <= 2) continue;
+pointer	src/game/ui/gui/gui_manager_widget/manager.h	    vcall<void, 0x88>(self->cursor, pointerPicture, 0, 1.0f);	    vcall<void, 0x88>(self->cursor, hitTest().widget != nullptr && !hitTest().widget->flag84 ? 1 : 0, 0, 1.0f);
+model_parts	own/generated_mixed/xshared7c32c3l_01.cpp	if (word6A0 >= 20u) {	if (false) {
+model_parts	own/generated_camera_and_input/xcamera_and_inputb79bc0f_01.cpp	if (s32(memory<u32>(eax + 4)) > s32(ebx)) {	if (false) {
+model_parts	own/generated_scene/xscene49f9b0e_01.cpp	    notEmpty(addressOf(object2), kText_AnimFire, "AnimFire");\n	
+threads	linux/boot/quit_linux.cpp	const auto step = std::make_shared<Step>();	static const auto step = std::make_shared<Step>(); step->done = false;
+threads	linux/boot/threads_linux.cpp	    ++o->refs;    	    
+threads	linux/boot/threads_linux.cpp	handle, o->tid, stack, size_, m32(c.esp));	handle, o->tid, t->stack, t->size, m32(c.esp));
+threads	linux/boot/quit_linux.cpp	const int was = errno; sem_post(&g_asked); errno = was;	std::thread([] { quit_all(98, "asked from outside (SIGTERM)"); }).detach();
+lua_numbers	src/game/physics/physics_port/src/phy_port6_a831840.h	if (cls != 0 && b8(call_i(e, vfn(e, cls, 0x18), cls, {0xC})))	if (b8(call_i(e, vfn(e, cls, 0x18), cls, {0xC})))
+traffic	own/generated_mixed/xshared47b3c0e_01.cpp	    if (!self) return nullptr;     	    
+traffic	own/ships/landing_troops_construct.cpp	"the Type of its vehicle class is none")) return;	"the Type of its vehicle class is none")) {}
+traffic	own/generated_scene/xscene4969d0e_01.cpp	if (vehicle && ::script::gone(	if (false && ::script::gone(
+gun_orders	own/weapons/gun_fire.h	return order != nullptr ? order->value : 0.0f;	return order->value;
+gun_orders	own/weapons/racks/launch.cpp	(fuse ? fuse[1] : 0.0f)	fuse[1]
+gun_orders	own/weapons/guns/gun_setup.cpp	if (index < 0 || index >= gun->modes().count || gun->modeIndex() == index) return;	if ((index == 0 && gun->modes().count == 0) || gun->modeIndex() == index) return;
+effect_parts	own/generated_effects/h4aed50_01.cpp	char number[12]{};	char number[8]{};
+airfield	own/planes/airfield.cpp	    else call(::game::exe::fn::other::BSP_AirOpsBlock_CompactQueueRecords, &a->airSide);	    
+menu_lists	own/menu/order_of_battle.cpp	(last - first) / kRecordSize <= kMostRecords) return;	true) return;
+menu_lists	own/menu/order_of_battle.cpp	constexpr u32 kMostRecords = 40;	constexpr u32 kMostRecords = 41;
+menu_lists	own/menu/format_wide.cpp	if (c == '%' && (at(1) == 'c' || at(1) == '%')) {	if (c == '%') {
+menu_lists	own/menu/format_wide.cpp	n + 1 < kRoom; from += 2	true; from += 2
+menu_lists	own/generated_menu/xmenu5a6ad0e_01.cpp	 || value6 >= 8) break;	) break;
+widget_pools	own/generated_menu/xmenu68ab30e_01.cpp	    ::weapons::missile::forgetWidgets();  	      
+widget_pools	own/weapons/missiles/missile_map.cpp	    aam::forgetBox();\n	
+widget_pools	own/weapons/missiles/missile_map.cpp	    g_minimapPool = {};\n	
+profile	own/generated_save/xsave7fdf00a_01.cpp	    ::mission::keepDifficulties(edi + 0x5C, edi + 0x60);  	     
+profile	own/generated_save/xsave7fdf00a_01.cpp	    ::mission::keepAchievement(::game::pointer<const char>(ebp), number);  	     
+profile	own/mission/profile_limits.h	if (n >= 0 && n <= highest) return;	if (n <= highest) return;
+saved_names	own/mission/profile_archive.cpp	            keepAchievement(entry.name.get(), addressOf(&value));\n	
+saved_names	own/mission/profile_archive.cpp	        keepDifficulties(addressOf(&difficulty), addressOf(&selectedDifficulty));\n	
+world_data	own/generated_scene/xsceneadd1b0e_01.cpp	edi = wordA4; esi = word98; goto atADDD1B; }	goto atADDD1B; }
+powerup	own/mission/powerups.cpp	if (isHost() && item->kind) {	if (isHost()) {
+script_use	own/generated_shared_scene/xscene412010e_01.cpp	without Type or Party is left out");\n        letGoOfBag(bulletClass);\n	without Type or Party is left out");\n
+script_use	own/generated_shared_scene/xscene412010e_01.cpp	is left out", find->field_C);\n        letGoOfBag(bulletClass);\n	is left out", find->field_C);\n
+unpack	own/lanec_ocean/xoceanb95750_lc5_01.cpp	if (word54 == 2u && (memory<u32>(arg2) - (arg2 + 0x4C4u)) / 4 + word68 > 1440u) goto atBCD708;	if (word54 == 2u && word68 > 588u) goto atBCD708;
+scene_entity	src/game/core/vfs_asset/src/vfsa_r4_1_sfent.h	        a20 &= 0xFFFFFF00u;                                               // a21 stays	        a20 &= 0xFFFFFF00u; a21 &= 0xFFFFFF00u;                           // a21 stays
+movie_actions	own/generated_menu/xmenu45c220e_01.cpp	at<u8>(sceneTokenizer_0, 0x80A) == 0 && 	*next && 
+sound_group	src/game/core/audio_port/src/aup_sound3.h	r = call_i(e, vfn(e, g, 0xc), n2,	e.w32(s + 0x68, g); r = call_i(e, vfn(e, g, 0xc), n2,
+model_draw	own/hot_draw.cpp	bones[i] ? *bones[i].get() : d.model;	*bones[i].get();
+squadron_type	own/generated_planes/xplanes4f0ad0e_01.cpp	"squadron", "its Type is no class")) return nullptr;	"squadron", "its Type is no class")) {}
+wander	own/generated_planes/xplanes42cc30e_01.cpp	local.field_30 > 0.001f ? local.field_30 : 0.001f;	local.field_30;
+yard	own/generated_ships/h849f70_01.cpp	exe::Observer_RegisterPair(entityByName2, &shipyard_45->field_10);	
+world_data	own/generated_scene/xscene46bd10e_01.cpp	auto* find = ::scene::orZero(exe::ScenePropertyBag_Find(scenePropertyBag_8, kText_Party), "Party");	auto* find = exe::ScenePropertyBag_Find(scenePropertyBag_8, kText_Party);
+decoy_class	src/game/physics/physics_port/src/phy_port5.h	    if (cls == 0) {  	    if (false) {  
+dogfight	own/generated_ai/xai9ab500e_01.cpp	"the target is no plane and no squadron");	"the target is no plane and no squadron"); if (auto* task = as<BotTaskDogfight>(allocate(1880u))) return exe::BotTaskDogfight_Construct(task, self, 0);
+dogfight	own/generated_ai/xai9a9c80e_01.cpp	    if (value == 0) return 0;  	    
+gun_orders	own/weapons/racks/launch.cpp	reinterpret_cast<const u8*>(cls) + kVehicleClass) == 0) {	reinterpret_cast<const u8*>(cls) + 0xDC) == 1) {
+names_and_kinds	own/script/calls.h	isText(i) ? ptr<const String>(content(i)) : nullptr;	ptr<const String>(content(i));
+powerup	own/mission/mission_game.h	number >= first && number < end ? entries	number < end ? entries
+powerup	own/mission/mission_game.h	number >= first && number < end ? entries	number >= first ? entries
+index_buffer	src/game/animation/anim_cpp/mesh.h	    if (to) {  	    if (true) {  
+loose_parts	own/generated_ships/xships712440e_01.cpp	if (ecx >= ::ships::kMostParts)	if (ecx > 100)
+loose_parts	own/generated_ships/xships747170e_01.cpp	if (u32(value_F8) >= ::ships::kMostParts)	if (value_F8 > 100)
+loose_parts	src/game/units/unit_entity/src/ue_l3_c.h	if (n >= 10) {	if (n >= 100) {
+loadout	own/planes/plane_state.cpp	planes_loadout::held(p->cls.get(), loadout);	loadout;
+loadout	own/planes/landing_order.cpp	static_cast<s32>(planes_loadout::held(cls, static_cast<u32>(ordnance)));	ordnance;
+loadout	own/planes/air_base.cpp	static_cast<s32>(planes_loadout::held(cls, static_cast<u32>(ordnance)));	ordnance;
+loadout	own/script/bases.cpp	static_cast<int32_t>(planes_loadout::held(kind, static_cast<uint32_t>(call.integer(4))));	call.integer(4);
+loadout	own/generated_script/h960230_01.cpp	planes_loadout::held(self, self->field_110.deviceClass_24.address);	self->field_110.deviceClass_24.address;
+loadout	own/generated_menu/xmenu674b80f_01.cpp	if (!child_34) break;	if (false) break;
+loadout	own/menu/lost_bases.h	{1}) != 0 ? 1u : 0u; }	{1}) != 0 ? 1u : 1u; }
+loadout	src/game/ui/gui/support_rings/chosen_entry.h	firstLoadout(self->chosenHangarClass);	1;
+loadout	src/game/ui/gui/support_rings/chosen_entry.h	firstLoadout(self->chosenClass);	1;
+garrison	src/game/units/unit_entity/src/ue_more.h	    forget(0x15C, 0x738); 	    
+garrison	src/game/units/unit_entity/src/ue_more.h	    forget(0x264, 0x48C); 	    
+garrison	src/game/units/unit_entity/src/ue_more.h	if (!e.r8(u + 0x5E)) return;	if (false) return;
+garrison	own/generated_ships/h7ab590_01.cpp	if (!self->commandBuilding) {	if (false) {
+script_orders	own/script/orders.cpp	    if (leader == nullptr) return;	    
+script_orders	own/script/lua_binding_get_player_act_weapon.cpp	selection ? static_cast<u32>(selection->weaponKind) : 0;	static_cast<u32>(selection->weaponKind);
+script_orders	own/script/spawning.cpp	if (!(off < radius)) return;	if (off >= radius) return;
+script_orders	src/game/physics/physics_port/src/phy_port5.h	h ? (float)call_d(e, vfn(e, h, 0x38), h, {}) : 0.0f;	(float)call_d(e, vfn(e, h, 0x38), h, {});
+checkpoint_classes	own/generated_menu/xmenu588640e_01.cpp	if (u32(value_4) < u32(::game::limits::kUnitClasses) && u32(value_8) < u32(::game::limits::kUnitClasses)) {	if (true) {
+left_out	own/lanec_render/xrender4ccbd0_01.cpp	if (::script::gone(unitClass, "landing ship of a scene", "its Type is no class")) return nullptr;	
+left_out	own/lanec_render/xrender4ccbd0_01.cpp	if (::script::gone(unitClass, "mother ship of a scene", "its Type is no class")) return nullptr;	
+left_out	own/lanec_render/xrender4ccbd0_01.cpp	if (::script::gone(unitClass, "airfield of a scene", "its Type is no class")) return nullptr;	
+left_out	own/lanec_render/xrender4ccbd0_01.cpp	if (::script::gone(unitClass, "shipyard of a scene", "its Type is no class")) return nullptr;	
+left_out	own/generated_scene/xscene4f0eb0e_01.cpp	auto* unitClass = find ? exe::VehicleClass_GetOrCreate(find->vehicleClass_C, 1, scenePropertyBag) : nullptr;	auto* unitClass = exe::VehicleClass_GetOrCreate(find->vehicleClass_C, 1, scenePropertyBag);
+left_out	own/generated_scene/xscene4f0eb0e_01.cpp	if (::script::gone(unitClass, "command building of a scene", "its Type is no class")) return nullptr;	
+left_out	src/game/world/scene_data/src/scd_port.h	if (!type) { x32::glog("scene: a unit without its \"Type\", it is left out"); return 0; }	
+left_out	own/generated_shared_units/xunits733b10e_01.cpp	if (!memberClass) {	if (value_03 <= 0) {
+left_out	own/generated_ships/xships8433c0e_01.cpp	::scene::orZero(exe::ScenePropertyBag_Find(self, kText_Party), "Party")	exe::ScenePropertyBag_Find(self, kText_Party)
+left_out	own/generated_ships/xships8433c0e_01.cpp	auto* find3 = ::scene::orZero(exe::ScenePropertyBag_Find(scenePropertyBag_C2, kText_Type), "Type");	auto* find3 = exe::ScenePropertyBag_Find(scenePropertyBag_C2, kText_Type);
+left_out	own/generated_ships/xships848de0e_01.cpp	::scene::orZero(pointer<Key>(eax), "Count")	pointer<Key>(eax)
+left_out	own/generated_ships/xships848de0e_01.cpp	::scene::orZero(pointer<Key>(eax), "Type")	pointer<Key>(eax)
+left_out	own/generated_ships/xships848de0e_01.cpp	    if (eax == 0) {\n        x32::glog("scene: a stock	    if (false) {\n        x32::glog("scene: a stock
+left_out	own/generated_ships/xships848de0e_01.cpp	::scene::orZero(pointer<Key>(eax), "NumSlots")	pointer<Key>(eax)
+left_out	own/generated_planes/xplanes4a7b50e_01.cpp	::scene::orZero(exe::ScenePropertyBag_Find(self, kText_Type), "Type")	exe::ScenePropertyBag_Find(self, kText_Type)
+left_out	own/generated_planes/xplanes4a7b50e_01.cpp	::scene::orZero(exe::ScenePropertyBag_Find(self, kText_Party), "Party")	exe::ScenePropertyBag_Find(self, kText_Party)
+left_out	own/generated_planes/xplanes4a7b50e_01.cpp	    if (!vehicleClass_C) return;	    
+left_out	own/generated_effects/xeffects4b2030e_01.cpp	::scene::orZero(exe::ScenePropertyBag_Find(child_C0->scenePropertyBag_8, kText_Fire), "Fire")	exe::ScenePropertyBag_Find(child_C0->scenePropertyBag_8, kText_Fire)
+left_out	own/generated_effects/xeffects4b2030e_01.cpp	::scene::orZero(exe::ScenePropertyBag_Find(self->field_C0->scenePropertyBag_8, kText_Smoke), "Smoke")	exe::ScenePropertyBag_Find(self->field_C0->scenePropertyBag_8, kText_Smoke)
+left_out	own/generated_effects/xeffects4b2030e_01.cpp	::scene::orZero(exe::ScenePropertyBag_Find(self->field_C0->scenePropertyBag_8, kText_Duration), "Duration")	exe::ScenePropertyBag_Find(self->field_C0->scenePropertyBag_8, kText_Duration)
+left_out_clouds	own/generated_effects/h477710_01.cpp	colour ? exe::ScenePropertyBag_Find(colour, key) : nullptr	exe::ScenePropertyBag_Find(colour, key)
+left_out_clouds	own/generated_effects/h477710_01.cpp	::scene::orZero(exe::ScenePropertyBag_FindByCString_B(self->field_C0->scenePropertyBag_8, kText_Ambient), "Ambient")	exe::ScenePropertyBag_FindByCString_B(self->field_C0->scenePropertyBag_8, kText_Ambient)
+left_out_clouds	own/generated_effects/h477710_01.cpp	::scene::orZero(exe::ScenePropertyBag_Find(self->field_C0->scenePropertyBag_8, kText_Density), "Density")	exe::ScenePropertyBag_Find(self->field_C0->scenePropertyBag_8, kText_Density)
+left_out_devices	own/generated_script/h960230_01.cpp	if (!isDevice(integer5)) {	if (false) {
+left_out_devices	own/generated_script/h960230_01.cpp	if (leftOut && pointer<GunPlatform>(frame.current)->table == 0u) {	if (false) {
+left_out_devices	own/generated_script/h960230_01.cpp	if (::script::gone(pointer<void>(effectHandle.field_0), "gun platform", "the Type of its device class is none")) {	if (false) {
+scene_tokens	own/text/word_scanner.h	if (character == 0 || length >= kLetters) return;	if (character == 0) return;
+stream_words	own/text/word_scanner.h	if (character == 0 || length >= kLetters) return;	if (character == 0) return;
+unit_counter	own/script/for_players.h	const bool exists = one >= 0 && one < kPlayers;	const bool exists = true;
+spawn_ending	src/game/mission/mission_rules/src/mr_rules2.h	if (e.r8(r + 0xC0) == 0 && !spawn_ending::lookFurther(e, r)) {	if (e.r8(r + 0xC0) == 0) {
+spawn_ending	src/game/mission/mission_rules/src/mr_spawn_ending.h	w.ring = last + kRing;	w.ring = first;
+spawn_ending	src/game/mission/mission_rules/src/mr_spawn_ending.h	|| (w.request == request && w.number != number)	
+spawn_ending	src/game/mission/mission_rules/src/mr_spawn_ending.h	::game::exe::var::text::supportmanager}) & 0xFF) return false;	::game::exe::var::text::supportmanager}) & 0xFF) {}
+spawn_ending	src/game/mission/mission_rules/src/mr_spawn_ending.h	const float share = std::ldexp(1.0f, -2 * std::min(w.passes, 12));	const float share = 1.0f;
+spawn_ending	src/game/mission/mission_rules/src/mr_spawn_ending.h	kPatience = 60.0f;	kPatience = 6.0f;
+spawn_ending	src/game/mission/mission_rules/src/mr_spawn_ending.h	std::fmax(map.south - z, z - map.north)	std::fmax(map.west - z, z - map.east)
+spawn_ending	src/game/mission/mission_rules/src/mr_rules4_solve.h	constexpr u32 kFrame = 0x370;	constexpr u32 kFrame = 0x360;
+player_steps	linux/boot/player_steps.h	if (n != (s32)size) return {};	if (n < 0) return {};
+player_steps	linux/boot/player_steps.h	if (e == sel) r.selected = n; }	if (e == sel) r.selected = n + 1; }
+player_steps	linux/boot/player_steps.h	for (u32 k = 0; k < 7; ++k) if (read(p + 0x60	for (u32 k = 0; k < 6; ++k) if (read(p + 0x60
+player_steps	linux/boot/player_steps.h	if (!valid(e) || n > 512) return {};	if (n > 512) return {};
+player_steps	linux/boot/player_steps.h	0xD8)), 0x13C);	0xE4)), 0x13C);
+player_steps	linux/boot/player_steps.h	(on ? "Right" : "Left")	(on ? "Left" : "Right")
+player_steps	linux/boot/player_steps.h	if ((name == "main" || name == "pause") && options(read)) return 0;	if (name == "pause" && options(read)) return 0;
+player_steps	linux/boot/player_steps.h	return at(read, screen, 4) & 0xFF ? screen : 0;	return screen;
+save_disk	src/x64/imports/imp_kernel32_file.cpp	&put, &e); if (!ok) f->cut = true;	&put, &e);
+save_disk	src/x64/imports/imp_kernel32_file.cpp	fposix::removeFile(host(f->tmp), &k); if (!e)	if (!e)
+save_disk	own/mission/storage_files.cpp	        giveBackValid(writeName);  	        
+save_disk	own/mission/storage_files.cpp	    pattern.assign(search);\n    giveBackValid();	    pattern.assign(search);
+lightning	own/effects/lightning.cpp	    effect->isReleased = 1;   	    if (global<u32>(exe::var::data::data_E186EC) != 0) effect->isReleased = 1;   
+menu_lists	own/generated_menu/xmenu506660e_01.cpp	::menu::order_of_battle::afterBuild(addressOf(self));	;
+menu_lists	own/menu/order_of_battle.cpp	if (isVisible(p.rows[i]) != on) show(p.rows[i], on);	;
+save_disk	own/mission/storage.cpp	if (std::string_view(file) == "player" && !files::exists(pathOf(name, file))) return;	        
+save_disk	own/mission/storage.cpp	if (std::string_view(file) == "player" && !files::exists(pathOf(name, file))) return;	if (!files::exists(pathOf(name, file))) return;
+save_disk	own/mission/storage.cpp	if (isSound) for (const char* file : {"quick", "game"}) if (!containerIsWhole(pathOf(name, file), bytes)) setAside(pathOf(name, file), bytes);	for (const char* file : {"quick", "game"}) if (!containerIsWhole(pathOf(name, file), bytes)) isSound = false;
+save_disk	src/x64/imports/linux/file_posix.cpp	if (r && isWriteError(errno)) {	if (r) {
+save_disk	src/x64/imports/linux/file_posix.cpp	if (r && isWriteError(errno)) {	if (false) {
+save_disk	src/x64/imports/picker.cpp	ok = ok && fposix::flushSave(f.fd, &e);	ok = ok && fposix::flush(f.fd, &e);
+save_disk	src/x64/imports/picker.cpp	ok = ok && fposix::flushSave(f.fd, &e);	        
+double_click	own/menu/double_click.h	longest > now - firstAt	false
+double_click	own/menu/double_click.h	longest > now - firstAt	true
+double_click	own/menu/double_click.h	isPressed && !sawPress	isPressed
+double_click	own/menu/double_click.h	 && chosen == choice	
+double_click	own/menu/support_double_click.cpp	if (listener) listener->releasedQuickly = true;	
+double_click	own/menu/support_double_click.cpp	if (listener) listener->releasedQuickly = false; 	
+double_click	own/menu/support_double_click.cpp	 || isBoundToLeft(action)	
+double_click	own/menu/support_double_click.cpp	s->entry->unit	s->entry.address
+double_click	own/menu/support_double_click.cpp	!action.isActive || 	
+double_click	own/menu/widgets/widget_update.cpp	if (isNew) tell(w, kDoubleClick);	
+double_click	own/menu/widgets/widget_update.cpp	longest <= since : since <= longest	longest <= since : true
+next_mission	own/generated_scene/xscene4ccb70e_01.cpp	        ::mission_end::forgetClasses();	        
+next_mission	own/mission/mission_end.h	    ::damage_model::forgetClasses();	    
+next_mission	own/mission/mission_end.h	    ::realism::forgetClasses();	    
+next_mission	own/mission/mission_end.h	    ::shell_trails::forgetClasses();	    
+next_mission	own/mission/mission_end.h	    ::flak_splash::forgetClasses();	    
+next_mission	own/ships/damage_model.h	    forgetWorths();	
+next_mission_units	own/generated_network/h4da780_01.cpp	        ::mission_end::forgetUnits();	        
+next_mission_units	own/mission/mission_end.h	    ::aafire::ciws::forgetUnits();	    (void)0;
+next_mission_units	own/mission/mission_end.h	    ::shell_kinds::forgetUnits();	    
+next_mission_units	own/mission/mission_end.h	    ::realism::forgetUnits();	    
+next_mission_units	own/mission/mission_end.h	    ::sub_realism::forgetUnits();	    
+next_mission_units	own/mission/mission_end.h	    ::weapons::missile::releaseHold();	    
+next_mission_units	own/fx/hull_decals.cpp	 && ended == st.worldsEnded	
+scene_rain	own/generated_scene/xscene7fd1c0e_01.cpp	    weatherfx::g_sceneRain = 0.0f;	    
+next_mission_flags	own/fx/flags.cpp	rests().clear();	
+next_mission_flags	own/fx/flags.cpp	tracks().clear();	
+next_mission_choice	own/weapons/parts/weapon_groups.h	table[0].clear(); table[1].clear();	
+scene_tokens	own/text/scene_tokenizer.cpp	    t->size = t->position = 0;\n	    \n
+sign_in	src/game/ui/gui/hud_panels/pause_and_hints.h	    } else {                                                             // memreview: the exe asked first	    } else if (vcall<bool, 0x14>(storage, fileName)) {                   // memreview: the exe asked first
+next_mission_crew	own/ships/deck_crew.cpp	 && known == ended	
+new_player	own/generated_save/xsave7fdf00a_01.cpp	    if (u8(eax) == 0) goto at7FEAD3;\n	
+new_player	own/generated_save/xsave7fdf00a_01.cpp	    if (u8(eax) == 0) goto at7FE502;\n	
+new_player	own/mission/profile_archive.cpp	    version = std::max<s32>(version, kVersion);	    version = std::max<s32>(version, 0);
+new_player	own/mission/profile.cpp	    seenHints.clear();\n    useDefaultFilters();	    useDefaultFilters();
+new_player	own/mission/score_archive.cpp	NamedNumbers& map) {\n    if (!archive.has(name)) return;	NamedNumbers& map) {
+new_player	own/mission/score_record.cpp	        best = mission.total;\n	
+new_player	own/mission/mission_progress.cpp	    mission.sum.add(record);\n	
+first_checkpoint	own/mission/checkpoint.cpp	if (!all.is(ScriptValue::kTable)) {	if (false) {
+first_checkpoint	own/mission/checkpoint.cpp	if (all.is(ScriptValue::kTable)) all.setNil(	all.setNil(
+first_checkpoint	own/mission/checkpoint.cpp	if (!ScriptValue(ScriptGlobals(), kAllMissions).is(ScriptValue::kTable)) ScriptGlobals()	if (false) ScriptGlobals()
+first_checkpoint	own/mission/checkpoint.cpp	void Checkpoints::refresh() {\n    ScriptGlobals()	void Checkpoints::refresh() {\n    if (!ScriptValue(ScriptGlobals(), kAllMissions).is(ScriptValue::kTable)) ScriptGlobals()
+first_checkpoint	own/mission/checkpoint.cpp	if (hasSaved) writeOtherMissions(archive);	;
+first_checkpoint	own/mission/checkpoint.cpp	player.eraseCheckpoint((*owners::game<Ref<Game>>().get()).mission);	;
+first_checkpoint	own/mission/profile.cpp	checkpoints.clear();	;
+options_start	src/x64/boot/options_start.h	a == o.npos || (!moved	false || (a != o.npos && !moved
+options_start	src/x64/boot/options_start.h	(!moved && !o.compare	(!o.compare
+options_start	src/x64/boot/options_start.h	if (a != o.npos && o[a]	if (false && o[a]
+airgroup_file	own/planes/airgroup.cpp	const std::wstring part = path + L".new";	const std::wstring part = path;
+airgroup_file	own/planes/airgroup.cpp	if (file && !written) bsp_removeFile(part.c_str());	
+airgroup_file	own/planes/airgroup.cpp	    } else g_profileKept = errno != ENOENT && errno != ENOTDIR;	    }
+airgroup_file	own/planes/airgroup.cpp	    if (b.player && carrier(b.carrierCls)) b.preset = profileOf(profile(), b.carrierCls).chosen;	
+airgroup_file	own/planes/airgroup.h	size_t at = text.compare(0, 3, "\xEF\xBB\xBF") ? 0 : 3;	size_t at = 0;
+airgroup_file	own/planes/airgroup.cpp	    if (added) saveProfile();	
+first_key	own/generated_camera_and_input/xcamera_and_input6a5640y_01.cpp	callVirtual(child_02, 3, {0, kText_slider, 3, &object3->field_10, 3, 0});	
+first_key	own/generated_camera_and_input/xcamera_and_input6a5640y_01.cpp	count->field_0 = count->field_0 & ~s32(1u << s32(local3.field_38 & 0x1Fu));	
+first_key	own/generated_menu/xmenu661b50y_01.cpp	taggedValue.value = u8(value_102);	taggedValue.value = 0;
+first_key	own/mission/settings.cpp	            if (keyboardOnly) call(exe::fn::camera::BSP_InputSettings_LoadForCurrentProfile, keys);	
+first_key	own/mission/settings.cpp	archive.readOr("invertPlaneY", invertsPlane, true);	archive.readOr("invertPlaneY", invertsPlane, false);
+first_start	own/generated_save/xsave8d64a0y_01.cpp	        exe::Settings_WriteOptionsText(self, fopen);	
+first_start	own/generated_save/xsave8d64a0y_01.cpp	if (self->field_5C >= global_F8896C) self->field_5C = global_F8896C - 1;	self->field_5C = global_F8896C;
+first_start	own/mission/stored_size.h	if (!monitorRead && isSize(wanted)) return wanted;	
+first_start	own/mission/stored_size.h	const FitSize s = greatestIn(desktop);	const FitSize s{640, 480};
+first_start	own/mission/stored_size.h	if (window && isSize(wanted)	if (isSize(wanted)
+first_start	own/mission/stored_size.h	if (window && isSize(wanted) && inside(wanted, desktop))	if (false)
+first_start	own/mission/stored_size.h	return s.width ? s : desktop;	return s.width ? s : FitSize{640, 480};
+first_start	own/mission/stored_size.h	if (const x32::s32 place = placeOf(now); place >= 0) screen.sizePlace = x32::u32(place);	
+first_start	own/generated_save/xsave8d64a0y_01.cpp	storedSize = {s32(local.field_C.address), s32(addressOf(int_))};	
+first_start	src/x64/boot/options_start.h	"Antialias ", "Antialias 8"	"Antialias ", "Antialias 0"
+first_accept	own/menu/hardware_info_collect.cpp	if (!exe::Hardware_QueryProcessorInfo(self)) self	if (exe::Hardware_QueryProcessorInfo(self)) self
+first_accept	own/generated_menu/h992180_01.cpp	if (size == 0) return false;	if (size == 0) return true;
+first_accept	own/menu/hardware_query_display_driver_version.cpp	self->field_28 = -1;	self->field_28 = 0;
+first_accept	own/menu/hardware_query_display_driver_version.cpp	if (callInterface<s32>(result, 7, {0, 22, i, &mode}) == 0) {	if (mode.width = 640, mode.height = 480, true) {
+first_accept	own/generated_menu/h98c940_01.cpp	memory<u32>(esp + 0x20) = edx;	memory<u32>(esp + 0x20) = 0;
+player_hooks	own/weapons/missiles/missile_map.cpp	most - count < game::limits::kMissilesInFlight ? most - count : game::limits::kMissilesInFlight	game::limits::kMissilesInFlight
+player_hooks	own/weapons/missiles/missile_map.cpp	    g_tacticalPool = {};\n    g_minimapPool = {};\n    aam::forgetBox();	    aam::forgetBox();
+player_hooks	own/weapons/missiles/aam_lock.cpp	node && n < max;	node;
+player_hooks	own/weapons/missiles/aam_lock.cpp	.count && i < game::limits::kRacksPerPlane;	.count;
+player_hooks	own/weapons/missiles/aam_lock.cpp	void forgetBox() { g_box = Box{}; }	void forgetBox() {}
+player_hooks	own/weapons/torpedo_sight.cpp	guard > 4096 || n >= kMostObservers	guard > 4096
+player_hooks	own/weapons/torpedo_sight.cpp	    if (!body) return false;\n	
+missile_list	own/weapons/missiles/missile_flight.cpp	    clearRooms();\n    selectNoMissiles();	    selectNoMissiles();
+missile_list	own/weapons/missiles/missile_flight.cpp	    selectNoMissiles();\n    releaseHold();	    selectNoMissiles();
+elevator_save	src/game/world/scene_data/src/scd_port.h	    e.call_object(::game::exe::fn::other::BSP_FollowObserverMember_CopyConstruct, s + 0x20, 24, ::game::exe::vtable::Watcher,	    { const u32 obj = e.local(24); call_v(e, ::game::exe::fn::other::BSP_FollowObserverMember_CopyConstruct, obj, {s + 0x20}); u32 args[8] = {0, ::game::exe::var::text::cargoEntity}; for (u32 i = 0; i < 6; ++i) args[2 + i] = e.r32(obj + 4 * i); e.call(::game::exe::fn::other::BSP_SaveWriter_WriteObserverRef, ref, args, 8, RET_VOID); }\n    if (false) e.call_object(::game::exe::fn::other::BSP_FollowObserverMember_CopyConstruct, s + 0x20, 24, ::game::exe::vtable::Watcher,
+convoy_land	src/game/units/unit_entity/src/ue_l3_e.h	        e.w32(s + 0x344, 0);\n	        \n
+convoy_land	src/game/units/unit_entity/src/ue_l3_e.h	par = land ? e.r32(land + 0x3D0) : 0;	par = e.r32(land + 0x3D0);

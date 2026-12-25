@@ -446,44 +446,6 @@ MaterialPassRoot* MaterialPassRoot_Construct(MaterialPassRoot* self) {
     return self;
 }
 
-// B17E10
-// to polish: 4 places without a name
-s32 Material_RegisterParameter(Material* self, Object_18* object, s32 arg2, s32 arg3, s32 arg4) {
-    if (!self->shader) return 0;
-    auto* object2 = &self->parameters;
-    if (object2 == advance(object2, self->parameters.field_80 * 4)) {
-        return callVirtual<s32>(self->shader.get(), 4, {self, 0, object, arg2, arg3, arg4});
-    }
-    auto* object3 = object2;
-    s32 value = 0;
-    for (;;) {
-        auto* child_0 = object3->field_0.get();
-        const s32 value_0 = object->field_0;
-        const s32 value_02 = child_0->field_0;
-        if (value_02 == value_0) {
-            s32 stricmp{};
-            if (value_02 == 0) {
-                stricmp = value_0 != 0 ? -1 : 0;
-            }
-            else if (value_0 == 0) {
-                stricmp = 1;
-            }
-            else {
-                stricmp = exe::stricmp(child_0->field_4, object->field_4);
-            }
-            if (stricmp == 0) break;
-        }
-        ++value;
-        object3 = advance(object3, 4);
-        if (object3 == advance(object2, object2->field_80 * 4)) {
-            return callVirtual<s32>(self->shader.get(), 4, {self, 0, object, arg2, arg3, arg4});
-        }
-    }
-    if (value == -1) return callVirtual<s32>(self->shader.get(), 4, {self, 0, object, arg2, arg3, arg4});
-    const s32 value2 = at<s32>(&self->parameters, value * 4);
-    return callVirtual<s32>(self->shader.get(), 4, {self, value2, object, arg2, arg3, arg4});
-}
-
 // B188A0
 // to polish: 3 places without a name
 void ShaderOwner_UnloadTextureSlots(ShaderOwner* self) {
@@ -507,7 +469,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::SceneRenderCommand_Execute), "auto_render", "SceneRenderCommand_Execute", GAME_MEMBER(SceneRenderCommand_Execute)},
     {EXE_ROW(fn::scene::beginLight), "auto_render", "LightingRecord_Initialize", GAME_MEMBER(LightingRecord_Initialize)},
     {EXE_ROW(fn::render::startRoot), "auto_render", "MaterialPassRoot_Construct", GAME_MEMBER(MaterialPassRoot_Construct)},
-    {EXE_ROW(fn::render::addParameter), "auto_render", "Material_RegisterParameter", GAME_MEMBER(Material_RegisterParameter)},
     {EXE_ROW(fn::render::ShaderOwner_UnloadTextureSlots), "auto_render", "ShaderOwner_UnloadTextureSlots", GAME_MEMBER(ShaderOwner_UnloadTextureSlots)},
 };
 extern "C" const x32::Fn k3a_00B13630 = GAME_CDECL(RendererRecords_CopyTail); extern "C" void k3_00B13630(x32::Cpu& c) { k3a_00B13630(c); }   // K3 direct target

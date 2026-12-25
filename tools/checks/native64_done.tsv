@@ -15,6 +15,7 @@ input/device_owner	Device history and mouse travel
 input/action_owner	Binding edits, code ranges and listener timing
 camera_input/camera_owner	Vehicle turn limits and camera zoom pose
 ships/leak_curve.h	Leak spacing, flow curve and water zones
+ships/role_state.h	Role owner of a unit: last hit, cost, group, visibility
 ships/unit_state.h	Times of a unit: shots, spread of the salvo, border
 ships/wake.h	Wake samples, lock, index and displacement
 ships/repair_orders.h	Crew, damage timers, failure and effect buffers and section points

@@ -1,0 +1,156 @@
+{
+ "unit": "mig17f_plaaf",
+ "template": "planes/us/F86F2.MMOD",
+ "out": "models/planes/japan/mig17f_plaaf.mmod",
+ "fus_w": 0.85,
+ "tail_z": -3.3,
+ "items": {
+  "AileronL": [
+   "ctrl:aileron_l"
+  ],
+  "AileronR": [
+   "ctrl:aileron_r"
+  ],
+  "ElevatorL": [
+   "ctrl:elevator:L"
+  ],
+  "ElevatorR": [
+   "ctrl:elevator:R"
+  ],
+  "Rudder": [
+   "ctrl:rudder"
+  ],
+  "FlapL": [
+   "anim:Flap_L"
+  ],
+  "FlapR": [
+   "anim:Flap_R"
+  ],
+  "FrontGear": [
+   "anim:gear_nose",
+   "gearproc:nose"
+  ],
+  "FrontGearDoor": [
+   "drop"
+  ],
+  "Fuselage:Fuselage": [
+   "glass"
+  ],
+  "Fuselage:CockpitIn": [
+   "keep_shift"
+  ],
+  "Fuselage:CockpitOut": [
+   "crew"
+  ],
+  "GearDoorL": [
+   "drop"
+  ],
+  "GearDoorR": [
+   "drop"
+  ],
+  "GearL": [
+   "anim:gear_l",
+   "gearproc:main"
+  ],
+  "GearR": [
+   "anim:gear_r",
+   "gearproc:main"
+  ],
+  "Tail": [
+   "body:fus",
+   "body:tail"
+  ],
+  "WingL": [
+   "body:wing_l"
+  ],
+  "WingR": [
+   "body:wing_r"
+  ]
+ },
+ "gear_proc": {
+  "_note": "GLB has the gear modelled into 'body' (wheels 0.78/0.58 m, doors open, never retracts): cut out; procedural MiG-17F gear, main 660x160, nose 480x200, track 3.85 m",
+  "cut": [
+   {
+    "box": [
+     1.75,
+     -2.1,
+     1.0,
+     2.4,
+     -0.55,
+     2.4
+    ],
+    "below": -0.75,
+    "mirror": true
+   },
+   {
+    "box": [
+     -0.36,
+     -2.1,
+     2.95,
+     0.36,
+     -1.0,
+     4.6
+    ],
+    "below": -1.3
+   }
+  ],
+  "main": {
+   "pivot": [
+    1.925,
+    -0.53,
+    1.65
+   ],
+   "axle": [
+    -1.52,
+    1.65
+   ],
+   "wheel": [
+    0.66,
+    0.145
+   ],
+   "leg": 0.04,
+   "fork": [
+    0.003,
+    0.007
+   ],
+   "stow": {
+    "roll": 90.8,
+    "yaw": 0.4,
+    "twist": -1.0,
+    "shift": [
+     -0.001,
+     -0.001,
+     0.003
+    ]
+   }
+  },
+  "nose": {
+   "pivot": [
+    0,
+    -0.893,
+    3.85
+   ],
+   "axle": [
+    -1.61,
+    3.85
+   ],
+   "wheel": [
+    0.48,
+    0.2
+   ],
+   "leg": 0.045,
+   "stow": {
+    "roll": 90,
+    "shift": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "still": [
+  "FlapL",
+  "FlapR"
+ ]
+}

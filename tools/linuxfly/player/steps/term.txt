@@ -1,0 +1,3 @@
+# the desktop ends the game (log out, kill): player_fly.sh sends SIGTERM at this mark
+mark ready for SIGTERM
+quit 60

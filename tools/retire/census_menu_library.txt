@@ -1,0 +1,48 @@
+# census_menu_library.txt - input only (input_script_linux.cpp), for linux_flights.txt. The profile signs in by itself (xlive_stub.ini mode=auto), so the first page is the main menu: no Return at the title.
+# The entries of the main menu below SINGLE PLAYER but OPTIONS: each one opened, two steps down, one page opened, back.
+state 5 60
+w 5
+mark second entry
+key Down
+w 1
+key Return
+w 5
+key Down
+w 1
+key Return
+w 4
+key Down
+w 1
+key Return
+w 4
+key Down
+w 1
+key Escape
+w 3
+key Escape
+w 3
+key Escape
+w 3
+mark fourth entry
+key Down
+w 1
+key Down
+w 1
+key Return
+w 5
+key Down
+w 1
+key Return
+w 4
+key Escape
+w 3
+key Escape
+w 3
+mark fifth entry
+key Down
+w 1
+key Return
+w 5
+key Escape
+w 3
+end

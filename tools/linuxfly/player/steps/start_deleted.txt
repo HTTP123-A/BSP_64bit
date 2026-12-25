@@ -1,0 +1,23 @@
+# the only profile deleted on the profile screen (Delete, YES), a new one made (kind profile)
+strict
+state 2 60
+w 12
+mark profile screen: the profile deleted
+key Delete
+w 1
+key Left
+w 1
+key Return
+w 1
+mark a new name
+text Halsey
+w 1
+key Return
+w 14
+mark title: Return
+key Return
+state 5 60
+w 8
+screen main 1 60
+w 2
+mark main menu

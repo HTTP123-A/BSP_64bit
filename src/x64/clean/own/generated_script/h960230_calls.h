@@ -101,7 +101,7 @@ inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callV
 inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline String* NativeString_Assign(Word self, Word a1) { return callVia<String*>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, game::exe::fn::nativeString::equalsCStringInsensitive, self, {a1}); }
-inline s32 NativeString_Duplicate(Word self) { return callVia<s32>(k3_00438E40, game::exe::fn::other::BSP_NativeString_Duplicate, self); }
+inline s32 NativeString_Duplicate(Word self) { return callVia<s32>(k3_00438E40, game::exe::fn::text::duplicateOnHeap, self); }
 inline s32 function_440580(Word self, Word a1) { return callVia<s32>(k3_00440580, game::exe::fn::shared::fn_440580, self, {a1}); }
 inline s32 function_441F30(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00441F30, game::exe::fn::other::fn_441F30, self, {a1, a2, a3, a4}); }
 inline s32 DeviceClass_ResolveFromLua(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::weapons::BSP_DeviceClass_ResolveFromLua, self, edx_); }

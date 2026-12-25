@@ -31,7 +31,7 @@ s32 AutoTest_WatchdogThread(u32) {
     }
     const s32 fopen = exe::fopen(kText_crash_log, s32(game::exe::var::rdata::rdata_CE3A2C));
     if (fopen != 0) {
-        exe::function_BF80FD();
+        exe::function_BF80FD(fopen, game::exe::var::rdata::rdata_CE3A14 /* "Timed out.\n" */);
         exe::function_BF8081(fopen);
     }
     const s32 result = call<s32>(imported(kImport_GetCurrentProcess), 0);

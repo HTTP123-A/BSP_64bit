@@ -1,0 +1,20 @@
+# ship (file name without extension, lower case)	x	y	z	radius m	reason (judged from Blender renders at 30-45 m, 23.12 B20.11: not see-through from outside)
+stereg_ultra	-0.1	7.6	-28.3	3	aft-facing 38 m2 loop: deck/hangar recess, closed in the aft render
+stereg_ultra	-2.4	11.1	-15.1	3	inner longitudinal wall 92 m2, the side render shows a closed superstructure side
+stereg_ultra	2.0	11.1	-15.1	3	same, starboard
+stereg_ultra	0	-0.8	-39.2	3	keel / stern bottom 24 m2 at coarse LODs, underwater
+stereg_ultra	-1.8	16.6	4.1	2	1.4 m2 window-size
+stereg_ultra	0.8	16.6	4.6	2	1.4 m2 window-size
+kilmuir_ultra	4.6	5.2	-42	3	stern recess, solid transom + boat in the render
+kilmuir_ultra	-4.6	5.1	-40	3	stern recess, solid transom + boat in the render
+kirov_ultra	-6.3	18.5	-16.6	2	1 m2 window-size
+kirov_ultra	-5.3	24.7	-16.7	2	1 m2 window-size
+kirov_ultra	6.3	18.5	-16.6	2	1 m2 window-size
+salem	-2.1	10.3	31.2	3	fred2 LOD2 12.5 m2, superstructure interior at a coarse LOD
+salem	11.6	4.4	-13.6	2	1 m2 sliver at LOD2
+salem	-11.6	4.4	-13.6	2	1 m2 sliver at LOD2
+petya	5.4	3.8	10.5	6	LOD2 clean in the 45 m render, no visible hole
+petya	0.5	10.2	3.8	6	same
+petya	-1.4	9.1	-4.4	6	same
+petya	-3.9	3.6	0.7	6	same
+petya	-2.6	5.5	29.7	6	same

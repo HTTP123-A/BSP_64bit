@@ -33,7 +33,7 @@ inline s32 PooledStringList_CopyConstruct(Word self, Word a1) { return callVia<s
 inline Object_12* AwardTracker_GetSingleton(Word self) { return callVia<Object_12*>(k3_004E1CA0, game::exe::fn::hud::awards, self); }
 inline AwardTracker* function_5FD120(Word self, Word a1) { return callVia<AwardTracker*>(k3_005FD120, game::exe::fn::other::fn_5FD120, self, {a1}); }
 inline Object_21* function_5FD4B0(Word self, Word a1, Word a2) { return callVia<Object_21*>(k3_005FD4B0, game::exe::fn::menu::fn_5FD4B0, self, {a1, a2}); }
-inline s32 HintDefinition_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_005FE010, game::exe::fn::app::BSP_HintDefinition_CopyConstruct_005fe010, self, {a1}); }
+inline s32 HintDefinition_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_005FE010, game::exe::fn::hints::copyDefinition, self, {a1}); }
 inline s32 function_5FE9E0(Word self, Word a1) { return callVia<s32>(k3_005FE9E0, game::exe::fn::other::fn_5FE9E0, self, {a1}); }
 inline String* function_5FF5D0(Word self, Word a1) { return callVia<String*>(k3_005FF5D0, game::exe::fn::menu::fn_5FF5D0, self, {a1}); }
 inline s32 function_5FFB20(Word self, Word a1) { return callVia<s32>(k3_005FFB20, game::exe::fn::menu::fn_5FFB20, self, {a1}); }

@@ -3,10 +3,16 @@
 // feature the machine lacks (fallback to the next cheaper choice); menu -> file -> menu gives the same rows; Low = the laptop config flown on the test
 // machines (V7_FSR_REMOTE 08/12: the shipped picture at render scale 67 with FSR 1, sharpening 50); High = exactly what ships.
 // Plants (each must be caught): an unknown renderer key, an unknown game key, a hand-written unknown key in the file, a preset without the
-// capability fallback (ray tracing on a card without it), a step that lands on a slot.
+// capability fallback (ray tracing on a card without it), a step that lands on a slot, a preset that turns DLSS on, a DLSS choice without its need,
+// a scale row that ignores the upscaler, a restart note that is always there / never there, a changed row not noticed (menu 25.12),
+// a page of 15 rows (look_dlss 24.12: DLSS Quality / Balanced / Performance are choices of the Upscaler row),
+// a page whose rows reach the help text (14 rows at the game's
+// step, a 3 line help, a calibration off by 1.5 steps), rows whose highlight bar or mouse area is not as high as the row step.
+#include <cmath>
 #include <cstdio>
 #include <set>
 #include "own/menu/options/video_model.h"
+#include "own/menu/options/video_layout.h"
 
 struct Fact { const char* key; const char* value; };
 #include "facts.inc"
@@ -60,6 +66,40 @@ static int checkItemKeys(const Item& item) {   // a row of this build writes key
 }
 static Caps capsOf(unsigned hardware, unsigned vramMb) { Caps c; c.probed = true; c.hardware = hardware; c.vramMb = vramMb; std::snprintf(c.gpu, sizeof c.gpu, "Test"); return c; }
 
+// the rows of a list as the game keeps them, for video_layout::fitRows: sizes of interface/fe_options.lua (toggle_text_Group: 20 of 720 lines high, pivot
+// 0.5, its parts at half its height; the list has no gap), 14 clones. place() = A9C0A0 LayoutRows; bar = AC0820 + A9C540 (height of the row, -0.006,
+// + the list's 0.0055556; offset 0.0027778 - 0.002); mouse = the hit test (the row's rectangle).
+struct FakeRows {
+    struct Row { float y, height, part; };        // y: the centre line in the list; part: y of the texts and arrows from the row's top edge
+    std::vector<Row> rows;
+    float listGap = 0;
+    explicit FakeRows(int n, float gap = 0) : rows(size_t(n), Row{0, 20.0f / 720, 10.0f / 720}), listGap(gap) { place(); }
+    int count() const { return int(rows.size()); }
+    float height(int i) const { return rows[i].height; }
+    void setHeight(int i, float h) { rows[i].height = h; }
+    void moveParts(int i, float dy) { rows[i].part += dy; }
+    void setGap(float gap) { listGap = gap; }
+    void place() { float y = 0; for (Row& r : rows) { r.y = y; y = r.height + listGap + y; } }
+    float step(int i) const { return rows[i + 1].y - rows[i].y; }
+    float barHeight(int i) const { return rows[i].height - 0.006f + 0.0055555557f; }
+    float barBottom(int i) const { return rows[i].y + 0.0027777778f - 0.002f + barHeight(i) * 0.5f; }
+    float mouseTop(int i) const { return rows[i].y - rows[i].height * 0.5f; }
+    float mouseBottom(int i) const { return rows[i].y + rows[i].height * 0.5f; }
+    float textLine(int i) const { return mouseTop(i) + rows[i].part; }
+};
+// what is wrong with the rows: bit 0 step not scale x the game's, 1 bar not as high as the step (or into the next row), 2 mouse area not the step, 3 text off
+// the centre of its row. The game's own bar is 0.00044 lower than its rows and hangs 0.4 lines of 720 into the next: 2 % / 3 % of a step allowed.
+static int rowFaults(const FakeRows& l, float gameStep, float scale) {
+    int bad = 0;
+    for (int i = 0; i + 1 < l.count(); ++i) {
+        const float step = l.step(i), gap = l.listGap;
+        if (std::abs(step - gameStep * scale) > 1e-5f) bad |= 1;
+        if (std::abs(l.barHeight(i) + gap - step) > 0.02f * step || l.barBottom(i) - l.mouseTop(i + 1) > 0.03f * step) bad |= 2;
+        if (std::abs(l.mouseBottom(i) - l.mouseTop(i) + gap - step) > 1e-5f || std::abs(l.mouseBottom(i) + gap - l.mouseTop(i + 1)) > 1e-5f) bad |= 4;
+        if (std::abs(l.textLine(i) - l.rows[i].y) > 1e-5f) bad |= 8;
+    }
+    return bad;
+}
 using PresetFn = int (*)(const Item&, int, const Caps&);
 // no preset on these caps picks a choice the machine lacks or a slot
 static int checkPresetCaps(PresetFn pick, const Item* items, int n, const Caps& caps) {
@@ -98,7 +138,11 @@ int main() {
         }
         if (i.dependsKey) CHECK(isKnownKey(i.dependsKey), "row %s depends on unknown key %s", i.id, i.dependsKey);
     }
-    for (int page : {int(kGraphics), int(kSea), int(kRealism)}) CHECK(rowsOf(page).size() <= 14, "page %d has %zu rows (the frame holds 14)", page, rowsOf(page).size());
+    // the frame holds 14 rows (B20.8 moved rows to stay within it); plant: one row more on the full Graphics page
+    const auto tooMany = [](size_t rows) { return rows > 14; };
+    for (int page : {int(kGraphics), int(kSea), int(kRealism)}) CHECK(!tooMany(rowsOf(page).size()), "page %d has %zu rows (the frame holds 14)", page, rowsOf(page).size());
+    CHECK(tooMany(rowsOf(kGraphics).size() + 1), "plant: a 15th Graphics row not caught (%zu rows now)", rowsOf(kGraphics).size());
+    CHECK(rowsOf(kGraphics).back()->kind == kRowGpu, "the Graphics card row is not the last of Graphics");
     for (const Item& i : kItems) if (waitsForMerge(i.need)) std::printf("waits for a merge: %s\n", i.id);
     // plants: an unknown renderer key and an unknown game key are caught
     {
@@ -151,6 +195,147 @@ int main() {
         CHECK((ok.hardware & kNeedRt) && !*rtReason(ok.rtWord), "renderer word: capable");
         CHECK(withRenderer(caps3080, 0).hardware == caps3080.hardware, "no renderer word: the card probe stands");
         CHECK(valueText(*itemById("rt"), {}, noVk).find("(") != std::string::npos, "ray tracing row shows why it is grey");
+        // Windows backend (D3D12 DXR 1.1, rt_dxr.cpp): reason codes 7..9; code 10+ or no valid bit gives no text
+        const Caps noDxr = withRenderer(caps3080, 0x8000u | (8u << 8));
+        CHECK(!(noDxr.hardware & kNeedRt) && std::string(rtReason(noDxr.rtWord)) == "no ray tracing", "renderer word: no DXR 1.1");
+        CHECK(valueText(*itemById("rt"), {}, noDxr) == text::playerText("%1 (%2)", {itemById("rt")->choices[0].label, "no ray tracing"}), "ray tracing row shows no DXR 1.1");
+        CHECK(std::string(rtReason(0x8000u | (7u << 8))) == "no D3D12" && std::string(rtReason(0x8000u | (9u << 8))) == "no D3D12 sharing", "renderer word: codes 7 / 9");
+        CHECK(!*rtReason(0x8000u | (10u << 8)) && !*rtReason(9u << 8), "renderer word: code 10 / no valid bit -> no reason");
+        CHECK(!std::strstr(itemById("rt")->help, "Linux") && !std::strstr(itemById("rt")->help, "Vulkan"), "ray tracing help fits both platforms");
+        for (unsigned code : {7u, 8u, 9u}) {   // each Windows reason greys Low / Medium / High; no reason text has a dot (game text rule)
+            const Caps c = withRenderer(caps3080, 0x8000u | (code << 8)); const Item& rt = *itemById("rt");
+            CHECK(!rowEnabled(rt, {}, c), "renderer word code %u: the ray tracing row is not greyed", code);
+            CHECK(*rtReason(c.rtWord) && !std::strchr(rtReason(c.rtWord), '.'), "renderer word code %u: reason text", code);
+        }
+        CHECK(rowEnabled(*itemById("rt"), {}, ok), "plant of the greying: a capable word must leave the row usable");
+    }
+    {   // look_dlss 24.12: DLSS = three choices of the Upscaler row; Off stays the default and nothing of DLSS is written with it
+        const Item& up = *itemById("upscaler");
+        CHECK(!itemById("dlss"), "a DLSS row of its own is back (15 rows)");
+        std::vector<int> dl; for (int c = 0; c < choiceCount(up); ++c) if (up.choices[c].need & kNeedDlss) dl.push_back(c);
+        CHECK(dl.size() == 3 && up.defaultChoice == 0 && !up.choices[0].need, "Upscaler: DLSS Quality / Balanced / Performance and Off as the default");
+        const char* const want[] = {"upscaler=dlss", "dlss=balanced,upscaler=dlss", "dlss=performance,upscaler=dlss"};   // [render] keys are written sorted
+        for (size_t k = 0; k < dl.size() && k < 3; ++k) {
+            CHECK(!available(up.choices[dl[k]], caps1650) && available(up.choices[dl[k]], caps3080), "%s: on a GTX 1650 / not on an RTX 3080", up.choices[dl[k]].label);
+            Values v; applyPreset(2, caps3080, v); applyChoice(up, dl[k], v);
+            CHECK(renderOptions(v) == want[k], "%s on High gives \"%s\"", up.choices[dl[k]].label, renderOptions(v).c_str());
+            CHECK(currentChoice(up, v) == dl[k] && valueText(up, v, caps3080) == up.choices[dl[k]].label, "%s reads back as %d", up.choices[dl[k]].label, currentChoice(up, v));
+            applyChoice(up, 3, v);   // DLSS -> FSR 2: the DLSS level must go (the renderer lets dlss= win over upscaler=)
+            CHECK(renderOptions(v) == "upscaler=fsr2", "%s -> FSR 2 gives \"%s\"", up.choices[dl[k]].label, renderOptions(v).c_str());
+            applyChoice(up, 0, v);
+            CHECK(renderOptions(v).empty() && toIni(v).find("dlss") == std::string::npos, "Off after DLSS still writes: %s", renderOptions(v).c_str());
+        }
+        const auto usesDlss = [&](const Item& i, const Caps& caps) { int n = 0; for (int p = 0; p < kPresets; ++p) { const int c = presetChoice(i, p, caps); n += c >= 0 && (i.choices[c].need & kNeedDlss); } return n; };
+        for (const Caps& caps : all) CHECK(usesDlss(up, caps) == 0, "a preset turns DLSS on by itself");
+        Item plant = up; plant.presets[3] = 4;
+        CHECK(usesDlss(plant, caps3080) == 1, "plant: a preset that turns DLSS on not seen");
+        // the renderer's upscaler word (bit 15 valid, bit 4 = DLSS) over the card probe: it offers DLSS on a card the probe did not know and takes it away
+        // from an RTX card without the runtime; a word without the valid bit changes nothing
+        const Choice& q = up.choices[dl.empty() ? 0 : dl[0]];
+        CHECK(available(q, withRenderer(caps1650, 0, 0x8000u | 16u)), "renderer word offers DLSS: the choice stays away");
+        CHECK(!available(q, withRenderer(caps3080, 0, 0x8000u | 4u | 8u)), "renderer word without DLSS: the choice stays");
+        CHECK(available(q, withRenderer(caps3080, 0, 16u)), "a renderer word that is not valid took DLSS away");
+        plant = up; plant.choices[4].need = 0;    // plant: a DLSS choice without its need is offered on a card without DLSS
+        CHECK(available(plant.choices[4], caps1650), "plant: a DLSS choice without kNeedDlss not seen");
+    }
+    {   // scaling 25.12: the first choice is called Off (its stored value stays 0), the help line shows the real sizes
+        const Item& up = *itemById("upscaler");
+        CHECK(!std::strcmp(up.choices[0].label, "Off") && !std::strcmp(up.choices[0].sets[0].value, "0"), "Upscaler: Off / 0");
+        const auto pack = [](unsigned w, unsigned h) { return w << 16 | h; };
+        struct Row { int choice; const char* scale; unsigned game, shown; const char* text; };
+        const Row rows[] = {{3, "100", pack(3840, 2160), pack(3840, 2160), "2560x1440 -> 3840x2160"}, {3, "100", pack(1920, 1080), pack(3840, 2160), "1280x720 -> 3840x2160"},
+                            {6, "100", pack(3840, 2160), pack(3840, 2160), "1920x1080 -> 3840x2160"}, {5, "100", pack(3840, 2160), pack(3840, 2160), "2259x1271 -> 3840x2160"},
+                            {0, "100", pack(3840, 2160), pack(5120, 2880), "3840x2160"}, {0, "67", pack(3840, 2160), pack(3840, 2160), "2573x1447 -> 3840x2160"},
+                            {1, "50", pack(1920, 1080), pack(1920, 1080), "960x540 -> 1920x1080"}, {2, "100", pack(1200, 1920), pack(1200, 1920), "800x1280 -> 1200x1920"},
+                            {3, "100", pack(1280, 720), 0, "853x480 -> 1280x720"}, {3, "100", 0, 0, ""}};
+        int old = 0;
+        for (const Row& r : rows) {
+            Values v; applyChoice(up, r.choice, v); v["render.scale"] = r.scale;
+            const Caps c = withRenderer(caps3080, 0, 0, 0, r.game, r.shown);
+            const std::string label = up.choices[r.choice].label;
+            CHECK(pictureText(v, c) == r.text, "%s at %s: sizes \"%s\", not \"%s\"", label.c_str(), r.scale, pictureText(v, c).c_str(), r.text);
+CHECK(valueText(up, v, c) == label, "%s: the value holds more than the name (it wraps over the rows beside)", label.c_str());
+            const std::string help = text::inEnglish(helpText(up, v, c, v)), later = text::inEnglish(helpText(up, v, c, {{"render.upscaler", r.choice == 3 ? "0" : "fsr2"}}));
+            const bool two = std::strstr(r.text, "->") != nullptr;
+            CHECK(help == (two ? std::string("Enlarges a smaller scene: ") + r.text : up.help), "%s: help \"%s\"", label.c_str(), help.c_str());
+            CHECK(later == (two ? std::string("Enlarges a smaller scene; after a restart ") + r.text : up.changedHelp), "%s, changed: help \"%s\"", label.c_str(), later.c_str());
+            for (const std::string& line : {help, later}) CHECK(bsp::video_layout::helpLines(line.c_str()) <= bsp::video_layout::kMaxHelpLines, "%s: help of more than 2 lines: %s", label.c_str(), line.c_str());
+            old += pictureText(v, withRenderer(caps3080, 0, 0, 0, r.game, r.game)) != r.text;    // plant: the picture stops at the game's resolution (scaled twice)
+        }
+        CHECK(old == 1, "plant: sizes from the game's resolution alone: %d rows differ, not 1", old);
+    }
+    {   // menu 25.12: Render scale belongs to Off / FSR 1; TAA, FSR 2 and DLSS set the size. The row follows the value chosen on the page, the stored scale stays
+        const Item &scale = *itemById("scale"), &up = *itemById("upscaler");
+        const auto wrongRows = [&](auto enabled, auto value) {
+            int bad = 0;
+            for (int c = 0; c < choiceCount(up); ++c)
+                for (int s = 0; s < choiceCount(scale); ++s) {
+                    Values v; applyChoice(scale, s, v); applyChoice(up, c, v);
+                    const bool own = c < 2, on = enabled(scale, v);
+                    bad += on != own || value(scale, v) != (own ? scale.choices[s].label : "set by the upscaler") || currentChoice(scale, v) != s;
+                    applyChoice(up, 0, v);                       // back to Off: the scale of before, changeable again
+                    bad += !enabled(scale, v) || value(scale, v) != scale.choices[s].label;
+                }
+            return bad;
+        };
+        const auto enabledNow = [&](const Item& i, const Values& v) { return rowEnabled(i, v, caps3080); };
+        const auto valueNow = [&](const Item& i, const Values& v) { return valueText(i, v, caps3080); };
+        CHECK(wrongRows(enabledNow, valueNow) == 0, "Render scale does not follow the upscaler: %d", wrongRows(enabledNow, valueNow));
+        CHECK(wrongRows([](const Item&, const Values&) { return true; }, valueNow) == 25, "plant: a scale row that stays changeable under TAA / FSR 2 / DLSS not caught");
+        CHECK(wrongRows(enabledNow, [&](const Item& i, const Values& v) { return std::string(i.choices[currentChoice(i, v)].label); }) == 25, "plant: a scale row that shows its number under them not caught");
+        for (const char* word : {"dlss", "fsr2", "taa"}) CHECK(!rowEnabled(scale, fromIni(std::string("[render]\r\nupscaler=") + word + "\r\n"), caps3080), "upscaler=%s in the file: scale still changeable", word);
+        Values v; v["render.scale"] = "67"; applyChoice(up, 3, v);
+        CHECK(renderOptions(v) == "scale=67,upscaler=fsr2", "the stored scale is lost under FSR 2: %s", renderOptions(v).c_str());
+    }
+    {   // menu 25.12: "restart to apply" only while a row differs from what the game started with. The words of the renderer: Linux with the row Off at the
+        // start (capable, code 6), Windows / Linux ready (capable, code 0), no word yet
+        const unsigned words[] = {0x8000u | 1u | kRtNeedsStart << 8, 0x8000u | 1u, 0u};
+        using Shown = std::string (*)(const Item&, const Values&, const Caps&, const Values&);
+        const auto wrongNotes = [&](Shown shown) {
+            int bad = 0;
+            for (unsigned word : words)
+                for (const Item& i : kItems) {
+                    if (i.kind != kRowChoice || !(i.restartNote || i.changedHelp)) continue;
+                    const Caps c = withRenderer(caps3080, word);
+                    for (int from = 0; from < choiceCount(i); ++from)
+                        for (int to = 0; to < choiceCount(i); ++to) {
+                            Values started, v; applyChoice(i, from, started); v = started; applyChoice(i, to, v);
+                            v["render.tonemap"] = "0";           // another row changed: no matter
+                            const bool says = (shown(i, v, c, started) + "|" + (i.changedHelp ? helpText(i, v, c, started) : std::string())).find("restart") != std::string::npos;
+                            bad += says != (from != to);
+                        }
+                }
+            return bad;
+        };
+        const Shown now = [](const Item& i, const Values& v, const Caps& c, const Values& s) { return valueText(i, v, c, s); };
+        CHECK(wrongNotes(now) == 0, "restart note: %d wrong", wrongNotes(now));
+        const Shown always = [](const Item& i, const Values& v, const Caps& c, const Values& s) {   // until 25.12: code 6 = the note, changed or not
+            return valueText(i, v, c, s) + (std::strcmp(i.id, "rt") ? "" : rtReason(c.rtWord)); };
+        const Shown never = [](const Item& i, const Values& v, const Caps& c, const Values&) { return valueText(i, v, c, v); };
+        CHECK(wrongNotes(always) == 4, "plant: ray tracing's note without a change not caught: %d", wrongNotes(always));
+        CHECK(wrongNotes(never) == 3 * (12 + 6), "plant: a note that never comes not caught: %d", wrongNotes(never));
+        int rows = 0;
+        for (const Item& i : kItems) {
+            rows += i.restartNote || i.changedHelp;
+            CHECK(!std::strstr(i.help, "restart"), "row %s: the standing help speaks of a restart: %s", i.id, i.help);
+            CHECK(!i.changedHelp || bsp::video_layout::helpLines(i.changedHelp) <= bsp::video_layout::kMaxHelpLines, "row %s: help after a change too long", i.id);
+        }
+        CHECK(rows == 3, "restart note: %d rows have it, not 3 (upscaler, ray tracing, look)", rows);
+        const Item& rt = *itemById("rt");
+        Values low; applyChoice(rt, 1, low);
+        const Caps stock = withRenderer(caps3080, words[0]);
+        CHECK(valueText(rt, {}, stock, {}) == "Off" && rowEnabled(rt, {}, stock), "ray tracing Off, nothing changed: \"%s\"", valueText(rt, {}, stock, {}).c_str());
+        CHECK(valueText(rt, low, stock, {}) == text::playerText("%1 (%2)", {"Low", "restart to apply"}), "ray tracing Off -> Low: no note");
+        CHECK(valueText(rt, low, stock, low) == text::playerText("%1 (%2)", {"Low", "no RT extensions"}), "ray tracing on at the start and still code 6: no reason");
+        const auto wide = [&](const Values& v, const Caps& c, const Values& started) {   // the value stands between the arrows: about 25 characters (picture of 25.12), then it wraps over the rows beside
+            int n = 0;
+            for (const Item& i : kItems) if (i.kind == kRowChoice) n += text::inEnglish(valueText(i, v, c, started)).size() > 25;
+            return n; };
+        const Caps sized = withRenderer(caps3080, words[1], 0, 0, 3840u << 16 | 2160u, 3840u << 16 | 2160u);
+        for (const Item& i : kItems) for (int c = 0; c < choiceCount(i); ++c) { Values v; applyChoice(i, c, v); CHECK(wide(v, sized, {}) == 0, "row %s: %s is too wide", i.id, text::inEnglish(valueText(i, v, sized, {})).c_str()); }
+        CHECK(std::string("FSR 2 (2560x1440 -> 3840x2160)").size() > 25, "plant: the sizes behind the value (until 25.12)");
+        const Item& flags = *itemById("flags");
+        for (int c = 0; c < choiceCount(flags); ++c) CHECK(!std::strstr(flags.choices[c].label, "GPU"), "Flags: a value still says GPU");
     }
     // 4. the arrows never land on a slot or a missing feature; plant: a step that ignores availability
     for (const Caps& caps : all)
@@ -213,6 +398,77 @@ int main() {
         std::printf("Ultra on 3080: %s | Ultra on 1650: %s | Low: %s | Medium: %s\n", renderOptions(u).c_str(), renderOptions(s).c_str(),
                     [&] { Values l; applyPreset(0, caps1650, l); return renderOptions(l); }().c_str(),
                     [&] { Values m; applyPreset(1, caps1650, m); return renderOptions(m); }().c_str());
+    }
+    // 8. layout: on every page of ours the last row ends above the help text (video_layout.h), at every aspect and screen height; the helps fit 2 lines
+    {
+        using namespace bsp::video_layout;
+        struct Shape { int rows, lines; float scale; };
+        auto worstGapPixels = [&](const Shape& s) {   // smallest (help top - last row bottom) over aspects 4:3 .. 21:9 and 720 .. 2160 lines, in pixels
+            float worst = 1e9f;
+            for (float aspect : {4.0f / 3, 16.0f / 10, 16.0f / 9, 2.0f, 21.0f / 9, 32.0f / 9})
+                for (float height : {720.0f, 1080.0f, 1440.0f, 2160.0f}) {
+                    const float px = pixelsPerStep(aspect, height);
+                    worst = std::min(worst, (helpTop(s.lines) - rowsBottom(s.rows, s.scale)) * px);
+                }
+            return worst;
+        };
+        int pages = 0;
+        for (int page : {kGraphics, kSea, kRealism}) {
+            const auto rows = rowsOf(page);
+            int lines = 1;
+            for (const Item* r : rows) {
+                const int l = helpLines(r->help);
+                CHECK(l <= kMaxHelpLines, "page %d row %s: help of %d lines (%s)", page, r->id, l, r->help);
+                lines = std::max(lines, l);
+            }
+            const Shape s{int(rows.size()), lines, rowScale(int(rows.size()), lines)};
+            CHECK(s.scale > 0.8f, "page %d: rows squeezed to %.2f of the game's step", page, s.scale);
+            CHECK(worstGapPixels(s) >= 1.0f, "page %d: rows reach the help (gap %.2f px)", page, worstGapPixels(s));
+            ++pages;
+        }
+        // the game's own page keeps its step: 13 rows, 1 line
+        CHECK(rowScale(13, 1) == 1.0f && worstGapPixels({13, 1, 1.0f}) >= 1.0f, "the game's pages changed or overlap");
+        CHECK(pages == 3, "layout: 3 pages");
+        // plants: all must be caught
+        CHECK(worstGapPixels({14, 2, 1.0f}) < 1.0f, "plant: 14 rows at the game's step with a 2 line help not caught");
+        CHECK(worstGapPixels({14, 3, rowScale(14, 2)}) < 1.0f, "plant: a 3 line help on rows made for 2 not caught");
+        CHECK(helpLines("Low fits a GTX 1650 at 1080p, Ultra an RTX 3080 at 1440p; Custom when a row differs") > kMaxHelpLines, "plant: the old 3 line preset help not caught");
+        CHECK(worstGapPixels({14, 2, rowScale(14, 2) + 0.1f}) < 1.0f, "plant: a row step 0.1 too big not caught");
+        // 9. bar and mouse area as high as the row step: the code of the page (fitRows) on the game's rows, every page; with a gap too (a changed layout file)
+        for (int page : {kGraphics, kSea, kRealism})
+            for (float gap : {0.0f, 2.0f / 720}) {
+                const int n = int(rowsOf(page).size());
+                int lines = 1;
+                for (const Item* r : rowsOf(page)) lines = std::max(lines, helpLines(r->help));
+                FakeRows l(n, gap);
+                const float gameStep = l.step(0), scale = rowScale(n, lines);
+                CHECK(rowFaults(l, gameStep, 1.0f) == 0, "the game's rows: faults %d", rowFaults(l, gameStep, 1.0f));
+                fitRows(l, gap, scale);
+                CHECK(rowFaults(l, gameStep, scale) == 0, "page %d, gap %.4f: row faults %d (1 step, 2 bar, 4 mouse area, 8 text)", page, gap, rowFaults(l, gameStep, scale));
+                const float bottom = (l.mouseBottom(n - 1) - (l.rows[0].y - 10.0f / 720)) / gameStep;   // rowsBottom() tells the truth about these rows
+                CHECK(gap != 0.0f || std::abs(bottom - rowsBottom(n, scale)) < 1e-3f, "page %d: last row ends at %.3f steps, rowsBottom says %.3f", page, bottom, rowsBottom(n, scale));
+            }
+        {   // plants: the smaller gap alone (a4f23b62a: bar and mouse area 9 % too high), a bar / a mouse area with a height of its own, parts not moved
+            const float scale = rowScale(14, 2), step = 20.0f / 720;
+            FakeRows old(14);
+            old.setGap(step * scale - step); old.place();
+            FakeRows measured = old; measured.listGap = 0;                    // the gap is the fault, not an excuse
+            CHECK((rowFaults(measured, step, scale) & 7) == 6, "plant: rows moved together by the gap only (bar, mouse area) not caught: %d", rowFaults(measured, step, scale));
+            struct TallBar : FakeRows { using FakeRows::FakeRows; void setHeight(int, float) {} } bar(14);   // the height of the rows never set
+            fitRows(bar, 0.0f, scale);
+            CHECK(rowFaults(bar, step, scale) & 1, "plant: row height not scaled not caught");
+            struct LooseParts : FakeRows { using FakeRows::FakeRows; void moveParts(int, float) {} } loose(14);
+            fitRows(loose, 0.0f, scale);
+            CHECK(rowFaults(loose, step, scale) == 8, "plant: texts left off the centre of their rows not caught: %d", rowFaults(loose, step, scale));
+            FakeRows second(14);
+            fitRows(second, 0.0f, scale);
+            for (auto& r : second.rows) r.height = step * 0.95f;              // a second constant for bar and mouse area
+            CHECK((rowFaults(second, step, scale) & 7) == 6, "plant: a second constant for the row height not caught: %d", rowFaults(second, step, scale));
+            FakeRows ours(14); fitRows(ours, 0.0f, scale);
+            std::printf("rows: step %.5f, bar %.5f, mouse area %.5f (game: %.5f); gap only: bar %.5f\n", ours.step(0), ours.barHeight(0), ours.mouseBottom(0) - ours.mouseTop(0), step, old.barHeight(0));
+        }
+        const float printed = rowScale(14, 2);
+        std::printf("layout: 14 rows / 2 lines: row step %.3f, gap %.1f px worst; 13 rows / 1 line: step 1.000\n", printed, worstGapPixels({14, 2, printed}));
     }
     std::printf("video_menu: %d rows, %zu keys, %d failed\n", kItemCount, knownKeys().size(), g_fail);
     return g_fail ? 1 : 0;

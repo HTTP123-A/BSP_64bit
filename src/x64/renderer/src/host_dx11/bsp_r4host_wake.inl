@@ -162,7 +162,7 @@ static void onRecord(const Rec* r) {
 // the translated sea VS + wake_s2.hlsli: the wake height goes on the displaced world position (r3) and on its eye-relative copy (r1),
 // right after the game adds the wave displacement; everything after it (clip position, reflection and refraction coordinates, PS xz) follows.
 static bool patchVs(Shader& s) {
-    std::string src = readText(g_analysis / "shaders_sm5" / (s.name + ".hlsl"));
+    std::string src = vsText(s.name + ".hlsl");
     static const std::string anchor = "r1.xyz = (r0.xyzw + r2.xyzw).xyz;", before = "r3.xyz = (r1.xyzw + r2.xyzw).xyz;", mainAt = "DX9VO main(";
     const size_t a = src.find(anchor), b = src.find(before), m = src.find(mainAt);
     if (a == std::string::npos || b == std::string::npos || b > a || m == std::string::npos || m > b || src.find(anchor, a + 1) != std::string::npos) {
@@ -244,8 +244,9 @@ static bool init() {
     if (g_ps) return true;
     if (g_failed) return false;
     g_failed = true;
-    if (FAILED(dev->CreatePixelShader(g_psOceanV5Wake, sizeof g_psOceanV5Wake, nullptr, &g_ps))) { Log("ship wake: CreatePixelShader failed: off"); return false; }
-    if (!oceanPsCheck(g_psOceanV5WakeNoAT, sizeof g_psOceanV5WakeNoAT, false, "PS_OceanV5 wake no-discard") || FAILED(dev->CreatePixelShader(g_psOceanV5WakeNoAT, sizeof g_psOceanV5WakeNoAT, nullptr, &g_psNoAT))) g_psNoAT.Reset();   // oceanopt
+    const sealook::Blob &lw = sealook::ps(sealook::kWake, g_v.oceanV5Look), &lwn = sealook::ps(sealook::kWakeNoAT, g_v.oceanV5Look);   // lookrender: Off = the stock wake blobs
+    if (FAILED(dev->CreatePixelShader(lw.p, lw.n, nullptr, &g_ps))) { Log("ship wake: CreatePixelShader failed: off"); return false; }
+    if (!oceanPsCheck(lwn.p, lwn.n, false, "PS_OceanV5 wake no-discard") || FAILED(dev->CreatePixelShader(lwn.p, lwn.n, nullptr, &g_psNoAT))) g_psNoAT.Reset();   // oceanopt
     D3D11_BUFFER_DESC bd{sizeof(Cb), D3D11_USAGE_DYNAMIC, D3D11_BIND_CONSTANT_BUFFER, D3D11_CPU_ACCESS_WRITE, 0, 0};
     if (FAILED(dev->CreateBuffer(&bd, nullptr, &g_cb))) { g_ps.Reset(); Log("ship wake: constant buffer failed: off"); return false; }
     D3D11_SAMPLER_DESC sd{D3D11_FILTER_MIN_MAG_MIP_LINEAR, D3D11_TEXTURE_ADDRESS_CLAMP, D3D11_TEXTURE_ADDRESS_CLAMP, D3D11_TEXTURE_ADDRESS_CLAMP, 0, 1, D3D11_COMPARISON_NEVER, {0, 0, 0, 0}, 0, D3D11_FLOAT32_MAX};
@@ -346,7 +347,9 @@ static bool prepShip(const wake::Ship2& s, uint32_t key, const float eye[3], Pre
     // Kelvin 19.47 deg up to Fr 0.59, then Rabaud-Moisy 0.2 / Fr rad (fast short hulls: PT boats)
     const float gate = smooth01(0.06f, 0.18f, Fr), tanArm = tanf(armAngle(Fr));
     o.dd[0] = 0.7f * std::min(0.25f * B + 0.03f * lam, 0.7f * B) * (kWrBase + kWrFull * phi); o.dd[1] = Rs; o.dd[2] = turn; o.dd[3] = (0.04f + 0.012f * V) * gate;
-    o.e[0] = cx; o.e[1] = cz; o.e[2] = r * r; o.e[3] = smooth01(0.08f, 0.6f, hBow);
+    o.e[0] = cx; o.e[1] = cz; o.e[2] = r * r; o.e[3] = 1.f - expf(-hBow / 0.9f);
+    // e[3] = amount of the bow's broken water (25/12): follows the height of the bow wave (speed^2, beam, draft): Fubuki 0.28 at 6 m/s, 0.87 at 19,
+    // Yamato 0.32 at 5, 0.84 at 11, 0.95 at 14. It was full from a height of 0.6 m on: every ship above 13 to 17 knots drew the same white
     o.f[0] = smooth01(1.f, 6.f, V) * gate; o.f[1] = plane; o.f[2] = phi; o.f[3] = reach;
     o.h[0] = tanArm; o.h[1] = Fr; o.h[2] = gate;   // h[3] = anchors (above)
     o.box[0] = cx - r; o.box[1] = cz - r; o.box[2] = cx + r; o.box[3] = cz + r;

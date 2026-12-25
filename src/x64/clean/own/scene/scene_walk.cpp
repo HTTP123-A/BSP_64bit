@@ -9,14 +9,17 @@
 #include <unordered_map>
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../shared/mesh_levels.h"
+#include "../render/render_entries.h"
 #include <intrin.h>
 #include "../exe/addresses.h"
 #include "own/weapons/scale_fire.h"
+#include "own/weapons/missiles/missile_look_marks.h"
 
 namespace hot { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace hot {
 OwnWalk ownWalk;
 TooSmall tooSmall;
+KeepsLastLevel keepsLastLevel;
 
 namespace {
 struct EntryPool { u32 unknown00; Ref<DrawEntry> entries; s32 count; };
@@ -98,33 +101,72 @@ float fadeOf(const DrawEntry& entry, Camera& camera, float zoneShare, const Shad
     refreshWorld(camera);
     refreshWorld(node);
     float byDistance = 1.0f;
-    if ((1u << (camera.kind & 31)) & kFadesInViewBits) {   // view kinds 0 (the main view), 1, 2, 4: the game camera is kind 0 (camera.cpp setKind)
+    const bool isMissile = weapons::missile::look::isModelNode(addressOf(&node));   // ours: drawn past the scene's ObjectRenderClip, as the ships
+    if (((1u << (camera.kind & 31)) & kFadesInViewBits) && !isMissile) {   // view kinds 0 (the main view), 1, 2, 4: the game camera is kind 0 (camera.cpp setKind)
         const bool unitClip = ::scale_fire::settings().unitClip;
         byDistance = ::scale_fire::clipShare(camera.farPlane, distance(node.place(), camera.place()), optics::fadeDistance, !unitClip && unitShader(shader), unitClip);
     }
     return fadeBySize(*entry.mesh.get(), entry.size, zoneShare) * byDistance;
 }
+DrawEntry& newEntry() {
+    EntryPool& pool = *owners::renderEntries<Ref<EntryPool>>().get();
+    return pool.entries[::game::render::takeRenderPlace(pool.count)];        // memreview: the one without a bound: more surfaces than places in one frame wrote behind the list
+}
+// The first thing of a kind that is drawn as copies: its group gets a name, and for the solid and the faded copies each a model with room for 4096 copies.
+InstanceGroup& makeGroup(Renderer& renderer, const DrawEntry& entry) {
+    using game::String; using game::OwnedString;
+    constexpr u32 kGroupBytes = sizeof(InstanceGroup);
+    constexpr s32 kFirstRoom = 8, kColours = 5;
+    static constexpr float kColour[kColours][4] = {{1, 0, 0, 1}, {0, 1, 0, 1}, {0, 0, 1, 1}, {1, 1, 0, 1}, {1, 0, 1, 1}};   // tells the kinds apart; the game's list has a sixth one, never used
+    const InstanceKind& kind = *entry.surface->instances.get();
+    const auto nameOf = [&] { return game::call<const String*>(exe::fn::node::nameOf, entry.node.get()); };
+    const auto join = [](const String* first, OwnedString& out, const String* second) { return game::call<const String*>(exe::fn::other::BSP_NativeString_Concat, first, {&out, second}); };
+
+    if (kind.number >= renderer.groups.count) game::call(exe::fn::other::BSP_InstanceGroupPointers_ResizeCleared, &renderer.groups, {kind.number + 1});
+    auto& group = *game::call<InstanceGroup*>(exe::fn::other::BSP_InstanceGroup_Construct, game::allocate(kGroupBytes));
+    renderer.groups.items[kind.number].address = addressOf(&group);
+    game::callRegisters(exe::fn::render::InstanceBinding_AssignRetained, &group, &entry.surface->instances);
+    {
+        const OwnedString between(" - ");
+        OwnedString effectPart, whole;
+        join(game::call<const String*>(exe::fn::render::effectName, entry.surface->material->shader.get()), effectPart, &between);
+        group.name.assign(*join(&effectPart, whole, nameOf()));
+    }
+    for (int side = 0; side < 2; ++side) {                                // 0 = solid, 1 = faded
+        (side == 0 ? group.solid : group.faded) = 0;
+        group.drawnAs[side].address = addressOf(&newEntry());
+        {
+            OwnedString name;
+            {
+                const OwnedString prefix("instanced - ");
+                join(&prefix, name, nameOf());
+            }
+            group.models[side].address = game::callRegisters(exe::fn::scene::InstanceGeometry_CreateGeneratedModel, &name, kind.generator, {entry.mesh.get(), entry.surface.get()});
+        }
+        const void* mesh = game::call<const void*>(exe::fn::effects::geometry, group.models[side].get(), {0});
+        const auto* section = game::call<const Surface*>(exe::fn::effects::part, mesh, {0});
+        std::memcpy(game::call<float*>(exe::fn::menu::materialColour, section->material.get(), {0}), kColour[static_cast<u32>(kind.number) % kColours], sizeof(kColour[0]));
+        game::call(exe::fn::hotScene::reserveGroup, side == 0 ? &group.solidList : &group.fadedList, {kFirstRoom});
+    }
+    GroupList& made = renderer.madeGroups;
+    if (made.count == made.capacity) game::call(exe::fn::other::BSP_InstanceGroupPointers_Reserve, &made, {std::max(2 * made.capacity, 1)});
+    made.items[made.count++].address = addressOf(&group);
+    return group;
+}
 void collect(Cpu& c, Renderer& renderer, DrawEntry& entry) {
     const Shader& shader = *entry.surface->material->shader.get();
     const ShaderParameters& parameters = *shader.parameters.get();
-    InstanceGroup* group = nullptr;
-    if (const InstanceKind* kind = entry.surface->instances.get()) {
-        if (kind->number < renderer.groupCount) group = renderer.groups[kind->number].get();
-        if (!group) { callReplaced(c, exe::fn::hotScene::collect, {addressOf(&entry)}, addressOf(&renderer)); return; }   // makes the group
-    }
     if (parameters.fades) {
         entry.opacity *= fadeOf(entry, *renderer.walk->camera.get(), parameters.fadeZone, shader);
         if (entry.opacity < kInvisible) return;
     }
     const bool solid = entry.opacity >= 1.0f;
-    if (!group) return append(c, renderer.batches[solid ? shader.batch : 1]->list, entry, exe::fn::hotScene::reserveBatch, kBatchLeastEntries);
+    const InstanceKind* kind = entry.surface->instances.get();
+    if (!kind) return append(c, renderer.batches[solid ? shader.batch : 1]->list, entry, exe::fn::hotScene::reserveBatch, kBatchLeastEntries);
+    InstanceGroup* group = kind->number < renderer.groups.count ? renderer.groups.items[kind->number].get() : nullptr;
+    if (!group) group = &makeGroup(renderer, entry);
     ++(solid ? group->solid : group->faded);
     return append(c, solid ? group->solidList : group->fadedList, entry, exe::fn::hotScene::reserveGroup, 1);
-}
-DrawEntry& newEntry() {
-    EntryPool& pool = *owners::renderEntries<Ref<EntryPool>>().get();
-    const u32 number = _InterlockedIncrement(reinterpret_cast<volatile WinLong*>(&pool.count));
-    return pool.entries[number - 1];
 }
 }  // namespace
 
@@ -144,6 +186,8 @@ void drawSurface(Cpu& c, const Walk& walk, Mesh& mesh, const Look& look, Surface
     entry.opacity = look.opacity;
     entry.sides = look.sides;
     collect(c, *walk.renderer.get(), entry);
+    constexpr u32 kMainView = 0;
+    if (walk.camera->kind == kMainView && entry.opacity >= kInvisible) weapons::missile::look::nodeDrawn(entry.node.address);   // a missile was handed to the picture ("MSL look")
 }
 // Use the mesh bound even when the parent passed all planes. Never refresh a game cache here.
 void auditSection(const Walk& walk, Mesh& mesh, const Look& look, Surface& surface, bool first) {
@@ -225,8 +269,12 @@ void drawMesh(Cpu& c, const Walk& walk, Mesh& mesh, Look look) {
         if (!level) return;
     } else if (const auto levels = game::levelsOf(&mesh); !levels.empty()) {
         const auto found = std::ranges::find_if(levels, fits);
-        if (found == levels.end()) return;
-        level = stableLevel(walk, look, mesh, levels, &*found);
+        if (found == levels.end()) {
+            if (!keepsLastLevel || !look.node || walk.camera->kind == kShadow || walk.camera->kind == kReflection) return;
+            const auto last = std::ranges::max_element(levels, {}, &game::MeshLevel::to);
+            if (!(look.size > last->to) || !keepsLastLevel(*look.node, look.size, *last)) return;
+            level = &*last;
+        } else level = stableLevel(walk, look, mesh, levels, &*found);
     }
     if (level) {
         if (level->firstSection > level->lastSection) return;

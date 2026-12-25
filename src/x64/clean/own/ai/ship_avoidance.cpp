@@ -2,6 +2,7 @@
 // frame still in the exe's translation). Each is the exe's function as readable C++; the arithmetic keeps the exe's order and its float stores.
 // Game memory through views (Legacy32_ layouts, AT checks), the game's functions by their exe.tsv names (CONVENTIONS.md).
 #include "own/ai/zone_search.h"
+#include "own/ships/depth_speed.h"
 #include "own/weapons/scale_fire.h"
 #include "own/weapons/torpedo_sight.h"
 #include "own/ai/ranges.h"
@@ -169,7 +170,7 @@ void layOutProbes(Cpu& c, ShipAi& ai) {
     UnitView& ship = *ai.ship.get();
     const u32 shipAt = ai.ship.address;
     ai.shipKind = ship.unitClass->kind;
-    const float turn = callFloat(c, exe::fn::hullBody::referenceSpeed, {}, shipAt);
+    const float turn = ::ships::speedAtDepth(&ship, callFloat(c, exe::fn::hullBody::referenceSpeed, {}, shipAt));   // ours [realism] sub_speed: at its depth; navigation->topSpeed
     ai.turnLimit = 1.399999976158142 > turn ? kMinimumTurnLimit : turn;   // at least 1.4 (the exe compares in double)
     callGame(c, exe::fn::ships::BSP_ShipAi_RebuildHullGeometry, {}, addressOf(&ai));
     const float speed = callFloat(c, exe::fn::unit::turnCircleRadiusAtThrottle, {bitsOf(0.5f)}, shipAt);
@@ -224,7 +225,7 @@ u32 ageObstacles(Cpu& c, ShipAi& ai, float seconds) {
     velocity[0] = vx; velocity[1] = vz;
     float speed = (c.cw & 0x300) ? speedOf<double>(vx, vz) : speedOf<float>(vx, vz);
     speed = speed > 1e-10 ? static_cast<float>(std::sqrt(static_cast<double>(speed))) : 0.0f;
-    const float top = ship.unitClass->topSpeed * settings(c).avoid.speedScale;
+    const float top = ::ships::speedAtDepth(&ship, ship.unitClass->topSpeed) * settings(c).avoid.speedScale;   // ours [realism] sub_speed: at its depth
     if (0.001f > speed) { velocity[0] = velocity[1] = 0.0f; }
     else if (top > speed) { const float k = top / speed; velocity[0] = k * vx; velocity[1] = k * vz; }
     const float width = static_cast<float>(ship.width * 0.550000011920929), length = static_cast<float>(ship.length * 0.75);

@@ -5,6 +5,8 @@
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
+namespace weapons::missile { void forgetWidgets(); }                       // weapons/missiles/missile_map.cpp
+
 namespace game::xmenu68ab30e {
 namespace {
 // 68AB30
@@ -249,6 +251,7 @@ void InGameInterface_Destruct(InGameInterface* self) {
     String& string = string_.part;
     at<s32>(&string, 8) = addressOf(self);
     self->table = kTable_InGameInterface;
+    ::weapons::missile::forgetWidgets();                                  // memreview: the clones on these screens go with them
     auto* child_0 = self->field_104.field_0.get();
     if (child_0) {
         callVirtual(child_0, 2, {0});

@@ -4,7 +4,9 @@
 #include "airframe.h"
 #include "flaps.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
-#include "arrest.h"                 // [carrier] wires_visual: pendants and hook drawn
+#include "own/weapons/missiles/missile_look.h"        // missiles that are still planes: their model, their glow
+#include "own/weapons/missiles/missile_look_game.h"
+#include "arrest.h"                 // [carrier] wires_visual: the wires drawn (arrest_wires.h)
 
 namespace game::planes {
 namespace {
@@ -50,7 +52,16 @@ bool isLargeOnScreen(const Plane* p) {                                       // 
     const float kept = 0.0f > share ? 0.0f : share > 1.0f ? 1.0f : share;     // 7C6A33 / 7C6A69
     return tuningNumber(0x08) > kept;
 }
+void showMissile(Plane* p) {
+    namespace look = weapons::missile::look;
+    const s32 vehicle = p->cls->number;
+    if (!look::fliesAsPlane(vehicle)) return;
+    constexpr u32 kLoops = 248, kNetworkId = 372;                         // Engines::loops (engines.cpp); weapon_cpp::Actor::networkId: unit.ID in Lua
+    const u8* const engines = &p->engines;
+    look::planeShown({addressOf(p), vehicle, at<u16>(p, kNetworkId), p->sceneNode.address, at<u32>(engines, kLoops), at<s32>(engines, kLoops + 4), p->dead != 0 || p->removed != 0});
+}
 void stepPicture(Plane* p, float seconds) {
+    showMissile(p);
     call(::game::exe::fn::ship::updateFort, p, {seconds});
     if (void* effects = at<Ref<void>>(p, 0xE80).get()) call(::game::exe::fn::planes::stepDamageEffects, effects, {seconds});
     if (!p->engineIsOn && (p->isFlying() || statusOf(p).state == kUnderPlayer)) p->engineIsOn = 1;

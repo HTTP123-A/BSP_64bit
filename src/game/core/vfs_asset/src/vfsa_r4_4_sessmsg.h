@@ -17,9 +17,8 @@ constexpr u32 kBitRewind = ::game::exe::fn::other::BSP_BitCursor_Rewind;    // B
 //     NEW / NEW_ARG: p = new(size); msg = p ? ctor(ECX p[, arg]) (EAX of the ctor) : 0
 //     NEW_VT:        p = new(size); if (p) { ctor(ECX p); [p] = vt; } msg = p
 //     CALL:          msg = fn(ECX code)
-//     DEFAULT:       msg = dword local+4 - NEVER written on this path in the exe (stack garbage: [esp0-10h] left by
-//                    the caller). The port reads its own (uninitialized) local+4 - both are garbage; the harness puts
-//                    the same value in both slots (cases_r4_4_sessmsg.py). Codes 0, 54, 70-74, 89, 98, 189, 203, >= EAh.
+//     DEFAULT:       0 and nothing is read; both packet readers stop there. In the exe msg = dword local+4, never written on
+//                    this path (stack garbage), and vt[8] of it is called. Codes 0, 54, 70-74, 89, 98, 189, 203, >= EAh.
 //   vt[8](ECX msg, this); EAX = msg. msg = 0 (new failed) -> reads [0] like the exe (crash).
 // EH: the exe keeps an SEH frame so a ctor that throws frees p (EH states 0..19); the port has no frame (no C++
 // exception is expected from these ctors; same rule as the other SEH ports, HOOK_NOTES "Rui ro khi ghep").
@@ -57,9 +56,10 @@ u32 session_msg_create_768530(E& e, u32 s) {
     case 4:
         msg = call_i(e, op.fn, code, {});
         break;
-    default:
-        msg = e.r32(loc + 4);
-        break;
+    default:                                                                // memreview: a code no message has (another edition, a damaged packet)
+        x32::glog("session: a message with the unknown code %u, the rest of its packet is left out", code);
+        e.local_release(mark);
+        return 0;
     }
     call_v(e, vfn(e, msg, 8), msg, {s});
     e.local_release(mark);

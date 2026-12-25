@@ -142,7 +142,7 @@ u64 XenonSystemManager_GetActiveXuid(XenonSystemManager* self) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::other::BSP_XenonSystemManager_HasSelectedUser), "auto_network", "XenonSystemManager_HasSelectedUser", GAME_MEMBER(XenonSystemManager_HasSelectedUser)},
+    {EXE_ROW(fn::users::hasSelectedUser), "auto_network", "XenonSystemManager_HasSelectedUser", GAME_MEMBER(XenonSystemManager_HasSelectedUser)},
     {EXE_ROW(fn::other::BSP_XenonSystemManager_IsLiveEnabledAccount), "auto_network", "XenonSystemManager_IsLiveEnabledAccount", GAME_MEMBER(XenonSystemManager_IsLiveEnabledAccount)},
     {EXE_ROW(fn::network::XenonSystemManager_GetOnlineXuid), "auto_network", "XenonSystemManager_GetOnlineXuid", enter_A3E5D0},
     {EXE_ROW(fn::network::BSP_XLiveManager_RefreshProfileName_Provisional), "auto_network", "XLiveManager_RefreshProfileName_Provisional", enter_A3E600},

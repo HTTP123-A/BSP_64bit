@@ -1,4 +1,6 @@
-// bsp_r4host_rt.inl - RT phase 2 (rt_vk, 22.12): ray-traced sun shadows inside the game (Linux, DXVK-native + renderer/rt_vk).
+// bsp_r4host_rt.inl - RT phase 2 (rt_vk, 22.12): ray-traced sun shadows inside the game, one host for both platforms behind rt_vk/rt_vk.h:
+// Linux = DXVK-native + Vulkan ray query (rt_vk/rt_vk.cpp); Windows = D3D12 DXR 1.1 (RayQuery) on the same adapter, with the depth / mask
+// textures shared between the D3D11 and D3D12 devices and a shared fence ordering them (rt_vk/rt_dxr.cpp).
 //
 // What the game does (rt_probe, USN05 frame 3734): cascade atlas (2048^2, *sha shaders) -> reflection 512^2 -> COLLECT pass: variant-6
 // shaders (texturedvc6T3, building6T3, bterrain6T3, tree6T3 ...) draw the scene into three 1280x720 A8R8G8B8 targets, RT1 = "ShadowTexture":
@@ -7,14 +9,17 @@
 // trace the collect pass' depth buffer against a TLAS of the frame's meshes and write the mask into ShadowTexture.x (blend write mask red).
 //
 // Options ([v] / d3d9.ini options=):
-//   rt=0|1         1 = ray-traced sun shadows (Linux + DXVK with the RT patch; DXVK_BSP_RT=1 is set before the device when rt=1)
+//   rt=0|1         1 = ray-traced sun shadows. Linux: DXVK with the RT patch (DXVK_BSP_RT=1 is set before the device when rt=1);
+//                  Windows: a D3D12 device with DXR 1.1 on the D3D11 device's adapter. rt=0: nothing is created, no draw is changed
 //   rt_q=0..2      0 hard (1 ray), 1 soft (4 rays, 1.5 deg cone), 2 soft (8 rays)
 //   rt_mix=1|0     1 = min(RT, atlas): the atlas keeps what RT does not have (alpha-tested foliage, skinned units, particles); 0 = RT only
 //                  (with shadow_off=1 the atlas is not drawn at all: GPU saved, foliage casts no shadow)
 //   rt_foliage=1|0 1 (default) = alpha-tested foliage / alphatest draws go into the TLAS as non-opaque with their texture's alpha (any-hit);
 //                  0 = left to the atlas. "tree" (position-only trunks / crowns) is always opaque geometry, "bush" (wind billboards) always atlas
 //   rt_far=M       distance policy (m): RT within 0.75 M, the cascade atlas beyond M, blended between (default 2000; 0 = RT everywhere)
-//   rt_temporal=1|0, rt_alpha=N (%): q1/q2 temporal accumulation (camera + object reprojection + 3x3 clamp), N = weight of the new frame (15)
+//   rt_temporal=1|0, rt_alpha=N (%): temporal accumulation of every quality (camera + object reprojection, clamp to the 5x5's mean and spread),
+//                  N = smallest weight of a new frame. 6 = ~30 frames: the frame-to-frame step is N % of what a new frame differs, 2.5x less
+//                  than the 15 of before; the clamp, not N, drops a shadow that moved. 0 = no history (q0: the raw hard ray, for A/B)
 //   rt_motion=1|0  temporal: follow moving instances (rt_vk primary ray + last-frame instance transforms; 0 = camera only)
 //   rt_sunsign=1|-1  direction to the sun = sign * -normalize(cascade 0 depth row, c55)
 //   rt_check=N     frame N: game's atlas mask vs RT mask read back -> "RT GAME CHECK ... agreement" (RT_PLANT=transpose must lower it)
@@ -22,8 +27,12 @@
 //   rt_dbg=1       the mask is the distance to the first blocker / 256 m; rt_bias= cm, rt_biasd= cm per km of distance (ray start off the surface)
 //   rt_probe=N     frame N: one line per draw (shaders, targets, depth, textures, registers)
 //   rt_budget=N    at most N new BLAS a frame (default 24; the rest wait for later frames), rt_tris=M total triangle cap (millions, default 8)
-// Availability (owner rule): rtvk::init() checks everything (interop, extensions, features, VRAM) and logs one line; unavailable -> rt off.
+// Availability (owner rule): rtvk::init() checks everything and logs one line; unavailable -> rt off. Linux: DXVK interop, Vulkan RT
+// extensions + features, VRAM; Windows: D3D12 device on the adapter, raytracing tier 1.1, D3D11/D3D12 interop (ID3D11Device5 shared
+// fence, shader model 6.5), VRAM. Reason codes: see the Video menu export below.
 #include "../../rt_vk/rt_vk.h"
+#include "../../rt_vk/rt_cover.h"
+#include "../../rt_vk/rt_gather.h"
 #include <unordered_set>
 #include <chrono>
 #include <array>
@@ -68,7 +77,7 @@ static int g_eflush = 1, g_eflushed; static uint32_t g_collectN, g_collectPrev; 
 static int g_dynOn, g_dynMax = 64; static double g_dynTrisCap = 2e5; static uint32_t g_dynFrameDraws; static double g_dynFrameTris; static size_t g_dynFrameBytes; constexpr size_t kDynBytesFrame = 4u << 20;
 static uint64_t g_dynRecs, g_dynDecoded, g_dynCapped, g_dynTrisCapped, g_dynUncovered, g_dynOther, g_dynBytes;
 static float g_vp[4][4], g_light[4], g_eye[4];
-static std::unordered_set<uint64_t> g_instKeys; static uint32_t g_newThisFrame;   // (the instance list: FrameBuf::inst, filled by the worker)
+static rtgather::FlatMap g_instKeys{16384}; static uint32_t g_newThisFrame;   // (the instance list: FrameBuf::inst, filled by the worker)
 // meshes: key -> rtvk mesh (-1 = not usable)
 struct MeshRec { std::vector<std::pair<int, int>> pieces; uint32_t vbUp = 0, ibUp = 0; uint64_t content = 0; uint32_t last = 0; double tris = 0; float w = 1; bool pending = false, verify = false; };   /* draw range -> (bone or -1, rtvk mesh) pieces; w: raw position w (constant over the mesh); pending: missed this frame, decoded at the next frame start */
 static std::unordered_map<uint64_t, MeshRec> g_mesh; static uint64_t g_reuseSame, g_rebuilt, g_evicted; static std::unordered_map<int, std::array<float, 6>> g_meshBox; static std::unordered_map<int, std::string> g_meshVs; static double g_tris;
@@ -79,10 +88,10 @@ static uint64_t g_geoDraws, g_allDraws;
 static ComPtr<ID3D11Texture2D> g_mask, g_game; static ComPtr<ID3D11ShaderResourceView> g_maskSrv, g_gameSrv; static uint32_t g_mw, g_mh;
 // object motion for the temporal filter (phase 4): each instance's world last frame, matched by (mesh, n-th instance of that mesh this frame)
 static ComPtr<ID3D11Texture2D> g_motion; static ComPtr<ID3D11ShaderResourceView> g_motionSrv;
-static std::unordered_map<uint64_t, std::array<float, 16>> g_prevW, g_curW; static std::unordered_map<int, uint32_t> g_meshOcc; static bool g_motionOn;
+static rtgather::Worlds g_prevW, g_curW; static rtgather::Counter g_meshOcc; static bool g_motionOn;
 static ComPtr<ID3D11VertexShader> g_vs; static ComPtr<ID3D11PixelShader> g_psMin, g_psRep, g_psMinDn, g_psRepDn; static ComPtr<ID3D11BlendState> g_bsRed;
 static ComPtr<ID3D11DepthStencilState> g_dsOff; static ComPtr<ID3D11RasterizerState> g_rsOff;
-// temporal (q1/q2, rt_temporal=1): history ping-pong (R32G32F: mask, 1 - z), camera-only reprojection (rt_compose.hlsl PSMinTa / PSReplaceTa)
+// temporal (all qualities, rt_temporal=1): history ping-pong (RGBA16F: mask, 1 - z, frames accumulated), rt_compose.hlsl PSMinTa / PSReplaceTa
 static ComPtr<ID3D11PixelShader> g_psMinTa, g_psRepTa; static ComPtr<ID3D11BlendState> g_bsTa; static ComPtr<ID3D11Buffer> g_cbTa; static ComPtr<ID3D11SamplerState> g_smpLin;
 static ComPtr<ID3D11Texture2D> g_hist[2]; static ComPtr<ID3D11ShaderResourceView> g_histSrv[2]; static ComPtr<ID3D11RenderTargetView> g_histRtv[2];
 static int g_histCur; static uint32_t g_histFrame = ~0u - 1; static float g_prevVP[4][4]; static bool g_temporal = true; static float g_far = 2000;
@@ -94,13 +103,20 @@ static bool has(const std::string& s, const char* p) { return s.find(p) != std::
 static void logLine(const char* s) { Log("%s", s); }
 
 static void initGather();
+// both backends read RT_DEBUG / RT_PLANT / RT_BIAS with getenv in rtvk::init (MSVC's getenv sees what _putenv_s set)
+static void setEnvRt(const char* k, const char* v) {
+#ifdef _WIN32
+    _putenv_s(k, v);
+#else
+    setenv(k, v, 1);
+#endif
+}
 static void init() {
     g_tried = true;
-#ifndef _WIN32
-    if (g_rtOpt.dbg == 1) setenv("RT_DEBUG", "dist", 1);
-    if (g_rtOpt.plant >= 1 && g_rtOpt.plant <= 3) setenv("RT_PLANT", g_rtOpt.plant == 1 ? "transpose" : g_rtOpt.plant == 2 ? "noext" : "lowvram", 1);   // rt_plant= checks
-    { char b[64]; std::snprintf(b, sizeof b, "%g,%g", g_rtOpt.biasCm / 100.0, g_rtOpt.biasPerKmCm / 100000.0); setenv("RT_BIAS", b, 1); }   // rt_bias= cm, rt_biasd= cm per km   // rt_dbg=1: the mask is the distance to the blocker / 256 m (look at rt_mask_N.pgm with rt_check)
-#endif
+    if (g_rtOpt.dbg == 1) setEnvRt("RT_DEBUG", "dist");
+    if (g_rtOpt.plant >= 1 && g_rtOpt.plant <= 3) setEnvRt("RT_PLANT", g_rtOpt.plant == 1 ? "transpose" : g_rtOpt.plant == 2 ? "noext" : "lowvram");   // rt_plant= checks
+    if (g_rtOpt.plant == 5) setEnvRt("RT_PLANT", "lost");   // Windows backend: the D3D12 device fails after 60 traces
+    { char b[64]; std::snprintf(b, sizeof b, "%g,%g", g_rtOpt.biasCm / 100.0, g_rtOpt.biasPerKmCm / 100000.0); setEnvRt("RT_BIAS", b); }   // rt_bias= cm, rt_biasd= cm per km   // rt_dbg=1: the mask is the distance to the blocker / 256 m (look at rt_mask_N.pgm with rt_check)
     if (g_vsRegs.empty()) loadVsRegs();   // registers of the vertex shaders (world, view-proj, scale, offset): vs_regs.tsv
     g_q = std::clamp(g_rtOpt.q, 0, 2); g_mix = g_rtOpt.mix; g_foliage = g_rtOpt.foliage; g_sunSign = g_rtOpt.sunSign < 0 ? -1 : 1; g_check = g_rtOpt.check;
     g_budget = std::max(1, g_rtOpt.budget); g_trisCap = std::max(1, g_rtOpt.trisM) * 1e6;
@@ -111,8 +127,8 @@ static void init() {
         FAILED(dev->CreatePixelShader(rtc_PSReplace, sizeof rtc_PSReplace, nullptr, &g_psRep)) || FAILED(dev->CreatePixelShader(rtc_PSMinDn, sizeof rtc_PSMinDn, nullptr, &g_psMinDn)) ||
         FAILED(dev->CreatePixelShader(rtc_PSReplaceDn, sizeof rtc_PSReplaceDn, nullptr, &g_psRepDn))) { Log("RT: compose shaders failed -> rt=off"); rtvk::shutdown(); g_mode = 0; return; }
     D3D11_BLEND_DESC bd{}; bd.RenderTarget[0].BlendEnable = FALSE; bd.RenderTarget[0].RenderTargetWriteMask = D3D11_COLOR_WRITE_ENABLE_RED; dev->CreateBlendState(&bd, &g_bsRed);
-    g_temporal = g_rtOpt.temporal != 0 && g_q >= 1; g_far = (float)std::max(0, g_rtOpt.farM); g_motionOn = g_temporal && g_rtOpt.objMotion;
-    g_instKeys.reserve(8192); g_prevW.reserve(4096); g_curW.reserve(4096); initGather();
+    g_temporal = g_rtOpt.temporal != 0; g_far = (float)std::max(0, g_rtOpt.farM); g_motionOn = g_temporal && g_rtOpt.objMotion;
+    g_prevW.w.reserve(4096); g_curW.w.reserve(4096); initGather();
     {   // constant buffer + sampler of every compose variant (distance policy, temporal)
         D3D11_BUFFER_DESC cbd{}; cbd.ByteWidth = 160; cbd.Usage = D3D11_USAGE_DYNAMIC; cbd.BindFlags = D3D11_BIND_CONSTANT_BUFFER; cbd.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
         D3D11_SAMPLER_DESC sm{}; sm.Filter = D3D11_FILTER_MIN_MAG_MIP_LINEAR; sm.AddressU = sm.AddressV = sm.AddressW = D3D11_TEXTURE_ADDRESS_CLAMP; sm.MaxLOD = D3D11_FLOAT32_MAX;
@@ -148,7 +164,7 @@ static bool decodeAny(uint32_t type, const uint8_t* p, float o[4]) {   // decode
     if (type == D3DDECLTYPE_D3DCOLOR) { o[0] = p[2] / 255.f; o[1] = p[1] / 255.f; o[2] = p[0] / 255.f; o[3] = p[3] / 255.f; return true; }
     return decodePos(type, p, o);
 }
-static uint64_t hashf(uint64_t h, const void* p, size_t n) { return (h ^ fnv(p, n)) * 1099511628211ull; }
+static uint64_t hashf(uint64_t h, const void* p, size_t n) { return rtgather::hash(p, n, h); }   // 24.12: 8 bytes a step (was FNV, one byte a step: most of the worker's time)
 
 // ---- phase 5: geometry gathering on a worker thread --------------------------------------------------------------------------------
 // The renderer thread only SNAPSHOTS each caster draw into a GRec: the draw, the shader / declaration classification (cached per id,
@@ -165,7 +181,9 @@ static uint64_t hashf(uint64_t h, const void* p, size_t n) { return (h ^ fnv(p, 
 // previous frame's list; the race check ("RT RACE CHECK") must report stale lists.
 static inline uint64_t tsc() { return __rdtsc(); }   // cheap clock for the per-draw timers (steady_clock was ~20 ns a read, 9,000 reads a frame)
 static uint64_t g_tsc0; static double g_ms0, g_msPerTick = 1e-6;
-static void calibrate() { const uint64_t t = tsc(); const double m = nowMs(); if (!g_tsc0) { g_tsc0 = t; g_ms0 = m; return; } if (t > g_tsc0 + 1000000 && m > g_ms0) g_msPerTick = (m - g_ms0) / (double)(t - g_tsc0); }
+static uint64_t g_tkRead;   // ticks between two clock reads with nothing between them (taken off the sampled per-draw times)
+static void calibrate() { if (!g_tkRead) { g_tkRead = ~0ull; for (int i = 0; i < 64; i++) { const uint64_t a = tsc(), b = tsc(); g_tkRead = std::min(g_tkRead, b - a); } }
+    const uint64_t t = tsc(); const double m = nowMs(); if (!g_tsc0) { g_tsc0 = t; g_ms0 = m; return; } if (t > g_tsc0 + 1000000 && m > g_ms0) g_msPerTick = (m - g_ms0) / (double)(t - g_tsc0); }
 
 struct VsInfo { std::string name; bool excluded, alphaT, bush; const VsRegs* R; const SkinRegs* SK; const SkinW* SW; };
 struct DeclInfo { bool pos = false, bi = false, bw = false, tc = false; int tIdx = -1; D3DVERTEXELEMENT9 pe{}, be{}, we{}, te{}; std::vector<D3DVERTEXELEMENT9> rowCand; };
@@ -183,8 +201,8 @@ static const VsInfo* vsInfo(uint32_t id, const Shader* vs) {
     lastId = id; lastGen = g_shaderGen; return last = it->second;
 }
 static const DeclInfo* declInfo(uint32_t id) {
-    static std::unordered_map<uint32_t, const DeclInfo*> m; static uint32_t lastId = ~0u; static const DeclInfo* last;
-    if (id == lastId) return last;
+    static std::unordered_map<uint32_t, const DeclInfo*> m; struct Last { uint32_t id = ~0u; const DeclInfo* i = nullptr; }; static std::array<Last, 64> last; Last& L = last[id & 63];   // (24.12: the last one alone missed for every second draw)
+    if (id == L.id) return L.i;
     auto it = m.find(id);
     if (it == m.end()) {
         auto dc = g_decls.find(id); if (dc == g_decls.end()) return nullptr;
@@ -200,7 +218,7 @@ static const DeclInfo* declInfo(uint32_t id) {
         }
         g_declInfo.push_back(std::move(c)); it = m.emplace(id, &g_declInfo.back()).first;
     }
-    lastId = id; return last = it->second;
+    L = {id, it->second}; return L.i;
 }
 
 // 23.12 (2b): the record is split. GRec (~190 bytes, was ~330) holds what every caster draw needs; the parts only skinned, alpha-tested,
@@ -236,7 +254,7 @@ struct FrameBuf {   // records of one frame (two: the misses of frame N are deco
     std::vector<MissRec> misses, verifies; std::vector<rtvk::Instance> inst;   // filled by the worker
     struct DynGeo { std::vector<float> pos; std::vector<uint32_t> idx; float world[16]; };
     std::vector<DynGeo> dyn; uint32_t nDyn = 0;   // dynamic-VB geometry of this frame, decoded by the worker from the copies (vectors reused frame to frame)
-    const float (*lastPal)[4] = nullptr; uint32_t lastPalN = 0;
+    const float (*lastPal)[4] = nullptr; uint32_t lastPalN = 0; std::vector<uint32_t> dynRecs;   // dynRecs: this frame's dynamic-VB records (renderer thread)
     GRec* slot() { const uint32_t k = n / kCh; if (k >= kMaxCh) return nullptr; if (!ch[k]) ch[k] = new GRec[kCh]; return &ch[k][n % kCh]; }
     GRec& at(uint32_t i) { return ch[i / kCh][i % kCh]; }
 };
@@ -252,6 +270,7 @@ struct Worker {   // allocated once, never freed: the thread stays parked in wai
     std::mutex pm; std::atomic<bool> steal{false};   // pm: held while records are processed (worker or, at the fence, the renderer); steal: the renderer wants them
 };
 static uint64_t g_pubLocal, g_pubSent;   // records written / published (23.12: published in batches of kPubBatch, the rest at the fence)
+static uint64_t g_wakes;                 // times the renderer had to wake the sleeping worker (a system call each)
 constexpr uint64_t kPubBatch = 16;
 static Worker* g_wk; static bool g_async;
 static uint64_t g_palCopies, g_palBytes, g_skinRecs; static uint64_t g_recFull, g_raceChecked, g_raceStale; static uint64_t g_tkSnap, g_tkDrain, g_tkResolve, g_drainSpins;   // renderer-thread ticks a log period
@@ -285,7 +304,7 @@ static void workerMain() {
 static void flushPub() {
     if (g_pubSent == g_pubLocal) return;
     g_wk->pub.store(g_pubSent = g_pubLocal);   // seq_cst: pairs with the worker's sleeping flag
-    if (g_wk->sleeping.load()) { std::lock_guard<std::mutex> l(g_wk->m); g_wk->cv.notify_one(); }
+    if (g_wk->sleeping.load()) { g_wakes++; std::lock_guard<std::mutex> l(g_wk->m); g_wk->cv.notify_one(); }
 }
 static void publishRec() {
     if (!g_async) { process(*g_fb, g_fb->n - 1); return; }
@@ -308,28 +327,29 @@ static void drain() {   // the fence: every record written so far has been proce
 
 // a DYNAMIC buffer RT reads (instance rows, a few index buffers): its uploads are mirrored in Res::cpu from the frame after the first ask
 // (phase 5; before, every dynamic upload was copied with rt=1). True once the copy holds this frame's uploads.
-static uint64_t g_mirrors;
+static uint64_t g_mirrors, g_repeats; static rtgather::Recent g_recent;
 static bool mirrored(Res* r) {
     if (r->cpu.empty()) { if (!r->isBuf || !r->bytes) return false; r->cpu.assign(r->bytes, 0); r->rtCov.assign(((size_t)r->bytes + 255) / 256 / 64 + 1, 0); r->rtCpuFrame = g_frame; g_mirrors++; return false; }
     return g_frame > r->rtCpuFrame;
 }
 // 23.12: a mirrored dynamic buffer's bytes [off, off + len) were all written since the mirror started (256-byte blocks, Res::rtCov)
 static bool covered(const Res* r, size_t off, size_t len) {
-    if (r->rtCov.empty()) return true;   // static buffer: the copy is whole from creation
-    if (!len) return false;
-    for (size_t k = off / 256, e = (off + len - 1) / 256; k <= e; k++) { if (k / 64 >= r->rtCov.size() || !(r->rtCov[k / 64] >> (k % 64) & 1)) return false; }
-    return true;
+    return rtcover::covered(r->rtCov, off, len);   // a static buffer has no bits: whole from creation
 }
-// dynamic vertex buffers (23.12, rt_dyn=1; default 0, see rt_linux_1222.md 4f): ship parts the game draws from DYNAMIC buffers with the opaque "tree" shaders (~7 draws a frame
-// in IJN11, 26,800 over 70 s, skipped before). Measured 23.12: all of them one 512-vertex / 900-triangle mesh, about 2 m across, 13-36 m above
-// the sea, with positions that change every frame (expanding bursts, not ship parts as assumed). BLAS caches keyed by the raw bytes or by the
+// dynamic vertex buffers (23.12, rt_dyn=1; default: on at High, rt_q=2): the casters the game draws from DYNAMIC buffers with the opaque
+// "tree" shaders. 24.12: they are the SHIP FLAGS (clean/own/fx/flags.cpp: three shared 16 x 16 cloths, 512 vertices both sides, waved by the CPU every
+// frame), one draw per flag, cascade and collect pass: ~7 draws a frame in IJN11 = 3 flags (the note of 23.12 called them "expanding bursts"; nothing
+// else dynamic casts a shadow: with rt_dyn=1 no draw is skipped as dynamic). Positions change every frame: BLAS caches keyed by the raw bytes or by the
 // decoded positions both had 0 hits in ~4,200 draws, so they are built every frame. The renderer copies the drawn vertex range + its indices into the frame's arena (only when
 // every byte was written since the buffer's mirror started); the worker decodes the copy into a triangle list + world matrix; trace() hands
 // the list to rtvk::setDynamic, which builds fast-build BLAS from a per-slot pool (no allocation, no compaction) in the same command buffer
 // as the TLAS. Caps: rt_dyn_max draws a frame (64), rt_dyn_tris thousand triangles a frame (200), 4 MB copied a frame, rtvk's pool.
-static void snap(const DrawIdxRec& d, const Shader* vs, const Shader* ps) {
+// where the time of a timed draw goes: 0 shader / declaration look-up, 1 duplicate key, 2 buffer checks, 3 record written, 4 copies (palette, rows, dynamic), 5 hand-over to the worker
+static uint64_t g_mk[6], g_mkT; static bool g_samp;
+#define MARK(i) do { if (g_samp) { const uint64_t t_ = tsc(); g_mk[i] += t_ - g_mkT; g_mkT = tsc(); } } while (0)
+static void snap(const DrawIdxRec& d, const Shader* vs, const Shader* ps, const VsInfo* VI) {   // VI = vsInfo(curVS, vs), kept by onDraw
     if (!vs || !ps) { g_skR.add("noshader", nullptr); return; }
-    const VsInfo* VI = vsInfo(curVS, vs); const VsInfo& VC = *VI;
+    const VsInfo& VC = *VI;
     if (VC.excluded) { g_skR.add("excluded", VI); return; }
     // foliage (phase 3): "tree" VS = trunks / crowns with position only (opaque), "foliage" / "alphatest" = alpha-tested cards (any-hit on the
     // texture's alpha, rt_foliage=1, default), "bush" = wind-bent billboards made in the VS: left to the atlas
@@ -355,6 +375,16 @@ static void snap(const DrawIdxRec& d, const Shader* vs, const Shader* ps) {
         for (auto& e : DI->rowCand) if (FREQ[e.Stream] & D3DSTREAMSOURCE_INSTANCEDATA) rows[e.UsageIndex - 1] = &e;
         if (!rows[0] || !rows[1] || !rows[2] || R.world >= 0) { g_skR.add("instanced-unknown", VI); return; }
     }
+    static const float one[4] = {1, 1, 1, 1}, zero[4] = {0, 0, 0, 0}, ident[16] = {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1};
+    const float *cS = R.scale >= 0 ? VSC[R.scale] : one, *cO = R.offset >= 0 ? VSC[R.offset] : zero, *cW = R.world >= 0 && R.world <= 252 ? VSC[R.world] : ident;
+    MARK(0);
+    const bool plain = !SK && !SW && !VC.alphaT && !instanced; uint64_t key = 0;
+    if (plain) {   // 24.12: a plain draw of static buffers recorded already this frame gives no new instance (only such draws enter g_recent, below)
+        static_assert(sizeof d == 24, "DrawKey holds the whole draw record"); const auto& st = STREAM[pe.Stream];
+        key = rtgather::hash(rtgather::DrawKey(&d, st.id, st.off, st.stride, curIB, (uint32_t)pe.Offset | (uint32_t)pe.Type << 16, g_frame, g_resGen, g_staticUps, cS, cO, cW));
+        if (g_recent.seen(key)) { g_repeats++; MARK(1); return; }
+    }
+    MARK(1);
     Res* vb = res(STREAM[pe.Stream].id); Res* ib = res(curIB);
     if (ib && (ib->usage & D3DUSAGE_DYNAMIC) && !mirrored(ib)) { g_skR.add("mirror-start", VI); return; }
     const bool dynVb = vb && (vb->usage & D3DUSAGE_DYNAMIC);
@@ -364,11 +394,26 @@ static void snap(const DrawIdxRec& d, const Shader* vs, const Shader* ps) {
         if (!mirrored(vb)) { g_skR.add("mirror-start", VI); return; }
     }
     if (!vb || !ib || vb->cpu.empty() || ib->cpu.empty() || !STREAM[pe.Stream].stride) { g_skipDyn++; g_skR.add(!vb || !ib ? "nobuf" : "nocpu", VI, false); return; }
-    {   // the other streams the decode reads (bones, weights, UVs): dynamic ones must be mirrored too
-        uint32_t ss[3]; int k = 0; if (SK || SW) ss[k++] = DI->be.Stream; if (SW) ss[k++] = DI->we.Stream; if (VC.alphaT) ss[k++] = DI->te.Stream;
-        for (int q = 0; q < k; q++) { Res* sr = res(STREAM[ss[q]].id); if (sr && (sr->usage & D3DUSAGE_DYNAMIC) && !mirrored(sr)) { g_skR.add("mirror-start", VI); return; } }
+    // B20.10 review item 2 / 10 (review_b2010/findings_render.md): a DYNAMIC buffer's mirror starts zero-filled, so mirrored() alone does not
+    // mean its bytes are real. Every dynamic range the decode reads must also be covered (written since the mirror started): the index range
+    // (here for the static-VB path; the dynamic-VB path checks it below), the bone / weight / UV ranges and the instance rows (loop below).
+    // Not covered -> skipped ("uncovered") until it is. Before, such a draw built its BLAS from zeros (degenerate triangles, bone 0, zero rows)
+    // and, with no later upload, M.ibUp never changed, so that mesh stayed cached and was never verified or rebuilt; now an uncovered range
+    // makes no record, so no MeshRec is built from it. Static buffers have no bits: ready (rt_vk/rt_cover.h).
+    auto ready = [](const Res* r, size_t off, size_t len) { return !r || rtcover::ready(r->rtCov, r->cpu.size(), off, len); };
+    const uint32_t vFirst = (uint32_t)std::max(0, d.baseVertex + (int)d.minIndex);
+    if (!dynVb) {
+        const size_t isz = ib->ibFmt == D3DFMT_INDEX32 ? 4 : 2, n = d.type == D3DPT_TRIANGLELIST ? (size_t)d.primCount * 3 : (size_t)d.primCount + 2;
+        if (!ready(ib, (size_t)d.startIndex * isz, n * isz)) { g_skR.add("uncovered", VI); return; }
     }
-    FrameBuf& fb = *g_fb; GRec* gp = fb.slot(); if (!gp) { g_recFull++; return; }
+    {   // the other streams the decode reads (bones, weights, UVs): dynamic ones must be mirrored and the drawn vertex range covered
+        uint32_t ss[3]; int k = 0; if (SK || SW) ss[k++] = DI->be.Stream; if (SW) ss[k++] = DI->we.Stream; if (VC.alphaT) ss[k++] = DI->te.Stream;
+        for (int q = 0; q < k; q++) { Res* sr = res(STREAM[ss[q]].id); if (sr && (sr->usage & D3DUSAGE_DYNAMIC) && !mirrored(sr)) { g_skR.add("mirror-start", VI); return; }
+            const size_t st = STREAM[ss[q]].stride;
+            if (!ready(sr, (size_t)STREAM[ss[q]].off + (size_t)vFirst * st, (size_t)d.numVertices * st)) { g_skR.add("uncovered", VI); return; } }
+    }
+    FrameBuf& fb = *g_fb; MARK(2);
+    GRec* gp = fb.slot(); if (!gp) { g_recFull++; return; }
     GRec& g = *gp;
     GExt* X = nullptr;
     if (SK || SW || VC.alphaT || instanced || dynVb) {
@@ -381,20 +426,25 @@ static void snap(const DrawIdxRec& d, const Shader* vs, const Shader* ps) {
         const size_t isz = ib->ibFmt == D3DFMT_INDEX32 ? 4 : 2, n = d.type == D3DPT_TRIANGLELIST ? (size_t)d.primCount * 3 : (size_t)d.primCount + 2, i0 = (size_t)d.startIndex * isz, il = n * isz;
         if (!d.numVertices || v0 + vl > vb->cpu.size() || i0 + il > ib->cpu.size() || vl > Arena::kChunk || il > Arena::kChunk) { g_dynOther++; return; }
         if (!covered(vb, v0, vl) || !covered(ib, i0, il)) { g_dynUncovered++; return; }
-        if (g_dynFrameBytes + vl + il > kDynBytesFrame) { g_dynCapped++; return; }
-        uint8_t* pv = fb.arena.alloc(vl); uint8_t* pi = pv ? fb.arena.alloc(il) : nullptr; if (!pv || !pi) { g_recFull++; return; }
-        memcpy(pv, vb->cpu.data() + v0, vl); memcpy(pi, ib->cpu.data() + i0, il);
-        X->dv = pv; X->dix = pi; X->dvLen = (uint32_t)vl; X->dixLen = (uint32_t)il;
-        g_dynFrameDraws++; g_dynFrameBytes += vl + il; g_dynRecs++; g_dynBytes += vl + il;
+        // 24.12: IJN11's ~7 dynamic draws a frame are ~3 ship flags (CPU cloth), drawn again for every cascade and the collect pass
+        const uint8_t *lv = vb->cpu.data() + v0, *li = ib->cpu.data() + i0; const GRec* same = nullptr;
+        for (uint32_t k : fb.dynRecs) { const GRec& q = fb.at(k);
+            if (q.d.type != d.type || q.d.minIndex != d.minIndex || q.d.numVertices != d.numVertices || q.stride != stride || q.ibFmt != ib->ibFmt || q.di->pe.Offset != pe.Offset || q.di->pe.Type != pe.Type || q.x->dvLen != vl || q.x->dixLen != il) continue;
+            if (same ? q.x->dv != same->x->dv : memcmp(q.x->dv, lv, vl) || memcmp(q.x->dix, li, il)) continue;
+            same = &q; if (!memcmp(q.S, cS, 16) && !memcmp(q.O, cO, 16) && !memcmp(q.W, cW, 64)) { g_repeats++; return; } }
+        if (same) { X->dv = same->x->dv; X->dix = same->x->dix; }
+        else {
+            if (g_dynFrameBytes + vl + il > kDynBytesFrame) { g_dynCapped++; return; }
+            uint8_t* pv = fb.arena.alloc(vl); uint8_t* pi = pv ? fb.arena.alloc(il) : nullptr; if (!pv || !pi) { g_recFull++; return; }
+            memcpy(pv, lv, vl); memcpy(pi, li, il); X->dv = pv; X->dix = pi; g_dynFrameBytes += vl + il; g_dynBytes += vl + il; }
+        X->dvLen = (uint32_t)vl; X->dixLen = (uint32_t)il; g_dynFrameDraws++; g_dynRecs++; fb.dynRecs.push_back(fb.n);
     }
     g.d = d; g.frame = fb.frame; g.vi = VI; g.di = DI; g.x = X;
     g.vbId = STREAM[pe.Stream].id; g.vbOff = STREAM[pe.Stream].off; g.stride = STREAM[pe.Stream].stride; g.ib = curIB; g.ibFmt = ib->ibFmt; g.vbUp = vb->uploads; g.ibUp = ib->uploads; g.tex0 = TEX[0];
     g.nInst = 0;
     auto strm = [](uint32_t o[3], uint32_t s) { o[0] = STREAM[s].id; o[1] = STREAM[s].off; o[2] = STREAM[s].stride; };
     if (SK || SW) strm(X->bS, DI->be.Stream); if (SW) strm(X->wS, DI->we.Stream); if (VC.alphaT) strm(X->tS, DI->te.Stream);
-    static const float one[4] = {1, 1, 1, 1}, zero[4] = {0, 0, 0, 0};
-    memcpy(g.S, R.scale >= 0 ? VSC[R.scale] : one, 16); memcpy(g.O, R.offset >= 0 ? VSC[R.offset] : zero, 16);
-    if (R.world >= 0 && R.world <= 252) memcpy(g.W, VSC[R.world], 64); else { memset(g.W, 0, 64); g.W[0][0] = g.W[1][1] = g.W[2][2] = g.W[3][3] = 1; }
+    memcpy(g.S, cS, 16); memcpy(g.O, cO, 16); memcpy(g.W, cW, 64); MARK(3);
     if (VC.alphaT) { X->uvSO[0] = VSC[R.scale + DI->tIdx][0]; X->uvSO[1] = VSC[R.scale + DI->tIdx][1]; X->uvSO[2] = VSC[R.offset + DI->tIdx][0]; X->uvSO[3] = VSC[R.offset + DI->tIdx][1]; }
     if (SK) { X->bsc = VSC[SK->scale][SK->scaleComp]; X->bof = VSC[SK->offset][SK->offsetComp]; }
     if (SK || SW) {   // the palette (and the weighted shaders' weight / index / world rows c152..c162): c77 .. the shader's top, once per change
@@ -416,11 +466,13 @@ static void snap(const DrawIdxRec& d, const Shader* vs, const Shader* ps) {
             if (sb && (sb->usage & D3DUSAGE_DYNAMIC) && !mirrored(sb)) { g_skR.add("mirror-start", VI); return; }
             if (!sb || sb->cpu.empty() || !STREAM[e.Stream].stride || off >= sb->cpu.size()) { g_skR.add("instance-data", VI); return; }
             const size_t len = std::min<size_t>((size_t)n * STREAM[e.Stream].stride, sb->cpu.size() - off);
+            if (!ready(sb, off, len)) { g_skR.add("uncovered", VI); return; }   // review item 10: dynamic rows written since the mirror started
             uint8_t* p = fb.arena.alloc(len); if (!p) { g_recFull++; return; }
             memcpy(p, sb->cpu.data() + off, len); X->inst[r] = p; X->instLen[r] = (uint32_t)len;
         }
     }
-    fb.n++; publishRec();
+    if (plain && !((vb->usage | ib->usage) & D3DUSAGE_DYNAMIC)) g_recent.add(key);   // recorded: later copies of it this frame are left out
+    MARK(4); fb.n++; publishRec(); MARK(5);
 }
 
 // worker: a dynamic-VB record's copied bytes -> positions (one w over the mesh) + a triangle list, as buildMesh does from Res::cpu
@@ -447,19 +499,19 @@ static void process(FrameBuf& fb, uint32_t i) {
     const GRec& g = fb.at(i); const VsInfo& VC = *g.vi; const DeclInfo& DI = *g.di; const VsRegs& R = *VC.R; const SkinRegs* SK = VC.SK; const SkinW* SW = VC.SW;
     const DrawIdxRec& d = g.d; const D3DVERTEXELEMENT9& pe = DI.pe; const bool alphaT = VC.alphaT;
     if (g.frame != g_wFrame) {   // first record of a frame: the worker's per-frame state (here, not on the renderer thread: these maps free ~1,000 nodes)
-        g_wFrame = g.frame; g_instKeys.clear(); g_meshOcc.clear(); if (!g_curW.empty()) { g_prevW.swap(g_curW); g_curW.clear(); } g_newThisFrame = 0; g_dynFrameTris = 0; }
+        g_wFrame = g.frame; g_instKeys.clear(); g_meshOcc.clear(); if (!g_curW.w.empty()) { std::swap(g_prevW, g_curW); g_curW.clear(); } g_newThisFrame = 0; g_dynFrameTris = 0; }
     const GExt& X = g.x ? *g.x : kNoExt;
     auto palRow = [&](int r) -> const float* { return r >= 77 && (uint32_t)(r - 77) < X.palN ? X.pal[r - 77] : nullptr; };
     // skinned: the bone of a vertex = floor(bi * C[scale] + C[offset]) -> those constants are part of the key
     float bsc = X.bsc, bof = X.bof;
     if (SW) { float k4[16]; const float* r4[4] = {palRow(SW->ws), palRow(SW->wo), palRow(SW->is), palRow(SW->io)};
               if (!r4[0] || !r4[1] || !r4[2] || !r4[3] || !palRow(SW->world + 3)) { g_skW.add("skin-pal", g.vi); return; }
-              for (int k = 0; k < 4; k++) memcpy(k4 + 4 * k, r4[k], 16); const uint64_t h = fnv(k4, sizeof k4); bsc = (float)(h & 0xffffff); bof = (float)(h >> 40); }
+              for (int k = 0; k < 4; k++) memcpy(k4 + 4 * k, r4[k], 16); const uint64_t h = rtgather::hash(k4, sizeof k4); bsc = (float)(h & 0xffffff); bof = (float)(h >> 40); }
     uint32_t bsU, boU; memcpy(&bsU, &bsc, 4); memcpy(&boU, &bof, 4);
     // (no upload counters in the key: the game re-uploads parts of big static buffers; a changed counter is checked by the content)
     const uint32_t kk[17] = {g.vbId, g.vbOff, g.stride, (uint32_t)pe.Offset | ((uint32_t)pe.Type << 16), 0u, g.ib, 0u, g.ibFmt,
                              d.startIndex, d.primCount, (uint32_t)d.baseVertex, d.minIndex, d.numVertices, d.type, bsU, boU, (SK || SW) ? (uint32_t)DI.be.Offset | ((uint32_t)DI.be.Type << 16) | ((uint32_t)DI.be.Stream << 24) : 0u};
-    uint64_t mk = fnv(kk, sizeof kk);
+    uint64_t mk = rtgather::hash(kk, sizeof kk);
     if (alphaT) mk = hashf(hashf(mk, X.uvSO, sizeof X.uvSO), &g.tex0, sizeof g.tex0);
     if (X.dv) {   // dynamic VB (23.12): decoded here into this frame's list; rtvk builds it in this frame's command buffer
         if (fb.nDyn >= fb.dyn.size()) fb.dyn.emplace_back();
@@ -495,14 +547,12 @@ static void process(FrameBuf& fb, uint32_t i) {
         const float k = Mx[3][3]; if (k != 1.f) for (int r = 0; r < 3; r++) for (int c = 0; c < 4; c++) Mx[r][c] /= k;
         rtvk::Instance in{}; for (int r = 0; r < 4; r++) for (int c = 0; c < 4; c++) in.world[c * 4 + r] = Mx[r][c];   // D3D row-vector layout (rt_vk.h)
         in.mesh = id; in.rgba = 0xffffffffu;
-        if (g_instKeys.insert(hashf(hashf(mk, &id, sizeof id), Mx, sizeof(float) * 16)).second) {
+        if (g_instKeys.insert(hashf(rtgather::mix(mk, (uint32_t)id), Mx, sizeof(float) * 16), 0)) {
             if (!g_motionOn) { memcpy(in.prev, in.world, sizeof in.prev); fb.inst.push_back(in); return; }   // q0 / no temporal: no object motion
-            const uint64_t ok = (uint64_t)(uint32_t)id << 32 | g_meshOcc[id]++;
-            auto pv = g_prevW.find(ok);   // a match more than 50 m away is another object of the same mesh: no motion
-            if (pv != g_prevW.end() && std::fabs(pv->second[12] - in.world[12]) + std::fabs(pv->second[13] - in.world[13]) + std::fabs(pv->second[14] - in.world[14]) < 50.f)
-                memcpy(in.prev, pv->second.data(), sizeof in.prev);
-            else memcpy(in.prev, in.world, sizeof in.prev);
-            std::array<float, 16> a; memcpy(a.data(), in.world, sizeof in.world); g_curW[ok] = a;
+            const uint64_t ok = rtgather::mix(0, (uint64_t)(uint32_t)id << 32 | g_meshOcc.next((uint32_t)id));   // (mix: a bijection, so keys stay distinct)
+            const float* pv = g_prevW.find(ok);   // a match more than 50 m away is another object of the same mesh: no motion
+            memcpy(in.prev, pv && std::fabs(pv[12] - in.world[12]) + std::fabs(pv[13] - in.world[13]) + std::fabs(pv[14] - in.world[14]) < 50.f ? pv : in.world, sizeof in.prev);
+            g_curW.add(ok, in.world);
             fb.inst.push_back(in);
         }
     };
@@ -540,7 +590,7 @@ static uint64_t contentOf(const GRec& g, Res* vb, Res* ib) {
     const size_t v0 = (size_t)g.vbOff + (size_t)first * g.stride, vn_ = (size_t)d.numVertices * g.stride;
     const size_t isz = ib->ibFmt == D3DFMT_INDEX32 ? 4 : 2, n = d.type == D3DPT_TRIANGLELIST ? d.primCount * 3 : d.primCount + 2, i0 = (size_t)d.startIndex * isz;
     if (v0 + vn_ > vb->cpu.size() || i0 + n * isz > ib->cpu.size()) return 0;
-    return hashf(fnv(vb->cpu.data() + v0, vn_), ib->cpu.data() + i0, n * isz);
+    return hashf(rtgather::hash(vb->cpu.data() + v0, vn_), ib->cpu.data() + i0, n * isz);
 }
 // renderer thread, start of a frame: decode a missed mesh from the live CPU copies -> BLAS pieces (rtvk::addMesh)
 static void buildMesh(const GRec& g, MeshRec& rec) {
@@ -651,7 +701,11 @@ static void resolve(FrameBuf& pb) {
     }
     pb.misses.clear(); pb.verifies.clear();
 }
-static void addGeometry(const DrawIdxRec& d, const Shader* vs, const Shader* ps) { const uint64_t t0 = tsc(); g_geoDraws++; snap(d, vs, ps); g_tkSnap += tsc() - t0; }
+// timed for one draw in 13 (two clock reads for each of ~2,900 draws were ~0.03 ms a frame of their own); g_tkRead = what the reads cost, taken off
+static uint64_t g_snapN;
+static void addGeometry(const DrawIdxRec& d, const Shader* vs, const Shader* ps, const VsInfo* VI) {
+    g_geoDraws++; if (!g_samp) { snap(d, vs, ps, VI); return; }
+    const uint64_t t0 = g_mkT = tsc(); snap(d, vs, ps, VI); const uint64_t t = tsc() - t0; g_tkSnap += t - std::min(t, g_tkRead); g_snapN++; }
 static const std::vector<rtvk::Instance>* g_traceList = &g_bufs[0].inst;
 static void initGather() {
     for (auto& b : g_bufs) b.inst.reserve(4096);
@@ -664,8 +718,8 @@ static std::string skipLine() {   // (worker drained)
     std::string w; for (auto& [k, n] : all) w += " [" + k + " " + std::to_string(n) + "]"; return w;
 }
 
-static bool inv4(const float m[4][4], float o[4][4]) {
-    float a[16], inv[16]; memcpy(a, m, 64);
+static bool inv4(const float m[4][4], double o[4][4]) {   // in double: the float version moved every reconstructed point a little each time the camera did
+    double a[16], inv[16]; for (int i = 0; i < 16; i++) a[i] = (&m[0][0])[i];
     inv[0] = a[5]*a[10]*a[15]-a[5]*a[11]*a[14]-a[9]*a[6]*a[15]+a[9]*a[7]*a[14]+a[13]*a[6]*a[11]-a[13]*a[7]*a[10];
     inv[4] = -a[4]*a[10]*a[15]+a[4]*a[11]*a[14]+a[8]*a[6]*a[15]-a[8]*a[7]*a[14]-a[12]*a[6]*a[11]+a[12]*a[7]*a[10];
     inv[8] = a[4]*a[9]*a[15]-a[4]*a[11]*a[13]-a[8]*a[5]*a[15]+a[8]*a[7]*a[13]+a[12]*a[5]*a[11]-a[12]*a[7]*a[9];
@@ -682,7 +736,7 @@ static bool inv4(const float m[4][4], float o[4][4]) {
     inv[7] = a[0]*a[6]*a[11]-a[0]*a[7]*a[10]-a[4]*a[2]*a[11]+a[4]*a[3]*a[10]+a[8]*a[2]*a[7]-a[8]*a[3]*a[6];
     inv[11] = -a[0]*a[5]*a[11]+a[0]*a[7]*a[9]+a[4]*a[1]*a[11]-a[4]*a[3]*a[9]-a[8]*a[1]*a[7]+a[8]*a[3]*a[5];
     inv[15] = a[0]*a[5]*a[10]-a[0]*a[6]*a[9]-a[4]*a[1]*a[10]+a[4]*a[2]*a[9]+a[8]*a[1]*a[6]-a[8]*a[2]*a[5];
-    const float det = a[0] * inv[0] + a[1] * inv[4] + a[2] * inv[8] + a[3] * inv[12]; if (std::fabs(det) < 1e-30f) return false;
+    const double det = a[0] * inv[0] + a[1] * inv[4] + a[2] * inv[8] + a[3] * inv[12]; if (std::fabs(det) < 1e-30) return false;
     for (int i = 0; i < 16; i++) (&o[0][0])[i] = inv[i] / det; return true;
 }
 
@@ -778,9 +832,11 @@ static void trace() {
     { g_raceChecked++; const uint64_t pb = g_async ? g_pubLocal : 0, dn = g_async ? g_wk->done.load(std::memory_order_acquire) : 0;
       if ((L.frame != g_fb->frame || pb != dn) && g_raceStale++ < 3)
           Log("RT RACE CHECK FAIL: frame %u traced with the instance list of frame %u (%zu instances; records published %llu, processed %llu)", g_fb->frame, L.frame, g_inst.size(), (unsigned long long)pb, (unsigned long long)dn); }
-    rtvk::Frame f{}; float iv[4][4];
-    if (!inv4(g_vp, iv)) return;
-    for (int r = 0; r < 4; r++) for (int c = 0; c < 4; c++) f.invViewProj[c * 4 + r] = iv[r][c];   // column-major for GLSL
+    rtvk::Frame f{}; float iv[4][4]; double ivd[4][4];
+    if (!inv4(g_vp, ivd)) return;
+    for (int r = 0; r < 4; r++) for (int c = 0; c < 4; c++) iv[r][c] = (float)ivd[r][c];
+    for (int r = 0; r < 4; r++) for (int c = 0; c < 4; c++) f.invViewProj[c * 4 + r] = (float)(r < 3 ? ivd[r][c] - (double)g_eye[r] * ivd[3][c] : ivd[3][c]);   // column-major for GLSL, relative to the eye
+    f.camRel = true;
     f.cam[0] = g_eye[0]; f.cam[1] = g_eye[1]; f.cam[2] = g_eye[2];
     float l = std::sqrt(g_light[0] * g_light[0] + g_light[1] * g_light[1] + g_light[2] * g_light[2]); if (l < 1e-12f) return;
     for (int i = 0; i < 3; i++) f.sunDir[i] = -g_sunSign * g_light[i] / l;
@@ -817,7 +873,11 @@ static void trace() {
         }
     }
     const double t0 = nowMs();
-    if (!rtvk::trace(drT.Get(), g_mask.Get(), f, g_motionOn ? g_motion.Get() : nullptr)) return;
+    if (!rtvk::trace(drT.Get(), g_mask.Get(), f, g_motionOn ? g_motion.Get() : nullptr)) {
+        if (rtvk::active() != rtvk::SHADOWS) {   // the backend gave up mid-game (it logged why, one line): raster shadows again from the next draw on
+            g_mode = 0; g_on = false; g_rtSkipAtlas = false; publish(); }
+        return;
+    }
     g_sumCpu += nowMs() - t0;
     // compose: ShadowTexture.x = mask (or min with the atlas), .yzw untouched
     auto rv = st->rtv.find(0); if (rv == st->rtv.end() || !rv->second) { static int w; if (w++ < 3) Log("RT: ShadowTexture has no render target view yet"); return; }
@@ -825,11 +885,11 @@ static void trace() {
     D3D11_VIEWPORT vp{0, 0, (float)sd.Width, (float)sd.Height, 0, 1}; ctx->RSSetViewports(1, &vp); D3D11_RECT sc{0, 0, (LONG)sd.Width, (LONG)sd.Height}; ctx->RSSetScissorRects(1, &sc);
     ctx->OMSetBlendState(g_bsRed.Get(), nullptr, 0xFFFFFFFF); ctx->OMSetDepthStencilState(g_dsOff.Get(), 0); ctx->RSSetState(g_rsOff.Get());
     ctx->IASetInputLayout(nullptr); ctx->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-    const bool dn = g_q >= 1 && dr->srv;   // q1/q2: depth-aware 5x5 filter of the jittered soft-shadow rays
+    const bool dn = (g_q >= 1 || g_temporal) && dr->srv;   // depth-aware 5x5 filter (q0 only with the temporal filter; rt_temporal=0 rt_q=0 = the raw hard ray)
     bool ta = dn && g_temporal;
     static UINT histW, histH; if (ta && (!g_hist[0] || histW != sd.Width || histH != sd.Height)) { histW = sd.Width; histH = sd.Height;   // sizes follow the ShadowTexture
         for (int k = 0; k < 2; k++) { g_hist[k].Reset(); g_histSrv[k].Reset(); g_histRtv[k].Reset();
-            D3D11_TEXTURE2D_DESC h{}; h.Width = sd.Width; h.Height = sd.Height; h.MipLevels = 1; h.ArraySize = 1; h.Format = DXGI_FORMAT_R32G32_FLOAT; h.SampleDesc.Count = 1;
+            D3D11_TEXTURE2D_DESC h{}; h.Width = sd.Width; h.Height = sd.Height; h.MipLevels = 1; h.ArraySize = 1; h.Format = DXGI_FORMAT_R16G16B16A16_FLOAT; h.SampleDesc.Count = 1;
             h.BindFlags = D3D11_BIND_RENDER_TARGET | D3D11_BIND_SHADER_RESOURCE;
             if (FAILED(dev->CreateTexture2D(&h, nullptr, &g_hist[k])) || FAILED(dev->CreateShaderResourceView(g_hist[k].Get(), nullptr, &g_histSrv[k])) || FAILED(dev->CreateRenderTargetView(g_hist[k].Get(), nullptr, &g_histRtv[k]))) { ta = false; g_temporal = false; Log("RT: history textures failed -> spatial only"); break; } }
         g_histFrame = ~0u - 1;
@@ -837,7 +897,10 @@ static void trace() {
     ctx->VSSetShader(g_vs.Get(), nullptr, 0);
     const int rd = g_histCur, wr = g_histCur ^ 1; const bool valid = g_histFrame + 1 == g_frame;   // history of the frame just before
     D3D11_MAPPED_SUBRESOURCE m{}; if (SUCCEEDED(ctx->Map(g_cbTa.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &m))) {   // cbRt (rt_compose.hlsl)
-        float* c = (float*)m.pData; memcpy(c, iv, 64); memcpy(c + 16, g_prevVP, 64);
+        float* c = (float*)m.pData;
+        for (int r = 0; r < 4; r++) for (int k = 0; k < 4; k++) {   // both relative to this frame's eye
+            c[r * 4 + k] = (float)(r < 3 ? ivd[r][k] - (double)g_eye[r] * ivd[3][k] : ivd[3][k]);
+            c[16 + r * 4 + k] = k < 3 ? g_prevVP[r][k] : (float)((double)g_prevVP[r][3] + (double)g_prevVP[r][0] * g_eye[0] + (double)g_prevVP[r][1] * g_eye[1] + (double)g_prevVP[r][2] * g_eye[2]); }
         c[32] = std::clamp(g_rtOpt.alphaPct / 100.f, 0.02f, 1.f); c[33] = (float)sd.Width; c[34] = (float)sd.Height; c[35] = valid ? 1.f : 0.f;
         c[36] = g_eye[0]; c[37] = g_eye[1]; c[38] = g_eye[2]; c[39] = dr->srv ? g_far : 0.f; ctx->Unmap(g_cbTa.Get(), 0); }
     ID3D11Buffer* cb = g_cbTa.Get(); ctx->PSSetConstantBuffers(0, 1, &cb); ID3D11SamplerState* sp = g_smpLin.Get(); ctx->PSSetSamplers(0, 1, &sp);
@@ -860,12 +923,14 @@ static void trace() {
     if (g_check && g_frame == (uint32_t)g_check) { drain(); ComPtr<ID3D11Resource> fr; v->GetResource(&fr); check(drT.Get(), fr.Get(), iv); }
 }
 
-// ---- Video menu export (phase 3). Keys the menu writes (d3d9.ini options=, take effect at the next start: DXVK enables the ray-query
-// extensions only when rt=1 is set before the device): rt=0|1, rt_q=0|1|2 (hard / soft / soft x8), rt_mix=1|0 (with the atlas / RT only),
+// ---- Video menu export (phase 3). Keys the menu writes (d3d9.ini options=, take effect at the next start: on Linux DXVK enables the
+// ray-query extensions only when rt=1 is set before the device; on Windows rtvk::init, which makes the D3D12 RT objects, runs only with rt=1): rt=0|1, rt_q=0|1|2 (hard / soft / soft x8), rt_mix=1|0 (with the atlas / RT only),
 // optional rt_foliage=1|0. What the menu reads: R4Header::reserved[kRtCapsIndex] (35; 36 = upscaler caps, 37 = r7s caps):
 //   bit 15 valid; bit 0 the GPU + driver + VRAM can run RT (the option is selectable); bit 1 RT is running now; bits 2..3 quality running;
-//   bit 4 mix (1 = min with the atlas); bit 5 foliage; bit 6 temporal; bits 8..11 reason code of rtvk::Avail (0 ok, 1 not DXVK / Windows,
-//   2 no Vulkan loader, 3 no extensions, 4 no features, 5 VRAM < 6 GB, 6 capable but the device was made without them -> restart with rt=1).
+//   bit 4 mix (1 = min with the atlas); bit 5 foliage; bit 6 temporal; bits 8..11 reason code of rtvk::Avail (shared by both backends):
+//   0 ok, 1 not a DXVK device (Linux), 2 no Vulkan loader (Linux), 3 GPU / driver lacks the RT extensions (Linux), 4 lacks the features,
+//   5 VRAM < 6 GB, 6 capable but the device was made without RT -> restart with rt=1 (Linux), 7 no D3D12 device on that adapter (Windows),
+//   8 GPU / driver lacks DXR 1.1 (Windows), 9 missing D3D11/D3D12 interop features: ID3D11Device5 shared fence, shader model 6.5 (Windows).
 // The reason text is logged once: "RT probe: ...".
 constexpr uint32_t kRtCapsIndex = 35;
 static rtvk::Avail g_probe{false, {}, 1}; static bool g_probed;
@@ -882,27 +947,24 @@ static void publish() {
 static double g_sumFlush, g_sumWait, g_sumImg, g_sumPrep, g_sumRec;   // CPU of trace(): D3D11 flush + submit, slot wait, images, instances, record
 // renderer-thread RT time (phase 5: tsc, not steady_clock): snapshots, frame start and trace() timed whole; the per-draw classification
 // of every indexed draw is timed on one draw in 16 and scaled (two clock reads on each of ~3,200 draws cost more than the code they time)
-static uint64_t g_tkTrace, g_tkCls, g_clsN;
-// shadow atlas draw? (cached for the last render target + pixel shader: isShadowAtlasDraw looks both up in hash maps)
-static bool atlasDraw() {
-    static uint32_t lRt = ~0u, lPs = ~0u, lSg = ~0u, lRg = ~0u; static bool lv;
-    if (RT[0] != lRt || curPS != lPs || g_shaderGen != lSg || g_resGen != lRg) { lRt = RT[0]; lPs = curPS; lSg = g_shaderGen; lRg = g_resGen; lv = isShadowAtlasDraw(); }
-    return lv;
-}
+static uint64_t g_tkTrace, g_tkCls, g_clsN; static uint64_t g_frStart, g_worst[4];   // the freeze meter: the frame with the most RT work of a log period; [3] = the longest wait for the D3D11 queue (its own backlog, not RT work)
 static void frameStart() {   // first draw of a frame: the worker is drained, then the renderer owns the mesh cache until the first record
     const uint64_t t0 = tsc(); drain();
     if (g_frameSeen != ~0u && g_traced) {   // stats of the finished frame (GPU times of the frame before, two in flight)
         const auto& s = rtvk::stats(); g_sumTlas += s.tlasGpuMs; g_sumBlas += s.blasFrameGpuMs; g_sumTrace += s.traceGpuMs; g_sumInst += (uint32_t)g_fb->inst.size(); g_nFrames++;
         g_sumFlush += s.flushCpuMs; g_sumWait += s.waitCpuMs; g_sumImg += s.imgCpuMs; g_sumPrep += s.prepCpuMs; g_sumRec += s.recCpuMs;
         if (g_nFrames % 600 == 0) {
-            calibrate(); const double k = g_msPerTick / 600; const uint64_t wb = g_async ? g_wk->busy.exchange(0) : 0;
-            const double cls = g_clsN ? g_tkCls * k * (double)g_allDraws / g_clsN : 0, all = cls + (g_tkSnap + g_tkResolve + g_tkTrace + g_tkEflush) * k;
+            calibrate(); const double k = g_msPerTick / 600; const uint64_t geoN = g_geoDraws; const double snapMs = g_snapN ? g_tkSnap * k * (double)g_geoDraws / g_snapN : 0; const uint64_t wb = g_async ? g_wk->busy.exchange(0) : 0;
+            const double cls = g_clsN ? g_tkCls * k * (double)g_allDraws / g_clsN : 0, all = cls + snapMs + (g_tkResolve + g_tkTrace) * k + (g_eflush & 2 ? g_tkEflush * k : 0);   // (rt_eflush bit 1 runs inside trace(): it is in g_tkTrace already; until 24.12 it was counted twice)
             Log("RT shadows: last 600 frames: GPU blas %.3f + tlas %.3f + trace %.3f ms, CPU %.3f ms a frame (tlas %llu builds / %llu updates, compaction saved %.1f MB), %u instances, %zu meshes / %llu bone pieces / %llu alpha-tested (%.2f M tris, BLAS %.0f MB, TLAS %.1f MB), skipped (shader pairs for skinned / foliage, draws otherwise): dynamic %llu skinned %llu prim %llu foliage %llu other %llu, BLAS waiting %llu; meshes kept on re-upload %llu, rebuilt %llu, evicted %llu",
                 g_sumBlas / 600, g_sumTlas / 600, g_sumTrace / 600, g_sumCpu / 600, (unsigned long long)s.tlasBuilds, (unsigned long long)s.tlasUpdates, s.compactSaved / 1048576.0, g_sumInst / 600, g_mesh.size(), (unsigned long long)g_skinPieces, (unsigned long long)g_alphaMeshes, g_tris / 1e6, s.blasBytes / 1048576.0, s.tlasBytes / 1048576.0,
                 (unsigned long long)g_skipDyn, (unsigned long long)g_skipSkin, (unsigned long long)g_skipPrim, (unsigned long long)g_skipFol, (unsigned long long)(g_skR.n + g_skW.n), (unsigned long long)g_budgetWait, (unsigned long long)g_reuseSame, (unsigned long long)g_rebuilt, (unsigned long long)g_evicted);
-            Log("RT CPU: %.0f draws a frame, %.0f of them RT geometry (%.0f skinned, %.0f palette copies of %.1f KB)", g_allDraws / 600.0, g_geoDraws / 600.0, g_skinRecs / 600.0, g_palCopies / 600.0, g_palBytes / 600.0 / 1024); g_allDraws = g_geoDraws = g_skinRecs = g_palCopies = g_palBytes = 0;
+            Log("RT CPU: %.0f draws a frame, %.0f of them RT geometry (%.0f repeats of a recorded draw left out, %.0f skinned, %.0f palette copies of %.1f KB)", g_allDraws / 600.0, g_geoDraws / 600.0, g_repeats / 600.0, g_skinRecs / 600.0, g_palCopies / 600.0, g_palBytes / 600.0 / 1024); g_allDraws = g_geoDraws = g_repeats = g_skinRecs = g_palCopies = g_palBytes = 0;
             Log("RT CPU: all RT work %.3f ms a frame on the renderer thread (classification %.3f, snapshots %.3f, frame start %.3f, trace + compose %.3f incl. fence wait %.3f; rtvk::trace %.3f = images %.3f + slot wait %.3f + instances %.3f + record %.3f + flush/submit %.3f); worker %.3f ms a frame (%s)",
-                all, cls, g_tkSnap * k, g_tkResolve * k, g_tkTrace * k, g_tkDrain * k, g_sumCpu / 600, g_sumImg / 600, g_sumWait / 600, g_sumPrep / 600, g_sumRec / 600, g_sumFlush / 600, wb * k, g_async ? "own thread" : "rt_worker=0: on the renderer thread, inside the snapshots");
+                all, cls, snapMs, g_tkResolve * k, g_tkTrace * k, g_tkDrain * k, g_sumCpu / 600, g_sumImg / 600, g_sumWait / 600, g_sumPrep / 600, g_sumRec / 600, g_sumFlush / 600, wb * k, g_async ? "own thread" : "rt_worker=0: on the renderer thread, inside the snapshots");
+            Log("RT CPU: longest frame of RT work %.1f ms (frame start %.1f, trace %.1f); longest wait for the D3D11 queue %.1f ms", g_worst[0] * g_msPerTick, g_worst[1] * g_msPerTick, g_worst[2] * g_msPerTick, g_worst[3] * g_msPerTick); g_worst[0] = g_worst[3] = 0;
+            { const double q = g_snapN ? k * (double)geoN / g_snapN : 0; Log("RT CPU: snapshots by step: look-ups %.3f, duplicate key %.3f, buffer checks %.3f, record %.3f, copies %.3f, hand-over %.3f ms a frame; %.1f worker wake-ups a frame", g_mk[0] * q, g_mk[1] * q, g_mk[2] * q, g_mk[3] * q, g_mk[4] * q, g_mk[5] * q, g_wakes / 600.0);
+              for (auto& x : g_mk) x = 0; g_wakes = 0; g_snapN = 0; }
             Log("RT CPU: early flush %.3f ms a frame (%llu flushes); dynamic VB: %.1f draws a frame recorded (%.1f KB copied), %.1f decoded (%.1f BLAS, %.0f triangles a frame, pool full %llu), capped %llu draws + %llu by triangles, range not yet written %llu, other %llu",
                 g_tkEflush * k, (unsigned long long)g_eflushes, g_dynRecs / 600.0, g_dynBytes / 600.0 / 1024, g_dynDecoded / 600.0, s.dynBuilt / 600.0, s.dynTris / 600.0, (unsigned long long)s.dynSkipped, (unsigned long long)g_dynCapped, (unsigned long long)g_dynTrisCapped, (unsigned long long)g_dynUncovered, (unsigned long long)g_dynOther);
             g_eflushes = 0; g_dynRecs = g_dynBytes = g_dynDecoded = g_dynCapped = g_dynTrisCapped = g_dynUncovered = g_dynOther = 0; rtvk::resetDynStats();
@@ -918,11 +980,11 @@ static void frameStart() {   // first draw of a frame: the worker is drained, th
     }
     // the other record buffer for this frame (the finished frame's records stay until its misses are decoded, next frame start)
     g_fbIdx ^= 1; g_fb = &g_bufs[g_fbIdx]; FrameBuf& fb = *g_fb;
-    fb.n = 0; fb.frame = g_frame; fb.base = g_async ? g_pubLocal : 0; fb.arena.reset(); fb.misses.clear(); fb.verifies.clear(); fb.nDyn = 0; fb.inst.clear(); fb.lastPal = nullptr; g_rtPalDirty = true;
+    fb.n = 0; fb.frame = g_frame; fb.base = g_async ? g_pubLocal : 0; fb.arena.reset(); fb.misses.clear(); fb.verifies.clear(); fb.nDyn = 0; fb.dynRecs.clear(); fb.inst.clear(); fb.lastPal = nullptr; g_rtPalDirty = true;
     g_dynFrameDraws = 0; g_dynFrameBytes = 0; g_eflushed = 0; g_collectPrev = g_collectN; g_collectN = 0;
     if (g_async) g_wk->cur.store(g_fb, std::memory_order_release);
     g_frameSeen = g_frame; g_haveCollect = g_done = false;   // (dedup keys, motion maps, BLAS budget: reset by the worker at the frame's first record)
-    g_tkResolve += tsc() - t0;
+    g_frStart = tsc() - t0; g_tkResolve += g_frStart;
 }
 static void onDraw(const DrawIdxRec& d) {
     if (!g_tried && !g_rtOpt.mode) return;
@@ -930,13 +992,18 @@ static void onDraw(const DrawIdxRec& d) {
     if (!g_tried) g_mode = g_rtOpt.mode;
     if (!g_tried) { init(); if (!g_mode) return; }
     if (g_frameSeen != g_frame) frameStart();
-    g_allDraws++; const bool samp = (g_allDraws & 15) == 0; const uint64_t tc0 = samp ? tsc() : 0;
-    auto clsDone = [&]() { if (samp) { g_tkCls += tsc() - tc0; g_clsN++; } };
+    static int until = 13; g_allDraws++; const bool samp = g_samp = --until == 0; if (samp) until = 13;
+    const uint64_t tc0 = samp ? tsc() : 0;
+    auto clsDone = [&]() { if (samp) { const uint64_t t = tsc() - tc0; g_tkCls += t - std::min(t, g_tkRead); g_clsN++; } };
     // per shader pair, decided once (IJN11 has ~5000 foliage draws a frame: no string searches per draw); the last pair is kept
     struct Cls { bool collectPs, noGeo; const VsInfo* vi; };   // (no Shader pointers: a handle can be released and its id reused)
     static std::unordered_map<uint64_t, Cls> cls; const uint64_t ck = (uint64_t)curVS << 32 | curPS;
     static uint64_t lCk = ~0ull; static uint32_t lGen = ~0u; static const Shader *lV, *lP; static const Cls* lC;
-    if (ck != lCk || lGen != g_shaderGen) {
+    // 24.12: the game changes the pair about every second draw: the last 256 pairs keep their answers (three hash look-ups before)
+    struct Last { uint64_t ck = ~0ull; uint32_t gen = ~0u; const Shader *V, *P; const Cls* C; uint32_t rt = 0, rgen = 0; bool atlas = false; }; static std::array<Last, 256> last;
+    Last& L = last[(ck * 0x9E3779B97F4A7C15ull) >> 56];
+    if ((ck != lCk || lGen != g_shaderGen) && L.ck == ck && L.gen == g_shaderGen) { lV = L.V; lP = L.P; lC = L.C; lCk = ck; lGen = g_shaderGen; }
+    else if (ck != lCk || lGen != g_shaderGen) {
         auto vs = g_shaders.find(curVS), ps = g_shaders.find(curPS);
         lV = vs == g_shaders.end() ? nullptr : &vs->second; lP = ps == g_shaders.end() ? nullptr : &ps->second; lCk = ck; lGen = g_shaderGen; lC = nullptr;
         if (lP) {
@@ -953,7 +1020,9 @@ static void onDraw(const DrawIdxRec& d) {
             }
             lC = &ci->second;
         }
+        L.ck = ck; L.gen = g_shaderGen; L.V = lV; L.P = lP; L.C = lC; L.rgen = 0;
     }
+    auto atlas = [&]() { if (L.rgen != g_resGen || L.rt != RT[0]) { L.rgen = g_resGen; L.rt = RT[0]; L.atlas = isShadowAtlasDraw(); } return L.atlas; };   // shadow atlas draw? (render target + pixel shader)
     const Shader* V = lV; const Shader* P = lP;
     if (!P || !lC) { clsDone(); return; }
     const bool noGeo = lC->noGeo;
@@ -968,11 +1037,14 @@ static void onDraw(const DrawIdxRec& d) {
                 if (lC->vi && lC->vi->R && lC->vi->R->vp >= 0 && lC->vi->R->vp <= 252) memcpy(g_vp, VSC[lC->vi->R->vp], sizeof g_vp);
                 memcpy(g_light, VSC[55], sizeof g_light); memcpy(g_eye, VSC[6], sizeof g_eye);   // cascade 0 = rows c53..c56 (x, y, depth, w; bterrain6T3.vso): depth row c55 (shadow_zbias edits c55/59/63/67 .w); c6 = eye
             } }
-        clsDone(); if (!noGeo) addGeometry(d, V, P);
-    } else if (!noGeo && atlasDraw()) { clsDone(); addGeometry(d, V, P); }
+        clsDone(); if (!noGeo) addGeometry(d, V, P, lC->vi);
+    } else if (!noGeo && atlas()) { clsDone(); addGeometry(d, V, P, lC->vi); }
     else if (g_haveCollect && !g_done) {
         int hit = -1; for (int i = 0; i < 16; i++) if (TEX[i] == g_shadowTex) { hit = i; break; }
-        clsDone(); if (hit >= 0) { g_done = true; const uint64_t t0 = tsc(); trace(); g_tkTrace += tsc() - t0; }
+        clsDone(); if (hit >= 0) { g_done = true; const uint64_t t0 = tsc(); trace(); uint64_t t = tsc() - t0; g_tkTrace += t;
+            const uint64_t w = std::min(t, (uint64_t)(rtvk::stats().flushCpuMs / g_msPerTick)); t -= w;
+            if (g_check && g_frame == (uint32_t)g_check) return;   // the rt_check frame: its read-backs take 0.1 s
+            g_worst[3] = std::max(g_worst[3], w); if (g_frStart + t > g_worst[0]) { g_worst[0] = g_frStart + t; g_worst[1] = g_frStart; g_worst[2] = t; } }
     } else clsDone();
 }
 }  // namespace rtg

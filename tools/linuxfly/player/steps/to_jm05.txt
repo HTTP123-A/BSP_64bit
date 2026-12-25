@@ -1,0 +1,13 @@
+# main menu > SINGLE PLAYER > SIDE MISSIONS - JAPAN & AXIS > the row of "PRCP - Invasion of Port Moresby" (the rows stand by date)
+screen main 1 30
+w 1
+row main 0
+key Return
+screen main 2
+w 1
+row main 2
+key Return
+screen main 6
+w 3
+row main 10
+w 3

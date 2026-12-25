@@ -63,7 +63,7 @@ struct Scoring {
     u8 unknown14B0[kPlayerCount];
 
     void setCompleted(u32 player, bool completed);
-    void setRanking(u32 player, s32 ranking) { records[player].ranking = ranking; }
+    void setRanking(u32 player, s32 ranking) { if (player < kPlayerCount) records[player].ranking = ranking; }
     bool setPlayTimeRunning(bool runs) { playTimeRuns = runs; return runs; }                                               // the script function 0x8B8906 reads the answer
     void setFinalScoringFunction(const String& name) { finalScoringFunction.assign(name.view()); }
     void setMissionScore(u32 player, const String& name, s32 points);     // times the factor of the difficulty
@@ -73,9 +73,9 @@ struct Scoring {
     void setCommandScore(u32 player, const String& name, s32 points);
     void addCommandScore(u32 player, const String& name, s32 points);
     void setMissionMedal(u32 player, const String& name, u8 medal);
-    s32 missionScore(u32 player, const String& name) const { return valueOrZero(records[player].missionScores, name); }
-    s32 actionScore(u32 player, const String& name) const { return valueOrZero(records[player].actionScores, name); }
-    s32 commandScore(u32 player, const String& name) const { return valueOrZero(records[player].commandScores, name); }
+    s32 missionScore(u32 player, const String& name) const { return player < kPlayerCount ? valueOrZero(records[player].missionScores, name) : 0; }
+    s32 actionScore(u32 player, const String& name) const { return player < kPlayerCount ? valueOrZero(records[player].actionScores, name) : 0; }
+    s32 commandScore(u32 player, const String& name) const { return player < kPlayerCount ? valueOrZero(records[player].commandScores, name) : 0; }
     u32 hasAward(u32 player, const String& name) const { return has(records[player].awards, name); }
     void addLoss(s32 party, const String& name, s32 count);
     void countSpawn(u32 player, Unit* unit, bool second);

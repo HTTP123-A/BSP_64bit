@@ -14,12 +14,12 @@ namespace x32::gfx {
 enum Kind : u32 { K_D3D, K_DEV, K_SC, K_TEX, K_CUBE, K_VOL3, K_SURF, K_VOL, K_VB, K_IB, K_DECL, K_VS, K_PS, K_QUERY, K_CTAB, K_BLOB, K_COUNT };
 struct Dev;
 struct Obj {                                       // pub = the count the game sees, priv = bindings of the device (a bound object stays alive)
-    u32 g = 0; Kind kind; volatile LONG pub = 1, priv = 0; Dev* dev; Obj* owner = nullptr; bool devRef = false; u32 id = 0, at = 0; DWORD priority = 0;   // id = number in the ring
+    u32 g = 0; Kind kind; volatile LONG pub = 1, priv = 0; Dev* dev; Obj* owner = nullptr; bool devRef = false; u32 id = 0, at = 0, waits = 0; DWORD priority = 0;   // id = number in the ring, waits = place in the list of quiet resources + 1
     Obj(Kind k, Dev* d); virtual ~Obj();
 };
 struct Level {                                     // one mip level / cube face / volume level. mem = guest copy (while it may be locked), hi = the same bytes above 4 GB after a while
     u32 w = 0, h = 0, d = 1, pitch = 0, rows = 0, slice = 0, bytes = 0, mem = 0; u8* hi = nullptr; bool locked = false, readOnly = false; D3DBOX box{}; Obj* surf = nullptr;
-    void layout(D3DFORMAT f, u32 w_, u32 h_, u32 d_); u8* hot(); void cold(); void drop();   // hot: bytes in guest memory (made on first use, zeroed)
+    void layout(D3DFORMAT f, u32 w_, u32 h_, u32 d_); u8* hot(); void drop();   // hot: bytes in guest memory (made on first use, zeroed)
 };
 struct Surf : Obj { Level* lv; Level own; D3DSURFACE_DESC desc{}; u32 level = 0, face = 0; Surf(Dev* d) : Obj(K_SURF, d), lv(&own) {} ~Surf() override; };
 struct Vol : Obj { Level* lv; D3DVOLUME_DESC desc{}; u32 level = 0; Vol(Dev* d) : Obj(K_VOL, d) {} };
@@ -30,6 +30,7 @@ struct Tex : Obj {
 };
 struct Buf : Obj {
     u32 bytes; DWORD usage, fvf = 0; D3DFORMAT fmt; D3DPOOL pool; u32 mem = 0, lastLock = 0; u8* hi = nullptr; struct Open { u32 tid, depth; std::vector<std::pair<u32, u32>> r; }; std::vector<Open> open;   // ranges locked for writing, per thread
+    bool sent = false;   // the renderer has bytes of this buffer
     std::vector<std::pair<u32, u32>> spareRanges;   // Keep one empty range list between locks.
     Buf(Dev* d, Kind k, u32 n, DWORD u, D3DFORMAT f, D3DPOOL p); ~Buf() override;
 };

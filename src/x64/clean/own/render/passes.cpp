@@ -154,9 +154,13 @@ void destructBinding(Binding* self) {
     self->name.destroy();
 }
 void addBinding(Pass* self, u32 unknown0, CountedObject* unknown4, const String* name) {
+    if (self->bindingCount >= std::size(self->bindings)) {                // memreview: a .mshd may name more fixed textures than there are places
+        x32::glog("shader description: more than %u fixed textures for a pass, \"%s\" is left out", static_cast<u32>(std::size(self->bindings)), name->text());
+        return;
+    }
     auto* memory = static_cast<Binding*>(allocate(sizeof(Binding)));
     Binding* binding = memory ? constructBinding(memory, unknown0, unknown4, name) : nullptr;
-    // B44CF0: the place first (by 32-bit address: a count of 4 or more writes past the four places, even over the count), then the count
+    // B44CF0: the place first (by 32-bit address), then the count
     Ref<Ref<Binding>> place;
     place.address = addressOf(&self->bindings[0]) + self->bindingCount * 4u;
     setRef(*place.get(), binding);

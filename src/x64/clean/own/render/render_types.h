@@ -58,12 +58,18 @@ AT(VertexLayout, stride, 0xCC);
 
 // ---- materials and geometry
 struct TextureSlot { u8 a[0x10]; Ref<Texture> texture; };
+struct MaterialParameter { String name; };                                // a value of the material's own for its shaders (all of it: effects/material_effect_draw.cpp)
 struct Material : CountedObject {
-    u8 a[0x8]; Ref<Texture> firstTexture;
-    u8 b[0x34 - 0x14]; s16 textureCount;
-    u8 c[0x7C - 0x36]; Ref<void> effect;
+    static constexpr int kMostTextures = 9, kMostParameters = 32;
+    u32 unknown8; Ref<CountedObject> unknownC;                            // ? unknownC: shared by the copies of the material
+    Ref<Texture> textures[kMostTextures]; s16 textureCount;
+    u8 a[2], colours[0x44]; Ref<CountedObject> effect;
+    Ref<MaterialParameter> parameters[kMostParameters]; s32 parameterCount;
+    s32 unknown104, unknown108; u8 isCopy, isUserOfC, b[2];
 };
-AT(Material, firstTexture, 0x10); AT(Material, textureCount, 0x34); AT(Material, effect, 0x7C);
+AT(Material, textures, 0x10); AT(Material, textureCount, 0x34); AT(Material, colours, 0x38); AT(Material, effect, 0x7C);
+AT(Material, parameters, 0x80); AT(Material, parameterCount, 0x100); AT(Material, isUserOfC, 0x10D);
+static_assert(sizeof(Material) == 0x110);
 enum Primitive : u32 { kTriangleList = 4, kTriangleStrip = 5 };
 struct Section : CountedObject {                                          // one draw call
     u32 primitive, baseVertex, vertexCount, firstIndex, primitiveCount, unknown1C;

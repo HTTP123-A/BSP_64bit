@@ -6,7 +6,7 @@
 
 namespace game::xsave410730e {
 constexpr u32 kTable_ArchiveWriterRef = game::exe::vtable::WritePart;   // table of functions
-constexpr u32 kTable_PlayerProfile = game::exe::var::rdata::rdata_CE3784;   // table of functions
+constexpr u32 kTable_PlayerProfile = game::exe::vtable::WriteArchive;   // table of functions
 constexpr u32 kTable_ProfileManager = game::exe::var::rdata::rdata_CE411C;   // table of functions
 constexpr u32 kTable_VehicleClassRegistry = game::exe::var::rdata::rdata_CE417C;   // table of functions
 constexpr u32 kText_A = game::exe::vtable::NoTable;   // "@$A"

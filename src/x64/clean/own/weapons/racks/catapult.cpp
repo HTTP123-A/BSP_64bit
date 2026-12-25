@@ -1,4 +1,5 @@
 // catapult.cpp - float planes of battleships, cruisers and submarines: who may start, how the catapult turns, when the plane leaves it.
+#include "../clock.h"   // weapons::missionStep()
 #include "own/ships/unit_state.h"
 #include "../own_functions.h"
 #include "../../shared/owners.h"
@@ -76,7 +77,7 @@ s32 canFire(Gun* catapult, u32) {
 void beginLaunch(Gun* catapult, s32 step) {                               // also from a message that comes late
     CatapultState& c = catapultOf(catapult);
     c.launchStep = step;
-    const float late = static_cast<float>(global<s32>(exe::var::stepNumber) - step) * kStepLength;
+    const float late = static_cast<float>(missionStep() - step) * kStepLength;
     call(exe::fn::gun::setReload, catapult, {0, classOf(catapult)->reloadSeconds - late, 0});
     --c.stock;
 }
@@ -99,7 +100,7 @@ void createPlane(Gun* catapult, u32, u32, u32) {                          // a s
     watch(&catapultOf(catapult).squadron, squadron);
     if (squadron) {
         if (void* kept = game::allocate(0xC)) global<u32>(addressOf(squadron) + 0xC0) = call(exe::fn::bag::keep, kept, {&bag});
-        beginLaunch(catapult, global<s32>(exe::var::stepNumber));
+        beginLaunch(catapult, missionStep());
     }
     call(exe::fn::bag::end, &bag);
 }
@@ -177,7 +178,7 @@ void stepCatapult(void* step, float seconds) {
     if (c.launchStep < 0) return;
     c.isOrdered = 0;
 
-    const float since = static_cast<float>(global<s32>(exe::var::stepNumber) - c.launchStep) * kStepLength;
+    const float since = static_cast<float>(missionStep() - c.launchStep) * kStepLength;
     const float heading = callFloat(exe::fn::launch::heading, catapult, {c.orderedYaw});
     const float turns = cls->yawSpeed > 0.0f ? gapBetween(heading, c.rest.yaw) / cls->yawSpeed : 0.0f;
     const float raises = cls->pitchSpeed > 0.0f ? std::fabs(cls->launchPitch) / cls->pitchSpeed : 0.0f;

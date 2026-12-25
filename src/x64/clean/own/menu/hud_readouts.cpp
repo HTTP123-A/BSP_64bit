@@ -11,23 +11,32 @@
 //     sub_o2_Icon / sub_o2_arrow_Icon / sub_o2_Text   the second bar: the crew's O2 (ships/sub_oxygen.h, [sub_o2]); hidden without it
 //   plane (609BD0 HudPlaneScreen_UpdateInstruments, gui_plane.lua):
 //     plane_speed_unit_Text "km/h" or "mph" (the game's unit switch), plane_alt_unit_Text "m" beside the ALTHUD digits,
-//     plane_climb_Text "+12 m/s" (smoothed over 1 s), plane_stall_Text "STALL" amber near the stall speed, red below 1.2 x
+//     plane_climb_Text "+12 m/s" (smoothed over 1 s, on the scale of the altitude), plane_stall_Text "STALL" amber near the stall speed, red below 1.2 x
 //   23.12 plates (owner: the numbers in a frame by the dial, not loose beside it): each group sits on the game's counter frame
 //     (gui/elements/counter_end + counter_mid, as gui_counters.lua) attached to its instrument: sub_depth_plate left of the depth arc,
 //     sub_store_plate left of the two air gauges (glyph + "62% 14:30"), plane_alt_plate left of the plane dial (ALTHUD digits + m, climb),
 //     plane_speed_plate under the speed window (km/h, or STALL), ship_info_plate above the dial (shell kind + range); plate() shows them.
 //     Layout: hud_stage make.py; offline check tools/hud/hud_layout_check.py (inside the plate at 4:3 / 16:10 / 16:9 / 21:9)
 //   ship (64DD30 HudShipScreen45_Update, gui_ship.lua; its page is found when 64C0F0 loads the layout):
-//     ship_speed_unit_Text "kn" (the digits are m/s x 1.944), ship_range_Text "8.4 km" = the player's mark (own/menu/hud_aim.h, sight.cpp)
+//     ship_speed_unit_Text "kn" (the digits are m/s x 1.944), ship_range_Text "8.4 km" = the player's mark (own/menu/hud_aim.h, sight.cpp);
+//     "/\ 45 s" amber = his guns throw over the slope, seconds of flight; the distance in red = no way over it ([scale_fire] high_arc)
+//   the altitude gauge (25.12, always on): needles and digits (ALTHUD, plane_alt_num1..4_Icon) on the scale of the distances (shown_altitude.h: 1300 m in
+//     the machine read 2600), the big needle full at the ceiling of the plane's class
 // A widget the layout does not have is left out; without the switch nothing is written and the added widgets stay empty or see-through.
 #include "menu.h"
 #include "hud_readouts.h"
 #include "hud_aim.h"
+#include "../shared/exe_fields.h"
+#include "../planes/ceilings.h"
+#include "shown_altitude.h"
 #include "own/weapons/shell_visuals.h"
 namespace weapon_groups { int loadedShellKind(uint32_t unit); }
+#include "own/weapons/aa/ciws_state.h"
+#include "own/shared/player_text.h"
 #include "own/ships/sub_oxygen.h"
 #include <cstddef>
 #include <cstring>
+#include <string>
 
 namespace x32 { void glog(const char* format, ...); }
 namespace ultra { int IniInt(const char*, const char*, int); float IniFloat(const char*, const char*, float); }
@@ -92,7 +101,9 @@ void logOnce(const char* what) { if (g_logged < 20) { ++g_logged; x32::glog("hud
 
 // ---- the submarine. Its fields (ships/ship_types.h Submarine): +100h height of the hull, +1200h four level heights,
 // +1268h level wanted, +127Ch air (1 = full), +1280h unlimited; settings (0x424C40): +4B0h damage depth, +4B8h warn, +4BCh need
-constexpr u32 kHeight = 0x100, kLevels = 0x1200, kLevelWanted = 0x1268, kAir = 0x127C, kUnlimited = 0x1280, kSubmarineKind = 8;
+constexpr u32 kHeight = offsetof(exe_fields::Entity, world.place.y), kLevels = offsetof(exe_fields::Ship, depths), kLevelWanted = offsetof(exe_fields::Ship, depthWanted),
+              kAir = offsetof(exe_fields::Ship, air), kUnlimited = offsetof(exe_fields::Ship, airIsUnlimited), kSubmarineKind = 8;
+constexpr u32 kClassAt = offsetof(exe_fields::Unit, unitClass), kRunOutAt = offsetof(exe_fields::ShipClass, airRunOutTime), kReloadAt = offsetof(exe_fields::ShipClass, airReloadTime);
 struct SubmarineRules {                                                    // the game's settings (0x424C40, GameSettings_LoadFromLuaGlobals): the submarine part
     u8 unknown000[0x3F4];
     float killHeight;                                                      // +3F4h KillDepth
@@ -150,22 +161,45 @@ void submarine(u32 screen) {
     plate(page, "sub_o2_plate", o2);
     if (!o2) { clear(text); clear(child(page, "sub_o2_B_Text")); return; }
     turn(arrow, barAngle(boat.o2));
-    const float under = sub_oxygen::underWater(height, levels[1]) ? -1.0f / std::max(sub_oxygen::settings().factor * global<float>(global<u32>(unit + 0x538) + 0x838), 1.0f)
-                                                                  : 1.0f / std::max(global<float>(global<u32>(unit + 0x538) + 0x83C), 0.1f);   // class +838h / +83Ch
+    const float under = sub_oxygen::underWater(height, levels[1]) ? -1.0f / std::max(sub_oxygen::settings().factor * global<float>(global<u32>(unit + kClassAt) + kRunOutAt), 1.0f)
+                                                                  : 1.0f / std::max(global<float>(global<u32>(unit + kClassAt) + kReloadAt), 0.1f);   // class +838h / +83Ch
     storeLine(line, sizeof line, "", boat.o2, unlimited ? 0.0f : under, need, unlimited);
     writeSplit(page, "sub_o2_Text", line, " ", unlimited ? kWhite : storeColour(boat.o2, warn, need, boat.mustSurface));
 }
 
 // ---- the plane. HudPlaneScreen (generated_planes/h606c60_types.h): +B4h planePage, +168h the plane; plane +100h height, class (+538h)
 // +184h stall speed; speed = virtual 129 (m/s, as 609BD0 reads it); the game's unit switch: byte 0xF88988 (miles)
-constexpr u32 kPlanePage = 0xB4, kPlaneShown = 0x168, kPlaneClass = 0x538, kStallSpeed = 0x184;
+constexpr u32 kPlanePage = offsetof(exe_fields::PlaneScreen, page), kPlaneShown = offsetof(exe_fields::PlaneScreen, plane), kStallSpeed = offsetof(exe_fields::PlaneClass, stallSpeed);
 struct PlaneWatch { u32 plane = 0; Rate climb; };
+struct GaugeScreen { u8 unknown000[0x150]; u32 needle, lowNeedle; };       // HudPlaneScreen_Enter 6093D0 builds them; the low one is full at 50 m
+static_assert(offsetof(GaugeScreen, needle) == 0x150 && offsetof(GaugeScreen, lowNeedle) == 0x154);
+struct Needle { u8 unknown00[0x18]; float top; };
+static_assert(offsetof(Needle, top) == 0x18);
+struct AltitudeDigits { u32 screen, speedDigits, digits; };                 // the exe patch ALTHUD (tools/mod_tools/scripts/althud_build.py): whose digits, the counter
+constexpr float kLowNeedleTop = 50.0f;
 PlaneWatch g_plane;
+
+// the game has just written its needles and digits with the height in the machine: write them again with the altitude the player reads
+void altitudeGauge(u32 screen, u32 unit) {
+    const auto& gauge = global<GaugeScreen>(screen);
+    const float altitude = shown::altitude(global<float>(unit + kHeight));
+    const auto turnTo = [altitude](u32 needle, float top) {
+        if (!needle) return;
+        global<Needle>(needle).top = shown::altitude(top);
+        call(exe::fn::hud::BSP_HudGaugeNeedle_SetValue, reinterpret_cast<void*>(static_cast<uintptr_t>(needle)), {altitude});
+    };
+    turnTo(gauge.needle, ceilings::dialTop(ceilings::ceilingOf(unit)));
+    turnTo(gauge.lowNeedle, kLowNeedleTop);
+    const auto& counter = global<AltitudeDigits>(exe::var::ultra::altitudeDigits);
+    if (counter.screen == screen && counter.digits) call(exe::fn::hud::BSP_HudDigitGauge_WriteDigits, reinterpret_cast<void*>(static_cast<uintptr_t>(counter.digits)), {shown::digits(altitude)});
+}
 
 void plane(u32 screen) {
     const void* hud = reinterpret_cast<const void*>(static_cast<uintptr_t>(screen));
     const u32 page = field<u32>(hud, kPlanePage), unit = field<u32>(hud, kPlaneShown);
     if (!page || !unit) return;
+    altitudeGauge(screen, unit);
+    if (!settings().on) return;
     const bool miles = global<u8>(exe::var::script::miles) != 0;
     write(child(page, "plane_alt_unit_Text"), "m");
     plate(page, "plane_speed_plate", true);
@@ -175,22 +209,33 @@ void plane(u32 screen) {
     feed(g_plane.climb, height, t, 1.0f);
     char line[32];
     if (g_plane.climb.known) {
-        climbLine(line, sizeof line, g_plane.climb.value);
+        climbLine(line, sizeof line, shown::altitude(g_plane.climb.value));
         write(child(page, "plane_climb_Text"), line, climbColour(g_plane.climb.value, height));
     } else clear(child(page, "plane_climb_Text"));
-    const u32 cls = global<u32>(unit + kPlaneClass);
+    const u32 cls = global<u32>(unit + kClassAt);
     const float speed = callVirtualFloat(reinterpret_cast<const void*>(static_cast<uintptr_t>(unit)), 129);
     const Stall stall = cls ? stallOf(speed, global<float>(cls + kStallSpeed), height) : kNoStall;
     Widget* unitText = child(page, "plane_speed_unit_Text");                // the tab under the speed window: the unit, STALL while near the stall
     if (stall == kNoStall) write(unitText, miles ? "mph" : "km/h");
-    else write(unitText, "STALL", stall == kStalling ? kRed : kAmber);
+    else write(unitText, "^ingame.warning_stall", stall == kStalling ? kRed : kAmber);
 }
 
 // ---- the ship. 64C0F0 loads GUI_ship and keeps its page at +34h; 64DD30 updates the same screen
-constexpr u32 kShipPage = 0x34;
+constexpr u32 kShipPage = offsetof(exe_fields::ShipScreen, page);
 constexpr float kAimFresh = 0.6f;                                           // seconds a published aim stays on the HUD
 u32 g_shipScreen = 0;
 
+// ship_ciws_Text "CIWS AUTO 1550": the close-in weapons of this ship work by themselves, with the rounds left in all its mounts (weapons/aa/ciws_state.h).
+// Nothing on a ship without one. The text is made only when the number changes
+void ciwsLine(u32 page, u32 unit) {
+    static int shown = -1;
+    static std::string line;
+    const auto ready = aafire::ciws::readyOf(reinterpret_cast<const void*>(static_cast<uintptr_t>(unit)), now());
+    if (ready.mounts == 0) { clear(child(page, "ship_ciws_Text")); return; }
+    const int rounds = ready.reloading ? 0 : ready.rounds;
+    if (rounds != shown || line.empty()) { shown = rounds; line = text::playerText("CIWS AUTO %1", {std::to_string(rounds)}); }
+    write(child(page, "ship_ciws_Text"), line.c_str(), rounds == 0 ? kRed : kWhite);
+}
 void ship(u32 screen) {
     if (screen != g_shipScreen) { logOnce("ship screen updated before its layout was seen: no ship readouts"); return; }
     const u32 page = field<u32>(reinterpret_cast<const void*>(static_cast<uintptr_t>(screen)), kShipPage);
@@ -201,14 +246,19 @@ void ship(u32 screen) {
     write(child(page, "ship_shell_Text"), shell);
     if (!unit) { plate(page, "ship_info_plate", shell[0] != 0); return; }
     write(child(page, "ship_speed_unit_Text"), "kn");
+    ciwsLine(page, unit);
     float metres = 0.0f;
     Widget* range = child(page, "ship_range_Text");
     const bool aimed = hud_aim::read(unit, now(), kAimFresh, metres);
     plate(page, "ship_info_plate", aimed || shell[0] != 0);                  // the plate above the dial: shell kind + range of the mark
     if (!aimed) { clear(range); return; }
     char line[32];
-    distanceLine(line, sizeof line, metres, settings().shownMetresPerKm, settings().nautical);
-    write(range, line);
+    float seconds = 0.0f;
+    const hud_aim::ShellWay way = hud_aim::readWay(unit, now(), kAimFresh, seconds);      // which way the shells take to a place on land (weapons/gun_path.h)
+    const bool isThrown = way == hud_aim::kWayHigh || way == hud_aim::kWayReduced;
+    if (isThrown) archLine(line, sizeof line, seconds);
+    else distanceLine(line, sizeof line, metres, settings().shownMetresPerKm, settings().nautical);
+    write(range, line, markColour(isThrown, way == hud_aim::kWayNone));
 }
 
 // ---- round the game's updates (thiscall). Registers as the game left them
@@ -236,7 +286,7 @@ Fn wrap_fn(u32 va, Fn f);
 // replace_install() calls it after the last row is in the table (clean\replace.cpp), after aam_lock_install (both go round 609BD0)
 void hud_readouts_install() {
     using namespace menu::readouts;
-    if (!settings().on) { glog("hud_readouts: off ([hud] readouts=0)"); return; }
+    if (!settings().on) glog("hud_readouts: off ([hud] readouts=0), only the altitude gauge");
     struct Hook { u32 va; Fn fn; Fn* next; const char* name; };
     const Hook hooks[] = {
         {::game::exe::fn::ships::HudSubmarineScreen_Update, &around<&g_subNext, &submarine>, &g_subNext, "HudSubmarineScreen_Update"},
@@ -246,7 +296,7 @@ void hud_readouts_install() {
     };
     int on = 0;
     for (const Hook& h : hooks) {
-        if (!rep_on("hud_readouts", h.va)) continue;
+        if (h.next != &g_planeNext && (!settings().on || !rep_on("hud_readouts", h.va))) continue;   // the altitude gauge has no switch
         const Fn f = wrap_fn(h.va, h.fn);
         if (f && f != h.fn) { *h.next = f; ++on; continue; }
         if (f) wrap_fn(h.va, f);                                             // our own wrap came back: put it back as it was

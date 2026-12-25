@@ -5,7 +5,7 @@ namespace game::render_native_vertex_format_destroy_type_tokens {
 namespace {
 // CE0C10
 void NativeVertexFormat_DestroyTypeTokens() {
-    exe::destroyArray(game::exe::var::data::data_108D5A8, 12, 17, game::exe::fn::other::BSP_PooledString_ReleaseStorage_00b2abb0);
+    exe::destroyArray(game::exe::var::data::data_108D5A8, 12, 17, game::exe::fn::text::destroyPooledString);
 }
 
 x32::Rep rows[] = {

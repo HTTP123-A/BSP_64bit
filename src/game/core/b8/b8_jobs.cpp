@@ -35,6 +35,8 @@ B8_FN(fBE3020);
 u32 __fastcall fBE3020(u32 pool, u32, u32 target, u32 argument) {   // FrameJobPool_Enqueue -> index. Not atomic in the exe either: one thread, before Dispatch
     B8_IN(fBE3020);
     const u32 i = M(pool + 0x20);
+    constexpr u32 kFrameJobPlaces = 10000;              // the block has no more; a job without a place is run at once (app_core appc_jobs.h)
+    if (i >= kFrameJobPlaces) { Virt<void>(target, 0, argument); return i; }
     M(pool + i * 8 + 0x24) = target;
     M(pool + i * 8 + 0x28) = argument;
     M(pool + 0x20) += 1;

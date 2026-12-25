@@ -2,6 +2,7 @@
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu603120o_calls.h"
 #include "../auto/plain_support.h"
+#include "own/menu/objective_pages.h"   // 25.12: objectives of more than one line, rows and frame follow
 
 namespace game::xmenu603120o {
 namespace {
@@ -530,8 +531,17 @@ at6037AF:
     c.esp = entry + 4; return;
 }
 
+// the game's function, then the rows of objectives get the lines they need. The caller sees the registers the game's function left
+void enterAndFit(Cpu& c) {
+    const u32 screen = c.ecx;
+    enter_603120(c);
+    const Cpu left = c;
+    ::menu::objective_pages::fitPauseMenu(screen);
+    c = left;
+}
+
 x32::Rep rows[] = {
-    {s32(game::exe::fn::hud::BSP_HudPauseScreen_Enter), "auto_menu", "HudPauseScreen_Enter", enter_603120},
+    {s32(game::exe::fn::hud::BSP_HudPauseScreen_Enter), "auto_menu", "HudPauseScreen_Enter", enterAndFit},
 };
 const bool installed = install(rows);
 }  // namespace

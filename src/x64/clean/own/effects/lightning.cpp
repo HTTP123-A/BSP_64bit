@@ -1,6 +1,8 @@
 // lightning.cpp - thunderstorms: a storm shows one of seven ready-made models of a flash now and then, with a light that flickers (Storm);
 // a LightningModel makes its flashes itself: short branches that go on from each other, and a bolt down to the horizon below them.
 #include "effect_parts.h"
+#include <utility>
+#include "own/shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../../../renderer/src/host_dx11/weather_fx_packet.h"   // V4 (22/12): the flash for the renderer (weatherfx::g_flash), thunder delay
 namespace ultra { int IniInt(const char*, const char*, int); }
@@ -65,6 +67,14 @@ Vec3 turned(Vec3 v, float pitch, float heading) {                         // fir
     const Vec3 w{v.x, v.y * c - v.z * s, v.y * s + v.z * c};
     return {w.x * ch + w.z * sh, w.y, w.z * ch - w.x * sh};
 }
+// The bolts a model has just made, for the light on sea and sky and the thunder (stepAndDraw takes them): the largest one is the place of the strike.
+struct NewStrikes { const LightningModel* model; Vec3 direction; float size; u32 count; };
+NewStrikes g_struck{};
+void noteBolt(const LightningModel& model, const Flash& bolt) {
+    if (g_struck.model != &model) g_struck = {&model, {}, 0.0f, 0};
+    ++g_struck.count;
+    if (bolt.height > g_struck.size) { g_struck.size = bolt.height; g_struck.direction = bolt.direction; }
+}
 void addBolt(LightningModel& model, Vec3 middleOfBranches, float life) {
     constexpr float kHighest = 200.0f;
     const LightningLook& look = *model.look.get();
@@ -82,6 +92,7 @@ void addBolt(LightningModel& model, Vec3 middleOfBranches, float life) {
         bolt.middleU = 1.0f - bolt.middleU;
     }
     model.bolts.add(bolt, {life * 0.05f, life * 0.05f});
+    noteBolt(model, bolt);
 }
 void addFlash(LightningModel& model) {
     const LightningLook& look = *model.look.get();
@@ -164,10 +175,6 @@ void stepLightning(LightningModel* model, u32, float seconds) {
     stepBolts(model, seconds);
     stepBranches(model, seconds);
 }
-void stepAndDraw(LightningModel* model, u32, float seconds) {
-    stepLightning(model, 0, seconds);
-    drawLightning(model);
-}
 LightningModel* constructLightning(LightningModel* model) {
     const OwnedString name("Lightning");
     call(exe::fn::effects::generatedModel, model, {&name});
@@ -175,7 +182,9 @@ LightningModel* constructLightning(LightningModel* model) {
     model->branches = model->bolts = {};
     return model;
 }
+void forgetStorm(const void* storm);
 void destroyLightning(LightningModel* model) {
+    forgetStorm(model);
     model->table = exe::vtable::EffectsLightning;
     model->bolts.destroy();
     model->branches.destroy();
@@ -287,8 +296,30 @@ void noteFlash(const Storm& storm, const StormCamera& camera, float brightness) 
     auto& f = weatherfx::g_flash;
     f.peak = std::clamp(brightness, 0.0f, 1.0f); f.age = 0.0f; f.dirX = dir.x; f.dirY = dir.y; f.dirZ = dir.z; f.distance = metres; ++f.count;
 }
-bool stepStormDelayed(Storm* storm, StormCamera* camera, float seconds, Vec3* sound) {
+void sendThunder(const void* storm, float metres, Vec3 sound) {
+    g_thunder.push(storm, metres, sound);
+    static u32 told;
+    if (told++ < 20) x32::glog("storm: strike %u, %.0f m away: thunder in %.1f s", weatherfx::g_flash.count, metres, weatherfx::thunderDelay(metres));
+}
+bool thunderNow(const void* storm, float seconds, Vec3* sound) {
+    if (!g_thunder.due(storm, seconds, sound)) return false;
+    static u32 told;
+    if (told++ < 20) x32::glog("storm: thunder %u", told);
+    return true;
+}
+void forgetStorm(const void* storm) {
+    g_thunder.drop(storm);
+    weatherfx::g_flash.peak = 0.0f;
+}
+void ageFlash(float seconds) {                                             // a storm may have models and pictures: once for each picture
+    static float last = -1.0f;
+    const float now = global<float>(exe::var::gameTime);
+    if (now == last) return;
+    last = now;
     weatherfx::g_flash.age += seconds; ++weatherfx::g_flash.steps;
+}
+bool stepStormDelayed(Storm* storm, StormCamera* camera, float seconds, Vec3* sound) {
+    ageFlash(seconds);
     const u32 before = storm->flashesLeft;
     Vec3 strikeSound{};
     const bool strikes = stepStorm(storm, camera, seconds, &strikeSound);
@@ -296,19 +327,74 @@ bool stepStormDelayed(Storm* storm, StormCamera* camera, float seconds, Vec3* so
         noteFlash(*storm, *camera, 1.0f);
         if (!thunderDelayed()) { *sound = strikeSound; return true; }
         const Vec3 eye = camera->world().place.v, at = storm->node()->world().place.v;
-        g_thunder.push(storm, length(Vec3{at.x - eye.x, 0.0f, at.z - eye.z}), strikeSound);
+        sendThunder(storm, length(Vec3{at.x - eye.x, 0.0f, at.z - eye.z}), strikeSound);
     } else if (storm->flashesLeft < before) {                             // a flicker of the same strike (only that branch counts down): dimmer each time (showLight 4 - 0.5 k)
         noteFlash(*storm, *camera, (4.0f - static_cast<float>(Storm::kFlashes - static_cast<int>(before)) * 0.5f) / 4.0f);
     }
-    return thunderDelayed() && g_thunder.due(storm, seconds, sound);
+    return thunderDelayed() && thunderNow(storm, seconds, sound);
 }
 void destroyStorm(Storm* storm) {
-    g_thunder.drop(storm);
-    weatherfx::g_flash.peak = 0.0f;
+    forgetStorm(storm);
     storm->destroy();
 }
 
+// ---- storms of pictures (Has3Dlightning = false: "ObsoleteStorm02"): the bolts stand kFarAway from the camera, all around, several in a second.
+// The game gave them neither light nor sound. Each bolt is a flash for the renderer, weaker than a strike nearby; the thunders of bolts that come
+// close together run into one, as they do over such a distance: one in kThunderPause at most (and the queue never overflows: 13 s x 1 / 3 s < 8).
+constexpr float kFarPeak = 0.45f, kThunderPause = 3.0f, kThunderHeard = 1500.0f;                                               // heard: how far away the sound is put
+float g_sinceThunder = kThunderPause;
+bool g_farThunder;                                                        // thunder_delay=0: sounds at once
+Vec3 g_farSound;
+void stepAndDraw(LightningModel* model, const SceneNode* camera, float seconds) {
+    stepLightning(model, 0, seconds);
+    drawLightning(model);
+    auto& f = weatherfx::g_flash;
+    ageFlash(seconds);
+    g_sinceThunder += seconds;
+    if (g_struck.model != model || g_struck.count == 0) return;
+    const NewStrikes struck = g_struck;
+    g_struck = {};
+    const float largest = 0.25f * model->look->largest, peak = kFarPeak * std::clamp(largest > 0.0f ? struck.size / largest : 1.0f, 0.3f, 1.0f);
+    f.count += struck.count;
+    if (peak >= weatherfx::flashLevel(f.peak, f.age)) { f.peak = peak; f.age = 0.0f; f.dirX = struck.direction.x; f.dirY = struck.direction.y; f.dirZ = struck.direction.z; f.distance = kFarAway; }
+    if (g_sinceThunder < kThunderPause || !camera) return;
+    g_sinceThunder = 0.0f;
+    const Vec3 sound = camera->world().place.v + level(struck.direction) * kThunderHeard;
+    if (thunderDelayed()) sendThunder(model, kFarAway, sound);
+    else { g_farThunder = true; g_farSound = sound; }
+}
+
+// ---- 873C80: the running part of an effect that is a thunderstorm: its pictures or its models go on, and thunder sounds when it is due
+struct GameOfStorm { u8 unknown0000[0x19E0]; Ref<EffectKind> thunder; u8 unknown19E4[8]; Ref<void> sceneRoot; u8 unknown19F0[0xC]; Ref<StormCamera> camera; };
+FIELD_AT(GameOfStorm, thunder, 0x19E0); FIELD_AT(GameOfStorm, sceneRoot, 0x19EC); FIELD_AT(GameOfStorm, camera, 0x19FC);
+struct StormPart : Part { Ref<LightningModel> pictures; Ref<Storm> storm; };
+FIELD_AT(StormPart, pictures, 0x1C); FIELD_AT(StormPart, storm, 0x20);
+void playThunder(const GameOfStorm& game, Vec3 at) {
+    Matrix place{};
+    place.right.v = {1.0f, 0.0f, 0.0f}; place.up.v = {0.0f, 1.0f, 0.0f}; place.front.v = {0.0f, 0.0f, 1.0f}; place.place.v = at; place.place.w = 1.0f;
+    EffectKind* const kind = game.thunder.get();
+    if (kind) _InterlockedIncrement(reinterpret_cast<volatile WinLong*>(reinterpret_cast<u8*>(kind) + 4));                    // the call takes one
+    Ref<Effect> made{};
+    callRegisters<const Ref<Effect>*>(exe::fn::effect::startAtMatrix, &made, game.sceneRoot, {kind, &place, 0, 0});
+    Effect* const effect = made.get();
+    if (!effect) return;
+    effect->isReleased = 1;                                               // 873DA6 tests the pointer against the ADDRESS E186EC: "is there one"
+    if (_InterlockedDecrement(reinterpret_cast<volatile WinLong*>(reinterpret_cast<u8*>(effect) + 4)) == 0) callVirtual(effect, 0);
+}
+void stepStormPart(StormPart* self, float seconds, u32) {
+    constexpr int kStepModel = 23;
+    const GameOfStorm& game = *owners::game<Ref<GameOfStorm>>().get();
+    Vec3 sound{};
+    if (LightningModel* const pictures = self->pictures.get()) {
+        callVirtual(pictures, kStepModel, {game.camera, seconds});
+        if (std::exchange(g_farThunder, false)) playThunder(game, g_farSound);
+        else if (thunderNow(pictures, seconds, &sound)) playThunder(game, sound);
+    }
+    if (self->storm && stepStormDelayed(self->storm.get(), game.camera.get(), seconds, &sound)) playThunder(game, sound);
+}
+
 x32::Rep rows[] = {
+    {0x873C80, "weather_lightning", "stepStormPart", GAME_MEMBER(stepStormPart)},
     {0xBC04C0, "weather_lightning", "destroyStorm", GAME_MEMBER(destroyStorm)},
     {0xBC0510, "weather_lightning", "stepStorm", GAME_MEMBER(stepStormDelayed)},
     {0xBC66B0, "weather_lightning", "writeFlash", GAME_STDCALL(writeFlash)},

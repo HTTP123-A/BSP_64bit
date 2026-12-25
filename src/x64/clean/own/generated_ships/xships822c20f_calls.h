@@ -38,7 +38,7 @@ inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041
 inline Object_24* GameSettings_GetSingleton(Word self) { return callVia<Object_24*>(k3_00424C40, game::exe::fn::settings::get, self); }
 inline s32 function_442190(Word self, Word a1) { return callVia<s32>(k3_00442190, game::exe::fn::other::fn_442190, self, {a1}); }
 inline s32 PointEffect_SetWorldPoint(Word self, Word a1) { return callVia<s32>(k3_004842C0, game::exe::fn::shot::touchWater, self, {a1}); }
-inline s32 UnitTraffic_Create(Word self, Word a1) { return callVia<s32>(k3_004A6830, game::exe::fn::other::BSP_UnitTraffic_Create, self, {a1}); }
+inline s32 UnitTraffic_Create(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_UnitTraffic_Create, self, {a1}); }
 inline s32 RetainedReference_AssignFromSlot(Word self, Word a1) { return callVia<s32>(k3_006FBEB0, game::exe::fn::other::BSP_RetainedReference_AssignFromSlot, self, {a1}); }
 inline s32 PartNamedRecord_CopyLegacyName(Word self, Word a1) { return callVia<s32>(k3_00711C30, game::exe::fn::other::BSP_PartNamedRecord_CopyLegacyName, self, {a1}); }
 inline s32 WeaponDirectorStateMessage_BuildEnables(Word self, Word a1) { return callVia<s32>(k3_007214C0, game::exe::fn::weapons::BSP_WeaponDirectorStateMessage_BuildEnables, self, {a1}); }

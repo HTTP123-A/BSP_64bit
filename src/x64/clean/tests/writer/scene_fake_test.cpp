@@ -123,9 +123,9 @@ void bones() {
         world.names = word(names);
         float* points = fresh<float>(36); for (int i = 0; i < 36; ++i) points[i] = r.number(-9, 9); world.points = word(points);
         for (u32 s = 0; s < 2; ++s) {
-            u32* stream = fresh<u32>(8); u32* t = fresh<u32>(12); stream[0] = word(t); stream[3] = 12; stream[4] = s; float* data = fresh<float>(36); for (int i = 0; i < 12; ++i) data[3 * i + 1] = static_cast<float>(r.below(n)) + 0.25f; stream[5] = word(data);
-            t[9] = fakeAddress<0>(FAKE { return at(a.self(), 16); });
-            t[4] = fakeAddress<3>(FAKE { note(say("open %d %d %d ", a[0], a[1], a[2])); return at(a.self(), 20); });
+            u32* stream = fresh<u32>(24); u32* t = fresh<u32>(12); stream[0] = word(t); stream[2] = world.points; stream[3] = 12; stream[7] = s; float* data = fresh<float>(36); for (int i = 0; i < 12; ++i) data[3 * i + 1] = static_cast<float>(r.below(n)) + 0.25f; stream[8] = word(data);   // ours reads the plain positions of the stream itself
+            t[9] = fakeAddress<0>(FAKE { return at(a.self(), 28); });
+            t[4] = fakeAddress<3>(FAKE { note(say("open %d %d %d ", a[0], a[1], a[2])); return at(a.self(), 32); });
             t[5] = fakeAddress<0>(FAKE { note("close "); return 0; });
             t[8] = fakeAddress<0>(FAKE { return 12; });
             world.streams[s] = word(stream);

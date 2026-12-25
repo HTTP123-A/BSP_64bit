@@ -11,7 +11,8 @@
 // gun crews (own/ships/gun_crew.h, [crew] gun_crews):
 //   G1 men per mount: Oerlikon / 25 mm single / MG 2, 25 mm triple 3, Bofors quad 4 (the 4th an officer pointer), open mounts turret_loaders,
 //      heavy turrets, torpedoes, racks none; never more than 4 at one mount
-//   G2 places: every man about the mount's radius from it, apart from the others, on the deck side (inboard) of a side mount, facing it
+//   (where they stand: tests/crew_places)
+//   C4 figures_most: 20 ships with 40 men each stay within it, the nearest ship has all its men, no tier is torn, nothing flickers
 //   G3 gun_most: a battleship's 60 mounts fit the cap, the first man of a mount stays while the mounts fit, the posts are spread over the ship
 //   G4 shown: peace = peace_men per mount, battle stations = all; a destroyed mount has nobody; gun_crews=0 nobody; cull and cap as the deck
 //   G5 load-time only: a class first seen while the mission runs (ticking, past load_s) gets no post
@@ -70,7 +71,8 @@ int main(int argc, char** argv) {
     gun_crew::Tuning& gt = gun_crew::tuning();
     if (!std::strcmp(plant, "crew_too_many")) gt.capMen = false;              // a Bofors quad of 6 or more
     if (!std::strcmp(plant, "no_gun_trim")) gt.trim = false;
-    if (!std::strcmp(plant, "outboard")) gt.inboard = false;                  // the men stand over the side
+    if (!std::strcmp(plant, "no_figure_cap")) t.capFigures = false;
+    if (!std::strcmp(plant, "clock_only")) t.clockStands = false;              // frames told by the game time alone
     if (!std::strcmp(plant, "dead_mount_crew")) gt.deadHides = false;
     if (!std::strcmp(plant, "runtime_posts")) gt.loadOnly = false;
     if (!std::strcmp(plant, "full_peace")) gt.peaceFew = false;
@@ -147,6 +149,31 @@ int main(int argc, char** argv) {
         check(r.rankOf(1) == 0 && r.rankOf(2) == 1, "C2 ranked nearest first", r.rankOf(1), r.rankOf(2));
     }
 
+    // C4 the cap over all ships
+    {
+        Ranker r; Cap cap;
+        const int ofTier[kTiers + 1] = {0, 20, 10, 6, 4};
+        int levels[20] = {}, changes = 0;
+        for (float now = 0.0f; now < 20.0f; now += 0.1f) {
+            int sum = 0;
+            for (uint32_t ship = 1; ship <= 20; ++ship) {
+                const float d = 30.0f * static_cast<float>(ship);
+                r.tell(ship, d * d, now);
+                cap.tell(ship, ofTier, now, r, 240);
+                const int l = cap.levelOf(ship);
+                changes += now > 2.0f && l != levels[ship - 1];
+                levels[ship - 1] = l;
+                for (int k = 1; k <= l; ++k) sum += ofTier[k];
+            }
+            if (now > 2.0f) check(sum <= 240, "C4 men on all decks within figures_most", sum, 240);
+        }
+        check(levels[0] == kTiers && levels[1] == kTiers, "C4 the nearest ships have all their men", levels[0], levels[1]);
+        check(changes == 0, "C4 nobody comes and goes", changes);
+        Cap one; Ranker r1; const int alone[kTiers + 1] = {0, 20, 10, 6, 4};
+        for (float now = 0.0f; now < 3.0f; now += 0.1f) { r1.tell(7, 1.0f, now); one.tell(7, alone, now, r1, 32); }
+        check(one.levelOf(7) == 2 || !t.capFigures, "C4 too many on one ship: without the third and fourth men", one.levelOf(7));
+    }
+
     // G1 men per mount
     {
         gun_crew::Settings gs; gs.on = true;
@@ -157,31 +184,6 @@ int main(int argc, char** argv) {
         check(menOf(2, 1, gs) == gs.turretLoaders && menOf(5, 2, gs) == gs.turretLoaders && menOf(4, 3, gs) == 0 && menOf(7, 3, gs) == 0 && menOf(12, 1, gs) == 0,
               "G1 open mounts loaders, heavy turrets / torpedoes none", menOf(2, 1, gs), menOf(4, 3, gs));
         check(roleOf(1, 2, 2) == Role::kNone && roleOf(2, 1, 0) == Role::kSailor, "G1 roles in range");
-    }
-    // G2 places: a Fletcher-like ship, mounts at (lat, len): side Oerlikons, centre-line Bofors and turrets
-    {
-        gun_crew::Settings gs; gs.on = true;
-        struct M { int category, barrels; float lat, len; };
-        const M mounts[] = {{1, 1, 5.5f, 20.0f}, {1, 1, -5.5f, 20.0f}, {1, 4, 0.0f, -30.0f}, {1, 2, 4.0f, -10.0f}, {2, 1, 0.0f, 45.0f}, {2, 1, 0.0f, -45.0f}};
-        int index = 0;
-        for (const M& m : mounts) {
-            const int men = gun_crew::menOf(m.category, m.barrels, gs);
-            float spots[4][2]; int n = 0;
-            for (int k = 0; k < men; ++k) {
-                const gun_crew::Spot sp = gun_crew::spotOf(m.category, m.barrels, k, men, m.lat, m.len, 0.0f, 0.0f, index, gs);
-                const float dl = sp.lat - m.lat, dn = sp.len - m.len, r = std::sqrt(dl * dl + dn * dn);
-                const float want = m.category == 1 ? (m.barrels >= 4 ? gs.boforsRadius : gs.aaRadius + (m.barrels >= 2 ? 0.3f : 0.0f)) : gs.turretRadius;
-                check(std::fabs(r - want) < 0.05f, "G2 a man stands the mount's radius from it", r, want);
-                check(sp.faceLat * dl + sp.faceLen * dn < -0.9f * r, "G2 he faces the mount", sp.faceLat, sp.faceLen);
-                if (m.category == 1 && std::fabs(m.lat) > 1.0f) check(std::fabs(sp.lat) <= std::fabs(m.lat) + 0.05f, "G2 inboard of a side mount", sp.lat, m.lat);
-                for (int o = 0; o < n; ++o) {
-                    const float a = spots[o][0] - sp.lat, b = spots[o][1] - sp.len;
-                    check(std::sqrt(a * a + b * b) > 0.75f, "G2 two men not in one place", std::sqrt(a * a + b * b));
-                }
-                spots[n][0] = sp.lat; spots[n][1] = sp.len; ++n;
-            }
-            ++index;
-        }
     }
     // G3 gun_most: Iowa-like, 20 Bofors quads + 40 Oerlikons + 10 open mounts
     {
@@ -221,6 +223,17 @@ int main(int argc, char** argv) {
         check(gun_crew::atLoad(0.0f, 0.0f, true, gs) && gun_crew::atLoad(500.0f, 0.0f, false, gs) && gun_crew::atLoad(500.0f, 30.0f, true, gs),
               "G5 at load: game time 0, nothing ticked yet, or the world stood still");
         check(!gun_crew::atLoad(120.0f, 0.02f, true, gs), "G5 while the mission runs: no new posts");
+    }
+
+    // F1 frames: 10 with the clock running, 32 while it stands still, 5 more; 3 ships, a second look of one ship is none of its own
+    {
+        Frames f;
+        float clock = 40.0f;
+        for (int i = 0; i < 47; ++i) {
+            if (i < 11 || i > 42) clock += 0.04f;
+            for (uint32_t s : {0x21000000u, 0x21000100u, 0x21000200u}) f.tick(s, clock);
+        }
+        check(f.number == 47, "F1 frames while the game clock stands still", static_cast<double>(f.number), 47);
     }
 
     // T1 cost

@@ -38,6 +38,6 @@ inline s32 MNetworkClient_Destruct(Word self) { return callVia<s32>(k3_00784D60,
 inline s32 MNetwork_Construct(Word self, Word a1) { return callVia<s32>(k3_00784F90, game::exe::fn::network::BSP_MNetwork_Construct, self, {a1}); }
 inline s32 MNetworkClient_ClearHostLists(Word self) { return callVia<s32>(k3_00785170, game::exe::fn::network::BSP_MNetworkClient_ClearHostLists, self); }
 inline s32 MNetwork_QueueIncomingPeer(Word self, Word a1) { return callVia<s32>(k3_00785790, game::exe::fn::network::BSP_MNetwork_QueueIncomingPeer, self, {a1}); }
-inline s32 GameSettings_GetLanguageName(Word self) { return callVia<s32>(k3_008D4870, game::exe::fn::other::BSP_GameSettings_GetLanguageName, self); }
+inline s32 GameSettings_GetLanguageName(Word self) { return callVia<s32>(k3_008D4870, game::exe::fn::settings::languageName, self); }
 }
 }

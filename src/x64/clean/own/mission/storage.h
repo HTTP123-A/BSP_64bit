@@ -72,6 +72,8 @@ struct Storage {
     void newestPlayer(String& name) const;                                // name = raw memory
     void setValid(const String& name);
     void clearValid(const String& name);
+    void giveBackValid(const String& name);                                // after a save that did not end: the files are the old ones, the player is offered again
+    void giveBackValid();                                                 // the same for every folder (the game was ended in the middle of a save)
     void makeFolder(const String& name) const;
     void erasePlayer(const String& name);
 

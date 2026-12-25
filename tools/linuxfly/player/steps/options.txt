@@ -1,0 +1,6 @@
+# main menu > OPTIONS
+row main 2
+key Return
+screen options 0
+w 1
+mark options

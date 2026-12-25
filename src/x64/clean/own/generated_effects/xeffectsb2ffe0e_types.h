@@ -13,26 +13,13 @@ struct MaterialEffect;
 struct ShaderDescriptor;
 struct MaterialSection;
 struct MaterialPass;
-struct Object_10;
 struct Object_12;
 struct Object_11;
-struct Object_13;
 struct ShaderConstant;
 struct Object_16;
 struct Object_15;
-struct DrawSection;
-struct Object_18;
-struct ConstructNativeGenericInstanceGenerator;
-struct BuildingInstanceGenerator;
-struct InstanceGeneratorBinding;
-struct Object_22;
-struct Object_23;
-struct Object_24;
-struct Object_25;
-struct Object_26;
 struct Object_27;
 struct SizedStoragePool;
-struct Object_29;
 struct VFS;
 
 struct MaterialEffectRecords {
@@ -108,13 +95,6 @@ struct MaterialPass {
     s32 target;
 };
 static_assert(sizeof(MaterialPass) == 0xC);
-struct Object_10 {
-    u8 unknown_0[0x80];
-    Ref<String> items_80[1];
-    u8 unknown_84[0x7C];
-    s32 field_100;
-};
-static_assert(sizeof(Object_10) == 0x104);
 struct Object_12 {
     Ref<ShaderConstant> shaderConstant_0;
     s32 field_4;
@@ -125,11 +105,6 @@ struct Object_11 {
     Object_12 field_78;
 };
 static_assert(sizeof(Object_11) == 0x80);
-struct Object_13 {
-    Ref<Object_4> field_0;
-    s32 field_4;
-};
-static_assert(sizeof(Object_13) == 0x8);
 struct ShaderConstant {
     u8 unknown_0[0x20];
     u32 field_20;
@@ -145,59 +120,6 @@ struct Object_15 {
     Object_16 field_78;
 };
 static_assert(sizeof(Object_15) == 0x80);
-struct DrawSection {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(DrawSection) == 0x4);
-struct Object_18 {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Object_18) == 0x4);
-struct ConstructNativeGenericInstanceGenerator {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(ConstructNativeGenericInstanceGenerator) == 0x4);
-struct BuildingInstanceGenerator {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(BuildingInstanceGenerator) == 0x4);
-struct InstanceGeneratorBinding {
-    u32 table;
-    s32 field_4;
-    s32 field_8;
-    s32 field_C;
-};
-static_assert(sizeof(InstanceGeneratorBinding) == 0x10);
-struct Object_22 {
-    u8 unknown_0[0xC];
-    Ref<Object_24> field_C;
-    Ref<Object_23> field_10;
-    u8 unknown_14[0x4];
-    float field_18;
-    s32 field_1C;
-};
-static_assert(sizeof(Object_22) == 0x20);
-struct Object_23 {
-    u8 unknown_0[0x198];
-    u32 field_198;
-};
-static_assert(sizeof(Object_23) == 0x19C);
-struct Object_24 {
-    u8 unknown_0[0x170];
-    Ref<Object_25> field_170;
-};
-static_assert(sizeof(Object_24) == 0x174);
-struct Object_25 {
-    u8 unknown_0[0x1C];
-    Ref<Ref<Object_26>> field_1C;
-    u32 field_20;
-};
-static_assert(sizeof(Object_25) == 0x24);
-struct Object_26 {
-    u8 unknown_0[0x8];
-    Ref<s32> field_8;
-};
-static_assert(sizeof(Object_26) == 0xC);
 struct Object_27 {
     u8 unknown_0[0xE];
     u8 field_E;
@@ -208,10 +130,6 @@ struct SizedStoragePool {
     u8 unknown_0[0x4];
 };
 static_assert(sizeof(SizedStoragePool) == 0x4);
-struct Object_29 {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Object_29) == 0x4);
 struct VFS {
     u8 unknown_0[0x4];
 };

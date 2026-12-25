@@ -5,49 +5,6 @@
 
 namespace game::xmenu4c53e0e {
 namespace {
-// 4C53E0
-void WideString_Resize(WideString* self, SizedStoragePool* sizedStoragePool, s32 arg2) {
-    auto* length2 = self->length.get();
-    if (sizedStoragePool == length2) return;
-    if (!sizedStoragePool) {
-        auto* text2 = self->text.get();
-        if (text2) {
-            SizedStoragePool* sizedStoragePool2 = pointer<SizedStoragePool>(s32(addressOf(length2)) * 2 + 2);
-            auto* singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool2);
-            exe::SizedStoragePool_ReturnBlock(singleton, singleton, text2, sizedStoragePool2, 1);
-        }
-        self->text.address = 0;
-        self->length.address = 0;
-        return;
-    }
-    auto* singleton2 = exe::SizedStoragePool_GetSingleton(length2);
-    const s32 value = s32(addressOf(sizedStoragePool)) * 2;
-    auto* allocateBlock = exe::SizedStoragePool_AllocateBlock(singleton2, value + 2, 1);
-    if (u8(arg2) != 0) {
-        auto* length3 = self->length.get();
-        s32 value2{};
-        char* text3{};
-        if (sizedStoragePool <= length3) {
-            text3 = self->text.get();
-            value2 = value;
-        }
-        else {
-            value2 = s32(addressOf(length3)) * 2;
-            text3 = self->text.get();
-        }
-        std::memcpy(allocateBlock, text3, u32(value2));
-    }
-    auto* text4 = self->text.get();
-    if (text4) {
-        SizedStoragePool* sizedStoragePool3 = pointer<SizedStoragePool>(s32(self->length.address) * 2 + 2);
-        auto* singleton3 = exe::SizedStoragePool_GetSingleton(sizedStoragePool3);
-        exe::SizedStoragePool_ReturnBlock(singleton3, singleton3, text4, sizedStoragePool3, 1);
-    }
-    self->text.address = addressOf(allocateBlock);
-    self->length.address = addressOf(sizedStoragePool);
-    at<u16>(allocateBlock, value) = 0;
-}
-
 // 4C8950
 void Game_SetCommandLineText(Game* self, s32 arg1) {
     auto* string = &self->field_600;
@@ -61,28 +18,6 @@ void Game_SetCommandLineText(Game* self, s32 arg1) {
     exe::NativeString_Resize(string, p, 0);
     auto* characters = string->characters.get();
     if (characters) std::memcpy(characters, pointer<void>(arg1), u32(string->length));
-}
-
-// 4C8DD0
-// to polish: 3 places without a name
-WideString* WideString_CopyConstruct(WideString* self, WideString* src) {
-    self->length.address = 0;
-    self->text.address = 0;
-    if (self != src) {
-        exe::WideString_Resize(self, src->length, 1);
-        if (src->length) {
-            auto* text2 = src->text.get();
-            auto* text3 = self->text.get();
-            s32 value{};
-            do {
-                value = at<u16>(text2, 0);
-                at<u16>(text3, 0) = u16(value);
-                text2 += 2;
-                text3 += 2;
-            } while (u16(value) != 0);
-        }
-    }
-    return self;
 }
 
 // 4C9680
@@ -176,24 +111,6 @@ void Game_PumpFrontEndFrame(s32 extra) {
     exe::Game_FinishRenderFrame(g_E188A8);
 }
 
-// 4CC3F0
-EndOfMissionMovie* EndOfMissionMovie_Construct(EndOfMissionMovie* self, String* string) {
-    self->field_8 = 0.0f;
-    auto* string2 = &self->field_14;
-    self->field_0 = 0;
-    self->field_4 = 0;
-    self->field_C = 1.0f;
-    self->field_10 = 0;
-    self->field_11 = 0;
-    string2->length = 0;
-    string2->characters.address = 0;
-    string2->assign(*string);
-    self->field_1C = 0;
-    self->field_20 = 0;
-    self->field_21 = 0;
-    return self;
-}
-
 // 4CC460
 void FrontEndManager_PushInterfaceRequest(FrontEndManager* self, s32 arg1, s32 arg2) {
     if (g_E19894 != 0 && exe::FrontEndManager_RejectInterfaceRequest(arg1)) return;
@@ -210,12 +127,6 @@ void FrontEndManager_PushInterfaceRequest(FrontEndManager* self, s32 arg1, s32 a
         if (observer_14) exe::Observer_RegisterPair(observer_14, object);
     }
     exe::TargetObserver_Destruct(&interfaceRequest);
-}
-
-// 4CC650
-void LocalisedEntryVector_Destruct(LocalisedEntryVector* self) {
-    exe::HintDefinition_Destruct(&self->field_8);
-    as<String>(self)->destroy();
 }
 
 // 4CCE50
@@ -285,53 +196,22 @@ void Game_BeginEngineMovie(Game* self) {
     string2.destroy();
 }
 
-// 4CD390
-void Game_SetEndOfMissionMovie(Game* self, String* string, s32 arg2) {
-    auto* endOfMissionMovie_7188 = self->endOfMissionMovie_7188.get();
-    if (endOfMissionMovie_7188) {
-        endOfMissionMovie_7188->field_14.destroy();
-        exe::free(endOfMissionMovie_7188);
-        self->endOfMissionMovie_7188.address = 0;
-    }
-    auto* allocate2 = as<EndOfMissionMovie>(allocate(36u));
-    EndOfMissionMovie* construct{};
-    if (!allocate2) {
-        construct = nullptr;
-    }
-    else {
-        construct = exe::EndOfMissionMovie_Construct(allocate2, string);
-    }
-    self->endOfMissionMovie_7188.address = addressOf(construct);
-    construct->field_8 = -2e+02f;
-    self->endOfMissionMovie_7188->field_21 = u8(arg2);
-}
-
 // ---- functions whose arguments come in registers
 void enter_4CAC30(Cpu& c) { enterPrivate(c, 0, [&] { return Game_PumpFrontEndFrame(incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::menu::resizeWide), "auto_menu", "WideString_Resize", GAME_MEMBER(WideString_Resize)},
     {EXE_ROW(fn::hud::BSP_Game_SetCommandLineText), "auto_menu", "Game_SetCommandLineText", GAME_MEMBER(Game_SetCommandLineText)},
-    {EXE_ROW(fn::menu::copyWide), "auto_menu", "WideString_CopyConstruct", GAME_MEMBER(WideString_CopyConstruct)},
     {EXE_ROW(fn::pause::leave), "auto_menu", "FrontEndFrame_SelectDefault", GAME_STDCALL(FrontEndFrame_SelectDefault)},
     {EXE_ROW(fn::app::BSP_Screenshot_NextFramePath), "auto_menu", "Screenshot_NextFramePath", GAME_MEMBER(Screenshot_NextFramePath)},
     {EXE_ROW(fn::mission::showMissionHud), "auto_menu", "Game_ApplyInGameInterface", GAME_MEMBER(Game_ApplyInGameInterface)},
     {s32(game::exe::fn::app::BSP_Game_PumpFrontEndFrame), "auto_menu", "Game_PumpFrontEndFrame", enter_4CAC30},
-    {EXE_ROW(fn::script::BSP_EndOfMissionMovie_Construct), "auto_menu", "EndOfMissionMovie_Construct", GAME_MEMBER(EndOfMissionMovie_Construct)},
     {EXE_ROW(fn::screen::open), "auto_menu", "FrontEndManager_PushInterfaceRequest", GAME_MEMBER(FrontEndManager_PushInterfaceRequest)},
-    {EXE_ROW(fn::other::BSP_LocalisedEntryVector_Destruct), "auto_menu", "LocalisedEntryVector_Destruct", GAME_MEMBER(LocalisedEntryVector_Destruct)},
     {EXE_ROW(fn::menu::Game_BeginEngineMovie), "auto_menu", "Game_BeginEngineMovie", GAME_MEMBER(Game_BeginEngineMovie)},
-    {EXE_ROW(fn::script::BSP_Game_SetEndOfMissionMovie), "auto_menu", "Game_SetEndOfMissionMovie", GAME_MEMBER(Game_SetEndOfMissionMovie)},
 };
 extern "C" const x32::Fn k3a_004C9680 = GAME_STDCALL(FrontEndFrame_SelectDefault); extern "C" void k3_004C9680(x32::Cpu& c) { k3a_004C9680(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_004C53E0 = GAME_MEMBER(WideString_Resize); extern "C" void k3_004C53E0(x32::Cpu& c) { k3a_004C53E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004C8950 = GAME_MEMBER(Game_SetCommandLineText); extern "C" void k3_004C8950(x32::Cpu& c) { k3a_004C8950(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_004C8DD0 = GAME_MEMBER(WideString_CopyConstruct); extern "C" void k3_004C8DD0(x32::Cpu& c) { k3a_004C8DD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004C9CA0 = GAME_MEMBER(Game_ApplyInGameInterface); extern "C" void k3_004C9CA0(x32::Cpu& c) { k3a_004C9CA0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_004CC3F0 = GAME_MEMBER(EndOfMissionMovie_Construct); extern "C" void k3_004CC3F0(x32::Cpu& c) { k3a_004CC3F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004CC460 = GAME_MEMBER(FrontEndManager_PushInterfaceRequest); extern "C" void k3_004CC460(x32::Cpu& c) { k3a_004CC460(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_004CC650 = GAME_MEMBER(LocalisedEntryVector_Destruct); extern "C" void k3_004CC650(x32::Cpu& c) { k3a_004CC650(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_004CD390 = GAME_MEMBER(Game_SetEndOfMissionMovie); extern "C" void k3_004CD390(x32::Cpu& c) { k3a_004CD390(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

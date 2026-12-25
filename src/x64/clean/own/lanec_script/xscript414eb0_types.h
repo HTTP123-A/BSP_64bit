@@ -29,13 +29,6 @@ struct Object_21;
 struct Object_22;
 struct Object_23;
 struct Object_24;
-struct Object_25;
-struct Object_26;
-struct Object_27;
-struct Object_28;
-struct Object_29;
-struct ShipAi;
-struct Object_31;
 struct AmbientLight;
 struct Geometry;
 struct FrameTargets;
@@ -199,56 +192,6 @@ struct Object_24 {
     u8 unknown_0[0x4];
 };
 static_assert(sizeof(Object_24) == 0x4);
-struct Object_25 {
-    u8 unknown_0[0x4];
-    s32 field_4;
-};
-static_assert(sizeof(Object_25) == 0x8);
-struct Object_26 {
-    u8 unknown_0[0x4];
-    Ref<Object_29> field_4;
-};
-static_assert(sizeof(Object_26) == 0x8);
-struct Object_27 {
-    Ref<Object_26> field_0;
-    Ref<Object_29> field_4;
-};
-static_assert(sizeof(Object_27) == 0x8);
-struct Object_28 {
-    Ref<Object_26> field_0;
-    Ref<Object_29> field_4;
-};
-static_assert(sizeof(Object_28) == 0x8);
-struct Object_29 {
-    Ref<Object_29> field_0;
-    Ref<Object_29> field_4;
-    Ref<Object_29> field_8;
-    u16 field_C;
-    u8 unknown_E[0x7];
-    u8 field_15;
-    u8 unknown_16[0x2];
-};
-static_assert(sizeof(Object_29) == 0x18);
-struct ShipAi {
-    u8 unknown_0[0x20];
-    float value164;
-    float classReference168;
-    float flag3e8;
-    float sectors;
-    float field_30;
-    float field_34;
-    float field_38;
-    float field_3C;
-    u8 unknown_40[0x28];
-    u8 field_68;
-    u8 unknown_69[0x3];
-};
-static_assert(sizeof(ShipAi) == 0x6C);
-struct Object_31 {
-    float field_0;
-    float field_4;
-};
-static_assert(sizeof(Object_31) == 0x8);
 struct AmbientLight {
     u8 unknown_0[0x8];
     u32 field_8;

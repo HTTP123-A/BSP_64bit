@@ -11,7 +11,7 @@ constexpr u32 kText_bot = game::exe::var::text::bot;   // "_bot"
 constexpr u32 kText_calcErrTick = game::exe::var::text::calcErrTick;   // "calcErrTick"
 constexpr u32 kText_delayedFire = game::exe::var::text::delayedFire;   // "delayedFire"
 constexpr u32 kText_fireDelayTime = game::exe::var::text::fireDelayTime;   // "fireDelayTime"
-inline Ref<Object_23>& g_E19990 = global<Ref<Object_23>>(game::exe::var::data::data_E19990);
+inline Ref<Object_23>& g_E19990 = global<Ref<Object_23>>(game::exe::var::skills::artillery);
 inline Ref<Object_12>& g_E19994 = global<Ref<Object_12>>(game::exe::var::skills::aimErrors);
 inline float& g_F87574 = global<float>(game::exe::var::nowhere);
 inline float& g_F87578 = global<float>(game::exe::var::data::data_F87578);
@@ -28,7 +28,6 @@ inline float Geometry_AsinClamped(Word a1) { return callFloatVia(k3_0042CF10, ga
 inline float Math_AddWrappedAngle(Word a1, Word a2) { return callFloatVia(k3_00438AA0, game::exe::fn::math::addWrappedAngle, 0, {a1, a2}); }
 inline Observer* CommandTarget_ResolveObject(Word self) { return callVia<Observer*>(k3_00521EA0, game::exe::fn::crew::orderedTarget, self); }
 inline s32 OptionalVector3_GetOrDefault(Word self, Word a1) { return callVia<s32>(k3_0059BD20, game::exe::fn::other::BSP_OptionalVector3_GetOrDefault, self, {a1}); }
-inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_00694A60, game::exe::fn::entity::watch, self, edx_); }
 inline Object_4* function_6CA1D0(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_4*>(k3_006CA1D0, game::exe::fn::other::fn_6CA1D0, self, {a1, a2, a3, a4}); }
 inline bool GunBot_AngleWithinTolerance(Word a1, Word a2, Word a3) { return callVia<bool>(k3_006DEE40, game::exe::fn::weapons::BSP_GunBot_AngleWithinTolerance, 0, {a1, a2, a3}); }
 inline s32 GunBot_RerollAimErrorEnvelope(Word self) { return callVia<s32>(k3_006DEFF0, game::exe::fn::weapons::BSP_GunBot_RerollAimErrorEnvelope, self); }

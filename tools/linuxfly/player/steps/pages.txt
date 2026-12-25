@@ -1,0 +1,32 @@
+# every page of the Options opened and left, in the language of this start
+row options 0
+key Return
+screen options 1
+key Escape
+screen options 0
+row options 1
+key Return
+screen options 2
+key Escape
+screen options 0
+row options 2
+key Return
+screen options 3
+key Escape
+screen options 0
+row options 3
+key Return
+screen options 8
+key Escape
+screen options 0
+row options 4
+key Return
+screen options 10
+key Escape
+screen options 0
+row options 5
+key Return
+screen options 9
+key Escape
+screen options 0
+mark every page seen

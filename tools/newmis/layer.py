@@ -7,7 +7,13 @@
   WW2TASS  Battle of Tassafaronga, 30 Nov 1942, Japanese side       -> Side Missions - Japan & Axis (group 3)
   WW2DMST  Battle of the Denmark Strait, 24 May 1941, German side   -> Side Missions - Japan & Axis (group 3)
   PW04     Post-War P04 "Sitting Ducks", Wolmi-do, 13 Sep 1950     -> as PW02; shore batteries = top-level LandFort entities (missions.F, FORTS)
-           N2 checks their LandFortClasses id, N4 that they stand on land (plants fort_in_sea, unknown_fort; N7 plant tass_range)
+           N2 checks their LandFortClasses id, N4 that they stand on land, at its height (plants fort_in_sea, fort_buried, unknown_fort; N7 plant tass_range)
+  B20.12 NEWMIS3 (23.12), round 3 - one module per mission tools/newmis/r3_<key>.py (+ lua/, loc_<key>.tsv, pics/<ID>.dds), missions.py R3:
+  WW2JAVA  Battle of the Java Sea, 27 Feb 1942, Japanese side       -> Side Missions - Japan & Axis (group 3)
+  WW2CESP  Battle of Cape Esperance, 11 Oct 1942, US side (night)   -> Side Missions - Allies (group 4)
+  WW2KMDR  Battle of the Komandorski Islands, 26 Mar 1943, US side  -> Side Missions - Allies (group 4)
+           hidden objectives (texts 'h' / 'hh' -> hiddenObjectives / hiddenHints; N3 plant hidden_never); a source stage that has this layer
+           already (built in place) is taken back to "without newmis" first (strip_new, unlayer_en). Flights: tools/newmis/fly (Linux).
 Designs: MOD/docs/proposals/new_missions_1222.md, postwar_campaign_1222.md. Units, paths: tools/newmis/missions.py; scripts: tools/newmis/lua/*.lua;
 menu texts: tools/newmis/texts.py; translations: tools/newmis/loc.tsv (ja, zh-TW, th, vi; empty = English shows).
 
@@ -21,9 +27,10 @@ new records FE.mtree_<id>_*, FE.main_postwar*, missionglobals.newmis_<key>_*), l
 Texts: every visible text is a lockit key (menu: FE, mission: missionglobals, as the game's own missions); the scripts keep the English in NMT and the
 layer writes the key in its place (English as a comment). No L.<hash> needed: works with and without the loc code.
 Checks (each has a plant that must be caught):
-  N1 Lua parses: LuaCheck.cs + stock Lua 5.1.5 luac -p on a Linux host (out/newmis_luac.txt)          plants lua_syntax, tree_syntax
+  N1 Lua parses: LuaCheck.cs + stock Lua 5.1.5 luac -p on pctest (env NEWMIS_LUAC=none: without)      plants lua_syntax, tree_syntax
   N2 every unit class: enum ShipClasses has it with the expected id, VehicleClass[id] exists, unitlib lists it   plant unknown_class
   N3 every entity / path / point / objective / NMT text a script uses exists; a win and a loss call exist       plants missing_entity, missing_objective
+     Player1 of the scene is the mission's side; each subtitle is in the message map       plants no_unit, no_message(_map)
   N4 placement: ships and path points on water (draft by kind), inside the nav grid and the border, no two ships closer than 150 m
                                                                                                          plants on_land, out_of_nav, overlap
   N5 menu: missiontree parses, ids once, entries in their groups, side lists by date, sides match, scene / picture / movie exist,
@@ -31,16 +38,26 @@ Checks (each has a plant that must be caught):
   N6 lockit: English records = texts.py / NMT / labels; every translated text in its language file (Thai encoded); glyphs in both atlases
                                                                                                          plants no_english, no_translation, glyph_missing
   N7 scale / history: no enemy pair in gun range at start (new ranges, wlib); Savo: the Japanese start out of sight of every Allied ship
+  N9 the fight the script waits for happens: Savo, idle player, the column passes each group inside its seeRange and is stopped by no corner
+                                                          plants nobody_there, north_far, sharp_corner, short_sight
                                                                                                          plant in_range
   N8 files.tsv lists every new / edited file for newmis                                                plant not_listed
   + the loc layer's own checks on the result (G1 W1 F1 T1 V1 L1 S1), run as tools/loc/layer.py --check --out <out>
+  bigmap1 (24.12), round 4 - modules tools/newmis/r4_<key>.py, as round 3:
+  WW2OKIN  Okinawa: Operation Iceberg, 1 Apr 1945, US side          -> Side Missions - Allies (group 4)
+           Big stock map with bases: MISSION['keep'] names what stays of the template battle (keep_plan below): nested entities of the landscape, by name
+           (new name, party) or as scenery (classes within a radius), and top-level entities. N3: exactly those are left and every reference of a kept
+           entity leads to one of the scene (plants kept_extra, kept_ref). Carriers (MotherShipGen), submarines (SubmarineGen) and aircraft
+           (PlaneSquadronGen): missions.CV / PL and class kind SubmarineGen, checked by N2 / N4 (plants cv_class, plane_class, sub_on_land).
+  WW2NORM  Normandy: Omaha Beach, 6 Jun 1944, US side               -> Side Missions - Allies (group 4)
+           A landing: command buildings, landing points, roads, columns of vehicles, the sky of another scene = beach.py, checked by N9 with its own plants
 """
-import argparse, collections, glob, math, os, re, shutil, subprocess, sys, tempfile, unicodedata
+import argparse, collections, glob, io, math, os, re, shutil, subprocess, sys, tarfile, tempfile, unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
-import missions as MS, texts as TX, scn
+import missions as MS, texts as TX, scn, extras as EX, beach
 
 LOC_REPO = os.environ.get('BSP_LOC_REPO') or next(p for p in (REPO, r'C:\BSP\BSP_Source', r'C:\BSP\w\loc') if os.path.exists(os.path.join(p, 'tools', 'loc', 'fonts.py')))
 sys.path.insert(0, os.path.join(LOC_REPO, 'tools', 'loc'))
@@ -58,13 +75,17 @@ VC = 'scripts/datatables/autoload/vehicleclasses.lua'
 ENUMS = 'universe/library/global.enums'
 CHANGES = 'newmis_changes.tsv'
 INPUT = 'newmis_input'                    # copies of the edited files as the stage had them (input of this layer, for N5 and --revert)
-def _luac():
-    """('user@host', path of a stock Lua 5.1.5 luac there): env NEWMIS_LUAC "user@host path", else out/newmis_luac.txt of the flight tree (not in git)"""
-    s = os.environ.get('NEWMIS_LUAC', '')
-    p = os.path.join(os.environ.get('G', r'C:\BSP\g2d_wt'), 'out', 'newmis_luac.txt')
-    if not s and os.path.exists(p): s = open(p).read().strip()
-    return tuple(s.split(None, 1)) if len(s.split(None, 1)) == 2 else None
-LUAC = _luac()
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'linuxfly'))
+import pctest                                                                # the one way to the Linux test machine (nothing on big, 24.12)
+LUAC = os.environ.get('NEWMIS_LUAC') or 'pctest'                             # stock Lua 5.1.5 luac: pctest (its kit, made there from ~/lua51src when missing) or none
+if LUAC not in ('pctest', 'none'): sys.exit("NEWMIS_LUAC: 'pctest' or 'none' (out/newmis_luac.txt is not read any more: it names big, the owner's play machine)")
+LUAC_CMD = """K=~/%s/lua51; S=~/lua51src/lua-5.1.5/src
+if [ ! -x $K/luac ]; then
+  [ -f $S/luac.c ] || { echo "no luac source $S"; exit 4; }
+  mkdir -p $K && gcc -O2 -w -o $K/luac.$$ $(ls $S/*.c | grep -v '/lua[.]c$') -lm && mv $K/luac.$$ $K/luac || exit 4
+fi
+$K/luac -v 2>&1; T=$(mktemp -d) && cd $T && tar -xf - && for f in f*.lua; do $K/luac -p $f 2>&1 && echo "$f parsed"; done; rm -r "${T:?}"
+""" % pctest.KIT
 NAVAL_ACADEMY = '{ 1, 2, 21, 22, 23, 25, 26, 27, 48 }'                   # ship combat lessons (as LOMP07)
 GROUP_OF = {'japan': 3, 'allies': 4}
 POSTWAR_GROUP = 6
@@ -135,7 +156,34 @@ def staged_lua(m, text):
     """the script with every NMT English text replaced by its lockit key (English kept as a comment)"""
     a = re.search(r'^NMT = \{\n', text, re.M); b = text.index('\n}', a.end())
     body = NMT_LINE.sub(lambda x: '%s"%s",\t-- %s' % (x.group(1), nmt_key(m, x.group(2)), x.group(3)), text[a.end():b])
-    return text[:a.end()] + body + text[b:]
+    out, n = re.subn(r'^(\tthis\.Party = SetParty\([^\n]*\n)', lambda x: x.group(1) + '\t' + message_call(m) + '\t-- without it a subtitle shows its key: <missionglobals...>\n', text[:a.end()] + body + text[b:], count=1, flags=re.M)
+    if n != 1: raise ValueError('%s: no line this.Party = SetParty(..)' % m['id'])
+    return out
+
+
+# ---------------------------------------------------------------- subtitles (25.12, train 5: there since B20.8)
+# A dialogue names a record of a message map ("dlg19a"); a name without a record is shown as "<name>" (705E00 ResolveNamed). So the layer writes a map of its
+# own, one number a mission, the records named by their lockit keys. The digit before ^ is the speaker's side: 1 Allied, 2 Japanese, as in the game's maps.
+MESSAGES = 'scripts/datatables/messagemaps/newmisdlg.lua'
+
+
+def message_call(m): return 'LoadMessageMap("newmisdlg", %d)' % (1 + [x['id'] for x in MS.MISSIONS].index(m['id']))
+
+
+# No voice: the line needs its end (seconds, by its length); with end 0 the game waits for the end of a voice that is not there and stops (5BBF10). true: shown also when
+# the player has the subtitles off - nobody speaks these lines.
+def reading_time(text): return max(4.0, 1.5 + 0.07 * len(text))
+
+
+def message_map(missions):
+    out = 'CHAR = 0.08\nActors =\n{\n\t"crystal",\n}\nMessages =\n{\n'
+    for i, m in enumerate(missions):
+        out += '-- %s\n\t[%d] = {\n' % (m['id'], i + 1)
+        for n, e in nmt(rd(lua_src(m))):
+            if n.startswith('dlg_'):
+                out += '\t\t["%s"] = {\n\t\t\t["subtitles"] = {\n\t\t\t\t{"%d^%s",  0.000,  %.1f, "", true},  --  %s\n\t\t\t},\n\t\t\t["voice"] = "",\n\t\t},\n' % (nmt_key(m, n), 1 if m['side'] == 'allied' else 2, nmt_key(m, n), reading_time(e), e)
+        out += '\t},\n'
+    return out + '}\n'
 
 
 def menu_records(m):
@@ -144,6 +192,7 @@ def menu_records(m):
     out = [(k + f, t[f]) for f in ('name', 'shortname', 'helpline', 'background', 'debriefing')]
     out += [(k + 'obj_p%d' % (i + 1), x) for i, x in enumerate(t['p'])] + [(k + 'obj_s%d' % (i + 1), x) for i, x in enumerate(t['s'])]
     out += [(k + 'hint%d' % (i + 1), x) for i, x in enumerate(t['hints'])]
+    out += [(k + 'obj_h%d' % (i + 1), x) for i, x in enumerate(t.get('h', []))] + [(k + 'hhint%d' % (i + 1), x) for i, x in enumerate(t.get('hh', []))]   # B20.12 NEWMIS3
     return out
 
 
@@ -159,8 +208,9 @@ def english_records():
 def memory():
     """{English: {lang code: text}} of tools/newmis/loc.tsv (NFC)"""
     out = {}
-    for r in lan.read_tsv(os.path.join(HERE, 'loc.tsv')):
-        out[r['en']] = {c: unicodedata.normalize('NFC', r.get(c, '')) for c, _, _ in LOC.LANGS}
+    for f in ['loc.tsv'] + sorted(os.path.basename(x) for x in glob.glob(os.path.join(HERE, 'loc_*.tsv'))):   # B20.12 NEWMIS3: loc_<key>.tsv of round 3
+        for r in lan.read_tsv(os.path.join(HERE, f)):
+            out[r['en']] = {c: unicodedata.normalize('NFC', r.get(c, '')) for c, _, _ in LOC.LANGS}
     return out
 
 
@@ -190,8 +240,52 @@ def translated(code, en, mem, table=None):
 
 
 # ---------------------------------------------------------------- scenes
+def carrier_entity(u, tmpl):
+    """a carrier as usn_14 writes them: stocks = what is on board, slots = the squadrons ready at the start"""
+    lines = ['entity "%s" (MotherShipGen) {' % u['name'], '  ' + scn.localframe(u['x'], u['z'], u['hdg']), '  template "%s" ;' % tmpl, '',
+             '  properties (Common, GameUnit, Ship, Command, MotherShipPlanes)  {', '    "Command" {', '      Command = E CommandType : Cruise  ;', '      CommandTarget = R "" ;', '    }',
+             '    FireStance = E FireStances : %s  ;' % u['stance'], '    GuiName = S "%s" ;' % u['gui'], '    OwnerPlayer = E Players :"%s" ;' % ('Any Player' if u['player'] else 'AI control'),
+             '    Party = E Party : %s  ;' % u['party']]
+    for i, (cls, n) in enumerate(u['planes']):
+        lines += ['    "PlaneStock %d" {' % (i + 1), '      Count = E PlaneCount :%s ;' % ('" %d"' % n if n < 10 else ' %d ' % n), '      SquadLimit = E MaxSquadSize : 3  ;', '      Type = E PlaneClasses : %s  ;' % cls, '    }']
+    lines += ['    Race = E Races : %s  ;' % u['race'], '    RepairZoneArea = RPath "" ;']
+    for i in range(8):
+        lines += ['    "Slot %d" {' % (i + 1)]
+        if i < len(u['planes']):
+            lines += (['      Arm = E EquipmentIndex : 1  ;'] if u['planes'][i][0] in MS.ARMED else []) + ['      Count = E PlaneCount :" 3" ;', '      Type = E PlaneClasses : %s  ;' % u['planes'][i][0]]
+        else: lines.append('      Count = E PlaneCount :" 0" ;')
+        lines.append('    }')
+    lines += ['    StartSpeed = F %.4f ;' % u['speed'], '    Type = E ShipClasses : %s  ;' % u['cls'], '  }', '}']
+    return '\r\n'.join(lines) + '\r\n'
+
+
+def sub_entity(u, tmpl):
+    """a submarine as us_asw writes them: 20 m down, at periscope depth"""
+    lines = ['entity "%s" (SubmarineGen) {' % u['name'], '  ' + scn.localframe(u['x'], u['z'], u['hdg'], -20.0), '  template "%s" ;' % tmpl, '',
+             '  properties (Common, Sub, Command, MultiEntity)  {', '    "Command" {', '      Command = E CommandType : Cruise  ;', '      CommandTarget = R "" ;', '    }',
+             '    Dive = E Depth : Periscope  ;', '    FireStance = E FireStances : %s  ;' % u['stance'], '    GuiName = S "%s" ;' % u['gui']]
+    if u['hidden']: lines.append('    Hidden = B true ;')
+    lines += ['    "MultiType" {', '    }', '    OwnerPlayer = E Players :"%s" ;' % ('Any Player' if u['player'] else 'AI control'), '    Party = E Party : %s  ;' % u['party'],
+              '    Race = E Races : %s  ;' % u['race'], '    RepairZoneArea = RPath "" ;', '    StartSpeed = F %.4f ;' % u['speed'], '    Type = E ShipClasses : %s  ;' % u['cls'], '  }', '}']
+    return '\r\n'.join(lines) + '\r\n'
+
+
+def plane_entity(u):
+    """a squadron as us_asw writes them (template text = the editor's, the class decides)"""
+    lines = ['entity "%s" (PlaneSquadronGen) {' % u['name'], '  ' + scn.localframe(u['x'], u['z'], u['hdg'], u['y']), '  template "Japan\\AIR\\Betty" ;', '',
+             '  properties (Common, GameUnit, PlaneSquadronWNavpoint, Command)  {', '    "Command" {', '      CommandTarget = R "" ;', '    }', '    HomeBase = R "" ;']
+    if u.get('equip'): lines.append('    Equipment = E EquipmentIndex : %d  ;' % u['equip'])                   # dunkirk: 1.. = Equipments[n] of the class; without it guns only
+    if u['hidden']: lines.append('    Hidden = B true ;')
+    lines += ['    Party = E Party : %s  ;' % u['party'], '    Race = E Races : %s  ;' % u['race'], '    Type = E PlaneClasses : %s  ;' % u['cls'],
+              '    WingCount = E PlaneWingCount :" %d" ;' % u['wing'], '    Velocity = F %.4f ;' % u['speed'], '  }', '}']
+    return '\r\n'.join(lines) + '\r\n'
+
+
 def ship_entity(u):
+    if u.get('wing'): return plane_entity(u)
     enum = u['cls']; vid, kind, tmpl = MS.CLASSES[enum]
+    if kind == 'MotherShipGen': return carrier_entity(u, tmpl)
+    if kind == 'SubmarineGen': return sub_entity(u, tmpl)
     cmd = ('      Command = E CommandType : Follow  ;\r\n      CommandTarget = R "%s" ;\r\n' % u['follow']) if u['follow'] else \
           '      Command = E CommandType : Cruise  ;\r\n      CommandTarget = R "" ;\r\n'
     lines = ['entity "%s" (%s) {' % (u['name'], kind), '  ' + scn.localframe(u['x'], u['z'], u['hdg']), '  template "%s" ;' % tmpl, '',
@@ -206,13 +300,15 @@ def ship_entity(u):
     return '\r\n'.join(lines) + '\r\n'
 
 
-def fort_entity(f):
-    """a shore battery: top-level LandFort as bsm_06 writes them, snapped to the terrain (newmis2)"""
+def fort_entity(f, ground):
+    """a shore battery: top-level LandFort as bsm_06 writes them, at the height of the ground. The height has to be in the file: __SnapToTerrain
+    is a mark of the scene editor, the game does not know it. PW04 had its batteries at 0 m, 3.5-7 m under the ground: the destroyers' guns
+    found ground on the line of fire to six of the eight (ddshore, 24.12)"""
     _, tmpl = MS.FORTS[f['cls']]
-    lines = ['entity "%s" (LandFort) {' % f['name'], '  ' + scn.localframe(f['x'], f['z'], f['hdg']), '  template "%s" ;' % tmpl, '',
-             '  properties (Common, LandFort, CommandBuildingInferior)  {', '    "MultiType" {', '    }',
-             '    Party = E Party : %s  ;' % f['party'], '    Race = E Races : %s  ;' % f['race'], '    RepairZoneArea = R "" ;',
-             '    Stationary = B false ;', '    Type = E LandFortClasses : %s  ;' % f['cls'], '    __SnapToTerrain = B true ;', '  }', '}']
+    lines = ['entity "%s" (LandFort) {' % f['name'], '  ' + scn.localframe(f['x'], f['z'], f['hdg'], f['y'] if 'y' in f else ground(f['x'], f['z'])), '  template "%s" ;' % tmpl, '',
+             '  properties (Common, LandFort, CommandBuildingInferior)  {'] + (['    Hidden = B true ;'] if f.get('hidden') else []) + ['    "MultiType" {', '    }',
+             '    Party = E Party : %s  ;' % f['party']] + (['    Race = E Races : %s  ;' % f['race']] if f['race'] else []) + ['    RepairZoneArea = R "" ;'] + ([] if f.get('prop') else ['    Stationary = B false ;']) + [
+             '    Type = E LandFortClasses : %s  ;' % f['cls'], '    __SnapToTerrain = B true ;', '  }', '}']
     return '\r\n'.join(lines) + '\r\n'
 
 
@@ -239,8 +335,8 @@ KEEP_CHILDREN = ('Path',)          # avoid zones of the terrain stay; its forts,
                                    # rails' scripts crashed PW02 at load, flight R3 23/12; the forts were the template battle's sides)
 
 
-def strip_children(block):
-    """a Landscape block without its nested entities except Path; brace matching from each nested 'entity' line"""
+def children(block):
+    """[(name, kind, start, end)] of a Landscape block's nested entities; brace matching from each nested 'entity' line"""
     out, pos = [], 0
     for mm in CHILD.finditer(block):
         if mm.start() < pos: continue
@@ -254,14 +350,67 @@ def strip_children(block):
             elif c == '"':
                 i = block.index('"', i + 1)
             i += 1
-        end = block.find('\n', i) + 1
-        if mm.group(3) not in KEEP_CHILDREN:
-            out.append(block[pos:mm.start()]); pos = end
+        pos = block.find('\n', i) + 1
+        out.append((mm.group(2), mm.group(3), mm.start(), pos))
+    return out
+
+
+def undent(t): return '\n'.join(l[2:] if l.startswith('  ') else l for l in t.split('\n'))
+
+
+def keep_plan(m, block):
+    """what MISSION['keep'] leaves of the landscape's nested entities: {name in the template: (new name, party or None = as it is)}
+    keep = dict(children = {name: party | (new name, party) | None}, scenery = [(class names, x, z, radius, most)], top = {name: party | None})"""
+    k = m.get('keep')
+    if not k: return {}
+    kids = children(block); plan = {}; org = scn.pos(block)
+    for n, v in k.get('children', {}).items():
+        if n not in {x[0] for x in kids}: raise ValueError('%s: keep: the landscape has no %s' % (m['id'], n))
+        plan[n] = v if isinstance(v, tuple) else (n, v)
+    for classes, x, z, radius, most in k.get('scenery', []):
+        near = []
+        for n, kind, a, b in kids:
+            if kind != 'LandFort' or n in plan: continue
+            t = undent(block[a:b]); p = scn.pos(t)
+            if scn.enum_of(t) not in classes or scn.prop(t, 'Party') not in (None, 'Party : Neutral'): continue
+            d = math.hypot(p[0] + org[0] - x, p[2] + org[2] - z)
+            if d <= radius: near.append((d, n))
+        for d, n in sorted(near)[:most]: plan[n] = (n, None)
+    return plan
+
+
+def retitle(t, name, party):
+    """an entity's text with another name / party"""
+    t = re.sub(r'^(\s*entity )"[^"]*"', lambda x: x.group(1) + '"%s"' % name, t, count=1)
+    if party:
+        t, n = re.subn(r'(Party = E Party : )\w+', r'\g<1>' + party, t, count=1)
+        if n != 1: raise ValueError('%s has no Party line' % name)
+    return t
+
+
+def strip_children(block, plan=None):
+    """a Landscape block without its nested entities except Path and those of the plan (keep_plan)"""
+    out, pos, plan = [], 0, plan or {}
+    for n, kind, a, b in children(block):
+        if kind in KEEP_CHILDREN: continue
+        out.append(block[pos:a]); pos = b
+        if n in plan: out.append(retitle(block[a:b], *plan[n]))
     out.append(block[pos:])
     return ''.join(out)
 
 
-def scene_text(m, tmpl_text):
+def kept_names(m, tmpl_text):
+    """the names of the nested entities (without Path) the scene of this mission must have"""
+    return sorted(v[0] for n, k, t in scn.blocks(tmpl_text)[1] if k == 'Landscape' for v in keep_plan(m, t).values()) + EX.nested_names(m)
+
+
+P1_PARTY = r'("Player1"\s*\{\s*Party\s*=\s*E\s+Party\s*:\s*)(\w+)'
+SIDE_PARTY = {'allied': 'Allied', 'japanese': 'Japanese'}
+# the symbols of enum PlaneCount, as the game's own scenes write them; any other one stops the game while it loads the scene (flight WW2OKIN O1: 36, 24, 9)
+PLANE_COUNTS = {' %d' % n for n in (0, 2, 3, 4, 5, 6, 7, 8, 9)} | {str(n) for n in (10, 12, 14, 15, 16, 17, 18, 19, 20, 27, 30, 40, 45)}
+
+
+def scene_text(m, tmpl_text, read_scene=None):
     head, ents, _ = scn.blocks(tmpl_text)
     stage = m['script'].replace('/', '\\\\')                               # written as in the game's scenes: "Dir\\name" (two backslashes)
     edits = [(r'(StageScript = S )"[^"]*"', lambda x: x.group(1) + '"%s"' % stage), (r'(StageScriptIslandCapture = S )"[^"]*"', r'\1""'),
@@ -270,12 +419,24 @@ def scene_text(m, tmpl_text):
     for pat, rep in edits:
         head, n = re.subn(pat, rep, head, count=1)
         if n != 1: raise ValueError('%s: header has no %s' % (m['id'], pat))
-    body = ''.join(strip_children(t) for n, k, t in ents if k == 'Landscape')               # the terrain stays where it was (the .nav is the template's)
+    head = EX.header(m, head, read_scene)
+    if m.get('sky_of'): head = beach.look(head, scn.blocks(rd(stage_file(OUT_OV, 'universe/scenes/' + m['sky_of'][0] + '.scn')))[0], m['sky_of'][1])   # sky and light of another scene (WW2NORM)
+    head = scn.player_side(head, m['side'])
+    land = ''.join(strip_children(t, keep_plan(m, t)) for n, k, t in ents if k == 'Landscape')
+    body = land   # the terrain stays where it was (the .nav is the template's)
+    if m.get('command') or m.get('men'):
+        wn = wl().World(wl().parse_scene(scn_rel(m), head + land + TAIL)); body = EX.nest(m, land, lambda x, z: float(wn.height([x], [z])[0]))
+    top = m.get('keep', {}).get('top', {}); have = {n: (k, t) for n, k, t in ents}
+    for n, party in top.items():
+        if n not in have: raise ValueError('%s: keep: the template has no %s' % (m['id'], n))
+        body += retitle(have[n][1], n, party).rstrip() + '\r\n'
     body += ''.join(ship_entity(u) for u in m['units'])
-    body += ''.join(fort_entity(f) for f in m.get('forts', []))
+    if m.get('forts') or beach.has(m):
+        wd = wl().World(wl().parse_scene(scn_rel(m), head + body + TAIL)); ground = lambda x, z: float(wd.height([x], [z])[0])
+        body += ''.join(fort_entity(f, ground) for f in m.get('forts', [])) + beach.entities(m, ground)
     body += ''.join(path_entity(n, p) for n, p in m['paths'].items())
     body += ''.join(point_entity(n, x, z) for n, (x, z) in m['points'].items())
-    return head + body + TAIL
+    return beach.nest_ways(m, head + body + EX.tail(m, TAIL))
 
 
 # ---------------------------------------------------------------- mission tree
@@ -374,10 +535,11 @@ def entry_text(m):
          '%s["date"] = { %d, %02d, %02d },' % (ind, y, mo, d), '%s["Pos"] = { %.6f, %.6f, 5.000000 },' % (ind, m['pos'][0], m['pos'][1]),
          '%s["prerequisites"] = {},' % ind, '%s["description"] = "",' % ind, '%s["navalacademy"] = %s,' % (ind, NAVAL_ACADEMY),
          '%s["picture"] = "%s",' % (ind, m['picture']), '%s["forcedDifficultyLevel"] = nil,' % ind, '%s["MovieName"] = "",' % ind,
-         '%s["%s"] = {' % (ind, side), '%s\t["briefingGuiLayer"] = "",' % ind,
+         '%s["%s"] = {' % (ind, side), '%s\t["briefingGuiLayer"] = "IJN05",' % ind,
          '%s\t["primaryObjectives"] = %s,' % (ind, lua_list([k + 'obj_p%d' % (i + 1) for i in range(len(t['p']))], ind + '\t')),
          '%s\t["secondaryObjectives"] = %s,' % (ind, lua_list([k + 'obj_s%d' % (i + 1) for i in range(len(t['s']))], ind + '\t')),
-         '%s\t["hiddenObjectives"] = %s,' % (ind, lua_list([''], ind + '\t')), '%s\t["hiddenHints"] = %s,' % (ind, lua_list([''], ind + '\t')),
+         '%s\t["hiddenObjectives"] = %s,' % (ind, lua_list([k + 'obj_h%d' % (i + 1) for i in range(len(t.get('h', [])))] or [''], ind + '\t')),
+         '%s\t["hiddenHints"] = %s,' % (ind, lua_list([k + 'hhint%d' % (i + 1) for i in range(len(t.get('hh', [])))] or [''], ind + '\t')),
          '%s\t["hints"] = %s,' % (ind, lua_list([k + 'hint%d' % (i + 1) for i in range(len(t['hints']))], ind + '\t')),
          '%s\t["allunitsid"] = {%s},' % (ind, ','.join('"%d"' % i for i in ids)), '%s\t["allunitsnum"] = {%s},' % (ind, ','.join('"%d"' % n for n in nums)),
          '%s\t["allunitslockid"] = {},' % ind, '%s\t["allunitslocknum"] = {},' % ind, '%s\t["changeables"] = {},' % ind, '%s},' % ind, '\t\t\t}']
@@ -419,6 +581,14 @@ def edit_tree(text):
             text = text[:at].rstrip('\t') + '\t\t\t' + et + ',\n\n\t\t' + text[at:]
         groups = groups_of(text)
     return text
+
+
+def unlayer_en(recs, before):
+    """English records without this layer's: an id this layer writes goes back to its value before the layer (before = <src>/newmis_input),
+    or out when it had none; every other record (also those of later layers) stays"""
+    mine = {i for i, _ in english_records()} | {i for i, _ in recs if i.startswith('FE.mtree_') and i not in before} | \
+           {i for i, _ in recs if i.startswith('missionglobals.newmis_') and i not in before}
+    return [(i, before[i]) if i in mine and i in before else (i, x) for i, x in recs if i not in mine or i in before]
 
 
 def strip_new(text):
@@ -467,20 +637,32 @@ def build(src, out, in_place=False):
         print('copy %s -> %s' % (src, out))
         shutil.copytree(src, out)
     ov, before = stage_paths(out)
+    global OUT_OV, _WL
+    OUT_OV, _WL = ov, None                                                       # the terrains of this stage
     files = {}                                                                   # rel -> 'new' | 'edit'
     # inputs of the edited files
+    # B20.12 NEWMIS3: a source stage that has this layer already (the B20.11 data: build_release.py ran it in place, later layers such as
+    # postwar_units edited the same files after it) is taken back to "without newmis" here: the tree without this layer's entries / group
+    # (strip_new), the English without the records this layer added (back to <src>/newmis_input's value where it had one). Before: every
+    # entry twice in the tree (N5 "in the tree 2 times", baseline 23.12); taking newmis_input whole would lose the later layers' records.
+    had = os.path.exists(os.path.join(src, INPUT, EN_LAN)) and not in_place
     for rel in [MT, EN_LAN] + ['lockit/%s.lan' % lf for _, lf, _ in LOC.LANGS]:
         p = stage_file(ov, rel)
         if p is None and rel != MT and rel != EN_LAN: continue                  # no language files yet: layer 22 comes later
-        wr(os.path.join(out, INPUT, rel), open(p, 'rb').read())
+        data = open(p, 'rb').read()
+        if had and rel == MT: data = strip_new(data.decode('latin1')).encode('latin1')
+        if had and rel == EN_LAN: data = lan.lan_bytes(unlayer_en(lan.read_lan(p), dict(lan.read_lan(os.path.join(src, INPUT, EN_LAN)))))
+        wr(os.path.join(out, INPUT, rel), data)
+    if had: print('source stage has layer newmis already: tree and English taken back to without it (input of %s)' % src)
     # scripts, scenes, navs
     for m in MS.MISSIONS:
         wr(os.path.join(ov, lua_rel(m)), staged_lua(m, rd(lua_src(m))))
         tmpl = stage_file(ov, 'universe/scenes/' + m['template'] + '.scn')
-        wr(os.path.join(ov, scn_rel(m)), scene_text(m, rd(tmpl)))
+        wr(os.path.join(ov, scn_rel(m)), scene_text(m, rd(tmpl), lambda s: rd(stage_file(ov, 'universe/scenes/' + s + '.scn'))))
         nav = stage_file(ov, 'universe/scenes/' + m['template'] + '.nav')
         wr(os.path.join(ov, nav_rel(m)), open(nav, 'rb').read())
         files.update({lua_rel(m): 'new', scn_rel(m): 'new', nav_rel(m): 'new'})
+    wr(os.path.join(ov, MESSAGES), message_map(MS.MISSIONS)); files[MESSAGES] = 'new'
     # menu pictures (23.12): tools/newmis/pics/<id>.dds (444x256 DXT1, 1 level, header of the stock usn_8_cape.dds) -> interface/textures/<picture>
     for m in MS.MISSIONS:
         rel = pic_rel(m)
@@ -561,11 +743,13 @@ def build(src, out, in_place=False):
 def load(out):
     ov, _ = stage_paths(out)
     o = {'out': out, 'ov': ov, 'files.tsv': [l for l in open(os.path.join(out, 'files.tsv'), encoding='utf-8').read().split('\n') if l]}
+    o['messages'] = rd(os.path.join(ov, MESSAGES)) if os.path.exists(os.path.join(ov, MESSAGES)) else ''
     for m in MS.MISSIONS:
         o['lua:' + m['id']] = rd(os.path.join(ov, lua_rel(m))) if os.path.exists(os.path.join(ov, lua_rel(m))) else ''
         o['scn:' + m['id']] = rd(os.path.join(ov, scn_rel(m))) if os.path.exists(os.path.join(ov, scn_rel(m))) else ''
         o['nav:' + m['id']] = os.path.exists(os.path.join(ov, nav_rel(m)))
         o['src:' + m['id']] = rd(lua_src(m))
+        o['kept:' + m['id']] = kept_names(m, rd(stage_file(ov, 'universe/scenes/' + m['template'] + '.scn'))) if m.get('keep') or m.get('command') else []
     o['mt'] = rd(os.path.join(ov, MT)); o['mt_in'] = rd(os.path.join(out, INPUT, MT))
     o['en'] = dict(lan.read_lan(os.path.join(ov, EN_LAN))); o['en_in'] = dict(lan.read_lan(os.path.join(out, INPUT, EN_LAN)))
     o['langs'] = {c: dict(lan.read_lan(os.path.join(ov, 'lockit', lf + '.lan'))) for c, lf, _ in LOC.LANGS}
@@ -573,13 +757,14 @@ def load(out):
     for c, lf, _ in LOC.LANGS:
         for fname, upper in (('arial18', False), ('viper19', True)):
             o['fonts'][(c, fname)] = layout.Font(os.path.join(ov, 'fonts', lf, fname + '.dat'), None, 1.0, upper)
+    o['men'] = rd(stage_file(ov, 'scripts/datatables/autoload/landingtroopclasses.lua'))          # dunkirk: soldier classes of the traffic block
     o['enums'] = rd(stage_file(ov, ENUMS)); o['vc'] = rd(stage_file(ov, VC)); o['unitlib'] = rd(stage_file(ov, UNITLIB))
     return o
 
 
 def enum_ids(t, name='ShipClasses'):
     a = t.find('enum ' + name); b = t.find('}', a)
-    return {k: int(v) for k, v in re.findall(r'^\s*(\w+)\s*=\s*(\d+)', t[a:b], re.M)}
+    return {k: int(v) for k, v in re.findall(r'^\s*"?([\w\-]+)"?\s*=\s*(\d+)', t[a:b], re.M)}   # newbunker-small: names with a hyphen too
 
 
 def world():
@@ -600,17 +785,33 @@ def check_lua(o, m):
     bad = []; t, src = o['lua:' + m['id']], o['src:' + m['id']]
     _, ents, _ = scn.blocks(o['scn:' + m['id']])
     names = {n: k for n, k, _ in ents}
+    ours = set(m.get('roads', {})) | {c['name'] for c in m.get('columns', [])}
+    nested = [(n, k) for _, k0, b in ents if k0 == 'Landscape' for n, k, _, _ in children(b) if n not in ours]
+    names.update({c['name']: 'LandConvoy' for c in m.get('columns', [])})
+    if m.get('command'): names.update({n: k for n, k in nested if k == 'CommandBuilding'})   # dunkirk: the script may ask for its command building
+    if m.get('keep'):
+        names.update(dict(nested))
+        for r in sorted(set(re.findall(r'= R(?:Path|Fort|PlnShp)? "([^"]+)"', o['scn:' + m['id']]))):       # hangars and paths of the kept bases
+            if re.split(r'[\\/]', r)[-1] not in names: bad.append('N3 %s: a kept entity refers to "%s", which is not in the scene' % (m['id'], r))
     for n in re.findall(r'FindEntity\("([^"]+)"\)', t):
         if n not in names: bad.append('N3 %s: FindEntity("%s"): no such entity in %s' % (m['id'], n, scn_rel(m)))
+    for lst, var in re.findall(r'for _, \w+ in ipairs\(\{([^{}]*)\}\) do\s[^\n]*?(?:\n[^\n]*?)?FindEntity\((\w+)\)', t):   # ng2_balance: a list of names looked up in a loop
+        for n in re.findall(r'"([^"]+)"', lst):
+            if n not in names: bad.append('N3 %s: FindEntity(%s) of the list: "%s": no such entity in %s' % (m['id'], var, n, scn_rel(m)))
     for n in re.findall(r'FindEntity\("([^"]+)"\)', t):
         if names.get(n) == 'Path':
             pts = [p for p in m['paths'].get(n, [])]
-            if len(pts) < 2: bad.append('N3 %s: path %s has %d points' % (m['id'], n, len(pts)))
+            if len(pts) < 2 and n not in dict(nested): bad.append('N3 %s: path %s has %d points' % (m['id'], n, len(pts)))
     defined = {n for n, _ in nmt(src)}
     for n in set(re.findall(r'\bNMT\.(\w+)', t)) | set(re.findall(r'NMT\[k\]', t) and []):
         if n not in defined: bad.append('N3 %s: NMT.%s used but not defined' % (m['id'], n))
+    part = re.search(r'LoadMessageMap\("newmisdlg", (\d+)\)', t); part = part and re.search(r'^\t\[%s\] = \{\n(.*?)^\t\},' % part.group(1), o['messages'], re.S | re.M)
+    known = set(re.findall(r'\["([^"]+)"\] = \{\n\t\t\t\["subtitles"\]', part.group(1))) if part else set()
     for k in re.findall(r'"(dlg_\w+)"', t):
         if k not in defined: bad.append('N3 %s: dialog %s has no text' % (m['id'], k))
+        elif nmt_key(m, k) not in known: bad.append('N3 %s: subtitle %s is in no message map the script loads: the player sees the key' % (m['id'], k))
+    seat = scn.SEAT.search(o['scn:' + m['id']])
+    if not seat or seat[3].lower() != m['side']: bad.append('N3 %s: Player1 of the scene is %s, the mission is %s: the player gets no unit' % (m['id'], seat and seat[3], m['side']))
     objs = re.search(r'this\.Objectives = \{(.*?)\n\t\}', t, re.S)
     have = collections.defaultdict(set)
     if objs:
@@ -623,24 +824,45 @@ def check_lua(o, m):
     want = m['script'].replace('/', '\\\\')
     if not ss or ss.group(1) != want or not stage_file(o['ov'], 'scripts/missions/' + ss.group(1).replace('\\\\', '/') + '.lua'):
         bad.append('N3 %s: StageScript %r is not "%s" (the scene would load no script)' % (m['id'], ss and ss.group(1), want))
-    kids = [k for _, _, k in CHILD.findall(o['scn:' + m['id']]) if k not in KEEP_CHILDREN]
-    if kids: bad.append('N3 %s: %d nested entities left in the landscape (%s): forts / trains of the template battle' % (m['id'], len(kids), ', '.join(sorted(set(kids)))))
+    kids = [k for _, k in nested if k not in KEEP_CHILDREN]
+    if m.get('keep') or m.get('command'):
+        have_k, want_k = collections.Counter(n for n, k in nested if k not in KEEP_CHILDREN), collections.Counter(o['kept:' + m['id']])
+        if have_k != want_k: bad.append('N3 %s: nested entities are not those of keep: %d too many %s, %d missing %s' % (m['id'], sum((have_k - want_k).values()), sorted(have_k - want_k)[:3],
+                                        sum((want_k - have_k).values()), sorted(want_k - have_k)[:3]))
+    elif kids: bad.append('N3 %s: %d nested entities left in the landscape (%s): forts / trains of the template battle' % (m['id'], len(kids), ', '.join(sorted(set(kids)))))
     if staged_lua(m, src) != t: bad.append('N3 %s: staged script differs from tools/newmis/lua + keys' % m['id'])
+    # B20.12 NEWMIS3: hidden objectives - the menu's list (texts 'h', hints 'hh') = the script's ["hidden"] table, each one can be completed
+    h, hh = TX.MENU[m['id']].get('h', []), TX.MENU[m['id']].get('hh', [])
+    if len(hh) != len(h): bad.append('N3 %s: %d hidden objectives in the menu but %d hidden hints' % (m['id'], len(h), len(hh)))
+    if have['hidden'] != set(range(1, len(h) + 1)): bad.append('N3 %s: hidden objectives in the script %s, in the menu %d' % (m['id'], sorted(have['hidden']), len(h)))
+    for i in sorted(have['hidden']):
+        if not re.search(r'luaObj_Completed\("hidden", %d\b' % i, t): bad.append('N3 %s: hidden objective %d is never completed (no luaObj_Completed("hidden", %d))' % (m['id'], i, i))
+    if re.search(r'(?<![.\w])random\(\s*\)', re.sub(r'--[^\n]*', '', t)): bad.append('N3 %s: random() gives a whole number 0..32767, not 0..1 (use random(0, n) / n, flight WW2OKIN O3)' % m['id'])
     if re.search(r'\bmath\.random\b', t): bad.append('N3 %s: math.random is nil in the game (use the global random(), flight WW2DMST R2)' % m['id'])
     return bad
 
 
 def check_units(o, m):
     bad = []; ids = enum_ids(o['enums'])
+    p1 = re.search(P1_PARTY, o['scn:' + m['id']])
+    if not p1 or p1.group(2) != SIDE_PARTY[m['side']]: bad.append('N2 %s: Player1 of the scene header is %s, the mission is played by the %s side' % (m['id'], p1 and p1.group(2), m['side']))
+    for q, w in re.findall(r'E PlaneCount :\s*(?:"([^"]*)"|(\w+))', o['scn:' + m['id']]):
+        if (q or w) not in PLANE_COUNTS: bad.append('N2 %s: PlaneCount "%s" is no symbol of the game (it stops while it loads the scene)' % (m['id'], q or w))
     _, ents, _ = scn.blocks(o['scn:' + m['id']])
     for n, k, tx in ents:
         ty = scn.enum_of(tx)
-        if k in ('DestroyerGen', 'TBoatGen'):
+        if k == 'PlaneSquadronGen' or k == 'MotherShipGen':
+            pids = enum_ids(o['enums'], 'PlaneClasses')
+            for p in ([ty] if k == 'PlaneSquadronGen' else re.findall(r'Type = E PlaneClasses : (\w+)', tx)):
+                if p not in pids: bad.append('N2 %s %s: plane class %s not in enum PlaneClasses' % (m['id'], n, p))
+                elif not re.search(r'^VehicleClass\[%d\]\s*=' % pids[p], o['vc'], re.M): bad.append('N2 %s %s: VehicleClass[%d] missing' % (m['id'], n, pids[p]))
+        if k == 'MotherShipGen': ty = scn.enum_of(tx[tx.rindex('Type = E ShipClasses') - 6:]) if 'Type = E ShipClasses' in tx else None
+        if k in SHIP_KINDS:
             if ty not in ids: bad.append('N2 %s %s: class %s not in enum ShipClasses' % (m['id'], n, ty)); continue
             vid = ids[ty]
             if ty in MS.CLASSES and MS.CLASSES[ty][0] != vid: bad.append('N2 %s %s: %s = %d, expected %d' % (m['id'], n, ty, vid, MS.CLASSES[ty][0]))
             if not re.search(r'^VehicleClass\[%d\]\s*=' % vid, o['vc'], re.M): bad.append('N2 %s %s: VehicleClass[%d] missing' % (m['id'], n, vid))
-            if not re.search(r'\["VehicleClass"\]\s*=\s*%d\b' % vid, o['unitlib']): bad.append('N2 %s %s: class %d not in unitlib' % (m['id'], n, vid))
+            if ty not in MS.NO_UNITLIB and not re.search(r'\["VehicleClass"\]\s*=\s*%d\b' % vid, o['unitlib']): bad.append('N2 %s %s: class %d not in unitlib' % (m['id'], n, vid))
         if k == 'LandFort':
             fids = enum_ids(o['enums'], 'LandFortClasses'); ty = scn.enum_of(tx)
             if ty not in fids: bad.append('N2 %s %s: fort class %s not in enum LandFortClasses' % (m['id'], n, ty)); continue
@@ -650,7 +872,9 @@ def check_units(o, m):
     return bad
 
 
+SHIP_KINDS = ('DestroyerGen', 'TBoatGen', 'MotherShipGen', 'SubmarineGen', 'LandingShipGen')
 OUT_OV = ''
+FORT_OFF = 1.5                                                             # m a fort may stand off the ground (the game's own scenes: 95 % within -1.5..3 m)
 def check_place(o, m):
     bad = []; W = wl()
     path = os.path.join(o['ov'], scn_rel(m))
@@ -660,23 +884,32 @@ def check_place(o, m):
     _, ents, _ = scn.blocks(o['scn:' + m['id']])
     bx = float(re.search(r'BorderSizeX = F ([\d.]+)', o['scn:' + m['id']]).group(1)) / 2
     bz = float(re.search(r'BorderSizeY = F ([\d.]+)', o['scn:' + m['id']]).group(1)) / 2
-    ships = []
+    ships = []; on_land = beach.land_paths(m); small = {n for n, k, _ in ents if k == 'LandingShipGen'}
     for n, k, tx in ents:
+        if k == 'PlaneSquadronGen':
+            f = scn.frame(tx)
+            if abs(f[12]) > bx - 200 or abs(f[14]) > bz - 200: bad.append('N4 %s %s: (%.0f, %.0f) outside the border' % (m['id'], n, f[12], f[14]))
+            if f[13] < 200: bad.append('N4 %s %s: an aircraft at %.0f m' % (m['id'], n, f[13]))
+            continue
+        if k == 'LandFort' and m.get('keep') and n in m['keep'].get('top', {}): continue                       # where the game has it (a boat shed at the quay)
         if k == 'LandFort':                                          # newmis2: a shore battery stands on dry land, inside the border
             f = scn.frame(tx); x, z = f[12], f[14]; h = float(wd.height([x], [z])[0])
+            wet = EX.fort_place(m, n, x, f[13], z, lambda a, b: float(wd.height([a], [b])[0]))   # dunkirk: pier pieces and floating things have their own rule
+            if wet is not None: bad += wet; continue
+            if abs(f[13] - h) > FORT_OFF: bad.append('N4 %s LandFort %s: at %.1f m, the ground is at %.1f m (the game puts it where the file says)' % (m['id'], n, f[13], h))
             if h < 3.0: bad.append('N4 %s LandFort %s: (%.0f, %.0f) ground %.1f m, a battery needs land above 3 m' % (m['id'], n, x, z, h))
             if abs(x) > bx - 200 or abs(z) > bz - 200: bad.append('N4 %s %s: (%.0f, %.0f) outside the border' % (m['id'], n, x, z))
             continue
-        if k not in ('DestroyerGen', 'TBoatGen', 'NavPoint', 'Path'): continue
+        if k not in SHIP_KINDS + ('NavPoint', 'Path') or (m.get('keep') and n in m['keep'].get('top', {})) or n in on_land: continue   # kept yard paths begin at the quay
         f = scn.frame(tx); x, z = f[12], f[14]
         pts = [(x, z)]
         if k == 'Path':
             pts = [(x + float(a), z + float(b)) for a, _, b in re.findall(r'Pos = V3 ([-\d.]+) ([-\d.]+) ([-\d.]+)', tx)]
-        if k in ('DestroyerGen', 'TBoatGen'):
+        if k in SHIP_KINDS:
             ships.append((n, x, z))
-            L = 30 if k == 'TBoatGen' else 90; fx, fz = f[8], f[10]
+            L = 30 if k in ('TBoatGen', 'LandingShipGen') else 130 if k == 'MotherShipGen' else 90; fx, fz = f[8], f[10]
             pts = [(x, z), (x + fx * L, z + fz * L), (x - fx * L, z - fz * L)]
-        draft = -1.5 if k == 'TBoatGen' else -6.0
+        draft = -1.5 if k in ('TBoatGen', 'LandingShipGen') else -30.0 if k == 'SubmarineGen' else -6.0
         if k == 'Path':                                              # newmis2: the legs between the points too (every 100 m, 3 m of water)
             for (ax, az), (cx, cz) in zip(pts, pts[1:]):
                 steps = max(1, int(math.hypot(cx - ax, cz - az) / 100))
@@ -696,7 +929,9 @@ def check_place(o, m):
     for i in range(len(ships)):
         for j in range(i + 1, len(ships)):
             d = math.hypot(ships[i][1] - ships[j][1], ships[i][2] - ships[j][2])
-            if d < 150: bad.append('N4 %s: %s and %s only %.0f m apart' % (m['id'], ships[i][0], ships[j][0], d))
+            if d < (50 if ships[i][0] in small and ships[j][0] in small else 150): bad.append('N4 %s: %s and %s only %.0f m apart' % (m['id'], ships[i][0], ships[j][0], d))
+    ground = lambda x, z: float(wd.height([x], [z])[0])
+    bad += beach.check(m, o['scn:' + m['id']], ground, beach.GUNS.get, lambda e: enum_ids(o['enums'], e), o['vc'])
     return bad
 
 
@@ -718,6 +953,47 @@ def check_range(o, m):
             q = pos[u['name']]
             dmin = min(math.hypot(q[0] - p[0], q[2] - p[2]) for p in jp)
             if dmin < 2 * 2600: bad.append('N7 WW2SAVO: %s starts %.0f m from the Japanese (< 2 x sight 2600 m: no surprise)' % (u['name'], dmin))
+    return bad
+
+
+# N9: a fight that the script waits for must happen. mission -> (leading ship's path, its speed m/s as flown, {group of the script: (path, speed)}, seconds)
+MEETINGS = {'WW2SAVO': ('IJNRoute', 16.7, {'south': ('SouthPatrol', 6.0), 'north': ('NorthPatrol', 6.0)}, 1500)}
+CORNER = 45.0                                                              # degrees: 42 was sailed through, at 50 the leading ship stopped (flights of 25.12)
+
+
+def path_points(scene, name):
+    tx = [t for n, k, t in scn.blocks(scene)[1] if n == name and k == 'Path'][0]
+    x, _, z = scn.pos(tx); q = [tuple(map(float, v)) for v in re.findall(r'Pos = V3 ([-\d.]+) [-\d.]+ ([-\d.]+) ;', tx)]
+    return [(x + a, z + b) for a, b in q]
+
+
+def sail(points, speed, t, round_and_round=False):
+    """where a ship is after t seconds on its path"""
+    p = points + points[:1] if round_and_round else points
+    legs = [math.dist(a, b) for a, b in zip(p, p[1:])]; way = speed * max(t, 0.0)
+    if round_and_round: way %= sum(legs)
+    for a, b, l in zip(p, p[1:], legs):
+        if way <= l: return (a[0] + (b[0] - a[0]) * way / l, a[1] + (b[1] - a[1]) * way / l)
+        way -= l
+    return p[-1]
+
+
+def check_meeting(o, m):
+    """N9: the column that sails by itself comes within the group's seeRange (the script's own number), also when the group is 200 s early or late (corners cost time), and no
+    corner stops the column"""
+    if m['id'] not in MEETINGS: return []
+    bad = []; lead, speed, groups, end = MEETINGS[m['id']]; scene, lua = o['scn:' + m['id']], o['lua:' + m['id']]; route = path_points(scene, lead)
+    ways = [math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])) for a, b in zip(route, route[1:])]
+    for i, (a, b) in enumerate(zip(ways, ways[1:])):
+        turn = abs((b - a + 180) % 360 - 180)
+        if turn > CORNER: bad.append('N9 %s: %s turns %.0f degrees at (%.0f, %.0f), the leading ship stops there (at most %.0f)' % (m['id'], lead, turn, *route[i + 1], CORNER))
+    for name, (path, slow) in groups.items():
+        r = re.search(r'name = "%s".*?seeRange = (\d+)' % name, lua, re.S)
+        if not r: bad.append('N9 %s: the script has no group %s' % (m['id'], name)); continue
+        beat = path_points(scene, path)
+        for shift in (-200, 0, 200):
+            near, t = min((math.dist(sail(route, speed, t), sail(beat, slow, t + shift, True)), t) for t in range(0, end, 5))
+            if near > 0.9 * int(r[1]): bad.append('N9 %s: the column passes the group %s at %.0f m (t %d, group %+d s), it wakes at %s m: no fight' % (m['id'], name, near, t, shift, r[1])); break
     return bad
 
 
@@ -774,6 +1050,7 @@ def check_lockit(o):
             if t and t != en:
                 if i not in L: bad.append('N6 %s: %s has no translation record' % (code, i)); continue
                 plain = L[i]
+                if i.startswith(('FE.mtree_ww2rplt_', 'FE.mtree_ww2rpls_')) and os.path.exists(os.path.join(os.path.dirname(OUT_OV) or '.', 'missionkit_changes.tsv')): continue   # missionkit (later) rewrites these two briefings; its S-checks read them
                 if code != 'th' and plain != unicodedata.normalize('NFC', t): bad.append('N6 %s: %s differs from loc.tsv' % (code, i))
             elif i in L and i in TX.LABELS: bad.append('N6 %s: %s keeps an old translation of a changed label' % (code, i))
         texts = ''.join(L.values())
@@ -788,7 +1065,7 @@ def check_lockit(o):
 def check_files(o):
     bad = []; rows = {l.split('\t')[0].lower(): l.split('\t') for l in o['files.tsv'][1:]}
     rels = [MT, EN_LAN] + ['lockit/%s.lan' % lf for _, lf, _ in LOC.LANGS if os.path.exists(os.path.join(o['out'], INPUT, 'lockit', lf + '.lan'))] + \
-           [r for m in MS.MISSIONS for r in (lua_rel(m), scn_rel(m), nav_rel(m))] + [pic_rel(m) for m in MS.MISSIONS if pic_rel(m)]   # B20.10: language files only when this layer edited them (else layer 22 owns them)
+           [MESSAGES] + [r for m in MS.MISSIONS for r in (lua_rel(m), scn_rel(m), nav_rel(m))] + [pic_rel(m) for m in MS.MISSIONS if pic_rel(m)]   # B20.10: language files only when this layer edited them (else layer 22 owns them)
     for rel in rels:
         r = rows.get(rel.lower())
         if not r or LAYER not in r[1].split('+'): bad.append('N8 files.tsv: %s not listed for %s' % (rel, LAYER))
@@ -799,14 +1076,37 @@ def checks(o):
     bad = []
     for m in MS.MISSIONS:
         if not o['lua:' + m['id']] or not o['scn:' + m['id']]: bad.append('N8 %s: script or scene missing' % m['id']); continue
-        bad += check_lua(o, m) + check_units(o, m) + check_place(o, m) + check_range(o, m)
+        bad += check_lua(o, m) + check_units(o, m) + check_place(o, m) + check_range(o, m) + check_meeting(o, m)
+        if EX.nested_names(m) or m.get('men'):                        # dunkirk: N9
+            wd = wl().World(wl().parse_scene(os.path.join(o['ov'], scn_rel(m)), o['scn:' + m['id']])); bad += EX.check(m, o['scn:' + m['id']], lambda x, z: float(wd.height([x], [z])[0]), o['men'])
     bad += check_tree(o) + check_lockit(o) + check_files(o)
     return bad
+
+
+LUAC_RUN = {'why': 'not asked'}                                              # '' = stock luac gave a verdict on every file
+
+
+def luac_silent(said, n):
+    """'' when luac's output holds a verdict (parsed / an error line) for each of the n files, else what is wrong"""
+    k = len({int(x) for x in re.findall(r'f(\d+)\.lua(?: parsed|:\d+: )', said)})
+    return '' if k == n else 'luac gave a verdict on %d of %d files: ' % (k, n)
+
+
+def parse_lua_here(paths):
+    """N1 on Linux (no PowerShell, so no LuaCheck.cs): stock Lua 5.1.5 luac -p of this machine (LOCAL_LUAC, else ~/lua51src as LUAC_CMD builds it). Without one it stops: no verdict is no PASS"""
+    luac = next((p for p in (os.environ.get('LOCAL_LUAC'), os.path.expanduser('~/lua51src/lua-5.1.5/src/luac')) if p and os.access(p, os.X_OK)), None)
+    if not luac or 'Lua 5.1' not in subprocess.run([luac, '-v'], capture_output=True, text=True).stdout: raise SystemExit('N1: no Lua 5.1 luac here (LOCAL_LUAC=)')
+    out = {}
+    for p in paths:
+        r = subprocess.run([luac, '-p', p], capture_output=True, text=True)
+        out[p] = '' if r.returncode == 0 else ' luac51: ' + ((r.stdout + r.stderr).strip() or 'exit %d' % r.returncode).replace(p, os.path.basename(p))
+    LUAC_RUN['why'] = ''; return out
 
 
 def parse_lua(paths, remote=True):
     """N1: LuaCheck.cs (repository) and stock Lua 5.1.5 luac -p on the Ubuntu host; {path: error or ''}"""
     out = {p: '' for p in paths}
+    if os.name != 'nt': return parse_lua_here(paths)
     cs = r'C:\BSP\BSP_Source\tools\mod\scripts\LuaCheck.cs'
     ps = ('$ErrorActionPreference="Stop"; Add-Type -Path "%s"; foreach($f in (Get-Content -LiteralPath $args[0])){ $e=[LuaCheck]::Check([IO.File]::ReadAllText($f,[Text.Encoding]::GetEncoding(28591))); '
           'if($e){ Write-Output ("FAIL "+$f+": "+$e) } }; Write-Output ("checked "+@(Get-Content -LiteralPath $args[0]).Count)' % cs)
@@ -817,19 +1117,23 @@ def parse_lua(paths, remote=True):
         if l.startswith('FAIL '):
             p, e = l[5:].split(': ', 1); out[p] = 'LuaCheck: ' + e
     if 'checked %d' % len(paths) not in r.stdout: raise SystemExit('LuaCheck did not run: ' + (r.stdout + r.stderr)[:300])
-    if remote and not LUAC: print('N1: no luac host (NEWMIS_LUAC or out/newmis_luac.txt): LuaCheck only')
-    if remote and LUAC:
-        host, luac = LUAC
-        d = '/tmp/newmis_lua_%d' % os.getpid()
-        subprocess.run(['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=10', host, 'mkdir -p ' + d], capture_output=True)
-        names = []
-        for i, p in enumerate(paths):
-            n = '%s/f%d.lua' % (d, i); names.append(n)
-            subprocess.run(['scp', '-q', '-o', 'BatchMode=yes', p, '%s:%s' % (host, n)], capture_output=True)
-        r = subprocess.run(['ssh', '-o', 'BatchMode=yes', host, 'for f in %s; do %s -p $f 2>&1 || true; done; rm -rf %s' % (' '.join(names), luac, d)],
-                           capture_output=True, text=True, timeout=120)
-        if r.returncode != 0 and not r.stdout: raise SystemExit('luac on %s did not run: %s' % (host, r.stderr[:200]))
-        for l in r.stdout.splitlines():
+    if remote and LUAC == 'none': LUAC_RUN['why'] = 'NEWMIS_LUAC=none'
+    if remote and LUAC == 'pctest':
+        # 23.12: a host whose luac is gone answered "No such file" for every file, no line matched and N1 said "luac 5.1.5 ... PASS". luac -v is asked
+        # first and every file must come back with its own verdict line. 24.12: one connection, the scripts go through stdin (before: a copy each in /tmp of big).
+        buf = io.BytesIO()
+        with tarfile.open(fileobj=buf, mode='w') as tf:
+            for i, p in enumerate(paths): tf.add(p, arcname='f%d.lua' % i)
+        try: r = pctest.run(LUAC_CMD, buf.getvalue(), True, timeout=180); said = (r.stdout + r.stderr).decode('utf-8', 'replace')
+        except (SystemExit, subprocess.TimeoutExpired) as x: said = str(x)
+        if 'Lua 5.1' not in said:
+            LUAC_RUN['why'] = 'no luac on pctest: ' + ' '.join(said.split())[-120:]
+            print('N1: luac NOT run (%s): LuaCheck only' % LUAC_RUN['why'])
+            return out
+        e = luac_silent(said, len(paths))
+        if e: raise SystemExit(e + said[:200])
+        LUAC_RUN['why'] = ''
+        for l in said.splitlines():
             mm = re.search(r'f(\d+)\.lua:(\d+): (.*)', l)
             if mm: out[paths[int(mm.group(1))]] += ' luac51: line %s: %s' % (mm.group(2), mm.group(3))
     return out
@@ -852,6 +1156,15 @@ def _move(o, i, name, x, z):
             out += tx
         return h + out + tail
     _scn(o, i, f)
+def _path(o, name, *points):                                                # other points for a path of WW2SAVO
+    def f(t):
+        i = t.index('entity "%s" (Path)' % name); a = t.index('"PathPoints" {', i); e = t.index('\n    }', a); x, z = points[0]
+        return t[:a] + '"PathPoints" {' + ''.join('\n      "Point%02d" {\n        Pos = V3 %.4f 0.0000 %.4f ;\n      }' % (k, q[0] - x, q[1] - z) for k, q in enumerate(points)) + t[e:]
+    _scn(o, 'WW2SAVO', f)
+def p_nobody_there(o): _path(o, 'SouthPatrol', (-3500, -1800), (1500, -4500), (-4500, -1200))   # as it was until 25.12
+def p_north_far(o): _path(o, 'NorthPatrol', (0, 6000), (2500, 10500), (6500, 9500), (4000, 5000))
+def p_sharp_corner(o): _path(o, 'IJNRoute', (-14500, 1500), (-10000, 300), (-6000, 1000), (-3000, -1000), (1500, 2500), (2700, 5700), (2800, 7200), (2000, 9000))
+def p_short_sight(o): o['lua:WW2SAVO'] = re.sub(r'(path = "SouthPatrol", seeRange = )\d+', r'\g<1>600', o['lua:WW2SAVO'])
 def p_on_land(o): _move(o, 'WW2SAVO', 'Blue', -4000, 6500)                 # on Savo
 def p_out_of_nav(o): _move(o, 'PW02', 'Ammo_6', 2800, 12500)
 def p_overlap(o): _move(o, 'WW2RPLT', 'Achilles', 9050, 2540)
@@ -882,20 +1195,53 @@ def p_child_left(o):
     t = o['scn:WW2SAVO']; i = t.index('entity "Landscape'); j = t.index('\n', i) + 1
     o['scn:WW2SAVO'] = t[:j] + '  entity "Fort" (LandFort) {\n  }\n' + t[j:]
 def p_fort_in_sea(o): _move(o, 'PW04', 'Battery_4', 4000, 1000)
+def p_fort_buried(o):                                                       # as PW04 was until 24.12
+    def f(t):
+        i = t.index('entity "Battery_8"'); j = t.index(';', i)
+        return t[:i] + re.sub(r'(1125\.0000 )[-\d.]+( -2375\.0000)', r'\g<1>0.0000\2', t[i:j]) + t[j:]
+    _scn(o, 'PW04', f)
 def p_unknown_fort(o): _scn(o, 'PW04', lambda t: t.replace('LandFortClasses : coastal_gun_jap ', 'LandFortClasses : coastal_gun_nk ', 1))
 def p_leg_on_land(o):
     def f(t):
         return re.sub(r'(entity "DDRun" \(Path\).*?"Point01" \{\s*Pos = V3 )[-\d.]+ ([-\d.]+) [-\d.]+', lambda x: x.group(1) + '-3000.0000 ' + x.group(2) + ' 3500.0000', t, count=1, flags=re.S)
     _scn(o, 'PW04', f)
-def p_math_random(o): o['lua:WW2DMST'] = o['lua:WW2DMST'].replace('(random and random())', '(math.random())', 1)
+def _rnd(o, new):                                                            # staged and source alike: only the rule about random may catch it (not 'staged script differs')
+    for k in ('lua:', 'src:'): o[k + 'WW2DMST'] = o[k + 'WW2DMST'].replace('random(0, 1000) / 1000', new, 1)
+def p_math_random(o): _rnd(o, 'math.random()')
+def p_random_unit(o): _rnd(o, 'random()')
+def p_player1(o): _scn(o, 'WW2RPLT', lambda t: re.sub(P1_PARTY, r'\g<1>Japanese', t, count=1))
 def p_tass_range(o): _move(o, 'WW2TASS', 'Minneapolis', -9000, 0)
+def _okin(o, a, b, rx=False):                                               # bigmap1: the scene of the big map
+    t = o['scn:WW2OKIN']; o['scn:WW2OKIN'] = re.sub(a, b, t, count=1) if rx else t.replace(a, b, 1)
+    if o['scn:WW2OKIN'] == t: raise SystemExit('plant not placed: %s' % a)
+def p_kept_extra(o): _okin(o, r'(entity "Landscape[^\n]*\n)', r'\1  entity "Fort" (LandFort) {\n  }\n', True)
+def p_kept_ref(o): _okin(o, 'entity "Hangar 01" (LandFort)', 'entity "Hangar 09" (LandFort)')
+def p_cv_class(o): _okin(o, 'ShipClasses : Essex ', 'ShipClasses : Essex1946 ')
+def p_plane_class(o): _okin(o, 'PlaneClasses : KamikazeZero ', 'PlaneClasses : KamikazeOhka22 ')
+def p_plane_count(o): _okin(o, 'PlaneCount : 30 ', 'PlaneCount : 36 ')
+def p_plane_count9(o): _okin(o, 'PlaneCount :" 9"', 'PlaneCount : 9 ')
+def p_sub_on_land(o): _move(o, 'WW2OKIN', 'Threadfin', 6000, 6000)
+def _beach():                                                               # WW2NORM: the plants of beach.py, on every mission that has a beach
+    return {n: (lambda o, i=m['id'], f=f: _scn(o, i, f)) for m in MS.MISSIONS if beach.has(m) for n, f in beach.plants(m).items()}
+def _r3(): return [m["id"] for m in MS.R3_MISSIONS()][:1]
+def p_hidden_never(o):   # B20.12 NEWMIS3: the first round-3 mission's hidden objective 1 can no longer be completed
+    i = _r3()[0]
+    for k in ('lua:', 'src:'):   # staged and source alike: only the hidden-objective check may catch it (not "staged script differs")
+        o[k + i] = re.sub(r'luaObj_Completed\("hidden", 1\b', 'luaObj_Failed("hidden", 1', o[k + i])
+def p_no_unit(o): _scn(o, 'WW2SAVO', lambda t: scn.player_side(t, 'allied'))   # as Savo, Tassafaronga, River Plate and Komandorski were until 25.12
+def p_no_message_map(o): o['lua:WW2DMST'] = re.sub(r'\tLoadMessageMap[^\n]*\n', '', o['lua:WW2DMST'])
+def p_no_message(o): o['messages'] = o['messages'].replace('["missionglobals.newmis_tassa_dlg_hit"]', '["missionglobals.newmis_tassa_dlg_hits"]', 1)
 def p_bad_nmt(o): o['lua:PW02'] = o['lua:PW02'].replace('NMT.fail_time', 'NMT.fail_timeout', 1)
 
-PLANTS = {'unknown_class': p_unknown_class, 'missing_entity': p_missing_entity, 'missing_objective': p_missing_objective, 'bad_nmt': p_bad_nmt, 'stage_script': p_stage_script, 'child_left': p_child_left,
+PLANTS = {'no_unit': p_no_unit, 'no_message_map': p_no_message_map, 'no_message': p_no_message, 'unknown_class': p_unknown_class, 'missing_entity': p_missing_entity, 'missing_objective': p_missing_objective, 'bad_nmt': p_bad_nmt, 'stage_script': p_stage_script, 'child_left': p_child_left,
           'on_land': p_on_land, 'out_of_nav': p_out_of_nav, 'overlap': p_overlap, 'in_range': p_in_range, 'dup_id': p_dup_id,
           'wrong_group': p_wrong_group, 'unsorted': p_unsorted, 'extra_edit': p_extra_edit, 'no_picture': p_no_picture,
           'no_english': p_no_english, 'no_translation': p_no_translation, 'glyph_missing': p_glyph_missing, 'not_listed': p_not_listed,
-          'fort_in_sea': p_fort_in_sea, 'unknown_fort': p_unknown_fort, 'tass_range': p_tass_range, 'leg_on_land': p_leg_on_land, 'math_random': p_math_random}
+          'fort_in_sea': p_fort_in_sea, 'fort_buried': p_fort_buried, 'unknown_fort': p_unknown_fort, 'tass_range': p_tass_range, 'leg_on_land': p_leg_on_land, 'math_random': p_math_random, 'random_unit': p_random_unit, 'player1': p_player1,
+           'nobody_there': p_nobody_there, 'north_far': p_north_far, 'sharp_corner': p_sharp_corner, 'short_sight': p_short_sight,
+           **({'hidden_never': p_hidden_never} if MS.R3 else {}),
+           **({'kept_extra': p_kept_extra, 'kept_ref': p_kept_ref, 'cv_class': p_cv_class, 'plane_class': p_plane_class, 'plane_count': p_plane_count, 'plane_count9': p_plane_count9, 'sub_on_land': p_sub_on_land} if any(m['id'] == 'WW2OKIN' for m in MS.MISSIONS) else {}),
+           **{n: (lambda o, n=n: _scn(o, 'WW2DUNK', EX.plant(n))) for n in EX.PLANTS if any(m['id'] == 'WW2DUNK' for m in MS.MISSIONS)}, **_beach()}   # B20.12 NEWMIS3: only round 3 has hidden objectives
 
 
 def run_checks(out, plant=False, remote=True, loc=True):
@@ -908,23 +1254,26 @@ def run_checks(out, plant=False, remote=True, loc=True):
     bad += ['N1 %s: %s' % (os.path.basename(p), e) for p, e in res.items() if e]
     for b in bad: print('FAIL', b)
     ok = not bad
-    if ok: print('newmis checks N1 (LuaCheck%s) N2 N3 N4 N5 N6 N7 N8: PASS' % (' + luac 5.1.5' if remote else ''))
+    if ok: print('newmis checks N1 (%s%s) N2 N3 N4 N5 N6 N7 N8 N9: PASS' % ('LuaCheck + ' if os.name == 'nt' else '', 'luac 5.1.5' if not LUAC_RUN['why'] else 'luac not run: ' + LUAC_RUN['why']))
     if plant:
         missed = []
         for name, f in PLANTS.items():
             p = {k: (list(v) if isinstance(v, list) else v) for k, v in o.items()}
             try:
-                f(p); got = checks(p)
+                f(p); got = [g for g in checks(p) if g not in bad]   # B20.12 NEWMIS3: only a NEW failure catches a plant (B2010 src: every plant was "caught" by the base's own N2 line)
             except Exception as x: got = ['exception %s' % x]
             print('  plant %-18s -> %s' % (name, ('caught: ' + got[0][:110]) if got else 'NOT CAUGHT')); missed += [] if got else [name]
-        # N1 plants: a broken script and a broken tree must fail the parsers
+        # N1 plants: the answer of a host without luac (the fault of 23.12) must not count as a verdict; a broken script and a broken tree must fail the parsers
+        gone = ''.join('bash: line 1: /x/luac51: No such file or directory\n' for _ in luas); fine = ''.join('/tmp/d/f%d.lua parsed\n' % i for i in range(len(luas)))
+        got = luac_silent(gone, len(luas)); hit = bool(got) and not luac_silent(fine, len(luas))
+        print('  plant %-18s -> %s' % ('luac_gone', ('caught: ' + got) if hit else 'NOT CAUGHT')); missed += [] if hit else ['luac_gone']
         with tempfile.TemporaryDirectory() as d:
             a = os.path.join(d, 'lua_syntax.lua'); open(a, 'wb').write(o['lua:WW2SAVO'].replace('\nend\n', '\n', 1).encode('latin1'))
             b = os.path.join(d, 'tree_syntax.lua'); open(b, 'wb').write(o['mt'].replace('["id"] = "PW02",', '["id"] = "PW02", {', 1).encode('latin1'))
             r = parse_lua([a, b], remote)
             for p in (a, b):
                 print('  plant %-18s -> %s' % (os.path.basename(p)[:-4], ('caught: ' + r[p][:110]) if r[p] else 'NOT CAUGHT')); missed += [] if r[p] else [p]
-        print('newmis plants: %d of %d caught%s' % (len(PLANTS) + 2 - len(missed), len(PLANTS) + 2, (' MISSED ' + ', '.join(missed)) if missed else ''))
+        print('newmis plants: %d of %d caught%s' % (len(PLANTS) + 3 - len(missed), len(PLANTS) + 3, (' MISSED ' + ', '.join(missed)) if missed else ''))
         ok &= not missed
     if loc:
         print('loc layer checks on the result (tools/loc/layer.py run_checks; E1 without this layer\'s own keys and the input\'s stale rows):')

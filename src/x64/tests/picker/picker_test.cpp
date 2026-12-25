@@ -33,7 +33,8 @@ int main(int argc, char** argv) {
     Ui u; u.open(s, false); CK(u.isOpen() && u.page() == Page::Name);
     Draw d; u.mouse(0.62f, 0.45f, 0, 0); u.build(art, d, 0.2); dump(d, "name_empty");
     u.key(VK_ESCAPE); CK(u.isOpen() && u.page() == Page::Name);                         // nothing to go back to
-    u.key(VK_RETURN); CK(u.isOpen());                                                   // empty name refused
+    { Store e; DeleteFileW((ini + L".enter").c_str()); e.load(ini + L".enter", [](uint32_t) { return false; }); Ui w; w.open(e, false); w.key(VK_RETURN); uint32_t n = 99;   // Return alone goes on
+      CK(!w.isOpen() && w.chosen(n) && n == 0 && e.find(0)->name == "Player"); w.open(e, true); w.key(VK_DOWN); w.key(VK_RETURN); w.key(VK_RETURN); CK(w.chosen(n) && e.find(n)->name == "Player 2"); }
     typeText(u, "Te!st"); CK(u.typed() == "Test");                                      // '!' is not a name letter
     u.build(art, d, 0.2); dump(d, "name_typed");
     u.key(VK_RETURN); uint32_t id = 99; CK(!u.isOpen() && u.chosen(id) && id == 0);     // first profile = id 0 = save\0

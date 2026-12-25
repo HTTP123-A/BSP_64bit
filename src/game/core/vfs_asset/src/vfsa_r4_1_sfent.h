@@ -30,12 +30,12 @@ namespace vfsa {
 namespace w1 {
 
 constexpr u32 kSelf46CF40 = ::game::exe::fn::files::BSP_SceneFile_ReadEntityBlock;
-constexpr u32 kTokRead = ::game::exe::fn::other::BSP_SceneTokenizer_ReadToken, kTokExpect = ::game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, kTokPeek = ::game::exe::fn::other::BSP_SceneTokenizer_PeekToken, kTokConsume = ::game::exe::fn::other::BSP_SceneTokenizer_ConsumeToken;
-constexpr u32 kTokReadFloat = ::game::exe::fn::other::BSP_SceneTokenizer_ReadFloat, kTokReadInt = ::game::exe::fn::other::BSP_SceneTokenizer_ReadInt;
-constexpr u32 kCStrCmpI = ::game::exe::fn::cString::compareInsensitive, kStrDup = ::game::exe::fn::other::BSP_NativeString_Duplicate, kStrRevFind = ::game::exe::fn::other::BSP_NativeString_ReverseFindHeader, kStrEqCStrI = ::game::exe::fn::nativeString::equalsCStringInsensitive;
+constexpr u32 kTokRead = ::game::exe::fn::text::readWord, kTokExpect = ::game::exe::fn::text::expectWord, kTokPeek = ::game::exe::fn::text::peekWord, kTokConsume = ::game::exe::fn::text::takeWord;
+constexpr u32 kTokReadFloat = ::game::exe::fn::text::readFloat, kTokReadInt = ::game::exe::fn::text::readInteger;
+constexpr u32 kCStrCmpI = ::game::exe::fn::cString::compareInsensitive, kStrDup = ::game::exe::fn::text::duplicateOnHeap, kStrRevFind = ::game::exe::fn::other::BSP_NativeString_ReverseFindHeader, kStrEqCStrI = ::game::exe::fn::nativeString::equalsCStringInsensitive;
 constexpr u32 kProgress = ::game::exe::fn::other::BSP_LoadingProgress_ReportPhase, kClassFind = ::game::exe::fn::other::BSP_SceneClassMap_FindNode, kOrtho = ::game::exe::fn::math::makeSquare, kMatMul = ::game::exe::fn::ship::multiplied;
 constexpr u32 kBagCtor = ::game::exe::fn::bag::make, kLookupName = ::game::exe::fn::other::BSP_SceneDatabase_LookupNameTableValue, kBagMerge = ::game::exe::fn::other::BSP_ScenePropertyBag_MergeFrom, kBagParse = ::game::exe::fn::other::BSP_ScenePropertyBag_Parse;
-constexpr u32 kFormatStatic = ::game::exe::fn::other::BSP_String_FormatStatic, kBagAddStr = ::game::exe::fn::other::BSP_ScenePropertyBag_AddStringProperty, kBagFind = ::game::exe::fn::scenePropertyBag::find;
+constexpr u32 kFormatStatic = ::game::exe::fn::text::formatStatic, kBagAddStr = ::game::exe::fn::other::BSP_ScenePropertyBag_AddStringProperty, kBagFind = ::game::exe::fn::scenePropertyBag::find;
 constexpr u32 kIdToName = ::game::exe::fn::other::BSP_SceneDatabase_ClassIdToName, kShouldGen = ::game::exe::fn::other::BSP_SceneEntity_ShouldGenerate, kNameToId = ::game::exe::fn::other::BSP_SceneDatabase_ClassNameToId, kPreload = ::game::exe::fn::other::BSP_VehicleClass_RegisterPreload;
 constexpr u32 kMpStock = ::game::exe::fn::scene::SceneEntity_RegisterMultiplayerStock, kBagRefCtor = ::game::exe::fn::bag::keep, kHiddenCtor = ::game::exe::fn::other::BSP_SceneHiddenEntityRecord_Construct, kPairCtor = ::game::exe::fn::scene::STL_PairNativeStringPtr_Construct;
 constexpr u32 kPairCopy = ::game::exe::fn::scene::STL_PairNativeStringPtr_CopyConstruct, kMapInsert = ::game::exe::fn::other::STL_MapNativeStringPtr_Insert, kFreeB = ::game::exe::fn::crt::free;
@@ -168,7 +168,13 @@ void scene_entity_block_46cf40(E& e, u32 s, u32 tok, u32 a1, u32 a2, u32 a3, u32
     call_i(e, kStrAssign, F + 0x2C, {dup});
     eh8(1);
     const u32 node = call_i(e, kClassFind, s + 0x34, {F + 0x2C, F + 0x14});
-    e.w32(F + 0x24, e.r32(node + 8));
+    // memreview: no class of that name (a typing error, a scene of another edition): the exe read address 8. The block is read to its end, but
+    // nothing is made of it, nor of the entities inside it (they get the same flag)
+    if (!node) {
+        x32::glog("scene file: entity \"%s\" has the unknown class \"%s\", it is left out", reinterpret_cast<const char*>(uintptr_t(F + kTokBuf)), reinterpret_cast<const char*>(uintptr_t(dup)));
+        a20 &= 0xFFFFFF00u;                                               // a21 stays: a preload pass is still one for the entities inside
+    }
+    e.w32(F + 0x24, node ? e.r32(node + 8) : 0);
     eh8(0);
     str_free(e, F + 0x2C);
     expect(::game::exe::var::rdata::rdata_CE584C);
@@ -221,7 +227,7 @@ void scene_entity_block_46cf40(E& e, u32 s, u32 tok, u32 a1, u32 a2, u32 a3, u32
     call_v(e, kBagParse, bag, {tok, 1, 0});
     if (uid) {
         const u32 c144 = e.r32(s + 0x144);
-        const u32 cls = e.r32(e.r32(F + 0x24));
+        const u32 cls = node ? e.r32(e.r32(F + 0x24)) : 0;
         u32 sv = ::game::exe::var::strings::empty;
         if (c144 && cls == 0x44) {
             u32 nm = e.r32(s + 0x148);
@@ -231,11 +237,13 @@ void scene_entity_block_46cf40(E& e, u32 s, u32 tok, u32 a1, u32 a2, u32 a3, u32
         call_v(e, kBagAddStr, bag, {::game::exe::var::text::EXTDATAPATH, sv});
     }
 
+    // memreview: a property that only the template Common brings: an entity without it reads as not hidden, party 0 (the exe read address 0Ch)
+    auto hidden = [&]() { const u32 p = call_i(e, kBagFind, bag, {::game::exe::var::text::Hidden}); return p != 0 && e.r8(p + 0xC) != 0; };
     const u8 t4 = e.r8(s + 4);
     e.w8(F + 0x1B, 1);
     e.w32(F + 0x14, 0);
     e.w8(F + 0x13, 0);
-    const bool skip = t4 && e.r8(call_i(e, kBagFind, bag, {::game::exe::var::text::Hidden}) + 0xC) != 0;
+    const bool skip = t4 && hidden();
     if (!skip && (u8)a20 && should_generate(e, s, F, a1, a2, bag, pm, 0)) {
         if ((u8)a21) {
             const u32 f = call_i(e, kBagFind, bag, {::game::exe::var::planes::nameType});
@@ -287,10 +295,10 @@ void scene_entity_block_46cf40(E& e, u32 s, u32 tok, u32 a1, u32 a2, u32 a3, u32
     }
 
     // Hidden pass
-    if (e.r8(call_i(e, kBagFind, bag, {::game::exe::var::text::Hidden}) + 0xC) != 0 && (u8)a20 &&
+    if (hidden() && (u8)a20 &&
         should_generate(e, s, F, a1, a2, bag, pm, 1)) {
         call_v(e, e.r32(e.r32(F + 0x24) + 8), bag, {});
-        const u32 party = e.r32(call_i(e, kBagFind, bag, {::game::exe::var::planes::nameParty}) + 0xC);
+        const u32 found = call_i(e, kBagFind, bag, {::game::exe::var::planes::nameParty}), party = found ? e.r32(found + 0xC) : 0;
         if (!(u8)a21) {
             const u32 q = call_i(e, kNew, 0, {0x5C});
             e.w32(F + 0x2C, q);

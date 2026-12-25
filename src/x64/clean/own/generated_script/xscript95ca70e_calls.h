@@ -23,7 +23,7 @@ inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, 
 inline LuaObject* function_415450(Word self) { return callVia<LuaObject*>(k3_00415450, game::exe::fn::shared::fn_415450, self); }
 template <class... A> s32 String_FormatBuffer2A(A... a) { return callVia<s32>(k3_0043EE60, game::exe::fn::other::BSP_String_FormatBuffer2A, 0, {Word(a)...}); }
 inline s32 function_442190(Word self, Word a1) { return callVia<s32>(k3_00442190, game::exe::fn::other::fn_442190, self, {a1}); }
-inline s32 LuaMachine_RunString(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_006B8AD0, game::exe::fn::script::BSP_LuaMachine_RunString, self, {a1, a2, a3, a4}); }
+inline s32 LuaMachine_RunString(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_006B8AD0, game::exe::fn::script::runString, self, {a1, a2, a3, a4}); }
 inline s32 function_744700(Word self) { return callVia<s32>(k3_00744700, game::exe::fn::other::fn_744700, self); }
 inline s32 function_747800() { return callVia<s32>(k3_00747800, game::exe::fn::script::fn_747800, 0); }
 inline s32 function_7480A0(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_007480A0, game::exe::fn::planes::fn_7480A0, self, edx_, {a1, a2}); }

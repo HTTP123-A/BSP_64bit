@@ -29,7 +29,7 @@ inline Ref<XenonSystemManager>& g_F8ABE8 = global<Ref<XenonSystemManager>>(game:
 inline Ref<Object_35>& g_F8BBF4 = global<Ref<Object_35>>(game::exe::var::inputDevices);
 inline Ref<Object_54>& g_109CF04 = global<Ref<Object_54>>(game::exe::var::application);
 namespace exe {
-inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, self); }
+inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::users::hasSelectedUser, self); }
 inline s32 XenonSystemManager_GetSelectedSignInState(Word self) { return callVia<s32>(k3_00A3EAD0, game::exe::fn::other::BSP_XenonSystemManager_GetSelectedSignInState, self); }
 inline s32 TextOwner_DispatchQueuedEvents(Word self, Word a1) { return callVia<s32>(k3_00A96F40, game::exe::fn::hud::BSP_TextOwner_DispatchQueuedEvents, self, {a1}); }
 inline Object_12* STL_inst(Word self, Word a1) { return callVia<Object_12*>(k3_00A9BE00, game::exe::fn::other::STL_inst_00a9be00, self, {a1}); }
@@ -44,7 +44,7 @@ inline Object_45* Material_GetDiffuseColor(Word self, Word a1) { return callVia<
 inline s32 Material_SetTextureSlot(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B189F0, game::exe::fn::material::setTextureSlot, self, {a1, a2}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline StringBuilder* StringBuilder_AppendCString(Word self, Word ebx_, Word a1) { return callWith<StringBuilder*>(game::exe::fn::other::BSP_StringBuilder_AppendCString, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
-inline StringBuilder* StringBuilder_AppendPointer(Word self, Word a1) { return callVia<StringBuilder*>(k3_00BD1E80, game::exe::fn::other::BSP_StringBuilder_AppendPointer, self, {a1}); }
+inline StringBuilder* StringBuilder_AppendPointer(Word self, Word a1) { return callVia<StringBuilder*>(k3_00BD1E80, game::exe::fn::text::buildPointer, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
 inline float Math_Lerp(Word self, Word edx_, Word a1) { return callFloatRegistersVia(k3_00414130, game::exe::fn::other::BSP_Math_Lerp, self, edx_, {a1}); }
@@ -57,7 +57,7 @@ inline s32 StringBuilder_Destroy(Word self) { return callVia<s32>(k3_00425F80, g
 inline String* NativeString_Concat(Word self, Word a1, Word a2) { return callVia<String*>(k3_004261A0, game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
 inline StringBuilder* StringBuilder_Construct(Word self) { return callVia<StringBuilder*>(k3_00426500, game::exe::fn::other::BSP_StringBuilder_Construct, self); }
 inline bool AutoTest_Step(Word self, Word a1) { return callVia<bool>(k3_00427190, game::exe::fn::autoTest::step, self, {a1}); }
-inline Object_5* NativeStringAt0C_DestroyStorage(Word self) { return callVia<Object_5*>(k3_00436490, game::exe::fn::other::BSP_NativeStringAt0C_DestroyStorage_00436490, self); }
+inline Object_5* NativeStringAt0C_DestroyStorage(Word self) { return callVia<Object_5*>(k3_00436490, game::exe::fn::text::destroyStringAtC, self); }
 inline String* NativeString_ConstructPrefixedHeader(Word self, Word edx_, Word ebx_, Word a1) { return callWith<String*>(game::exe::fn::other::BSP_NativeString_ConstructPrefixedHeader, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::ebx, ebx_}}, {a1}); }
 inline Object_33* InputManager_GetSingleton(Word self) { return callVia<Object_33*>(k3_004BEC00, game::exe::fn::input::get, self); }
 inline AutoTest* ProfileHintsOwner_GetSingleton(Word self) { return callVia<AutoTest*>(k3_004C1E90, game::exe::fn::mission::hintsOwner, self); }

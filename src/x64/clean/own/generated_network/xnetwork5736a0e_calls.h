@@ -15,7 +15,7 @@ inline s32& g_E188A8 = global<s32>(game::exe::var::theGame);
 inline Ref<XenonSystemManager>& g_F8ABE8 = global<Ref<XenonSystemManager>>(game::exe::var::users);
 namespace exe {
 inline s32 TMPL_SessionRecordHeap_PopHeap_placed(Word self, Word edx_, Word a1, const void* arguments) { return callPlaced<s32>(game::exe::fn::network::TMPL_SessionRecordHeap_PopHeap_005729b0, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}}, {a1}, arguments); }
-inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, self); }
+inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::users::hasSelectedUser, self); }
 inline s32 XenonSystemManager_GetSelectedUsername(Word self) { return callVia<s32>(k3_00A3EAE0, game::exe::fn::other::BSP_XenonSystemManager_GetSelectedUsername, self); }
 inline s32 GuiManager_RemoveAndDestroyPage(Word self, Word a1) { return callVia<s32>(k3_00AA31F0, game::exe::fn::gui::removePage, self, {a1}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
@@ -27,7 +27,7 @@ inline GuiManager* GuiManager_GetOrCreate(Word self) { return callVia<GuiManager
 inline s32 function_4D6790(Word self, Word a1) { return callVia<s32>(k3_004D6790, game::exe::fn::gui::addPage, self, {a1}); }
 inline s32 FrontEndScreen_Construct(Word self) { return callVia<s32>(k3_004F7180, game::exe::fn::other::BSP_FrontEndScreen_Construct, self); }
 inline s32 FrontEndScreen_Destruct(Word self) { return callVia<s32>(k3_004F71A0, game::exe::fn::weaponGroups::endScreen, self); }
-inline u8* STL_CaseInsensitiveStringIntMap_Index(Word self, Word a1) { return callVia<u8*>(k3_005070C0, game::exe::fn::other::STL_CaseInsensitiveStringIntMap_Index, self, {a1}); }
+inline u8* STL_CaseInsensitiveStringIntMap_Index(Word self, Word a1) { return callVia<u8*>(k3_005070C0, game::exe::fn::awards::counterFor, self, {a1}); }
 inline bool SessionRecord_HasRequiredContent(Word self) { return callVia<bool>(k3_00568490, game::exe::fn::network::BSP_SessionRecord_HasRequiredContent, self); }
 inline s32 MultiSessionBrowserScreen_LayoutFilterRows(Word self) { return callVia<s32>(k3_00568930, game::exe::fn::network::BSP_MultiSessionBrowserScreen_LayoutFilterRows, self); }
 inline s32 function_56A090(Word self, Word a1) { return callVia<s32>(k3_0056A090, game::exe::fn::other::fn_56A090, self, {a1}); }

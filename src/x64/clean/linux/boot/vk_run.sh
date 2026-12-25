@@ -6,6 +6,7 @@
 #   bash src/x64/clean/linux/boot/vk_run.sh   (from the worktree root)
 H="$(cd "$(dirname "$0")" && pwd)"; X64="$(cd "$H/../../.." && pwd)"
 MOD="${MOD:-/c/BSP/Battlestation Pacifics/MOD}"; NAME="${LB_NAME:-linux_p_boot}"
+. "$H/play_guard.sh" || exit 75   # 23.12: nothing starts on big while the owner plays on its desktop (play_guard.sh)
 read BIG A40 < "${G:-C:/BSP/g2d_wt}/out/a40_ssh.txt" || { echo "INFRA: no a40_ssh.txt"; exit 2; }
 S="$(mktemp -d)"; mkdir -p "$S/x64/clean/linux/native_player"
 cp -r "$X64/runtime" "$S/x64/"; cp -r "$X64/clean/linux/boot" "$X64/clean/linux/native" "$S/x64/clean/linux/"; cp "$X64/clean/linux/native_player/glibc_compat.cpp" "$S/x64/clean/linux/native_player/"

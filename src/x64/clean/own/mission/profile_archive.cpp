@@ -3,6 +3,7 @@
 #include "profile.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "storage.h"
+#include "profile_limits.h"
 
 namespace mission {
 namespace {
@@ -81,8 +82,12 @@ void Profile::readAchievements(const Archive& archive) {
     if (!archive.has("Achievements")) return;
     const ArchivePart part(archive, "Achievements");
     s32 unnamed = 0;
-    for (const auto& entry : Archive::Names(archive)) {
-        if (entry.kind == Archive::kName) archive.read(entry.key(), valueOf(achievements, entry.name.get()));
+    for (const auto& entry : Archive::Names(archive, true)) {
+        if (entry.kind == Archive::kName) {
+            auto& value = valueOf(achievements, entry.name.get());
+            archive.read(entry.key(), value);
+            keepAchievement(entry.name.get(), addressOf(&value));
+        }
         else if (entry.kind == Archive::kWhole) {                         // old form: a list of names
             OwnedString name;
             archive.read(unnamed++, name);
@@ -97,6 +102,7 @@ void Profile::read(const Archive& archive) {
         archive.read("Voice", hasVoice);
         archive.read("Difficulty", difficulty);
         archive.readOr("SelectedDifficulty", selectedDifficulty, difficulty);
+        keepDifficulties(addressOf(&difficulty), addressOf(&selectedDifficulty));
         archive.readOr("JapanNoseArt", japaneseNoseArt, 1);
         archive.readOr("AlliedNoseArt", alliedNoseArt, 1);
         archive.read("SelectedMissionID", selectedMission);

@@ -679,107 +679,6 @@ void RewardsScreen_HandleGuiEvent(RewardsScreen* self, Object_31* object) {
     }
 }
 
-// 636E00
-void HudSceneInitScreen_Destruct(HudSceneInitScreen* self) {
-    auto* callbackOwner = &self->field_8;
-    self->field_0 = kTable_HudSceneInitScreen;
-    callbackOwner->field_0 = kTable_HudSceneInitScreen_;
-    auto* orCreate = exe::GuiManager_GetOrCreate(self);
-    exe::GuiManager_RemoveAndDestroyPage(orCreate, self->page);
-    exe::CallbackOwner_Destroy(callbackOwner);
-    exe::FrontEndScreen_Destruct(self);
-}
-
-// 636E80
-bool HudSceneInitScreen_Update(HudSceneInitScreen* self, u32) {
-    const s32 value_28 = self->field_28;
-    Object_35 local{};
-    local.field_0 = self->messageColour;
-    const s32 value_2C = self->field_2C;
-    local.field_4 = value_28;
-    const s32 value_30 = self->field_30;
-    local.field_8 = value_2C;
-    local.field_C = floatOf(value_30);
-    const float clock = g_E188A8->clock;
-    auto* message = self->message.get();
-    local.field_C = std::fabs(float(std::sin(double(clock + clock)))) * 0.75f + 0.25f;
-    callVirtual(message, 20 /* SetColor */, {&local});
-    return exe::AutoTest_Step(exe::ProfileHintsOwner_GetSingleton(0), 11);
-}
-
-// 637080
-// to polish: block left with break
-Game* HudSceneInitScreen_Enter(HudSceneInitScreen* self) {
-    String string{};
-    string.length = 0;
-    auto* game2 = g_E188A8.get();
-    const s32 value = game2->sessionMode != 0 && game2->paused == 0 ? kText_ingame_init_waitothers : kText_FE_pc_init_start;
-    String string3{};
-    void* assign{};
-    do {
-        exe::GuiText_SetLocalisedCString(self->message, 0, value, 1);
-        callVirtual(self->page.get(), 13 /* SetVisible */, {1});
-        s32 global_E08784 = g_E08784;
-        if (global_E08784 != 0) {
-            const u32 value2 = g_E08788 - global_E08784 >> 3;
-            if (value2 != 0u) {
-                const u32 global_E0877C = g_E0877C;
-                checked::checkIterator(global_E0877C < value2);
-                assign = pointer<void>(global_E08784 + s32(global_E0877C * 8));
-                break;
-            }
-        }
-        assign = pointer<void>(exe::NativeString_Assign(&string3, s32(game::exe::var::strings::empty)));
-        string.length = 1;
-    } while (false);
-    String string2{};
-    string2.construct(pointer<char>(kText_hint_Text));
-    exe::GuiText_SetLocalisedSource(exe::GuiWidget_FindChildByName(self->page, &string2, 1), 0, assign, 1);
-    string2.destroy();
-    if (part<u8>(string.length, 0) & 1) string3.destroy();
-    string2.construct(pointer<char>(kText_bg_Group));
-    auto* childByName = exe::GuiWidget_FindChildByName(self->page, &string2, 1);
-    string2.destroy();
-    string.construct(pointer<char>(kText_title_Text));
-    auto* childByName2 = exe::GuiWidget_FindChildByName(childByName, &string, 1);
-    string.destroy();
-    exe::GuiText_SetLocalisedSource(childByName2, 0, game::exe::var::data::missionTitle, 1);
-    string3.construct(pointer<char>(kText_frameFlag_Icon));
-    auto* childByName3 = exe::GuiWidget_FindChildByName(childByName, &string3, 1);
-    callVirtual(childByName3, 34, {g_E08798 != 0, 0, 1.0f});
-    string3.destroy();
-    string3.construct(pointer<char>(kText_loadingLogo_FrameBox));
-    auto* childByName4 = exe::GuiWidget_FindChildByName(childByName, &string3, 1);
-    string3.destroy();
-    string.length = bitsOf(childByName2->width / 9.6e+02f);
-    const float length2 = floatOf(string.length);
-    String string4{};
-    String* string5{};
-    if (length2 > 0.26666666666666666) {
-        string.length = bitsOf(length2);
-        auto* size = exe::GuiWidget_GetSize(childByName4);
-        string2.characters.address = bitsOf(size->field_4);
-        string2.length = bitsOf(floatOf(string.length) + 0.26666667f);
-        string5 = &string2;
-    }
-    else {
-        auto* size2 = exe::GuiWidget_GetSize(childByName4);
-        const float x_4 = size2->field_4;
-        string4.length = bitsOf(0.53333336f);
-        string4.characters.address = bitsOf(x_4);
-        string5 = &string4;
-    }
-    callVirtual(childByName4, 22 /* SetSizeAndRebuild */, {string5});
-    auto* game3 = g_E188A8.get();
-    if (game3->sessionMode == 0 || game3->paused != 0) return game3;
-    auto* frontEndScreen = g_E19698.get();
-    frontEndScreen->field_4 = 1;
-    frontEndScreen->field_5 = 1;
-    exe::FrontEndScreen_CommitVisibility(frontEndScreen);
-    auto* result = callVirtual<Game*>(frontEndScreen, 6 /* BaseEnter */);
-    return result;
-}
-
 x32::Rep rows[] = {
     {EXE_ROW(fn::menu::fn_625A50), "auto_menu", "function_625A50", GAME_MEMBER(function_625A50)},
     {EXE_ROW(fn::menu::fn_625E40), "auto_menu", "function_625E40", GAME_MEMBER(function_625E40)},
@@ -790,9 +689,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_RewardsScreen_BuildScoreRows), "auto_menu", "RewardsScreen_BuildScoreRows", GAME_MEMBER(RewardsScreen_BuildScoreRows)},
     {EXE_ROW(fn::other::BSP_RewardsScreen_FillRankPage), "auto_menu", "RewardsScreen_FillRankPage", GAME_MEMBER(RewardsScreen_FillRankPage)},
     {EXE_ROW(fn::menu::RewardsScreen_HandleGuiEvent), "auto_menu", "RewardsScreen_HandleGuiEvent", GAME_MEMBER(RewardsScreen_HandleGuiEvent)},
-    {EXE_ROW(fn::hud::BSP_HudSceneInitScreen_Destruct), "auto_menu", "HudSceneInitScreen_Destruct", GAME_MEMBER(HudSceneInitScreen_Destruct)},
-    {EXE_ROW(fn::menu::HudSceneInitScreen_Update), "auto_menu", "HudSceneInitScreen_Update", GAME_MEMBER(HudSceneInitScreen_Update)},
-    {EXE_ROW(fn::menu::HudSceneInitScreen_Enter), "auto_menu", "HudSceneInitScreen_Enter", GAME_MEMBER(HudSceneInitScreen_Enter)},
 };
 extern "C" const x32::Fn k3a_0062A970 = GAME_MEMBER(RewardsScreen_FillRankPage); extern "C" void k3_0062A970(x32::Cpu& c) { k3a_0062A970(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00625A50 = GAME_MEMBER(function_625A50); extern "C" void k3_00625A50(x32::Cpu& c) { k3a_00625A50(c); }   // K3 direct target

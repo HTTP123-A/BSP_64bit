@@ -1,0 +1,81 @@
+film: the volume starts at 0	own/menu/film/film.cpp	film->volume = 1.0f;\n    return	film->volume = 0;\n    return
+film: the wrong class table	own/menu/film/film.cpp	film->table = kTableFilm;	film->table = kTableFilmFile;
+film: over is asked of the wrong byte	own/menu/film/film.cpp	return film->isOver; }	return film->isRunning; }
+film: over becomes 0 or 1	own/menu/film/film.cpp	film->isOver = over; }	film->isOver = over != 0; }
+film: repeats set the wrong byte	own/menu/film/film.cpp	film->repeats = repeats; }	film->unknown0B = repeats; }
+film: a film alone has a texture	own/menu/film/film.cpp	noTexture1(u32) { return 0; }	noTexture1(u32) { return 1; }
+clock: asked again though known	own/menu/film/film.cpp	if (film->secondsPerFrame != 0) return;	
+clock: rate and divisor swapped	own/menu/film/film.cpp	kept(1.0 / clock.framesPerSecond) * clock.secondsDivisor	kept(1.0 / clock.secondsDivisor) * clock.framesPerSecond
+clock: the division keeps all bits	own/menu/film/film.cpp	kept(1.0 / clock.framesPerSecond)	(1.0 / clock.framesPerSecond)
+clock: the division comes last	own/menu/film/film.cpp	kept(1.0 / clock.framesPerSecond) * clock.secondsDivisor	static_cast<double>(clock.secondsDivisor) / clock.framesPerSecond
+clock: a big rate is taken for a negative one	own/menu/film/film.cpp	1.0 / clock.framesPerSecond	1.0 / static_cast<s32>(clock.framesPerSecond)
+seek: the film stays over	own/menu/film/film.cpp	    film->isOver = 0;\n	\n
+seek: a closed film is wound, too	own/menu/film/film.cpp	    film->isOver = 0;\n    if (!film->bink) return;	    film->isOver = 0;
+seek: the clock starts at 0	own/menu/film/film.cpp	film->clock = static_cast<float>(static_cast<double>(film->secondsPerFrame) * frame);	film->clock = 0;
+seek: the length of a picture is not asked	own/menu/film/film.cpp	    askSecondsPerFrame(film);\n    film->clock	    film->clock
+run: a running film starts again	own/menu/film/film.cpp	if (on && !film->isRunning) {	if (on) {
+run: stopping winds back	own/menu/film/film.cpp	if (on && !film->isRunning) {	if (!film->isRunning) {
+run: the clock goes on	own/menu/film/film.cpp	        film->clock = 0;\n    }\n    film->isRunning	    }\n    film->isRunning
+run: on becomes 0 or 1	own/menu/film/film.cpp	film->isRunning = on;	film->isRunning = on != 0;
+pause: the delay is set when it stops	own/menu/film/film.cpp	if (!on) film->volumeDelay	if (on) film->volumeDelay
+pause: a longer delay	own/menu/film/film.cpp	kQuietAfterPause = 0.5f	kQuietAfterPause = 0.6f
+pause: a closed film is paused	own/menu/film/film.cpp	    if (!film->bink) return;\n    if (!on)	    if (!on)
+close: not over	own/menu/film/film.cpp	    film->isOver = 1;\n	\n
+close: closed twice	own/menu/film/film.cpp	    film->bink.address = 0;\n	\n
+close: nothing in the log	own/menu/film/film.cpp	    logName(film, exe::var::text::Closing_movie_s);\n	\n
+volume: loud numbers are silent	own/menu/film/film.cpp	volume > 1.0f ? 1.0f : volume	volume > 1.0f ? 0.0f : volume
+volume: numbers below 0 go through	own/menu/film/film.cpp	return volume < 0 ? 0.0f : 	return 
+volume: the wish stays	own/menu/film/film.cpp	film->volume = film->wantedVolume = volume;	film->volume = volume;
+volume: the library is not told	own/menu/film/film.cpp	    callVirtual(film, kSetLoudness, {volume});\n	\n
+volume: three tracks	own/menu/film/film.cpp	kTracks = 4	kTracks = 3
+volume: full is 32767	own/menu/film/film.cpp	kFullVolume = 32768.0f	kFullVolume = 32767.0f
+volume: a film is as loud as the rest	own/menu/film/film.cpp	kFilmShare = 0.70710677f	kFilmShare = 1.0f
+volume: the share keeps all bits	own/menu/film/film.cpp	kept(static_cast<double>(limited(volume)) * kFilmShare)	(static_cast<double>(limited(volume)) * kFilmShare)
+volume: the limited volume is noted	own/menu/film/film.cpp	    film->volume = volume;\n}	    film->volume = limited(volume);\n}
+halves: the shift is not set	own/menu/film/film.cpp	    shiftOf(film) = half->places->film - static_cast<s32>(offsetof(Whole, film));\n	\n
+halves: the table of the other half	own/menu/film/film.cpp	destructFile(void* at) { showClass<FileAlone>(fileAt(at), kTableFilmFile); }	destructFile(void* at) { showClass<FileAlone>(fileAt(at), kTableFilmPicture); }
+file: the film is always made	own/menu/film/film.cpp	    if (isAlone) {\n        file->	    {\n        file->
+file: always freed	own/menu/film/film.cpp	    destructFile(at);\n    call(exe::fn::other::BSP_MovieDecoder_DestructState, at);\n    if (freeToo & 1)	    destructFile(at);\n    call(exe::fn::other::BSP_MovieDecoder_DestructState, at);\n    if (freeToo)
+open: the name is not looked up	own/menu/film/film.cpp	    call(exe::fn::files::BSP_VFS_ProbeAndReplaceFileName, owners::fileSystem<Ref<void>>().get(), {&path});	\n    
+open: the wrong track	own/menu/film/film.cpp	const u32 track = kPlainTrack;	const u32 track = 1;
+open: without the track	own/menu/film/film.cpp	kChooseTrackFlag = 0x4000	kChooseTrackFlag = 0
+open: null instead of an empty path	own/menu/film/film.cpp	path.characters ? path.characters.address : exe::var::data::data_F8AF00	path.characters.address
+open: always works	own/menu/film/film.cpp	return static_cast<bool>(film->bink);	return true;
+picture: the texture is not forgotten at the start	own/menu/film/film.cpp	    picture->texture.address = 0;\n    return picture;	    return picture;
+picture: the texture leaks	own/menu/film/film.cpp	    letGo(pictureAt(at)->texture);\n	\n
+texture: the old one leaks	own/menu/film/film.cpp	    letGo(picture->texture);\n	\n
+texture: made for a closed film	own/menu/film/film.cpp	    if (!bink) return 0;\n	\n
+texture: width and height swapped	own/menu/film/film.cpp	{bink->width, bink->height, 1,	{bink->height, bink->width, 1,
+texture: another format	own/menu/film/film.cpp	kFormatX8R8G8B8 = 22	kFormatX8R8G8B8 = 21
+decode: the surface leaks	own/menu/film/film.cpp	        static_cast<Counted<Surface>&>(surface).set(nullptr);\n	\n
+decode: the texture stays locked	own/menu/film/film.cpp	        callVirtual(picture->texture.get(), kUnlock, {0});\n	\n
+decode: pixels and row length swapped	own/menu/film/film.cpp	locked.pixels, locked.bytesPerRow,	locked.bytesPerRow, locked.pixels,
+decode: goes on behind the last picture	own/menu/film/film.cpp	    if (film->bink->frame != film->bink->frameCount) system	    system
+decode: 3 bytes per pixel	own/menu/film/film.cpp	kSurface32 = 3	kSurface32 = 1
+drawn: the file half is not taken down	own/menu/film/film.cpp	    destructFile(&reinterpret_cast<FileAlone*>(&whole->file)->film);\n	\n
+drawn: the class stays that of a half	own/menu/film/film.cpp	    showClass<DrawnFilm>(&whole->file, kTableDrawnFilm);\n    return whole;	    return whole;
+drawn: the places of the halves swapped	own/menu/film/film.cpp	kPlacesInDrawn[] = {tables::rdata_D24DE8, tables::rdata_D24DE0}	kPlacesInDrawn[] = {tables::rdata_D24DE0, tables::rdata_D24DE8}
+factory: gives the start of the object	own/menu/film/film.cpp	return &constructDrawn(static_cast<DrawnFilm*>(allocate(sizeof(DrawnFilm))), 1)->film;	return reinterpret_cast<Film*>(constructDrawn(static_cast<DrawnFilm*>(allocate(sizeof(DrawnFilm))), 1));
+tables: the shift is not taken off	own/menu/film/film.cpp	static_cast<u8*>(film) - shiftOf(film) - BACK	static_cast<u8*>(film) - BACK
+tables: the file half of a drawn film is not found	own/menu/film/film.cpp	Shifted<&setLoudness, kFileBack>	Shifted<&setLoudness, 0>
+player: another page	own/menu/film/film_player.cpp	_FullScreenMovies	_FullScreenMovie
+player: the page is seen at once	own/menu/film/film_player.cpp	    show(player->page, false);\n	\n
+player: the two film widgets swapped	own/menu/film/film_player.cpp	player->film = child("MoviePlay_Movie");	player->wideFilm = child("MoviePlay_Movie");
+player: the black picture is seen at once	own/menu/film/film_player.cpp	    show(player->black, false);\n	\n
+player: the page stays	own/menu/film/film_player.cpp	    removePage(player->page.get());\n	\n
+play: wide films on wide screens leave bars	own/menu/film/film_player.cpp	isWideFilm && !isWideScreen ?	isWideFilm ?
+play: skipping stays allowed	own/menu/film/film_player.cpp	    player->maySkip = 0;	    
+play: the black picture stands in front	own/menu/film/film_player.cpp	kBlackBehind = 1.0f	kBlackBehind = -1.0f
+play: the player is not wanted	own/menu/film/film_player.cpp	    player->isWanted = 1;\n	\n
+play: the depth goes to the wrong one	own/menu/film/film_player.cpp	player->playing.get(), {depth});	player->film.get(), {depth});
+update: may always be skipped	own/menu/film/film_player.cpp	(isInGame || player->maySkip) && 	
+update: only one key skips	own/menu/film/film_player.cpp	 || actionPressed(kOtherSkipAction)))	))
+update: the key press is left over	own/menu/film/film_player.cpp	        actionPressed(kSkipAction);\n	\n
+update: no film, but a step	own/menu/film/film_player.cpp	    if (!player->playing) return;\n	\n
+update: another number for the test	own/menu/film/film_player.cpp	kFilmRuns = 13	kFilmRuns = 12
+order: the film before leaks	own/menu/film/film_player.cpp	        release(before);\n	\n
+order: the name before leaks	own/menu/film/film_player.cpp	        before->name.destroy();\n	\n
+order: behind the HUD	own/menu/film/film_player.cpp	kMissionFilmDepth = -200.0f	kMissionFilmDepth = 200.0f
+order: the script's word is lost	own/menu/film/film_player.cpp	    film->endedByScript = endedByScript;\n	\n
+script: the mission ends when it should not	own/menu/film/film_player.cpp	if (endsNow) call	if (!endsNow) call
+script: another folder	own/menu/film/film_player.cpp	folder("movies/")	folder("movie/")

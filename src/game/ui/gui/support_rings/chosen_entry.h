@@ -2,28 +2,27 @@
 #pragma once
 #include "../gui_common.h"
 #include "rings.h"
+#include "own/planes/loadout_symbol.h"
 
 namespace gui::support_rings {
 
 // ---------------------------------------------------------------- the chosen entry
-struct DeviceRow { uint32_t unknown00; uint32_t deviceId; };
-struct DeviceRows { uint8_t unknown00[8]; Ptr32<DeviceRow> first; };
-struct LoadoutRecord { uint32_t unknown00; Ptr32<DeviceRows> devices; };
 struct DevicePicture {
     uint8_t unknown00[0x7C];
     uint32_t texture;                    // +7C
     uint8_t unknown80[0x10];
     Colour rectangle;                    // +90
 };
-struct DeviceLook { uint8_t unknown00[0x34]; Ptr32<DevicePicture> picture; };
-struct DeviceClass { uint8_t unknown00[0x74]; Ptr32<DeviceLook> look; };
-static_assert(offsetof(DevicePicture, rectangle) == 0x90 && offsetof(DeviceClass, look) == 0x74);
+static_assert(offsetof(DevicePicture, rectangle) == 0x90);
 
-// picture of the first device of a class's loadout
+// picture of the main strike weapon of a class's loadout (the game took that of its first device)
 inline const DevicePicture* loadoutPicture(const VehicleClass* c, int32_t loadout) {
-    const LoadoutRecord* const record = game::classLoadoutRecord(c, loadout);
-    return game::deviceClassResolveAndActivate(ptr<void>(record->devices->first->deviceId), 0)->look->picture;
+    const auto classOf = [](uint32_t device) { return addressOf(game::deviceClassResolveAndActivate(ptr<void>(device), 0)); };
+    return ptr<DevicePicture>(planes_loadout::symbolShot(addressOf(game::classLoadoutRecord(c, loadout)), classOf));
 }
+
+// a level bomber never flies without bombs: its first loadout, unless its class has none (memreview: Equipments left out)
+inline int32_t firstLoadout(const VehicleClass* c) { return game::classLoadoutRecord(c, 1) ? 1 : 0; }
 
 inline void showSigns(const HudSupportManagerScreen* self, bool hasEquipment) {
     setVisible(self->unavailableSign, hasEquipment ? 0 : 1);
@@ -51,7 +50,7 @@ inline void refreshHangarSelection(HudSupportManagerScreen* self) {
     game::hudSupportManagerScreenSyncWeaponCursor(self);
     self->chosenHangarClass = game::hudSupportManagerGetCatalogEntry2E4AtIndex<VehicleClass*>(self);
     self->flag2B0 = 1;
-    if (isClassKind(self->chosenHangarClass, 0x10)) self->loadout = 1;
+    if (isClassKind(self->chosenHangarClass, 0x10)) self->loadout = firstLoadout(self->chosenHangarClass);
     if (isClassKind(self->chosenHangarClass, 0xF) && !isClassKind(self->chosenHangarClass, 0x17)) {
         game::hudSupportManagerScreenSelectWeaponValue(self);
         game::hudSupportManagerBuildHangarLoadoutRing(self);
@@ -84,7 +83,7 @@ inline void refreshCatalogSelection(HudSupportManagerScreen* self) {
     self->flag2B0 = 1;
     game::hudSupportManagerScreenUpdatePayloadStrip(self);
     game::hudSupportManagerRefreshInfoPanel(self);
-    if (isClassKind(self->chosenClass, 0x10)) self->loadout = 1;
+    if (isClassKind(self->chosenClass, 0x10)) self->loadout = firstLoadout(self->chosenClass);
     game::hudSupportManagerHighlightLoadout(self);
     if (isClassKind(self->chosenClass, 0xF) && !isClassKind(self->chosenClass, 0x17)) {
         if (self->loadout != 0) showLoadout(self, &self->chosenClass);

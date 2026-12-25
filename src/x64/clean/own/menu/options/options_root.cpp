@@ -26,6 +26,7 @@ void OptionsScreen_ActivateListRow(OptionsScreen* self, u32 extra, s32 extra2, u
         const s32 selectedData = exe::GuiListbox_GetSelectedData(children);
         self->effectsTest = selectedData;
         self->field_254 = g_E188A8->field_61F;
+        ::game::video_page::resetLayout(advance(self, -8));   // the game's row step; our pages set theirs in build()
         switch (selectedData) {
         case 0: {
             exe::OptionsScreen_BuildGamePage(advance(self, -8), extra);
@@ -85,6 +86,7 @@ void OptionsScreen_ActivateListRow(OptionsScreen* self, u32 extra, s32 extra2, u
             const s32 selectedIndex = exe::GuiListbox_GetSelectedIndex(children);
             const s32 global_E196502 = g_E19650;
             const s32 value = selectedIndex + self->speechTest;
+            // not reached for the page Game: its buttons are in the bar below (OnActivate by icon), so 9 / 10 / 11 stay those of nine rows (flown 25.12)
             if (global_E196502 == 1) {
                 if (value != 9) {
                     if (value != 10) {
@@ -398,6 +400,7 @@ void OptionsScreen_BuildMainList(OptionsScreen* self, s32 extra) {
     }
     exe::OptionsSettings_CopyAssign(&self->field_D8, game::exe::var::settingsObject);
     g_E19650 = 0;
+    ::game::video_page::resetLayout(self);
     auto* controlLayout_44 = g_E198B8->controlLayout_44.get();
     exe::ControlLayout_GetButtonFlags(controlLayout_44, advance(&self->field_118, 1), advance(&self->field_118, 2), advance(&self->field_118, 3), &self->field_118);
     exe::GuiListbox_SetListener(self->listB, 0);

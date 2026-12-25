@@ -2,6 +2,7 @@
 // "(guess)" = the meaning is read from the arithmetic, nothing else confirms it.
 #pragma once
 #include "cam_mover.h"
+#include "bomb_sight_view.h"
 
 #define CAM64_MODES_PLANE(X) \
     X(PlaneChase, 30, ChaseCam, ChaseIn, ChaseStep)          \
@@ -206,6 +207,7 @@ template <class World> void ChaseStep(ChaseCam& c, const ChaseIn& in, World& wor
             if (in.hasSea) { low = world.Water(c.local.m[12], c.local.m[14]) + 2.0f; if (low < 2.0f) low = 2.0f; }
             if (low > c.local.m[13]) c.local.m[13] = low;
         }
+        BombSightPose(g_bombSightView, c.plane, in.focus.world.Pos(), c.local);        // ours: the bomb sight
         Publish(c, in, world, out);
         if (c.plane && c.node) { out.speed = 1; out.velocity = in.plane.velocity; }    // the sound hears the plane's speed, not the camera's
     }

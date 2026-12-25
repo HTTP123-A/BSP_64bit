@@ -1,0 +1,28 @@
+construct: another kind	own/menu/widgets/film_widget.cpp	constructWidget, w, {kFilm}	constructWidget, w, {kModel}
+construct: the end is not told to nobody	own/menu/widgets/film_widget.cpp	w->unknownEC = w->decoder.address = w->onEnd.address = 0;	w->unknownEC = w->decoder.address = 0;
+construct: extra titles left	own/menu/widgets/film_widget.cpp	    w->extraTitles.construct();\n	
+read: one side is enough	own/menu/widgets/film_widget.cpp	w->size.x == 1 && w->size.y == 1	w->size.x == 1 || w->size.y == 1
+read: no property	own/menu/widgets/film_widget.cpp	    readProperty(reader, "MovieName"	    if (!w) readProperty(reader, "MovieName"
+write: always	own/menu/widgets/film_widget.cpp	    writeProperty(writer, "MovieName", {kTextProperty, w->file.characters ?	    if (!w->file.isEmpty()) return;\n    writeProperty(writer, "MovieName", {kTextProperty, w->file.characters ?
+start: a film without a name, too	own/menu/widgets/film_widget.cpp	    if (w->file.isEmpty()) return;\n	
+start: always a new decoder	own/menu/widgets/film_widget.cpp	    if (!w->decoder) callVirtual(w, kMakeDecoder);	    callVirtual(w, kMakeDecoder);
+start: asked once	own/menu/widgets/film_widget.cpp	    while (!openFile(w))	    if (!openFile(w))
+start: another answer gives up	own/menu/widgets/film_widget.cpp	kCancel = 2;	kCancel = 4;
+start: the end is not told	own/menu/widgets/film_widget.cpp	            if (w->onEnd) tellEnd(w);\n            return;	            return;
+start: always repeats	own/menu/widgets/film_widget.cpp	kSetRepeats, {w->repeats}	kSetRepeats, {1}
+start: textures before the first frame	own/menu/widgets/film_widget.cpp	    callVirtual(w->decoder.get(), kFirstFrame);\n    call(exe::fn::render::BSP_GuiMovie_BindVideoTextures, w);	    call(exe::fn::render::BSP_GuiMovie_BindVideoTextures, w);\n    callVirtual(w->decoder.get(), kFirstFrame);
+start: quiet	own/menu/widgets/film_widget.cpp	SetVolumeImmediate, w->decoder, {1.0f}	SetVolumeImmediate, w->decoder, {0.0f}
+update: no window	own/menu/widgets/film_widget.cpp	    if (!w->decoder->window) return;\n	
+update: no subtitles	own/menu/widgets/film_widget.cpp	        call(exe::fn::hud::BSP_GuiMovie_UpdateSubtitles, w);\n	
+update: not stopped	own/menu/widgets/film_widget.cpp	    callVirtual(w->decoder.get(), kStop);\n	
+update: stopped without a listener	own/menu/widgets/film_widget.cpp	    if (!w->onEnd) return;\n    callVirtual(w->decoder.get(), kStop);	    callVirtual(w->decoder.get(), kStop);\n    if (!w->onEnd) return;
+clear: the text stays	own/menu/widgets/film_widget.cpp	    if (w->subtitleText) call(	    if (!w) call(
+clear: the text is kept	own/menu/widgets/film_widget.cpp	    w->subtitleText.address = 0;\n    w->subtitles.clear	    w->subtitles.clear
+clear: widgets stay	own/menu/widgets/film_widget.cpp	    for (s32 i = 0; i < w->extraTitles.size(); ++i) deleteWidget(w->extraTitles[i].widget);\n	
+clear: extra titles stay	own/menu/widgets/film_widget.cpp	    w->extraTitles.clear();\n	
+resize: one too many	own/menu/widgets/film_widget.cpp	{titles, titles->last, count - before, &sample}	{titles, titles->last, count - before + 1, &sample}
+resize: the texts are not freed	own/menu/widgets/film_widget.cpp	        for (s32 i = count; i < before; ++i) game::Element<T>::end((*titles)[i]);\n	
+resize: does not shrink	own/menu/widgets/film_widget.cpp	        if (titles->first) setRef(titles->last, titles->first.get() + count);\n	
+resize: the sample stays	own/menu/widgets/film_widget.cpp	    sample.text.destroy();\n	
+resize: flags changed about	own/menu/widgets/film_widget.cpp	static_cast<u8>(yesOrNo), static_cast<u8>(yesOrNo >> 8)	static_cast<u8>(yesOrNo >> 8), static_cast<u8>(yesOrNo)
+resize: no widget	own/menu/widgets/film_widget.cpp	    setRef(sample.widget, widget);\n	

@@ -83,6 +83,8 @@ inline Mount* mountOf(Gun* gun) {
 }
 inline bool setTarget(Gun* gun, const Angles& a) { return thiscall<bool, exe::fn::turningGun::orderAngles>(gun, a.yaw, a.pitch); }
 inline bool baseCanFire(Gun* gun, bool now) { return thiscall<bool, exe::fn::gun::baseCanFire>(gun, now); }
+inline bool canReach(Gun* gun, const Angles& a) { return thiscall<bool, exe::fn::weapons::BSP_TurningGun_CanReachAngles>(gun, a.yaw, a.pitch); }
+inline bool mayShootAt(Gun* gun, const Entity* target) { return vcall<bool, exe::slot::gun::mayShootAt>(gun, target); }
 inline bool canFireNow(Gun* gun) { return vcall<bool, exe::slot::gun::canFireNow>(gun, true); }
 inline void trigger(Gun* gun, bool held) { vcall<void, exe::slot::gun::trigger>(gun, held); }
 inline void fire(Gun* gun) { vcall<void, exe::slot::gun::fire>(gun, 0, 0.0f, 0.0f); }
@@ -119,6 +121,7 @@ inline GunClass* loadedClass(GunClass* cls) { return fastcall<GunClass*, exe::fn
 
 // ---- crews
 inline Actor* targetOf(const Crew* crew) { return vcall<Actor*, exe::slot::crew::targetOf>(crew); }
+inline bool hasTarget(const Crew* crew) { return vcall<bool, exe::slot::crew::hasTarget>(crew); }                   // an object or a place
 inline void forgetTarget(Crew* crew) { vcall<void, exe::slot::crew::forgetTarget>(crew, nullptr); }
 inline Actor* orderedTarget(Crew* crew) { return reinterpret_cast<Actor*>(::weapons::crewTargetOf(crew).resolve()); }   // the target lives in its owner
 inline bool acceptsTarget(const Crew* crew, const Entity* target) { return vcall<bool, exe::slot::crew::acceptsTarget>(crew, target); }
@@ -126,10 +129,12 @@ inline float scatterFactorOf(const void* crewOrPilot) { return vcall<float, exe:
 inline void rest(Crew* crew, float seconds, Gun* gun) { thiscall<void, exe::fn::crew::rest>(crew, seconds, gun); }     // pauses between bursts ?
 inline void holdTrigger(SpotCrew* crew, bool wish, float seconds) { thiscall<void, exe::fn::crew::holdTrigger>(crew, static_cast<uint32_t>(wish), seconds); }
 inline void newError(ShellCrew* crew) { thiscall<void, exe::fn::crew::newError>(crew); }
+inline void newError(ArtilleryCrew* crew) { thiscall<void, exe::fn::weapons::BSP_GunBot_RerollAimErrorEnvelope>(crew); }        // from where it is to a new one
 inline const SkillTable<BulletSkill>& bulletSkills() { return *global<Ptr32<SkillTable<BulletSkill>>>(exe::var::skills::bullet); }
 inline const SkillTable<DepthChargeSkill>& depthChargeSkills() { return *global<Ptr32<SkillTable<DepthChargeSkill>>>(exe::var::skills::depthCharge); }
 inline const SkillTable<TorpedoSkill>& torpedoSkills() { return *global<Ptr32<SkillTable<TorpedoSkill>>>(exe::var::skills::torpedo); }
 inline const SkillTable<SpotSkill>& spotSkills() { return *global<Ptr32<SkillTable<SpotSkill>>>(exe::var::skills::spot); }
+inline const SkillTable<ArtillerySkill>& artillerySkills() { return *global<Ptr32<SkillTable<ArtillerySkill>>>(exe::var::skills::artillery); }
 inline float torpedoYawSearch() { return global<float>(exe::var::torpedoYawSearch); }          // how far beside the course a tube may point
 inline void nextTorpedoSpread(Unit* ship) { thiscall<void, exe::fn::crew::nextTorpedoSpread>(ship); }
 // false: the line crosses a zone that torpedoes must avoid

@@ -16,3 +16,6 @@ x64/clean/tests/	long	test programs (Windows API declarations of VirtualAlloc / 
 x64/tests/	long	test programs (Windows API declarations, counters), not part of the player
 x64/patches/image/	long	stubs that run inside the 32-bit exe image (long = 4 bytes there)
 x64/imports/tests/	long	test programs, not part of the player
+x64/clean/linux/msl_step/step_diff.cpp	long	Linux-only test program of the Linux host (counters; moved from MOD native/test/msl/step, L20.11), no Windows build
+x64/clean/linux/native_player/two_monitors.c	long	Linux-only test library in place of libXrandr: the signature of XRRGetOutputProperty (Xlib) has long
+x64/imports/linux/x11_desk.h	long	the structures of libXrandr / Xlib as the system has them (long = 8 bytes there); Linux only, nothing of the game sees them

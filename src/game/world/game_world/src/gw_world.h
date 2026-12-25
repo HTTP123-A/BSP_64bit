@@ -201,7 +201,7 @@ void think_list_run_due_929460(E& e, u32 dt) {
         const u32 x = e.r32(::game::exe::var::data::data_109CEFC);
         if (call_i(e, vfn(e, x, 0x0C), x, {}) & 0xFFu) {
             const u32 L = e.r32(e.r32(e.r32(kGame) + 0x1A08) + 4);
-            call_v(e, ::game::exe::fn::script::BSP_LuaMachine_RunString, L, {::game::exe::var::text::collectgarbage, 0u, 0u, 2u});
+            call_v(e, ::game::exe::fn::script::runString, L, {::game::exe::var::text::collectgarbage, 0u, 0u, 2u});
         }
     }
     call_v(e, ::game::exe::fn::camera_and_input::EntityList_AppendCopiesOf, ::game::exe::var::data::data_F89AB0, {::game::exe::var::data::data_F89ABC});

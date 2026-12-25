@@ -18,8 +18,8 @@ struct ShotClass {                                                        // as 
     u8 fliesStraight, unknown21[3];                                       // no gravity
     // where it ends: the effect for the surface (impact.cpp showImpact); on a unit also by how the shot moves (Flight::kMoves)
     Counted<Effect> waterImpact, unitImpactInAir, airBurst, unitImpactUnderWater, unitImpactOther, platformImpactInAir, planeImpact;   // airBurst: ExplAirEfx
-    Counted<Effect> airTrail;
-    u32 unknown44;
+    Counted<Effect> airTrail;                                             // Lua TravelEfx; of a missile: while its booster burns
+    Counted<Effect> cruiseTrail;                                          // TravelEfx2: of a missile after its booster (missiles/missile_look.cpp); of a bullet: fired near the player's ship (6E7250)
     Counted<Effect> waterTrail;
     u32 unknown4C;
     float speed, seconds;
@@ -40,7 +40,7 @@ struct ShotClass {                                                        // as 
     bool isHoming() const { return *reinterpret_cast<const u8*>(&swimSpeed) != 0; }
 };
 FIELD_AT(ShotClass, name, 0x14); FIELD_AT(ShotClass, fliesStraight, 0x20); FIELD_AT(ShotClass, waterImpact, 0x24); FIELD_AT(ShotClass, planeImpact, 0x3C);
-FIELD_AT(ShotClass, bursts, 0x6C); FIELD_AT(ShotClass, burst, 0x70); FIELD_AT(ShotClass, armourMin, 0xB4); FIELD_AT(ShotClass, airTrail, 0x40); FIELD_AT(ShotClass, speed, 0x50);
+FIELD_AT(ShotClass, bursts, 0x6C); FIELD_AT(ShotClass, burst, 0x70); FIELD_AT(ShotClass, armourMin, 0xB4); FIELD_AT(ShotClass, airTrail, 0x40); FIELD_AT(ShotClass, cruiseTrail, 0x44); FIELD_AT(ShotClass, speed, 0x50);
 FIELD_AT(ShotClass, givenRange, 0x68); FIELD_AT(ShotClass, damageMin, 0xAC); FIELD_AT(ShotClass, topSpeed, 0xD8); FIELD_AT(ShotClass, entrySpeed, 0xEC);
 // ShotClass::kind: what kind of shot (the same numbers as ShotKind in ../game_types.h)
 enum ShotKindNumber : s32 {

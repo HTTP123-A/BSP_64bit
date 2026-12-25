@@ -1,5 +1,6 @@
 // buildings.cpp - forts (several can share one health), shipyards, zones in which ships are repaired, buoys.
 #include "site_types.h"
+#include <algorithm>
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace ships { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
@@ -108,11 +109,13 @@ struct Convoy {                                                              // 
     };
 };
 void hitConvoy(Convoy* convoy, float amount) {                               // the first truck takes it. With it all are gone
-    if (convoy->health > 0.0f && convoy->trucks.get() != convoy->trucksEnd.get()) {
+    // memreview: the places of lost trucks are empty (land.cpp vehicleLost, 742210): the game called through a null first truck
+    const auto* place = std::find_if(convoy->trucks.get(), convoy->trucksEnd.get(), [](const auto& truck) { return bool(truck); });
+    if (convoy->health > 0.0f && place != convoy->trucksEnd.get()) {
         convoy->isHitting = 1;
-        damage(convoy->trucks.get()[0].get(), amount);
+        damage(place->get(), amount);
         convoy->isHitting = 0;
-        const Living* const first = convoy->trucks.get()[0].get();
+        const Living* const first = place->get();
         if (first && first->health == 0.0f) thiscall<void, ::game::exe::fn::entityGroup::killMembersVector>(convoy, 0);
     }
     convoy->damageSum += amount;

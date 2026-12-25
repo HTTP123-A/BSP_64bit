@@ -156,4 +156,11 @@ inline int distanceLine(char* out, size_t size, float metres, float shownMetresP
     const char* name = nautical ? "nm" : "km";
     return v < 9.95f ? std::snprintf(out, size, "%.1f %s", v, name) : std::snprintf(out, size, "%.0f %s", v, name);
 }
+// ours [scale_fire] high_arc: the player's guns throw their shells over a slope: a small arch and the seconds until they land, in the place of the distance.
+// Both signs are in the game's font; "/\\ 118 s" is narrower than "12.4 km". No words: nothing to translate
+inline int archLine(char* out, size_t size, float seconds) {
+    return seconds >= 0.0f && seconds < 1000.0f ? std::snprintf(out, size, "/\\ %.0f s", seconds) : std::snprintf(out, size, "/\\");
+}
+// the mark of the player's guns: thrown over a slope amber, no way free red (the sight itself says it as for out of range), else white
+inline Colour4 markColour(bool isThrown, bool isBlocked) { return isThrown ? kAmber : isBlocked ? kRed : kWhite; }
 }  // namespace hud_readouts

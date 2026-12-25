@@ -252,14 +252,14 @@ assert '00729D30' not in _ob and '\n00729D30\tON PURPOSE (MOD_CHANGES 00729D30' 
 _gs = open(os.path.join(_here, '..', '..', '..', 'src', 'x64', 'clean', 'own', 'weapons', 'guns', 'gun_setup.cpp'), encoding='utf-8').read()
 assert 'if (place >= guns && all > 0) continue;' in _gs and 'groupPlace >= guns) return;' not in _gs, 'makePatterns: the MOD guard must stay per mode and only where the copy reads behind the table'
 # HUD-DOTS (20.12): 0x547A20 draws no icon for a missile launcher in a stock group. Both C++ bodies (weapon module = the one that runs, own/lanec_scene twin = the one the
-# judge compares) call weapon_groups::isMissileLauncher before the icon is made; tools/checks/hud_group_dots.py (+ --selftest with its plants) runs in player.py names;
+# judge compares) call weapon_groups::leavesStockGroups (GUNDOTS 23.12: missile launcher or script part) before the icon is made; tools/checks/hud_group_dots.py (+ --selftest with its plants) runs in player.py names;
 # the change is registered in MOD_CHANGES.tsv.
 _root = os.path.join(_here, '..', '..', '..')
 _wm4 = open(os.path.join(_root, 'src', 'game', 'weapons', 'weapon', 'src', 'weapon_more4.h'), encoding='utf-8').read()
 _tw = open(os.path.join(_root, 'src', 'x64', 'clean', 'own', 'lanec_scene', 'xscene428d30_01.cpp'), encoding='utf-8').read()
 _hp = open(os.path.join(_root, 'tools', 'build', 'player.py'), encoding='utf-8').read()
-assert 'if (!match || ::weapon_groups::isMissileLauncher(gun)) continue;' in _wm4, '0x547A20 (weapon module, the body that runs): a missile launcher must get no icon (HUD-DOTS)'
-assert 'weapon_groups::isMissileLauncher(addressOf(gun_48))' in _tw, '0x547A20 twin row (own/lanec_scene): a missile launcher must get no icon (HUD-DOTS)'
+assert 'if (!match || ::weapon_groups::leavesStockGroups(gun)) continue;' in _wm4, '0x547A20 (weapon module, the body that runs): a missile launcher / script part must get no icon (HUD-DOTS, GUNDOTS)'
+assert 'weapon_groups::leavesStockGroups(addressOf(gun_48))' in _tw, '0x547A20 twin row (own/lanec_scene): a missile launcher / script part must get no icon (HUD-DOTS, GUNDOTS)'
 assert "'/tools/checks/hud_group_dots.py', '--selftest'" in _hp and "'/tools/checks/hud_group_dots.py']" in _hp, 'player.py names must run hud_group_dots.py and its --selftest (HUD-DOTS)'
 assert '\n00547A20\tweapon\tbugfix\t' in open(os.path.join(_root, 'src', 'x64', 'clean', 'MOD_CHANGES.tsv'), encoding='utf-8').read(), '00547A20 is an on-purpose MOD change: MOD_CHANGES.tsv row (HUD-DOTS)'
 if _r0.returncode != 2:
@@ -649,20 +649,20 @@ assert _pl.index('native64_ratchet.py') > _pl.index('host_locals.py') and _pl.in
 # S3a 20.12 (Step 2a, the first native object): player.py builds and runs the unit test of the marshal rules and of OceanLife with its plants; the settings are filled where the exe sets the word
 assert "jobs.append(('native64_unit', [REPO + '/tools/checks/native64_unit.py', '--selftest']))" in _pl, "player.py lost native64_unit"
 _own = os.path.join(_root, 'src', 'x64', 'clean', 'own')
-# 20.12 (B10.99 stopped at every start): the functions with a boot marker / the engine log run as TRANSLATED code (set_fn "refused: belongs to mark"), their C++ body never runs.
-# So nothing made by hand may live in such a body. Planted: the old fillSettings line of 73D410.
+# 20.12 (B10.99 stopped at every start): a function that boot/*.cpp takes with set_fn before the rows runs as TRANSLATED code ("refused: belongs to mark"), its C++ body never runs.
+# So nothing made by hand may live in such a body. 24.12: the five marks of the program's start go round what runs (ROUND) too; only the two of the engine log still take the place.
 import re as _re
 _boot = [open(os.path.join(_root, 'src', 'x64', 'boot', f), encoding='utf-8').read() for f in ('hooks.cpp', 'engine_log.cpp')]
-_hooked = sorted({int(v, 16) for t in _boot for v in _re.findall(r'(?:\bON|\bset_fn)\(0x([0-9A-Fa-f]+)', t)}); assert 0x73D410 in _hooked and len(_hooked) == 10, 'boot markers not found: %d' % len(_hooked)
+_hooked = sorted({int(v, 16) for t in _boot for v in _re.findall(r'(?:\bON|\bset_fn)\(0x([0-9A-Fa-f]+)', t)}); assert _hooked == [0x4254B0, 0xBFE2B6], 'taken places: %s' % list(map(hex, _hooked))
 def _by_hand(text, va):
     m = _re.search(r'^// 0*%X\b.*?$(.*?)(?=^// [0-9A-F]{6}\b|\Z)' % va, text, _re.S | _re.M); return bool(m) and 'by hand' in m.group(1)
-# 20.12 evening: the three menu functions are marked AFTER the rows (wrap_fn), so their C++ runs. A marker may not take a place again beyond the start-up list; planted below.
-_TAKEN = {0x73CE20, 0x73D410, 0x738360, 0x73CB10, 0xBECEE0, 0x4254B0, 0xBFE2B6, 0xC053DC, 0xC0D36C, 0xBFBC47}   # start of the program and logs: to be turned into ROUND one by one
+# 20.12 evening: the menu functions are marked AFTER the rows (wrap_fn), so their C++ runs, since 24.12 those of the start as well. A marker may not take a place again; planted below.
+_TAKEN = {0x4254B0, 0xBFE2B6}   # the engine log
 def _takes(text): return {int(v, 16) for v in _re.findall(r'(?:\bON|\bset_fn)\(0x([0-9A-Fa-f]+)', text)} - _TAKEN
 assert not _takes(''.join(_boot)), 'a boot marker takes the place of a C++ row: %s' % sorted(map(hex, _takes(''.join(_boot))))
 assert _takes(_boot[0].replace('ROUND(0x584AE0', 'ON(0x584AE0')) == {0x584AE0}, 'planted: a marker on the main menu must FAIL'
 _mn = open(os.path.join(_root, 'src', 'x64', 'boot', 'main.cpp'), encoding='utf-8').read(); assert 'replace_install(); boot_marks();' in _mn, 'the markers must come after the rows'
-_round = {0x584AE0, 0x588460, 0x5884A0, 0x8F81F0, 0xBEC1A0, 0xBECE70}
+_round = {0xC053DC, 0xC0D36C, 0xBFBC47, 0x584AE0, 0x588460, 0x5884A0, 0x8F81F0, 0xBEC1A0, 0xBECE70, 0x73CE20, 0x73D410, 0x738360, 0x73CB10, 0xBECEE0}
 for _va in _round:
     _mark = 'ROUND(0x%X,' % _va
     assert _boot[0].split('void boot_marks() {')[1].split('}')[0].count(_mark) == 1
@@ -680,8 +680,8 @@ for _d, _, _fs in os.walk(_own):
             _marked_bodies.add(_va)
             if _va not in _hooked: continue
             assert not _by_hand(_t, _va), '%s: hand-made code in the body of %X, which a boot marker owns: it never runs (boot/hooks.cpp)' % (_f, _va)
-            if _va == 0x73D410: assert 'g_F8D398 = g_F88A0C;' in _t and _by_hand(_t.replace('g_F8D398 = g_F88A0C;', 'fillSettings(g_F8D398 = g_F88A0C);   // by hand'), _va), 'planted: hand-made code in 73D410 must FAIL'
-assert _marked_bodies == {0x73CE20, 0x73D410, 0xBECEE0, 0x8F81F0}, _marked_bodies
+assert _marked_bodies == {0x8F81F0}, _marked_bodies
+assert _by_hand('// 4254B0\nvoid log() {\n    fillSettings();   // by hand\n}\n', 0x4254B0) and not _by_hand('// 4254B0\nvoid log() {}\n// 4254C0\nvoid next() {}   // by hand\n', 0x4254B0), 'planted: hand-made code in a taken body must FAIL'
 assert _boot[1].count('static void log_(Cpu& c)') == 1 and 'set_fn(0x4254B0, log_,' in _boot[1]
 assert 'bridge::takeSettings();' in open(os.path.join(_own, 'ocean', 'field_life.cpp'), encoding='utf-8').read(), 'a sea no longer takes F8D398 when it is made'
 _br = open(os.path.join(_own, 'ocean', 'field_life_bridge.cpp'), encoding='utf-8').read()

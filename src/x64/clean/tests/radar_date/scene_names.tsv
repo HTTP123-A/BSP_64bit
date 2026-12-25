@@ -1,0 +1,29 @@
+# made by dates.py --make; see there
+# scene	name	class
+missions/newmis/ww2_denmark_strait	Suffolk	21
+missions/usn/usn_8_cape	Helena	252
+missions/usn/usn_8_cape	Boise	252
+missions/newmis/ww2_cape_esperance	Helena	252
+missions/newmis/ww2_cape_esperance	Boise	252
+missions/usn/usn_9_santa	SouthDakota	7
+missions/cotp-usn/prcpus/usn_03_battle_of_santa_cruz	South Dakota	7
+missions/cotp-usn/prcpus/usn_03_battle_of_santa_cruz	San Juan	17
+missions/usn/lomp/05_santa_cruz	South Dakota	7
+missions/usn/lomp/05_santa_cruz	San Juan	17
+missions/ijn/esmp/03_south_pacific	South Dakota	7
+missions/ijn/esmp/03_south_pacific	San Juan	17
+missions/cotp-ijn/prcpijn/prcpijn_08_defend_guadalcanal	Helena	252
+missions/cotp-usn/prcpus/usn_05_guadalcanal_1st_battle	Cleveland-class 02	252
+missions/cotp-usn/prcpus/usn_05_guadalcanal_1st_battle	Cleveland-class 01	380
+missions/cotp-usn/prcpus/usn_05_guadalcanal_1st_battle	Atlanta-class 02	17
+missions/cotp-usn/prcpus/usn_05_guadalcanal_1st_battle	Fletcher-class 01	23
+missions/cotp-usn/prcpus/usn_05_guadalcanal_1st_battle	Fletcher-class 02	23
+missions/cotp-usn/prcpus/usn_06_guadalcanal_2nd_battle	South Dakota Class 01	7
+missions/cotp-usn/prcpus/usn_06_guadalcanal_2nd_battle	South Dakota Class 02	253
+missions/ijn/esmp/04_solomon_sea	South Dakota	7
+missions/newmis/ww2_tassafaronga	Fletcher	23
+missions/newmis/ww2_tassafaronga	Minneapolis	294
+missions/newmis/ww2_tassafaronga	NewOrleans	294
+missions/newmis/ww2_tassafaronga	Honolulu	252
+missions/newmis/ww2_komandorski	Richmond	368
+missions/usn/lomp/07_komandorski	Richmond	368

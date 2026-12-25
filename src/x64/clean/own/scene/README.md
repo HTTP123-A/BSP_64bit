@@ -7,6 +7,10 @@ One module per file (`scene_*` in `../modules.json`, switches in `switches.tsv`)
 | `scene_walk.cpp` | `hot_scene` | the walk over the scene tree of one view: which nodes can be seen, and one draw entry for every visible surface, sorted into its batch. |
 | `animation.cpp` | `scene_animation` | moving parts of models: the curves of a track, the pose of a node, and reading them from the model file. |
 | `node_file.cpp` | `scene_node_file` | reading the structured files (models, scenes): thin wrapper around the game's reader. |
+| `structured_reader.cpp` | `scene_structured_reader` | the reader below node_file.cpp: raw bytes, floats and the first word of a part of a structured file, closing a part, and the writer. |
+| `memory_streams.cpp` | `scene_memory_streams` | a file that lies in memory as a whole, read like any other stream; making one from a stream, a range of it or a block of bytes. |
+| `stream_words.cpp` | `scene_stream_words` | reading one 16-bit number from a stream of any kind (the font files are made of them). |
+| `scene_tokenizer.cpp` | `scene_tokenizer` | the text of a scene, effect or settings file cut into tokens: the byte to come, the token to come, taking either. |
 | `resources.cpp` | `scene_resources` | a loaded model file (Resource) and its use in the scene (ResourceInstance): making, reading the hierarchy, finding the items of a node, ending. |
 | `resource_manager.cpp` | `scene_resource_manager` | the list of loaded model files and of the parsers that read them, the registry of generated resources. |
 | `visibility.cpp` | `scene_visibility` | showing and hiding: terrain nodes against a plane of the camera, units, distant soldiers, and the people and cars that exist only while the camera sees their pl |

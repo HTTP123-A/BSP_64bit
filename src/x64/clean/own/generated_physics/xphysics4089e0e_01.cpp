@@ -38,26 +38,6 @@ Object_2* LegacySboString_GrowAllocation(LegacySboString* self, s32 newSize, s32
     return allocateBytes;
 }
 
-// 408B60
-Object_2* LegacySboString_AllocateBytes(u32 bytes) {
-    u32 local{};
-    local = bytes;
-    u32 local2 = local;
-    if (local2 == 0u) {
-        local2 = 0u;
-    }
-    else if (0xFFFFFFFFu / local2 == 0u) {
-        local = 0u;
-        struct { Exception_std part; u8 rest[8]; } exception_std_{};
-        Exception_std& exception_std = exception_std_.part;
-        exe::exception(&exception_std, &local);
-        exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
-        return {};
-    }
-    return as<Object_2>(allocate(local2));
-}
-
 // 42A7E0
 bool Plane_IsOnGround(Plane* self) {
     const s32 value_900 = game::planes::statusOf(as<game::planes::Plane>(self)).state;
@@ -137,7 +117,6 @@ s32 PlaneCockpitCamera_GetChaseMatrix(PlaneCockpitCamera* self, s32 arg1) {
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_LegacySboString_GrowAllocation), "auto_physics", "LegacySboString_GrowAllocation", GAME_MEMBER(LegacySboString_GrowAllocation)},
-    {EXE_ROW(fn::other::BSP_LegacySboString_AllocateBytes), "auto_physics", "LegacySboString_AllocateBytes", GAME_STDCALL(LegacySboString_AllocateBytes)},
     {EXE_ROW(fn::planes::isOnGround), "auto_physics", "Plane_IsOnGround", GAME_MEMBER(Plane_IsOnGround)},
     {EXE_ROW(fn::physics::PlaneChaseCamera_OnObservedReleased), "auto_physics", "PlaneChaseCamera_OnObservedReleased", GAME_MEMBER(PlaneChaseCamera_OnObservedReleased)},
     {EXE_ROW(fn::planes::BSP_PlaneChaseCamera_SetTarget), "auto_physics", "PlaneChaseCamera_SetTarget", GAME_MEMBER(PlaneChaseCamera_SetTarget)},
@@ -147,7 +126,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::physics::PlaneCockpitCamera_GetLookFrame), "auto_physics", "PlaneCockpitCamera_GetLookFrame", GAME_MEMBER(PlaneCockpitCamera_GetLookFrame)},
     {EXE_ROW(fn::physics::PlaneCockpitCamera_GetChaseMatrix), "auto_physics", "PlaneCockpitCamera_GetChaseMatrix", GAME_MEMBER(PlaneCockpitCamera_GetChaseMatrix)},
 };
-extern "C" const x32::Fn k3a_00408B60 = GAME_STDCALL(LegacySboString_AllocateBytes); extern "C" void k3_00408B60(x32::Cpu& c) { k3a_00408B60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0042AAF0 = GAME_MEMBER(PlaneChaseCamera_SetTarget); extern "C" void k3_0042AAF0(x32::Cpu& c) { k3a_0042AAF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0042CB30 = GAME_MEMBER(AirfieldCamera_Setup); extern "C" void k3_0042CB30(x32::Cpu& c) { k3a_0042CB30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004089E0 = GAME_MEMBER(LegacySboString_GrowAllocation); extern "C" void k3_004089E0(x32::Cpu& c) { k3a_004089E0(c); }   // K3 direct target

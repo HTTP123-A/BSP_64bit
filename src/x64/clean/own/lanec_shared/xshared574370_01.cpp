@@ -45,11 +45,6 @@ at57C558:
     c.esp = entry + 8; return;
 }
 
-// 57CF10
-s32 LoadingScreen_CollectChildren(LoadingScreen* self, s32 arg1) {
-    return exe::function_4D6790(arg1, &self->page);
-}
-
 // 57D3A0
 void function_57D3A0() {
 
@@ -298,7 +293,6 @@ void function_5A15D0(Object_26* self) {
 x32::Rep rows[] = {
     {s32(game::exe::fn::shared::fn_574370), "lanec_shared", "sub_574370", enter_574370},
     {s32(game::exe::fn::shared::fn_57C540), "lanec_shared", "sub_57C540", enter_57C540},
-    {EXE_ROW(fn::shared::LoadingScreen_CollectChildren), "lanec_shared", "LoadingScreen_CollectChildren", GAME_MEMBER(LoadingScreen_CollectChildren)},
     {EXE_ROW(fn::shared::function_57D3A0), "lanec_shared", "function_57D3A0", GAME_STDCALL(function_57D3A0)},
     {EXE_ROW(fn::other::STL_Tree_Max_IsNil29D_0057efd0), "lanec_shared", "STL_Tree_Max_IsNil29D", GAME_MEMBER(STL_Tree_Max_IsNil29D)},
     {EXE_ROW(fn::app::TMPL_Pod8_UninitCopy_00582ed0), "lanec_shared", "TMPL_Pod8_UninitCopy", GAME_REGISTERS(TMPL_Pod8_UninitCopy)},

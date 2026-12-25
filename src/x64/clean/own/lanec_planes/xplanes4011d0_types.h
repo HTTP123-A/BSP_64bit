@@ -14,7 +14,6 @@ struct ActuatorBlock;
 struct Object_7;
 struct Object_8;
 struct Object_9;
-struct ShadowTextureHolder;
 struct Math;
 struct ShipAi;
 struct CommandTarget;
@@ -37,20 +36,8 @@ struct Vector3;
 struct Object_30;
 struct Object_31;
 struct Object_32;
-struct Object_34;
-struct Recon;
-struct Entity;
-struct Object_36;
-struct Object_37;
-struct GameplayModifiers;
-struct Object_39;
-struct Object_40;
-struct Object_41;
-struct Object_42;
-struct Object_43;
 struct RetainedReference;
 struct Object_45;
-struct ShadowCommand;
 struct RenderTextureSurfaceOwner;
 struct Object_48;
 struct Object_49;
@@ -124,11 +111,6 @@ struct Object_9 {
     s32 field_4;
 };
 static_assert(sizeof(Object_9) == 0x8);
-struct ShadowTextureHolder {
-    u8 unknown_0[0x8];
-    s32 field_8;
-};
-static_assert(sizeof(ShadowTextureHolder) == 0xC);
 struct Math {
     float field_0;
 };
@@ -286,94 +268,6 @@ struct Object_32 {
     float field_520;
 };
 static_assert(sizeof(Object_32) == 0x524);
-struct Object_34 {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Object_34) == 0x4);
-struct Recon {
-    u8 unknown_0[0x54];
-    s32 field_54;
-    u8 unknown_58[0x70];
-    u8 field_C8;
-    u8 unknown_C9[0x33];
-    float field_FC;
-    u8 unknown_100[0x4];
-    float field_104;
-    u8 unknown_108[0xDC];
-    Object_34 field_1E4;
-    u8 unknown_1E8[0x350];
-    Ref<Object_36> field_538;
-};
-static_assert(sizeof(Recon) == 0x53C);
-struct Entity {
-    u8 unknown_0[0xC8];
-    u8 worldIsFresh;
-    u8 unknown_C9[0x33];
-    float worldPosition;
-    u8 unknown_100[0x4];
-    float field_104;
-    u8 unknown_108[0xDC];
-    Ref<Object_41> field_1E4;
-    u8 unknown_1E8[0x350];
-    Ref<Object_37> unitClass;
-};
-static_assert(sizeof(Entity) == 0x53C);
-struct Object_36 {
-    u8 unknown_0[0x70];
-    s32 classId;
-    u8 unknown_74[0x40];
-    s32 field_B4;
-};
-static_assert(sizeof(Object_36) == 0xB8);
-struct Object_37 {
-    u8 unknown_0[0x70];
-    s32 classId;
-    u8 unknown_74[0x44];
-    float field_B8;
-};
-static_assert(sizeof(Object_37) == 0xBC);
-struct GameplayModifiers {
-    u8 unknown_0[0x118];
-    s32 field_118;
-};
-static_assert(sizeof(GameplayModifiers) == 0x11C);
-struct Object_39 {
-    u8 unknown_0[0x21C4];
-    Ref<Object_40> field_21C4;
-};
-static_assert(sizeof(Object_39) == 0x21C8);
-struct Object_40 {
-    u8 unknown_0[4];
-    float hour, morningStart, morningEnd, eveningStart, eveningEnd, night, fireMax;
-    u8 unknown_20[0x14];
-    float weather;
-    u8 unknown_38[0x3C];
-    float field_74;
-    float field_78;
-};
-static_assert(sizeof(Object_40) == 0x7C);
-struct Object_41 {
-    u8 unknown_0[0x4];
-    s32 field_4;
-};
-static_assert(sizeof(Object_41) == 0x8);
-struct Object_42 {
-    Ref<Object_43> field_0;
-    s32 field_4;
-};
-static_assert(sizeof(Object_42) == 0x8);
-struct Object_43 {
-    u8 unknown_0[0x4];
-    float field_4;
-    float field_8;
-    float field_C;
-    u32 field_10;
-    float field_14;
-    u8 field_18;
-    u8 unknown_19[0x3];
-    u32 field_1C;
-};
-static_assert(sizeof(Object_43) == 0x20);
 struct RetainedReference {
     Ref<Object_45> field_0;
 };
@@ -383,13 +277,6 @@ struct Object_45 {
     s32 field_4;
 };
 static_assert(sizeof(Object_45) == 0x8);
-struct ShadowCommand {
-    u8 unknown_0[0x4];
-    s32 field_4;
-    u8 unknown_8[0x20];
-    s32 field_28;
-};
-static_assert(sizeof(ShadowCommand) == 0x2C);
 struct RenderTextureSurfaceOwner {
     u8 unknown_0[0xC];
     s32 field_C;

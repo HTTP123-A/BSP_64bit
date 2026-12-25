@@ -73,7 +73,7 @@ inline Vec3* STL_inst(Word self, Word a1, Word a2) { return callVia<Vec3*>(k3_00
 inline SoldierFakeEffect* SoldierFakeEffect_ConstructFromLua(Word self, Word a1) { return callVia<SoldierFakeEffect*>(k3_00487770, game::exe::fn::script::BSP_SoldierFakeEffect_ConstructFromLua, self, {a1}); }
 inline s32 NamedClassBase_ReadLua(Word self, Word a1) { return callVia<s32>(k3_0048F670, game::exe::fn::script::NamedClassBase_ReadLua_0048F670, self, {a1}); }
 inline s32 TrafficRecord_ApplyProperties(Word self, Word a1) { return callVia<s32>(k3_0049CF80, game::exe::fn::other::BSP_TrafficRecord_ApplyProperties, self, {a1}); }
-inline s32 LuaMachine_RunString(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_006B8AD0, game::exe::fn::script::BSP_LuaMachine_RunString, self, {a1, a2, a3, a4}); }
+inline s32 LuaMachine_RunString(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_006B8AD0, game::exe::fn::script::runString, self, {a1, a2, a3, a4}); }
 inline s32 GameResource_LookupNamedPointGroup(Word self, Word a1, Word a2) { return callVia<s32>(k3_00718870, game::exe::fn::files::BSP_GameResource_LookupNamedPointGroup, self, {a1, a2}); }
 inline GameResource* Resource_LoadWithGameFactory(Word self) { return callVia<GameResource*>(k3_007188A0, game::exe::fn::effect::load, self); }
 inline Ref<Object_12>* EffectHandle_Acquire(Word self, Word edx_, Word a1) { return callRegistersVia<Ref<Object_12>*>(k3_00870CD0, game::exe::fn::units::effectByName, self, edx_, {a1}); }

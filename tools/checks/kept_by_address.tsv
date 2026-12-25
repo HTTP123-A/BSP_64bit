@@ -1,0 +1,72 @@
+# file under own/	table	what empties it (kept_by_address.py)
+ai/attack_ctl_torpedo_run.cpp	memos	read: an entry not asked for 1 s, or from a later time, starts anew
+ai/bomb_dodge.cpp	aims	read: own/shared/mission_end.h, its register empties it (kMissionEnd)
+ai/bomb_dodge.cpp	helms	read: own/shared/mission_end.h, its register empties it (kMissionEnd)
+ai/bot_state_dive_bomb_aim_glide_tick.cpp	memos	read: an entry not asked for 1 s, or from a later time, starts anew
+ai/bot_state_dive_bomb_aim_glide_tick.cpp	pushMemos	read: an entry not asked for 1 s, or from a later time, starts anew
+ai/helm_law.cpp	lastHits	read: own/shared/mission_end.h, its register empties it (kMissionEnd)
+ai/helm_law.cpp	memories	read: the number of the ship is compared; after a restart (same number, same place) the turn rate is measured anew at the second step, the times serve a test only
+ai/helm_law.cpp	tested	read: only the lines HELM ISLAND of a test read it
+ai/tactics.cpp	g_bombers	read: own/shared/mission_end.h, its register empties it (kMissionEnd)
+ai/tactics.cpp	g_closedUp	read: own/shared/mission_end.h, its register empties it (kMissionEnd)
+ai/tactics.cpp	g_groups	read: made anew at every step or decision, nothing is asked of it before
+ai/tactics.cpp	g_hurt	read: own/shared/mission_end.h, its register empties it (kMissionEnd)
+ai/tactics.cpp	g_index	read: made anew at every step or decision, nothing is asked of it before
+ai/tactics.cpp	g_known	read: made anew at every step or decision, nothing is asked of it before
+ai/tactics.cpp	g_peerIndex	read: made anew at every step or decision, nothing is asked of it before
+ai/tactics.cpp	g_state	read: own/shared/mission_end.h, its register empties it (kMissionEnd)
+ai/tactics.cpp	joined	read: made anew when the clock goes back (every step asks) or at every decision
+ai/tactics.cpp	orders	read: made anew when the clock goes back (every step asks) or at every decision
+ai/tactics.cpp	shapes	read: made anew when the clock goes back (every step asks) or at every decision
+fx/flags.cpp	rests	worldsEnded
+fx/flags.cpp	times	read: counts the lines of the log, nothing else
+fx/flags.cpp	tracks	worldsEnded
+fx/flak_splash.h	classes	forgetClasses
+fx/muzzle_blast.h	calibres	read: racks/launch.cpp classOfId writes every class anew when it is made, 0 for one without a row
+fx/night_light.cpp	watch	read: the frame of every mission begins at time 0, where all of it is cleared
+fx/ship_wake.cpp	courses	read: an entry not seen for 600 frames goes, a jump of the place starts anew
+fx/ship_wake.cpp	history	read: every frame drops what is older than 2.5 s or from a later time
+menu/aids/aa_aids.cpp	found	read: lives in one call
+menu/aids/aa_aids.cpp	g_held	read: own/shared/mission_end.h, its register empties it (kMissionEnd)
+menu/aids/aa_aids.h	told_	read: part of the warner that aa_aids.cpp makes anew at the end of a mission
+mission/achievements.cpp	planeKills	read: lives in one call
+mission/achievements.cpp	torpedoHits	read: lives in one call
+planes/airgroup.cpp	g_bases	read: cleared when the time runs back (every step asks), the owner is checked and a gap of 3 s starts anew
+planes/arrest.h	runs	read: a run older than 50 steps goes, a plane that ends takes its own away
+planes/flaps.h	lines	read: counts the lines of the log, nothing else
+planes/flaps.h	planes	read: the destructor of the plane takes it away (plane_unit_instance_destruct.cpp)
+scene/scene_walk.cpp	views	read: the choice of the last picture for a node, at the most one level of detail off for one picture
+scene/sprite_bounds.h	buffers	read: the bounds are written with every filling of the buffer, before the draw that reads them
+shared/mesh_streams.cpp	extra	read: the destructor of the mesh takes it away
+shared/observers.cpp	all	read: the game takes the links away with either end
+shared/observers.cpp	hosts	read: the watcher takes itself away
+ships/damage_model.h	byClass	forgetClasses
+ships/damage_model.h	byShip	read: forgetWorths empties it, called by racks/launch.cpp at the end of a mission and by forgetClasses
+ships/deck_crew.cpp	g_classes	read: the number of the class and what the plan was made of are compared at every use (planOf, intact)
+ships/deck_crew.cpp	g_fireSets	worldsEnded
+ships/deck_crew.cpp	g_fireShips	worldsEnded
+ships/deck_crew.cpp	g_groups	worldsEnded
+ships/deck_crew.cpp	g_paths	worldsEnded
+ships/deck_crew.cpp	g_sections	worldsEnded
+ships/deck_crew.cpp	g_ships	worldsEnded
+ships/deck_crew.h	rank	read: part of the ranker that deck_crew.cpp makes anew
+ships/deck_crew.h	seen	read: part of the ranker that deck_crew.cpp makes anew
+ships/deck_crew.h	ships	read: part of the cap that deck_crew.cpp makes anew
+ships/detection.cpp	pairs	read: keyed by numbers of classes, for the lines of the log
+ships/hits.cpp	notes	read: holds for the same time only
+ships/settlements.h	all	read: the craft takes it away when it is made and when it ends
+ships/sonar_arc.h	of	read: an entry not asked for a while (kGap), or from a later time, starts anew
+ships/sub_oxygen.h	boats	read: an entry from a later time or older than kForgetSeconds counts as none
+ships/sub_realism.h	of	forgetUnits
+weapons/bomb_sight.cpp	g_shapes	read: own/shared/mission_end.h, its register empties it (kMissionEnd)
+weapons/gunnery_log.h	fired	read: counts the lines of the log, nothing else
+weapons/parts/weapon_groups.h	chosenTypes	worldsEnded
+weapons/parts/weapon_groups.h	table	worldsEnded
+weapons/realism.h	firesLong	forgetUnits
+weapons/realism.h	longOf	forgetClasses
+weapons/shell_kinds.h	chosen	forgetUnits
+weapons/shell_kinds.h	families	forgetClasses
+weapons/shell_kinds.h	guns	forgetUnits
+weapons/shell_trails.h	classes	forgetClasses
+weapons/torpedo_sight.h	classes	forgetClasses
+weapons/torpedo_sight.h	tracks	read: an entry older than kForgetSeconds or from a later time goes

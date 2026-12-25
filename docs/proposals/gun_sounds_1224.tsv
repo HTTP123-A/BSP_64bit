@@ -1,0 +1,871 @@
+# weapon	mm	kind	real gun	Effects row	sound (event ~ tag = bank ~ tag of the layer)	source of the wave	sound before	note
+device 1/1	355.6	gun	14 in/45 Mark VII	7	muzzle_14_inch	recipe heavy	=	
+device 2/1	355.6	gun	14 in/45 Mark VII	7	muzzle_14_inch	recipe heavy	=	
+device 3/1	133.35	gun	5.25 in/50 QF Mark I	504	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_140mm.fsb	
+device 3/2	133.35	gun	5.25 in/50 QF Mark I	504	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_140mm.fsb	
+device 4/1	381	gun	15 in/42 Mark I	819	muzzle_14_inch	recipe heavy	muzzle_nagato.fsb	
+device 5/1	381	gun	15 in/42 Mark I	819	muzzle_14_inch	recipe heavy	muzzle_nagato.fsb	
+device 6/1	114.3	gun	4.5 in/45 QF Mark III twin	501	muzzle_5_inch	pack 127mm, cut at 6 s before the click	muzzle_5_inch2.fsb	
+device 6/2	114.3	gun	4.5 in/45 QF Mark III twin	501	muzzle_5_inch	pack 127mm, cut at 6 s before the click	muzzle_5_inch2.fsb	
+device 7/1	355.6	gun	14 in/45 (New York class)	7	muzzle_14_inch	recipe heavy	=	
+device 8/1	183	hedgehog	Hedgehog 7.2 in (Function DEPTHCHARGELAUNCHER)	803	muzzle_depthchargerelease	game wave	muzzle_5_inch	
+device 9/1	203.2	gun	8 in/55 Mark 14	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 10/1	203.2	gun	8 in/50 Mark VIII (York)	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 11/1	152.4	gun	6 in/47 Mark 16 (Cleveland, Brooklyn)	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 12/1	127	gun	5 in/38 twin	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 12/2	127	gun	5 in/38 twin	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 13/1	150	gun	Bofors 15 cm/50 Mark 9 (De Ruyter)	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 14/1	150	gun	Bofors 15 cm/50 Mark 10 (De Ruyter)	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 15/1	127	gun	5 in/38 single	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 15/2	127	gun	5 in/38 single	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 16/1	0	bombplatform	Torpedo platform Fido	49	muzzle_bombrelease	game wave	=	
+device 17/1	101.6	gun	4 in/50 twin shielded	501	muzzle_5_inch	pack 127mm, cut at 6 s before the click	muzzle_5_inch2.fsb	
+device 18/1	101.6	gun	US submarine deck gun: 4 in/50 model, fires a 3 in/50 shell, Gato had 3, 4 or 5 in	806	muzzle_5_inch	pack 127mm, cut at 6 s before the click	muzzle_6_inch.fsb	
+device 19/1	101.6	gun	4 in/50 deck gun (light coastal artillery)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 20/1	127	gun	5 in/25 AA single (US ships; also stands in for 5 in/38)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 21/1	120	rocket	12 cm AA rocket launcher by name and bullet; model is a single deck gun, Akagi had 12 cm/45 guns there	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	allowed: the 4.7" AA rocket device stands on Akagi in place of her 12 cm guns
+device 22/1	0	bombplatform	Rocket platform Tiny Tim	49	muzzle_bombrelease	game wave	=	
+device 23/1	460	gun	46 cm/45 Type 94	8	muzzle_jamato	recipe heavy (clip repaired)	=	
+device 23/2	460	gun	46 cm/45 Type 94	8	muzzle_jamato	recipe heavy (clip repaired)	=	
+device 24/1	155	gun	15.5 cm/60 3rd Year	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 24/2	155	gun	15.5 cm/60 3rd Year	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 25/1	355.6	gun	36 cm/45 41st Year	7	muzzle_14_inch	recipe heavy	=	
+device 25/2	355.6	gun	36 cm/45 41st Year	7	muzzle_14_inch	recipe heavy	=	
+device 26/1	355.6	gun	36 cm/45 41st Year	7	muzzle_14_inch	recipe heavy	=	
+device 26/2	355.6	gun	36 cm/45 41st Year	7	muzzle_14_inch	recipe heavy	=	
+device 27/1	152.4	gun	15 cm/50 41st Year casemate (Haruna)	802	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_5_inch	
+device 28/1	203.2	gun	20.3 cm/50 3rd Year No. 2	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 28/2	203.2	gun	20.3 cm/50 3rd Year No. 2	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 29/1	203.2	gun	20.3 cm/50 3rd Year No. 2	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 29/2	203.2	gun	20.3 cm/50 3rd Year No. 2	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 30/1	140	gun	14 cm/50 3rd Year (Kuma, Sendai)	504	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_140mm.fsb	
+device 31/1	127	gun	12.7 cm/50 3rd Year	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 31/2	127	gun	12.7 cm/50 3rd Year	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 32/1	127	gun	fortress casemate without a model, fires the 5 in/38 shell	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 33/1	140	gun	14 cm/40 11th Year submarine gun (Type VII: 8.8 cm, California 1941: 5 in/51)	504	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_140mm.fsb	
+device 34/1	127	gun	12.7 cm/40 Type 89 (Japanese flak gun)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 34/2	127	gun	12.7 cm/40 Type 89 (Japanese flak gun)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 35/1	127	gun	Japanese land flak gun, taken as 12.7 cm/40 Type 89	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 36/1	25	cannon	25 mm/60 Type 96	747	muzzle_50calaa~t96	Type 96 25 mm single shots from our Oerlikon end wave, recipe aa25 (Effects 747)	=	
+device 37/1	120	gun	12 cm/45 10th Year (Japanese coastal gun)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 38/1	406.4	gun	16 in/45 Mark 6	503	muzzle_14_inch~16in	recipe heavy	muzzle_nagato.fsb	
+device 39/1	20	cannon	20 mm/70 Oerlikon	29	muzzle_oerlikon	recipe aa20 on loop and end	=	
+device 40/1	20	cannon	20 mm/70 Oerlikon	29	muzzle_oerlikon	recipe aa20 on loop and end	=	
+device 41/1	28	cannon	1.1 in/75 quad (28 mm)	26	muzzle_50calaa	game wave	=	
+device 42/1	40	cannon	40 mm/56 Bofors	31	muzzle_bofors	pack Bofors 40MM, 3 variants	=	
+device 43/1	12.7	mg	.50 in Browning M2	28	muzzle_heavy_fightergun	recipe air on loop and end	=	
+device 44/1	12.7	mg	.50 in Browning M2	28	muzzle_heavy_fightergun	recipe air on loop and end	=	
+device 45/1	25	cannon	25 mm/60 Type 96 (named 25(13) mm)	747	muzzle_50calaa~t96	Type 96 25 mm single shots from our Oerlikon end wave, recipe aa25 (Effects 747)	=	
+device 46/1	25	cannon	25 mm/60 Type 96	747	muzzle_50calaa~t96	Type 96 25 mm single shots from our Oerlikon end wave, recipe aa25 (Effects 747)	=	
+device 47/1	25	cannon	25 mm/60 Type 96	747	muzzle_50calaa~t96	Type 96 25 mm single shots from our Oerlikon end wave, recipe aa25 (Effects 747)	=	
+device 48/1	25	cannon	25 mm/60 Type 96	747	muzzle_50calaa~t96	Type 96 25 mm single shots from our Oerlikon end wave, recipe aa25 (Effects 747)	=	
+device 49/1	127	gun	12.7 cm/40 Type 89	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 49/2	127	gun	12.7 cm/40 Type 89	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 50/1	127	gun	12.7 cm/40 Type 89	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 51/1	127	gun	12.7 cm/40 Type 89	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 51/2	127	gun	12.7 cm/40 Type 89	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 52/1	12.7	mg	.50 in Browning M2 model (named 7.7 mm)	28	muzzle_heavy_fightergun	recipe air on loop and end	=	
+device 53/1	127	gun	12.7 cm/40 Type 89	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 53/2	127	gun	12.7 cm/40 Type 89	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 54/1	0	depthcharge	DC Launcher US DD	51	muzzle_depthchargerelease	game wave	=	
+device 55/1	0	depthcharge	DC Launcher US PT	51	muzzle_depthchargerelease	game wave	=	
+device 56/1	127	rocket	5 in bombardment rocket (LSM)	379	muzzle_bombardment	game wave	=	
+device 57/1	0	depthcharge	DC Launcher JP DD	51	muzzle_depthchargerelease	game wave	=	
+device 58/1	0	depthcharge	DC Launcher JP PT	51	muzzle_depthchargerelease	game wave	=	
+device 59/1	0	bombplatform	Rocket platform 5'' HVAR	342	muzzle_rocket_start	game wave	=	
+device 60/1	0	bombplatform	Rocket platform R4M AA	342	muzzle_rocket_start	game wave	=	
+device 61/1	0	torpedo	Torpedo Launcher US (PT)	57	muzzle_torpedolaunchsurface	game wave	=	
+device 61/1	0	torpedo	Torpedo Launcher US (PT)	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 62/1	0	torpedo	Torpedo Tube 2X US	57	muzzle_torpedolaunchsurface	game wave	=	
+device 62/1	0	torpedo	Torpedo Tube 2X US	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 63/1	0	torpedo	Torpedo Tube 3X US	57	muzzle_torpedolaunchsurface	game wave	=	
+device 63/1	0	torpedo	Torpedo Tube 3X US	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 64/1	0	depthcharge	DC Launcher US K-Gun	51	muzzle_depthchargerelease	game wave	=	
+device 65/1	0	torpedo	Torpedo Tube 5X US	57	muzzle_torpedolaunchsurface	game wave	=	
+device 65/1	0	torpedo	Torpedo Tube 5X US	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 66/1	0	torpedo	Torpedo Launcher Sub US	55	muzzle_torpedolaunchsurface	game wave	=	
+device 66/1	0	torpedo	Torpedo Launcher Sub US	55	muzzle_torpedolaunchunderwater	game wave	=	
+device 67/1	0	torpedo	Torpedo Launcher JP (PT)	57	muzzle_torpedolaunchsurface	game wave	=	
+device 67/1	0	torpedo	Torpedo Launcher JP (PT)	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 68/1	0	torpedo	Torpedo Tube 2X JP	57	muzzle_torpedolaunchsurface	game wave	=	
+device 68/1	0	torpedo	Torpedo Tube 2X JP	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 69/1	0	torpedo	Torpedo Tube 3X JP	57	muzzle_torpedolaunchsurface	game wave	=	
+device 69/1	0	torpedo	Torpedo Tube 3X JP	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 70/1	0	torpedo	Torpedo Tube Closed 4X JP	57	muzzle_torpedolaunchsurface	game wave	=	
+device 70/1	0	torpedo	Torpedo Tube Closed 4X JP	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 71/1	0	torpedo	Torpedo Tube Closed 3X JP	57	muzzle_torpedolaunchsurface	game wave	=	
+device 71/1	0	torpedo	Torpedo Tube Closed 3X JP	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 72/1	0	torpedo	Torpedo Tube 4X JP	57	muzzle_torpedolaunchsurface	game wave	=	
+device 72/1	0	torpedo	Torpedo Tube 4X JP	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 73/1	0	torpedo	Torpedo Launcher Sub JP	55	muzzle_torpedolaunchsurface	game wave	=	
+device 73/1	0	torpedo	Torpedo Launcher Sub JP	55	muzzle_torpedolaunchunderwater	game wave	=	
+device 74/1	0	torpedo	Torpedo Tube 5X JP (Shimakaze)	57	muzzle_torpedolaunchsurface	game wave	=	
+device 74/1	0	torpedo	Torpedo Tube 5X JP (Shimakaze)	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 75/1	0	bombplatform	Torpedo platform US weak	49	muzzle_bombrelease	game wave	=	
+device 76/1	0	bombplatform	Torpedo platform UK	49	muzzle_bombrelease	game wave	=	
+device 77/1	0	bombplatform	DC platform US	49	muzzle_bombrelease	game wave	=	
+device 78/1	0	bombplatform	Bomb platform 1000lbs US	49	muzzle_bombrelease	game wave	=	
+device 79/1	0	bombplatform	Bomb platform 450lbs US	49	muzzle_bombrelease	game wave	=	
+device 80/1	0	bombplatform	Bomb platform 200lbs US	49	muzzle_bombrelease	game wave	=	
+device 81/1	0	bombplatform	Bomb platform 100lbs US	49	muzzle_bombrelease	game wave	=	
+device 82/1	0	bombplatform	Bomb platform Incendiary US	49	muzzle_bombrelease	game wave	=	
+device 83/1	0	bombplatform	Gunnery target platform	49	muzzle_bombrelease	game wave	=	
+device 84/1	355.6	gun	fortress heavy gun without a model, fires the 14 in/45 shell	800	muzzle_14_inch	recipe heavy	muzzle_5_inch	
+device 85/1	0	bombplatform	Torpedo platform Japan weak	49	muzzle_bombrelease	game wave	=	
+device 86/1	0	bombplatform	DC platform Japan	49	muzzle_bombrelease	game wave	=	
+device 87/1	0	bombplatform	Bomb platform 500kg JP	49	muzzle_bombrelease	game wave	=	
+device 88/1	0	bombplatform	Bomb platform 250kg JP	49	muzzle_bombrelease	game wave	=	
+device 89/1	0	bombplatform	Bomb platform 100kg JP	49	muzzle_bombrelease	game wave	=	
+device 90/1	0	bombplatform	Bomb platform 50kg JP	49	muzzle_bombrelease	game wave	=	
+device 91/1	0	bombplatform	Bomb platform Incendiary JP	49	muzzle_bombrelease	game wave	=	
+device 92/1	0	bombplatform	Bomb platform 800kg JP	49	muzzle_bombrelease	game wave	=	
+device 104/1	12.7	mg	.50 in Browning model, .30 in bullet (Dauntless and Helldiver had .30 twins)	385	muzzle_jp_gunner	the game wave, turned down 13 dB as heard (a rear gunner was louder than a 14" gun)	=	
+device 105/1	12.7	mg	.50 in Browning, Avenger turret	385	muzzle_jp_gunner	the game wave, turned down 13 dB as heard (a rear gunner was louder than a 14" gun)	=	
+device 106/1	12.7	mg	.50 in Browning M2 (B-17, B-24)	27	muzzle_light_fightergun	recipe air on loop and end	=	
+device 107/1	12.7	mg	.50 in Browning M2 (B-17, B-24)	27	muzzle_light_fightergun	recipe air on loop and end	=	
+device 108/1	12.7	mg	.50 in Browning M2 (B-17, B-24)	27	muzzle_light_fightergun	recipe air on loop and end	=	
+device 109/1	12.7	mg	.50 in Browning M2 (B-17, B-24)	27	muzzle_light_fightergun	recipe air on loop and end	=	
+device 110/1	7.7	mg	7.7 mm rear gun (model of a 13 mm MG 131)	385	muzzle_jp_gunner	the game wave, turned down 13 dB as heard (a rear gunner was louder than a 14" gun)	=	
+device 111/1	101.6	gun	4 in/50 open mount (Clemson)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 112/1	12.7	mg	.50 in Browning M2 (B-25)	385	muzzle_jp_gunner	the game wave, turned down 13 dB as heard (a rear gunner was louder than a 14" gun)	=	
+device 113/1	127	gun	5 in/25 model (US coastal gun)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 113/2	127	gun	5 in/25 model (US coastal gun)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 114/1	20	cannon	20 mm Type 99 turret (Betty); bullet is 20 mm too	816	muzzle_us_20mm	game wave	muzzle_jp_gunner	
+device 115/1	0	bombplatform	Torpedo platform US strong	49	muzzle_bombrelease	game wave	=	
+device 116/1	127	gun	Japanese flak gun model, 5 in bullet (command building)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 117/1	127	gun	12.7 cm/40 Type 89 (command building)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 117/2	127	gun	12.7 cm/40 Type 89 (command building)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 118/1	127	gun	heavy AA of the command building, fires the 5 in/38 shell (4 in/50 model)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 118/2	127	gun	heavy AA of the command building, fires the 5 in/38 shell (4 in/50 model)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 119/1	0	bombplatform	Bomb platform 1600lbs US	49	muzzle_bombrelease	game wave	=	
+device 120/1	510	gun	51 cm/45 Type 98 (planned)	8	muzzle_jamato	recipe heavy (clip repaired)	=	
+device 120/2	510	gun	51 cm/45 Type 98 (planned)	8	muzzle_jamato	recipe heavy (clip repaired)	=	
+device 121/1	20	cannon	20 mm Type 99 dorsal turret (G5N); fires the .50 bullet	816	muzzle_us_20mm	game wave	muzzle_jp_gunner	
+device 122/1	0	bombplatform	Torpedo platform Japan strong	49	muzzle_bombrelease	game wave	=	
+device 123/1	152.4	gun	15 cm/50 41st Year (Agano)	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 123/2	152.4	gun	15 cm/50 41st Year (Agano)	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 124/1	152.4	gun	15 cm/50 41st Year (Agano)	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 125/1	0	bombplatform	Multiple Shinden Rocket platform R4M AA	342	muzzle_rocket_start	game wave	=	
+device 126/1	0	bombplatform	Multiple Kikka Rocket platform R4M AA	342	muzzle_rocket_start	game wave	=	
+device 127/1	0	bombplatform	Multiple Corsair Rocket platform 5'' HVAR	342	muzzle_rocket_start	game wave	=	
+device 128/1	0	bombplatform	Multiple Avenger Rocket platform 5'' HVAR	342	muzzle_rocket_start	game wave	=	
+device 129/1	0	depthcharge	MISSION - USN03 - Puffin DC	51	muzzle_depthchargerelease	game wave	=	
+device 130/1	139.7	gun	Hermes: 5.5 in/50; Bogue uses the same device for a 5 in/38	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	allowed: Bogue 5"/51 and Hermes 5.5" share the device: the 5" sound is right for one, 13 mm off for the other
+device 130/2	139.7	gun	Hermes: 5.5 in/50; Bogue uses the same device for a 5 in/38	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	allowed: Bogue 5"/51 and Hermes 5.5" share the device: the 5" sound is right for one, 13 mm off for the other
+device 131/1	100	gun	10 cm/65 Type 98	501	muzzle_5_inch	pack 127mm, cut at 6 s before the click	muzzle_5_inch2.fsb	
+device 131/2	100	gun	10 cm/65 Type 98	501	muzzle_5_inch	pack 127mm, cut at 6 s before the click	muzzle_5_inch2.fsb	
+device 132/1	25	cannon	25 mm/60 Type 96	747	muzzle_50calaa~t96	Type 96 25 mm single shots from our Oerlikon end wave, recipe aa25 (Effects 747)	=	
+device 133/1	355.6	gun	invented coastal battery, fires a 36 cm shell	7	muzzle_14_inch	recipe heavy	=	
+device 134/1	406.4	gun	16 in/50 model (huge battery turret)	503	muzzle_14_inch~16in	recipe heavy	muzzle_nagato.fsb	
+device 135/1	12.7	mg	.50 in Browning M2 (B-29)	28	muzzle_heavy_fightergun	recipe air on loop and end	=	
+device 136/1	12.7	mg	.50 in Browning M2 (B-29)	28	muzzle_heavy_fightergun	recipe air on loop and end	=	
+device 137/1	12.7	mg	.50 in Browning M2 (B-29)	28	muzzle_heavy_fightergun	recipe air on loop and end	=	
+device 143/1	0	bombplatform	Kamikaze platform	49	muzzle_bombrelease	game wave	=	
+device 144/1	0	bombplatform	Minisub platform	57	muzzle_torpedolaunchsurface	game wave	=	
+device 144/1	0	bombplatform	Minisub platform	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 146/1	7.7	mg	7.7 mm hand guns (G5N; the tail gun was 20 mm)	385	muzzle_jp_gunner	the game wave, turned down 13 dB as heard (a rear gunner was louder than a 14" gun)	=	
+device 147/1	0	torpedo	Torpedo Tube Closed 4X JP DLC Kuma Torpedo	57	muzzle_torpedolaunchsurface	game wave	=	
+device 147/1	0	torpedo	Torpedo Tube Closed 4X JP DLC Kuma Torpedo	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 148/1	304.8	gun	12 in/50 Mark 8 (Alaska)	502	muzzle_14_inch~12in	recipe heavy	muzzle_12_inch.fsb	
+device 149/1	0	bombplatform	Multiple Mustang DLC 02 Rocket platform 5'' HVAR	342	muzzle_rocket_start	game wave	=	
+device 154/1	0	depthcharge	Watermine Test Launcher US DD	51	muzzle_depthchargerelease	game wave	=	
+device 158/1	100	gun	10 cm/65 Type 98	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 158/2	100	gun	10 cm/65 Type 98	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 160/1	0	bombplatform	US Paratrooper platform	49	muzzle_bombrelease	game wave	=	
+device 161/1	0	bombplatform	JP Paratrooper platform	49	muzzle_bombrelease	game wave	=	
+device 170/1	355.6	gun	14 in/45 (Texas)	7	muzzle_14_inch	recipe heavy	=	
+device 171/1	355.6	gun	14 in/45 (Texas)	7	muzzle_14_inch	recipe heavy	=	
+device 180/1	406.4	gun	16 in/50 Mark 7 (Iowa)	809	muzzle_14_inch~16in	recipe heavy	muzzle_14_inch	
+device 191/1	20	cannon	20 mm Type 99 turret (H8K Emily)	816	muzzle_us_20mm	game wave	muzzle_jp_gunner	
+device 192/1	20	cannon	H8K Emily waist gun: 20 mm on the H8K2, 7.7 mm hatches also existed; fires a cannon bullet	816	muzzle_us_20mm	game wave	muzzle_jp_gunner	
+device 200/1	203.2	gun	20.3 cm/50 3rd Year (Myoko, Aoba)	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 200/2	203.2	gun	20.3 cm/50 3rd Year (Myoko, Aoba)	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 201/1	203.2	gun	20.3 cm/50 3rd Year (Myoko, Aoba)	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 201/2	203.2	gun	20.3 cm/50 3rd Year (Myoko, Aoba)	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 202/1	120	gun	12 cm/45 10th Year (Aoba, Furutaka); stands in for 12.7 cm on Myogi, Yubari	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 202/2	120	gun	12 cm/45 10th Year (Aoba, Furutaka); stands in for 12.7 cm on Myogi, Yubari	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 203/1	0	torpedo	PACK 3 Aoba Torpedo Tube A 2019	57	muzzle_torpedolaunchsurface	game wave	=	
+device 203/1	0	torpedo	PACK 3 Aoba Torpedo Tube A 2019	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 205/1	406.4	gun	16 in/45 (Colorado)	503	muzzle_14_inch~16in	recipe heavy	muzzle_nagato.fsb	
+device 206/1	127	gun	5 in/51 Mark 7 casemate (Colorado)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 207/1	355.6	gun	14 in/50 triple (New Mexico, Tennessee)	7	muzzle_14_inch	recipe heavy	=	
+device 208/1	355.6	gun	14 in/45 (Nevada, Pennsylvania)	7	muzzle_14_inch	recipe heavy	=	
+device 209/1	283	gun	28 cm/54.5 SK C/34 (Scharnhorst)	808	muzzle_14_inch~12in	recipe heavy	muzzle_14_inch	
+device 210/1	150	gun	15 cm/55 SK C/28 twin	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 211/1	105	gun	10.5 cm/65 SK C/33 twin	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 212/1	150	gun	15 cm/55 SK C/28 single	802	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_5_inch	
+device 213/1	0	torpedo	PACK 3 Scharnhorst Torpedo Tube A 2019	57	muzzle_torpedolaunchsurface	game wave	=	
+device 213/1	0	torpedo	PACK 3 Scharnhorst Torpedo Tube A 2019	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 215/1	152.4	gun	6 in/50 Mark XXIII	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 216/1	152.4	gun	6 in/50 Mark XXIII	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 217/1	101.6	gun	4 in/45 QF Mark XIX mount (Hood, Leander, York); stands in for 4.5 in on Renown	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 217/2	101.6	gun	4 in/45 QF Mark XIX mount (Hood, Leander, York); stands in for 4.5 in on Renown	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 218/1	152.4	gun	6 in/50 Mark XXI twin	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 219/1	152.4	gun	6 in/50 Mark XXIII	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 220/1	0	torpedo	PACK 3 Fiji Torpedo Tube A 2019	57	muzzle_torpedolaunchsurface	game wave	=	
+device 220/1	0	torpedo	PACK 3 Fiji Torpedo Tube A 2019	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 222/1	128	gun	12.7 cm/45 SK C/34 (128 mm bore, Type 1934)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 223/1	0	torpedo	PACK 3 Maas Torpedo Tube A 2019	57	muzzle_torpedolaunchsurface	game wave	=	
+device 223/1	0	torpedo	PACK 3 Maas Torpedo Tube A 2019	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 224/1	0	torpedo	PACK 3 Icarus Torpedo Tube A 2019	57	muzzle_torpedolaunchsurface	game wave	=	
+device 224/1	0	torpedo	PACK 3 Icarus Torpedo Tube A 2019	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 225/1	127	gun	5 in/38 Mark 30	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 225/2	127	gun	5 in/38 Mark 30	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 226/1	20	cannon	20 mm twin Oerlikon Mk V by texture and by its first bullet; aa_rates calls it a twin Bofors	752	muzzle_bofors	pack Bofors 40MM, 3 variants	=	allowed: twin RN mount: 40 mm in aa_rates.py, 20 mm by its texture
+device 227/1	114.3	gun	4.5 in/45 QF Mark III twin (Illustrious, named 4.7 in)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 227/2	114.3	gun	4.5 in/45 QF Mark III twin (Illustrious, named 4.7 in)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 228/1	40	cannon	2-pdr pom-pom (40 mm)	745	muzzle_bofors	pack Bofors 40MM, 3 variants	=	
+device 229/1	381	gun	15 in/42 Mark I (Warspite)	7	muzzle_14_inch	recipe heavy	=	
+device 230/1	152.4	gun	6 in/45 casemate (Warspite)	802	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_5_inch	
+device 231/1	380	gun	380 mm/45 Model 1935 (Richelieu)	7	muzzle_14_inch	recipe heavy	=	
+device 232/1	380	gun	380 mm/45 Model 1935 (Richelieu)	7	muzzle_14_inch	recipe heavy	=	
+device 233/1	152.4	gun	152 mm/55 Model 1930 (Richelieu)	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 234/1	200	gun	20 cm/50 3rd Year No. 1 single (Furutaka 1926)	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 235/1	203.2	gun	20.3 cm/55 triple (Zao, planned); the bullet is a 31 cm clone	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 235/2	203.2	gun	20.3 cm/55 triple (Zao, planned); the bullet is a 31 cm clone	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 236/1	203.2	gun	20.3 cm/55 triple (Zao, planned); the bullet is a 31 cm clone	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 236/2	203.2	gun	20.3 cm/55 triple (Zao, planned); the bullet is a 31 cm clone	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 238/1	380	gun	38 cm/52 SK C/34	7	muzzle_14_inch	recipe heavy	=	
+device 239/1	380	gun	38 cm/52 SK C/34	7	muzzle_14_inch	recipe heavy	=	
+device 240/1	150	gun	15 cm/55 SK C/28 twin	802	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_5_inch	
+device 241/1	105	gun	10.5 cm/65 SK C/33 twin	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 242/1	20	cannon	2 cm C/30	766	muzzle_50calaa	game wave	=	
+device 243/1	20	cannon	2 cm Flak 38	744	muzzle_oerlikon	recipe aa20 on loop and end	=	
+device 245/1	37	cannon	3.7 cm twin (SK C/30 by aa_rates)	746	muzzle_bofors	pack Bofors 40MM, 3 variants	=	
+device 246/1	203.2	gun	20.3 cm/60 SK C/34	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 247/1	203.2	gun	20.3 cm/60 SK C/34	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 248/1	0	torpedo	Torpedo Tube X3	57	muzzle_torpedolaunchsurface	game wave	=	
+device 248/1	0	torpedo	Torpedo Tube X3	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 249/1	410	gun	41 cm/45 3rd Year (Nagato)	503	muzzle_14_inch~16in	recipe heavy	muzzle_nagato.fsb	
+device 249/2	410	gun	41 cm/45 3rd Year (Nagato)	503	muzzle_14_inch~16in	recipe heavy	muzzle_nagato.fsb	
+device 250/1	410	gun	41 cm/45 3rd Year (Nagato)	503	muzzle_14_inch~16in	recipe heavy	muzzle_nagato.fsb	
+device 250/2	410	gun	41 cm/45 3rd Year (Nagato)	503	muzzle_14_inch~16in	recipe heavy	muzzle_nagato.fsb	
+device 251/1	120	rocket	12 cm 28/30-tube AA rocket launcher	379	muzzle_bombardment	game wave	=	
+device 252/1	127	gun	12.7 cm/40 Type 89	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 252/2	127	gun	12.7 cm/40 Type 89	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 253/1	127	gun	12.7 cm/40 Type 89	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 253/2	127	gun	12.7 cm/40 Type 89	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 254/1	25	cannon	25 mm/60 Type 96	747	muzzle_50calaa~t96	Type 96 25 mm single shots from our Oerlikon end wave, recipe aa25 (Effects 747)	=	
+device 255/1	152.4	gun	15 cm/50 41st Year casemate	802	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_5_inch	
+device 257/1	155	gun	15.5 cm/60 3rd Year	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 257/2	155	gun	15.5 cm/60 3rd Year	802	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_5_inch	
+device 258/1	0	torpedo	Torpedo Tube 4X US	57	muzzle_torpedolaunchsurface	game wave	=	
+device 258/1	0	torpedo	Torpedo Tube 4X US	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 259/1	460	gun	46 cm/45 Type 94	8	muzzle_jamato	recipe heavy (clip repaired)	=	
+device 259/2	460	gun	46 cm/45 Type 94	8	muzzle_jamato	recipe heavy (clip repaired)	=	
+device 260/1	460	gun	46 cm/45 Type 94	8	muzzle_jamato	recipe heavy (clip repaired)	=	
+device 260/2	460	gun	46 cm/45 Type 94	8	muzzle_jamato	recipe heavy (clip repaired)	=	
+device 261/1	155	gun	15.5 cm/60 3rd Year	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 261/2	155	gun	15.5 cm/60 3rd Year	802	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_5_inch	
+device 262/1	0	bombplatform	Multiple Hellcat Rocket platform 5'' HVAR	342	muzzle_rocket_start	game wave	=	
+device 263/1	7.62	mg	.30 in twin rear gun (Dauntless)	27	muzzle_light_fightergun	recipe air on loop and end	=	
+device 264/1	40	cannon	40 mm/56 Bofors	31	muzzle_bofors	pack Bofors 40MM, 3 variants	=	
+device 265/1	101.6	gun	4 in/50 Mark 12 (Clemson; Vampire 4 in/45)	501	muzzle_5_inch	pack 127mm, cut at 6 s before the click	muzzle_5_inch2.fsb	
+device 266/1	12.7	mg	.50 in Browning M2	27	muzzle_light_fightergun	recipe air on loop and end	=	
+device 267/1	12.7	mg	.50 in Browning M2 (B-24)	27	muzzle_light_fightergun	recipe air on loop and end	=	
+device 268/1	12.7	mg	.50 in Browning M2 (B-24)	27	muzzle_light_fightergun	recipe air on loop and end	=	
+device 269/1	127	gun	5 in/38 (or 5 in/25) single open	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 269/2	127	gun	5 in/38 (or 5 in/25) single open	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 270/1	127	gun	12.7 cm/50 Type 5 (Hayate, Yamagiri)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 270/2	127	gun	12.7 cm/50 Type 5 (Hayate, Yamagiri)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 271/1	40	cannon	40 mm/60 Type 5 (Bofors copy)	31	muzzle_bofors	pack Bofors 40MM, 3 variants	=	
+device 272/1	140	gun	14 cm/50 3rd Year twin	504	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_140mm.fsb	
+device 272/2	140	gun	14 cm/50 3rd Year twin	504	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_140mm.fsb	
+device 273/1	140	gun	14 cm/50 3rd Year twin	504	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_140mm.fsb	
+device 273/2	140	gun	14 cm/50 3rd Year twin	504	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_140mm.fsb	
+device 274/2	76.2	gun	8 cm/60 Type 98 twin (76.2 mm)	817	muzzle_5_inch~3in50	3"/50: our 5" +4 semitones, recipe mid (Effects 790)	muzzle_5_inch2.fsb	
+device 275/1	100	gun	10 cm/65 Type 98	501	muzzle_5_inch	pack 127mm, cut at 6 s before the click	muzzle_5_inch2.fsb	
+device 275/2	100	gun	10 cm/65 Type 98	501	muzzle_5_inch	pack 127mm, cut at 6 s before the click	muzzle_5_inch2.fsb	
+device 276/1	120	gun	12 cm/45 3rd Year (Minekaze)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 277/1	25	cannon	25 mm/60 Type 96	747	muzzle_50calaa~t96	Type 96 25 mm single shots from our Oerlikon end wave, recipe aa25 (Effects 747)	=	
+device 278/1	25	cannon	25 mm Type 96 by aa_rates and bullet; texture is a 13 mm Type 93 twin	747	muzzle_50calaa~t96	Type 96 25 mm single shots from our Oerlikon end wave, recipe aa25 (Effects 747)	=	
+device 279/1	127	gun	12.7 cm/50 3rd Year	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 279/2	127	gun	12.7 cm/50 3rd Year	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 280/1	127	gun	12.7 cm/50 3rd Year	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 280/2	127	gun	12.7 cm/50 3rd Year	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 281/1	127	gun	12.7 cm/50 3rd Year	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 281/2	127	gun	12.7 cm/50 3rd Year	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 282/1	25	cannon	25 mm Type 96 quad by aa_rates and bullet; texture is a 13 mm Type 93	747	muzzle_50calaa~t96	Type 96 25 mm single shots from our Oerlikon end wave, recipe aa25 (Effects 747)	=	
+device 283/1	101.6	gun	4 in/50 (stern gun of the Liberty ships)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 283/2	101.6	gun	4 in/50 (stern gun of the Liberty ships)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 284/1	0	torpedo	Torpedo Tube 5X JP (Shimakaze)	57	muzzle_torpedolaunchsurface	game wave	=	
+device 284/1	0	torpedo	Torpedo Tube 5X JP (Shimakaze)	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 285/1	100	gun	10 cm/65 Type 98	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 285/2	100	gun	10 cm/65 Type 98	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 286/1	20	cannon	20 mm/70 Oerlikon	29	muzzle_oerlikon	recipe aa20 on loop and end	=	
+device 287/1	127	gun	5 in/38 Mark 29 twin (Helena)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 287/2	127	gun	5 in/38 Mark 29 twin (Helena)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 288/1	152.4	gun	6 in/47 Mark 16 (Cleveland, Brooklyn)	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 289/1	40	cannon	40 mm Bofors twin, closed mount: model and bullet are 40 mm; aa_rates and the name say 25 mm Type 96	820	muzzle_bofors	pack Bofors 40MM, 3 variants	muzzle_50calaa~t96	
+device 290/1	510	gun	51 cm/45 Type 98 (planned)	8	muzzle_jamato	recipe heavy (clip repaired)	=	
+device 290/2	510	gun	51 cm/45 Type 98 (planned)	8	muzzle_jamato	recipe heavy (clip repaired)	=	
+device 291/1	127	gun	12.7 cm/50 3rd Year	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 291/2	127	gun	12.7 cm/50 3rd Year	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 292/1	310	gun	31 cm/50 Type 0 (planned)	502	muzzle_14_inch~12in	recipe heavy	muzzle_12_inch.fsb	
+device 292/2	310	gun	31 cm/50 Type 0 (planned)	502	muzzle_14_inch~12in	recipe heavy	muzzle_12_inch.fsb	
+device 293/1	310	gun	31 cm/50 Type 0 (planned)	502	muzzle_14_inch~12in	recipe heavy	muzzle_12_inch.fsb	
+device 293/2	310	gun	31 cm/50 Type 0 (planned)	502	muzzle_14_inch~12in	recipe heavy	muzzle_12_inch.fsb	
+device 294/1	410	gun	41 cm/45 3rd Year	503	muzzle_14_inch~16in	recipe heavy	muzzle_nagato.fsb	
+device 294/2	410	gun	41 cm/45 3rd Year	503	muzzle_14_inch~16in	recipe heavy	muzzle_nagato.fsb	
+device 295/1	410	gun	41 cm/45 3rd Year	503	muzzle_14_inch~16in	recipe heavy	muzzle_nagato.fsb	
+device 295/2	410	gun	41 cm/45 3rd Year	503	muzzle_14_inch~16in	recipe heavy	muzzle_nagato.fsb	
+device 296/1	200	gun	20 cm/50 3rd Year No. 1 casemate (Kaga, Akagi); texture is a 15 cm	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 297/1	127	director	Mark 37 director (5 in/38 battery)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 297/2	127	director	Mark 37 director (5 in/38 battery)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 298/1	114.3	director	Mark 34 director, no ship; the shell it fires is 4.5 in	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 298/2	114.3	director	Mark 34 director, no ship; the shell it fires is 4.5 in	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 299/1	120	gun	4.7 in/45 QF Mark XIX mount twin (Tribal)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 299/2	120	gun	4.7 in/45 QF Mark XIX mount twin (Tribal)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 300/1	0	torpedo	Torpedo Tube 5X JP (Shimakaze)	57	muzzle_torpedolaunchsurface	game wave	=	
+device 300/1	0	torpedo	Torpedo Tube 5X JP (Shimakaze)	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 301/1	40	cannon	40 mm/56 Bofors	31	muzzle_bofors	pack Bofors 40MM, 3 variants	=	
+device 302/1	40	cannon	40 mm/56 Bofors	31	muzzle_bofors	pack Bofors 40MM, 3 variants	=	
+device 303/1	40	cannon	40 mm/56 Bofors	31	muzzle_bofors	pack Bofors 40MM, 3 variants	=	
+device 304/1	114.3	director	HACS Mark VI director (4.5 in battery), no ship	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 304/2	114.3	director	HACS Mark VI director (4.5 in battery), no ship	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 305/1	304.8	gun	Italian cruiser turret, model missing, fires a 12 in shell	805	muzzle_14_inch~12in	recipe heavy	muzzle_6_inch.fsb	
+device 307/1	37	cannon	37 mm/54 Breda	759	muzzle_bofors	pack Bofors 40MM, 3 variants	=	
+device 308/1	65	gun	65 mm/64 Model 1939 (Italian)	801	muzzle_5_inch~3in50	3"/50: our 5" +4 semitones, recipe mid (Effects 790)	muzzle_5_inch	
+device 308/2	65	gun	65 mm/64 Model 1939 (Italian)	801	muzzle_5_inch~3in50	3"/50: our 5" +4 semitones, recipe mid (Effects 790)	muzzle_5_inch	
+device 309/1	114.3	director	Italian director, model missing, no ship; the shell it fires is 4.5 in	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 309/2	114.3	director	Italian director, model missing, no ship; the shell it fires is 4.5 in	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 310/1	90	gun	90 mm/50 (Italian)	801	muzzle_5_inch~3in50	3"/50: our 5" +4 semitones, recipe mid (Effects 790)	muzzle_5_inch	
+device 310/2	90	gun	90 mm/50 (Italian)	801	muzzle_5_inch~3in50	3"/50: our 5" +4 semitones, recipe mid (Effects 790)	muzzle_5_inch	
+device 311/1	0	torpedo	Torpedo Tube 5X JP (Shimakaze)	57	muzzle_torpedolaunchsurface	game wave	=	
+device 311/1	0	torpedo	Torpedo Tube 5X JP (Shimakaze)	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 312/1	320	gun	320 mm/44 (Cavour, Doria; named 12 in Alaska)	805	muzzle_14_inch~12in	recipe heavy	muzzle_6_inch.fsb	
+device 313/1	320	gun	320 mm/44 (Cavour, Doria; named 12 in Alaska)	805	muzzle_14_inch~12in	recipe heavy	muzzle_6_inch.fsb	
+device 314/1	114.3	director	Italian director, model missing, no ship; the shell it fires is 4.5 in	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 314/2	114.3	director	Italian director, model missing, no ship; the shell it fires is 4.5 in	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 315/1	20	cannon	20 mm/65 Breda	765	muzzle_50calaa	game wave	=	
+device 316/1	100	gun	100 mm/47 (Italian)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 316/2	100	gun	100 mm/47 (Italian)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 317/1	120	gun	120 mm/50 (Italian)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 317/2	120	gun	120 mm/50 (Italian)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 318/1	152.4	gun	152 mm/55 (Italian)	802	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_5_inch	
+device 318/2	152.4	gun	152 mm/55 (Italian)	802	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_5_inch	
+device 319/1	120	gun	120 mm/50 (Italian)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 319/2	120	gun	120 mm/50 (Italian)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 320/1	25	cannon	25 mm/60 Type 96	747	muzzle_50calaa~t96	Type 96 25 mm single shots from our Oerlikon end wave, recipe aa25 (Effects 747)	=	
+device 321/1	410	gun	41 cm/45 triple (Izumo)	503	muzzle_14_inch~16in	recipe heavy	muzzle_nagato.fsb	
+device 321/2	410	gun	41 cm/45 triple (Izumo)	809	muzzle_14_inch~16in	recipe heavy	muzzle_14_inch	
+device 322/1	114.3	director	Type 95 director (Izumo), no ship; the shell it fires is 4.5 in	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 322/2	114.3	director	Type 95 director (Izumo), no ship; the shell it fires is 4.5 in	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 323/1	25	cannon	25 mm/60 Type 96	747	muzzle_50calaa~t96	Type 96 25 mm single shots from our Oerlikon end wave, recipe aa25 (Effects 747)	=	
+device 324/1	25	cannon	25 mm/60 Type 96	747	muzzle_50calaa~t96	Type 96 25 mm single shots from our Oerlikon end wave, recipe aa25 (Effects 747)	=	
+device 325/1	105	director	Graf Zeppelin director (10.5 cm flak; she also has 15 cm guns)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 325/2	105	director	Graf Zeppelin director (10.5 cm flak; she also has 15 cm guns)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 326/1	105	director	Graf Zeppelin director (10.5 cm flak; she also has 15 cm guns)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 326/2	105	director	Graf Zeppelin director (10.5 cm flak; she also has 15 cm guns)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 327/1	20	cannon	2 cm Flak 38	744	muzzle_oerlikon	recipe aa20 on loop and end	=	
+device 328/1	37	cannon	3.7 cm twin (SK C/30 by aa_rates)	746	muzzle_bofors	pack Bofors 40MM, 3 variants	=	
+device 330/1	0	torpedo	Torpedo Tube 5X JP (Shimakaze)	57	muzzle_torpedolaunchsurface	game wave	=	
+device 330/1	0	torpedo	Torpedo Tube 5X JP (Shimakaze)	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 331/1	114.3	director	10 m rangefinder, no ship; the shell it fires is 4.5 in	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 331/2	114.3	director	10 m rangefinder, no ship; the shell it fires is 4.5 in	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 332/1	88	gun	8.8 cm (German)	801	muzzle_5_inch~3in50	3"/50: our 5" +4 semitones, recipe mid (Effects 790)	muzzle_5_inch	
+device 332/2	88	gun	8.8 cm (German)	801	muzzle_5_inch~3in50	3"/50: our 5" +4 semitones, recipe mid (Effects 790)	muzzle_5_inch	
+device 333/1	100	gun	10 cm/65 twin by the model; one mode gives 12.7 cm/50 Type 1	501	muzzle_5_inch	pack 127mm, cut at 6 s before the click	muzzle_5_inch2.fsb	
+device 333/2	100	gun	10 cm/65 twin by the model; one mode gives 12.7 cm/50 Type 1	501	muzzle_5_inch	pack 127mm, cut at 6 s before the click	muzzle_5_inch2.fsb	
+device 334/1	105	director	director on Friedrich der Grosse (10.5 cm flak; she also has 15 cm guns)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 334/2	105	director	director on Friedrich der Grosse (10.5 cm flak; she also has 15 cm guns)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 335/1	304.8	gun	12 in/45 Mark X (Ishizuchi)	502	muzzle_14_inch~12in	recipe heavy	muzzle_12_inch.fsb	
+device 335/2	304.8	gun	12 in/45 Mark X (Ishizuchi)	502	muzzle_14_inch~12in	recipe heavy	muzzle_12_inch.fsb	
+device 336/1	127	gun	5 in/54 Mark 16 twin	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 336/2	127	gun	5 in/54 Mark 16 twin	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 342/1	12.7	mg	.5 in/62 Vickers Mark III quad	791	muzzle_50calaa~m2	pack 12.5mm (Vickers .50 quad, Effects 791)	=	
+device 343/1	101.6	director	Hood directors: models are the 15 in directors, but the device fires the DP battery (4 in)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 343/2	101.6	director	Hood directors: models are the 15 in directors, but the device fires the DP battery (4 in)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 344/1	101.6	director	Hood directors: models are the 15 in directors, but the device fires the DP battery (4 in)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 344/2	101.6	director	Hood directors: models are the 15 in directors, but the device fires the DP battery (4 in)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 345/1	127	gun	5 in/38 Mark 22 twin (Somers)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 345/2	127	gun	5 in/38 Mark 22 twin (Somers)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 346/1	203.2	gun	8 in/55	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 347/1	203.2	gun	8 in/55	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 348/1	127	gun	5 in/38 single	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 348/2	127	gun	5 in/38 single	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 349/1	203.2	gun	8 in/55	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 350/1	410	gun	41 cm/50 10th Year triple (Hizen)	503	muzzle_14_inch~16in	recipe heavy	muzzle_nagato.fsb	
+device 350/2	410	gun	41 cm/50 10th Year triple (Hizen)	503	muzzle_14_inch~16in	recipe heavy	muzzle_nagato.fsb	
+device 351/1	410	gun	41 cm/50 10th Year triple (Hizen)	503	muzzle_14_inch~16in	recipe heavy	muzzle_nagato.fsb	
+device 351/2	410	gun	41 cm/50 10th Year triple (Hizen)	503	muzzle_14_inch~16in	recipe heavy	muzzle_nagato.fsb	
+device 352/2	76.2	gun	3 in/50 Mark 33 twin	817	muzzle_5_inch~3in50	3"/50: our 5" +4 semitones, recipe mid (Effects 790)	muzzle_5_inch2.fsb	
+device 353/1	203.2	gun	8 in/55	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 354/1	127	gun	5 in/54 Mark 16	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 354/2	127	gun	5 in/54 Mark 16	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 355/1	127	gun	127 mm (French)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 355/2	127	gun	127 mm (French)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 356/1	240	gun	240 mm/55 (Henri IV, planned)	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 356/2	240	gun	240 mm/55 (Henri IV, planned)	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 357/1	57	cannon	57 mm/60 Model 1951	761	muzzle_bofors	pack Bofors 40MM, 3 variants	=	
+device 358/1	130	gun	130 mm/60 BL-109A twin	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 358/2	130	gun	130 mm/60 BL-109A twin	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 359/1	220	gun	220 mm/65 (Soviet)	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 360/1	57	cannon	57 mm/78 ZIF	761	muzzle_bofors	pack Bofors 40MM, 3 variants	=	
+device 361/1	76.2	gun	3 in/70 Mark 6 twin	790	muzzle_5_inch~3in50	3"/50: our 5" +4 semitones, recipe mid (Effects 790)	=	
+device 361/2	76.2	gun	3 in/70 Mark 6 twin	790	muzzle_5_inch~3in50	3"/50: our 5" +4 semitones, recipe mid (Effects 790)	=	
+device 362/1	152.4	gun	6 in/50 QF Mark V twin (Minotaur, named 8 in)	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 362/2	152.4	gun	6 in/50 QF Mark V twin (Minotaur, named 8 in)	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 363/1	152.4	gun	15.2 cm/55 Bofors (Gotland)	802	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_5_inch	
+device 363/2	152.4	gun	15.2 cm/55 Bofors (Gotland)	802	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_5_inch	
+device 364/1	0	torpedo	Torpedo Tube 5X JP (Shimakaze)	57	muzzle_torpedolaunchsurface	game wave	=	
+device 364/1	0	torpedo	Torpedo Tube 5X JP (Shimakaze)	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 365/1	40	cannon	40 mm/56 Bofors	31	muzzle_bofors	pack Bofors 40MM, 3 variants	=	
+device 366/1	25	cannon	25 mm/79 (Soviet)	757	muzzle_oerlikon	recipe aa20 on loop and end	=	
+device 367/1	457	gun	457 mm (Soviet)	8	muzzle_jamato	recipe heavy (clip repaired)	=	
+device 367/2	457	gun	457 mm (Soviet)	8	muzzle_jamato	recipe heavy (clip repaired)	=	
+device 368/1	180	gun	180 mm (Alexander Nevsky), model missing	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 368/2	180	gun	180 mm (Alexander Nevsky), model missing	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 369/1	100	gun	100 mm (Soviet)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 369/2	100	gun	100 mm (Soviet)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 370/1	114.3	gun	4.5 in/45 Mark 5 twin	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 370/2	114.3	gun	4.5 in/45 Mark 5 twin	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 371/1	0	torpedo	Torpedo Tube 5X JP (Shimakaze)	57	muzzle_torpedolaunchsurface	game wave	=	
+device 371/1	0	torpedo	Torpedo Tube 5X JP (Shimakaze)	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 372/1	20	cannon	2 cm Flak 38	744	muzzle_oerlikon	recipe aa20 on loop and end	=	
+device 373/1	37	cannon	3.7 cm twin (SK C/30 by aa_rates)	746	muzzle_bofors	pack Bofors 40MM, 3 variants	=	
+device 374/1	128	gun	12.8 cm twin (C/41, KC/40)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 374/2	128	gun	12.8 cm twin (C/41, KC/40)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 375/1	105	gun	10.5 cm/65 SK C/33 twin	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 375/2	105	gun	10.5 cm/65 SK C/33 twin	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 376/1	203.2	gun	20.3 cm triple SK L/56 (Hindenburg)	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 377/1	55	cannon	5.5 cm Geraet 58 / 77	762	muzzle_bofors	pack Bofors 40MM, 3 variants	=	
+device 378/1	130	gun	130 mm twin (Udaloi)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 378/2	130	gun	130 mm twin (Udaloi)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 379/1	37	cannon	37 mm 70-K / 46-K	758	muzzle_bofors	pack Bofors 40MM, 3 variants	=	
+device 380/1	0	torpedo	Torpedo Tube 5X JP (Shimakaze)	57	muzzle_torpedolaunchsurface	game wave	=	
+device 380/1	0	torpedo	Torpedo Tube 5X JP (Shimakaze)	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 381/1	20	cannon	Soviet 20 mm by the model name (20ru); model missing	813	muzzle_50calaa	game wave	muzzle_bofors	
+device 383/1	0	bombplatform	Bomb platform 800kg JP	49	muzzle_bombrelease	game wave	=	
+device 384/1	120	rocket	12 cm 28/30-tube AA rocket launcher	379	muzzle_bombardment	game wave	=	
+device 385/1	457.2	gun	18 in/47-48 Mark A / Mark 1 (US)	8	muzzle_jamato	recipe heavy (clip repaired)	=	
+device 385/2	457.2	gun	18 in/47-48 Mark A / Mark 1 (US)	8	muzzle_jamato	recipe heavy (clip repaired)	=	
+device 386/1	20	cannon	20 mm (Type 98 by aa_rates, Flak 38 model)	764	muzzle_50calaa	game wave	=	
+device 387/1	0	torpedo	Torpedo Tube 5X JP (Shimakaze)	57	muzzle_torpedolaunchsurface	game wave	=	
+device 387/1	0	torpedo	Torpedo Tube 5X JP (Shimakaze)	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 388/1	150	gun	15 cm/55 SK C/28	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 389/1	105	gun	10.5 cm/65	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 389/2	105	gun	10.5 cm/65	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 390/1	150	gun	15 cm/55 SK C/28	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 391/1	20	cannon	20 mm (Type 98 by aa_rates, Flak 38 model)	764	muzzle_50calaa	game wave	=	
+device 392/1	283	gun	28 cm/54.5 SK C/34	805	muzzle_14_inch~12in	recipe heavy	muzzle_6_inch.fsb	
+device 392/2	283	gun	28 cm/54.5 SK C/34	805	muzzle_14_inch~12in	recipe heavy	muzzle_6_inch.fsb	
+device 393/1	355.6	gun	14 in/45 (Nevada, Pennsylvania)	7	muzzle_14_inch	recipe heavy	=	
+device 394/1	355.6	gun	14 in/45 (Nevada, Pennsylvania)	7	muzzle_14_inch	recipe heavy	=	
+device 395/1	76.2	gun	3 in/50 Mark 22	790	muzzle_5_inch~3in50	3"/50: our 5" +4 semitones, recipe mid (Effects 790)	=	
+device 395/2	76.2	gun	3 in/50 Mark 22	790	muzzle_5_inch~3in50	3"/50: our 5" +4 semitones, recipe mid (Effects 790)	=	
+device 396/1	355.6	gun	14 in/45 twin model (Texas), named and firing as a 12 in	804	muzzle_14_inch	recipe heavy	muzzle_6_inch.fsb	
+device 396/2	355.6	gun	14 in/45 twin model (Texas), named and firing as a 12 in	804	muzzle_14_inch	recipe heavy	muzzle_6_inch.fsb	
+device 398/1	355.6	gun	14 in/45 (Nevada, Pennsylvania)	7	muzzle_14_inch	recipe heavy	=	
+device 399/1	355.6	gun	14 in/45 (Nevada, Pennsylvania)	7	muzzle_14_inch	recipe heavy	=	
+device 400/1	37	cannon	3.7 cm twin (SK C/30 by aa_rates)	746	muzzle_bofors	pack Bofors 40MM, 3 variants	=	
+device 401/1	381	gun	15 in/42 Mark II (Hood)	7	muzzle_14_inch	recipe heavy	=	
+device 402/1	37	cannon	37 mm 70-K / 46-K	758	muzzle_bofors	pack Bofors 40MM, 3 variants	=	
+device 403/1	100	gun	100 mm/70 SM-5	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 403/2	100	gun	100 mm/70 SM-5	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 404/1	152.4	gun	152 mm/57 triple	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 405/1	40	cannon	40 mm/56 Bofors	31	muzzle_bofors	pack Bofors 40MM, 3 variants	=	
+device 406/1	40	cannon	40 mm/56 Bofors	31	muzzle_bofors	pack Bofors 40MM, 3 variants	=	
+device 407/1	133.35	gun	5.25 in/50 RP10 Mark I* twin	802	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_5_inch	
+device 407/2	133.35	gun	5.25 in/50 RP10 Mark I* twin	802	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_5_inch	
+device 408/1	419	gun	16.5 in/45 (Conqueror)	809	muzzle_14_inch~16in	recipe heavy	muzzle_14_inch	
+device 408/2	419	gun	16.5 in/45 (Conqueror)	809	muzzle_14_inch~16in	recipe heavy	muzzle_14_inch	
+device 409/1	457.2	gun	18 in/45	8	muzzle_jamato	recipe heavy (clip repaired)	=	
+device 409/2	457.2	gun	18 in/45	8	muzzle_jamato	recipe heavy (clip repaired)	=	
+device 410/1	120	gun	4.7 in/45 QF Mark XIX mount twin (Tribal)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 410/2	120	gun	4.7 in/45 QF Mark XIX mount twin (Tribal)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 411/1	40	cannon	2-pdr pom-pom (40 mm)	745	muzzle_bofors	pack Bofors 40MM, 3 variants	=	
+device 412/1	150	gun	15 cm destroyer / twin mounts (TbtsK C/36, C/38, KC/42)	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 413/1	150	gun	15 cm destroyer / twin mounts (TbtsK C/36, C/38, KC/42)	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 414/1	37	cannon	37 mm/54 Breda	759	muzzle_bofors	pack Bofors 40MM, 3 variants	=	
+device 415/1	152.4	gun	152 mm/55 (Italian)	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 415/2	152.4	gun	152 mm/55 (Italian)	802	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_5_inch	
+device 416/1	0	bombplatform	Rocket platform Tiny Tim	49	muzzle_bombrelease	game wave	=	
+device 417/1	406	gun	40.6 cm/52 SK C/34	810	muzzle_14_inch~16in	recipe heavy	muzzle_jamato	
+device 417/2	406	gun	40.6 cm/52 SK C/34	810	muzzle_14_inch~16in	recipe heavy	muzzle_jamato	
+device 418/1	150	gun	15 cm/55 SK C/28 twin	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 419/1	128	gun	12.8 cm KC/40 twin; the bullet is a 15.5 cm clone	806	muzzle_5_inch	pack 127mm, cut at 6 s before the click	muzzle_6_inch.fsb	
+device 419/2	128	gun	12.8 cm KC/40 twin; the bullet is a 15.5 cm clone	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 420/1	12.7	mg	.50 in Browning M2 (PBY waist)	385	muzzle_jp_gunner	the game wave, turned down 13 dB as heard (a rear gunner was louder than a 14" gun)	=	
+device 447/1	0	bombplatform	US Nuclear Bomb	89	muzzle_nukerelease.fsb	game wave	=	
+device 448/1	0	bombplatform	Torpedo platform Japan strong	49	muzzle_bombrelease	game wave	=	
+device 500/1	0	depthcharge	Watermine Test Launcher US DD	51	muzzle_depthchargerelease	game wave	=	
+device 501/1	152.4	gun	15 cm/50 41st Year (Agano)	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 501/2	152.4	gun	15 cm/50 41st Year (Agano)	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 502/1	25	cannon	25 mm/60 Type 96	747	muzzle_50calaa~t96	Type 96 25 mm single shots from our Oerlikon end wave, recipe aa25 (Effects 747)	=	
+device 503/1	152.4	gun	6 in/53 Mark 16 twin (Omaha)	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 504/1	152.4	gun	6 in/53 (Omaha)	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 505/1	155	gun	15.5 cm/60 3rd Year	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 505/2	155	gun	15.5 cm/60 3rd Year	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 506/1	203.2	gun	20.3 cm/55 quadruple (Hijiri, invented); the bullet is a 31 cm clone	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 506/2	203.2	gun	20.3 cm/55 quadruple (Hijiri, invented); the bullet is a 31 cm clone	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 507/1	37	cannon	37 mm/54 Breda	759	muzzle_bofors	pack Bofors 40MM, 3 variants	=	
+device 508/1	254	gun	254 mm/60 (Napoli); model missing, the bullet is 12 in	805	muzzle_14_inch~12in	recipe heavy	muzzle_6_inch.fsb	
+device 509/1	152.4	gun	6 in/47 Mark 16 DP twin (Worcester, named 8 in)	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 509/2	152.4	gun	6 in/47 Mark 16 DP twin (Worcester, named 8 in)	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 510/1	305	gun	305 mm/62 (Stalingrad, named 16 in)	808	muzzle_14_inch~12in	recipe heavy	muzzle_14_inch	
+device 511/1	381	gun	381 mm/50 Model 1934 (Roma)	819	muzzle_14_inch	recipe heavy	muzzle_nagato.fsb	
+device 512/1	310	gun	31 cm/50 Type 0 (planned)	502	muzzle_14_inch~12in	recipe heavy	muzzle_12_inch.fsb	
+device 512/2	310	gun	31 cm/50 Type 0 (planned)	502	muzzle_14_inch~12in	recipe heavy	muzzle_12_inch.fsb	
+device 513/1	310	gun	31 cm/50 Type 0 (planned)	502	muzzle_14_inch~12in	recipe heavy	muzzle_12_inch.fsb	
+device 513/2	310	gun	31 cm/50 Type 0 (planned)	502	muzzle_14_inch~12in	recipe heavy	muzzle_12_inch.fsb	
+device 514/1	127	gun	12.7 cm/50 Type 5 (Hayate, Yamagiri)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 514/2	127	gun	12.7 cm/50 Type 5 (Hayate, Yamagiri)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 515/1	510	gun	51 cm/45 Type 98 (planned)	8	muzzle_jamato	recipe heavy (clip repaired)	=	
+device 515/2	510	gun	51 cm/45 Type 98 (planned)	8	muzzle_jamato	recipe heavy (clip repaired)	=	
+device 516/1	406.4	gun	16 in/50 (South Dakota 1920)	503	muzzle_14_inch~16in	recipe heavy	muzzle_nagato.fsb	
+device 517/1	510	gun	joke 1600 mm gun, fires a 51 cm shell	704	muzzle_jamato~1600	recipe heavy (clip repaired)	muzzle_1600.fsb	allowed: joke gun
+device 517/2	510	gun	joke 1600 mm gun, fires a 51 cm shell	8	muzzle_jamato	recipe heavy (clip repaired)	=	allowed: joke gun
+device 518/1	25	cannon	25 mm/60 Type 96	747	muzzle_50calaa~t96	Type 96 25 mm single shots from our Oerlikon end wave, recipe aa25 (Effects 747)	=	
+device 519/1	203.2	gun	20.3 cm/50 3rd Year No. 2 (Karasawa)	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 519/2	203.2	gun	20.3 cm/50 3rd Year No. 2 (Karasawa)	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 520/1	203.2	gun	20.3 cm/50 3rd Year No. 2 (Karasawa)	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 520/2	203.2	gun	20.3 cm/50 3rd Year No. 2 (Karasawa)	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 521/1	457.2	gun	18 in/47-48 Mark A / Mark 1 (US)	8	muzzle_jamato	recipe heavy (clip repaired)	=	
+device 521/2	457.2	gun	18 in/47-48 Mark A / Mark 1 (US)	8	muzzle_jamato	recipe heavy (clip repaired)	=	
+device 522/1	254	gun	254 mm/60 (Napoli); model missing, the bullet is 12 in	502	muzzle_14_inch~12in	recipe heavy	muzzle_12_inch.fsb	
+device 523/1	155	gun	15.5 cm/60 3rd Year	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 523/2	155	gun	15.5 cm/60 3rd Year	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 525/1	460	gun	46 cm/50 5th Year (No. 13 class, planned)	8	muzzle_jamato	recipe heavy (clip repaired)	=	
+device 526/1	260	gun	invented 26 cm by bullet and mesh name; the model is a German 21 cm triple	805	muzzle_14_inch~12in	recipe heavy	muzzle_6_inch.fsb	
+device 526/2	260	gun	invented 26 cm by bullet and mesh name; the model is a German 21 cm triple	805	muzzle_14_inch~12in	recipe heavy	muzzle_6_inch.fsb	
+device 527/1	0	bombplatform	Bomb platform 800kg HE JP	49	muzzle_bombrelease	game wave	=	
+device 528/1	100	gun	10 cm/65 Type 98	501	muzzle_5_inch	pack 127mm, cut at 6 s before the click	muzzle_5_inch2.fsb	
+device 528/2	100	gun	10 cm/65 Type 98	501	muzzle_5_inch	pack 127mm, cut at 6 s before the click	muzzle_5_inch2.fsb	
+device 529/1	100	gun	10 cm/65 Type 98	501	muzzle_5_inch	pack 127mm, cut at 6 s before the click	muzzle_5_inch2.fsb	
+device 529/2	100	gun	10 cm/65 Type 98	501	muzzle_5_inch	pack 127mm, cut at 6 s before the click	muzzle_5_inch2.fsb	
+device 531/1	0	bombplatform	Funryu platform	49	muzzle_bombrelease	game wave	=	
+device 532/1	210	gun	21 cm/60 SK C/34 (Clausewitz, named 12 in)	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 533/1	128	gun	12.8 cm twin (C/41, KC/40)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 533/2	128	gun	12.8 cm twin (C/41, KC/40)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 534/1	30	cannon	3 cm Flak 38 / 103 (MK 103)	754	muzzle_oerlikon~30mm	recipe aa20 on the 30 mm loop and end of the game (MK 103 ship mounts: the plane event ends at 500 m)	muzzle_jp_30mm	
+device 535/1	30	cannon	3 cm Flak 38 / 103 (MK 103)	754	muzzle_oerlikon~30mm	recipe aa20 on the 30 mm loop and end of the game (MK 103 ship mounts: the plane event ends at 500 m)	muzzle_jp_30mm	
+device 558/1	150	gun	15 cm/60 SK C/25 triple (Nurnberg)	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 558/2	150	gun	15 cm/60 SK C/25 triple (Nurnberg)	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 559/1	337	missile	RUR-5 ASROC	818	muzzle_bombardment	game wave	muzzle_5_inch2.fsb	
+device 560/1	343	missile	RIM-24 Tartar	379	muzzle_bombardment	game wave	=	
+device 561/1	0	torpedo	Mk 32	57	muzzle_torpedolaunchsurface	game wave	=	
+device 561/1	0	torpedo	Mk 32	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 565/1	283	gun	28 cm/52 SK C/28 (Graf Spee)	808	muzzle_14_inch~12in	recipe heavy	muzzle_14_inch	
+device 566/1	406.4	gun	406 mm/52 quadruple (Raiju, invented)	810	muzzle_14_inch~16in	recipe heavy	muzzle_jamato	
+device 567/1	55	cannon	5.5 cm Geraet 58 / 77	762	muzzle_bofors	pack Bofors 40MM, 3 variants	=	
+device 568/1	483	gun	48.3 cm/50 SK C/42 (Hannover, planned)	8	muzzle_jamato	recipe heavy (clip repaired)	=	
+device 568/2	483	gun	48.3 cm/50 SK C/42 (Hannover, planned)	8	muzzle_jamato	recipe heavy (clip repaired)	=	
+device 569/1	20	gatling	20 mm Phalanx (test row BBRTT)	29	muzzle_oerlikon	recipe aa20 on loop and end	=	allowed: test mount (BBRTT)
+device 570/1	55	cannon	5.5 cm Geraet 77 twin model, fires as a CIWS (test row BBRTT)	29	muzzle_oerlikon	recipe aa20 on loop and end	=	allowed: test mount (BBRTT) that fires as a CIWS
+device 571/1	133.35	gun	5.25 in/50 RP10 Mark I* twin (Conqueror); one mode gives 4.5 in	802	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_5_inch	
+device 571/2	133.35	gun	5.25 in/50 RP10 Mark I* twin (Conqueror); one mode gives 4.5 in	802	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_5_inch	
+device 573/1	406	gun	40.6 cm/52 SK C/34 twin	503	muzzle_14_inch~16in	recipe heavy	muzzle_nagato.fsb	
+device 574/1	457	gun	457 mm/55 (Ushakov, invented)	8	muzzle_jamato	recipe heavy (clip repaired)	=	
+device 575/1	406.4	gun	16 in/50 Mark 7 quadruple	810	muzzle_14_inch~16in	recipe heavy	muzzle_jamato	
+device 576/1	40	cannon	4 cm Flak 28 (Bofors)	31	muzzle_bofors	pack Bofors 40MM, 3 variants	=	
+device 578/1	20	cannon	2 cm Flak 38	744	muzzle_oerlikon	recipe aa20 on loop and end	=	
+device 579/1	406	gun	406 mm/50 B-37	810	muzzle_14_inch~16in	recipe heavy	muzzle_jamato	
+device 580/1	406	gun	40.6 cm/52 SK C/34 twin	810	muzzle_14_inch~16in	recipe heavy	muzzle_jamato	
+device 583/1	0	torpedo	533mm German Torpedos Triple	57	muzzle_torpedolaunchsurface	game wave	=	
+device 583/1	0	torpedo	533mm German Torpedos Triple	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 589/1	127	gun	5 in/54 Mark 42	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 589/2	127	gun	5 in/54 Mark 42	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 600/1	510	gun	51 cm/45 quadruple model, fires the 16 in shell	8	muzzle_jamato	recipe heavy (clip repaired)	=	
+device 601/1	406.4	gun	16 in/50 Mark 7 (Iowa 1945; 16 in/45 Mark 6 model)	809	muzzle_14_inch~16in	recipe heavy	muzzle_14_inch	
+device 602/1	380	gun	38 cm/52 SK C/34	7	muzzle_14_inch	recipe heavy	=	
+device 603/1	150	gun	15 cm/55 SK C/28 twin	802	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_5_inch	
+device 604/1	105	gun	10.5 cm/65 SK C/33 twin	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 605/1	20	cannon	2 cm Flak 38	744	muzzle_oerlikon	recipe aa20 on loop and end	=	
+device 606/1	20	cannon	2 cm Flak 38	744	muzzle_oerlikon	recipe aa20 on loop and end	=	
+device 607/1	203.2	gun	20.3 cm/60 SK C/34	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 608/1	0	torpedo	Torpedo Tube X3	57	muzzle_torpedolaunchsurface	game wave	=	
+device 608/1	0	torpedo	Torpedo Tube X3	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 609/1	220	gun	220 mm/65 SM-6 (Moskva)	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 610/1	45	cannon	45 mm SM-20-ZIF	763	muzzle_bofors	pack Bofors 40MM, 3 variants	=	
+device 611/1	25	cannon	25 mm/79 (Soviet)	757	muzzle_oerlikon	recipe aa20 on loop and end	=	
+device 620/1	283	gun	28 cm/54.5 SK C/34 (Scharnhorst)	808	muzzle_14_inch~12in	recipe heavy	muzzle_14_inch	
+device 621/1	150	gun	15 cm/55 SK C/28 twin	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 622/1	150	gun	15 cm/55 SK C/28 single	811	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	impact_medium_ground	
+device 623/1	380	gun	380 mm/45 Model 1935 (Richelieu)	7	muzzle_14_inch	recipe heavy	=	
+device 624/1	152.4	gun	152 mm/55 Model 1936 mount (Richelieu)	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 625/1	380	gun	38 cm/52 SK C/34	7	muzzle_14_inch	recipe heavy	=	
+device 626/1	150	gun	15 cm/55 SK C/28 twin	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 627/1	105	gun	10.5 cm/65 SK C/33 twin	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 627/2	105	gun	10.5 cm/65 SK C/33 twin	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 628/1	20	cannon	2 cm Flak 38	744	muzzle_oerlikon	recipe aa20 on loop and end	=	
+device 629/1	20	cannon	2 cm Flak 38	744	muzzle_oerlikon	recipe aa20 on loop and end	=	
+device 630/1	37	cannon	3.7 cm twin (SK C/30 by aa_rates)	746	muzzle_bofors	pack Bofors 40MM, 3 variants	=	
+device 631/1	0	torpedo	533mm German Torpedos Triple	57	muzzle_torpedolaunchsurface	game wave	=	
+device 631/1	0	torpedo	533mm German Torpedos Triple	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 633/1	37	cannon	37 mm/54 Breda	759	muzzle_bofors	pack Bofors 40MM, 3 variants	=	
+device 634/1	90	gun	90 mm/50 Ansaldo M1939	801	muzzle_5_inch~3in50	3"/50: our 5" +4 semitones, recipe mid (Effects 790)	muzzle_5_inch	
+device 634/2	90	gun	90 mm/50 Ansaldo M1939	801	muzzle_5_inch~3in50	3"/50: our 5" +4 semitones, recipe mid (Effects 790)	muzzle_5_inch	
+device 635/1	20	cannon	20 mm/65 Breda	765	muzzle_50calaa	game wave	=	
+device 636/1	150	gun	15 cm SK C/28 in casemate mount C/36	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 638/1	37	cannon	3.7 cm Flak M43	760	muzzle_bofors	pack Bofors 40MM, 3 variants	=	
+device 639/1	0	torpedo	Torpedo Tube 5X JP (Shimakaze)	57	muzzle_torpedolaunchsurface	game wave	=	
+device 639/1	0	torpedo	Torpedo Tube 5X JP (Shimakaze)	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 640/1	127	gun	127 mm/54 Model 1948 twin	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 640/2	127	gun	127 mm/54 Model 1948 twin	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 641/1	240	gun	240 mm/55 (Henri IV, planned)	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 641/2	240	gun	240 mm/55 (Henri IV, planned)	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 642/1	57	cannon	57 mm/60 Model 1951	761	muzzle_bofors	pack Bofors 40MM, 3 variants	=	
+device 643/1	0	torpedo	Torpedo Tube 5X JP (Shimakaze)	57	muzzle_torpedolaunchsurface	game wave	=	
+device 643/1	0	torpedo	Torpedo Tube 5X JP (Shimakaze)	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 644/1	105	gun	10.5 cm Dopp L C/38	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 644/2	105	gun	10.5 cm Dopp L C/38	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 645/1	203.2	gun	20.3 cm triple SK L/56 (Hindenburg)	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 646/1	152.4	gun	152 mm/55 M1936 triple model (Piemonte); one mode gives 90 mm/50	802	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_5_inch	
+device 646/2	152.4	gun	152 mm/55 M1936 triple model (Piemonte); one mode gives 90 mm/50	802	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_5_inch	
+device 647/2	76.2	gun	76 mm/62 OTO Melara	817	muzzle_5_inch~3in50	3"/50: our 5" +4 semitones, recipe mid (Effects 790)	muzzle_5_inch2.fsb	
+device 648/1	128	gun	12.7 cm/45 SK C/34 (Type 1934); the model is a 15 cm C/36	806	muzzle_5_inch	pack 127mm, cut at 6 s before the click	muzzle_6_inch.fsb	
+device 648/2	128	gun	12.7 cm/45 SK C/34 (Type 1934); the model is a 15 cm C/36	806	muzzle_5_inch	pack 127mm, cut at 6 s before the click	muzzle_6_inch.fsb	
+device 649/1	150	gun	15 cm destroyer / twin mounts (TbtsK C/36, C/38, KC/42)	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 649/2	150	gun	15 cm destroyer / twin mounts (TbtsK C/36, C/38, KC/42)	802	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_5_inch	
+device 650/1	152.4	gun	152 mm/55 Model 1934/36 (Roma)	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 650/2	152.4	gun	152 mm/55 Model 1934/36 (Roma)	802	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_5_inch	
+device 651/1	406	gun	40.6 cm/52 SK C/34 (model file named 420 mm)	810	muzzle_14_inch~16in	recipe heavy	muzzle_jamato	
+device 651/2	406	gun	40.6 cm/52 SK C/34 (model file named 420 mm)	810	muzzle_14_inch~16in	recipe heavy	muzzle_jamato	
+device 652/1	381	gun	381 mm/50 Model 1934 (Roma)	819	muzzle_14_inch	recipe heavy	muzzle_nagato.fsb	
+device 653/1	254	gun	254 mm/60 (Piemonte)	502	muzzle_14_inch~12in	recipe heavy	muzzle_12_inch.fsb	
+device 653/2	254	gun	254 mm/60 (Piemonte)	805	muzzle_14_inch~12in	recipe heavy	muzzle_6_inch.fsb	
+device 654/1	128	gun	12.8 cm twin (C/41, KC/40)	501	muzzle_5_inch	pack 127mm, cut at 6 s before the click	muzzle_5_inch2.fsb	
+device 654/2	128	gun	12.8 cm twin (C/41, KC/40)	501	muzzle_5_inch	pack 127mm, cut at 6 s before the click	muzzle_5_inch2.fsb	
+device 655/1	30	cannon	3 cm Flak 38 / 103 (MK 103)	754	muzzle_oerlikon~30mm	recipe aa20 on the 30 mm loop and end of the game (MK 103 ship mounts: the plane event ends at 500 m)	muzzle_jp_30mm	
+device 656/1	30	cannon	3 cm Flak 38 / 103 (MK 103)	754	muzzle_oerlikon~30mm	recipe aa20 on the 30 mm loop and end of the game (MK 103 ship mounts: the plane event ends at 500 m)	muzzle_jp_30mm	
+device 657/1	40	cannon	4 cm Flak 28 (Bofors)	31	muzzle_bofors	pack Bofors 40MM, 3 variants	=	
+device 658/1	0	torpedo	533mm German Torpedos Quintuple	57	muzzle_torpedolaunchsurface	game wave	=	
+device 658/1	0	torpedo	533mm German Torpedos Quintuple	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 659/1	0	torpedo	533mm German Torpedos Quintuple	57	muzzle_torpedolaunchsurface	game wave	=	
+device 659/1	0	torpedo	533mm German Torpedos Quintuple	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 660/1	150	gun	15 cm destroyer / twin mounts (TbtsK C/36, C/38, KC/42)	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 660/2	150	gun	15 cm destroyer / twin mounts (TbtsK C/36, C/38, KC/42)	802	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_5_inch	
+device 661/1	203.2	gun	203 mm/50 Model 1924 twin (Surcouf)	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 661/2	203.2	gun	203 mm/50 Model 1924 twin (Surcouf)	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 662/1	100	gun	100 mm/55 Model 1945 twin (Jean Bart); one mode gives 5 in	501	muzzle_5_inch	pack 127mm, cut at 6 s before the click	muzzle_5_inch2.fsb	
+device 662/2	100	gun	100 mm/55 Model 1945 twin (Jean Bart); one mode gives 5 in	501	muzzle_5_inch	pack 127mm, cut at 6 s before the click	muzzle_5_inch2.fsb	
+device 663/1	100	gun	100 mm/45 Model 1930 twin (Richelieu); one mode gives 5 in	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 663/2	100	gun	100 mm/45 Model 1930 twin (Richelieu); one mode gives 5 in	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 664/1	381	gun	15 in/42 Mark I (Renown)	7	muzzle_14_inch	recipe heavy	=	
+device 665/1	419	gun	16.5 in/45 (Conqueror)	503	muzzle_14_inch~16in	recipe heavy	muzzle_nagato.fsb	
+device 666/1	355.6	gun	36 cm/45 41st Year (Haruna)	7	muzzle_14_inch	recipe heavy	=	
+device 666/2	355.6	gun	36 cm/45 41st Year (Haruna)	7	muzzle_14_inch	recipe heavy	=	
+device 667/1	150	gun	Bofors 15 cm/50 Mark 6 (Java)	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 668/1	114.3	gun	4.5 in/45 Mark 5 twin (Malta)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 668/2	114.3	gun	4.5 in/45 Mark 5 twin (Malta)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 669/1	304.8	gun	12 in/50 Mark 7 (Arkansas)	502	muzzle_14_inch~12in	recipe heavy	muzzle_12_inch.fsb	
+device 670/1	127	gun	5 in/54 Mark 42 (Adams)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 670/2	127	gun	5 in/54 Mark 42 (Adams)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 671/1	337	missile	RUR-5 ASROC	818	muzzle_bombardment	game wave	muzzle_5_inch2.fsb	
+device 672/1	343	missile	RIM-24 Tartar	379	muzzle_bombardment	game wave	=	
+device 673/1	337	missile	ASROC / rocket launcher without a model	818	muzzle_bombardment	game wave	muzzle_5_inch2.fsb	
+device 674/1	343	missile	RIM-66 / RIM-67 Standard	737	muzzle_bombardment	game wave	=	
+device 674/1	343	missile	RIM-66 / RIM-67 Standard	737	muzzle_rocket_start~bgm109	pack BGM-109 launch, 5 variants (missiles only: Effects 709, 737)	=	
+device 675/1	20	gatling	20 mm Phalanx	750	muzzle_oerlikon~ciws	pack 20MM CIWS: steady gatling loop + end with tail (Phalanx, Effects 750)	muzzle_us_20mm~ciws	
+device 676/1	343	missile	RGM-84 Harpoon (Function TORPEDO)	737	muzzle_bombardment	game wave	=	
+device 676/1	343	missile	RGM-84 Harpoon (Function TORPEDO)	737	muzzle_rocket_start~bgm109	pack BGM-109 launch, 5 variants (missiles only: Effects 709, 737)	=	
+device 677/1	127	gun	5 in/54 Mark 45	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 677/2	127	gun	5 in/54 Mark 45	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 678/1	518	missile	BGM-109 Tomahawk	737	muzzle_bombardment	game wave	=	
+device 678/1	518	missile	BGM-109 Tomahawk	737	muzzle_rocket_start~bgm109	pack BGM-109 launch, 5 variants (missiles only: Effects 709, 737)	=	
+device 679/1	0	torpedo	Mk 32	57	muzzle_torpedolaunchsurface	game wave	=	
+device 679/1	0	torpedo	Mk 32	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 681/1	343	missile	RIM-66 / RIM-67 Standard	737	muzzle_bombardment	game wave	=	
+device 681/1	343	missile	RIM-66 / RIM-67 Standard	737	muzzle_rocket_start~bgm109	pack BGM-109 launch, 5 variants (missiles only: Effects 709, 737)	=	
+device 682/1	130	gun	130 mm/70 AK-130	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 682/2	130	gun	130 mm/70 AK-130	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 683/1	130	gun	130 mm/70 H/PJ-45	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 683/2	130	gun	130 mm/70 H/PJ-45	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 684/1	30	gatling	30 mm AK-630	751	muzzle_oerlikon~ak630	pack GAU-8: gatling loop + end (AK-630 / H/PJ-11, Effects 751)	muzzle_jp_30mm~ak630	
+device 685/1	0	torpedo	Torpedo tubes	57	muzzle_torpedolaunchsurface	game wave	=	
+device 685/1	0	torpedo	Torpedo tubes	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 686/1	0	missile	P-1000 Vulkan (Function TORPEDO)	709	muzzle_bombardment	game wave	=	
+device 686/1	0	missile	P-1000 Vulkan (Function TORPEDO)	709	muzzle_rocket_start~bgm109	pack BGM-109 launch, 5 variants (missiles only: Effects 709, 737)	=	
+device 687/1	0	missile	YJ-18	709	muzzle_bombardment	game wave	=	
+device 687/1	0	missile	YJ-18	709	muzzle_rocket_start~bgm109	pack BGM-109 launch, 5 variants (missiles only: Effects 709, 737)	=	
+device 688/1	0	missile	P-700 Granit	709	muzzle_bombardment	game wave	=	
+device 688/1	0	missile	P-700 Granit	709	muzzle_rocket_start~bgm109	pack BGM-109 launch, 5 variants (missiles only: Effects 709, 737)	=	
+device 689/1	130	gun	130 mm/70 AK-130	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 689/2	130	gun	130 mm/70 AK-130	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 690/1	76.2	gun	76 mm/62 Mark 75 (OTO)	790	muzzle_5_inch~3in50	3"/50: our 5" +4 semitones, recipe mid (Effects 790)	=	
+device 690/2	76.2	gun	76 mm/62 Mark 75 (OTO)	790	muzzle_5_inch~3in50	3"/50: our 5" +4 semitones, recipe mid (Effects 790)	=	
+device 691/1	0	torpedo	Yu-7 324 mm	57	muzzle_torpedolaunchsurface	game wave	=	
+device 691/1	0	torpedo	Yu-7 324 mm	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 692/1	0	torpedo	53-65K 533 mm	57	muzzle_torpedolaunchsurface	game wave	=	
+device 692/1	0	torpedo	53-65K 533 mm	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 693/1	0	torpedo	USET-80 533 mm	55	muzzle_torpedolaunchsurface	game wave	=	
+device 693/1	0	torpedo	USET-80 533 mm	55	muzzle_torpedolaunchunderwater	game wave	=	
+device 694/1	0	torpedo	65-76A 650 mm	55	muzzle_torpedolaunchsurface	game wave	=	
+device 694/1	0	torpedo	65-76A 650 mm	55	muzzle_torpedolaunchunderwater	game wave	=	
+device 695/1	343	missile	SM-1 on the Mk 13 launcher	709	muzzle_bombardment	game wave	=	
+device 695/1	343	missile	SM-1 on the Mk 13 launcher	709	muzzle_rocket_start~bgm109	pack BGM-109 launch, 5 variants (missiles only: Effects 709, 737)	=	
+device 764/1	203.2	gun	203 mm/50 Model 1924 twin (Surcouf)	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 764/2	203.2	gun	203 mm/50 Model 1924 twin (Surcouf)	6	muzzle_8_inch	recipe medium + pack 155 MM layer -5 dB	muzzle_6_inch.fsb	
+device 769/1	0	missile	5V55R (S-300F)	709	muzzle_bombardment	game wave	=	
+device 769/1	0	missile	5V55R (S-300F)	709	muzzle_rocket_start~bgm109	pack BGM-109 launch, 5 variants (missiles only: Effects 709, 737)	=	
+device 773/1	0	bombplatform	AGM-109 Tomahawk platform	49	muzzle_bombrelease	game wave	=	
+device 774/1	0	bombplatform	Kh-55 platform	49	muzzle_bombrelease	game wave	=	
+device 775/1	0	bombplatform	AIM-9 Sidewinder pylon	49	muzzle_bombrelease	game wave	=	
+device 776/1	0	bombplatform	R-33 pylon	49	muzzle_bombrelease	game wave	=	
+device 777/1	127	gun	127 mm/54 OTO Compact (Kongo)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 777/2	127	gun	127 mm/54 OTO Compact (Kongo)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 778/1	0	torpedo	Mk 32	57	muzzle_torpedolaunchsurface	game wave	=	
+device 778/1	0	torpedo	Mk 32	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 779/1	0	bombplatform	AGM-109 Tomahawk platform	49	muzzle_bombrelease	game wave	=	
+device 780/1	0	bombplatform	AGM-109 Tomahawk platform	49	muzzle_bombrelease	game wave	=	
+device 781/1	0	bombplatform	Kh-55 platform	49	muzzle_bombrelease	game wave	=	
+device 783/1	25	cannon	25 mm Typhoon	748	muzzle_oerlikon	recipe aa20 on loop and end	muzzle_us_20mm	
+device 784/1	100	gun	100 mm A-190	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 784/2	100	gun	100 mm A-190	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 785/1	25	cannon	25 mm Mk 38	749	muzzle_50calaa~mk38	pack 30mm, +1 semitone (Mk 38 25 mm, Effects 749)	=	
+device 786/1	12.7	mg	.50 in Browning M2	28	muzzle_heavy_fightergun	recipe air on loop and end	=	
+device 787/1	30	gatling	30 mm AK-630M	751	muzzle_oerlikon~ak630	pack GAU-8: gatling loop + end (AK-630 / H/PJ-11, Effects 751)	muzzle_jp_30mm~ak630	
+device 788/1	30	gatling	30 mm H/PJ-11	751	muzzle_oerlikon~ak630	pack GAU-8: gatling loop + end (AK-630 / H/PJ-11, Effects 751)	muzzle_jp_30mm~ak630	
+device 789/1	7.62	mg	.30 in Browning	385	muzzle_jp_gunner	the game wave, turned down 13 dB as heard (a rear gunner was louder than a 14" gun)	=	
+device 790/1	12.7	mg	.50 in Browning M2 (PBY waist)	385	muzzle_jp_gunner	the game wave, turned down 13 dB as heard (a rear gunner was louder than a 14" gun)	=	
+device 792/1	7.62	mg	.30 in Browning	385	muzzle_jp_gunner	the game wave, turned down 13 dB as heard (a rear gunner was louder than a 14" gun)	=	
+device 793/1	7.7	mg	7.7 mm Type 99 (Daihatsu)	385	muzzle_jp_gunner	the game wave, turned down 13 dB as heard (a rear gunner was louder than a 14" gun)	=	
+device 794/1	90	gun	90 mm M1	801	muzzle_5_inch~3in50	3"/50: our 5" +4 semitones, recipe mid (Effects 790)	muzzle_5_inch	
+device 795/1	101.6	gun	4 in/50 deck gun model (coastal gun)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 796/1	28	cannon	1.1 in (28 mm) quad model, fires the 25 mm bullet	747	muzzle_50calaa~t96	Type 96 25 mm single shots from our Oerlikon end wave, recipe aa25 (Effects 747)	=	
+device 797/1	90	gun	90 mm M1 model on Japanese heavy AA platforms	801	muzzle_5_inch~3in50	3"/50: our 5" +4 semitones, recipe mid (Effects 790)	muzzle_5_inch	
+device 798/1	127	gun	Japanese flak gun model on US heavy AA platforms	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 799/1	25	cannon	25 mm Type 96 quad model on US-type land AA, fires the 28 mm bullet	26	muzzle_50calaa	game wave	=	
+device 800/1	127	gun	Japanese flak gun model, 5 in bullet (command building)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 800/2	127	gun	Japanese flak gun model, 5 in bullet (command building)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 801/1	7.7	mg	7.7 mm landing craft gun model, fires the .50 bullet (Japanese bunker)	812	muzzle_jp_gunner	the game wave, turned down 13 dB as heard (a rear gunner was louder than a 14" gun)	muzzle_heavy_fightergun	
+device 802/1	127	gun	5 in/38 twin model (land)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 802/2	127	gun	5 in/38 twin model (land)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 803/1	127	gun	5 in/38 twin model (land)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 803/2	127	gun	5 in/38 twin model (land)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 804/1	101.6	gun	4 in/50 twin model (fortress)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 804/2	101.6	gun	4 in/50 twin model (fortress)	5	muzzle_5_inch	pack 127mm, cut at 6 s before the click	=	
+device 805/1	200	gun	Japanese 20 cm coast gun; fires the 36 cm shell of the huge battery	7	muzzle_14_inch	recipe heavy	=	allowed: 20 cm coast gun model that fires a 36 cm shell: keeps the 14" sound
+device 882/1	150	gun	15 cm SK C/28 in casemate mount C/36	807	muzzle_8_inch~6in	pack 155 MM over the recipe medium (5.25-6.1 inch)	muzzle_6_inch.fsb	
+device 998/1	355.6	gun	fortress heavy gun without a model, fires the 14 in/45 shell	800	muzzle_14_inch	recipe heavy	muzzle_5_inch	
+device 2014/1	0	bombplatform	Multiple Havoc Rocket platform R4M AA	342	muzzle_rocket_start	game wave	=	
+device 2015/1	0	bombplatform	Multiple Beaufighter Rocket platform R4M AA	342	muzzle_rocket_start	game wave	=	
+device 2016/1	0	torpedo	Torpedo Launcher US (PT) l_aft	57	muzzle_torpedolaunchsurface	game wave	=	
+device 2016/1	0	torpedo	Torpedo Launcher US (PT) l_aft	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 2017/1	0	torpedo	Torpedo Launcher US (PT) r_fwd	57	muzzle_torpedolaunchsurface	game wave	=	
+device 2017/1	0	torpedo	Torpedo Launcher US (PT) r_fwd	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 2018/1	0	torpedo	Torpedo Launcher US (PT) l_fwd	57	muzzle_torpedolaunchsurface	game wave	=	
+device 2018/1	0	torpedo	Torpedo Launcher US (PT) l_fwd	57	muzzle_torpedolaunchunderwater	game wave	=	
+device 2026/1	0	bombplatform	Multiple Firefly Rocket platform 5'' HVAR	342	muzzle_rocket_start	game wave	=	
+device 2029/1	0	bombplatform	Multiple Mosquito Bomb platform 1000lb	49	muzzle_bombrelease	game wave	=	
+device 2030/1	0	bombplatform	Multiple Mosquito Rocket platform Uncle Tom	49	muzzle_bombrelease	game wave	=	
+device 2031/1	12.7	mg	.50 in Browning M2	28	muzzle_heavy_fightergun	recipe air on loop and end	=	
+device 2032/1	0	bombplatform	Multiple Invader Rocket platform R4M AA	342	muzzle_rocket_start	game wave	=	
+device 2033/1	12.7	mg	.50 in Browning M2	28	muzzle_heavy_fightergun	recipe air on loop and end	=	
+device 2034/1	12.7	mg	.50 in Browning M2	28	muzzle_heavy_fightergun	recipe air on loop and end	=	
+device 2035/1	12.7	mg	.50 in Browning M2	385	muzzle_jp_gunner	the game wave, turned down 13 dB as heard (a rear gunner was louder than a 14" gun)	=	
+device 2036/1	12.7	mg	.50 in Browning M2	385	muzzle_jp_gunner	the game wave, turned down 13 dB as heard (a rear gunner was louder than a 14" gun)	=	
+device 2039/1	0	bombplatform	Rocket Platform (tu-2)	342	muzzle_rocket_start	game wave	=	
+device 2040/1	12.7	mg	12.7 mm UBT	385	muzzle_jp_gunner	the game wave, turned down 13 dB as heard (a rear gunner was louder than a 14" gun)	=	
+device 2041/1	0	bombplatform	Rocket platform Tiny Tim USSR	49	muzzle_bombrelease	game wave	=	
+device 2042/1	0	bombplatform	Bomb platform 800kg USSR	49	muzzle_bombrelease	game wave	=	
+device 2043/1	0	bombplatform	Bomb platform 500kg USSR	49	muzzle_bombrelease	game wave	=	
+device 2044/1	0	bombplatform	Bomb platform 450lbs USSR	49	muzzle_bombrelease	game wave	=	
+device 2046/1	0	bombplatform	AIM-54 Phoenix pylon	49	muzzle_bombrelease	game wave	=	
+device 2047/1	0	bombplatform	AIM-120C AMRAAM pylon	49	muzzle_bombrelease	game wave	=	
+plane 5	4x12.7	plane guns	globals.unitclass_shootingstar	36	muzzle_us_fighter_50cal	recipe air on loop and end	=	
+plane 16	2x12.7	plane guns	globals.unitclass_avenger_tinytim	35	muzzle_us_general_plane	game wave	=	
+plane 26	6x12.7	plane guns	globals.unitclass_hellcat	36	muzzle_us_fighter_50cal	recipe air on loop and end	=	
+plane 34	2x13.2	plane guns	globals.unitclass_seiran	37	muzzle_jp_general_plane	game wave	=	
+plane 38	2x20	plane guns	globals.unitclass_helldiver	39	muzzle_us_20mm	game wave	=	
+plane 45	2x7.7 + 2x20	plane guns	globals.unitclass_kamikazezero	38	muzzle_jp_fighter	recipe air on loop and end	=	
+plane 46	2x7.62	plane guns	globals.unitclass_kamikazeval	37	muzzle_jp_general_plane	game wave	=	
+plane 100	2x13.2	plane guns	globals.unitclass_kamikazeoscar	37	muzzle_jp_general_plane	game wave	=	
+plane 101	6x12.7	plane guns	globals.unitclass_wildcat	36	muzzle_us_fighter_50cal	recipe air on loop and end	=	
+plane 102	6x12.7	plane guns	globals.unitclass_corsair	36	muzzle_us_fighter_50cal	recipe air on loop and end	=	
+plane 103	2x7.62	plane guns	globals.unitclass_kamikazejudy	37	muzzle_jp_general_plane	game wave	=	
+plane 104	4x12.7 + 1x20	plane guns	globals.unitclass_lightning	39	muzzle_us_20mm	game wave	=	
+plane 108	2x12.7	plane guns	globals.unitclass_dauntless	35	muzzle_us_general_plane	game wave	=	
+plane 109	1x12.7	plane guns	globals.unitclass_swordfish	35	muzzle_us_general_plane	game wave	=	
+plane 112	1x7.62	plane guns	globals.unitclass_devastator	35	muzzle_us_general_plane	game wave	=	
+plane 113	2x12.7	plane guns	globals.unitclass_avenger	35	muzzle_us_general_plane	game wave	=	
+plane 118	4x12.7	plane guns	globals.unitclass_mitchell	36	muzzle_us_fighter_50cal	recipe air on loop and end	=	
+plane 121	2x7.62	plane guns	globals.unitclass_kingfisher	35	muzzle_us_general_plane	game wave	=	
+plane 125	1x7.62	plane guns	globals.unitclass_catalina	35	muzzle_us_general_plane	game wave	=	
+plane 133	4x12.7	plane guns	globals.unitclass_buffalo	35	muzzle_us_general_plane	game wave	=	
+plane 134	4x20	plane guns	globals.unitclass_hurricane	39	muzzle_us_20mm	game wave	=	
+plane 135	6x12.7	plane guns	globals.unitclass_warhawk	36	muzzle_us_fighter_50cal	recipe air on loop and end	=	
+plane 150	2x7.7 + 2x20	plane guns	globals.unitclass_zero	38	muzzle_jp_fighter	recipe air on loop and end	=	
+plane 151	4x20	plane guns	globals.unitclass_raiden	39	muzzle_us_20mm	game wave	muzzle_jp_30mm	
+plane 152	2x20	plane guns	globals.unitclass_gekko	39	muzzle_us_20mm	game wave	muzzle_jp_30mm	
+plane 154	2x13.2	plane guns	Ki-43 Hayabusa	37	muzzle_jp_general_plane	game wave	=	
+plane 158	2x7.62	plane guns	globals.unitclass_val	37	muzzle_jp_general_plane	game wave	=	
+plane 159	2x7.62	plane guns	D4Y Suisei	37	muzzle_jp_general_plane	game wave	=	
+plane 162	2x7.62	plane guns	globals.unitclass_kate	37	muzzle_jp_general_plane	game wave	=	
+plane 163	2x7.62	plane guns	B6N Tenzan	37	muzzle_jp_general_plane	game wave	=	
+plane 171	1x7.7	plane guns	globals.unitclass_pete	37	muzzle_jp_general_plane	game wave	=	
+plane 172	1x7.7	plane guns	globals.unitclass_jake	37	muzzle_jp_general_plane	game wave	=	
+plane 183	2x20 + 2x30	plane guns	globals.unitclass_kikka	40	muzzle_jp_30mm	game wave	=	
+plane 189	4x30	plane guns	globals.unitclass_shinden	40	muzzle_jp_30mm	game wave	=	
+plane 269	8x12.7	plane guns	P-47N-15 Thunderbolt	36	muzzle_us_fighter_50cal	recipe air on loop and end	=	
+plane 312	4x20	plane guns	A8M Rikufu	39	muzzle_us_20mm	game wave	muzzle_jp_30mm	
+plane 313	2x7.62	plane guns	globals.unitclass_kate	37	muzzle_jp_general_plane	game wave	=	
+plane 318	8x12.7	plane guns	F8F Bearcat	36	muzzle_us_fighter_50cal	recipe air on loop and end	=	
+plane 322	4x20	plane guns	A7M Reppu	39	muzzle_us_20mm	game wave	muzzle_jp_30mm	
+plane 324	2x20 + 2x30	plane guns	J5N Tenrai	40	muzzle_jp_30mm	game wave	=	
+plane 325	2x12.7	plane guns	SB2U Vindicator	35	muzzle_us_general_plane	game wave	=	
+plane 326	4x20	plane guns	N1K2 Shiden-Kai	39	muzzle_us_20mm	game wave	muzzle_jp_30mm	
+plane 327	2x12.7 + 2x20	plane guns	Ki-61 Tony	38	muzzle_jp_fighter	recipe air on loop and end	=	
+plane 328	2x20	plane guns	B7A Ryusei	39	muzzle_us_20mm	game wave	muzzle_jp_general_plane	
+plane 329	2x13.2 + 6x20	plane guns	J6K Jinpu	39	muzzle_us_20mm	game wave	muzzle_jp_30mm	
+plane 330	4x7.62 + 2x12.7 + 1x30	plane guns	P-39 Aircobra	36	muzzle_us_fighter_50cal	recipe air on loop and end	=	
+plane 331	2x20	plane guns	BTD Destroyer	39	muzzle_us_20mm	game wave	muzzle_us_general_plane	
+plane 333	2x7.7 + 2x20	plane guns	A6M-N Rufe	38	muzzle_jp_fighter	recipe air on loop and end	=	
+plane 334	4x13.2	plane guns	Ki-84 Hayate	36	muzzle_us_fighter_50cal	recipe air on loop and end	muzzle_jp_30mm	
+plane 339	2x20	plane guns	AD-2 Skyraider	39	muzzle_us_20mm	game wave	=	
+plane 341	2x20 + 2x30	plane guns	Ki-83	40	muzzle_jp_30mm	game wave	=	
+plane 343	1x30	plane guns	Black Cat	40	muzzle_jp_30mm	game wave	muzzle_us_general_plane	
+plane 350	4x13.2 + 2x20	plane guns	A6M5-Hei Reisen	38	muzzle_jp_fighter	recipe air on loop and end	=	
+plane 361	2x7.62	plane guns	D4Y3 Suisei	37	muzzle_jp_general_plane	game wave	=	
+plane 392	6x12.7	plane guns	globals.unitclass_mustang	36	muzzle_us_fighter_50cal	recipe air on loop and end	=	
+plane 810	6x12.7	plane guns	F2G Super Corsair	36	muzzle_us_fighter_50cal	recipe air on loop and end	=	
+plane 876	2x7.7 + 2x20	plane guns	Bf 109 T-2	38	muzzle_jp_fighter	recipe air on loop and end	=	
+plane 877	2x20	plane guns	Ju 87 D-5 Stuka	39	muzzle_us_20mm	game wave	muzzle_us_general_plane	
+plane 878	Fw-190 A-5/U14: 4 x 20 mm	plane guns	Fw-190 A-5/U14	39	muzzle_us_20mm	game wave	muzzle_us_fighter_50cal	
+plane 887	Su-25: GSh-30-2 30 mm	plane guns	SU-25SMJ	815	muzzle_jp_30mm~gsh30	pack GSH-30-1: loop + end (Su-25, Su-30)	muzzle_jp_30mm	
+plane 904	2x12.7	plane guns	P-26 Peashooter	35	muzzle_us_general_plane	game wave	=	
+plane 905	4x12.7 + 1x37	plane guns	P-63 Kingcobra	36	muzzle_us_fighter_50cal	recipe air on loop and end	=	
+plane 906	2x7.7	plane guns	A5M Claude	37	muzzle_jp_general_plane	game wave	=	
+plane 907	2x13.2 + 2x40	plane guns	Ki-44 Tojo	40	muzzle_jp_30mm	game wave	muzzle_jp_fighter	
+plane 908	2x7.62	plane guns	CAC Wirraway	35	muzzle_us_general_plane	game wave	muzzle_us_20mm	
+plane 909	6x12.7 + 4x20	plane guns	Bristol Beaufighter	39	muzzle_us_20mm	game wave	=	
+plane 910	2x13.2 + 1x30	plane guns	Ki-45 Nick	40	muzzle_jp_30mm	game wave	=	
+plane 911	4x12.7 + 2x20	plane guns	CAC Boomerang	36	muzzle_us_fighter_50cal	recipe air on loop and end	=	
+plane 912	6x12.7	plane guns	A-20G Havoc	36	muzzle_us_fighter_50cal	recipe air on loop and end	=	
+plane 918	4x20	plane guns	Fairey Firefly	39	muzzle_us_20mm	game wave	=	
+plane 919	4x12.7 + 2x20	plane guns	Supermarine Seafire	39	muzzle_us_20mm	game wave	=	
+plane 922	2x20 + 1x57	plane guns	Ki-102 Randy	40	muzzle_jp_30mm	game wave	=	
+plane 923	4x20 + 1x57	plane guns	De Havilland Mosquito	39	muzzle_us_20mm	game wave	=	
+plane 924	4x20	plane guns	P-61 Black Widow	39	muzzle_us_20mm	game wave	muzzle_us_fighter_50cal	
+plane 925	14x12.7	plane guns	A-26B Invader	36	muzzle_us_fighter_50cal	recipe air on loop and end	=	
+plane 926	8x12.7 + 1x75	plane guns	PBJ-1H Mitchell	36	muzzle_us_fighter_50cal	recipe air on loop and end	=	
+plane 927	4x20	plane guns	La-9 Fritz	38	muzzle_jp_fighter	recipe air on loop and end	=	
+plane 928	2x20 + 1x37	plane guns	Yak-9 Frank	38	muzzle_jp_fighter	recipe air on loop and end	=	
+plane 929	4x20	plane guns	IL-10 Beast	38	muzzle_jp_fighter	recipe air on loop and end	=	
+plane 930	2x20	plane guns	Tu-2 Bat	39	muzzle_us_20mm	game wave	muzzle_us_fighter_50cal	
+plane 931	1x12.7	plane guns	IL-4 Bob	36	muzzle_us_fighter_50cal	recipe air on loop and end	=	
+plane 949	6x12.7	plane guns	XP-72	36	muzzle_us_fighter_50cal	recipe air on loop and end	muzzle_us_20mm	
+plane 1004	Su-25: GSh-30-2 30 mm	plane guns	Su-25SMJ (Kh-55, R-33)	815	muzzle_jp_30mm~gsh30	pack GSH-30-1: loop + end (Su-25, Su-30)	muzzle_jp_30mm	
+plane 1005	4x12.7	plane guns	B-25 Mitchell (AGM-109)	36	muzzle_us_fighter_50cal	recipe air on loop and end	=	
+plane 1006	8x12.7 + 1x75	plane guns	PBJ-1H Mitchell (AGM-109)	36	muzzle_us_fighter_50cal	recipe air on loop and end	=	
+plane 1009	4x12.7	plane guns	P-80 Shooting Star (AIM-9)	36	muzzle_us_fighter_50cal	recipe air on loop and end	=	
+plane 1016	4x12.7	plane guns	F2A Buffalo (AIM-9)	35	muzzle_us_general_plane	game wave	=	
+plane 1017	6x12.7	plane guns	P-40 Warhawk (AIM-9)	36	muzzle_us_fighter_50cal	recipe air on loop and end	=	
+plane 1018	6x12.7	plane guns	F4U Corsair (AIM-9)	36	muzzle_us_fighter_50cal	recipe air on loop and end	=	
+plane 1019	6x12.7	plane guns	P-51 Mustang (AIM-9)	36	muzzle_us_fighter_50cal	recipe air on loop and end	=	
+plane 1020	8x12.7	plane guns	P-47N-15 Thunderbolt (AIM-9)	36	muzzle_us_fighter_50cal	recipe air on loop and end	=	
+plane 1021	4x12.7 + 1x37	plane guns	P-63 Kingcobra (AIM-9)	36	muzzle_us_fighter_50cal	recipe air on loop and end	=	
+plane 1024	F-15: M61 20 mm	plane guns	F-15 Eagle	814	muzzle_us_20mm~m61	pack 20mm JM-61A1: gatling loop + end (F-14 / F-15 / F-16, Effects of zz_weapon_sound.lua)	muzzle_us_fighter_50cal	
+plane 1025	F-14: M61 20 mm	plane guns	F-14 Tomcat	814	muzzle_us_20mm~m61	pack 20mm JM-61A1: gatling loop + end (F-14 / F-15 / F-16, Effects of zz_weapon_sound.lua)	muzzle_us_fighter_50cal	
+plane 1027	F-16: M61 20 mm	plane guns	F-16 Fighting Falcon	814	muzzle_us_20mm~m61	pack 20mm JM-61A1: gatling loop + end (F-14 / F-15 / F-16, Effects of zz_weapon_sound.lua)	muzzle_us_fighter_50cal	
+plane 1028	Su-30MK2: GSh-30-1 30 mm	plane guns	Su-30MK2 Flanker	815	muzzle_jp_30mm~gsh30	pack GSH-30-1: loop + end (Su-25, Su-30)	muzzle_us_fighter_50cal	
+plane 1906	2x7.7	plane guns	A5M Claude	37	muzzle_jp_general_plane	game wave	=	
+plane 1907	2x13.2 + 2x40	plane guns	Ki-44 Tojo	40	muzzle_jp_30mm	game wave	muzzle_jp_fighter	
+plane 1910	2x13.2 + 1x30	plane guns	Ki-45 Nick	40	muzzle_jp_30mm	game wave	=	
+plane 1922	2x20 + 1x57	plane guns	Ki-102 Randy	40	muzzle_jp_30mm	game wave	=	
+plane 1950	4x20	plane guns	Grumman F9F-5 Panther	39	muzzle_us_20mm	game wave	muzzle_jp_30mm	
+plane 1951	2x20 + 1x37	plane guns	Mikoyan-Gurevich MiG-15bis	40	muzzle_jp_30mm	game wave	=	
+plane 1952	6x12.7	plane guns	North American F-86F Sabre (ROCAF)	36	muzzle_us_fighter_50cal	recipe air on loop and end	muzzle_jp_30mm	
+plane 1953	2x20 + 1x37	plane guns	Mikoyan-Gurevich MiG-17F (PLAAF)	40	muzzle_jp_30mm	game wave	=	
+plane 1954	4x20	plane guns	Hawker Sea Fury FB.11	39	muzzle_us_20mm	game wave	=	

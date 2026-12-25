@@ -1,0 +1,11 @@
+# Options > Video: motion blur the other way round (no new size: no question), ACCEPT
+row options 2
+key Return
+screen options 3
+row page 11
+key Right
+w 0.6
+mark ACCEPT on Video
+key Return
+screen options 0 30
+w 1

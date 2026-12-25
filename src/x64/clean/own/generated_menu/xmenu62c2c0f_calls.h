@@ -38,7 +38,7 @@ constexpr u32 kText_back_Icon = game::exe::var::text::back_Icon;   // "back_Icon
 constexpr u32 kText_backgrnd_Icon = game::exe::var::text::backgrnd_Icon;   // "backgrnd_Icon"
 constexpr u32 kText_clan_Text = game::exe::var::text::clan_Text;   // "clan_Text"
 constexpr u32 kText_congrat1_Text = game::exe::var::text::congrat1_Text;   // "congrat1_Text"
-constexpr u32 kText_d = game::exe::var::rdata::rdata_CE3A34;   // "%d"
+constexpr u32 kText_d = game::exe::var::text::formatOfInteger;   // "%d"
 constexpr u32 kText_d_02d = game::exe::var::text::d_02d;   // "%d:%02d"
 constexpr u32 kText_d_02d_02d = game::exe::var::text::d_02d_02d;   // "%d:%02d:%02d"
 constexpr u32 kText_damage_Text = game::exe::var::text::damage_Text;   // "damage_Text"
@@ -139,14 +139,14 @@ inline s32 IconAtlas_ApplyById(Word self, Word a1, Word a2) { return callVia<s32
 inline s32 STL_NativeStringIntTree_IncrementIterator(Word self) { return callVia<s32>(k3_004FBD20, game::exe::fn::other::STL_NativeStringIntTree_IncrementIterator, self); }
 inline s32 IconAtlas_ApplyByName(Word self, Word a1, Word a2) { return callVia<s32>(k3_004FC070, game::exe::fn::hud::BSP_IconAtlas_ApplyByName, self, {a1, a2}); }
 inline FileStoreFactory* FileStoreFactory_GetSingleton(Word self) { return callVia<FileStoreFactory*>(k3_004FC150, game::exe::fn::menu::files, self); }
-inline s32 AwardRecord_DestroyActualStorage(Word self) { return callVia<s32>(k3_00501FA0, game::exe::fn::other::BSP_AwardRecord_DestroyActualStorage, self); }
-inline s32 Profile_GetNamedCounter(Word self, Word a1) { return callVia<s32>(k3_005097D0, game::exe::fn::files::BSP_Profile_GetNamedCounter, self, {a1}); }
-inline s32 AwardRecord_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_0050A210, game::exe::fn::other::BSP_AwardRecord_CopyConstruct, self, {a1}); }
+inline s32 AwardRecord_DestroyActualStorage(Word self) { return callVia<s32>(k3_00501FA0, game::exe::fn::awards::destroyRecord, self); }
+inline s32 Profile_GetNamedCounter(Word self, Word a1) { return callVia<s32>(k3_005097D0, game::exe::fn::awards::namedCounter, self, {a1}); }
+inline s32 AwardRecord_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_0050A210, game::exe::fn::awards::copyRecord, self, {a1}); }
 inline Object_40* AwardTable_FindRecord(Word self, Word a1) { return callVia<Object_40*>(k3_0050FC30, game::exe::fn::mission::findAward, self, {a1}); }
 inline s32 FrontEndFrame_Select(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00518D60, game::exe::fn::app::BSP_FrontEndFrame_Select, self, edx_, {a1, a2}); }
 inline s32 CreditsScreen_PushWidget(Word self, Word a1) { return callVia<s32>(k3_0052ED20, game::exe::fn::hud::BSP_CreditsScreen_PushWidget, self, {a1}); }
 inline s32 MainMenuCommandBar_SetHelpLine(Word self, Word a1) { return callVia<s32>(k3_0054A0C0, game::exe::fn::hud::BSP_MainMenuCommandBar_SetHelpLine, self, {a1}); }
-inline bool NativeString_HasPrefixAt(Word self, Word a1, Word a2) { return callVia<bool>(k3_00553C80, game::exe::fn::other::BSP_NativeString_HasPrefixAt, self, {a1, a2}); }
+inline bool NativeString_HasPrefixAt(Word self, Word a1, Word a2) { return callVia<bool>(k3_00553C80, game::exe::fn::text::hasPrefixAt, self, {a1, a2}); }
 inline u8 SessionFilter_ReadRankSetting(Word self) { return callVia<u8>(k3_00574050, game::exe::fn::network::BSP_SessionFilter_ReadRankSetting, self); }
 inline s32 function_57F010(Word self) { return callVia<s32>(k3_0057F010, game::exe::fn::other::fn_57F010, self); }
 inline s32 function_57F350(Word self) { return callVia<s32>(k3_0057F350, game::exe::fn::other::fn_57F350, self); }

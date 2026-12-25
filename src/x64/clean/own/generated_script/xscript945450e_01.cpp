@@ -82,8 +82,11 @@ Object_7* lua_spawn_light(s32 value) {
     Matrix matrix3{};
     exe::Matrix_Copy4x4X87(&matrix3, exe::Matrix_BuildRotationZ(&local3.field_140, &string));
     exe::Matrix_Multiply4x4(exe::Matrix_Multiply4x4(exe::Matrix_Multiply4x4(&matrix3, advance(&local3, 256), &matrix4), advance(&local3, 128), &matrix2), &local3, &matrix);
-    callVirtual(spawnEntityByName, 34, {&local3});
-    callVirtual(spawnEntityByName, 54);
+    if (spawnEntityByName) {
+        callVirtual(spawnEntityByName, 34, {&local3});
+        callVirtual(spawnEntityByName, 54);
+    }
+    else x32::glog("script: SpawnLight: the scene has no hidden unit of that name");   // memreview
     exe::SceneDatabase_ResolveDeferredReferences(g_E18680, 2);
     auto* resultCount = exe::LuaObject_ResultCount(&luaObject);
     exe::LuaObject_Destruct(&luaObject, resultCount);

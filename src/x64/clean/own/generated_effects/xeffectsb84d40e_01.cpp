@@ -6,21 +6,6 @@
 
 namespace game::xeffectsb84d40e {
 namespace {
-// B84D40
-void SystemFogOwner_SetScalar78(SystemFogOwner* self, float value) {
-    self->field_78 = optics::fog(self).verticalDensity = value;
-}
-
-// B84D50
-void SystemFogOwner_SetScalar7C(SystemFogOwner* self, float value) {
-    self->field_7C = optics::fog(self).bottom = value;
-}
-
-// B84D60
-void SystemFogOwner_SetScalar80(SystemFogOwner* self, float value) {
-    self->field_80 = optics::fog(self).top = value;
-}
-
 // B84D80
 void SystemFogOwner_SetScalar84(SystemFogOwner* self, float value) {
     self->field_84 = optics::fog(self).falloff = value;
@@ -79,9 +64,6 @@ SystemFogOwner* SystemFogOwner_Construct(SystemFogOwner* self) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::ocean::fog78), "auto_effects", "SystemFogOwner_SetScalar78", GAME_MEMBER(SystemFogOwner_SetScalar78)},
-    {EXE_ROW(fn::ocean::fog7C), "auto_effects", "SystemFogOwner_SetScalar7C", GAME_MEMBER(SystemFogOwner_SetScalar7C)},
-    {EXE_ROW(fn::ocean::fog80), "auto_effects", "SystemFogOwner_SetScalar80", GAME_MEMBER(SystemFogOwner_SetScalar80)},
     {EXE_ROW(fn::ocean::fog84), "auto_effects", "SystemFogOwner_SetScalar84", GAME_MEMBER(SystemFogOwner_SetScalar84)},
     {EXE_ROW(fn::render::BSP_FogOwner_LoadScalar80_X87), "auto_effects", "FogOwner_LoadScalar80_X87", GAME_MEMBER(FogOwner_LoadScalar80_X87)},
     {EXE_ROW(fn::ocean::fog88), "auto_effects", "SystemFogOwner_SetScalar88", GAME_MEMBER(SystemFogOwner_SetScalar88)},
@@ -93,7 +75,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ocean::startFog), "auto_effects", "SystemFogOwner_Construct", GAME_MEMBER(SystemFogOwner_Construct)},
 };
 extern "C" const x32::Fn k3a_00B84DA0 = GAME_MEMBER(FogOwner_LoadScalar80_X87); extern "C" void k3_00B84DA0(x32::Cpu& c) { k3a_00B84DA0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00B84D40 = GAME_MEMBER(SystemFogOwner_SetScalar78); extern "C" void k3_00B84D40(x32::Cpu& c) { k3a_00B84D40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B84E20 = GAME_MEMBER(FogOwner_LoadScalar88_X87); extern "C" void k3_00B84E20(x32::Cpu& c) { k3a_00B84E20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B84E30 = GAME_MEMBER(FogOwner_LoadScalar8C_X87); extern "C" void k3_00B84E30(x32::Cpu& c) { k3a_00B84E30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B84E40 = GAME_MEMBER(FogOwner_LoadScalar90_X87); extern "C" void k3_00B84E40(x32::Cpu& c) { k3a_00B84E40(c); }   // K3 direct target

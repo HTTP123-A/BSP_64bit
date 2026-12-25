@@ -143,7 +143,7 @@ at776AA1:
     ecx = entry - 0x570;
     memory<u32>(eax) = esi;
     part<u8>(word4, 0) = u8(7);
-    enter(c, entry - 0x5B4, game::exe::fn::network::fn_774050, game::exe::fn::network::BSP_SessionHostInfo_CheckDlc + 0x1E7);
+    enter(c, entry - 0x5B4, game::exe::fn::text::clearNetworkNames, game::exe::fn::network::BSP_SessionHostInfo_CheckDlc + 0x1E7);
     edx = word56C;
     word5B8 = edx;
     enter(c, entry - 0x5B8, game::exe::fn::ship::deleteSlot, game::exe::fn::network::BSP_SessionHostInfo_CheckDlc + 0x1F1);  // _free
@@ -187,11 +187,11 @@ at776B80:
     word5C0 = esi;
     ecx = ebx;
     part<u8>(word4, 0) = u8(9);
-    enter(c, entry - 0x5C0, game::exe::fn::network::fn_7740B0, game::exe::fn::network::BSP_SessionHostInfo_CheckDlc + 0x29A);
+    enter(c, entry - 0x5C0, game::exe::fn::text::allocateNetworkName, game::exe::fn::network::BSP_SessionHostInfo_CheckDlc + 0x29A);
     word5B8 = 1;
     ecx = ebx;
     edi = eax;
-    enter(c, entry - 0x5B8, game::exe::fn::other::fn_773740, game::exe::fn::network::BSP_SessionHostInfo_CheckDlc + 0x2A5);
+    enter(c, entry - 0x5B8, game::exe::fn::text::growNetworkNames, game::exe::fn::network::BSP_SessionHostInfo_CheckDlc + 0x2A5);
     memory<u32>(esi + 4) = edi;
     eax = memory<u32>(edi + 4);
     memory<u32>(eax) = edi;
@@ -424,11 +424,11 @@ at776E76:
     word5C0 = eax;
     ecx = entry - 0x57C;
     part<u8>(word4, 0) = u8(0xDu);
-    enter(c, entry - 0x5C0, game::exe::fn::network::fn_7740B0, game::exe::fn::network::BSP_SessionHostInfo_CheckDlc + 0x57A);
+    enter(c, entry - 0x5C0, game::exe::fn::text::allocateNetworkName, game::exe::fn::network::BSP_SessionHostInfo_CheckDlc + 0x57A);
     word5B8 = 1;
     ecx = entry - 0x57C;
     ebp = eax;
-    enter(c, entry - 0x5B8, game::exe::fn::other::fn_773740, game::exe::fn::network::BSP_SessionHostInfo_CheckDlc + 0x587);
+    enter(c, entry - 0x5B8, game::exe::fn::text::growNetworkNames, game::exe::fn::network::BSP_SessionHostInfo_CheckDlc + 0x587);
     memory<u32>(ebx) = ebp;
     eax = memory<u32>(ebp + 4);
     memory<u32>(eax) = ebp;
@@ -536,11 +536,11 @@ at776FE1:
     word5BC = ecx;
     word5C0 = eax;
     ecx = entry - 0x57C;
-    enter(c, entry - 0x5C0, game::exe::fn::network::fn_7740B0, game::exe::fn::network::BSP_SessionHostInfo_CheckDlc + 0x6CA);
+    enter(c, entry - 0x5C0, game::exe::fn::text::allocateNetworkName, game::exe::fn::network::BSP_SessionHostInfo_CheckDlc + 0x6CA);
     word5B8 = 1;
     ecx = entry - 0x57C;
     esi = eax;
-    enter(c, entry - 0x5B8, game::exe::fn::other::fn_773740, game::exe::fn::network::BSP_SessionHostInfo_CheckDlc + 0x6D7);
+    enter(c, entry - 0x5B8, game::exe::fn::text::growNetworkNames, game::exe::fn::network::BSP_SessionHostInfo_CheckDlc + 0x6D7);
     memory<u32>(edi) = esi;
     edx = memory<u32>(esi + 4);
     memory<u32>(edx) = esi;
@@ -1130,7 +1130,7 @@ at77773B:
 at777762:
     ecx = entry - 0x57C;
     part<u8>(word4, 0) = u8(7);
-    enter(c, entry - 0x5AC, game::exe::fn::network::fn_774050, game::exe::fn::network::BSP_SessionHostInfo_CheckDlc + 0xE43);
+    enter(c, entry - 0x5AC, game::exe::fn::text::clearNetworkNames, game::exe::fn::network::BSP_SessionHostInfo_CheckDlc + 0xE43);
     eax = word578;
     word5B0 = eax;
     enter(c, entry - 0x5B0, game::exe::fn::ship::deleteSlot, game::exe::fn::network::BSP_SessionHostInfo_CheckDlc + 0xE4D);  // _free

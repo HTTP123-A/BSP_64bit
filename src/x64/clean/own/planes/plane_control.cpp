@@ -188,10 +188,12 @@ void setEngineShare(ControlShares* shares, s32 engine, s32 engines, float share)
     shares->power = sum / static_cast<float>(engines);
 }
 bool isName(const String* name, const char* wanted) { return name->characters && compareNames(name->text(), wanted) == 0; }
+bool hasEngine(const Plane* p, s32 engine) { return engine >= 0 && engine < std::min<s32>(p->cls->engineCount, std::size(p->shares.engine)); }
 bool setShare(Plane* p, const String* name, s32 engine, float share) {
     if (isName(name, "roll")) p->shares.roll = share;
     else if (isName(name, "pitch")) p->shares.pitch = share;
     else if (isName(name, "power")) {
+        if (!hasEngine(p, engine)) return true;                              // memreview: any number of a script; the game wrote behind its four or stopped a thing that is no engine
         call(::game::exe::fn::planes::addShare, &p->shares, {engine, p->cls->engineCount, share});
         if (share <= 0.0f) call(::game::exe::fn::planes::stopEngine, &p->engines, {engine});
     } else return false;
@@ -204,7 +206,7 @@ bool setShare(Plane* p, const String* name, s32 engine, float share) {
 bool getShare(const Plane* p, const String* name, s32 engine, float* out) {
     if (isName(name, "roll")) *out = p->shares.roll;
     else if (isName(name, "pitch")) *out = p->shares.pitch;
-    else if (isName(name, "power")) *out = p->shares.engine[engine];
+    else if (isName(name, "power")) *out = engine == -1 ? p->shares.power : hasEngine(p, engine) ? p->shares.engine[engine] : 0.0f;   // -1: the script named no engine
     else return false;
     return true;
 }

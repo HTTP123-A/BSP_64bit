@@ -4,6 +4,6 @@
 
 namespace game::ships_format_string_16 {
 namespace exe {
-inline void vsnprintf(Word to, Word size, Word format, Word values) { callVia<u32>(k3_00BF7289, game::exe::fn::other::fn_BF7289, 0, {to, size, format, values}); }
+inline void vsnprintf(Word to, Word size, Word format, Word values) { callVia<u32>(k3_00BF7289, game::exe::fn::crt::printInto, 0, {to, size, format, values}); }
 }
 }

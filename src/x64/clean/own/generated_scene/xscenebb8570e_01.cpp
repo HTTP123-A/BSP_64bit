@@ -168,17 +168,6 @@ bool MpkgProvider_ContainsEntry(MpkgProvider* self, s32 arg1) {
     return exe::MPKG_EntryExists(self->mpkg_14, arg1);
 }
 
-// BBA030
-void Crc32_Update(Crc32* self, Object_16* object, s32 arg2) {
-    while (arg2 != 0) {
-        const u32 value_0 = self->field_0;
-        const u32 value = (value_0 >> 8) ^ table_1090500[s32(u8(value_0) ^ object->field_0)];
-        --arg2;
-        object = advance(object, 1);
-        self->field_0 = value;
-    }
-}
-
 // BBA090
 // lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
 void enter_BBA090(Cpu& c) {
@@ -393,7 +382,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_MPKG_OpenNamedEntry), "auto_scene", "MPKG_OpenNamedEntry", GAME_MEMBER(MPKG_OpenNamedEntry)},
     {EXE_ROW(fn::scene::MpkgProvider_OpenEntry), "auto_scene", "MpkgProvider_OpenEntry", GAME_MEMBER(MpkgProvider_OpenEntry)},
     {EXE_ROW(fn::scene::MpkgProvider_ContainsEntry), "auto_scene", "MpkgProvider_ContainsEntry", GAME_MEMBER(MpkgProvider_ContainsEntry)},
-    {EXE_ROW(fn::scene::Crc32_Update), "auto_scene", "Crc32_Update", GAME_MEMBER(Crc32_Update)},
     {EXE_ROW(fn::other::BSP_MsarProvider_ReadHeader), "auto_scene", "MsarProvider_ReadHeader", enter_BBA090},
     {EXE_ROW(fn::other::BSP_MsarProvider_OpenEntryByIndex), "auto_scene", "MsarProvider_OpenEntryByIndex", GAME_MEMBER(MsarProvider_OpenEntryByIndex)},
     {EXE_ROW(fn::files::BSP_MSARFile_FindFileIndex), "auto_scene", "MSARFile_FindFileIndex", GAME_MEMBER(MSARFile_FindFileIndex)},

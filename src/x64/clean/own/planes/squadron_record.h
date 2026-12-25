@@ -8,6 +8,9 @@ namespace game::planes {
 struct Squadron;
 struct Plane;
 struct PlaneList;
+// a squadron of the game has five planes: a sixth one's place is the formation number (word 5 of the list), a seventh's the tightness, and
+// numberPlanes (7ED260) has five places
+constexpr std::int32_t kMostInFormation = 5;
 struct Roster {
     static constexpr int capacity = 7;
     std::int32_t count = 0;

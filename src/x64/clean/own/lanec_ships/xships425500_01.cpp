@@ -476,34 +476,6 @@ Object_14* luaF_newCclosure(s32 value, s32 extra, s32 arg1) {
     return result;
 }
 
-// A9C860
-void GuiListbox_SelectFirstItem(GuiListbox* self, s32 arg1) {
-    auto* object = &self->items;
-    self->selection.address = addressOf(object);
-    self->field_10C.address = self->items.field_4.address;
-    auto* child_0 = object->field_4->field_0.get();
-    for (;;) {
-        auto* child_4 = object->field_4.get();
-        checked::checkIterator(addressOf(object) == addressOf(object));
-        if (child_0 == child_4) {
-            callVirtual(self, 32 /* RefreshSelection */, {0});
-            return;
-        }
-        checked::checkIterator(addressOf(child_0) != object->field_4.address);
-        if (arg1 == child_0->field_8->field_D8) break;
-        checked::checkIterator(addressOf(child_0) != object->field_4.address);
-        child_0 = child_0->field_0.get();
-    }
-    checked::checkIterator(addressOf(child_0) != object->field_4.address);
-    if (child_0->field_8->field_77 != 0) {
-        callVirtual(self, 32 /* RefreshSelection */, {0});
-        return;
-    }
-    self->selection.address = addressOf(object);
-    self->field_10C.address = addressOf(child_0);
-    callVirtual(self, 32 /* RefreshSelection */, {0});
-}
-
 // B65990
 void PlaneSet_Append(PlaneSet* self, Object_12* object, s32 arg2) {
     const s32 count = self->count;
@@ -620,7 +592,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_MultiGameLobby_SetSettingForRow1), "lanec_ships", "MultiGameLobby_SetSettingForRow1", GAME_MEMBER(MultiGameLobby_SetSettingForRow1)},
     {EXE_ROW(fn::network::BSP_SessionDeferred_AllocateMessageNode), "lanec_ships", "SessionDeferred_AllocateMessageNode", GAME_STDCALL(SessionDeferred_AllocateMessageNode)},
     {EXE_ROW(fn::ships::luaF_newCclosure), "lanec_ships", "luaF_newCclosure", GAME_REGISTERS(luaF_newCclosure)},
-    {EXE_ROW(fn::hud::BSP_GuiListbox_SelectFirstItem), "lanec_ships", "GuiListbox_SelectFirstItem", GAME_MEMBER(GuiListbox_SelectFirstItem)},
     {EXE_ROW(fn::planes::BSP_PlaneSet_Append), "lanec_ships", "PlaneSet_Append", GAME_MEMBER(PlaneSet_Append)},
     {EXE_ROW(fn::planes::BSP_Camera_SetExtraClipPlane), "lanec_ships", "Camera_SetExtraClipPlane", GAME_MEMBER(Camera_SetExtraClipPlane)},
     {EXE_ROW(fn::app::STL_PairRange_UninitializedCopy), "lanec_ships", "STL_PairRange_UninitializedCopy", GAME_REGISTERS(STL_PairRange_UninitializedCopy)},
@@ -639,7 +610,6 @@ extern "C" const x32::Fn k3a_004B47E0 = GAME_STDCALL(function_4B47E0); extern "C
 extern "C" const x32::Fn k3a_004F8960 = GAME_MEMBER(function_4F8960); extern "C" void k3_004F8960(x32::Cpu& c) { k3a_004F8960(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005D6350 = GAME_MEMBER(MultiGameLobby_SetSettingForRow1); extern "C" void k3_005D6350(x32::Cpu& c) { k3a_005D6350(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0077BAC0 = GAME_STDCALL(SessionDeferred_AllocateMessageNode); extern "C" void k3_0077BAC0(x32::Cpu& c) { k3a_0077BAC0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00A9C860 = GAME_MEMBER(GuiListbox_SelectFirstItem); extern "C" void k3_00A9C860(x32::Cpu& c) { k3a_00A9C860(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B87640 = GAME_REGISTERS(STL_PairRange_UninitializedCopy); extern "C" void k3_00B87640(x32::Cpu& c) { k3a_00B87640(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B887D0 = GAME_MEMBER(STL_PairVector_CopyConstruct); extern "C" void k3_00B887D0(x32::Cpu& c) { k3a_00B887D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BEC230 = GAME_MEMBER(Platform_GetWindow_Provisional); extern "C" void k3_00BEC230(x32::Cpu& c) { k3a_00BEC230(c); }   // K3 direct target

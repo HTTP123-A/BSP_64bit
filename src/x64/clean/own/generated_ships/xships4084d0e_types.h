@@ -8,12 +8,6 @@ namespace game::xships4084d0e {
 struct Object_2;
 struct Object_3;
 struct Object_1;
-struct Object_4;
-struct Object_6;
-struct Object_5;
-struct Object_7;
-struct Object_9;
-struct Object_8;
 struct Object_10;
 struct ShipCamera;
 struct SubmarineCamera;
@@ -41,36 +35,6 @@ struct Object_1 {
     u8 unknown_1502[0x2];
 };
 static_assert(sizeof(Object_1) == 0x1504);
-struct Object_4 {
-    s32 field_0;
-    s32 field_4;
-    u8 unknown_8[0x8];
-    u32 field_10;
-};
-static_assert(sizeof(Object_4) == 0x14);
-struct Object_6 {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Object_6) == 0x4);
-struct Object_5 {
-    u8 items_0[48];
-    u32 field_30;
-};
-static_assert(sizeof(Object_5) == 0x34);
-struct Object_7 {
-    s32 field_0;
-    u32 field_4;
-};
-static_assert(sizeof(Object_7) == 0x8);
-struct Object_9 {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Object_9) == 0x4);
-struct Object_8 {
-    u8 items_0[12];
-    u32 field_C;
-};
-static_assert(sizeof(Object_8) == 0x10);
 struct Object_10 {
     u8 unknown_0[0x4];
     s32 field_4;

@@ -3,6 +3,7 @@
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../exe/addresses.h"
 #include "../weapons/scale_fire.h"
+#include <atomic>
 
 namespace effects { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace effects {
@@ -42,6 +43,16 @@ Curve* makeCurve(CurveKeys& keys, float spread) {
     return curve;
 }
 
+Curve* curveOf(float value) {
+    Curve* curve = newCurve();
+    curve->constant = value;
+    return curve;
+}
+void tellMissing(const String& kind, const char* curve) {
+    static std::atomic<int> told{0};
+    if (told.fetch_add(1, std::memory_order_relaxed) < 40) x32::glog("particles: \"%s\" has no %s, it gets %g", kind.characters ? kind.characters.get() : "", curve, missingValue(curve));
+}
+
 // ---- system
 void SystemKind::construct(const String& newName) {
     table = exe::vtable::EffectsSystem;
@@ -53,7 +64,7 @@ void SystemKind::construct(const String& newName) {
     largestParticle = 100.0f;
     innerDistance = outerDistance = 3000.0f;
     colourBurn = 60.0f;
-    isLocal = isFakeLocal = isLooping = isUnderWater = lightsPixels = isSoft = isReflected = 0;
+    isLocal = isFakeLocal = isLooping = isUnderWater = lightsPixels = isSoft = isReflected = takesSceneLight = 0;
     centre = {0.0f, 0.0f, 0.0f};
     radius = extraRadius = 0.0f;
 }
@@ -77,11 +88,12 @@ void SystemKind::readParam(const PoolText& line) {
     else if (name.is("PerPixelNormal")) { isOn(); lightsPixels = 0; }    // read, then switched off by the makers of the game
     else if (name.is("SoftParticle")) isSoft = isOn();
     else if (name.is("HasReflection")) isReflected = isOn();
+    else if (name.is("SceneLight")) takesSceneLight = isOn();            // ours: no file of the game has it (particle_draw.cpp sceneLight)
     else if (name.is("MaxParticleSize")) largestParticle = number();
     else {
         const CurveParam curve(line);                                     // its chance is not used
-        if (name.is("MaxEmitters")) mostEmitters = curve.firstWhole();
-        else if (name.is("FrameRate")) stepsPerSecond = curve.firstWhole();
+        if (name.is("MaxEmitters")) mostEmitters = std::clamp(curve.firstWhole(), 1, 256);           // memreview: the size of two arrays; the order of them is kept in bytes
+        else if (name.is("FrameRate")) stepsPerSecond = std::max(curve.firstWhole(), 1);          // memreview: the length of a step is 1 / this
         else if (name.is("LODInnerDistance")) innerDistance = curve.first();
         else if (name.is("LODOuterDistance")) outerDistance = curve.first();
     }
@@ -300,6 +312,8 @@ template <class KIND> bool readOwnCurve(void* kind, const char* name, CurveKeys&
 }
 template <class KIND> bool readKind(KIND* kind, TextFile* file) {
     kind->readBlock(*file, kind, readOwnCurve<KIND>);
+    giveMissing(kind, kEmitterCurves);
+    giveMissing(kind, Description<KIND>::kCurves);
     return true;
 }
 template <class KIND> EmitterKind* makeKind(const String& name, SystemKind* system, EmitterKind* parent) { return constructKind(newKind<KIND>(), &name, system, parent, 0); }
@@ -309,8 +323,12 @@ EmitterKind* createEmitter(const String& name, const String& type, SystemKind* s
     EmitterKind* kind = sameName(type, "ConeEmitter") ? makeKind<ConeKind>(name, system, parent)
         : sameName(type, "SphereEmitter") ? makeKind<SphereKind>(name, system, parent)
         : sameName(type, "SmartAreaEmitter") ? makeKind<AreaKind>(name, system, parent)
-        : parent;                                                         // a type nobody knows: as AF9FB0, the parent reads the block and is the answer
-    if (!kind) { file.skipBlock(); return nullptr; }                      // no parent either: the game crashed
+        : nullptr;
+    if (!kind) {                                                          // memreview: a type nobody knows. AF9FB0 answered the parent: it was put into its own list, prepare() then called itself without end
+        x32::glog("particles: \"%s\" is left out, there is no emitter \"%s\"", name.characters ? name.characters.get() : "", type.characters ? type.characters.get() : "");
+        file.skipBlock();
+        return nullptr;
+    }
     callVirtual(kind, 5, {&file});
     return kind;
 }

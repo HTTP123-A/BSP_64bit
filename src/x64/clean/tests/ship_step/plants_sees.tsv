@@ -1,0 +1,10 @@
+# NAME<TAB>FILE<TAB>OLD TEXT<TAB>NEW TEXT: a wrong change that cases_sees.cpp must catch ("* ": also with --quick, in the check pool)
+* the HUD keeps the exe's rule	own/ships/reports.cpp	const int held = detection::hasRules() ? detection::holds(unit, target, senses) : -1; held >= 0	const int held = -1; held >= 0
+no answer counts as not seen	own/ships/reports.cpp	detection::holds(unit, target, senses) : -1; held >= 0	detection::holds(unit, target, senses) : -1; detection::hasRules()
+the key is not asked	own/ships/reports.cpp	detection::hasRules() ? detection::holds(unit, target, senses) : -1	detection::holds(unit, target, senses)
+all senses, not those that were asked for	own/ships/reports.cpp	detection::holds(unit, target, senses) : -1	detection::holds(unit, target, 0xFF) : -1
+the place itself is taken for the unit	own/ships/reports.cpp	constexpr u32 kPlace = 252;	constexpr u32 kPlace = 0;
+size of the target forgotten	own/ships/reports.cpp	(sight * sight * size)	(sight * sight)
+size for things that have none	own/ships/reports.cpp	target->is(Kind::WithHealth)	true
+the night row as the others	own/ships/reports.cpp	kind == kNightKind ? weather->nightSight * weather->nightSight : 1.0f	1.0f
+the angle is not looked at	own/ships/reports.cpp	if (!s->hasAngle || std::fabs(	if (true || std::fabs(

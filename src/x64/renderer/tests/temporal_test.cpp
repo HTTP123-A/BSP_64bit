@@ -1,7 +1,8 @@
 // temporal_test.cpp - offline checks of the temporal foundation (taa 22/12), run by renderer/tests/temporal_test.py. The math is
 // temporal/temporal_core.h (what the host uses), the shaders are the bytecode renderer/build.py makes from temporal/temporal.hlsl, run on
 // a WARP device (no GPU, no game). Each check has a plant that must be CAUGHT, else the check proves nothing.
-//   1 words + availability: upscaler / quality words; fallback dlss -> fsr2 -> taa -> fsr1 -> off; plant: probe failure of dlss and fsr2 -> taa
+//   1 words + availability: upscaler / quality / dlss words (dlss= wins over upscaler=), DLSS runtime file names; fallback dlss -> fsr2 -> taa ->
+//     fsr1 -> off at the dlss quality; plant: probe failure of dlss and fsr2 -> taa; DLSS given up when it fails later (DlssWatch), plant: the old rule
 //   2 jitter: Halton (2,3) values, range, mean, all phases distinct, FSR2 phase count; plant: a constant jitter is caught
 //   3 camera motion vectors (PS_CameraMV): static camera -> zero (with jitter); known pan -> the analytic shift and the CPU reference;
 //     object velocity taken only at its own depth; plant: last frame's matrix replaced by this frame's (and by a doubled pan) -> CAUGHT
@@ -25,6 +26,10 @@
 #include "temporal/g_tmpPsCameraMv.h"
 #include "temporal/g_tmpPsTaa.h"
 #include "temporal/g_tmpPsReactive.h"
+#include "temporal/g_tmpPsRigidVel.h"
+#ifndef _WIN32
+extern "C" { int SDL_Init(unsigned); void* SDL_CreateWindow(const char*, int, int, int, int, unsigned); }
+#endif
 using Microsoft::WRL::ComPtr;
 using namespace temporal;
 #include "../src/host_dx11/temporal/fsr2_dx11.inl"
@@ -53,7 +58,7 @@ template <class T> static std::vector<T> readback(const Tex& t, int comps) {
     for (UINT y = 0; y < t.h; y++) memcpy(&out[(size_t)y * t.w * comps], (const uint8_t*)m.pData + (size_t)y * m.RowPitch, t.w * comps * sizeof(T));
     ctx->Unmap(s.Get(), 0); return out;
 }
-struct CB { M4 invCurVP, prevVP; float size[4], dsize[4], jit[4], misc[4], ocean[4], oceanScale[4]; };
+struct CB { M4 invCurVP, prevVP; float size[4], dsize[4], jit[4], misc[4], ocean[4], oceanScale[4]; M4 reproj; };
 static ComPtr<ID3D11Buffer> cbuf;
 static void pass(ID3D11PixelShader* ps, const CB& cb, Tex& out, std::vector<ID3D11ShaderResourceView*> srvs) {
     ctx->UpdateSubresource(cbuf.Get(), 0, nullptr, &cb, 0, 0);
@@ -70,6 +75,40 @@ static void pass(ID3D11PixelShader* ps, const CB& cb, Tex& out, std::vector<ID3D
 static void testWords() {
     check(parseUpscaler("taa") == U_TAA && parseUpscaler(" DLSS ; x") == U_DLSS && parseUpscaler("fsr2") == U_FSR2 && parseUpscaler("off") == U_OFF && parseUpscaler("1") == U_FSR1 && parseUpscaler("bogus") == -1 && parseUpscaler("") == -1, "upscaler words");
     check(parseQuality("balanced") == Q_BALANCED && parseQuality("dlaa") == Q_NATIVE && parseQuality("ultra_performance") == Q_ULTRA && parseQuality("3") == Q_PERFORMANCE && parseQuality("x") == -1, "quality words");
+    check(parseDlss("off") == 0 && parseDlss("0") == 0 && parseDlss(" Quality ") == 1 && parseDlss("1") == 1 && parseDlss("balanced ; menu") == 2 && parseDlss("2") == 2 &&
+          parseDlss("PERFORMANCE") == 3 && parseDlss("3") == 3 && parseDlss("4") == -1 && parseDlss("ultra") == -1 && parseDlss("native") == -1 && parseDlss("") == -1 && parseDlss(nullptr) == -1 && parseDlss("12") == -1, "dlss words (off|quality|balanced|performance, 0..3)");
+    {   // dlss= not off wins over upscaler= / upscaler_quality=; off / not given leaves them as they were
+        int w = U_TAA, q = Q_NATIVE; applyDlss(parseDlss("balanced"), w, q); const bool a = w == U_DLSS && q == Q_BALANCED;
+        w = U_FSR2; q = -1; applyDlss(parseDlss("quality"), w, q); const bool b = w == U_DLSS && q == Q_QUALITY;
+        w = U_OFF; q = -1; applyDlss(parseDlss("3"), w, q); const bool c = w == U_DLSS && q == Q_PERFORMANCE;
+        w = U_DLSS; q = Q_ULTRA; applyDlss(parseDlss("off"), w, q); const bool d = w == U_DLSS && q == Q_ULTRA;   // upscaler=dlss + upscaler_quality= keep working
+        w = U_FSR2; q = Q_BALANCED; applyDlss(-1, w, q); const bool e = w == U_FSR2 && q == Q_BALANCED;
+        w = U_TAA; q = -1; applyDlss(parseDlss("bogus"), w, q); const bool f = w == U_TAA && q == -1;
+        check(a && b && c && d && e && f, "dlss= wins over upscaler= (not off), off / missing / bogus change nothing", fmt("%d%d%d%d%d%d", a, b, c, d, e, f));
+        Avail nd; nd.ok[U_FSR1] = nd.ok[U_TAA] = nd.ok[U_FSR2] = true; nd.why[U_DLSS] = "DLSS runtime libnvidia-ngx-dlss.so not found in /x/lib";
+        w = U_TAA; q = -1; applyDlss(parseDlss("performance"), w, q); std::string ch; const int got = resolve(w, nd, &ch);
+        check(got == U_FSR2 && q == Q_PERFORMANCE && renderSize(1920, q) == 960 && ch == "dlss (DLSS runtime libnvidia-ngx-dlss.so not found in /x/lib) -> fsr2", "dlss=performance without the runtime -> fsr2 at the same render size", ch);
+        Avail av = nd; av.ok[U_DLSS] = true; av.why[U_DLSS] = "available (NGX starts when DLSS is chosen)"; const uint32_t cw = capsWord(av, U_TAA);
+        check((cw & (1u << U_DLSS)) && ((cw >> 8) & 15) == U_TAA && !(capsWord(nd, U_TAA) & (1u << U_DLSS)), "menu caps word offers DLSS when the cheap checks pass (not asked), not without the runtime", fmt("%08X", cw));
+    }
+    check(isDlssRuntimeName("libnvidia-ngx-dlss.so.310.9.16", true) && isDlssRuntimeName("libnvidia-ngx-dlss.so", true) && !isDlssRuntimeName("libnvidia-ngx-dlssd.so.310.9.16", true) &&
+          !isDlssRuntimeName("libnvidia-ngx-dlssg.so.310.9.16", true) && !isDlssRuntimeName("libnvidia-ngx.so.1", true) && !isDlssRuntimeName("libnvidia-ngx-dlss.sox", true) && !isDlssRuntimeName(nullptr, true) &&
+          isDlssRuntimeName("nvngx_dlss.dll", false) && isDlssRuntimeName("NVNGX_DLSS.DLL", false) && !isDlssRuntimeName("nvngx_dlssd.dll", false) && !isDlssRuntimeName("nvngx_dlss.dll.bak", false), "DLSS runtime file names (Linux .so.<ver>, Windows .dll; not dlssd / dlssg)");
+    {   // DLSS in DXVK's command stream: NGX's answer comes a frame late (evaluate(): a picture, then "last frame failed" and no picture)
+        auto run = [](auto bad, bool old) {   // the frame DLSS is given up in, 0 = never in 1000 frames
+            DlssWatch w; uint64_t good = 0, shown = 0; bool err = false; uint32_t n = 0;
+            for (int f = 1; f <= 1000; f++) {
+                if (err) { err = false; if (old ? shown == 0 : w.giveUp(true, good)) return f; continue; }
+                shown++; if (bad(++n)) err = true; else good++;
+            }
+            return 0;
+        };
+        bool (*const always)(uint32_t) = [](uint32_t) { return true; }; bool (*const later)(uint32_t) = [](uint32_t n) { return n > 100; }; bool (*const tenth)(uint32_t) = [](uint32_t n) { return n % 10 == 0; };
+        const int a = run(always, false), b = run(later, false), c = run(tenth, false);
+        check(a == 2 && b > 100 && b <= 100 + 2 * (int)DlssWatch::kBad && c == 0, "DLSS that never works / stops working is given up, single failures are not", fmt("frames %d %d %d", a, b, c));
+        check(run(always, true) == 0, "plant: the old rule (no frame shown yet) keeps a DLSS that fails every frame");
+        DlssWatch w; check(w.giveUp(false, 5), "no DLSS feature -> given up");
+    }
     check(renderSize(2560, Q_QUALITY) == 1707 && renderSize(1920, Q_PERFORMANCE) == 960 && renderSize(1920, Q_NATIVE) == 1920, "render size per quality");
     Avail all; for (int i = 0; i < U_COUNT; i++) all.ok[i] = true;
     check(resolve(U_DLSS, all) == U_DLSS && resolve(U_TAA, all) == U_TAA && resolve(U_OFF, all) == U_OFF, "available backend runs as asked");
@@ -105,6 +144,39 @@ static void testJitter() {
     check(!jitterOk(plant, why), "plant: constant jitter CAUGHT", why);
 }
 
+// ---------------------------------------------------------------- scaling 25.12: monitor, desktop scale and settings -> drawing and output size
+static void testSizes() {
+    struct Row { const char* what; Size2 game; float scale; int run; Size2 window, draw, out; bool shown; Size2 panel; };   // window = pixels of the game's window (it fills the desktop); panel = the monitor's own, 0 = the same; shown = the picture has exactly the shown pixels
+    static const Row T[] = {
+        {"owner: panel 3840x2160, X11 desktop 5120x2880 (150 %), FSR 2 Quality", {3840, 2160}, 1 / 1.5f, U_FSR2, {5120, 2880}, {2560, 1440}, {3840, 2160}, true, {3840, 2160}},
+        {"the same, 1920x1080 chosen", {1920, 1080}, 1 / 1.5f, U_FSR2, {5120, 2880}, {1280, 720}, {3840, 2160}, true, {3840, 2160}},
+        {"window of 5120x2880 on a panel with these pixels", {3840, 2160}, 1 / 1.5f, U_FSR2, {5120, 2880}, {2560, 1440}, {5120, 2880}, true},
+        {"the same, Performance", {3840, 2160}, 0.5f, U_FSR2, {5120, 2880}, {1920, 1080}, {5120, 2880}, true},
+        {"the same, DLSS Performance: DLSS cannot go past 2x", {3840, 2160}, 0.5f, U_DLSS, {5120, 2880}, {1920, 1080}, {3840, 2160}, false},
+        {"desktop 100 %", {3840, 2160}, 1 / 1.5f, U_FSR2, {3840, 2160}, {2560, 1440}, {3840, 2160}, true},
+        {"desktop 125 %, X11", {3840, 2160}, 1 / 1.5f, U_FSR2, {6144, 3456}, {2560, 1440}, {3840, 2160}, true, {3840, 2160}},
+        {"desktop 200 %, X11 (window as the panel)", {3840, 2160}, 1 / 1.5f, U_FSR2, {3840, 2160}, {2560, 1440}, {3840, 2160}, true},
+        {"1920x1080 chosen on a 2560x1440 desktop", {1920, 1080}, 1 / 1.5f, U_FSR2, {2560, 1440}, {1280, 720}, {2560, 1440}, true},
+        {"1280x720 chosen on 3840x2160: over 3x", {1280, 720}, 1 / 1.5f, U_FSR2, {3840, 2160}, {853, 480}, {2559, 1440}, false},
+        {"portrait 1200x1920", {1200, 1920}, 1 / 1.7f, U_TAA, {1200, 1920}, {706, 1129}, {1200, 1920}, true},
+        {"window smaller than the setting, larger than the scene", {1920, 1080}, 1 / 1.5f, U_FSR2, {1600, 900}, {1280, 720}, {1600, 900}, true},
+        {"window smaller than the scene: never below it", {1920, 1080}, 1 / 1.5f, U_FSR2, {1024, 576}, {1280, 720}, {1280, 720}, false},
+        {"FSR 1 at 77 %", {2560, 1440}, 0.77f, U_FSR1, {2560, 1440}, {1971, 1109}, {2560, 1440}, true},
+        {"FSR 2 at 100 %, desktop 5120x2880", {3840, 2160}, 1.f, U_FSR2, {5120, 2880}, {3840, 2160}, {5120, 2880}, true},
+        {"no window (off screen): the game's size", {1280, 720}, 1 / 1.5f, U_FSR2, {0, 0}, {853, 480}, {1280, 720}, false}};
+    int bad = 0, twice = 0, scaledUp = 0; std::string first;
+    for (const Row& r : T) {
+        const Size2 pan = r.panel.w ? r.panel : r.window, show = shownSize(r.window, r.window, pan), d = renderSize2(r.game, r.scale), o = outputSize(r.game, d, show, r.run);
+        if (d != r.draw || o != r.out || (o == show) != r.shown) { bad++; if (first.empty()) first = fmt("%s: %ux%u -> %ux%u", r.what, d.w, d.h, o.w, o.h); }
+        if (r.shown && show != r.game) { scaledUp++; if (outputSize(r.game, d, {}, r.run) != show) twice++; }   // plant: the upscaler stops at the game's resolution
+    }
+    check(!bad, "table: monitor, desktop scale and setting -> drawing and output size", bad ? first : fmt("%d rows", (int)(sizeof T / sizeof T[0])));
+    check(scaledUp > 0 && twice == scaledUp, "plant: the upscaler stops at the game's resolution -> scaled twice CAUGHT", fmt("%d of %d rows", twice, scaledUp));
+    check(shownSize({1600, 900}, {5120, 2880}, {3840, 2160}) == Size2{1600, 900} && shownSize({1920, 1080}, {1920, 1080}, {3840, 2160}) == Size2{1920, 1080}, "a small window on a scaled desktop, a desktop smaller than the panel: the window's own pixels");
+    check(qualityOf(2560, 3840) == Q_QUALITY && qualityOf(2560, 5120) == Q_PERFORMANCE && qualityOf(3840, 3840) == Q_NATIVE && qualityOf(1129, 1920) == Q_BALANCED && qualityOf(1280, 3840) == Q_ULTRA &&
+          std::fabs(mipBiasRatio(U_FSR2, 1.5f) - mipBias(U_FSR2, Q_QUALITY)) < 1e-6f && std::fabs(mipBiasRatio(U_FSR2, 2.f) + 2.f) < 1e-6f, "quality word and texture bias follow the real sizes");
+}
+
 // ---------------------------------------------------------------- 3 camera motion vectors
 static const int W = 64, H = 48;
 static M4 viewProj(const float eye[3], float yaw) { return mul(perspective(1.0f, (float)W / H, 1.f, 5000.f), lookYaw(eye, yaw)); }
@@ -118,6 +190,10 @@ static float mvError(const std::vector<float>& gpu, const std::vector<float>& de
     }
     return e;
 }
+static float g_wire;   // CB misc.w of PS_CameraMV: how far off (share of the distance) the wire beside a pixel may be
+static bool g_floatReproj;   // plant: the matrix multiplied in float, as the shader did it step by step until 24.12
+static std::vector<std::pair<M4, M4>> g_vpOf;   // inverse -> its view-projection (the renderer has it; the test's run() is given the inverse)
+static M4 reprojOf(const M4& invCur, const M4& prev) { M4 r = identity(); for (auto& p : g_vpOf) if (!memcmp(&p.first, &invCur, sizeof invCur)) { reprojection(p.second, prev, r); return r; } printf("  no view-projection for this inverse\n"); exit(2); }
 static void testMotion() {
     ComPtr<ID3D11PixelShader> ps; dev->CreatePixelShader(g_tmpPsCameraMv, sizeof g_tmpPsCameraMv, nullptr, &ps);
     std::vector<float> depth(W * H); uint32_t s = 12345;
@@ -127,10 +203,10 @@ static void testMotion() {
     std::vector<float> zero(W * H * 4, 0.f); upload(obj, zero.data(), W * 16);
     const float eye0[3] = {100, 30, -200}, eye1[3] = {103, 30, -199};
     const M4 vp0 = viewProj(eye0, 0.3f), vp1 = viewProj(eye1, 0.3f + 0.02f);   // pan: 3 units right, 1 forward, yaw +0.02 rad
-    M4 inv0, inv1; inverse(vp0, inv0); inverse(vp1, inv1);
+    M4 inv0, inv1; inverse(vp0, inv0); inverse(vp1, inv1); g_vpOf = {{inv0, vp0}, {inv1, vp1}};
     auto run = [&](const M4& invCur, const M4& prev, float jx, float jy) {
-        CB cb{}; cb.invCurVP = invCur; cb.prevVP = prev; float sz[4] = {(float)W, (float)H, 1.f / W, 1.f / H}; memcpy(cb.size, sz, 16); memcpy(cb.dsize, sz, 16);
-        cb.jit[0] = jx; cb.jit[1] = jy; cb.misc[1] = 1e-4f; cb.misc[2] = 1;
+        CB cb{}; cb.invCurVP = invCur; cb.prevVP = prev; cb.reproj = g_floatReproj ? mul(prev, invCur) : reprojOf(invCur, prev); float sz[4] = {(float)W, (float)H, 1.f / W, 1.f / H}; memcpy(cb.size, sz, 16); memcpy(cb.dsize, sz, 16);
+        cb.jit[0] = jx; cb.jit[1] = jy; cb.misc[1] = 1e-4f; cb.misc[2] = 1; cb.misc[3] = g_wire;
         pass(ps.Get(), cb, mv, {dt.srv.Get(), obj.srv.Get()}); return readback<float>(mv, 2);
     };
     {   // static camera, with jitter: zero everywhere
@@ -141,7 +217,7 @@ static void testMotion() {
     const float err = mvError(pan, depth, inv1, vp0, 0, 0);
     check(err < 2e-4f, "known pan -> vectors of the CPU reference", fmt("max error %.2e uv (%.3f px)", err, err * W));
     {   // independent: a pure yaw by d, sky pixel near the centre moves tan(d) / (2 tan(fovx/2)) of the width
-        const M4 vpY = viewProj(eye0, 0.3f + 0.01f); M4 invY; inverse(vpY, invY);
+        const M4 vpY = viewProj(eye0, 0.3f + 0.01f); M4 invY; inverse(vpY, invY); g_vpOf.push_back({invY, vpY});
         std::vector<float> d2 = depth; for (auto& d : d2) d = 1.0f; upload(dt, d2.data(), W * 4);
         auto m = run(invY, vp0, 0, 0); upload(dt, depth.data(), W * 4);
         const float tanHalfX = std::tan(0.5f) * W / H, expect = std::tan(0.01f) / (2 * tanHalfX);   // camera turns right (+yaw) -> the world moves left: mv (prev - cur) > 0
@@ -160,6 +236,34 @@ static void testMotion() {
         float cx, cy; cameraMotion(inv1, vp0, (20.5f) / W, (20.5f) / H, depth[b], cx, cy);
         check(std::fabs(m[a * 2] - 0.05f) < 1e-6f && std::fabs(m[a * 2 + 1] + 0.02f) < 1e-6f && std::fabs(m[b * 2] - cx) < 2e-4f, "object vector at its depth, camera vector where it is covered");
     }
+    {   // shimmer 25.12: a pixel of a widened wire (no vector of its own) moves with the wire beside it, but not with something clearly nearer or further
+        std::vector<float> o(W * H * 4, 0.f), d2 = depth; const int a = 10 * W + 10, b = 20 * W + 20; d2[a + 1] = d2[a] = 0.99f; d2[b + 1] = 0.99f; d2[b] = 0.988f;   // 100 units; 100 and 83 units (near = 1)
+        for (int k : {a + 1, b + 1}) { o[k * 4] = 0.05f; o[k * 4 + 1] = -0.02f; o[k * 4 + 2] = d2[k]; o[k * 4 + 3] = 1; }
+        upload(obj, o.data(), W * 16); upload(dt, d2.data(), W * 4); g_wire = 0.02f; auto m = run(inv1, vp0, 0, 0); g_wire = 0; auto p = run(inv1, vp0, 0, 0); upload(obj, zero.data(), W * 16); upload(dt, depth.data(), W * 4);
+        float cx, cy; cameraMotion(inv1, vp0, 20.5f / W, 20.5f / H, d2[b], cx, cy);
+        check(std::fabs(m[a * 2] - 0.05f) < 1e-6f && std::fabs(m[a * 2 + 1] + 0.02f) < 1e-6f && std::fabs(m[b * 2] - cx) < 2e-4f, "widened wire: vector of the wire beside it, not of a surface 17 % nearer", fmt("%.4f, %.4f (camera %.4f)", m[a * 2], m[b * 2], cx));
+        check(std::fabs(p[a * 2] - 0.05f) > 1e-3f, "plant: wires without their neighbour's vector -> CAUGHT", fmt("%.4f instead of 0.05", p[a * 2]));
+    }
+    {   // shimmer 25.12: PS_RigidVel, a mesh that moves and turns under a moving camera, against the point followed on the CPU
+        ComPtr<ID3D11PixelShader> pr; dev->CreatePixelShader(g_tmpPsRigidVel, sizeof g_tmpPsRigidVel, nullptr, &pr); Tex ov = mk(W, H, DXGI_FORMAT_R32G32B32A32_FLOAT);
+        auto pose = [](float x, float z, float yaw, float* w) { const float c = std::cos(yaw), s = std::sin(yaw); const float r[16] = {c, 0, s, x, 0, 1, 0, 5, -s, 0, c, z, 0, 0, 0, 1}; memcpy(w, r, 64); };
+        float w1[16], w0[16]; pose(140, 0, 0.50f, w1); pose(138, 1, 0.47f, w0); const float zs = 0.995f, jx = 0.31f, jy = -0.27f;
+        auto err = [&](const float* prevUsed) {
+            struct { M4 m; float size[4], jit[4]; } c{}; if (!rigidReprojection(w1, prevUsed, vp1, vp0, c.m)) return 1e9f;
+            const float sz[4] = {(float)W, (float)H, 1.f / W, 1.f / H}; memcpy(c.size, sz, 16); c.jit[0] = jx; c.jit[1] = jy;
+            D3D11_BUFFER_DESC bd{96, D3D11_USAGE_DEFAULT, D3D11_BIND_CONSTANT_BUFFER, 0, 0, 0}; D3D11_SUBRESOURCE_DATA sd{&c, 0, 0}; ComPtr<ID3D11Buffer> cbr; dev->CreateBuffer(&bd, &sd, &cbr);
+            ID3D11RenderTargetView* r = ov.rtv.Get(); ctx->OMSetRenderTargets(1, &r, nullptr); D3D11_VIEWPORT vp{0, 0, (float)W, (float)H, zs, zs}; ctx->RSSetViewports(1, &vp);
+            ctx->IASetInputLayout(nullptr); ctx->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST); ctx->VSSetShader(vsFull.Get(), nullptr, 0); ctx->PSSetShader(pr.Get(), nullptr, 0); ctx->PSSetConstantBuffers(0, 1, cbr.GetAddressOf());
+            ctx->Draw(3, 0); ctx->OMSetRenderTargets(0, nullptr, nullptr); auto g = readback<float>(ov, 4); M4 iw, m1; memcpy(m1.m, w1, 64); inverse(m1, iw); float e = 0;
+            for (int y = 0; y < H; y++) for (int x = 0; x < W; x++) {
+                const float u = (x + 0.5f - jx) / W, v = (y + 0.5f - jy) / H, n[4] = {u * 2 - 1, 1 - v * 2, zs, 1}; float p[4], l[4], q[4], k[4]; xform(inv1, n, p); for (int i = 0; i < 3; i++) p[i] /= p[3];
+                p[3] = 1; xform(iw, p, l); M4 m0; memcpy(m0.m, w0, 64); xform(m0, l, q); xform(vp0, q, k); const float* f = &g[(y * W + x) * 4];
+                e = std::max(e, std::max(std::fabs(f[0] - (k[0] / k[3] * 0.5f + 0.5f - u)), std::fabs(f[1] - (0.5f - k[1] / k[3] * 0.5f - v)))); if (f[3] != 1 || std::fabs(f[2] - zs) > 1e-5f) e = 1e9f; }
+            return e; };
+        const float e = err(w0), p = err(w1);
+        check(e < 3e-4f, "indexed mesh moving and turning: vectors of the CPU reference", fmt("max error %.2e uv (%.3f px)", e, e * W));
+        check(p > 5e-3f, "plant: last frame's matrix of the mesh not used -> CAUGHT", fmt("error %.3f uv (%.1f px)", p, p * W));
+    }
     {   // sea: pixels flagged by the sea mask (w = 2) move with the wave: previous point = P - (tile now - tile then) * cWaveScale
         const int TS = 64; std::vector<float> tn(TS * TS * 4), tp(TS * TS * 4);
         for (int y = 0; y < TS; y++) for (int x = 0; x < TS; x++) for (int k = 0; k < 4; k++) {
@@ -169,7 +273,7 @@ static void testMotion() {
         upload(obj, o.data(), W * 16);
         const float L = 250.f, sc[3] = {1.5f, 2.f, 1.5f};
         auto seaRun = [&](Tex& prevTile) {
-            CB cb{}; cb.invCurVP = inv1; cb.prevVP = vp0; float sz[4] = {(float)W, (float)H, 1.f / W, 1.f / H}; memcpy(cb.size, sz, 16); memcpy(cb.dsize, sz, 16);
+            CB cb{}; cb.invCurVP = inv1; cb.prevVP = vp0; reprojection(vp1, vp0, cb.reproj); float sz[4] = {(float)W, (float)H, 1.f / W, 1.f / H}; memcpy(cb.size, sz, 16); memcpy(cb.dsize, sz, 16);
             cb.misc[1] = 1e-4f; cb.misc[2] = 1; cb.ocean[0] = 1.f / L; cb.ocean[1] = 1; memcpy(cb.oceanScale, sc, 12);
             pass(ps.Get(), cb, mv, {dt.srv.Get(), obj.srv.Get(), tN.srv.Get(), prevTile.srv.Get()}); return readback<float>(mv, 2);
         };
@@ -194,6 +298,19 @@ static void testMotion() {
         const float ep = seaErr(seaRun(tN));   // plant: last frame's tile = this frame's (the delta lost)
         check(ep > 0.1f, "plant: sea vectors without the wave delta -> CAUGHT", fmt("relative error %.3f", ep));
         upload(obj, zero.data(), W * 16);
+    }
+    for (const float km : {4.6f, 28.f}) {   // rtx3080 24.12: the same far from the map's origin (missions lie there); reference in double, straight from the two cameras
+        const float e0[3] = {km * 700, 30, -km * 714}, e1[3] = {e0[0] + 0.25f, 30, e0[2] + 0.125f}; const M4 a = viewProj(e0, 0.3f), b = viewProj(e1, 0.3f); M4 ia, ib; inverse(a, ia); inverse(b, ib); g_vpOf.push_back({ia, a}); g_vpOf.push_back({ib, b});
+        auto worst = [&](const std::vector<float>& m, const M4& cur, const M4& prev) { double inv[16], e = 0; inverseD(cur, inv);
+            for (int y = 0; y < H; y++) for (int x = 0; x < W; x++) { const double n[4] = {(x + 0.5) / W * 2 - 1, 1 - (y + 0.5) / H * 2, depth[y * W + x], 1}; double w[4] = {}, p[4] = {};
+                for (int i = 0; i < 4; i++) for (int k = 0; k < 4; k++) w[i] += inv[i * 4 + k] * n[k];
+                for (int i = 0; i < 4; i++) for (int k = 0; k < 4; k++) p[i] += (double)prev.m[i * 4 + k] * w[k];
+                e = std::max({e, std::fabs(m[(y * W + x) * 2] - (p[0] / p[3] - n[0]) / 2), std::fabs(m[(y * W + x) * 2 + 1] + (p[1] / p[3] - n[1]) / 2)}); }
+            return e * 2560; };   // pixels of a 2560 wide picture
+        const double es = worst(run(ia, a, 0, 0), a, a), em = worst(run(ib, a, 0, 0), b, a);
+        check(es < 0.01 && em < 0.01, "far from the map's origin: vectors of a still and of a moving camera", fmt("%.1f km: max error %.4f / %.4f px of 2560", km, es, em));
+        g_floatReproj = true; const double ep = worst(run(ia, a, 0, 0), a, a); g_floatReproj = false;
+        check(ep > 0.05, "plant: the matrices multiplied in float -> CAUGHT", fmt("%.1f km: error %.3f px", km, ep));
     }
     // plants: the check must see a wrong previous matrix
     auto wrong = run(inv1, vp1, 0, 0); const float e1 = mvError(wrong, depth, inv1, vp0, 0, 0);
@@ -268,12 +385,16 @@ static float halfToFloat(uint16_t h) {
     if (e == 0) v = std::ldexp((float)m, -24); else if (e == 31) v = m ? NAN : INFINITY; else v = std::ldexp((float)(m | 1024), (int)e - 25);
     return s ? -v : v;
 }
+static uint16_t halfOf(float v) {   // small values (|v| < 2^-14 are denormal: steps of 2^-24)
+    const uint16_t s = v < 0 ? 0x8000 : 0; v = std::fabs(v); if (v < std::ldexp(1.f, -14)) return s | (uint16_t)std::lround(std::ldexp(v, 24));
+    int e; const float m = std::frexp(v, &e); return s | (uint16_t)(((e + 14) << 10) + (std::lround(std::ldexp(m, 11)) - 1024));
+}
 static float pattern(float u, float v) { return 0.5f + 0.45f * std::sin(6.2831853f * (19.3f * u + 6.1f * v)); }
-static float fsr2Run(float jitterSign, int frames, std::string& why) {
+static float fsr2Run(float jitterSign, int frames, std::string& why, float drift = 0.f, bool vectors = true) {   // drift: the picture moves right by so many render px a frame
     const UINT DW = 96, DH = 64, RW = 64, RH = 43; const uint32_t ph = phaseCount(RW, DW);
     Tex col = mk(RW, RH, DXGI_FORMAT_R8G8B8A8_UNORM), mvT = mk(RW, RH, DXGI_FORMAT_R16G16_FLOAT), re = mk(RW, RH, DXGI_FORMAT_R8_UNORM);
     std::vector<float> dz(RW * RH, 0.5f); Tex dep = mk(RW, RH, DXGI_FORMAT_R32_FLOAT, dz.data(), RW * 4);
-    std::vector<uint32_t> zero(RW * RH, 0); upload(mvT, zero.data(), RW * 4);
+    const uint16_t mvx = halfOf(vectors ? -drift / RW : 0.f); std::vector<uint32_t> mv0(RW * RH, mvx); upload(mvT, mv0.data(), RW * 4);   // uv_prev - uv_cur
     std::vector<uint8_t> z8(RW * RH, 0); upload(re, z8.data(), RW);
     fsr2dx11::Upscaler u;
     if (!u.ready(dev.Get(), ctx.Get(), RW, RH, DW, DH)) { why = u.why; return -1; }
@@ -281,7 +402,7 @@ static float fsr2Run(float jitterSign, int frames, std::string& why) {
     for (int n = 0; n < frames; n++) {
         float jx, jy; jitter(n + 1, ph, jx, jy);
         for (UINT y = 0; y < RH; y++) for (UINT x = 0; x < RW; x++) {   // pixel (x, y) shows the unjittered point (x + 0.5 - jx, y + 0.5 - jy)
-            const float f = pattern((x + 0.5f - jx) / RW, (y + 0.5f - jy) / RH);
+            const float f = pattern((x + 0.5f - jx - drift * n) / RW, (y + 0.5f - jy) / RH);
             const uint32_t a = (uint32_t)lroundf(f * 255.f), b = (uint32_t)lroundf(f * 0.8f * 255.f), c = (uint32_t)lroundf((1.f - f) * 255.f);
             img[y * RW + x] = a | b << 8 | c << 16 | 0xFF000000u;
         }
@@ -295,7 +416,7 @@ static float fsr2Run(float jitterSign, int frames, std::string& why) {
         if (e != FFX_OK) { why = fmt("dispatch %d: %s", (int)e, u.b->err); return -1; }
     }
     Tex o{}; o.t = u.out; o.w = DW; o.h = DH; const std::vector<uint16_t> h = readback<uint16_t>(o, 4);
-    double err = 0; for (UINT y = 0; y < DH; y++) for (UINT x = 0; x < DW; x++) err += std::fabs(halfToFloat(h[(y * DW + x) * 4]) - pattern((x + 0.5f) / DW, (y + 0.5f) / DH));
+    double err = 0; for (UINT y = 0; y < DH; y++) for (UINT x = 0; x < DW; x++) err += std::fabs(halfToFloat(h[(y * DW + x) * 4]) - pattern((x + 0.5f) / DW - drift * (frames - 1) / RW, (y + 0.5f) / DH));
     why = fmt("%llu dispatches", (unsigned long long)u.b->dispatches); u.drop();
     return (float)(err / (DW * DH));
 }
@@ -311,17 +432,27 @@ static void testFsr2() {
     base /= DW * DH;
     std::string w1, w2; const float good = fsr2Run(1.f, 32, w1), flip = fsr2Run(-1.f, 32, w2);
     check(good >= 0 && good < 0.75f * base, "FSR2 (D3D11 backend, 2/3 render, 32 jittered frames) beats a bilinear upscale", fmt("mean error %.4f vs bilinear %.4f (%s)", good, base, w1.c_str()));
+    // a distant ship: slower than a tenth of a pixel a frame. With its vector as sharp as the still picture; without (the old 0.10 px limit) soft
+    std::string w3; const float slow = 0.08f, with = fsr2Run(1.f, 64, w3, slow, true), without = fsr2Run(1.f, 64, w3, slow, false), limit = fsr2Run(1.f, 64, w3, kObjectPx1000 / 1000.f, false), still = fsr2Run(1.f, 64, w3);
+    check(with >= 0 && with < 0.8f * base, "FSR2, a picture moving 0.08 px a frame with its vectors: sharper than bilinear", fmt("mean error %.4f, still %.4f, bilinear %.4f", with, still, base));
+    check(limit >= 0 && limit < 1.3f * still, "FSR2, a move just under taa_object_px (no vector) is as sharp as a still picture", fmt("%.3f px a frame: mean error %.4f, still %.4f", kObjectPx1000 / 1000.f, limit, still));
+    const float old = fsr2Run(1.f, 64, w3, 0.01f, false); check(old < 0 || old > 1.3f * still, "plant: a limit of 0.01 px -> soft CAUGHT", fmt("mean error %.4f vs %.4f", old, still));
+    check(without < 0 || without > 2.f * with, "plant: 0.08 px a frame without vectors (the old 0.10 px limit) -> soft CAUGHT", fmt("mean error %.4f vs %.4f", without, with));
     check(flip < 0 || flip > 1.25f * good, "plant: jitter sign flipped -> worse picture CAUGHT", fmt("mean error %.4f vs %.4f", flip, good));
 }
 
 int main() {
     D3D_FEATURE_LEVEL fl = D3D_FEATURE_LEVEL_11_0;
+#ifndef _WIN32   // Linux: DXVK-native on the machine's card (no WARP); its SDL2 window system wants a Vulkan window to exist (build line: temporal_test_linux.sh)
+    SDL_Init(0x20u); SDL_CreateWindow("temporal_test", 0, 0, 64, 64, 0x10000008u);
+#define D3D_DRIVER_TYPE_WARP D3D_DRIVER_TYPE_HARDWARE
+#endif
     if (FAILED(D3D11CreateDevice(nullptr, D3D_DRIVER_TYPE_WARP, nullptr, 0, &fl, 1, D3D11_SDK_VERSION, &dev, nullptr, &ctx))) { printf("no WARP device\n"); return 2; }
     dev->CreateVertexShader(g_tmpVsFull, sizeof g_tmpVsFull, nullptr, &vsFull);
     D3D11_BUFFER_DESC bd{sizeof(CB), D3D11_USAGE_DEFAULT, D3D11_BIND_CONSTANT_BUFFER, 0, 0, 0}; static_assert(sizeof(CB) % 16 == 0, "cb"); dev->CreateBuffer(&bd, nullptr, &cbuf);
     D3D11_SAMPLER_DESC sd{}; sd.Filter = D3D11_FILTER_MIN_MAG_MIP_LINEAR; sd.AddressU = sd.AddressV = sd.AddressW = D3D11_TEXTURE_ADDRESS_CLAMP; sd.MaxLOD = D3D11_FLOAT32_MAX; dev->CreateSamplerState(&sd, &lin); sd.AddressU = sd.AddressV = sd.AddressW = D3D11_TEXTURE_ADDRESS_WRAP; dev->CreateSamplerState(&sd, &wrap);
     D3D11_RASTERIZER_DESC rd{}; rd.FillMode = D3D11_FILL_SOLID; rd.CullMode = D3D11_CULL_NONE; rd.DepthClipEnable = TRUE; ComPtr<ID3D11RasterizerState> rs; dev->CreateRasterizerState(&rd, &rs); ctx->RSSetState(rs.Get());
-    testWords(); testJitter(); testMotion(); testTracker(); testTaa(); testReactive(); testFsr2();
+    testWords(); testJitter(); testSizes(); testMotion(); testTracker(); testTaa(); testReactive(); testFsr2();
     printf("temporal: %d checks, %d failed -> %s\n", g_checks, g_fail, g_fail ? "FAIL" : "PASS");
     return g_fail ? 1 : 0;
 }

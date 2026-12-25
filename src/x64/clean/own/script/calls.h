@@ -525,7 +525,8 @@ struct CallValues {
     }
     // one value: 20 bytes, its content at +8. Numbers and flags lie there themselves, a text as the address of a String
     uint32_t content(int32_t i) const { return *ptr<uint32_t>(values.first.address + 20 * static_cast<uint32_t>(i) + 8); }
-    String text(int32_t i) const { const auto* s = ptr<const String>(content(i)); return s != nullptr ? *s : String{}; }
+    bool isText(int32_t i) const { return *ptr<int32_t>(values.first.address + 20 * static_cast<uint32_t>(i) + 4) == 1; }   // the kind (886A10)
+    String text(int32_t i) const { const auto* s = isText(i) ? ptr<const String>(content(i)) : nullptr; return s != nullptr ? *s : String{}; }   // memreview: MissionNarrative("x", 5)
     int32_t count() const { return static_cast<int32_t>(values.count); }
     // the values from number first on, in memory of the game: the function that gets them keeps them
     lua_cpp::VariantVector* copyFrom(int32_t first) const {

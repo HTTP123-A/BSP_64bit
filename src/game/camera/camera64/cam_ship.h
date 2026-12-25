@@ -110,6 +110,7 @@ struct SubmarineIn : OrbitIn {
     float periscopeDepth = 0;                     // negative
     CameraSeat seat;
     Mat4 scope = Identity();                      // world pose of the periscope part
+    float zoomPerOffset = 0;                      // game settings (ShipCamera.ZoomOffset); 0 = the exe's zoom length stays (ZoomOffset x class Length, 0x432E60)
 };
 inline void SubmarineSurfaced(SubmarineCam& c, const SubmarineIn& in) {
     const Mat4& ship = in.target.world;
@@ -119,7 +120,12 @@ inline void SubmarineSurfaced(SubmarineCam& c, const SubmarineIn& in) {
     Orthonormalize(c.aim);
     YawView(c.aim, c.yaw);
     if (c.pitch < 0.0f) PitchView(c.aim, c.pitch);
-    eye = eye - SeatOffset(c.aim.RowV(2), ship.RowV(2), in.seat);
+    const Vec3 offset = SeatOffset(c.aim.RowV(2), ship.RowV(2), in.seat);
+    // binoculars: as the captain's, the eye goes along the line of sight past the boat by a quarter of the seat's distance (owner 23.12). The exe's
+    // length, ZoomOffset x the class Length, has nothing to do with the seat: Typhoon (seat 230 m, Length 100) stayed behind the sail, Kilo (115 / 100)
+    // ended in it (tools/checks/binoc_view.py)
+    if (in.zoomPerOffset > 0.0f) c.zoomWant = LengthOrZero({offset.x * in.zoomPerOffset, 0.0f, in.zoomPerOffset * offset.z});
+    eye = eye - offset;
     if (c.pitch >= 0.0f) PitchView(c.aim, c.pitch);
     c.aim.SetPos(eye);
     c.fresh = 0;

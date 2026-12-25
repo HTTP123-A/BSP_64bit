@@ -1,0 +1,344 @@
+# function	name in the scripts	argument	kind (u unit, t unit or place, v place, L U lists)	with a unit that is gone	answers with a living unit
+88BF80	GetProperty	1	u	FAULT	1 ; boolean:true
+88CBB0	SupportManagerEnable	1	u	PASSES	1 ; boolean:true
+88DAA0	GetGuiName	1	u	FAULT	2 ; boolean:true ; string:Yamato
+88DC10	GetFirepower	1	u	FAULT	2 ; boolean:true ; { AAFirePowerRatio= -24.65406 ArtilleryFi | 2 ; boolean:true ; { AAFirePowerRatio= -25.86668 ArtilleryFi | 2 ; boolean:true ; { AAFirePowerRatio= -40.86061 ArtilleryFi | 2 ; boolean:true ; { AAFirePowerRatio= -42.49861 ArtilleryFi
+88E000	AddDamage	1	u	FAULT	1 ; boolean:true
+88E1B0	ExplodeToParts	1	u	ALONE	
+88E320	SetFireDamage	1	u	FAULT	1 ; boolean:true
+88E790	SetWaterDamage	1	u	FAULT	1 ; boolean:true
+88E9D0	GetHpPercentage	1	u	FAULT	2 ; boolean:true ; -0.5625 | 2 ; boolean:true ; -19.375 | 2 ; boolean:true ; -19.625 | 2 ; boolean:true ; -2.75
+88EB50	SetControlFactor	1	u	FAULT	1 ; boolean:true
+88EDC0	GetControlFactor	1	u	ALONE	
+88EFF0	SetFailure	1	u	FAULT	1 ; boolean:true
+88F1D0	GetFailure	1	u	FAULT	2 ; boolean:true ; boolean:false | 2 ; boolean:true ; boolean:true
+88F3C0	ClearFailure	1	u	FAULT	1 ; boolean:true
+88F5A0	ClearAllShipFailure	1	u	FAULT	1 ; boolean:true
+88F710	SetDamagedGFXLevel	1	u	FAULT	1 ; boolean:true
+88F8B0	ActivateSpawnpoint	1	u	FAULT	1 ; boolean:true
+88FAB0	DeactivateSpawnpoint	1	u	FAULT	1 ; boolean:true
+88FCC0	GetDamagedGFXLevel	1	u	FAULT	2 ; boolean:true ; -1.037751e+009 | 2 ; boolean:true ; -1.055241e+009 | 2 ; boolean:true ; 0 | 2 ; boolean:true ; 1
+88FE30	SetNumbering	1	u	FAULT	1 ; boolean:true
+88FFD0	SetFormationShape	1	u	FAULT	1 ; boolean:true
+8901C0	GetFormationShape	1	u	FAULT	2 ; boolean:true ; -1 | 2 ; boolean:true ; 0 | 2 ; boolean:true ; 1.085993e+009 | 2 ; boolean:true ; 1.088937e+009
+890340	SetPlaneGears	1	u	FAULT	1 ; boolean:true
+890510	GetPlaneSurelyLanded	1	u	FAULT	2 ; boolean:true ; boolean:false
+8906A0	GetPlaneLandingAborted	1	u	FAULT	2 ; boolean:true ; boolean:false | 2 ; boolean:true ; boolean:true
+890840	ForcePlaneGears	1	u	FAULT	1 ; boolean:true
+890A10	SetShipMaxSpeed	1	u	FAULT	1 ; boolean:true
+890BB0	GetShipMaxSpeed	1	u	FAULT	2 ; boolean:true ; -11.8125 | 2 ; boolean:true ; -14.75 | 2 ; boolean:true ; -17.5625 | 2 ; boolean:true ; -19.875
+890D30	SetShipSpeed	1	u	FAULT	1 ; boolean:true
+890EF0	GetShipSpeed	1	u	FAULT	2 ; boolean:true ; -1.1875 | 2 ; boolean:true ; -1.9375 | 2 ; boolean:true ; -10 | 2 ; boolean:true ; -14.375
+8911E0	EnableEngineSound	1	u	FAULT	1 ; boolean:true
+891380	DisablePhysics	1	u	FAULT	1 ; boolean:true
+8914F0	BreakShip	1	u	FAULT	1 ; boolean:true
+891680	GetWaterLoad	1	u	FAULT	8 ; boolean:true ; -1.#INF ; -1.#INF ; -1.#INF ; -1.#INF ; 1 | 8 ; boolean:true ; -1.#INF ; -1.#INF ; 1 ; -1.#INF ; -1.#INF | 8 ; boolean:true ; -1.#INF ; 1 ; -1.#INF ; -1.#INF ; 1 ; -1. | 8 ; boolean:true ; -1.647375e+035 ; 1 ; -1.533075e+035 ; -1.
+8918D0	GetLeaks	1	u	FAULT	8 ; boolean:true ; -1.#INF ; -1.#INF ; -1.#INF ; -1.#INF ; - | 8 ; boolean:true ; -1.#INF ; -1.#INF ; -1.#INF ; -1.#INF ; 1 | 8 ; boolean:true ; -1.141987e+035 ; 1 ; -1.109306e+035 ; -2. | 8 ; boolean:true ; -1.349103e+035 ; 1 ; 1 ; -8.156521e+034 ;
+891B20	Sink	1	u	FAULT	1 ; boolean:true
+891D50	ShipUseCatapult	1	u	FAULT	1 ; boolean:true
+891FB0	GameCameraLookAtTarget	1	uv	ok	1 ; boolean:true
+892860	GetLastCatapulted	1	u	ok	1 ; boolean:true | 2 ; boolean:true ; unit10 | 2 ; boolean:true ; unit11 | 2 ; boolean:true ; unit12
+892AA0	GetNumCatapulted	1	u	ok	2 ; boolean:true ; 0 | 2 ; boolean:true ; 2.395786e+008 | 2 ; boolean:true ; 2.395878e+008 | 2 ; boolean:true ; 2.395971e+008
+892C30	SetCatapultStock	1	u	ok	1 ; boolean:true
+892DE0	GetCatapultStock	1	u	ok	2 ; boolean:true ; 0 | 2 ; boolean:true ; 1 | 2 ; boolean:true ; 1.108128e+009 | 2 ; boolean:true ; 1.110148e+009
+892F70	HitTarget	1	u	FAULT	1 ; boolean:true
+892F70	HitTarget	3	u	PASSES	1 ; boolean:true
+893240	SetPump	1	u	ok	1 ; boolean:true
+893380	AddWaterLoad	1	u	FAULT	1 ; boolean:true
+8936A0	GetDraught	1	u	FAULT	2 ; boolean:true ; 0 | 2 ; boolean:true ; 119.3432 | 2 ; boolean:true ; 2.475109e-030 | 2 ; boolean:true ; 2.476842e-030
+8938E0	GetSubmarineAirSupply	1	u	FAULT	2 ; boolean:true ; -12.25805 | 2 ; boolean:true ; -18.69741 | 2 ; boolean:true ; -32.92437 | 2 ; boolean:true ; -44.39701
+893A60	SetSubmarineAirSupply	1	u	FAULT	1 ; boolean:true
+893C00	SetUnlimitedAirSupply	1	u	FAULT	1 ; boolean:true
+893DA0	ForceSubmarinePeriscope	1	u	FAULT	1 ; boolean:true
+893F40	SetSubmarineDepthLevel	1	u	FAULT	1 ; boolean:true
+894100	GetSubmarineDepthLevel	1	u	FAULT	2 ; boolean:true ; -1.051537e+009 | 2 ; boolean:true ; 0 | 2 ; boolean:true ; 1.121418e+009 | 2 ; boolean:true ; 2
+8942C0	GetSubmarineOnSurface	1	u	FAULT	2 ; boolean:true ; boolean:false | 2 ; boolean:true ; boolean:true
+894440	SubmarineAttack	1	u	FAULT	1 ; boolean:true
+894440	SubmarineAttack	2	t	ok	1 ; boolean:true
+8945F0	SetWeaponDirectorTargetEnable	1	u	FAULT	1 ; boolean:true
+894F20	SetCrewLevel	1	u	FAULT	1 ; boolean:true
+8950D0	GetCrewLevel	1	u	FAULT	2 ; boolean:true ; 0 | 2 ; boolean:true ; 1 | 2 ; boolean:true ; 2.395786e+008 | 2 ; boolean:true ; 2.395971e+008
+895250	SetSkillLevel	1	u	FAULT	1 ; boolean:true
+8953F0	GetSkillLevel	1	u	FAULT	2 ; boolean:true ; 0 | 2 ; boolean:true ; 1 | 2 ; boolean:true ; 2 | 2 ; boolean:true ; 3
+895570	LandConvoyStart	1	u	FAULT	1 ; boolean:true
+8956E0	LandConvoyStop	1	u	FAULT	1 ; boolean:true
+895850	LandConvoySetSpeed	1	u	FAULT	1 ; boolean:true
+8959F0	LandConvoySetPath	1	u	FAULT	1 ; boolean:true
+8959F0	LandConvoySetPath	2	u	FAULT	1 ; boolean:true
+895BA0	GetAirBaseStatus	1	u	FAULT	2 ; boolean:true ; 0 | 2 ; boolean:true ; 1 | 2 ; boolean:true ; 2.395786e+008 | 2 ; boolean:true ; 2.395878e+008
+895D20	IsReadyToSendPlanes	1	u	FAULT	2 ; boolean:true ; boolean:false | 2 ; boolean:true ; boolean:true
+895ED0	SetAirBaseSlot	1	u	FAULT	1 ; boolean:true
+896220	GetAirBaseSlotStatus	1	u	FAULT	2 ; boolean:true ; 0 | 2 ; boolean:true ; 1.111756e+009 | 2 ; boolean:true ; 1.113573e+009 | 2 ; boolean:true ; 1.114842e+009
+8963E0	SetAirBaseSlotCount	1	u	FAULT	1 ; boolean:true
+896590	SetAirBaseSlotReady	1	u	FAULT	1 ; boolean:true
+896750	LaunchAirBaseSlot	1	u	FAULT	1 ; boolean:true | 2 ; boolean:true ; unit11 | 2 ; boolean:true ; unit12 | 2 ; boolean:true ; unit14
+896A90	AddAirBasePlanes	1	u	FAULT	1 ; boolean:true
+896CC0	AddShipyardStock	1	u	FAULT	1 ; boolean:true
+896EE0	RemoveShipyardStock	1	u	FAULT	1 ; boolean:true
+8973C0	RemoveAirBasePlanes	1	u	FAULT	1 ; boolean:true
+8975B0	RemoveAllAirBasePlanes	1	u	FAULT	1 ; boolean:true
+897720	SetAirBasePlaneLimit	1	u	FAULT	1 ; boolean:true
+8978D0	GetAirBasePlaneLimit	1	u	FAULT	2 ; boolean:true ; -1.045196e+009 | 2 ; boolean:true ; 0 | 2 ; boolean:true ; 1 | 2 ; boolean:true ; 1.105661e+009
+897A50	SetInvincible	1	u	FAULT	1 ; boolean:true
+897CB0	IsInvincible	1	u	FAULT	2 ; boolean:true ; boolean:false | 2 ; boolean:true ; boolean:true
+897E40	InferiorIsDisabled	1	u	FAULT	2 ; boolean:true ; boolean:false | 2 ; boolean:true ; boolean:true
+897FB0	SetThink	1	u	FAULT	1 ; boolean:true
+898150	SetWait	1	u	FAULT	1 ; boolean:true
+898320	ClearWait	1	u	FAULT	1 ; boolean:true
+898490	ClearThink	1	u	FAULT	1 ; boolean:true
+898AC0	DeleteScript	1	u	FAULT	1 ; boolean:true
+898C60	Message	1	u	FAULT	1 ; boolean:true
+899500	TrulyDead	1	u	ok	2 ; boolean:true ; boolean:false
+8996A0	IsInFormation	1	u	FAULT	2 ; boolean:true ; boolean:false | 2 ; boolean:true ; boolean:true
+899810	IsFormationLeader	1	u	FAULT	2 ; boolean:true ; boolean:false | 2 ; boolean:true ; boolean:true
+899980	IsFormationFollower	1	u	FAULT	2 ; boolean:true ; boolean:false | 2 ; boolean:true ; boolean:true
+899AF0	GetFormationLeader	1	u	FAULT	1 ; boolean:true | 2 ; boolean:true ; unit10 | 2 ; boolean:true ; unit12 | 2 ; boolean:true ; unit13
+899D10	JoinFormation	1	u	FAULT	1 ; boolean:true
+899D10	JoinFormation	2	u	PASSES	1 ; boolean:true
+899EB0	LeaveFormation	1	u	FAULT	1 ; boolean:true
+89A020	DisbandFormation	1	u	FAULT	1 ; boolean:true
+89A190	FillPathPoints	1	u	FAULT	2 ; boolean:true ; { 1= { x= 2.482909e-030 y= 0 z= 107.3226  | 2 ; boolean:true ; { 1= { x= 2.482909e-030 y= 2.469909e-030  | 2 ; boolean:true ; { 1= { x= 2.482909e-030 y= 2.471642e-030  | 2 ; boolean:true ; { 1= { x= 2.482909e-030 y= 2.475109e-030 
+89A660	Order	1	u	FAULT	1 ; boolean:true
+89A660	Order	3	t	ok	1 ; boolean:true
+89A8B0	SetFireTarget	1	u	FAULT	1 ; boolean:true
+89A8B0	SetFireTarget	2	uv	ok	1 ; boolean:true
+89AC30	StartLanding2	1	u	FAULT	2 ; boolean:true ; 0 | 2 ; boolean:true ; 1 | 2 ; boolean:true ; 2 | 2 ; boolean:true ; 3
+89ADB0	SetBeachFight	1	u	ok	1 ; boolean:true
+89AF40	IsLandingTrafficActive	1	u	FAULT	2 ; boolean:true ; boolean:false | 2 ; boolean:true ; boolean:true
+89B0C0	SetCaptureValue	1	u	FAULT	1 ; boolean:true
+89B260	SetCommandBuildingLevel	1	u	FAULT	1 ; boolean:true
+89B4E0	GetBounding	1	u	FAULT	3 ; boolean:true ; { x= -16.86 y= 34.86 z= 7.14 } ; { x= -41 | 3 ; boolean:true ; { x= -34.38 y= -53.22 z= -44.46 } ; { x=  | 3 ; boolean:true ; { x= 48.78 y= 11.04 z= 54.3 } ; { x= 31.2 | 3 ; boolean:true ; { x= 51.18 y= 38.4 z= -11.76 } ; { x= 2.9
+89B6D0	GetCommandBuildingLevel	1	u	FAULT	2 ; boolean:true ; -1.038306e+009 | 2 ; boolean:true ; 0 | 2 ; boolean:true ; 1 | 2 ; boolean:true ; 2
+89B840	GetCapturePercentage	1	u	FAULT	2 ; boolean:true ; 1.5625 | 2 ; boolean:true ; 100.0625 | 2 ; boolean:true ; 100.5 | 2 ; boolean:true ; 109.25
+89B9D0	ForceFireDepthCharge	1	u	FAULT	1 ; boolean:true
+89BB70	KillTorpedoesFromUnit	1	u	ok	1 ; boolean:true
+89BD20	ForceEquippedOrdnanceType	1	u	FAULT	1 ; boolean:true
+89BEF0	ReplaceDeviceWithEntity	1	u	ALONE	
+89BEF0	ReplaceDeviceWithEntity	3	u	FAULT	1 ; boolean:true
+89C360	GetFireTarget	1	u	FAULT	1 ; boolean:true | 2 ; boolean:true ; unit10 | 2 ; boolean:true ; unit11 | 2 ; boolean:true ; unit12
+89C590	ArtilleryEnable	1	u	FAULT	1 ; boolean:true
+89C740	AAEnable	1	u	FAULT	1 ; boolean:true
+89C8F0	TorpedoEnable	1	u	FAULT	1 ; boolean:true
+89CAA0	DCEnable	1	u	FAULT	1 ; boolean:true
+89CC50	GetSquadronPlanes	1	u	FAULT	2 ; boolean:true ; { 1= string:105 2= string:115 } | 2 ; boolean:true ; { 1= string:105 } | 2 ; boolean:true ; { 1= string:107 2= string:111 } | 2 ; boolean:true ; { 1= string:109 }
+89CE60	GetSquadronLanded	1	u	FAULT	2 ; boolean:true ; boolean:false | 2 ; boolean:true ; boolean:true
+89CFE0	GetSquadronPlane	1	u	FAULT	1 ; boolean:true | 2 ; boolean:true ; unit10 | 2 ; boolean:true ; unit13 | 2 ; boolean:true ; unit14
+89D250	GetPlaneSquadron	1	u	FAULT	1 ; boolean:true | 2 ; boolean:true ; unit10 | 2 ; boolean:true ; unit11 | 2 ; boolean:true ; unit12
+89D470	GetSquadronLandedBase	1	u	FAULT	1 ; boolean:true | 2 ; boolean:true ; unit10 | 2 ; boolean:true ; unit11 | 2 ; boolean:true ; unit12
+89D690	PlaneSetTargetRoll	1	u	FAULT	1 ; boolean:true
+89D830	PlaneSetTargetPitch	1	u	FAULT	1 ; boolean:true
+89D9D0	PlaneSetYawCtrl	1	u	FAULT	1 ; boolean:true
+89DB70	PlaneSetPitchCtrl	1	u	FAULT	1 ; boolean:true
+89DD10	PlaneSetRollCtrl	1	u	FAULT	1 ; boolean:true
+89DEB0	PlaneSetPowerCtrl	1	u	FAULT	1 ; boolean:true
+89E050	PlaneSetGunfire	1	u	ok	1 ; boolean:true
+89E220	SquadronSetHomeBase	1	u	FAULT	1 ; boolean:true
+89E220	SquadronSetHomeBase	2	u	PASSES	1 ; boolean:true
+89E3C0	LaunchSquadron	1	u	FAULT	2 ; boolean:true ; 1 | 2 ; boolean:true ; 2 | 2 ; boolean:true ; 2.395786e+008 | 2 ; boolean:true ; 2.395878e+008
+89E670	SetTipEffect	1	u	FAULT	1 ; boolean:true
+89E850	SquadronForceRelease	1	u	FAULT	1 ; boolean:true
+89EA00	SquadronSetOldStyleBombing	1	u	FAULT	1 ; boolean:true
+89EBA0	PlaneForceRelease	1	u	FAULT	1 ; boolean:true
+89ED20	IsInPosition	1	u	FAULT	2 ; boolean:true ; boolean:false | 2 ; boolean:true ; boolean:true
+89EEE0	ShipSetTorpedoStock	1	u	FAULT	1 ; boolean:true
+89F080	PlaneReloadBombPlatforms	1	u	FAULT	1 ; boolean:true
+89F550	SquadronSetTravelAlt	1	u	FAULT	1 ; boolean:true
+89F780	SquadronSetSpeed	1	u	FAULT	1 ; boolean:true
+89F950	SquadronForceGunnerMode	1	u	FAULT	1 ; boolean:true
+89FAF0	SquadronSetBaseUnsupported	1	u	PASSES	1 ; boolean:true
+89FAF0	SquadronSetBaseUnsupported	2	u	FAULT	1 ; boolean:true
+89FCB0	SquadronSetAIRetreatEnabled	1	u	FAULT	1 ; boolean:true
+89FE50	SquadronEnableTerrainAvoidance	1	u	FAULT	1 ; boolean:true
+8A0000	SquadronEnableVehicleAvoidance	1	u	FAULT	1 ; boolean:true
+8A01B0	SquadronEnableGunfireAvoidance	1	u	FAULT	1 ; boolean:true
+8A0360	SquadronEnablePlayerTakeoff	1	u	FAULT	1 ; boolean:true
+8A04C0	SquadronDisablePlayerTakeoff	1	u	FAULT	1 ; boolean:true
+8A0630	SquadronSetTravelSpeed	1	u	FAULT	1 ; boolean:true
+8A0A10	EntityTurnToEntity	1	u	FAULT	1 ; boolean:true
+8A0A10	EntityTurnToEntity	2	u	FAULT	1 ; boolean:true
+8A0F10	EntityTurnToPosition	1	u	FAULT	1 ; boolean:true
+8A13D0	SetVisibility	1	u	FAULT	1 ; boolean:true
+8A1A00	SquadronRestoreTravelSpeed	1	u	FAULT	1 ; boolean:true
+8A1B70	SquadronSetWandererMul	1	u	FAULT	1 ; boolean:true
+8A1D60	SquadronSetWandererEnabled	1	u	FAULT	1 ; boolean:true
+8A1F40	SquadronSetDropAllBombPercent	1	u	FAULT	1 ; boolean:true
+8A20E0	SquadronLandAndKill	1	u	FAULT	1 ; boolean:true
+8A22B0	SquadronSetAttackAlt	1	u	FAULT	1 ; boolean:true
+8A24E0	SquadronSetReleaseAlt	1	u	FAULT	1 ; boolean:true
+8A2710	TorpedoSetSwimDepth	1	u	FAULT	1 ; boolean:true
+8A28B0	SquadronSetForceRelease	1	u	FAULT	1 ; boolean:true
+8A2BC0	NavigatorMoveToPos	1	u	FAULT	1 ; boolean:true
+8A2BC0	NavigatorMoveToPos	2	t	ok	1 ; boolean:true
+8A2D70	NavigatorDirectMoveToRange	1	u	FAULT	1 ; boolean:true
+8A2D70	NavigatorDirectMoveToRange	2	t	ok	1 ; boolean:true
+8A2F20	NavigatorMoveToRange	1	u	FAULT	1 ; boolean:true
+8A2F20	NavigatorMoveToRange	2	t	ok	1 ; boolean:true
+8A30D0	NavigatorAttackMove	1	u	FAULT	1 ; boolean:true
+8A30D0	NavigatorAttackMove	2	t	ok	1 ; boolean:true
+8A32C0	NavigatorAllowMaxDepth	1	u	FAULT	1 ; boolean:true
+8A3460	NavigatorForceMoveCloseToTarget	1	u	FAULT	1 ; boolean:true
+8A3600	NavigatorMoveOnPath	1	u	FAULT	1 ; boolean:true
+8A3600	NavigatorMoveOnPath	2	t	FAULT	1 ; boolean:true
+8A3970	NavigatorSetAvoidShipCollision	1	u	FAULT	1 ; boolean:true
+8A3B10	NavigatorSetAvoidLandCollision	1	u	FAULT	1 ; boolean:true
+8A3CD0	NavigatorSetTorpedoEvasion	1	u	FAULT	1 ; boolean:true
+8A3E70	PilotMoveOnPath	1	u	FAULT	1 ; boolean:true
+8A3E70	PilotMoveOnPath	2	t	FAULT	1 ; boolean:true
+8A4150	PilotMoveTo	1	u	FAULT	1 ; boolean:true
+8A4150	PilotMoveTo	2	t	ok	1 ; boolean:true
+8A4300	PilotRetreat	1	u	FAULT	1 ; boolean:true
+8A4590	PilotMoveToRange	1	u	FAULT	1 ; boolean:true
+8A4590	PilotMoveToRange	2	t	ok	1 ; boolean:true
+8A47B0	PilotLand	1	u	FAULT	1 ; boolean:true
+8A47B0	PilotLand	2	t	ok	1 ; boolean:true
+8A4960	PilotCloseToShip	1	u	FAULT	1 ; boolean:true
+8A4960	PilotCloseToShip	2	t	ok	1 ; boolean:true
+8A4B10	PilotCloseToShipDrop	1	u	FAULT	1 ; boolean:true
+8A4C90	PilotSetTarget	1	u	ok	1 ; boolean:true
+8A4C90	PilotSetTarget	2	t	ok	1 ; boolean:true
+8A4F00	PilotBomb	1	u	FAULT	1 ; boolean:true
+8A4F00	PilotBomb	2	t	ok	1 ; boolean:true
+8A50D0	PilotGunFire	1	u	FAULT	1 ; boolean:true
+8A50D0	PilotGunFire	2	t	FAULT	1 ; boolean:true
+8A5310	PilotTorpedo	1	u	FAULT	1 ; boolean:true
+8A5310	PilotTorpedo	2	t	ok	1 ; boolean:true
+8A54C0	PlaneBombFallingTime	1	u	FAULT	2 ; boolean:true ; -11.25 | 2 ; boolean:true ; -17.625 | 2 ; boolean:true ; -24 | 2 ; boolean:true ; -27.75
+8A5650	AddAnimatedPartEffect	1	u	FAULT	1 ; boolean:true
+8A5870	PilotStartAttackRun	1	u	FAULT	1 ; boolean:true
+8A5A20	SetAirbaseSmallPlanes	1	u	FAULT	1 ; boolean:true
+8A5BD0	SetPlayerControl	1	u	FAULT	1 ; boolean:true
+8A5D60	GetSquadFlyTime	1	u	FAULT	2 ; boolean:true ; -23.375 | 2 ; boolean:true ; -24.1875 | 2 ; boolean:true ; -32.8125 | 2 ; boolean:true ; -34.5
+8A5EF0	IsPlayerControlled	1	u	FAULT	2 ; boolean:true ; boolean:false | 2 ; boolean:true ; boolean:true
+8A6060	EnterPlayerToRole	1	u	FAULT	1 ; boolean:true
+8A62A0	SetCheatTurbo	1	u	FAULT	1 ; boolean:true
+8A6490	UnitSetFireStance	1	u	FAULT	1 ; boolean:true
+8A6640	UnitGetFireStance	1	u	FAULT	2 ; boolean:true ; 0 | 2 ; boolean:true ; 1 | 2 ; boolean:true ; 2 | 2 ; boolean:true ; 3
+8A67E0	UnitFreeAttack	1	u	FAULT	1 ; boolean:true
+8A6950	UnitFreeFire	1	u	FAULT	1 ; boolean:true
+8A6AC0	UnitHoldFire	1	u	ALONE	
+8A6C30	UnitSetPlayerCommandsEnabled	1	u	FAULT	1 ; boolean:true
+8A6DE0	UnitGetAttackTarget	1	u	FAULT	1 ; boolean:true | 2 ; boolean:true ; unit10 | 2 ; boolean:true ; unit11 | 2 ; boolean:true ; unit12
+8A7060	NavigatorEnable	1	u	FAULT	1 ; boolean:true
+8A7200	NavigatorForceTorpedo	1	u	FAULT	1 ; boolean:true
+8A7400	NavigatorStop	1	u	FAULT	1 ; boolean:true
+8A75C0	NavigatorCruise	1	u	FAULT	1 ; boolean:true
+8A7780	PilotStop	1	u	FAULT	1 ; boolean:true
+8A7940	PilotClearOrders	1	u	FAULT	1 ; boolean:true
+8A7B00	GetPosition	1	uv	FAULT	2 ; boolean:true ; { x= -1.409451e-030 y= 1.849542e-028 z= 1 | 2 ; boolean:true ; { x= -2616.678 y= 355.4282 z= 480.4238 } | 2 ; boolean:true ; { x= -27.25559 y= 5.605194e-045 z= 7.0064 | 2 ; boolean:true ; { x= -477.1383 y= 3.279396e-028 z= 8.8240
+8A7CB0	GetDirection	1	u	FAULT	2 ; boolean:true ; { x= -37.82633 y= 2.468176e-030 z= 2.4768 | 2 ; boolean:true ; { x= -40.19268 y= 0 z= 1.401298e-045 } | 2 ; boolean:true ; { x= 0 y= -3.793087 z= 2.478576e-030 } | 2 ; boolean:true ; { x= 0 y= 0 z= 0 }
+8A7E60	GetRotation	1	u	FAULT	2 ; boolean:true ; { x= 0.0002458868 y= 0.0002458868 z= 0.00 | 2 ; boolean:true ; { x= 0.0002458868 y= 0.0002458868 z= 44.9 | 2 ; boolean:true ; { x= 0.0002458868 y= 0.0002458868 z= 90.0 | 2 ; boolean:true ; { x= 0.0002458868 y= 179.9999 z= 270 }
+8A8070	RelativePosition	1	u	FAULT	2 ; boolean:true ; { x= -1.34352e-027 y= -2.666652e-027 z= - | 2 ; boolean:true ; { x= -1.46854e-025 y= 151960.7 z= -1.5272 | 2 ; boolean:true ; { x= -1.686871e-027 y= -3.686181e-027 z=  | 2 ; boolean:true ; { x= -1219.489 y= -1.482379e-027 z= 11.87
+8A8280	GetRelativeSpeed	1	u	FAULT	2 ; boolean:true ; -1.#IND | 2 ; boolean:true ; -33.62363 | 2 ; boolean:true ; -4.6875 | 2 ; boolean:true ; -41.125
+8A8480	GetETA	1	u	FAULT	1 ; boolean:true | 2 ; boolean:true ; 0
+8A8720	SetRace	1	u	FAULT	1 ; boolean:true
+8A8930	SetParty	1	u	FAULT	2 ; boolean:true ; -1 | 2 ; boolean:true ; 0 | 2 ; boolean:true ; 1 | 2 ; boolean:true ; 101
+8A8D90	SetCommandBuildingOwnerPlayer	1	u	FAULT	1 ; boolean:true
+8A8F90	SetGuiName	1	u	FAULT	1 ; boolean:true
+8A91B0	SetAiControl	1	u	FAULT	1 ; boolean:true
+8A9460	GetPrimaryTarget	1	u	FAULT	1 ; boolean:true | 2 ; boolean:true ; unit10 | 2 ; boolean:true ; unit14 | 2 ; boolean:true ; unit15
+8A9730	Effect	3	u	UNCLEAR	
+8A9F90	PutTo	1	u	FAULT	1 ; boolean:true
+8AA260	PutFormationTo	1	u	FAULT	1 ; boolean:true
+8AA560	PutRelTo	1	u	FAULT	1 ; boolean:true
+8AA560	PutRelTo	2	u	FAULT	1 ; boolean:true
+8AA8F0	SetForcedReconLevel	1	u	FAULT	1 ; boolean:true
+8AAB90	ClearForcedReconLevel	1	u	FAULT	1 ; boolean:true
+8AB260	SetSelectedUnit	1	u	PASSES	1 ; boolean:true
+8AB3D0	MultiSelectUnit	2	u	PASSES	1 ; boolean:true
+8AB580	IsUnitSelectable	1	u	FAULT	2 ; boolean:true ; boolean:false | 2 ; boolean:true ; boolean:true
+8AB850	SetRoleAvailable	1	u	FAULT	1 ; boolean:true
+8ABAC0	GetRoleAvailable	1	u	FAULT	2 ; boolean:true ; { 1= -1.035949e+009 2= 2.396616e+008 3= - | 2 ; boolean:true ; { 1= -1.043447e+009 2= 1.122749e+009 3= 2 | 2 ; boolean:true ; { 1= -1.073713e+009 2= 2.396431e+008 3= 0 | 2 ; boolean:true ; { 1= 0 2= 0 3= 2.396524e+008 4= 6 5= 2.39
+8ABF90	GetRoleOwner	1	u	FAULT	2 ; boolean:true ; { 1= -1.036144e+009 2= 2.396431e+008 3= 2 | 2 ; boolean:true ; { 1= -1.036824e+009 2= 0 3= 2.396431e+008 | 2 ; boolean:true ; { 1= -1.037038e+009 2= 2.396524e+008 3= 2 | 2 ; boolean:true ; { 1= -1.057122e+009 2= 2.395878e+008 3= 5
+8AC140	AddUntouchableUnit	1	u	FAULT	1 ; boolean:true
+8AC2B0	RemoveUntouchableUnit	1	u	FAULT	1 ; boolean:true
+8AC420	IsUnitUntouchable	1	u	FAULT	2 ; boolean:true ; boolean:false | 2 ; boolean:true ; boolean:true
+8AC5C0	Kill	1	u	FAULT	1 ; boolean:true
+8AC7B0	SetDeadMeat	1	u	FAULT	1 ; boolean:true
+8ACD10	AddFire	1	u	ok	1 ; boolean:true
+8ACF00	GetFire	1	u	FAULT	1 ; boolean:true
+8AD150	SetRepairLevel	1	u	FAULT	1 ; boolean:true
+8AD330	RepairEnable	1	u	FAULT	1 ; boolean:true
+8AD540	FailureRepairEnable	1	u	FAULT	1 ; boolean:true
+8AD6F0	SetRepairPriority	1	u	FAULT	1 ; boolean:true
+8AD8D0	SetRepairEffectivity	1	u	FAULT	1 ; boolean:true
+8ADA70	RepairAddTimeDelay	1	u	FAULT	1 ; boolean:true
+8ADC40	GetRepairLevel	1	u	ALONE	
+8ADE00	AddMatrixInterpolator	1	u	PASSES	1 ; boolean:true
+8AE760	GetAirbaseOrders	1	u	FAULT	4 ; boolean:true ; boolean:false ; boolean:false ; -1.114712 | 4 ; boolean:true ; boolean:false ; boolean:false ; 0 | 4 ; boolean:true ; boolean:false ; boolean:false ; 1.105036e | 4 ; boolean:true ; boolean:false ; boolean:false ; 1.110152e
+8AE900	SetAirbaseOrders	1	u	FAULT	1 ; boolean:true
+8AF020	IsInBorderZone	1	uv	ok	1 ; boolean:true | 2 ; boolean:true ; -1.033275e+009 | 2 ; boolean:true ; 0 | 2 ; boolean:true ; 2.396247e+008
+8AF700	GetBorderCross	1	uv	ok	1 ; boolean:true | 2 ; boolean:true ; { x= -161.1 y= 64.2 z= -25.8 } | 2 ; boolean:true ; { x= -193.5 y= 216.9 z= 52.5 } | 2 ; boolean:true ; { x= -206.4 y= -111 z= 45.6 }
+8B2AD0	Force3dVisibility	1	bu	ok	1 ; boolean:true
+8B2CC0	MovCam_HandMode_Targeted	1	u	PASSES	1 ; boolean:true
+8B2FE0	MovCam_HandMode_Deck	1	u	ok	1 ; boolean:true
+8B3270	MovCam_HandMode_Overview	1	u	UNCLEAR	
+8B3740	MovCam_RefPos	1	t	UNCLEAR	
+8B3C70	MovCam_RefPos_Polar	1	t	UNCLEAR	
+8B4270	MovCam_RefPos_Radius	1	u	PASSES	1 ; boolean:true
+8B47E0	MovCam_PathWalk	1	t	ALONE	
+8B47E0	MovCam_PathWalk	2	t	UNCLEAR	
+8B4DA0	MovCam_PathWalkPathPointPropertyPotlekokkal	1	tu	ok	1 ; boolean:true
+8B52F0	MovCam_ViktorMode	1	u	UNCLEAR	
+8B52F0	MovCam_ViktorMode	3	u	UNCLEAR	
+8B5870	MovCam_TompiModeWeak	1	u	UNCLEAR	
+8B5870	MovCam_TompiModeWeak	3	u	UNCLEAR	
+8B5DF0	MovCam_TompiMode	1	u	UNCLEAR	
+8B5DF0	MovCam_TompiMode	3	u	UNCLEAR	
+8B60C0	MovCam_SetSecondaryTarget	1	u	PASSES	1 ; boolean:true
+8B6AD0	MovCam_PickSnittDeckPosition	2	u	PASSES	1 ; boolean:true
+8B6AD0	MovCam_PickSnittDeckPosition	3	u	PASSES	1 ; boolean:true
+8BE2F0	GetPlayerActWeapon	1	u	ok	2 ; boolean:true ; string:look
+8BE440	GunForceFire	1	u	FAULT	1 ; boolean:true
+8BE600	GunForceFireWithAngle	1	u	FAULT	1 ; boolean:true
+8BE7E0	HasFired	1	u	FAULT	2 ; boolean:true ; boolean:false | 2 ; boolean:true ; boolean:true
+8BEA50	GetPlaneEquipment	1	u	FAULT	1 ; boolean:true | 2 ; boolean:true ; -1.034766e+009 | 2 ; boolean:true ; 0 | 2 ; boolean:true ; 1
+8BEBE0	GetPlaneIsReloading	1	u	FAULT	2 ; boolean:true ; boolean:false | 2 ; boolean:true ; boolean:true
+8BED80	GetShipTorpedoes	1	u	ok	2 ; boolean:true ; { }
+8BEF80	GetSquadTorpedoes	1	u	ok	2 ; boolean:true ; { }
+8BF230	GetCameraRelPosW	1	u	FAULT	2 ; boolean:true ; { x= -1.38667e-032 y= 1.040002e-032 z= 2. | 2 ; boolean:true ; { x= -1.560003e-032 y= -2.469909e-030 z=  | 2 ; boolean:true ; { x= -2.468176e-030 y= 94.12566 z= -1.213 | 2 ; boolean:true ; { x= -2.471642e-030 y= 8.666685e-033 z= 0
+8BF460	GetCameraRelPosL	1	u	FAULT	2 ; boolean:true ; { x= -0.51728 y= -0.3055527 z= 1.#QNAN } | 2 ; boolean:true ; { x= -1.#IND y= -1.#IND z= -1.#IND } | 2 ; boolean:true ; { x= -1.#IND y= -1.#IND z= -2.435004e-033 | 2 ; boolean:true ; { x= -1.#IND y= -1.#IND z= -5.884082e-033
+8C0560	GetDistFromCrosshair	1	u	FAULT	2 ; boolean:true ; -1.150792 | 2 ; boolean:true ; 1.#INF | 2 ; boolean:true ; 1.056274e+031 | 2 ; boolean:true ; 1.169467e+031
+8C0820	GetEntitySpeed	1	u	FAULT	2 ; boolean:true ; -13.6875 | 2 ; boolean:true ; -15.5625 | 2 ; boolean:true ; -16.9375 | 2 ; boolean:true ; -17.375
+8C09A0	SetRoleHack	1	u	FAULT	1 ; boolean:true
+8C1790	SetHP	1	u	FAULT	1 ; boolean:true
+8C1930	OverrideHP	1	u	FAULT	1 ; boolean:true
+8C1B10	DisplayUnitHP	2	U	PASSES	1 ; boolean:true
+8C27C0	MapUnitHighlight	1	u	PASSES	1 ; boolean:true
+8C2E00	StartVehicleAnim	1	u	FAULT	1 ; boolean:true
+8C3060	StopVehicleAnim	1	u	FAULT	1 ; boolean:true
+8C3610	GetDevice	1	u	FAULT	1 ; boolean:true
+8C3AB0	GetFormationPositions	1	u	FAULT	2 ; boolean:true ; { }
+8C3CE0	ReloadTorpedoes	1	u	FAULT	1 ; boolean:true
+8C5B80	TempAddFloatsam	1	t	ok	1 ; boolean:true
+8C5CD0	TempAddAnim	1	t	ok	1 ; boolean:true
+8C5FD0	RemoveTrigger	1	u	FAULT	2 ; boolean:true ; boolean:false | 2 ; boolean:true ; boolean:true
+8C6760	AddListener	3	t	ok	1 ; boolean:true
+8C6DD0	CheatMaxRepair	1	u	FAULT	1 ; boolean:true
+8C7010	CheatRemoveWater	1	u	FAULT	1 ; boolean:true
+8C9460	AddLineOfSightTrigger	1	u	FAULT	1 ; boolean:true
+8C9460	AddLineOfSightTrigger	4	u	FAULT	1 ; boolean:true
+8C9730	AddProximityTrigger	1	u	FAULT	1 ; boolean:true
+8C9730	AddProximityTrigger	4	t	ok	1 ; boolean:true
+8C9A10	AddSquadOrdnanceDroppedTrigger	1	u	FAULT	1 ; boolean:true
+8CBCB0	ForceArrows	1	u	PASSES	1 ; boolean:true
+8CC330	Scoring_IgnoreEntityKill	1	u	ok	1 ; boolean:true
+8CD440	Objectives_Add	7	Ltu	ok	3 ; boolean:true ; { 1= unit2 2= unit2 } ; unit4 | 3 ; boolean:true ; { 1= unit2 2= unit3 } ; unit2 | 3 ; boolean:true ; { 1= unit2 2= unit3 } ; { x= 689.207 y= - | 3 ; boolean:true ; { 1= unit2 2= unit4 } ; { }
+8CD440	Objectives_Add	8	Ltu	ok	3 ; boolean:true ; unit2 ; { 1= unit3 2= unit2 } | 3 ; boolean:true ; unit2 ; { 1= unit7 2= unit4 } | 3 ; boolean:true ; unit2 ; { 1= unit8 2= unit7 } | 3 ; boolean:true ; unit3 ; { 1= unit3 2= unit3 }
+8CDD60	Objectives_AddUnit	4	Lt	ok	3 ; boolean:true ; unit2 ; unit5 | 3 ; boolean:true ; unit2 ; { x= -808.994 y= -0.872 z= 286.75 | 3 ; boolean:true ; unit3 ; unit3 | 3 ; boolean:true ; unit3 ; unit6
+8CDD60	Objectives_AddUnit	5	Lt	ok	3 ; boolean:true ; { 1= unit2 2= unit2 } ; { x= -899.878 y=  | 3 ; boolean:true ; { 1= unit2 2= unit3 } ; { x= -415.632 y=  | 3 ; boolean:true ; { 1= unit2 2= unit4 } ; unit4 | 3 ; boolean:true ; { 1= unit2 2= unit5 } ; unit4
+8CDD60	Objectives_AddUnit	6	t	FAULT	1 ; boolean:true | 2 ; boolean:true ; unit2 | 2 ; boolean:true ; unit5 | 2 ; boolean:true ; unit6
+8CE510	Objectives_RemoveUnit	4	Lt	ok	3 ; boolean:true ; unit2 ; unit5 | 3 ; boolean:true ; unit2 ; unit7 | 3 ; boolean:true ; unit2 ; { x= -648.739 y= 30.047 z= 829.31 | 3 ; boolean:true ; unit3 ; unit6
+8CE510	Objectives_RemoveUnit	5	Lt	ok	3 ; boolean:true ; { 1= unit2 2= unit3 } ; unit6 | 3 ; boolean:true ; { 1= unit2 2= unit4 } ; unit7 | 3 ; boolean:true ; { 1= unit2 2= unit4 } ; { x= 245.45 y= 58 | 3 ; boolean:true ; { 1= unit2 2= unit4 } ; { x= 633.216 y= 3
+8CE510	Objectives_RemoveUnit	6	t	FAULT	1 ; boolean:true | 2 ; boolean:true ; unit2 | 2 ; boolean:true ; unit3 | 2 ; boolean:true ; unit4
+8CECC0	GetPayloads	1	u	FAULT	2 ; boolean:true ; { 1= unit10 } | 2 ; boolean:true ; { 1= unit13 } | 2 ; boolean:true ; { 1= unit2 } | 2 ; boolean:true ; { 1= unit3 2= unit8 3= unit12 4= unit14 5
+8CEFC0	GetPayload	1	u	FAULT	1 ; boolean:true | 2 ; boolean:true ; unit10 | 2 ; boolean:true ; unit11 | 2 ; boolean:true ; unit14
+8CF350	GetGun	1	u	FAULT	1 ; boolean:true | 2 ; boolean:true ; unit14 | 2 ; boolean:true ; unit3
+8CF7E0	GetGuns	1	u	FAULT	2 ; boolean:true ; { 1= unit14 2= unit14 } | 2 ; boolean:true ; { 1= unit14 2= unit9 3= unit7 4= unit11 5 | 2 ; boolean:true ; { 1= unit2 2= unit14 3= unit15 4= unit15  | 2 ; boolean:true ; { 1= unit3 2= unit10 3= unit15 }
+8CFE40	EnableMessages	1	u	ok	1 ; boolean:true
+8D08B0	DisplayMessage	3	u	PASSES	1 ; boolean:true
+8D08B0	DisplayMessage	4	u	PASSES	1 ; boolean:true
+8D0EA0	OverrideMessage	2	u	PASSES	1 ; boolean:true
+8D0EA0	OverrideMessage	3	u	PASSES	1 ; boolean:true
+8EA610	PreparePowerup	1	t	ok	1 ; boolean:true
+8EE410	AddPowerup	2	t	ok	1 ; boolean:true
+944680	Spawn	3	tu	FAULT	1 ; boolean:true | 2 ; boolean:true ; unit10 | 2 ; boolean:true ; unit11 | 2 ; boolean:true ; unit12

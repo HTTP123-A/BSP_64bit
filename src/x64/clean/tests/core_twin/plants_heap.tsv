@@ -1,0 +1,42 @@
+malloc: the biggest size is refused	own/runtime_library/heap.cpp	if (bytes > kMostBytes) {	if (bytes >= kMostBytes) {
+malloc: too big, the handler is not asked	own/runtime_library/heap.cpp	        newHandlerMadeRoom(bytes);                                 // sic	        // sic
+malloc: too big, errno stays	own/runtime_library/heap.cpp	        return noMemory();	        return nullptr;
+malloc: errno stays when there is no memory	own/runtime_library/heap.cpp	!newHandlerMadeRoom(bytes)) return noMemory();	!newHandlerMadeRoom(bytes)) return nullptr;
+malloc: another error number	own/runtime_library/heap.cpp	errorNumber() = kNoMemory;	errorNumber() = kInvalid;
+malloc: the handler is asked without _newmode	own/runtime_library/heap.cpp	!*state::newHandlerForMalloc || 	
+malloc: 0 bytes stay 0	own/runtime_library/heap.cpp	bytes ? bytes : 1;	bytes;
+malloc: sizes are rounded for Windows, too	own/runtime_library/heap.cpp	if (kind != kSystemHeap) wanted	wanted
+malloc: heap 2 is not rounded	own/runtime_library/heap.cpp	if (kind != kSystemHeap) wanted	if (kind == kSmallBlockHeap) wanted
+malloc: rounded to 8	own/runtime_library/heap.cpp	(wanted + 15) & ~15u	(wanted + 7) & ~7u
+malloc: flags for HeapAlloc	own/runtime_library/heap.cpp	{*state::processHeap, 0, wanted}	{*state::processHeap, 8, wanted}
+malloc: no heap is not noticed	own/runtime_library/heap.cpp	if (!*state::processHeap) exitWithoutHeap();	
+malloc: another message	own/runtime_library/heap.cpp	kNoHeapMessage = 30	kNoHeapMessage = 17
+malloc: another exit code	own/runtime_library/heap.cpp	kExitCode = 255	kExitCode = 3
+malloc: the limit of small blocks itself	own/runtime_library/heap.cpp	bytes > *state::smallBlockLimit	bytes >= *state::smallBlockLimit
+malloc: small blocks in every heap	own/runtime_library/heap.cpp	if (kind == kSmallBlockHeap) {	if (kind != kSystemHeap) {
+malloc: small blocks without the lock	own/runtime_library/heap.cpp	return whileLocked(kLockHeap, [bytes] { return library<void*>(fn::crt::smallBlockAllocate, {bytes}); });	return library<void*>(fn::crt::smallBlockAllocate, {bytes});
+free: null goes to Windows	own/runtime_library/heap.cpp	    if (!block) return;	    
+free: small blocks are not looked for	own/runtime_library/heap.cpp	*state::heapKind == kSmallBlockHeap && releaseSmallBlock(block)	false
+free: small blocks in every heap	own/runtime_library/heap.cpp	*state::heapKind == kSmallBlockHeap && releaseSmallBlock(block)	releaseSmallBlock(block)
+free: a small block goes to Windows, too	own/runtime_library/heap.cpp	return region != nullptr;	return false;
+free: a small block stays	own/runtime_library/heap.cpp	if (region) library(fn::crt::smallBlockRelease, {region, block});	
+free: region and block changed over	own/runtime_library/heap.cpp	{region, block}	{block, region}
+free: another lock	own/runtime_library/heap.cpp	return whileLocked(kLockHeap, [block]	return whileLocked(kLockExit, [block]
+free: errno stays	own/runtime_library/heap.cpp	error = library<s32>(fn::crt::errorOfOsError, {lastError()});	(void)error;
+free: errno is the number of Windows	own/runtime_library/heap.cpp	library<s32>(fn::crt::errorOfOsError, {lastError()})	static_cast<s32>(lastError())
+free: errno after success, too	own/runtime_library/heap.cpp	if (system(var::imports::heapFree, {*state::processHeap, 0, block})) return;	system(var::imports::heapFree, {*state::processHeap, 0, block});
+operator delete is not free	own/runtime_library/heap.cpp	{0xBF65AC, "runtime_heap", "releaseBlock", GAME_CDECL(releaseBlock)}	{0xBF65AC, "runtime_heap", "releaseBlock", GAME_CDECL(unlockHeap)}
+operator delete[] is not free	own/runtime_library/heap.cpp	{0xBF6989, "runtime_heap", "releaseBlock", GAME_CDECL(releaseBlock)}	{0xBF6989, "runtime_heap", "releaseBlock", GAME_CDECL(unlockHeap)}
+unlockHeap: another lock	own/runtime_library/heap.cpp	void unlockHeap() { unlock(kLockHeap); }	void unlockHeap() { unlock(kLockExit); }
+unlockHeap: nothing	own/runtime_library/heap.cpp	void unlockHeap() { unlock(kLockHeap); }	void unlockHeap() {}
+unlockHeap: takes the lock	own/runtime_library/heap.cpp	void unlockHeap() { unlock(kLockHeap); }	void unlockHeap() { lock(kLockHeap); }
+operator new: one try	own/runtime_library/heap.cpp	if (newHandlerMadeRoom(bytes)) continue;	if (newHandlerMadeRoom(bytes)) return nullptr;
+operator new: the handler gets another size	own/runtime_library/heap.cpp	if (newHandlerMadeRoom(bytes)) continue;	if (newHandlerMadeRoom(bytes + 1)) continue;
+operator new: asks for more	own/runtime_library/heap.cpp	if (void* block = allocateBlock(bytes)) return block;	if (void* block = allocateBlock(bytes + 1)) return block;
+operator new[] is not operator new	own/runtime_library/heap.cpp	{0xBF55BE, "runtime_heap", "newMemory", GAME_CDECL(newMemory)}	{0xBF55BE, "runtime_heap", "newMemory", GAME_CDECL(allocateBlock)}
+randomBits: the other generator	own/shared/random.cpp	return draw(generatorOfThread(stream));	return draw(generatorOfThread(stream ^ 1));
+randomBits: draws twice	own/shared/random.cpp	return draw(generatorOfThread(stream));	draw(generatorOfThread(stream)); return draw(generatorOfThread(stream));
+randomBits: 31 bits	own/shared/random.cpp	return draw(generatorOfThread(stream));	return draw(generatorOfThread(stream)) & ~(1u << 31);
+randomShare: with a sign	own/shared/random.cpp	static_cast<float>(randomBits(stream))	static_cast<float>(static_cast<s32>(randomBits(stream)))
+randomShare: 2^-31	own/shared/random.cpp	4294967296.0f	2147483648.0f
+randomShare: the other generator	own/shared/random.cpp	randomBits(stream)) * k	randomBits(stream ^ 1)) * k

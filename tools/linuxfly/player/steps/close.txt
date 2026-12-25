@@ -1,0 +1,10 @@
+# the window's close button, wherever the player is: the game asks first ("quit?", 004CA2F0; only in its first films it ends at once). NO, on with the game, once more, YES
+mark the window is closed: NO
+close
+prompt no
+prompt gone
+w 3
+mark the window is closed: YES
+close
+prompt yes
+quit 60

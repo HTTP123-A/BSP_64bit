@@ -177,7 +177,7 @@ void setGoal(Navigation* navigation, const Point* goal, bool keepsPlan, u8 stops
     steering.requestedGear = 0;
     if (steering.mode == kGoToPoint || steering.mode == kGoToPointDirectly) {
         if (squareOf(*goal, steering.goal) > kNewGoal * kNewGoal) {
-            navigation->unknown314 = 0.0f;
+            navigation->untilGoalLook = 0.0f;
             navigation->isAtGoal = navigation->isAtNode = 0;
         }
         needsPlan = squareOf(*goal, steering.plannedGoal) > kNewPlan * kNewPlan;

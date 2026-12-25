@@ -96,22 +96,6 @@ s32 TMPL_CopyBackward_N6C(s32 arg1, s32 arg2, s32 arg3) {
     return value2;
 }
 
-// 5020A0
-void AwardRecord_Destroy(AwardRecord* self) {
-    exe::AwardRecord_DestroyActualStorage(&self->field_8);
-    as<String>(self)->destroy();
-}
-
-// 502110
-AwardRecord* AwardRecord_ConstructList(AwardRecord* self) {
-    self->text00 = 0;
-    self->field_4 = 0;
-    auto* awardRecord = as<AwardRecord>(&self->field_8);
-    awardRecord->field_4 = exe::function_4870F0();
-    awardRecord->field_8 = 0;
-    return self;
-}
-
 // 502480
 // to polish: long
 void TacticalLibraryPreview_SetupEnvironment(TacticalLibraryPreview* self) {
@@ -509,8 +493,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::TMPL_Rec6C_CopyConstruct_00501a50), "auto_menu", "TMPL_Rec6C_CopyConstruct", GAME_MEMBER(TMPL_Rec6C_CopyConstruct)},
     {EXE_ROW(fn::other::TMPL_Copy_N6C_00501e10), "auto_menu", "TMPL_Copy_N6C", GAME_CDECL(TMPL_Copy_N6C)},
     {EXE_ROW(fn::menu::TMPL_CopyBackward_N6C), "auto_menu", "TMPL_CopyBackward_N6C", GAME_CDECL(TMPL_CopyBackward_N6C)},
-    {EXE_ROW(fn::other::BSP_AwardRecord_Destroy), "auto_menu", "AwardRecord_Destroy", GAME_MEMBER(AwardRecord_Destroy)},
-    {EXE_ROW(fn::other::BSP_AwardRecord_ConstructList), "auto_menu", "AwardRecord_ConstructList", GAME_MEMBER(AwardRecord_ConstructList)},
     {EXE_ROW(fn::other::BSP_TacticalLibraryPreview_SetupEnvironment), "auto_menu", "TacticalLibraryPreview_SetupEnvironment", GAME_MEMBER(TacticalLibraryPreview_SetupEnvironment)},
     {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_RefreshUnlockRows), "auto_menu", "TacticalLibraryScreen_RefreshUnlockRows", GAME_MEMBER(TacticalLibraryScreen_RefreshUnlockRows)},
     {EXE_ROW(fn::other::TMPL_RefPtrArray_PushBack_00504870), "auto_menu", "TMPL_RefPtrArray_PushBack", GAME_MEMBER(TMPL_RefPtrArray_PushBack)},
@@ -520,8 +502,6 @@ x32::Rep rows[] = {
 extern "C" const x32::Fn k3a_00502480 = GAME_MEMBER(TacticalLibraryPreview_SetupEnvironment); extern "C" void k3_00502480(x32::Cpu& c) { k3a_00502480(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00501A50 = GAME_MEMBER(TMPL_Rec6C_CopyConstruct); extern "C" void k3_00501A50(x32::Cpu& c) { k3a_00501A50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00501E10 = GAME_CDECL(TMPL_Copy_N6C); extern "C" void k3_00501E10(x32::Cpu& c) { k3a_00501E10(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_005020A0 = GAME_MEMBER(AwardRecord_Destroy); extern "C" void k3_005020A0(x32::Cpu& c) { k3a_005020A0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00502110 = GAME_MEMBER(AwardRecord_ConstructList); extern "C" void k3_00502110(x32::Cpu& c) { k3a_00502110(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00504A20 = GAME_CDECL(function_504A20); extern "C" void k3_00504A20(x32::Cpu& c) { k3a_00504A20(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

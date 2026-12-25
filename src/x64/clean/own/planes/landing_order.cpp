@@ -1,6 +1,7 @@
 // landing_order.cpp - squadrons that come home: the nearest place to land, how far each plane still has to fly, whose planes may come in. And the squadrons a base sends out: slots and stock.
 #include "air_base.h"
 #include "airframe.h"
+#include "loadout_number.h"
 #include "own/shared/exe_frame.h"
 #include <memory>
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -238,7 +239,7 @@ void setSlot(AirBase* base, s32 number, PlaneClass* cls, s32 planes, s32 ordnanc
         publishSlot(base, number);
     }
     call(::game::exe::fn::planes::fillSlot, base, {number, cls, planes});
-    if (ordnance >= 0) s.ordnance = ordnance;
+    if (ordnance >= 0) s.ordnance = static_cast<s32>(planes_loadout::held(cls, static_cast<u32>(ordnance)));   // memreview
     u32 room[16];
     routeMessage(base->owner.get(), call<void*>(::game::exe::fn::planes::slotIsSetMessage, room, {base, number}), 0);
 }

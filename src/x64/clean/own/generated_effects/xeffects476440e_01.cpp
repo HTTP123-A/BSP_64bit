@@ -124,7 +124,7 @@ s32 CloudEntity_WriteSceneProperties(CloudEntity* self, Object_24* object) {
     Object_25 local{};
     local.field_0 = 0;
     s32 value_4 = object2->field_4;
-    if (value_4 == 0) value_4 = game::exe::var::data::data_E186A4;
+    if (value_4 == 0) value_4 = game::exe::var::text::emptySceneText;
     local.field_4 = value_4;
     return callVirtual<s32>(object, 3, {0, kText_cloudclass, local.field_0, local.field_4});
 }

@@ -46,22 +46,6 @@ void ControlBindingScreen_PositionMarker(ControlBindingScreen* self, GuiWidget* 
     callVirtual(self->guiWidget_210.get(), 13 /* SetVisible */, {1});
 }
 
-// 553C80
-bool NativeString_HasPrefixAt(String* self, Object_8* object, u32 arg2) {
-    auto* characters = self->characters.get();
-    if (!characters || !object || arg2 > u32(self->length)) return false;
-    auto* object2 = as<Object_9>(characters + s32(arg2));
-    s32 value_0 = object2->field_0;
-    while (u8(value_0) != 0) {
-        const s32 value_02 = object->field_0;
-        if (u8(value_02) == 0 || u8(value_0) != u8(value_02)) break;
-        value_0 = object2->field_1;
-        object2 = advance(object2, 1);
-        object = advance(object, 1);
-    }
-    return object->field_0 == 0;
-}
-
 // 554020
 void function_554020(Object_10* self) {
     checked::checkIterator(at<u32>(self, 0) != 0);
@@ -440,7 +424,6 @@ void enter_555C60(Cpu& c) { enterPrivate(c, 0, [&] { return ControlBindingScreen
 x32::Rep rows[] = {
     {EXE_ROW(fn::menu::ControlBindingScreen_OnWidgetHover), "auto_menu", "ControlBindingScreen_OnWidgetHover", GAME_MEMBER(ControlBindingScreen_OnWidgetHover)},
     {EXE_ROW(fn::camera::BSP_ControlBindingScreen_PositionMarker), "auto_menu", "ControlBindingScreen_PositionMarker", GAME_MEMBER(ControlBindingScreen_PositionMarker)},
-    {EXE_ROW(fn::other::BSP_NativeString_HasPrefixAt), "auto_menu", "NativeString_HasPrefixAt", GAME_MEMBER(NativeString_HasPrefixAt)},
     {EXE_ROW(fn::menu::fn_554020), "auto_menu", "function_554020", GAME_MEMBER(function_554020)},
     {EXE_ROW(fn::menu::ControlBindingScreen_Construct), "auto_menu", "ControlBindingScreen_Construct", GAME_MEMBER(ControlBindingScreen_Construct)},
     {EXE_ROW(fn::menu::ControlBindingScreen_Destroy_Adjustor8), "auto_menu", "ControlBindingScreen_Destroy_Adjustor8", GAME_MEMBER(ControlBindingScreen_Destroy_Adjustor8)},
@@ -457,7 +440,6 @@ extern "C" const x32::Fn k3a_00555940 = GAME_MEMBER(function_555940); extern "C"
 extern "C" const x32::Fn k3a_0055BBE0 = GAME_MEMBER(function_55BBE0); extern "C" void k3_0055BBE0(x32::Cpu& c) { k3a_0055BBE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0055C200 = GAME_MEMBER(ControlBindingScreen_ShowConflictText); extern "C" void k3_0055C200(x32::Cpu& c) { k3a_0055C200(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0055C3B0 = GAME_MEMBER(ControlBindingScreen_RefreshSelectedBinding); extern "C" void k3_0055C3B0(x32::Cpu& c) { k3a_0055C3B0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00553C80 = GAME_MEMBER(NativeString_HasPrefixAt); extern "C" void k3_00553C80(x32::Cpu& c) { k3a_00553C80(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

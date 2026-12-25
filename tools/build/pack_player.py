@@ -70,6 +70,9 @@ def gate_on_pack(bad):
     if bad: return
     if os.environ.get('FAULTSIM_GATE') == '0': open(f, 'w').write('SKIPPED (FAULTSIM_GATE=0)\n'); print('FAULTSIM_GATE skipped on request'); return
     if not os.path.exists(g): open(f, 'w').write('NO-GATE-TOOL in this tree\n'); print('FAULTSIM_GATE: NO-GATE-TOOL (tools/faultsim/gate/gate_on_pack.py missing)'); return
+    if not os.path.exists(os.path.dirname(g) + '/judge_host.py'):   # 25.12 (B20.13b compiled on big while the owner played there): a gate without judge_host.py builds its judge on big. The gate with it judges on the A40 and refuses big
+        import bigplay; no = bigplay.refusal('fault-sim gate')     # only a clean 'free' lets it start; no answer = he plays
+        if no: open(f, 'w', encoding='utf-8').write('INFRA NOT RUN: this tree has the old gate, which works on big. %s\n' % no); print('FAULTSIM_GATE NOT RUN: ' + no); return
     fl = 0x00000200 | 0x08000000 if os.name == 'nt' else 0      # NEW_PROCESS_GROUP | NO_WINDOW (never DETACHED_PROCESS: it voids NO_WINDOW and every child of the gate then flashes its own console); the gate outlives this script
     subprocess.Popen([sys.executable, '-B', g, LABEL, '--tree', REPO, '--out', OUT], stdin=subprocess.DEVNULL, stdout=open(OUT + '/faultsim_gate.log', 'w'), stderr=subprocess.STDOUT, creationflags=fl, close_fds=True)
     print('FAULTSIM_GATE started (detached); verdict -> %s' % f)
@@ -88,9 +91,11 @@ def main():
     open(P + '/bin/build.txt', 'w').write(LABEL + '\n')
     os.makedirs(P + '/bin/clean', exist_ok=True); open(P + '/bin/clean/replace.ini', 'w', encoding='utf-8', newline='\r\n' if b'\r\n' in open(INI, 'rb').read() else '\n').write(ini_text(INI))   # line ends kept (make_package.py copies the file)
     put(REPO + '/config/game/bsp_ultra.ini', 'bin/bsp_ultra.ini')         # 16/12: the settings of this source tree; boot.exe reads them when neither user\ nor the game folder has a bsp_ultra.ini
-    shutil.copytree(SET['shaders'], P + '/bin/renderer/analysis')
-    for f in sorted(glob.glob(REPO + '/src/x64/renderer/shaders/*/*.hlsl')):   # our shaders over the stock ones (ship_gloss, 16/12); a fresh time, so the host's cso cache compiles them again
-        d = P + '/bin/renderer/analysis/shaders_sm5/' + os.path.basename(f); assert os.path.exists(d), d; shutil.copyfile(f, d); os.utime(d)
+    shutil.copytree(SET['shaders'], P + '/bin/renderer/analysis', ignore=shutil.ignore_patterns('cso', 'cso_*', '*.__pre_sync*'))   # the texts; their blobs are made below
+    for f in sorted(glob.glob(REPO + '/src/x64/renderer/shaders/*/*.hlsl')):   # our shaders over the stock ones (ship_gloss, 16/12)
+        d = P + '/bin/renderer/analysis/shaders_sm5/' + os.path.basename(f); assert os.path.exists(d), d; shutil.copyfile(f, d)
+    sys.path.insert(0, REPO + '/tools/shader_cache'); import package_blobs   # 24.12: every text's finished blob, named by that text (no file dates: a copied package drew the old palms)
+    print('shader blobs: %d made, %d kept, %d taken out' % package_blobs.stage(P + '/bin/renderer/analysis'))
     put(FZ + '/bink64.dll', 'bin/imports/films/bink64/bink64.dll')      # built by player.py films (bink64.dll is not in git)
     for n in ('COPYING.LGPLv2.1', 'README.txt'): put(X + '/imports/films/bink64/' + n, 'bin/imports/films/bink64/' + n)
     with zipfile.ZipFile(P + '/bin/imports/films/bink64/source.zip', 'w', zipfile.ZIP_DEFLATED) as z:   # LGPL: the source goes with the library
@@ -108,6 +113,7 @@ def main():
         if not os.path.exists(dl): sys.exit('pack_player: the exe has DLSS code but BSP_DLSS_SDK has no %s; no package' % dl)
         put(dl, 'nvngx_dlss.dll')
     bad = player_check() + ([] if has_save else [saves])   # 'no test save: ...': flights would stall at PRESS ENTER
+    bad += ['shader blobs: ' + b for b in package_blobs.check(P + '/bin/renderer/analysis')]   # as the package is now, after every step
     files = [EXE, 'bin/boot.pdb', 'bin/clean/replace.ini']
     open(OUT + '/SHA256.txt', 'w').write(''.join('%s *%s\n' % (sha(P + '/' + f), f) for f in files))
     size = sum(os.path.getsize(os.path.join(d, f)) for d, _, x in os.walk(P) for f in x)

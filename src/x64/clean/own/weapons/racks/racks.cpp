@@ -76,7 +76,7 @@ void init(Gun* rack) {
     const auto* plane = static_cast<const ArmedPlane*>(rack->unit.get());
     if (plane && plane->isKindOf(kPlaneKind) && plane->loadout() > 0) {
         const Loadout* loadout = call<const Loadout*>(exe::fn::rack::loadoutOf, plane->cls.get(), {plane->loadout()});
-        for (const LoadoutNode* node = loadout->first.get(); node; node = node->next.get()) {
+        for (const LoadoutNode* node = loadout ? loadout->first.get() : nullptr; node; node = node->next.get()) {
             const LoadoutItem& item = *node->item.get();
             if (item.rounds <= 0 || item.gunClass != classOf(rack)->id) continue;
             callVirtual(rack, 111, {item.rounds});

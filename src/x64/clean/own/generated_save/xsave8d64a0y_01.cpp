@@ -1,6 +1,8 @@
 // xsave8d64a0y_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsave8d64a0y_calls.h"
+#include "own/mission/stored_size.h"
+#include "own/mission/settings_choices.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsave8d64a0y {
@@ -118,7 +120,7 @@ void Settings_WriteToStore(Settings* self, Object_2* object) {
     Object_3 local{};
     local.field_0 = 0;
     s32 value_B8 = self->field_B8;
-    if (value_B8 == 0) value_B8 = game::exe::var::data::data_F88A3C;
+    if (value_B8 == 0) value_B8 = game::exe::var::mission::emptyLanguageText;
     local.field_4 = value_B8;
     callVirtual(object, 3, {0, kText_ClanText, local.field_0, local.field_4});
     callVirtual(object, 1, {0, kText_DownloadedContent});
@@ -126,7 +128,7 @@ void Settings_WriteToStore(Settings* self, Object_2* object) {
         Object_7* object2 = pointer<Object_7>(self->downloadedContent + i * 8);
         local.field_0 = 0;
         s32 value_4 = object2->field_4;
-        if (value_4 == 0) value_4 = game::exe::var::data::data_F88A3C;
+        if (value_4 == 0) value_4 = game::exe::var::mission::emptyLanguageText;
         local.field_4 = value_4;
         callVirtual(object, 3, {1, i, local.field_0, local.field_4});
     }
@@ -144,7 +146,7 @@ void GameSettings_Load(GameSettings* self, MemoryStream* antialiasIndex) {
     Object_10& local = local_.part;
     exe::Settings_BuildOptionsPath(&local.field_14);
     s32 value_18 = local.field_18;
-    if (value_18 == 0) value_18 = game::exe::var::data::data_F88A3C;
+    if (value_18 == 0) value_18 = game::exe::var::mission::emptyLanguageText;
     auto* fopen = exe::fopen(value_18, kText_rt);
     s32 local2[256]{};
     if (!fopen) {
@@ -226,6 +228,7 @@ void GameSettings_Load(GameSettings* self, MemoryStream* antialiasIndex) {
         auto* fromBacking = exe::MemoryStream_CreateFromBacking(antialiasIndex);
         exe::SceneTokenizer_ConstructFromStream(&local.field_2C, fromBacking, 0);
         Object_12* object{};
+        ::mission::FitSize storedSize{};                                    // menu 25.12: the Resolution as it stands in options.txt
         for (;;) {
             exe::SceneTokenizer_PeekToken(&local.field_2C);
             if (local.field_836 != 0) break;
@@ -260,6 +263,7 @@ void GameSettings_Load(GameSettings* self, MemoryStream* antialiasIndex) {
                 local.field_C.address = self->antialias.address;
                 self->antialiasIndex.address = addressOf(int_);
                 local.settings_10.address = addressOf(int_);
+                storedSize = {s32(local.field_C.address), s32(addressOf(int_))};
                 if (exe::IntPairVector_FindFirst(game::exe::var::mission::screenSizes, &local.field_C) == -1) {
                     self->antialias.address = addressOf(pointer<Settings>(0x280));
                     self->antialiasIndex.address = addressOf(pointer<MemoryStream>(0x1E0));
@@ -349,7 +353,13 @@ void GameSettings_Load(GameSettings* self, MemoryStream* antialiasIndex) {
         }
         if (fromBacking && call<s32>(u32(global_CE2220), 0, {advance(fromBacking, 4)}) == 0) callVirtual(fromBacking, 0);
         exe::SceneTokenizer_Destroy(&local.field_2C);
+        ::mission::fitScreen(addressOf(self), g_F8895C.address, g_F88960, storedSize, [&] {   // menu 25.12: a size the monitor does not have was 640 x 480
+            s32 desktop[4]{};
+            call(imported(kImport_GetWindowRect), 0, {call<s32>(imported(kImport_GetDesktopWindow), 0), &desktop});
+            return ::mission::FitSize{desktop[2] - desktop[0], desktop[3] - desktop[1]};
+        });
     }
+    ::mission::keepChoices(addressOf(self));                                // memreview: ObjectDetail and TextureDetail of options.txt
     if (s32(self->settings_88.address) < 1) {
         self->settings_88.address = addressOf(exe::D3D9Renderer_GetSettingsShaderCeiling(g_F8D394));
     }

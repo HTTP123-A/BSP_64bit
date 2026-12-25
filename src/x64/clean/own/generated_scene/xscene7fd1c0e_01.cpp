@@ -3,6 +3,7 @@
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
 #include "xscene7fd1c0e_calls.h"
+#include "../../../renderer/src/host_dx11/weather_fx_packet.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene7fd1c0e {
@@ -214,30 +215,6 @@ void RaceRecords_DeleteAll() {
     }
 }
 
-// 80D690
-EntityPath* EntityPath_Construct(EntityPath* self) {
-    exe::SceneNode_Construct(self);
-    auto* pathComponent = &self->field_170;
-    exe::PathComponent_Construct(pathComponent, self);
-    pathComponent->vtable00 = kTable_EntityPath;
-    self->field_0 = kTable_EntityPath_;
-    self->field_10 = kTable_EntityPath__;
-    self->field_24 = kTable_EntityPath___;
-    self->field_C4 = 72;
-    return self;
-}
-
-// 80D700
-void EntityPath_Destruct(EntityPath* self) {
-    auto* pathComponent = &self->field_170;
-    self->field_0 = kTable_EntityPath_;
-    self->field_10 = kTable_EntityPath__;
-    self->field_24 = kTable_EntityPath___;
-    pathComponent->vtable00 = kTable_EntityPath;
-    exe::PathComponent_Destruct(pathComponent);
-    exe::Entity_DestructBase(self);
-}
-
 // 82DF00
 TrafficRecord* TrafficRecord_Assign(TrafficRecord* self, Object_16* object) {
     self->unit = object->field_0;
@@ -337,6 +314,7 @@ void WorldAtmosphere_ApplyPreset(WorldAtmosphere* self, Object_28* object) {
         }
     }
     auto* child_0 = color.field_0.get();
+    weatherfx::g_sceneRain = 0.0f;                                        // ours: a dry scene; RainEmitter_Build below writes that of a rainy one
     if (child_0->field_60 != 0) {
         self->field_20 = child_0->field_68;
         self->field_24 = child_0->field_6C;
@@ -385,8 +363,6 @@ void enter_852860(Cpu& c) { enterPrivate(c, 0, [&] { return Entity_IsBelowAltitu
 x32::Rep rows[] = {
     {EXE_ROW(fn::scene::function_7FD1C0), "auto_scene", "function_7FD1C0", GAME_MEMBER(function_7FD1C0)},
     {EXE_ROW(fn::other::BSP_RaceRecords_DeleteAll), "auto_scene", "RaceRecords_DeleteAll", GAME_STDCALL(RaceRecords_DeleteAll)},
-    {EXE_ROW(fn::other::BSP_EntityPath_Construct), "auto_scene", "EntityPath_Construct", GAME_MEMBER(EntityPath_Construct)},
-    {EXE_ROW(fn::other::BSP_EntityPath_Destruct), "auto_scene", "EntityPath_Destruct", GAME_MEMBER(EntityPath_Destruct)},
     {EXE_ROW(fn::other::BSP_TrafficRecord_Assign), "auto_scene", "TrafficRecord_Assign", GAME_MEMBER(TrafficRecord_Assign)},
     {EXE_ROW(fn::scene::director_archive_enter), "auto_scene", "director_archive_enter", GAME_MEMBER(director_archive_enter)},
     {EXE_ROW(fn::scene::director_archive_leave), "auto_scene", "director_archive_leave", GAME_MEMBER(director_archive_leave)},
@@ -397,7 +373,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::construct_native_particle_resource_cache), "auto_scene", "construct_native_particle_resource_cache", GAME_MEMBER(construct_native_particle_resource_cache)},
 };
 extern "C" const x32::Fn k3a_007FFD60 = GAME_STDCALL(RaceRecords_DeleteAll); extern "C" void k3_007FFD60(x32::Cpu& c) { k3a_007FFD60(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0080D690 = GAME_MEMBER(EntityPath_Construct); extern "C" void k3_0080D690(x32::Cpu& c) { k3a_0080D690(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0082DF00 = GAME_MEMBER(TrafficRecord_Assign); extern "C" void k3_0082DF00(x32::Cpu& c) { k3a_0082DF00(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

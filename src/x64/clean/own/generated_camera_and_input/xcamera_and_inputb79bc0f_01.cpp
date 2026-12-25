@@ -713,6 +713,13 @@ atB7A47D:
     enter(c, esp, game::exe::fn::effects::geometry, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x8CE);  // GeneratedModel_GetGeometry
     ecx = eax;
     enter(c, esp, game::exe::fn::scene::boneNames, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x8D5);  // Mesh_GetWeightNames
+    if (s32(memory<u32>(eax + 4)) > s32(ebx)) {                              // memreview: a place for every weight name, not only for every skin item: the names number the places
+        const u32 names = eax;
+        push(c, memory<u32>(names + 4));
+        ecx = memory<u32>(esp + 0x14);
+        enter(c, esp, game::exe::fn::models::BSP_SkinModel_ResizeBindings, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x8C5);
+        eax = names;
+    }
     ecx = memory<u32>(esp + 0x28);
     edi = 0;
     memory<u32>(esp + 0x1C) = eax;

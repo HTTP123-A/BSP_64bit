@@ -301,42 +301,6 @@ s32 function_BDAE40(Object_43* self) {
     return self->field_4 + 8;
 }
 
-// BDEB40
-void VFS_BuildSuccessfulSearchDiagnostic(VFS* self, s32 extra, s32 arg1, s32 arg2) {
-    if (g_109CEE8 != 0 && self->field_79 != 0) {
-        struct { StringBuilder part; u8 rest[20]; } stringBuilder_{};
-        StringBuilder& stringBuilder = stringBuilder_.part;
-        exe::StringBuilder_AppendCString(exe::StringBuilder_AppendHeader(exe::StringBuilder_AppendCString(exe::StringBuilder_AppendHeader(exe::StringBuilder_AppendCString(exe::StringBuilder_Construct(&stringBuilder), extra, kText_SRCH), arg1), extra, s32(game::exe::var::rdata::rdata_CF100C)), arg2), extra, s32(game::exe::var::rdata::rdata_CFD358));
-        exe::StringBuilder_Destroy(&stringBuilder);
-    }
-}
-
-// BE5E90
-Object_34* FileStore_FindNativeOpenName(FileStore* self, Object_34* object, s32 arg2) {
-    const s32 lowerBoundNativeName = exe::FileStore_LowerBoundNativeName(self, arg2);
-    Object_35 local{};
-    local.field_4 = lowerBoundNativeName;
-    checked::checkIterator(self != nullptr);
-    const s32 value_4 = self->field_4;
-    local.fileStore_0.address = addressOf(self);
-    Object_35 local2{};
-    Object_35* object2{};
-    if (lowerBoundNativeName != value_4 && !exe::NativeString_LessCaseInsensitive(arg2, lowerBoundNativeName + 12)) {
-        object2 = &local;
-    }
-    else {
-        local2.field_4 = self->field_4;
-        local2.fileStore_0.address = addressOf(self);
-        object2 = &local2;
-    }
-    const s32 value_42 = object2->field_4;
-    object->fileStore_0.address = object2->fileStore_0.address;
-    object->field_4 = value_42;
-    return object;
-}
-
-// ---- functions whose arguments come in registers
-void enter_BDEB40(Cpu& c) { enterPrivate(c, 2, [&] { return VFS_BuildSuccessfulSearchDiagnostic(incoming<VFS*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<s32>(c, 0), incomingArgument<s32>(c, 1)); }); }
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_Vector4_ExactEquals), "lanec_menu", "Vector4_ExactEquals", GAME_MEMBER(Vector4_ExactEquals)},
@@ -361,8 +325,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::models::BSP_SkinItem_GetTranslation), "lanec_menu", "SkinItem_GetTranslation", GAME_MEMBER(SkinItem_GetTranslation)},
     {EXE_ROW(fn::models::BSP_SkinItem_GetAngles), "lanec_menu", "SkinItem_GetAngles", GAME_MEMBER(SkinItem_GetAngles)},
     {EXE_ROW(fn::menu::function_BDAE40), "lanec_menu", "function_BDAE40", GAME_MEMBER(function_BDAE40)},
-    {s32(game::exe::fn::files::BSP_VFS_BuildSuccessfulSearchDiagnostic), "lanec_menu", "VFS_BuildSuccessfulSearchDiagnostic", enter_BDEB40},
-    {EXE_ROW(fn::files::BSP_FileStore_FindNativeOpenName), "lanec_menu", "FileStore_FindNativeOpenName", GAME_MEMBER(FileStore_FindNativeOpenName)},
 };
 extern "C" const x32::Fn k3a_00546840 = GAME_MEMBER(STL_IntSet_Find_N14); extern "C" void k3_00546840(x32::Cpu& c) { k3a_00546840(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00556B10 = GAME_REGISTERS(STL_NativeStringRange_UninitializedCopy); extern "C" void k3_00556B10(x32::Cpu& c) { k3a_00556B10(c); }   // K3 direct target
@@ -378,7 +340,6 @@ extern "C" const x32::Fn k3a_00B86890 = GAME_MEMBER(ResourceItem_DestroyReferenc
 extern "C" const x32::Fn k3a_00B8A180 = GAME_MEMBER(SkinItem_GetName); extern "C" void k3_00B8A180(x32::Cpu& c) { k3a_00B8A180(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B8A190 = GAME_MEMBER(SkinItem_GetTranslation); extern "C" void k3_00B8A190(x32::Cpu& c) { k3a_00B8A190(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B8A1A0 = GAME_MEMBER(SkinItem_GetAngles); extern "C" void k3_00B8A1A0(x32::Cpu& c) { k3a_00B8A1A0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00BE5E90 = GAME_MEMBER(FileStore_FindNativeOpenName); extern "C" void k3_00BE5E90(x32::Cpu& c) { k3a_00BE5E90(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

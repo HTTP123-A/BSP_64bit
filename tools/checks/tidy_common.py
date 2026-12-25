@@ -49,6 +49,7 @@ def compare(cur, base):
 
 def plant_repo(files):
     """temporary git repo with the files {path: text}; returns its root"""
+    for k in ('GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'GIT_COMMON_DIR'): os.environ.pop(k, None)   # set by a git hook: they would win over the folder (temp_git_check.py)
     root = tempfile.mkdtemp(prefix='tidychk_')
     git(root, 'init', '-q')
     add_files(root, files)

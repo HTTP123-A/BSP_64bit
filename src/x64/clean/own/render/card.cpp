@@ -218,7 +218,7 @@ void forgetKnown(KnownCard* self) {                                       // the
     }
     for (KnownSampler& sampler : self->samplers) std::fill(std::begin(sampler.isKnown), std::end(sampler.isKnown), u8{0});
     self->targets.set(nullptr);
-    std::fill(std::begin(self->numbers), std::end(self->numbers), 0.0f);
+    std::fill(std::begin(self->clipPlanes), std::end(self->clipPlanes), Vec4{});
 }
 void constructStages(KnownStage* self) {
     for (int i = 0; i < kStages; ++i) {
@@ -229,7 +229,7 @@ void constructStages(KnownStage* self) {
 KnownCard* constructKnown(KnownCard* self) {
     self->states.address = self->thirds.address = self->samplerStates.address = 0;
     constructStages(self->stages);
-    call(::game::exe::fn::render::startPlanes, self->b);
+    call(::game::exe::fn::render::startPlanes, &self->viewPlanes);
     self->gamma = 0;
     for (KnownStream& stream : self->streams) stream = {};
     self->indexes.address = self->layout.address = self->targets.address = 0;

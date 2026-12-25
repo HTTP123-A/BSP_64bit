@@ -4,6 +4,7 @@
 #include "shells.h"
 #include "sectors.h"
 #include "under_keel.h"
+#include "../shared/exe_fields.h"
 
 namespace weapon_cpp::bombs {
 using shells::testStep;
@@ -116,7 +117,8 @@ inline Vec3 swim(const Torpedo* torpedo, const Vec3& velocity, const Vec3& forwa
 // [realism] torpedo_underkeel (under_keel.h): the smart torpedo of a post-war launcher goes down to keel depth when it closes on an enemy
 // surface ship, so it meets the hull low under the middle (the hit place is the fuze point, ships/hits.cpp judges the burst). Submarines are
 // left alone (the torpedo goes for them head on); a deeper depth of the Lua (own ship avoidance) is kept.
-constexpr uint32_t kClassIdAt = 0x70, kClassModelAt = 0x50, kModelBoxLowYAt = 0x28 + 4, kClassLengthAt = 0xA0;   // ships/ship_types.h BuildingClass, HullModel
+constexpr uint32_t kClassIdAt = offsetof(exe_fields::VehicleClass, number), kClassModelAt = offsetof(exe_fields::VehicleClass, model),
+                   kModelBoxLowYAt = offsetof(exe_fields::HullModel, boxLow.y), kClassLengthAt = offsetof(exe_fields::VehicleClass, length);
 inline const uint8_t* classBytesOf(const Actor* a) {
     const UnitClass* const cls = static_cast<const Unit*>(a)->cls;
     return reinterpret_cast<const uint8_t*>(cls);

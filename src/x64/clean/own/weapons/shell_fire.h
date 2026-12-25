@@ -5,17 +5,18 @@
 #include "realism.h"
 #include "scale_fire.h"
 #include "shell_kinds.h"
+#include "../shared/exe_fields.h"
 #include "shots/flat_fire.h"
+#include "gun_path.h"
 #include "own/ships/sub_realism.h"
 #include "missile_kind.h"
 #include "own/ships/damage_model.h"
+#include "own/ships/class_name.h"
 namespace x32 { void glog(const char* format, ...); }
 
 namespace weapon_cpp::shell_fire {
 namespace ff = weapons::flat_fire;
-inline bool isFlatShell(const ShotClass* cls) {
-    return cls != nullptr && cls->kind >= kShellFirst && cls->kind <= kShellLast && ff::isFlat(cls->speed, cls->timeFactor, cls->range);
-}
+using gun_path::isFlatShell;
 // the same line, raised or lowered to `pitch` above the horizon (the length and the side stay)
 inline Vec3 pitchedTo(const Vec3& line, float pitch) {
     const float length = lengthOf(line), side = lengthOf(flat(line));
@@ -39,34 +40,59 @@ inline Actor* shellTargetOf(Gun* gun) {
     if (gun->target.object != nullptr) return gun->target.object;
     return gun->shellCrew != nullptr ? targetOf(gun->shellCrew) : nullptr;
 }
-// ours [damage_model] ai_expected (slice 4, damage_model.h): against a ship the AI fires the kind worth most at this distance (expected factor
-// of each kind the gun has on the target class), the historical choice unless another is worth 15 % more (battleships and carriers: 50 %,
-// the doctrine of AP against armour); planes and land: as aiChoice
-inline shell_kinds::Kind byWorth(const shell_kinds::Family& family, shell_kinds::Kind historical, Actor* target, float distance) {
+// ours [damage_model] ai_expected (slices 4 and 6, damage_model.h): against a ship the AI fires the kind that takes most hull points from her: the damage of
+// each shell less her armour x the factor of the faces it meets at this distance and angle, its water, and its fire while she is not already burning
+// all over. The historical choice stays unless another is worth 15 % more (battleships and carriers: 50 %, the doctrine of AP against armour); planes and
+// land: as aiChoice. The same rule for both sides. Cost: at a shot of a gun with several kinds, a look-up per kind; no gun of ours asks every frame.
+inline double angleOffSide(Entity* target, Entity* from) {                              // radians, 0 = the shell comes square on her side, pi/2 = on bow or stern
+    const Vec3 way = flat(positionOf(target) - positionOf(from)), bow = flat(target->world.forward);
+    const float size = lengthOf(way) * lengthOf(bow);
+    return size > 0.0f ? std::asin(std::min(1.0, std::fabs(static_cast<double>(dot(way, bow)) / size))) : 0.0;
+}
+inline shell_kinds::Kind byWorth(const shell_kinds::Family& family, shell_kinds::Kind historical, Actor* target, float distance, Gun* gun) {
     namespace dm = damage_model;
     if (!dm::settings().enabled || !dm::settings().aiExpected || target == nullptr || !isKind(target, kShip) || historical <= shell_kinds::kDefault) return historical;
     const auto* const cls = reinterpret_cast<const uint8_t*>(static_cast<const UnitClass*>(static_cast<Unit*>(target)->cls));
     if (cls == nullptr) return historical;
-    const float length = *reinterpret_cast<const float*>(cls + 0xA0), width = *reinterpret_cast<const float*>(cls + 0xA4), mass = *reinterpret_cast<const float*>(cls + 0xB0);
+    const uint32_t address = static_cast<Unit*>(target)->cls.address;
+    if (dm::settings().classRows) ships::class_name::rowOf(cls, address, [] { return cdecl_<const void*, exe::fn::mission::unitClasses>(); });   // her own armour before the first hit
+    const auto number = [cls](size_t offset) { return *reinterpret_cast<const float*>(cls + offset); };
+    const float length = number(offsetof(exe_fields::VehicleClass, length)), width = number(offsetof(exe_fields::VehicleClass, width)),
+                mass = number(offsetof(exe_fields::VehicleClass, mass)), armour = number(offsetof(exe_fields::VehicleClass, armour));
     const dm::ShipType type = isKind(target, kSubmarine) ? dm::kSubmarine : isKind(target, kBattleshipKind) ? dm::kBattleship : isKind(target, kCarrierKind) ? dm::kCarrier
                               : isKind(target, kCruiserKind) ? dm::kCruiser : dm::kOtherShip;
+    const auto* const rules = reinterpret_cast<const uint8_t*>(settings());
+    const dm::Rates rates{*reinterpret_cast<const float*>(rules + offsetof(exe_fields::SettingsOfLua, waterTickDamage)),
+                          *reinterpret_cast<const float*>(rules + offsetof(exe_fields::SettingsOfLua, fireTickDamage))};
+    const double burning = dm::burningOf(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(target)), gameTime());
+    const int bin = dm::angleBin(angleOffSide(target, gun));
     double worth[5] = {};
-    for (int k = shell_kinds::kAP; k < shell_kinds::kKinds; ++k)
-        if (family.has(static_cast<shell_kinds::Kind>(k)))
-            worth[k] = dm::worthAgainst(family.classes[k], static_cast<Unit*>(target)->cls.address, type, mass, width, length, distance);
-    if (!(worth[historical] > 0.0)) return historical;
+    for (int k = shell_kinds::kAP; k < shell_kinds::kKinds; ++k) {
+        if (!family.has(static_cast<shell_kinds::Kind>(k))) continue;
+        dm::Expected hits;
+        if (!dm::hitsAgainst(family.classes[k], address, type, mass, width, length, distance, &hits)) {
+            if (k == historical) return historical;                                       // nothing to compare with
+            continue;
+        }
+        const auto* const shell = static_cast<const uint8_t*>(family.classes[k]);
+        const auto of = [shell](size_t offset) { return static_cast<double>(*reinterpret_cast<const float*>(shell + offset)); };
+        const dm::Punch punch{of(offsetof(exe_fields::BulletClass, damageMin)), of(offsetof(exe_fields::BulletClass, damageMax)), of(offsetof(exe_fields::BulletClass, waterSeconds)),
+                              of(offsetof(exe_fields::BulletClass, fireSeconds)), of(offsetof(exe_fields::BulletClass, fireChance))};
+        worth[k] = dm::hullPoints(hits.by[bin], punch, armour, burning, rates, dm::settings().fireCap);
+    }
     const bool heavy = type == dm::kBattleship || type == dm::kCarrier;
     const auto best = static_cast<shell_kinds::Kind>(dm::bestKind(worth, historical, heavy ? dm::model().aiMarginHeavy : dm::model().aiMargin));
     static std::atomic<int> logged{0};
     if (best != historical && logged.fetch_add(1) < dm::settings().logHits)
-        x32::glog("damage model: AI fires %s not %s at %.0f t, %.0f m: worth %.2f vs %.2f", shell_kinds::nameOf(best), shell_kinds::nameOf(historical), mass,
-                  distance * dm::settings().historyPerEngineMetre, worth[best], worth[historical]);
+        x32::glog("damage model: AI fires %s not %s at %.0f t, %.0f m, %s, burning %.0f s: %.0f vs %.0f hull points a hit", shell_kinds::nameOf(best), shell_kinds::nameOf(historical),
+                  mass, distance * dm::settings().historyPerEngineMetre, bin == 0 ? "broadside" : bin == 1 ? "slanting" : "end on", burning, worth[best], worth[historical]);
     return best;
 }
 inline bool isPlayersUnit(const Unit* unit) { return unit != nullptr && static_cast<const Actor*>(unit) == static_cast<Actor*>(owners::playerObject<Ptr32<Actor>>()); }
 
-// The class of this shot; `line` is raised or lowered for the class fired (its V0) and held within its range
-inline ShotClass* shotFor(Gun* gun, Vec3& line) {
+// The class of this shot; `line` is raised or lowered for the class fired (its V0) and held within its range. launchSpeed: 0 = the speed of its class
+inline ShotClass* shotFor(Gun* gun, Vec3& line, float& launchSpeed) {
+    launchSpeed = 0.0f;
     ShotClass* const normal = gun->ammunition->shot;
     if (normal != nullptr && normal->kind == kTorpedoShot) {                 // ours [realism] torpedo_settings: the setting its AI crew chose (torpedo_crew.h)
         const void* const slow = realism::longOf(normal);
@@ -84,13 +110,18 @@ inline ShotClass* shotFor(Gun* gun, Vec3& line) {
         if (next == shell_kinds::kDefault) {                              // the AI: by the target; the round in the barrel goes as it is
             Actor* const target = shellTargetOf(gun);
             const float distance = target != nullptr ? lengthOf(positionOf(target) - positionOf(gun)) : 0.0f;
-            next = byWorth(family, shell_kinds::aiChoice(family, targetKindOf(target), distance, normal->range), target, distance);
+            next = byWorth(family, shell_kinds::aiChoice(family, targetKindOf(target), distance, normal->range), target, distance, gun);
         }
         if (family.has(next) && next != loaded) shell_kinds::load(gunAt, normal, next);
         fired = static_cast<ShotClass*>(const_cast<void*>(family.classOf(loaded)));
     }
     if (s.flat && isFlatShell(fired)) {
         const float aimed = pitchOf(line);
+        if (gun_path::Launch over; gun_path::launchOver(gun, aimed, normal, fired, &over)) {      // ours [scale_fire] high_arc: at a place on land
+            if (over.pitch != aimed) line = pitchedTo(line, over.pitch);
+            launchSpeed = over.speed;
+            return fired;
+        }
         float pitch = aimed;
         if (fired != normal && isFlatShell(normal)) pitch = ff::repitched(pitch, normal->speed, fired->speed);   // the range table of this shell
         pitch = ff::clampedPitch(pitch, fired->speed, fired->range);

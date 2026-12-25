@@ -2,6 +2,7 @@
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xplanes4a7b50e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include "own/scene/property_or_zero.h"
 
 namespace game::xplanes4a7b50e {
 namespace {
@@ -164,9 +165,10 @@ void function_4CF620() {
 
 // 4E6BC0
 void SceneSquadron_RegisterStock(SceneSquadron* self) {
-    auto* find = exe::ScenePropertyBag_Find(self, kText_Type);
+    auto* find = ::scene::orZero(exe::ScenePropertyBag_Find(self, kText_Type), "Type");
     auto* vehicleClass_C = find->vehicleClass_C.get();
-    auto* find2 = exe::ScenePropertyBag_Find(self, kText_Party);
+    if (!vehicleClass_C) return;                                            // memreview: a squadron without a Type has no stock
+    auto* find2 = ::scene::orZero(exe::ScenePropertyBag_Find(self, kText_Party), "Party");
     exe::VehicleClass_MarkPartyRequired(vehicleClass_C, find2->vehicleClass_C);
     exe::SceneEntity_RegisterHiddenStockUnit(g_E18680, vehicleClass_C);
 }

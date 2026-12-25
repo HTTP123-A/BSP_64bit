@@ -7,7 +7,6 @@
 namespace game::xsound872f40y {
 constexpr u32 kText_Numbering = game::exe::var::text::Numbering;   // "Numbering"
 namespace exe {
-inline s32 Transform_RefreshWorldMatrix(Word self) { return callVia<s32>(k3_00B6DB70, game::exe::fn::node::refreshWorld, self); }
 inline s32 ModelInstance_SetNumbering(Word self, Word a1) { return callVia<s32>(k3_00711BE0, game::exe::fn::modelInstance::setNumbering, self, {a1}); }
 inline ModelInstance* UnitPartInstance_Construct(Word self, Word a1, Word a2) { return callVia<ModelInstance*>(k3_007135C0, game::exe::fn::ship::makeModel, self, {a1, a2}); }
 inline s32 UnitOwnerEntity_ActivateAndRegister(Word self) { return callVia<s32>(k3_0077F0E0, game::exe::fn::unitOwnerEntity::activateAndRegister, self); }

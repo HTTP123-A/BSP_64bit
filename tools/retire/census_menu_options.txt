@@ -1,0 +1,136 @@
+# census_menu_options.txt - input only (input_script_linux.cpp), for linux_flights.txt. The profile signs in by itself (xlive_stub.ini mode=auto), so the first page is the main menu: no Return at the title.
+# OPTIONS by keys: every page opened, four steps down, back; then one value of the first page changed and the change thrown away (the dialog stands on NO). Judged by the pictures (shots/).
+state 5 60
+w 5
+key Down
+w 1
+key Down
+w 1
+mark OPTIONS
+key Return
+w 4
+mark options entry 1
+key Return
+w 4
+key Down
+w 0.7
+key Down
+w 0.7
+key Down
+w 0.7
+key Down
+w 0.7
+key Escape
+w 3
+key Down
+w 1
+mark options entry 2
+key Return
+w 4
+key Down
+w 0.7
+key Down
+w 0.7
+key Down
+w 0.7
+key Down
+w 0.7
+key Escape
+w 3
+key Down
+w 1
+mark options entry 3
+key Return
+w 4
+key Down
+w 0.7
+key Down
+w 0.7
+key Down
+w 0.7
+key Down
+w 0.7
+key Escape
+w 3
+key Down
+w 1
+mark options entry 4
+key Return
+w 4
+key Down
+w 0.7
+key Down
+w 0.7
+key Down
+w 0.7
+key Down
+w 0.7
+key Escape
+w 3
+key Down
+w 1
+mark options entry 5
+key Return
+w 4
+key Down
+w 0.7
+key Down
+w 0.7
+key Down
+w 0.7
+key Down
+w 0.7
+key Escape
+w 3
+key Down
+w 1
+mark options entry 6
+key Return
+w 4
+key Down
+w 0.7
+key Down
+w 0.7
+key Down
+w 0.7
+key Down
+w 0.7
+key Escape
+w 3
+key Down
+w 1
+mark options entry 7
+key Return
+w 4
+key Down
+w 0.7
+key Down
+w 0.7
+key Down
+w 0.7
+key Down
+w 0.7
+key Escape
+w 3
+key Down
+w 1
+key Escape
+w 3
+mark a change thrown away
+key Return
+w 4
+key Return
+w 3
+key Down
+w 1
+key Right
+w 1
+key Escape
+w 3
+key Left
+w 1
+key Return
+w 3
+key Escape
+w 3
+end

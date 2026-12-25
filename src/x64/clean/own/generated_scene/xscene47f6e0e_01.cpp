@@ -79,27 +79,6 @@ void Point3PtrArray_EraseAtDirty(Path* self, s32 arg1) {
     exe::Point3PtrArray_EraseAt(self, arg1);
 }
 
-// 4808F0
-Object_10* ScenePathRecord_Create() {
-    auto* allocate2 = as<Object_10>(allocate(32u));
-    if (!allocate2) return nullptr;
-    allocate2->field_0 = 0.0f;
-    allocate2->field_4 = 0.0f;
-    allocate2->field_8 = 0.0f;
-    allocate2->field_C = 0.0f;
-    allocate2->field_10 = 0.0f;
-    allocate2->field_14 = 0.0f;
-    allocate2->field_18 = 0.0f;
-    allocate2->field_1C = 0.0f;
-    return allocate2;
-}
-
-// 480960
-s32 ScenePathSource_GetWord174(Path* self) {
-    auto* child_14 = self->field_14.get();
-    return (addressOf(child_14) & 0xFFFF0000u) | child_14->field_174;
-}
-
 // 4809F0
 void TrafficWeights_Normalize(TrafficWeights* self) {
     float x{};
@@ -155,8 +134,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::fn_480890), "auto_scene", "function_480890", GAME_MEMBER(function_480890)},
     {EXE_ROW(fn::scene::Point3PtrArray_InsertAtDirty), "auto_scene", "Point3PtrArray_InsertAtDirty", GAME_MEMBER(Point3PtrArray_InsertAtDirty)},
     {EXE_ROW(fn::scene::Point3PtrArray_EraseAtDirty), "auto_scene", "Point3PtrArray_EraseAtDirty", GAME_MEMBER(Point3PtrArray_EraseAtDirty)},
-    {EXE_ROW(fn::scene::ScenePathRecord_Create), "auto_scene", "ScenePathRecord_Create", GAME_STDCALL(ScenePathRecord_Create)},
-    {EXE_ROW(fn::scene::ScenePathSource_GetWord174), "auto_scene", "ScenePathSource_GetWord174", GAME_MEMBER(ScenePathSource_GetWord174)},
     {EXE_ROW(fn::other::BSP_TrafficWeights_Normalize_004809f0), "auto_scene", "TrafficWeights_Normalize", GAME_MEMBER(TrafficWeights_Normalize)},
     {EXE_ROW(fn::scene::scene_runtime_detach), "auto_scene", "scene_runtime_detach", GAME_MEMBER(scene_runtime_detach)},
     {EXE_ROW(fn::scene::SceneEntity_OnDestroyedReleaseLinks), "auto_scene", "SceneEntity_OnDestroyedReleaseLinks", GAME_MEMBER(SceneEntity_OnDestroyedReleaseLinks)},

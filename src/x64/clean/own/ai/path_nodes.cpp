@@ -273,9 +273,9 @@ void startPlans(void* at) {
     *Choice::owners().make(Choice::key(navigation)) = {&first, &second};
     navigation->isReplanning = navigation->isAtGoal = navigation->isAtNode = 0;
     navigation->unknown300 = -1.0f;
-    navigation->turnSide = navigation->unknown308 = navigation->layer = navigation->unknown310 = 0;
-    navigation->unknown314 = 0.0f;
-    navigation->unknown31C = {1e9f, 1e9f};
+    navigation->turnSide = navigation->groupLayer = navigation->layer = navigation->goalLayer = 0;
+    navigation->untilGoalLook = 0.0f;
+    navigation->goalLookedAt = {1e9f, 1e9f};
 }
 void endPlans(void* at) {
     auto* navigation = static_cast<Navigation*>(at);

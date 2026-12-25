@@ -6,6 +6,8 @@
 // core.mk) and SA_NODEFER (the signal stays usable after the throw).
 // Faults outside our own program text (libraries, drivers) are not ours: the default action (core dump) as before.
 #include "../../../eh/eh.h"
+#include "../../late_fault.h"
+#include "../../../runtime/async_log.h"
 #include <windows.h>
 #include <atomic>
 #include <csignal>
@@ -17,8 +19,9 @@ namespace x32 {
 __declspec(thread) int t_host_try;
 enum : u32 { EXC_ACCESS = 0xC0000005u, EXC_DIV0 = 0xC0000094u, EXC_INTOVF = 0xC0000095u, EXC_ILLEGAL = 0xC000001Du, EXC_PRIV = 0xC0000096u, EXC_STACK = 0xC00000FDu };
 static thread_local u64 t_last_ip, t_last_at; static thread_local u32 t_same;
-static void not_ours(int sig) { struct sigaction a{}; a.sa_handler = SIG_DFL; sigaction(sig, &a, nullptr); }   // the instruction runs again and the default action ends the process
+static void not_ours(int sig) { alog::flush(); struct sigaction a{}; a.sa_handler = SIG_DFL; sigaction(sig, &a, nullptr); }   // the instruction runs again and the default action ends the process
 static void fault(int sig, siginfo_t* si, void* ucv) {
+    late_fault::take();                                                  // a jobs helper left behind (d3d9/short_many.h): its fault ends its work only
     auto* uc = static_cast<ucontext_t*>(ucv); const u64 ip = uc->uc_mcontext.gregs[REG_RIP];
     GThread* t = t_me;
     if (!t || t_host_try || ip < (u64)&__executable_start || ip >= (u64)&etext) { not_ours(sig); return; }
@@ -34,6 +37,7 @@ static void fault(int sig, siginfo_t* si, void* ucv) {
     Cpu& c = *t->c;
     if (code == EXC_ACCESS && at >> 32) { t_host_try = 1; gstop(&c, "host code touched %p at %p", (void*)at, (void*)ip); }   // the guest cannot form such an address: an error of ours
     if (code == EXC_ACCESS && at - t->stack < GUARD) { DWORD o; code = EXC_STACK; VirtualProtect(gp(t->stack + 0x1000), GUARD - 0x1000, PAGE_READWRITE, &o); m32(g_fs + 8) = t->stack + 0x1000; }
+    if (c.esp - t->stack >= t->size) { t_host_try = 1; gstop(&c, "code %08X at %p, address %p; the guest stack pointer %08X is outside its stack %08X+%X", code, (void*)ip, (void*)at, c.esp, t->stack, t->size); }   // as eh/seh.cpp
     const bool write = (uc->uc_mcontext.gregs[REG_ERR] & 2) != 0;
     // the same frame as on Windows (eh/seh.cpp): record + context below the guest's esp
     const Cpu old = c; const u32 low = std::min(c.esp, m32(g_fs)), gap = code == EXC_STACK ? 0x100 : 0x2000; u32 top = (low - gap - sizeof(G_Rec) - sizeof(G_Ctx)) & ~15u;

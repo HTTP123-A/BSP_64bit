@@ -60,8 +60,11 @@ u32 process32(Cpu& c, BOOL (WINAPI* f)(HANDLE, PROCESSENTRY32W*)) {
 static DWORD miss(const std::wstring& g) { return g.empty() || is_device(g) ? 0 : path_miss(g); }   // known to be absent: the error code, no question to the disk (runtime/paths.cpp)
 // 16/12 (lane C's quit crash): a profile / save is written to NAME.g64new and renamed over NAME when the guest closes it, and not at all once a
 // guest fault or a STOP happened (g_saves_off): a crash during the write, or a heap broken before it, can no longer leave a profile that hangs the next start.
+// A write that failed (disk full) leaves the old file, too: the new one is a piece only. The game hears of it: the close answers 0 (own/mission/files.cpp).
 static bool save_file(const std::wstring& real) { std::wstring l = real; for (auto& ch : l) ch = towlower(ch); return l.find(L"\\battlestations-pacific\\") != l.npos; }
-static std::mutex g_newmx; static std::map<HANDLE, std::pair<std::wstring, std::wstring>> g_new;   // open handle -> (NAME.g64new, NAME)
+struct NewSave { std::wstring tmp, final; bool cut = false; };                                    // NAME.g64new, NAME; cut: a write of it failed
+static std::mutex g_newmx; static std::map<HANDLE, NewSave> g_new;                                 // by open handle
+static void save_cut(HANDLE h) { std::lock_guard<std::mutex> l(g_newmx); if (const auto i = g_new.find(h); i != g_new.end()) i->second.cut = true; }
 static u32 create_save(Cpu& c, const std::wstring& p) {
     const u32 acc = A(1), disp = A(4);
     if (g_saves_off) { glog("saves: %ls NOT written (guest fault / STOP before)", p.c_str()); set_err(ERROR_ACCESS_DENIED); return 0xFFFFFFFFu; }
@@ -75,11 +78,15 @@ static u32 create_save(Cpu& c, const std::wstring& p) {
     set_err(there && (disp == CREATE_ALWAYS || disp == OPEN_ALWAYS) ? ERROR_ALREADY_EXISTS : 0);
     std::lock_guard<std::mutex> l(g_newmx); g_new[h] = {t, p}; return h32(h);
 }
+// the disk could not take the bytes. All others only say that there is no flush here (ERROR_INVALID_FUNCTION, _NOT_SUPPORTED, _ACCESS_DENIED: network folders); the same rule as fposix::isWriteError
+static bool is_write_error(DWORD e) { return e == ERROR_DISK_FULL || e == ERROR_HANDLE_DISK_FULL || e == ERROR_DISK_QUOTA_EXCEEDED || e == ERROR_IO_DEVICE || e == ERROR_WRITE_FAULT || e == ERROR_CRC; }
 static BOOL close_save(HANDLE h) {
-    std::pair<std::wstring, std::wstring> f; { std::lock_guard<std::mutex> l(g_newmx); const auto i = g_new.find(h); if (i == g_new.end()) return w32([&] { return CloseHandle(h); }); f = i->second; g_new.erase(i); }
-    const BOOL r = w32([&] { return CloseHandle(h); });
-    if (g_saves_off) glog("saves: %ls kept as it was (guest fault / STOP during the write; the new one stays in .g64new)", f.second.c_str());
-    else if (!MoveFileExW(f.first.c_str(), f.second.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)) glog("saves: rename to %ls failed (%lu)", f.second.c_str(), GetLastError());
+    NewSave f; { std::lock_guard<std::mutex> l(g_newmx); const auto i = g_new.find(h); if (i == g_new.end()) return w32([&] { return CloseHandle(h); }); f = i->second; g_new.erase(i); }
+    if (!g_saves_off && !f.cut && !FlushFileBuffers(h) && is_write_error(GetLastError())) f.cut = true;   // on the disk before it replaces the old one
+    BOOL r = w32([&] { return CloseHandle(h); });
+    if (g_saves_off) glog("saves: %ls kept as it was (guest fault / STOP during the write; the new one stays in .g64new)", f.final.c_str());
+    else if (f.cut) { glog("saves: %ls kept as it was (the new one could not be written: disk full?)", f.final.c_str()); DeleteFileW(writable(f.tmp)); set_err(ERROR_DISK_FULL); r = FALSE; }
+    else if (!MoveFileExW(f.tmp.c_str(), f.final.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)) { const DWORD e = GetLastError(); glog("saves: rename to %ls failed (%lu)", f.final.c_str(), e); set_err(e); r = FALSE; }
     return r;
 }
 static u32 create_file(Cpu& c, const std::wstring& g) {
@@ -101,7 +108,10 @@ IMP(kernel32, ReadFile, 5) {
     RETW(overlapped(h64(A(0)), A(4), AP(DWORD, 3), [&](OVERLAPPED* o) { return ReadFile(h64(A(0)), AP(void, 1), A(2), nullptr, o); }));
 }
 IMP(kernel32, WriteFile, 5) {
-    if (!A(4)) RETW(WriteFile(h64(A(0)), AP(void, 1), A(2), AP(DWORD, 3), nullptr));
+    if (!A(4)) {
+        DWORD put = 0; const BOOL ok = x32::w32([&] { return WriteFile(h64(A(0)), AP(void, 1), A(2), &put, nullptr); }); if (A(3)) *AP(DWORD, 3) = put;
+        if (!ok || put != A(2)) save_cut(h64(A(0))); RET32(ok);
+    }
     RETW(overlapped(h64(A(0)), A(4), AP(DWORD, 3), [&](OVERLAPPED* o) { return WriteFile(h64(A(0)), AP(void, 1), A(2), nullptr, o); }));
 }
 IMP(kernel32, GetOverlappedResult, 4) {
@@ -265,7 +275,11 @@ bool dir_ok(const std::wstring& g) {
 namespace {
 constexpr u32 kInvalid = 0xFFFFFFFFu;
 std::string host(const std::wstring& p) { return fposix::utf8(p); }
-struct FileH { int fd = -1; bool dir = false, ovl = false; std::wstring tmp, final; };   // ovl: opened with FILE_FLAG_OVERLAPPED   // tmp / final: a save written to NAME.g64new, renamed over NAME at close
+struct FileH {
+    int fd = -1; bool dir = false, ovl = false, cut = false; std::wstring tmp, final; std::unique_ptr<fposix::ReadAhead> ahead;   // ahead: a file of the game folder, only read (nothing writes there)
+    bool read(void* to, u32 n, u32* got, u32* e) { return ahead ? ahead->read(to, n, got, e) : fposix::readAll(fd, to, n, got, e); }
+    bool seek(s64 dist, u32 method, uint64_t* pos, u32* e) { return ahead ? ahead->seek(dist, method, pos, e) : fposix::seek(fd, dist, method, pos, e); }
+};   // ovl: opened with FILE_FLAG_OVERLAPPED   // tmp / final: a save written to NAME.g64new, renamed over NAME at close; cut: a write of it failed
 FileH* file(u32 h) { return static_cast<FileH*>(obj_get(h, "file")); }
 #define FILE_OR_FAIL(f, i, val) FileH* f = file(A(i)); if (!f) { ONCE_LOG("kernel32: handle %08X is no file (pipes, consoles: not on Linux yet)", A(i)); FAIL(fposix::kInvalidHandle, val); }
 struct G_OV { volatile u32 status; volatile u32 bytes; u32 off, off_hi, event; };
@@ -274,10 +288,10 @@ u32 nt_status(u32 e) { return e == 0 ? 0 : e == fposix::kHandleEof ? 0xC0000011u
 u32 win_error(u32 s) { return s == 0 ? 0 : s == 0x103 ? 996u /* ERROR_IO_INCOMPLETE */ : s == 0xC0000011u ? fposix::kHandleEof : s == 0xC0000008u ? fposix::kInvalidHandle : s == 0xC0000022u ? fposix::kAccessDenied : s == 0xC000000Du ? fposix::kInvalidParameter : fposix::kGenFailure; }
 void signal(u32 ev) { if (!ev) return; if (event_set) event_set(ev & ~1u); else ONCE_LOG("kernel32: OVERLAPPED event %08X not signalled (no Linux events yet)", ev); }
 // a file read or written at the OVERLAPPED offset; status / bytes / event as Windows leaves them for a finished call
-template <class F> u32 overlapped(const FileH* f, u32 gov, u32 asked, u32 out, F io) {   // io(offset, &done, &err) -> bool
+template <class F> u32 overlapped(FileH* f, u32 gov, u32 asked, u32 out, F io) {   // io(offset, &done, &err) -> bool
     G_OV& g = *gp<G_OV>(gov); g.status = 0x103; g.bytes = 0;
     const u64 off = (u64)g.off_hi << 32 | g.off; u32 done = 0, e = 0; bool ok = io(off, &done, &e);
-    if (!f->ovl) { uint64_t pos; u32 k; fposix::seek(f->fd, (s64)(off + done), 0, &pos, &k); }   // a handle without FILE_FLAG_OVERLAPPED: Windows moves its position too
+    if (!f->ovl) { uint64_t pos; u32 k; f->seek((s64)(off + done), 0, &pos, &k); }   // a handle without FILE_FLAG_OVERLAPPED: Windows moves its position too
     if (ok && asked && !done) { ok = false; e = fposix::kHandleEof; }   // at or past the end: an overlapped read fails with ERROR_HANDLE_EOF
     g.bytes = done; if (out) m32(out) = done; g.status = nt_status(e); signal(g.event); set_err(e); return ok ? 1 : 0;
 }
@@ -300,15 +314,16 @@ static u32 create_save(Cpu& c, const std::wstring& p) {
 }
 static u32 close_file(u32 h) {
     FileH* f = file(h); if (!f) { if (handle_close) return handle_close(h) ? 1 : 0; ONCE_LOG("kernel32: CloseHandle %08X: no file (other handles: not on Linux yet)", h); set_err(fposix::kInvalidHandle); return 0; }
-    u32 e0 = 0; if (!f->tmp.empty() && !g_saves_off) fposix::flush(f->fd, &e0);   // a save is on the disk before it replaces the old one
-    const int r = ::close(f->fd); const int ce = errno; obj_del(h);
-    if (!f->tmp.empty()) {
-        u32 e = 0;
+    u32 e = 0; if (!f->tmp.empty() && !g_saves_off && !f->cut && !fposix::flushSave(f->fd, &e)) f->cut = true;   // a save is on the disk before it replaces the old one
+    if (::close(f->fd) && fposix::isWriteError(errno)) { e = fposix::winError(errno); f->cut = true; } obj_del(h);
+    if (!f->tmp.empty()) {                                                   // a write that failed (disk full) leaves the old file, and the game hears of it: see the Windows part
+        u32 k = 0;
         if (g_saves_off) glog("saves: %ls kept as it was (guest fault / STOP during the write; the new one stays in .g64new)", f->final.c_str());
+        else if (f->cut) { glog("saves: %ls kept as it was (the new one could not be written: disk full?)", f->final.c_str()); fposix::removeFile(host(f->tmp), &k); if (!e) e = fposix::kDiskFull; }
         else if (!fposix::moveFile(host(f->tmp), host(f->final), true, &e)) glog("saves: rename to %ls failed (%u)", f->final.c_str(), e);
         paths_changed(f->final);
     }
-    delete f; if (r) { set_err(fposix::winError(ce)); return 0; } return 1;
+    delete f; if (e) { set_err(e); return 0; } return 1;
 }
 static u32 create_file_(Cpu& c, const std::wstring& g);
 static u32 create_file(Cpu& c, const std::wstring& g) {   // G64_FILE_LOG=1: every open with its result (M1 join: which game files a boot needs)
@@ -327,22 +342,24 @@ static u32 create_file_(Cpu& c, const std::wstring& g) {
     const fposix::Open o = fposix::openFile(host(wr ? writable(p) : p.c_str()), acc, disp, A(5));
     if (wr) paths_changed(p);
     if (o.fd < 0) { set_err(o.err); return kInvalid; }
-    set_err(o.existed && (disp == 2 || disp == 4) ? fposix::kAlreadyExists : 0); return handle_of(o.fd, o.dir, A(5));
+    set_err(o.existed && (disp == 2 || disp == 4) ? fposix::kAlreadyExists : 0); const u32 h = handle_of(o.fd, o.dir, A(5));
+    if (!wr && !o.dir && !path_ours(p) && path_rel(g).compare(0, 5, L"_out\\")) if (FileH* f = file(h)) f->ahead = std::make_unique<fposix::ReadAhead>(o.fd);
+    return h;
 }
 IMP(kernel32, CreateFileA, 7) { RET32(create_file(c, file_in(A(0)))); }
 IMP(kernel32, CreateFileW, 7) { std::wstring g; if (A(0)) for (const char16_t* s = AP(char16_t, 0); *s; ++s) g += (wchar_t)*s; RET32(create_file(c, is_device(g) ? g : path_full(g))); }   // the guest's wchar_t is 16 bits
 IMP(kernel32, ReadFile, 5) {
     FILE_OR_FAIL(f, 0, 0); u32 got = 0, e = 0;
     if (!A(4) && g_read_watch && g_read_watch()) {   // fault sim: a captured call reads a file -> its bytes go with the record
-        uint64_t pos = 0; fposix::seek(f->fd, 0, 1, &pos, &e); const bool ok = fposix::readAll(f->fd, AP(void, 1), A(2), &got, &e); if (A(3)) m32(A(3)) = got;
+        uint64_t pos = 0; f->seek(0, 1, &pos, &e); const bool ok = f->read(AP(void, 1), A(2), &got, &e); if (A(3)) m32(A(3)) = got;
         if (ok) g_read_note(A(0), pos, AP(void, 1), A(2), got); set_err(e); RET32(ok ? 1 : 0);
     }
-    if (!A(4)) { const bool ok = fposix::readAll(f->fd, AP(void, 1), A(2), &got, &e); if (A(3)) m32(A(3)) = got; set_err(e); RET32(ok ? 1 : 0); }
+    if (!A(4)) { const bool ok = f->read(AP(void, 1), A(2), &got, &e); if (A(3)) m32(A(3)) = got; set_err(e); RET32(ok ? 1 : 0); }
     RET32(overlapped(f, A(4), A(2), A(3), [&](u64 off, u32* done, u32* err) { return fposix::readAt(f->fd, AP(void, 1), A(2), off, done, err); }));
 }
 IMP(kernel32, WriteFile, 5) {
     FILE_OR_FAIL(f, 0, 0); u32 put = 0, e = 0;
-    if (!A(4)) { const bool ok = fposix::writeAll(f->fd, AP(void, 1), A(2), &put, &e); if (A(3)) m32(A(3)) = put; set_err(e); RET32(ok ? 1 : 0); }
+    if (!A(4)) { const bool ok = fposix::writeAll(f->fd, AP(void, 1), A(2), &put, &e); if (!ok) f->cut = true; if (A(3)) m32(A(3)) = put; set_err(e); RET32(ok ? 1 : 0); }
     RET32(overlapped(f, A(4), 0, A(3), [&](u64 off, u32* done, u32* err) { return fposix::writeAt(f->fd, AP(void, 1), A(2), off, done, err); }));
 }
 IMP(kernel32, GetOverlappedResult, 4) { G_OV& g = *AP(G_OV, 1); m32(A(2)) = g.bytes; const u32 e = win_error(g.status); FAIL(e, !e); }   // file calls are finished when they return
@@ -351,12 +368,12 @@ IMP(kernel32, CloseHandle, 1) { RET32(close_file(A(0))); }
 IMP(kernel32, FlushFileBuffers, 1) { FILE_OR_FAIL(f, 0, 0); u32 e; const bool ok = fposix::flush(f->fd, &e); set_err(e); RET32(ok ? 1 : 0); }
 IMP(kernel32, SetFilePointer, 4) {
     FILE_OR_FAIL(f, 0, kInvalid); const s64 d = A(2) ? (s64)((u64)m32(A(2)) << 32 | A(1)) : (s64)(s32)A(1); uint64_t pos; u32 e;
-    if (!fposix::seek(f->fd, d, A(3), &pos, &e)) FAIL(e, kInvalid);
+    if (!f->seek(d, A(3), &pos, &e)) FAIL(e, kInvalid);
     if (A(2)) m32(A(2)) = (u32)(pos >> 32); set_err(0); RET32((u32)pos);
 }
 IMP(kernel32, SetFilePointerEx, 5) {
     FILE_OR_FAIL(f, 0, 0); const s64 d = (s64)((u64)A(2) << 32 | A(1)); uint64_t pos; u32 e;
-    if (!fposix::seek(f->fd, d, A(4), &pos, &e)) FAIL(e, 0); if (A(3)) *AP(u64, 3) = pos; RET32(1);
+    if (!f->seek(d, A(4), &pos, &e)) FAIL(e, 0); if (A(3)) *AP(u64, 3) = pos; RET32(1);
 }
 IMP(kernel32, SetEndOfFile, 1) { FILE_OR_FAIL(f, 0, 0); u32 e; const bool ok = fposix::setEnd(f->fd, &e); set_err(e); RET32(ok ? 1 : 0); }
 IMP(kernel32, GetFileSize, 2) { FILE_OR_FAIL(f, 0, kInvalid); const auto s = fposix::statFd(f->fd); if (!s.ok) FAIL(s.err, kInvalid); if (A(1)) m32(A(1)) = (u32)(s.size >> 32); set_err(0); RET32((u32)s.size); }

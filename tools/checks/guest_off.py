@@ -66,7 +66,7 @@ def wide_texts():
             for p in d.rglob('*') if d.is_dir() else []:
                 if p.suffix not in EXTS: continue
                 rel = ('' if base == X64 else 'game/') + p.relative_to(base).as_posix()
-                if 'clean/tests/' in rel or '/out/' in rel: continue
+                if 'clean/tests/' in rel or '/out/' in rel or rel.startswith('clean/gen_src/'): continue   # 24.12: a stray port.py overlay (ignored) = src/game, read as game/
                 out[rel] = p.read_text(encoding='utf-8', errors='replace')
     return out
 
@@ -319,9 +319,19 @@ def faults(entries, rows, before, on, texts, done, hooks, modules, dead, cascade
     return sorted(set(out)), len(listed), len(files)
 
 
+def gui_rows(texts):
+    """the X64_GUI_ROW tables of own/*_cpp.cpp (weapon_cpp ...), registered under one module name each: own rows like the others (23.12: R3 did not see them)"""
+    out = []
+    for name, text in sorted(texts.items()):
+        module = re.search(r'\bgui_register\("(\w+)"', text)
+        if module: out += [(int(a, 16), module[1], n, name) for a, n in re.findall(r'^\s*X64_GUI_ROW\((0x[0-9A-Fa-f]+),[^"\n]*"([^"]*)"', text, re.M)]
+    return out
+
+
 def load():
     targets, texts, wrapped = direct_targets.read()
     rows, before = direct_targets.own_rows(texts)
+    for va, module, name, rowf in gui_rows({p.name: p.read_text(encoding='latin1') for p in OWN.glob('*_cpp.cpp')}): rows.setdefault(va, set()); rows[va] = set(rows[va]) | {(module, name, rowf)}
     done = native64_ratchet.read_tsv(str(R / 'tools/checks/native64_done.tsv'))
     hooks = collections.defaultdict(list)
     for l in (X64 / 'patches/HOOKS.tsv').read_text(encoding='latin1').splitlines():
@@ -388,6 +398,8 @@ def selftest(entries, rows, before, on, texts, done, hooks, modules, dead, casca
     caught('R3 a second own row on', rows={**rows, va: set(rows[va]) | {other}}, on=lambda asks: {k: True if k[1] == 'planted_module' else v for k, v in on(asks).items()})
     passes('R3 the row pinned off, one other own row on', rows={**rows, va: set(rows[va]) | {other}},
            on=lambda asks: {k: (k[1] == 'planted_module') if k[0] == va else v for k, v in on(asks).items()})
+    got = gui_rows({'x_cpp.cpp': '    X64_GUI_ROW(0x%X, CC_FASTCALL, a::b::step, "Step", 0, 0x00),\nconst bool done = x32::gui_register("x_cpp", kRows, 1);' % va})
+    if got != [(va, 'x_cpp', 'Step', 'x_cpp.cpp')]: raise SystemExit('guest_off selftest: a X64_GUI_ROW table is not read: %s' % got)
     caught('R3 the row pinned off, two other own rows on', rows={**rows, va: set(rows[va]) | {other, ('planted_2', 'p2', 'planted/two.cpp')}},
            on=lambda asks: {k: (k[1] in ('planted_module', 'planted_2')) if k[0] == va else v for k, v in on(asks).items()})
     caught('R4 core_fn of the address', texts={**texts, 'clean/own/planted/wrap.cpp': 'void f(Cpu& c) { x32::core_fn(0x%X)(c); }' % va})

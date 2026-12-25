@@ -14,7 +14,7 @@ void enter_CDAD10(Cpu& c) {
     u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
     ecx = memory<u32>(game::exe::var::data::data_E19540);
     if (ecx == 0) goto atCDAD33;
-    eax = memory<u32>(game::exe::var::data::data_E1953C);
+    eax = memory<u32>(game::exe::var::data::paddedMessageText);
     word4 = 1;
     eax = eax + eax + 2;
     word8 = eax;

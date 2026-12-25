@@ -1,0 +1,38 @@
+paths: a folder is missing	own/shared/resource_paths.cpp	    {kFolder, "textures", "Fonts\\"},	
+paths: two texts the other way round	own/shared/resource_paths.cpp	{&groupOrEnding, &text}	{&text, &groupOrEnding}
+paths: an ending taken for a prefix	own/shared/resource_paths.cpp	{kPrefix, "bik", "movies"}	{kEnding, "bik", "movies"}
+paths: strings made in the other order	own/shared/resource_paths.cpp	text{entry.text}, groupOrEnding{entry.groupOrEnding};	groupOrEnding{entry.groupOrEnding}, text{entry.text};
+paths: one letter	own/shared/resource_paths.cpp	sound\\messages\\warning"	sound\\messages\\warning\\"
+packages: the patches come last	own/shared/application_mount_packages.cpp	kOrdinary = 1000	kOrdinary = 0
+packages: a patch in the middle of the name counts	own/shared/application_mount_packages.cpp	if (at != 0) return kOrdinary;	
+packages: a mounted one is mounted again	own/shared/application_mount_packages.cpp	&package) == 0)	&package) != 1)
+packages: another ending	own/shared/application_mount_packages.cpp	ending{"mpkg"}	ending{"mpak"}
+packages: the list is not freed	own/shared/application_mount_packages.cpp	    exe::free(packages.head);	
+line: nozip switches the packing on	own/generated_mission/xmission735b40e_01.cpp	g_E0A538 = u8(value2);	g_E0A538 = 1;
+line: a longer word counts as cachedload	own/generated_mission/xmission735b40e_01.cpp	(value_14 != 10u)) == 0u)	(false)) == 0u)
+line: port text starts one letter early	own/generated_mission/xmission735b40e_01.cpp	function_BF8417(&object6->field_A)	function_BF8417(addressOf(&object6->field_A) - 1)
+line: the address without its first letter	own/generated_mission/xmission735b40e_01.cpp	as<Object_6>(object2->items_3)	as<Object_6>(&object2->items_3[1])
+line: memlimit and nomemlimit mean the same	own/generated_mission/xmission735b40e_01.cpp	local.application_8->field_1A = 0;	local.application_8->field_1A = 1;
+line: mpak does not write the file list	own/generated_mission/xmission735b40e_01.cpp	                                                g_E1AE77 = 1;	
+line: scenes are classes	own/generated_mission/xmission735b40e_01.cpp	exe::AutoTest_SelectMpakScenes(	exe::AutoTest_SelectMpakClasses(
+line: the word after auto is read again	own/generated_mission/xmission735b40e_01.cpp	                                        legacySboString_4 = local.legacySboString_4.get();	
+line: the words are not freed	own/generated_mission/xmission735b40e_01.cpp	        exe::free(local2.legacySboString_4);	
+start: the window without instance and application (the fault before 24/12)	own/generated_mixed/xshared73d410f_01.cpp	g_F889D8, application, g_E1AE7C}	g_F889D8}
+start: no functions for the profile (the fault before 24/12)	own/generated_mixed/xshared73d410f_01.cpp	allocate13, kFunction_XLiveApplication_SetContextSix, kFunction_XLiveApplication_SetContextFour	allocate13, 0, 0
+start: devrr does not reload the resources	own/generated_mixed/xshared73d410f_01.cpp	            g_108D4BB = 1;	
+start: the saved files are mounted before the game	own/generated_mixed/xshared73d410f_01.cpp	advance(&string3, 8), 99, 1, -1)	advance(&string3, 8), 9, 1, -1)
+start: small shadow picture always	own/generated_mixed/xshared73d410f_01.cpp	(g_F8899D != 0 ? 2048 : 0)	(g_F8899D == 1 ? 2048 : 0)
+start: the sound is off when it is on	own/generated_mixed/xshared73d410f_01.cpp	allocate11, g_F889A4 == 0	allocate11, g_F889A4 != 0
+start: the game does not hear of the memory limit	own/generated_mixed/xshared73d410f_01.cpp	    application->game_14->field_719D = application->field_1A;	
+start: another file is kept	own/generated_mixed/xshared73d410f_01.cpp	construct(pointer<char>(kText_scripts_datatables_keyboardsetup_lua))	construct(pointer<char>(kText_scripts_datatables_inputs_lua))
+start: the command line is not let go	own/generated_mixed/xshared73d410f_01.cpp	        g_E1AE78.address = 0;	
+start: 1frame works without the word	own/generated_mixed/xshared73d410f_01.cpp	if (g_E1AE81 != 0) callVirtual	if (g_E1AE81 == 0) callVirtual
+window: an old window stays	own/generated_menu/xmenubecee0y_01.cpp	if (object->field_30 != 0) callVirtual(object, 2);	
+window: made without the platform	own/generated_menu/xmenubecee0y_01.cpp	0, 0, arg11, object}	0, 0, arg11, 0}
+window: the width of the inside	own/generated_menu/xmenubecee0y_01.cpp	arg5, arg6, value, value2	arg5, arg6, arg7, value2
+window: wide from 4:3 on	own/generated_menu/xmenubecee0y_01.cpp	x > 1.3333334f	x >= 1.3333334f
+window: 1280 is enough for 720p	own/generated_menu/xmenubecee0y_01.cpp	arg7 == 1280 && arg8 == 720	arg7 == 1280
+window: the picture ratio of the desktop	own/generated_menu/xmenubecee0y_01.cpp	if (u8(arg3) == 0) x = float(arg7) / float(arg8);	
+window: vertical sync off	own/generated_menu/xmenubecee0y_01.cpp	75, arg4 != 0, 0	75, 0, 0
+window: the list for 40000 entries	own/generated_menu/xmenubecee0y_01.cpp	40001	40000
+window: the pad state is not copied	own/generated_menu/xmenubecee0y_01.cpp	    std::memcpy(p4, p2, 144u);	

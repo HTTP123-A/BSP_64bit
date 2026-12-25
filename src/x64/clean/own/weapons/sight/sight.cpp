@@ -8,6 +8,7 @@
 #include "../racks/racks_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "own/menu/hud_aim.h"
+#include "own/ai/dd_shore.h"
 
 namespace weapons::sight {
 using namespace weapons::racks;
@@ -90,19 +91,26 @@ void aimPoint(Unit* unit, Gun* gun, const Vec3& eye, float pitch, float yaw, Ent
 
 // ---- free line of fire: small guns do not shoot through a hill or a friend
 struct LinePredicate { u32 table; Hit hit; u32 ownGroup; };
-bool isBlocked(LinePredicate* p, const Vec3* muzzle, Entity* shooter, Entity* target, float) {
-    if (!target) return false;
-    constexpr float kAbove = 5.0f;
-    constexpr s32 kUnits = 5, kGround = 68;                             // ?
-    const u32 index = call(exe::fn::hit::space, 0);
-    Vec3 to = positionOf(target), from = *muzzle;
+constexpr float kAbove = 5.0f;                                             // the line runs to 5 m above the target, and there from 5 m above the muzzle when it looks for friends
+Vec3 endOfLine(Entity* target) {
+    Vec3 to = positionOf(target);
     to.y = std::max(to.y + kAbove, kAbove);
-    from.y += kAbove;
-    if (call<bool>(exe::fn::hit::lineThroughTree, index, {muzzle, &to, 0, &p->hit, kGround})) return true;
-    if (!call<bool>(exe::fn::hit::nearestUnitOnLine, index, {&from, &to, shooter->collisionNode(), target->collisionNode(), &p->hit, kUnits})) return false;
+    return to;
+}
+bool isFriendBetween(LinePredicate* p, const Vec3& from, const Vec3& to, Entity* shooter, Entity* target) {
+    constexpr s32 kUnits = 5;
+    if (!call<bool>(exe::fn::hit::nearestUnitOnLine, call(exe::fn::hit::space, 0), {&from, &to, shooter->collisionNode(), target->collisionNode(), &p->hit, kUnits})) return false;
     const auto partyOf = [](const Entity* e) { return global<u32>(addressOf(e) + 0x54); };
     const Entity* inTheWay = p->hit.entity.get();
     return inTheWay && partyOf(inTheWay) == partyOf(shooter);
+}
+bool isBlocked(LinePredicate* p, const Vec3* muzzle, Entity* shooter, Entity* target, float) {
+    if (!target) return false;
+    constexpr s32 kGround = 68;                                           // the kind of the landscape (4F1360)
+    Vec3 to = endOfLine(target), from = *muzzle;
+    from.y += kAbove;
+    if (call<bool>(exe::fn::hit::lineThroughTree, call(exe::fn::hit::space, 0), {muzzle, &to, 0, &p->hit, kGround})) return true;
+    return isFriendBetween(p, from, to, shooter, target);
 }
 struct Seen { Ref<Entity> target; u8 isFree, unknown05[3]; float seconds; };                                                         // an answer that is kept for a while
 const Seen* findSeen(const Array<Seen>& memory, const Entity* target) {
@@ -119,10 +127,34 @@ bool remember(Array<Seen>& memory, Entity* target, bool isFree, float seconds, f
     return isFree;
 }
 struct LineOfFire { u32 table; Ref<Gun> gun; Ref<void> predicate; Array<Seen> memory; };
+// ours ([ddshore], own/ai/dd_shore.h): the straight line of a dual-purpose gun to a target on land meets ground; its shell flies higher. Free when the
+// shell clears the ground and no friend is in between.
+bool isShellWayFree(const LineOfFire* line, const Vec3& muzzle, Entity* target) {
+    const Gun* gun = line->gun.get();
+    if (!ddshore::settings().enabled || gun->cls->category != kDualPurpose || !ddshore::isOnLand([target](s32 kind) { return target->isKindOf(kind); })) return false;
+    const u32 world = worldOfGame();
+    if (world == 0) return false;
+    constexpr double kGravity = 9.81;
+    const auto ground = [world](double x, double z, double& height) {
+        const Vec3 point{static_cast<float>(x), 0.0f, static_cast<float>(z)};
+        float y = 0.0f;
+        if (!call<bool>(exe::fn::planes::groundHeight, world, {&point, &y})) return false;
+        height = y;
+        return true;
+    };
+    const Vec3 at = positionOf(target);
+    if (!ddshore::shellClears(ground, {muzzle.x, muzzle.y, muzzle.z}, {at.x, at.y, at.z}, gun->ammunition->shot->speed, kGravity)) return false;
+    Vec3 from = muzzle;
+    from.y += kAbove;
+    if (isFriendBetween(static_cast<LinePredicate*>(line->predicate.get()), from, endOfLine(target), gun->unit.get(), target)) return false;
+    ddshore::count(target, ddshore::kOverRidge);
+    return true;
+}
 bool isLineFree(const LineOfFire* line, Entity* target) {
     Gun* gun = line->gun.get();
     const Vec3 muzzle = positionOf(gun);
-    return !callVirtual<bool>(line->predicate.get(), 1, {&muzzle, gun->unit.get(), target, gun->ammunition->shot->speed});
+    if (!callVirtual<bool>(line->predicate.get(), 1, {&muzzle, gun->unit.get(), target, gun->ammunition->shot->speed})) return true;
+    return target && isShellWayFree(line, muzzle, target);
 }
 bool mayShootAt(LineOfFire* line, Entity* target) {
     if (!line->predicate) return true;

@@ -5,8 +5,8 @@
 #include "xmenu458050e_types.h"
 
 namespace game::xmenu458050e {
-constexpr u32 kTable_MovieCameraTrack = game::exe::var::rdata::rdata_CE4DCC;   // table of functions
-constexpr u32 kTable_MovieEntityTrack = game::exe::var::rdata::rdata_CE4DB8;   // table of functions
+constexpr u32 kTable_MovieCameraTrack = game::exe::vtable::FilmCameraTrack;   // table of functions
+constexpr u32 kTable_MovieEntityTrack = game::exe::vtable::FilmTrack;   // table of functions
 namespace exe {
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 function_455520() { return callVia<s32>(k3_00455520, game::exe::fn::other::fn_455520, 0); }

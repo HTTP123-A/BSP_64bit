@@ -5,7 +5,7 @@
 #include "xships6501a0e_types.h"
 
 namespace game::xships6501a0e {
-constexpr u32 kTable_HudSubmarineScreen = game::exe::var::rdata::rdata_CF61D4;   // table of functions
+constexpr u32 kTable_HudSubmarineScreen = game::exe::vtable::HudSubmarineScreen;   // table of functions
 constexpr u32 kTable_SubmarineCamera = game::exe::var::rdata::rdata_CF6250;   // table of functions
 constexpr u32 kTable_SubmarineCamera_ = game::exe::var::rdata::rdata_CF6238;   // table of functions
 constexpr u32 kTable_SubmarineCamera__ = game::exe::var::rdata::rdata_CF6230;   // table of functions

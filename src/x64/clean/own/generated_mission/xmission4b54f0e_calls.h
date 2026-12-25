@@ -12,7 +12,7 @@ inline Ref<Object_26>& g_F8A2FC = global<Ref<Object_26>>(game::exe::var::network
 inline Ref<XenonSystemManager>& g_F8ABE8 = global<Ref<XenonSystemManager>>(game::exe::var::users);
 inline Ref<Object_24>& g_109CF04 = global<Ref<Object_24>>(game::exe::var::application);
 namespace exe {
-inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, self); }
+inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::users::hasSelectedUser, self); }
 inline s32 XenonSystemManager_GetActiveUserSlot(Word self) { return callVia<s32>(k3_00A3EAC0, game::exe::fn::other::BSP_XenonSystemManager_GetActiveUserSlot, self); }
 inline s32 function_A4D3F8(Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00A4D3F8, game::exe::fn::mission::fn_A4D3F8, 0, {a1, a2, a3, a4, a5}); }
 inline s32 function_A4D3FE(Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00A4D3FE, game::exe::fn::mission::fn_A4D3FE, 0, {a1, a2, a3, a4, a5}); }

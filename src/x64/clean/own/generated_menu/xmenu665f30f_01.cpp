@@ -2,6 +2,7 @@
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
 #include "xmenu665f30f_calls.h"
+#include "own/menu/set_symbol.h"
 
 namespace game::xmenu665f30f {
 namespace {
@@ -96,7 +97,6 @@ void HudSupportManager_BuildLoadoutRing(HudSupportManager* self) {
             Object_5 local5{};
             SizedStoragePool* sizedStoragePool{};
             char* p11{};
-            Object_9* resolveAndActivate{};
             char* p12{};
             s32 cloneSubtree2{};
             char* p13{};
@@ -106,7 +106,6 @@ void HudSupportManager_BuildLoadoutRing(HudSupportManager* self) {
             SizedStoragePool* singleton{};
             char* result3{};
             char* p16{};
-            Object_9* resolveAndActivate2{};
             char* p17{};
             char* p18{};
             char* p19{};
@@ -114,9 +113,7 @@ void HudSupportManager_BuildLoadoutRing(HudSupportManager* self) {
             char* result4{};
             Length_error_std* length2{};
             char* p21{};
-            Object_10* child_4{};
             Object_12* child_34{};
-            Object_14* record2{};
             SizedStoragePool* sizedStoragePool2{};
             s32 value_314{};
             char* p22{};
@@ -124,7 +121,6 @@ void HudSupportManager_BuildLoadoutRing(HudSupportManager* self) {
             Ref<GuiWidget>* result5{};
             GuiIcon* childByName2{};
             char* characters2{};
-            Object_15* record3{};
             char* p23{};
             char* p24{};
             GuiWidget* result52{};
@@ -133,9 +129,7 @@ void HudSupportManager_BuildLoadoutRing(HudSupportManager* self) {
             char* p25{};
             Vec3* p27{};
             Object_8* child_3A42{};
-            Object_9* resolveAndActivate3{};
             char* p28{};
-            Object_9* resolveAndActivate4{};
             GuiIcon* childByName3{};
             char* p29{};
             char* p30{};
@@ -144,15 +138,12 @@ void HudSupportManager_BuildLoadoutRing(HudSupportManager* self) {
             char* p32{};
             float local6{};
             char* p33{};
-            Object_16* record4{};
             float local7{};
             float local8{};
             float local9{};
-            Object_17* child_42{};
             Object_12* child_342{};
             s32 value_782{};
             s32 cloneSubtree3{};
-            Object_11* record{};
             Length_error_std* length3{};
             for (;;) {
                 do {
@@ -164,13 +155,8 @@ void HudSupportManager_BuildLoadoutRing(HudSupportManager* self) {
                         exe::function_662FB0(length_error_std2, 1);
                         at<s32>(p11, 4) = addressOf(result3);
                         at<s32>(pointer<u8>(at<s32>(result3, 4)), 0) = addressOf(result3);
-                        record2 = exe::class_loadout_record(self->field_3A4, 1);
-                        resolveAndActivate3 = exe::DeviceClass_ResolveAndActivate(record2->field_4->field_8->deviceClass_4, 0);
-                        value_782 = resolveAndActivate3->field_74->field_34->field_78;
-                        record = as<Object_11>(exe::class_loadout_record(self->field_3A4, 1));
-                        child_4 = record->field_4.get();
-                        resolveAndActivate2 = exe::DeviceClass_ResolveAndActivate(child_4->field_8->deviceClass_4, addressOf(child_4) & 0xFFFFFF00u);
-                        child_34 = resolveAndActivate2->field_74->field_34.get();
+                        child_34 = pointer<Object_12>(::menu::setSymbol(self->field_3A4.address, 1));
+                        value_782 = child_34->field_78;
                         local4.field_0 = child_34->field_80;
                         local4.field_4 = child_34->field_84;
                         local4.field_8 = child_34->field_88;
@@ -261,13 +247,8 @@ void HudSupportManager_BuildLoadoutRing(HudSupportManager* self) {
                         string2.length = addressOf(length_error_std2);
                         string2.characters.address = addressOf(p25);
                         checked::checkIterator(addressOf(p25) != at<u32>(length_error_std2, 4));
-                        record4 = as<Object_16>(exe::class_loadout_record(self->field_3A4, local3));
-                        child_42 = record4->field_4.get();
-                        resolveAndActivate = exe::DeviceClass_ResolveAndActivate(child_42->field_8->deviceClass_4, addressOf(child_42) & 0xFFFFFF00u);
-                        value_78 = resolveAndActivate->field_74->field_34->field_78;
-                        record3 = as<Object_15>(exe::class_loadout_record(self->field_3A4, local3));
-                        resolveAndActivate4 = exe::DeviceClass_ResolveAndActivate(record3->field_4->field_8->deviceClass_4, 0);
-                        child_342 = resolveAndActivate4->field_74->field_34.get();
+                        child_342 = pointer<Object_12>(::menu::setSymbol(self->field_3A4.address, local3));
+                        value_78 = child_342->field_78;
                         local5.field_0 = child_342->field_80;
                         local5.field_4 = child_342->field_84;
                         local5.field_8 = child_342->field_88;

@@ -65,10 +65,10 @@ float engineJamSeconds(Repair* r) {
 // fire teams ([crew] fire_teams, ships/deck_crew.cpp): the section fire effects of a ship and where they hang on its model. Without the
 // module ship_deckcrew in the build nothing is noted (the empty stand-in below).
 namespace fire_team {
-void noteSection(std::uint32_t ship, std::uint32_t part, const float* place, bool on);
-void noteSectionNone(std::uint32_t, std::uint32_t, const float*, bool) {}
+void noteSection(std::uint32_t ship, std::uint32_t part, const float* place, bool on, std::uint32_t effect);
+void noteSectionNone(std::uint32_t, std::uint32_t, const float*, bool, std::uint32_t) {}
 }  // namespace fire_team
-#pragma comment(linker, "/alternatename:?noteSection@fire_team@@YAXIIPEBM_N@Z=?noteSectionNone@fire_team@@YAXIIPEBM_N@Z")
+#pragma comment(linker, "/alternatename:?noteSection@fire_team@@YAXIIPEBM_NI@Z=?noteSectionNone@fire_team@@YAXIIPEBM_NI@Z")
 namespace ships {
 namespace {
 void setSectionEffect(Repair* r, u32 part, s32 section, u8 enabled) {
@@ -80,12 +80,12 @@ void setSectionEffect(Repair* r, u32 part, s32 section, u8 enabled) {
         return game::elementAt(effects.first, part);
     };
     if (!enabled) {
-        if (*slot()) {
+        fire_team::noteSection(shellAddress(orders(r).ship), part, nullptr, false, 0);   // before the effect goes: deck_crew.cpp uses it only while noted. An empty slot too: the
+        if (*slot()) {                                                                   // game makes no effect far from the camera, that fire was noted for ever
             auto* effect = slot()->get();
             stopEffect(effect);
             stateOf(effect).isOver = 1;
             thiscall<void, exe::fn::other::BSP_EffectReference_AdoptWithoutRetain>(slot(), 0);
-            fire_team::noteSection(shellAddress(orders(r).ship), part, nullptr, false);
         }
         return;
     }
@@ -104,7 +104,7 @@ void setSectionEffect(Repair* r, u32 part, s32 section, u8 enabled) {
     thiscall<void, exe::fn::planes::releaseEffect>(&temporary);
     float place[3];                                                         // where the fire hangs on the model node (the model frame)
     std::memcpy(place, damage->effectPlace, sizeof place);
-    fire_team::noteSection(shellAddress(orders(r).ship), part, place, made != nullptr);
+    fire_team::noteSection(shellAddress(orders(r).ship), part, place, made != nullptr, *slot() ? shellAddress(slot()->get()) : 0);
 }
 
 void recordFailure(Repair* r, Failure& failure) {
@@ -190,7 +190,7 @@ void rollFailure(Repair* r, Hit* hit, float amount) {
     thiscall<void, exe::fn::script::BSP_MissionScoring_RecordComponentFailure>(gameState->scoring.get(), orders(r).ship, hit, failure.kind);
     vcall<void, 0x21C>(orders(r).ship, &row->entry.name, hit);
     orders(r).isReported = 0;
-    thiscall<void, exe::fn::other::BSP_NativeString_ReleaseStorage_0093ac30>(&failure);
+    thiscall<void, exe::fn::text::destroyTextAt4>(&failure);
 }
 
 // what the crew does first goes at the speed of the settings
@@ -345,6 +345,7 @@ void destructRepair(Repair* r) {
     decltype(r->effects) effects;
     crew.effects.write(effects);
     for (auto* effect = effects.first.get(); effect != effects.last.get(); ++effect) {
+        fire_team::noteSection(shellAddress(crew.ship), static_cast<u32>(effect - effects.first.get()), nullptr, false, 0);
         if (!*effect) continue;
         stopEffect(effect->get());
         reinterpret_cast<u8*>(effect->get())[9] = 1;                         // it ends with its parts

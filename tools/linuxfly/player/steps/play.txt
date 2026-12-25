@@ -1,0 +1,10 @@
+# a minute of the mission: speed, rudder, the guns
+down W
+w 5
+up W
+down A
+w 2
+up A
+click left 2000
+w 20
+meter

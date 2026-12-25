@@ -1,0 +1,160 @@
+file	text	reason
+scripts/global/commandhelpers.lua	CHEAT : Turning MessageSender log ON	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: 	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: All enemy unit is hidden.	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: All enemy unit is identified.	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: All own unit is identified by our enemy.	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Automatic reloader activated on %	answer to one of the developers' cheat keys (MSG_CHEAT, IC_CHEAT_F11), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Automatic reloader activated on plane %	answer to one of the developers' cheat keys (MSG_CHEAT, IC_CHEAT_F11), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Automatic reloader deactivated on %	answer to one of the developers' cheat keys (MSG_CHEAT, IC_CHEAT_F11), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Automatic reloader deactivated on plane %	answer to one of the developers' cheat keys (MSG_CHEAT, IC_CHEAT_F11), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Clearing unitclass is not possible now!	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Clearing unitclass: %	answer to one of the developers' cheat keys (MSG_CHEAT, IC_CHEAT_F11), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Disable AI on all unit	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Enable AI on all unit	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Enemy party crew level is: %	answer to one of the developers' cheat keys (MSG_CHEAT, IC_CHEAT_F11), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Engine start	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Engine start failure	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Fading new sound sample	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Hiding own units from enemy.	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Invulnerability for %	answer to one of the developers' cheat keys (MSG_CHEAT, IC_CHEAT_F11), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Invulnerability for all enemy units	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Invulnerability for all player-units	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Killing landscape	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Killing selected unit (%)	answer to one of the developers' cheat keys (MSG_CHEAT, IC_CHEAT_F11), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Loading up torpedoes (8) for all enemy boats.	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Loading up torpedoes (8) for all own boats	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: MessageSender is not active!	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Mission failure	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Mission success	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Music action	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Music calm	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Music custom1	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Music custom2	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Music custom3	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Music defeat	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Music tension	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Music victory	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: One shot kill activated	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: One shot kill turned OFF	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Own party crew level is: %	answer to one of the developers' cheat keys (MSG_CHEAT, IC_CHEAT_F11), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Reapairing all unit in scene	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Reapairing unit %	answer to one of the developers' cheat keys (MSG_CHEAT, IC_CHEAT_F11), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Recon system set to normal mode.	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Reloading bombs on plane %	answer to one of the developers' cheat keys (MSG_CHEAT, IC_CHEAT_F11), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Reloading torpedoes on unit %	answer to one of the developers' cheat keys (MSG_CHEAT, IC_CHEAT_F11), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Removing water from all ship and submarine in scene	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Removing water from ship %	answer to one of the developers' cheat keys (MSG_CHEAT, IC_CHEAT_F11), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Setting current unit level to:%	answer to one of the developers' cheat keys (MSG_CHEAT, IC_CHEAT_F11), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Setting max speed to %x	answer to one of the developers' cheat keys (MSG_CHEAT, IC_CHEAT_F11), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Setting max speed to %x (%)	answer to one of the developers' cheat keys (MSG_CHEAT, IC_CHEAT_F11), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Sinking current ship	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Siralyt rakok a scene-be bele	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Starting/Stopping countdown	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Stepping missionphase	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Taking away all enemy boats' torpedoes...	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Taking away all own boats' torpedoes...	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Turning MessageSender log OFF	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Turning messages off	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Vulnerability for %	answer to one of the developers' cheat keys (MSG_CHEAT, IC_CHEAT_F11), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Vulnerability for all enemy units	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: Vulnerability for all player-units	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: disable AI on plane %	answer to one of the developers' cheat keys (MSG_CHEAT, IC_CHEAT_F11), no part of play
+scripts/global/commandhelpers.lua	CHEAT: disable AI on ship %	answer to one of the developers' cheat keys (MSG_CHEAT, IC_CHEAT_F11), no part of play
+scripts/global/commandhelpers.lua	CHEAT: disable AI on submarine %	answer to one of the developers' cheat keys (MSG_CHEAT, IC_CHEAT_F11), no part of play
+scripts/global/commandhelpers.lua	CHEAT: enable AI on plane %	answer to one of the developers' cheat keys (MSG_CHEAT, IC_CHEAT_F11), no part of play
+scripts/global/commandhelpers.lua	CHEAT: enable AI on ship %	answer to one of the developers' cheat keys (MSG_CHEAT, IC_CHEAT_F11), no part of play
+scripts/global/commandhelpers.lua	CHEAT: enable AI on submarine %	answer to one of the developers' cheat keys (MSG_CHEAT, IC_CHEAT_F11), no part of play
+scripts/global/commandhelpers.lua	CHEAT: missionend	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: movieplay	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	CHEAT: setting FreeFire on selected unit (%)	answer to one of the developers' cheat keys (MSG_CHEAT, IC_CHEAT_F11), no part of play
+scripts/global/commandhelpers.lua	CHEAT: setting HoldFire on selected unit (%)	answer to one of the developers' cheat keys (MSG_CHEAT, IC_CHEAT_F11), no part of play
+scripts/global/commandhelpers.lua	CameraState logging	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	DEBUG: %'s crewlevel is ELITE	answer to one of the developers' cheat keys (MSG_CHEAT, IC_CHEAT_F11), no part of play
+scripts/global/commandhelpers.lua	DEBUG: %'s crewlevel is REGULAR	answer to one of the developers' cheat keys (MSG_CHEAT, IC_CHEAT_F11), no part of play
+scripts/global/commandhelpers.lua	DEBUG: %'s crewlevel is ROOKIE	answer to one of the developers' cheat keys (MSG_CHEAT, IC_CHEAT_F11), no part of play
+scripts/global/commandhelpers.lua	DEBUG: %'s crewlevel is VETERAN	answer to one of the developers' cheat keys (MSG_CHEAT, IC_CHEAT_F11), no part of play
+scripts/global/commandhelpers.lua	FOV set to %	answer to one of the developers' cheat keys (MSG_CHEAT, IC_CHEAT_F11), no part of play
+scripts/global/commandhelpers.lua	Log for mission is OFF	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	Log for mission is ON	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	Missionphase: %	answer to one of the developers' cheat keys (MSG_CHEAT, IC_CHEAT_F11), no part of play
+scripts/global/commandhelpers.lua	Reloading bombs on all plane in scene	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	SHARPSHOOTER TARGET: %	answer to one of the developers' cheat keys (MSG_CHEAT, IC_CHEAT_F11), no part of play
+scripts/global/commandhelpers.lua	Turning Custom log OFF	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	Turning Custom log ON	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	Turning Helpers' log OFF	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	Turning Helpers' log ON	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	Unitcount turned OFF	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	Unitcount turned ON	answer to one of the developers' cheat keys (MSG_CHEAT in luaMessageHandler), no part of play
+scripts/global/commandhelpers.lua	that smoke radius has not been set-up yet!	note for the developers: luaSpawnSmoke for a ship class whose smoke screen has no effect file
+scripts/global/smartweapons.lua	AAM %1 %2	only values and the abbreviation AAM: the missile and the state are looked up by themselves
+scripts/missions/bsm/bsm_04_vengance_at_luzon.lua;scripts/missions/multi/classic921.lua;scripts/missions/multi/classic922.lua;scripts/missions/multi/classic923.lua;scripts/missions/multi/classic925.lua;scripts/missions/multi/classic926.lua;scripts/missions/multi/classic927.lua;scripts/missions/multi/classic929.lua;scripts/missions/multi/classic950.lua	Dialogue already printed! Dialogue ID: #Mission.DialogID#	only with Mission.Debug: a fault of the script for its author
+scripts/missions/bsm/bsm_04_vengance_at_luzon.lua;scripts/missions/multi/classic921.lua;scripts/missions/multi/classic922.lua;scripts/missions/multi/classic923.lua;scripts/missions/multi/classic925.lua;scripts/missions/multi/classic926.lua;scripts/missions/multi/classic927.lua;scripts/missions/multi/classic929.lua;scripts/missions/multi/classic950.lua	Dialogue non-existent! Dialogue ID: #Mission.DialogID#	only with Mission.Debug: a fault of the script for its author
+scripts/missions/bsm/bsm_04_vengance_at_luzon.lua;scripts/missions/multi/classic921.lua;scripts/missions/multi/classic922.lua;scripts/missions/multi/classic923.lua;scripts/missions/multi/classic925.lua;scripts/missions/multi/classic926.lua;scripts/missions/multi/classic927.lua;scripts/missions/multi/classic929.lua;scripts/missions/multi/classic950.lua	Dialogue not a string! Dialogue ID: #Mission.DialogID#	only with Mission.Debug: a fault of the script for its author
+scripts/missions/cotp-ijn/jm01.lua;scripts/missions/cotp-ijn/prcpijn/jm01.lua;scripts/missions/ijn/jm/jm01.lua	Unit generated :%	only with Mission.Debug (the function returns before it)
+scripts/missions/cotp-ijn/jm03.lua;scripts/missions/cotp-ijn/prcpijn/jm03.lua;scripts/missions/ijn/jm/jm03.lua	HINT: Use up and down on <left stick icon> to set your speed and left and right to set your heading.Move the <right stick icon> to look around. Press <LT icon> to cycle through your weapons. When the target under your crosshair is in range the [reload and range] icon will turn yellow as the guns move into position then green. Press <RT icon> to fire your weapon when the [reload and range] icon is green. A flashing [reload and range] icon indicates the weapon is reloading.	said only by a function that nothing calls (checked in every file named)
+scripts/missions/cotp-ijn/jm03.lua;scripts/missions/cotp-ijn/prcpijn/jm03.lua;scripts/missions/ijn/jm/jm03.lua	HINT: felküldhetõ seaplane	said only by a function that nothing calls (checked in every file named)
+scripts/missions/cotp-ijn/jm06.lua;scripts/missions/cotp-ijn/prcpijn/jm06.lua;scripts/missions/ijn/jm/jm06.lua	HINT: An oxygen indicator in the bottom right of the screen indicates your remaining oxygen when this runs out the submarine will automatically rise to the surface. While on the surface oxygen is automatically replenished.	said only by a function that nothing calls (checked in every file named)
+scripts/missions/cotp-ijn/jm06.lua;scripts/missions/cotp-ijn/prcpijn/jm06.lua;scripts/missions/ijn/jm/jm06.lua	HINT: Submarines are invisible to radar and cannot be seen from the depth charge camera when at the deepest depth level, however remaining at this level damages the sub.	said only by a function that nothing calls (checked in every file named)
+scripts/missions/cotp-ijn/jm06.lua;scripts/missions/cotp-ijn/prcpijn/jm06.lua;scripts/missions/ijn/jm/jm06.lua	HINT: Submarines control much like ships, however pressing up and down on the d-pad will cause the submarine to move between depth levels. When just under the surface you can fire torpedos and press <binocular button icon> to use your periscope, any deeper and you can't do either.	said only by a function that nothing calls (checked in every file named)
+scripts/missions/cotp-usn/prcpus/usn_09_leyte.lua;scripts/missions/cotp-usn/usn_09_leyte.lua	LOKASZT	luaUS09Teszt, a test function that nothing calls
+src/shared/msl_aam.h	 closest=%.1f	line of the flight log of a missile (AamFlightLog)
+src/shared/msl_aam.h	 min_exit=%.1f min_armed=%.1f	line of the flight log of a missile (AamFlightLog)
+src/shared/msl_aam.h	departure clear=%.0f altitude change=%.1f	line of the flight log of a missile (AamFlightLog)
+src/shared/msl_luahost.h	: a field is not a number	lastError: goes to the log (MSLERR)
+src/shared/msl_luahost.h	GetPosition: not a vector	lastError: goes to the log (MSLERR)
+src/shared/msl_luahost.h	GetRotation: no y	lastError: goes to the log (MSLERR)
+src/shared/msl_luahost.h	SmartTorpKind missing	lastError: goes to the log (MSLERR)
+src/shared/msl_luahost.h	SmartTorpKind.	lastError: goes to the log (MSLERR)
+src/shared/msl_luahost.h	torpedo track: not a track table	lastError: goes to the log (MSLERR)
+src/x64/clean/own/menu/hud_readouts.cpp	km/h	unit symbol, the same in every language
+src/x64/clean/own/menu/hud_readouts.cpp	kn	unit symbol, the same in every language
+src/x64/clean/own/menu/hud_readouts.cpp	mph	unit symbol, the same in every language
+src/x64/clean/own/menu/options/perf_overlay_option.cpp	Local\\BSP_PERF_SHOW_%lu	name of a shared memory block
+src/x64/clean/own/menu/options/perf_overlay_option.cpp	perf_overlay=	key of an ini file
+src/x64/clean/own/menu/options/video_model.h	%1 %2 GB	the card's name and a number with its unit symbol
+src/x64/clean/own/menu/options/video_model.h	; bsp_user.ini - written by Options > Graphics / Sea and weather / Realism (menu/options/video_page.cpp); applies at the next start\r\n	first line of the settings file
+src/x64/clean/own/menu/options/video_model.h	ACES	name of a technique, the same in every language
+src/x64/clean/own/menu/options/video_model.h	AgX	name of a technique, the same in every language
+src/x64/clean/own/menu/options/video_model.h	FSR 1	name of a technique, the same in every language
+src/x64/clean/own/menu/options/video_model.h	FSR 2	name of a technique, the same in every language
+src/x64/clean/own/menu/options/video_model.h	FXAA	name of a technique, the same in every language
+src/x64/clean/own/menu/options/video_model.h	MSAA 2x	name of a technique, the same in every language
+src/x64/clean/own/menu/options/video_model.h	MSAA 4x	name of a technique, the same in every language
+src/x64/clean/own/menu/options/video_model.h	MSAA 8x	name of a technique, the same in every language
+src/x64/clean/own/menu/options/video_model.h	TAA	name of a technique, the same in every language
+src/x64/clean/own/menu/options/video_model.h	render.	start of an ini key
+src/x64/clean/own/planes/airgroup.h	\r\n[carrier %d]\r\n; %s\r\nchosen=%d\r\n	section of the presets file
+src/x64/clean/own/planes/airgroup.h	; airgroup_presets.ini - carrier air group presets per carrier class (BSP mod, own/planes/airgroup.h)\r\n; p<n>=name;share fighters,bombers,torpedo (%);planes per squadron (0 = mission);loadout want (0 keep 1 guns 2 heavy bomb 3 light bomb 4 torpedo 5 depth 6 rockets)\r\n	first lines of the presets file
+src/x64/clean/own/script/screens.cpp	Terrain Visibility Group	name of a node of the map, looked up in the scene
+src/x64/clean/own/weapons/missiles/missile_flight.cpp	AGM-109	missile designation for the log
+src/x64/clean/own/weapons/missiles/missile_flight.cpp	AIM-120C	missile designation for the log
+src/x64/clean/own/weapons/missiles/missile_flight.cpp	AIM-9	missile designation for the log
+src/x64/clean/own/weapons/missiles/missile_flight.cpp	Kh-55	missile designation for the log
+src/x64/clean/own/weapons/missiles/missile_flight.cpp	YJ-18	missile designation for the log
+src/x64/clean/own/weapons/missiles/missile_flight.cpp	ship %d	name of a target in the log
+src/x64/clean/own/weapons/missiles/missile_host.h	 lost	log line
+src/x64/clean/own/weapons/missiles/missile_host.h	AUTO %s plan %s id %.0f (%s hp %.0f%%): wants %d, flying/queued %d, now 1	log line (luaSmartLog)
+src/x64/clean/own/weapons/missiles/missile_host.h	AUTO %s plan: every target has its share, the missile in the air takes id %.0f	log line (luaSmartLog)
+src/x64/clean/own/weapons/missiles/missile_host.h	MSLERR shot 	log line (luaSmartLog)
+src/x64/clean/own/weapons/missiles/missile_host.h	RETARGET %s old %s -> id %.0f dist %.0f fuel %.0f committed %d of %d	log line (luaSmartLog)
+src/x64/clean/own/weapons/missiles/missile_host.h	RETARGET %s old %s -> none seen %d in-reach %d plan-full %d fuel %.0f	log line (luaSmartLog)
+src/x64/clean/own/weapons/missiles/missile_host.h	landfort	name of a table of the scripts' recon
+src/x64/clean/own/weapons/parts/weapon_groups.h	AIM-	start of a missile's name, compared
+src/x64/clean/own/weapons/parts/weapon_groups.h	SAM	abbreviation used in every language of the tables
+src/x64/clean/own/weapons/parts/weapon_groups.h	invalid	answer of GetPlayerActWeapon to the scripts
+src/x64/clean/own/weapons/parts/weapon_line.h	 - 1 BOMB 2 AGM 3 AAM	piece of the exe's line that is searched for; what is shown is the format beside it
+src/x64/clean/own/weapons/parts/weapon_line.h	 - PRESS 1/2/3	piece of the exe's line that is searched for; what is shown is the format beside it
+src/x64/clean/own/weapons/parts/weapon_line.h	WEAPON EMPTY: 	piece of the exe's line that is searched for; what is shown is the format beside it
+src/x64/clean/own/weapons/parts/weapon_line.h	WEAPON SELECTED: 	piece of the exe's line that is searched for; what is shown is the format beside it
+src/x64/clean/own/weapons/shell_kinds.h	AP	abbreviation of a shell kind, the same in every language
+src/x64/clean/own/weapons/shell_kinds.h	APHE	abbreviation of a shell kind, the same in every language
+src/x64/clean/own/weapons/shell_kinds.h	HE	abbreviation of a shell kind, the same in every language
+src/x64/clean/own/weapons/shell_kinds.h	SAP	abbreviation of a shell kind, the same in every language
+src/x64/clean/own/menu/options/perf_overlay_option.cpp	Local\BSP_PERF_SHOW_%u	name of the event shared with the renderer, never shown
+src/x64/clean/own/menu/options/video_page.cpp	 (grey)	mark of a greyed row in the log line "video_page: page N rows"
+src/x64/clean/own/weapons/bomb_sight.cpp	 %d: %.0f right %.0f back %.0f up;	part of the line "bomb_sight: formation" of the log, never on the screen
+src/x64/clean/own/weapons/bomb_sight.cpp	bomb sight	name in the log line "mission end"
+src/x64/clean/own/menu/loadout_line.cpp	Support Manager	name in the log line "loadout_line: .. update wrapped", never shown
+src/x64/clean/own/menu/loadout_line.cpp	Power-up Manager	name in the log line "loadout_line: .. update wrapped", never shown
+src/x64/clean/own/menu/aids/aa_aids.cpp	aa aids	name in the log line "mission end"

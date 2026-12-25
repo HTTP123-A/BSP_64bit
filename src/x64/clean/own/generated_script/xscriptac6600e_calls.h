@@ -7,7 +7,7 @@
 namespace game::xscriptac6600e {
 constexpr u32 kTable_GuiLayer = game::exe::vtable::GuiLayer;   // table of functions
 constexpr u32 kTable_LuaReader = game::exe::vtable::LuaReader;   // table of functions
-constexpr u32 kTable_LuaReader_ = game::exe::var::rdata::rdata_CE374C;   // table of functions
+constexpr u32 kTable_LuaReader_ = game::exe::vtable::ReadArchive;   // table of functions
 constexpr u32 kTable_RendererLuaOwner = game::exe::var::rdata::rdata_D5E5A8;   // table of functions
 constexpr u32 kText_Common = game::exe::var::text::Common;   // "_Common"
 constexpr u32 kText_GuiScreen = game::exe::var::text::GuiScreen;   // "GuiScreen"

@@ -1011,7 +1011,7 @@ no_class:
         call_v(e, ::game::exe::fn::mission::afterStorage, ::game::exe::fn::session::nothingToDo, {});                          // StorageOperation_RunContinuation(empty)
         call_v(e, ::game::exe::fn::lua::end, V2, {});
         call_v(e, ::game::exe::fn::lua::end, K2, {});
-        e.w32(W, ::game::exe::var::rdata::rdata_CE3784);
+        e.w32(W, ::game::exe::vtable::WriteArchive);
     }
     call_v(e, ::game::exe::fn::lua::end, V1, {});
     call_v(e, ::game::exe::fn::lua::end, K1, {});
@@ -1397,7 +1397,7 @@ void error_fail_with_location_bd2b30(E& e, u32 rec) {
         call_v(e, ::game::exe::fn::other::BSP_NativeString_Assign, S1, {::game::exe::var::rdata::rdata_CE584C});
         call_v(e, ::game::exe::fn::other::BSP_NativeString_Assign, S2, {::game::exe::var::text::line});
         call_v(e, ::game::exe::fn::other::BSP_NativeString_Assign, S3, {::game::exe::var::text::file_D682B0});
-        const u32 txt = call_i(e, ::game::exe::fn::shared::NativeString_CopyConstructInto, rec, {S4});             // NativeString_CopyConstructInto
+        const u32 txt = call_i(e, ::game::exe::fn::text::copyInto, rec, {S4});             // NativeString_CopyConstructInto
         u32 r = call_i(e, ::game::exe::fn::shared::AssertionRecord_FormatContext, rec, {CT});
         r = call_i(e, ::game::exe::fn::other::BSP_NativeString_Concat, r, {R1, S3});                       // NativeString_Concat
         r = call_i(e, ::game::exe::fn::other::BSP_NativeString_Concat, r, {R2, txt});

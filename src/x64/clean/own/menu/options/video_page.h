@@ -12,6 +12,7 @@
 namespace game::video_page {
 enum : int { kGraphics = 8, kRealism = 9, kSea = 10 };   // 10: "Sea and weather" (sea, wakes, rain, flak, island life)
 void build(void* optionsScreen, int page);                    // g_E19650 = page, the rows, their values
+void resetLayout(void* optionsScreen);                        // the game's row step again (the Options list and the game's own pages)
 void adjust(void* optionsScreen, int page, int row, int delta);   // a row changed by the player: kept, written, shown
 // the Options list in our order: its labels (guest pointers) and the help table of the list (gamePageHelp, read by the row index)
 unsigned rootLabel(int entry);                                // entry 8 / 9 / 10: our text; else 0 (the game's table)

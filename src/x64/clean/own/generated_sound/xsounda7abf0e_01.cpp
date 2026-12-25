@@ -51,8 +51,7 @@ SoundManager* SoundManager_SetClassDuckLevels(SoundManager* self, u32 mask, floa
     return dirtyClassEntries;
 }
 
-// A7ACF0
-s32 SoundManager_FindClassByName(SoundManager* self, Object_5* name) {
+s32 classNumber(SoundManager* self, Object_5* name) {
     auto* child_98 = self->field_98.get();
     auto* object = advance(child_98, self->field_9C * 4);
     s32 value = 0;
@@ -77,6 +76,16 @@ s32 SoundManager_FindClassByName(SoundManager* self, Object_5* name) {
         ++value;
     }
     return -1;
+}
+// A7ACF0
+s32 SoundManager_FindClassByName(SoundManager* self, Object_5* name) {
+    const s32 found = classNumber(self, name);
+    if (found != -1 || self->field_9C <= 0) return found;
+    // memreview: a name that is no class (a component Sound of the Effects table without Category): nobody looks for -1, the word before the list was taken for a class
+    Object_5 usual{8, s32(game::exe::var::text::n3DEffect)};
+    const s32 effect = classNumber(self, &usual);
+    x32::glog("sound: there is no class \"%s\" of sounds, 3DEffect is taken", name->field_0 ? x32::gp<char>(u32(name->field_4)) : "");
+    return effect != -1 ? effect : 0;
 }
 
 // A7AE80

@@ -1,5 +1,6 @@
 // xcamera_and_input7af150e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/scene/property_or_zero.h"
 #include "own/auto/checked_iterators.h"
 #include "xcamera_and_input7af150e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -332,39 +333,48 @@ CameraPathComponent* CameraPathComponent_Construct(CameraPathComponent* self, s3
     return self;
 }
 
+// memreview: a key that the group of a scene file has not, and every key of such a group, is an empty property (type 0, text "")
+template <class Key> SceneProperty* findIn(Word bag, const Key& key, const char* name) { return ::scene::orZero(u32(bag) ? exe::ScenePropertyBag_Find(bag, key) : nullptr, name); }
+template <class Key> auto textIn(Word bag, const Key& key, const char* name) {
+    SceneProperty* const found = u32(bag) ? exe::ScenePropertyBag_Find(bag, key) : nullptr;
+    if (found) return exe::SceneProperty_GetStringValue(found);
+    ::scene::orZero(found, name);                                        // the line in the log; that empty one lives outside the game's memory, so no function of the game gets it
+    return s32(game::exe::var::strings::empty);
+}
+
 // 7B3730
 void CameraPath_LoadPathPoints(CameraPath* self, Object_15* object) {
     exe::ScenePath_LoadSourceHolder(self, object);
-    auto* find = exe::ScenePropertyBag_Find(object->field_8, kText_PathPoints);
+    auto* find = findIn(object->field_8, kText_PathPoints, "PathPoints");
     const s32 value_C = find->field_C;
     u32 local[32]{};
     for (s32 i = 0; i < exe::function_415870(self); ++i) {
         exe::FormatString128(local, kText_Point_002i, i);
-        auto* find2 = exe::ScenePropertyBag_Find(value_C, local);
+        auto* find2 = findIn(value_C, local, "Point_");
         const s32 value_C2 = find2->field_C;
         checked::checkIndex<4>(advance(self, 4), i);
         auto* object2 = (*advance(self->parent14.get(), s32(u32(i) << 2))).get();
-        auto* find3 = exe::ScenePropertyBag_Find(value_C2, kText_PathPointType);
+        auto* find3 = findIn(value_C2, kText_PathPointType, "PathPointType");
         object2->field_20 = find3->field_C;
-        const s32 stringValue = exe::SceneProperty_GetStringValue(exe::ScenePropertyBag_Find(value_C2, kText_RotRefEntity));
+        const s32 stringValue = textIn(value_C2, kText_RotRefEntity, "RotRefEntity");
         object2->field_24 = exe::EntityRegistry_FindEntityByName(g_E188A8->entityRegistry_19CC, stringValue);
-        auto* find4 = exe::ScenePropertyBag_Find(value_C2, kText_RotRefPos);
+        auto* find4 = findIn(value_C2, kText_RotRefPos, "RotRefPos");
         const float text2 = find4->text;
         const float x_14 = find4->field_14;
         object2->field_28 = floatOf(find4->field_C);
         object2->field_2C = text2;
         object2->field_30 = x_14;
-        auto* find5 = exe::ScenePropertyBag_Find(value_C2, kText_RotRefRot);
+        auto* find5 = findIn(value_C2, kText_RotRefRot, "RotRefRot");
         const float text3 = find5->text;
         object2->field_34 = floatOf(find5->field_C);
         object2->field_38 = text3;
-        auto* find6 = exe::ScenePropertyBag_Find(value_C2, kText_SustainBefore);
+        auto* find6 = findIn(value_C2, kText_SustainBefore, "SustainBefore");
         const float x = find6->type != 0 ? floatOf(find6->field_C) : float(find6->field_C);
         object2->field_3C = x;
-        auto* find7 = exe::ScenePropertyBag_Find(value_C2, kText_SustainAfter);
+        auto* find7 = findIn(value_C2, kText_SustainAfter, "SustainAfter");
         const float x2 = find7->type != 0 ? floatOf(find7->field_C) : float(find7->field_C);
         object2->field_40 = x2;
-        auto* find8 = exe::ScenePropertyBag_Find(value_C2, kText_Speed);
+        auto* find8 = findIn(value_C2, kText_Speed, "Speed");
         const float x3 = find8->type != 0 ? floatOf(find8->field_C) : float(find8->field_C);
         object2->field_44 = x3;
     }

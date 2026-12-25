@@ -1,0 +1,71 @@
+fault 1 as it was: the turn rate goes to the offset	own/ai/bot_state_rocket_aim.cpp	const u32 offset = call(::game::exe::fn::weapons::BSP_BotApproachRocket_GetBodyAimOffset, pilot, {&aim});	const u32 offset = call(::game::exe::fn::weapons::BSP_BotApproachRocket_GetBodyAimOffset, pilot, {&aim, settings->homingTurnRate}); call(::game::exe::fn::weapons::BSP_Rocket_SetHomingTarget, *reinterpret_cast<u32*>(&work) + kRocketHomingPart, {target, offset}); if (false)
+fault 2 as it was: the pitch goes to the heading	own/ai/bot_state_rocket_aim.cpp	const float heading = callFloat(::game::exe::fn::ai::BSP_BotTask_CommandedHeading, command);	const float heading = callFloat(::game::exe::fn::ai::BSP_BotTask_CommandedHeading, command, {pitch}); call(::game::exe::fn::ai::BSP_Bot_SetDirectionFromHeadingPitch, controls, {heading}); if (false)
+target: told without the turn rate	own/ai/bot_state_rocket_aim.cpp	{target, offset, settings->homingTurnRate}	{target, offset}
+offset: a word too many	own/ai/bot_state_rocket_aim.cpp	GetBodyAimOffset, pilot, {&aim})	GetBodyAimOffset, pilot, {&aim, settings->homingTurnRate})
+direction: without the pitch	own/ai/bot_state_rocket_aim.cpp	controls, {heading, pitch})	controls, {heading})
+heading: a word too many	own/ai/bot_state_rocket_aim.cpp	CommandedHeading, command)	CommandedHeading, command, {pitch})
+direction: heading and pitch swapped	own/ai/bot_state_rocket_aim.cpp	{heading, pitch}	{pitch, heading}
+target: the ratio instead of the turn rate	own/ai/bot_state_rocket_aim.cpp	offset, settings->homingTurnRate}	offset, settings->releaseRatio}
+target: the timer's scale instead of the turn rate	own/ai/bot_state_rocket_aim.cpp	offset, settings->homingTurnRate}	offset, settings->timerScale}
+target: target and offset swapped	own/ai/bot_state_rocket_aim.cpp	{target, offset, 	{offset, target, 
+target: the aim's place instead of the offset given	own/ai/bot_state_rocket_aim.cpp	{target, offset, 	{target, &aim, 
+target: another part of the rocket	own/ai/bot_state_rocket_aim.cpp	kRocketHomingPart = 1128	kRocketHomingPart = 1132
+release: while the timer runs	own/ai/bot_state_rocket_aim.cpp	if (0.0f > work && 	if (0.0f < work && 
+release: the timer at zero	own/ai/bot_state_rocket_aim.cpp	if (0.0f > work && 	if (0.0f >= work && 
+release: the timer is not asked	own/ai/bot_state_rocket_aim.cpp	if (0.0f > work && 	if (
+release: only from too far	own/ai/bot_state_rocket_aim.cpp	pilot->farthestLead > lead && 	pilot->farthestLead < lead && 
+release: at the farthest lead	own/ai/bot_state_rocket_aim.cpp	pilot->farthestLead > lead && 	pilot->farthestLead >= lead && 
+release: without a rocket	own/ai/bot_state_rocket_aim.cpp	!rocketMissing && !leadTooShort) {	!leadTooShort) {
+release: too near	own/ai/bot_state_rocket_aim.cpp	!rocketMissing && !leadTooShort) {	!rocketMissing) {
+near: the other way round	own/ai/bot_state_rocket_aim.cpp	pilot->nearestLead > lead;	pilot->nearestLead < lead;
+near: at the nearest lead	own/ai/bot_state_rocket_aim.cpp	pilot->nearestLead > lead;	pilot->nearestLead >= lead;
+near: a point behind is not refused	own/ai/bot_state_rocket_aim.cpp	0.0f > relative.z || 	
+near: a point abeam is refused	own/ai/bot_state_rocket_aim.cpp	0.0f > relative.z || 	0.0f >= relative.z || 
+nose: the other way round	own/ai/bot_state_rocket_aim.cpp	if (settings->releaseRatio > ratio) {	if (settings->releaseRatio < ratio) {
+nose: at the ratio itself	own/ai/bot_state_rocket_aim.cpp	if (settings->releaseRatio > ratio) {	if (settings->releaseRatio >= ratio) {
+nose: not asked	own/ai/bot_state_rocket_aim.cpp	if (settings->releaseRatio > ratio) {	{
+nose: the height above the nose counts	own/ai/bot_state_rocket_aim.cpp	        aim.z = 0.0f;	        aim.y = 0.0f;
+nose: the way ahead counts	own/ai/bot_state_rocket_aim.cpp	        aim.z = 0.0f;	
+lead: another factor	own/ai/bot_state_rocket_aim.cpp	kLeadPerMetre = 0.75	kLeadPerMetre = 0.7
+lead: the shorter of the two	own/ai/bot_state_rocket_aim.cpp	scaled > relative.z ? scaled	scaled < relative.z ? scaled
+lead: the distance is told	own/ai/bot_state_rocket_aim.cpp	self->pilot.get(), {lead}	self->pilot.get(), {distance}
+lead: always from the distance	own/ai/bot_state_rocket_aim.cpp	scaled > relative.z ? scaled : relative.z	scaled
+distance: no limit for zero	own/ai/bot_state_rocket_aim.cpp	kTinyLengthSquared = 1e-10	kTinyLengthSquared = 0
+distance: another limit for zero	own/ai/bot_state_rocket_aim.cpp	kTinyLengthSquared = 1e-10	kTinyLengthSquared = 2e-10
+timer: the chance is not scaled	own/ai/bot_state_rocket_aim.cpp	rounded(double(jitter) * settings->timerScale)	jitter
+timer: not wound up again	own/ai/bot_state_rocket_aim.cpp	self->timer = rounded(double(jitter) * settings->timerScale);	
+timer: the scale of another moment	own/ai/bot_state_rocket_aim.cpp	            settings = self->pilot.get()->settings.get();	
+timer: chance from another row	own/ai/bot_state_rocket_aim.cpp	random::between, 1,	random::between, 0,
+timer: the bounds swapped	own/ai/bot_state_rocket_aim.cpp	{global<float>(::game::exe::var::rdata::rdata_CE74F8), global<float>(::game::exe::var::rdata::rdata_CE3814)}	{global<float>(::game::exe::var::rdata::rdata_CE3814), global<float>(::game::exe::var::rdata::rdata_CE74F8)}
+timer: does not run	own/ai/bot_state_rocket_aim.cpp	    self->timer = work;	
+timer: runs backwards	own/ai/bot_state_rocket_aim.cpp	double(self->timer) - work	double(self->timer) + work
+state: a missing rocket is not kept	own/ai/bot_state_rocket_aim.cpp	    self->rocketMissing = rocketMissing;	
+state: a lead too short is not kept	own/ai/bot_state_rocket_aim.cpp	    self->leadTooShort = leadTooShort;	
+steering: the pilot's word is not given	own/ai/bot_state_rocket_aim.cpp	    steering->word2B4 = x87Copy(pilot->word48);	
+steering: a signalling number stays one	own/ai/bot_state_rocket_aim.cpp	x87Copy(pilot->word48)	pilot->word48
+steering: the flag stays	own/ai/bot_state_rocket_aim.cpp	    steering->flag2B0 = 0;	
+steering: the first mode is not set	own/ai/bot_state_rocket_aim.cpp	    steering->word2D8 = 1;	
+steering: the second mode is not set	own/ai/bot_state_rocket_aim.cpp	    steering->word2D0 = 1;	
+steering: no elevation	own/ai/bot_state_rocket_aim.cpp	    steering->elevation = x87Copy(x87Copy(pitch));	
+plane: a stale place	own/ai/bot_state_rocket_aim.cpp	if (plane->worldFresh == 0) call	if (false) call
+plane: a fresh place made again	own/ai/bot_state_rocket_aim.cpp	if (plane->worldFresh == 0) call	call
+aim point: not asked again behind the place	own/ai/bot_state_rocket_aim.cpp	if (plane->worldFresh == 0) call(::game::exe::fn::entity::refreshWorld, plane);	if (plane->worldFresh == 0) call(::game::exe::fn::entity::refreshWorld, plane); if (false)
+aim point: another slot	own/ai/bot_state_rocket_aim.cpp	kAimPoint = 0	kAimPoint = 1
+inverse: a stale one	own/ai/bot_state_rocket_aim.cpp	if (plane->inverseFresh == 0) {	if (false) {
+inverse: a fresh one made again	own/ai/bot_state_rocket_aim.cpp	if (plane->inverseFresh == 0) {	{
+inverse: not marked as fresh	own/ai/bot_state_rocket_aim.cpp	        plane->inverseFresh = 1;	
+inverse: written over the world	own/ai/bot_state_rocket_aim.cpp	&plane->inverseMatrix, &plane->worldMatrix)	&plane->worldMatrix, &plane->inverseMatrix)
+way: the point stays in the world	own/ai/bot_state_rocket_aim.cpp	{&relative, &plane->inverseMatrix}	{&relative, &plane->worldMatrix}
+way: the turned point is not kept	own/ai/bot_state_rocket_aim.cpp	    aim = relative;	
+way: another place on the stack	own/ai/bot_state_rocket_aim.cpp	kRelativeAt = -24	kRelativeAt = -36
+way: the sides swapped	own/ai/bot_state_rocket_aim.cpp	double(aim.x) - plane->place.x	double(aim.x) - plane->place.z
+way: the height the wrong way round	own/ai/bot_state_rocket_aim.cpp	double(aim.y) - plane->place.y	double(plane->place.y) - aim.y
+pitch: height and distance swapped	own/ai/bot_state_rocket_aim.cpp	crtAtan2(relative.y, flatDistance)	crtAtan2(flatDistance, relative.y)
+pitch: the height counts in the flat distance	own/ai/bot_state_rocket_aim.cpp	lengthOf(flatSquared)	lengthOf(flatSquared + relative.y * relative.y)
+heading: the pilot, not its place	own/ai/bot_state_rocket_aim.cpp	CommandHeadingToPoint, &self->pilot,	CommandHeadingToPoint, self->pilot.get(),
+release: the pilot, not its plane	own/ai/bot_state_rocket_aim.cpp	releaseOrdnance, self->pilot.get()->plane.get()	releaseOrdnance, self->pilot.get()
+release: the plane keeps the rocket	own/ai/bot_state_rocket_aim.cpp	            call(::game::exe::fn::planes::releaseOrdnance, self->pilot.get()->plane.get());	
+controls: the gain stays	own/ai/bot_state_rocket_aim.cpp	    pilot->controls.get()->gain = 0.0f;	
+flat distance: at 53 bits only	own/ai/bot_state_rocket_aim.cpp	rounded(kept(kept(double(relative.x) * relative.x) + kept(double(relative.z) * relative.z)))	rounded(double(relative.x) * relative.x + double(relative.z) * relative.z)
+distance: at 53 bits only	own/ai/bot_state_rocket_aim.cpp	rounded(kept(kept(kept(double(relative.x) * relative.x) + kept(double(relative.y) * relative.y)) + kept(double(relative.z) * relative.z)))	rounded(double(relative.x) * relative.x + double(relative.y) * relative.y + double(relative.z) * relative.z)
+nose: ratio at 53 bits only	own/ai/bot_state_rocket_aim.cpp	kept(double(callFloat(::game::exe::fn::math::length, &aim)) / lead)	double(callFloat(::game::exe::fn::math::length, &aim)) / lead

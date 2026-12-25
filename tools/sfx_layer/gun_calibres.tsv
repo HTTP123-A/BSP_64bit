@@ -1,0 +1,542 @@
+# gun_calibres.tsv: the real weapon of every gun-like DeviceClass (arcade device table of B20.11), for the check "does this gun play a sound of its calibre".
+# The game names are often wrong (devices are clones); where name, bullet and model disagree the gun column says so and the confidence is lower.
+# device      DeviceClass id
+# mm          real calibre in mm; rocket / missile: body diameter, 0 = not given; none: 0
+# kind        gun | mg | cannon (20-57 mm automatic and plane cannon) | gatling | rocket | missile | hedgehog | director | none
+#             director = aiming mount that fires the ship's battery (mm = that battery)
+#             none = door, hatch, decoy or placeholder that sits in a gun Function but has no fire effect (no sound to check)
+# gun         the real gun, with a note where the evidence conflicts
+# source      names (name, comment, bullet) | aa_rates (tools/gun_sound/aa_rates.py) | onemode (bullet "[one mode: ...]") | band | ships (what the ships carried)
+#             | mesh (model file name or its texture name, e.g. BGM057_14in45_BL_MkVII_Twin)
+# confidence  high | medium | low
+# Rows: every device with Function LIGHTARTILLERY, MEDIUMARTILLERY, HEAVYARTILLERY, LIGHTARTILLERYFLAK, FLAK, AAMACHINEGUN, PLANEGUN,
+#       plus 8 (Hedgehog) and 676, 686 (missiles in Function TORPEDO). Nominal calibres: German 15 cm = 150 (bore 149.1), 28 cm = 283.
+device	mm	kind	gun	source	confidence
+1	355.6	gun	14 in/45 Mark VII	mesh	high
+2	355.6	gun	14 in/45 Mark VII	mesh	high
+3	133.35	gun	5.25 in/50 QF Mark I	onemode	high
+4	381	gun	15 in/42 Mark I	mesh	high
+5	381	gun	15 in/42 Mark I	mesh	high
+6	114.3	gun	4.5 in/45 QF Mark III twin	mesh	high
+7	355.6	gun	14 in/45 (New York class)	onemode	high
+8	183	hedgehog	Hedgehog 7.2 in (Function DEPTHCHARGELAUNCHER)	names	high
+9	203.2	gun	8 in/55 Mark 14	mesh	high
+10	203.2	gun	8 in/50 Mark VIII (York)	mesh	high
+11	152.4	gun	6 in/47 Mark 16 (Cleveland, Brooklyn)	mesh	high
+12	127	gun	5 in/38 twin	mesh	high
+13	150	gun	Bofors 15 cm/50 Mark 9 (De Ruyter)	onemode	high
+14	150	gun	Bofors 15 cm/50 Mark 10 (De Ruyter)	onemode	high
+15	127	gun	5 in/38 single	mesh	high
+17	101.6	gun	4 in/50 twin shielded	mesh	high
+18	101.6	gun	US submarine deck gun: 4 in/50 model, fires a 3 in/50 shell, Gato had 3, 4 or 5 in	mesh	low
+19	101.6	gun	4 in/50 deck gun (light coastal artillery)	mesh	high
+20	127	gun	5 in/25 AA single (US ships; also stands in for 5 in/38)	mesh	high
+21	120	rocket	12 cm AA rocket launcher by name and bullet; model is a single deck gun, Akagi had 12 cm/45 guns there	names	low
+23	460	gun	46 cm/45 Type 94	mesh	high
+24	155	gun	15.5 cm/60 3rd Year	mesh	high
+25	355.6	gun	36 cm/45 41st Year	mesh	high
+26	355.6	gun	36 cm/45 41st Year	mesh	high
+27	152.4	gun	15 cm/50 41st Year casemate (Haruna)	mesh	high
+28	203.2	gun	20.3 cm/50 3rd Year No. 2	mesh	high
+29	203.2	gun	20.3 cm/50 3rd Year No. 2	mesh	high
+30	140	gun	14 cm/50 3rd Year (Kuma, Sendai)	mesh	high
+31	127	gun	12.7 cm/50 3rd Year	mesh	high
+32	127	gun	fortress casemate without a model, fires the 5 in/38 shell	names	medium
+33	140	gun	14 cm/40 11th Year submarine gun (Type VII: 8.8 cm, California 1941: 5 in/51)	ships	medium
+34	127	gun	12.7 cm/40 Type 89 (Japanese flak gun)	names	medium
+35	127	gun	Japanese land flak gun, taken as 12.7 cm/40 Type 89	names	medium
+36	25	cannon	25 mm/60 Type 96	aa_rates	high
+37	120	gun	12 cm/45 10th Year (Japanese coastal gun)	onemode	medium
+38	406.4	gun	16 in/45 Mark 6	onemode	high
+39	20	cannon	20 mm/70 Oerlikon	aa_rates	high
+40	20	cannon	20 mm/70 Oerlikon	aa_rates	high
+41	28	cannon	1.1 in/75 quad (28 mm)	aa_rates	high
+42	40	cannon	40 mm/56 Bofors	aa_rates	high
+43	12.7	mg	.50 in Browning M2	mesh	high
+44	12.7	mg	.50 in Browning M2	mesh	high
+45	25	cannon	25 mm/60 Type 96 (named 25(13) mm)	aa_rates	high
+46	25	cannon	25 mm/60 Type 96	aa_rates	high
+47	25	cannon	25 mm/60 Type 96	aa_rates	high
+48	25	cannon	25 mm/60 Type 96	aa_rates	high
+49	127	gun	12.7 cm/40 Type 89	mesh	high
+50	127	gun	12.7 cm/40 Type 89	mesh	high
+51	127	gun	12.7 cm/40 Type 89	mesh	high
+52	12.7	mg	.50 in Browning M2 model (named 7.7 mm)	mesh	medium
+53	127	gun	12.7 cm/40 Type 89	mesh	high
+56	127	rocket	5 in bombardment rocket (LSM)	names	high
+84	355.6	gun	fortress heavy gun without a model, fires the 14 in/45 shell	names	medium
+93	7.62	mg	.30 in Browning	names	high
+94	12.7	mg	.50 in Browning (Buffalo); the Beaufighter and Swordfish use it for .303	names	medium
+95	12.7	mg	.50 in Browning M2	names	high
+96	20	cannon	20 mm Hispano	names	high
+97	12.7	mg	.50 in Browning (P-80); the F-14/15/16 and Su-30 use it for 20-30 mm	names	medium
+98	7.7	mg	7.7 mm Type 97	names	high
+99	7.7	mg	7.7 mm Type 97	names	high
+100	13.2	mg	13 mm class (Ho-103 12.7 mm or Type 3 13.2 mm)	names	medium
+101	20	cannon	20 mm Type 99	names	high
+102	20	cannon	20 mm Type 99	names	high
+103	30	cannon	30 mm Type 5	names	high
+104	12.7	mg	.50 in Browning model, .30 in bullet (Dauntless and Helldiver had .30 twins)	mesh	low
+105	12.7	mg	.50 in Browning, Avenger turret	ships	high
+106	12.7	mg	.50 in Browning M2 (B-17, B-24)	ships	high
+107	12.7	mg	.50 in Browning M2 (B-17, B-24)	ships	high
+108	12.7	mg	.50 in Browning M2 (B-17, B-24)	ships	high
+109	12.7	mg	.50 in Browning M2 (B-17, B-24)	ships	high
+110	7.7	mg	7.7 mm rear gun (model of a 13 mm MG 131)	names	medium
+111	101.6	gun	4 in/50 open mount (Clemson)	mesh	high
+112	12.7	mg	.50 in Browning M2 (B-25)	ships	high
+113	127	gun	5 in/25 model (US coastal gun)	mesh	medium
+114	20	cannon	20 mm Type 99 turret (Betty); bullet is 20 mm too	ships	medium
+116	127	gun	Japanese flak gun model, 5 in bullet (command building)	names	medium
+117	127	gun	12.7 cm/40 Type 89 (command building)	mesh	high
+118	127	gun	heavy AA of the command building, fires the 5 in/38 shell (4 in/50 model)	names	medium
+120	510	gun	51 cm/45 Type 98 (planned)	mesh	high
+121	20	cannon	20 mm Type 99 dorsal turret (G5N); fires the .50 bullet	ships	low
+123	152.4	gun	15 cm/50 41st Year (Agano)	mesh	high
+124	152.4	gun	15 cm/50 41st Year (Agano)	mesh	high
+130	139.7	gun	Hermes: 5.5 in/50; Bogue uses the same device for a 5 in/38	onemode	low
+131	100	gun	10 cm/65 Type 98	mesh	high
+132	25	cannon	25 mm/60 Type 96	aa_rates	high
+133	355.6	gun	invented coastal battery, fires a 36 cm shell	names	low
+134	406.4	gun	16 in/50 model (huge battery turret)	mesh	medium
+135	12.7	mg	.50 in Browning M2 (B-29)	ships	high
+136	12.7	mg	.50 in Browning M2 (B-29)	ships	high
+137	12.7	mg	.50 in Browning M2 (B-29)	ships	high
+146	7.7	mg	7.7 mm hand guns (G5N; the tail gun was 20 mm)	ships	low
+148	304.8	gun	12 in/50 Mark 8 (Alaska)	mesh	high
+158	100	gun	10 cm/65 Type 98	mesh	high
+170	355.6	gun	14 in/45 (Texas)	names	high
+171	355.6	gun	14 in/45 (Texas)	names	high
+180	406.4	gun	16 in/50 Mark 7 (Iowa)	mesh	high
+191	20	cannon	20 mm Type 99 turret (H8K Emily)	ships	medium
+192	20	cannon	H8K Emily waist gun: 20 mm on the H8K2, 7.7 mm hatches also existed; fires a cannon bullet	ships	low
+200	203.2	gun	20.3 cm/50 3rd Year (Myoko, Aoba)	mesh	high
+201	203.2	gun	20.3 cm/50 3rd Year (Myoko, Aoba)	mesh	high
+202	120	gun	12 cm/45 10th Year (Aoba, Furutaka); stands in for 12.7 cm on Myogi, Yubari	mesh	medium
+205	406.4	gun	16 in/45 (Colorado)	onemode	high
+206	127	gun	5 in/51 Mark 7 casemate (Colorado)	mesh	high
+207	355.6	gun	14 in/50 triple (New Mexico, Tennessee)	mesh	high
+208	355.6	gun	14 in/45 (Nevada, Pennsylvania)	mesh	high
+209	283	gun	28 cm/54.5 SK C/34 (Scharnhorst)	mesh	high
+210	150	gun	15 cm/55 SK C/28 twin	mesh	high
+211	105	gun	10.5 cm/65 SK C/33 twin	mesh	high
+212	150	gun	15 cm/55 SK C/28 single	mesh	high
+215	152.4	gun	6 in/50 Mark XXIII	mesh	high
+216	152.4	gun	6 in/50 Mark XXIII	mesh	high
+217	101.6	gun	4 in/45 QF Mark XIX mount (Hood, Leander, York); stands in for 4.5 in on Renown	mesh	medium
+218	152.4	gun	6 in/50 Mark XXI twin	mesh	high
+219	152.4	gun	6 in/50 Mark XXIII	mesh	high
+222	128	gun	12.7 cm/45 SK C/34 (128 mm bore, Type 1934)	mesh	high
+225	127	gun	5 in/38 Mark 30	mesh	high
+226	20	cannon	20 mm twin Oerlikon Mk V by texture and by its first bullet; aa_rates calls it a twin Bofors	mesh	low
+227	114.3	gun	4.5 in/45 QF Mark III twin (Illustrious, named 4.7 in)	mesh	high
+228	40	cannon	2-pdr pom-pom (40 mm)	aa_rates	high
+229	381	gun	15 in/42 Mark I (Warspite)	mesh	high
+230	152.4	gun	6 in/45 casemate (Warspite)	mesh	high
+231	380	gun	380 mm/45 Model 1935 (Richelieu)	names	high
+232	380	gun	380 mm/45 Model 1935 (Richelieu)	names	high
+233	152.4	gun	152 mm/55 Model 1930 (Richelieu)	names	high
+234	200	gun	20 cm/50 3rd Year No. 1 single (Furutaka 1926)	mesh	high
+235	203.2	gun	20.3 cm/55 triple (Zao, planned); the bullet is a 31 cm clone	mesh	medium
+236	203.2	gun	20.3 cm/55 triple (Zao, planned); the bullet is a 31 cm clone	mesh	medium
+238	380	gun	38 cm/52 SK C/34	onemode	high
+239	380	gun	38 cm/52 SK C/34	mesh	high
+240	150	gun	15 cm/55 SK C/28 twin	mesh	high
+241	105	gun	10.5 cm/65 SK C/33 twin	mesh	high
+242	20	cannon	2 cm C/30	aa_rates	high
+243	20	cannon	2 cm Flak 38	aa_rates	high
+245	37	cannon	3.7 cm twin (SK C/30 by aa_rates)	aa_rates	high
+246	203.2	gun	20.3 cm/60 SK C/34	mesh	high
+247	203.2	gun	20.3 cm/60 SK C/34	mesh	high
+249	410	gun	41 cm/45 3rd Year (Nagato)	mesh	high
+250	410	gun	41 cm/45 3rd Year (Nagato)	mesh	high
+251	120	rocket	12 cm 28/30-tube AA rocket launcher	mesh	high
+252	127	gun	12.7 cm/40 Type 89	mesh	high
+253	127	gun	12.7 cm/40 Type 89	mesh	high
+254	25	cannon	25 mm/60 Type 96	aa_rates	high
+255	152.4	gun	15 cm/50 41st Year casemate	mesh	high
+257	155	gun	15.5 cm/60 3rd Year	mesh	high
+259	460	gun	46 cm/45 Type 94	mesh	high
+260	460	gun	46 cm/45 Type 94	mesh	high
+261	155	gun	15.5 cm/60 3rd Year	mesh	high
+263	7.62	mg	.30 in twin rear gun (Dauntless)	ships	high
+264	40	cannon	40 mm/56 Bofors	aa_rates	high
+265	101.6	gun	4 in/50 Mark 12 (Clemson; Vampire 4 in/45)	mesh	high
+266	12.7	mg	.50 in Browning M2	mesh	high
+267	12.7	mg	.50 in Browning M2 (B-24)	ships	high
+268	12.7	mg	.50 in Browning M2 (B-24)	ships	high
+269	127	gun	5 in/38 (or 5 in/25) single open	mesh	high
+270	127	gun	12.7 cm/50 Type 5 (Hayate, Yamagiri)	mesh	high
+271	40	cannon	40 mm/60 Type 5 (Bofors copy)	aa_rates	high
+272	140	gun	14 cm/50 3rd Year twin	mesh	high
+273	140	gun	14 cm/50 3rd Year twin	onemode	high
+274	76.2	gun	8 cm/60 Type 98 twin (76.2 mm)	mesh	high
+275	100	gun	10 cm/65 Type 98	mesh	high
+276	120	gun	12 cm/45 3rd Year (Minekaze)	onemode	high
+277	25	cannon	25 mm/60 Type 96	aa_rates	high
+278	25	cannon	25 mm Type 96 by aa_rates and bullet; texture is a 13 mm Type 93 twin	aa_rates	low
+279	127	gun	12.7 cm/50 3rd Year	onemode	high
+280	127	gun	12.7 cm/50 3rd Year	onemode	high
+281	127	gun	12.7 cm/50 3rd Year	onemode	high
+282	25	cannon	25 mm Type 96 quad by aa_rates and bullet; texture is a 13 mm Type 93	aa_rates	medium
+283	101.6	gun	4 in/50 (stern gun of the Liberty ships)	mesh	medium
+285	100	gun	10 cm/65 Type 98	mesh	high
+286	20	cannon	20 mm/70 Oerlikon	aa_rates	high
+287	127	gun	5 in/38 Mark 29 twin (Helena)	mesh	high
+288	152.4	gun	6 in/47 Mark 16 (Cleveland, Brooklyn)	mesh	high
+289	40	cannon	40 mm Bofors twin, closed mount: model and bullet are 40 mm; aa_rates and the name say 25 mm Type 96	mesh	medium
+290	510	gun	51 cm/45 Type 98 (planned)	mesh	high
+291	127	gun	12.7 cm/50 3rd Year	onemode	high
+292	310	gun	31 cm/50 Type 0 (planned)	mesh	high
+293	310	gun	31 cm/50 Type 0 (planned)	mesh	high
+294	410	gun	41 cm/45 3rd Year	onemode	high
+295	410	gun	41 cm/45 3rd Year	onemode	high
+296	200	gun	20 cm/50 3rd Year No. 1 casemate (Kaga, Akagi); texture is a 15 cm	ships	high
+297	127	director	Mark 37 director (5 in/38 battery)	mesh	medium
+298	114.3	director	Mark 34 director, no ship; the shell it fires is 4.5 in	names	low
+299	120	gun	4.7 in/45 QF Mark XIX mount twin (Tribal)	onemode	high
+301	40	cannon	40 mm/56 Bofors	aa_rates	high
+302	40	cannon	40 mm/56 Bofors	aa_rates	high
+303	40	cannon	40 mm/56 Bofors	aa_rates	high
+304	114.3	director	HACS Mark VI director (4.5 in battery), no ship	mesh	low
+305	304.8	gun	Italian cruiser turret, model missing, fires a 12 in shell	names	low
+307	37	cannon	37 mm/54 Breda	aa_rates	high
+308	65	gun	65 mm/64 Model 1939 (Italian)	mesh	high
+309	114.3	director	Italian director, model missing, no ship; the shell it fires is 4.5 in	names	low
+310	90	gun	90 mm/50 (Italian)	mesh	high
+312	320	gun	320 mm/44 (Cavour, Doria; named 12 in Alaska)	mesh	high
+313	320	gun	320 mm/44 (Cavour, Doria; named 12 in Alaska)	mesh	high
+314	114.3	director	Italian director, model missing, no ship; the shell it fires is 4.5 in	names	low
+315	20	cannon	20 mm/65 Breda	aa_rates	high
+316	100	gun	100 mm/47 (Italian)	mesh	high
+317	120	gun	120 mm/50 (Italian)	mesh	high
+318	152.4	gun	152 mm/55 (Italian)	mesh	high
+319	120	gun	120 mm/50 (Italian)	mesh	high
+320	25	cannon	25 mm/60 Type 96	aa_rates	high
+321	410	gun	41 cm/45 triple (Izumo)	mesh	high
+322	114.3	director	Type 95 director (Izumo), no ship; the shell it fires is 4.5 in	names	low
+323	25	cannon	25 mm/60 Type 96	aa_rates	high
+324	25	cannon	25 mm/60 Type 96	aa_rates	high
+325	105	director	Graf Zeppelin director (10.5 cm flak; she also has 15 cm guns)	ships	low
+326	105	director	Graf Zeppelin director (10.5 cm flak; she also has 15 cm guns)	ships	low
+327	20	cannon	2 cm Flak 38	aa_rates	high
+328	37	cannon	3.7 cm twin (SK C/30 by aa_rates)	aa_rates	high
+331	114.3	director	10 m rangefinder, no ship; the shell it fires is 4.5 in	names	low
+332	88	gun	8.8 cm (German)	mesh	high
+333	100	gun	10 cm/65 twin by the model; one mode gives 12.7 cm/50 Type 1	mesh	medium
+334	105	director	director on Friedrich der Grosse (10.5 cm flak; she also has 15 cm guns)	ships	low
+335	304.8	gun	12 in/45 Mark X (Ishizuchi)	mesh	high
+336	127	gun	5 in/54 Mark 16 twin	onemode	high
+342	12.7	mg	.5 in/62 Vickers Mark III quad	mesh	high
+343	101.6	director	Hood directors: models are the 15 in directors, but the device fires the DP battery (4 in)	ships	low
+344	101.6	director	Hood directors: models are the 15 in directors, but the device fires the DP battery (4 in)	ships	low
+345	127	gun	5 in/38 Mark 22 twin (Somers)	onemode	high
+346	203.2	gun	8 in/55	mesh	high
+347	203.2	gun	8 in/55	mesh	high
+348	127	gun	5 in/38 single	mesh	high
+349	203.2	gun	8 in/55	mesh	high
+350	410	gun	41 cm/50 10th Year triple (Hizen)	mesh	high
+351	410	gun	41 cm/50 10th Year triple (Hizen)	mesh	high
+352	76.2	gun	3 in/50 Mark 33 twin	mesh	high
+353	203.2	gun	8 in/55	mesh	high
+354	127	gun	5 in/54 Mark 16	onemode	high
+355	127	gun	127 mm (French)	mesh	high
+356	240	gun	240 mm/55 (Henri IV, planned)	mesh	high
+357	57	cannon	57 mm/60 Model 1951	aa_rates	high
+358	130	gun	130 mm/60 BL-109A twin	onemode	high
+359	220	gun	220 mm/65 (Soviet)	mesh	high
+360	57	cannon	57 mm/78 ZIF	aa_rates	high
+361	76.2	gun	3 in/70 Mark 6 twin	mesh	high
+362	152.4	gun	6 in/50 QF Mark V twin (Minotaur, named 8 in)	mesh	high
+363	152.4	gun	15.2 cm/55 Bofors (Gotland)	mesh	high
+365	40	cannon	40 mm/56 Bofors	aa_rates	high
+366	25	cannon	25 mm/79 (Soviet)	aa_rates	high
+367	457	gun	457 mm (Soviet)	mesh	high
+368	180	gun	180 mm (Alexander Nevsky), model missing	mesh	medium
+369	100	gun	100 mm (Soviet)	mesh	high
+370	114.3	gun	4.5 in/45 Mark 5 twin	mesh	high
+372	20	cannon	2 cm Flak 38	aa_rates	high
+373	37	cannon	3.7 cm twin (SK C/30 by aa_rates)	aa_rates	high
+374	128	gun	12.8 cm twin (C/41, KC/40)	onemode	high
+375	105	gun	10.5 cm/65 SK C/33 twin	mesh	high
+376	203.2	gun	20.3 cm triple SK L/56 (Hindenburg)	mesh	high
+377	55	cannon	5.5 cm Geraet 58 / 77	aa_rates	high
+378	130	gun	130 mm twin (Udaloi)	ships	medium
+379	37	cannon	37 mm 70-K / 46-K	aa_rates	high
+381	20	cannon	Soviet 20 mm by the model name (20ru); model missing	mesh	medium
+384	120	rocket	12 cm 28/30-tube AA rocket launcher	mesh	high
+385	457.2	gun	18 in/47-48 Mark A / Mark 1 (US)	mesh	high
+386	20	cannon	20 mm (Type 98 by aa_rates, Flak 38 model)	aa_rates	high
+388	150	gun	15 cm/55 SK C/28	mesh	high
+389	105	gun	10.5 cm/65	mesh	high
+390	150	gun	15 cm/55 SK C/28	mesh	high
+391	20	cannon	20 mm (Type 98 by aa_rates, Flak 38 model)	aa_rates	high
+392	283	gun	28 cm/54.5 SK C/34	mesh	high
+393	355.6	gun	14 in/45 (Nevada, Pennsylvania)	mesh	high
+394	355.6	gun	14 in/45 (Nevada, Pennsylvania)	mesh	high
+395	76.2	gun	3 in/50 Mark 22	onemode	high
+396	355.6	gun	14 in/45 twin model (Texas), named and firing as a 12 in	mesh	low
+398	355.6	gun	14 in/45 (Nevada, Pennsylvania)	mesh	high
+399	355.6	gun	14 in/45 (Nevada, Pennsylvania)	mesh	high
+400	37	cannon	3.7 cm twin (SK C/30 by aa_rates)	aa_rates	high
+401	381	gun	15 in/42 Mark II (Hood)	onemode	high
+402	37	cannon	37 mm 70-K / 46-K	aa_rates	high
+403	100	gun	100 mm/70 SM-5	mesh	high
+404	152.4	gun	152 mm/57 triple	mesh	high
+405	40	cannon	40 mm/56 Bofors	aa_rates	high
+406	40	cannon	40 mm/56 Bofors	aa_rates	high
+407	133.35	gun	5.25 in/50 RP10 Mark I* twin	mesh	high
+408	419	gun	16.5 in/45 (Conqueror)	mesh	high
+409	457.2	gun	18 in/45	mesh	high
+410	120	gun	4.7 in/45 QF Mark XIX mount twin (Tribal)	mesh	high
+411	40	cannon	2-pdr pom-pom (40 mm)	aa_rates	high
+412	150	gun	15 cm destroyer / twin mounts (TbtsK C/36, C/38, KC/42)	mesh	high
+413	150	gun	15 cm destroyer / twin mounts (TbtsK C/36, C/38, KC/42)	mesh	high
+414	37	cannon	37 mm/54 Breda	aa_rates	high
+415	152.4	gun	152 mm/55 (Italian)	mesh	high
+417	406	gun	40.6 cm/52 SK C/34	mesh	high
+418	150	gun	15 cm/55 SK C/28 twin	mesh	high
+419	128	gun	12.8 cm KC/40 twin; the bullet is a 15.5 cm clone	mesh	high
+420	12.7	mg	.50 in Browning M2 (PBY waist)	mesh	high
+501	152.4	gun	15 cm/50 41st Year (Agano)	mesh	high
+502	25	cannon	25 mm/60 Type 96	aa_rates	high
+503	152.4	gun	6 in/53 Mark 16 twin (Omaha)	mesh	high
+504	152.4	gun	6 in/53 (Omaha)	onemode	high
+505	155	gun	15.5 cm/60 3rd Year	mesh	high
+506	203.2	gun	20.3 cm/55 quadruple (Hijiri, invented); the bullet is a 31 cm clone	mesh	medium
+507	37	cannon	37 mm/54 Breda	aa_rates	high
+508	254	gun	254 mm/60 (Napoli); model missing, the bullet is 12 in	ships	low
+509	152.4	gun	6 in/47 Mark 16 DP twin (Worcester, named 8 in)	mesh	high
+510	305	gun	305 mm/62 (Stalingrad, named 16 in)	mesh	high
+511	381	gun	381 mm/50 Model 1934 (Roma)	mesh	high
+512	310	gun	31 cm/50 Type 0 (planned)	mesh	high
+513	310	gun	31 cm/50 Type 0 (planned)	mesh	high
+514	127	gun	12.7 cm/50 Type 5 (Hayate, Yamagiri)	mesh	high
+515	510	gun	51 cm/45 Type 98 (planned)	mesh	high
+516	406.4	gun	16 in/50 (South Dakota 1920)	mesh	high
+517	510	gun	joke 1600 mm gun, fires a 51 cm shell	names	low
+518	25	cannon	25 mm/60 Type 96	aa_rates	high
+519	203.2	gun	20.3 cm/50 3rd Year No. 2 (Karasawa)	mesh	high
+520	203.2	gun	20.3 cm/50 3rd Year No. 2 (Karasawa)	mesh	high
+521	457.2	gun	18 in/47-48 Mark A / Mark 1 (US)	mesh	high
+522	254	gun	254 mm/60 (Napoli); model missing, the bullet is 12 in	ships	low
+523	155	gun	15.5 cm/60 3rd Year	mesh	high
+524	30	cannon	30 mm Type 5	names	high
+525	460	gun	46 cm/50 5th Year (No. 13 class, planned)	mesh	high
+526	260	gun	invented 26 cm by bullet and mesh name; the model is a German 21 cm triple	names	low
+528	100	gun	10 cm/65 Type 98	mesh	high
+529	100	gun	10 cm/65 Type 98	mesh	high
+532	210	gun	21 cm/60 SK C/34 (Clausewitz, named 12 in)	mesh	high
+533	128	gun	12.8 cm twin (C/41, KC/40)	onemode	high
+534	30	cannon	3 cm Flak 38 / 103 (MK 103)	aa_rates	high
+535	30	cannon	3 cm Flak 38 / 103 (MK 103)	aa_rates	high
+558	150	gun	15 cm/60 SK C/25 triple (Nurnberg)	mesh	high
+559	337	missile	RUR-5 ASROC	mesh	high
+560	343	missile	RIM-24 Tartar	mesh	high
+565	283	gun	28 cm/52 SK C/28 (Graf Spee)	onemode	high
+566	406.4	gun	406 mm/52 quadruple (Raiju, invented)	mesh	high
+567	55	cannon	5.5 cm Geraet 58 / 77	aa_rates	high
+568	483	gun	48.3 cm/50 SK C/42 (Hannover, planned)	mesh	high
+569	20	gatling	20 mm Phalanx (test row BBRTT)	mesh	high
+570	55	cannon	5.5 cm Geraet 77 twin model, fires as a CIWS (test row BBRTT)	mesh	medium
+571	133.35	gun	5.25 in/50 RP10 Mark I* twin (Conqueror); one mode gives 4.5 in	mesh	medium
+573	406	gun	40.6 cm/52 SK C/34 twin	mesh	high
+574	457	gun	457 mm/55 (Ushakov, invented)	mesh	high
+575	406.4	gun	16 in/50 Mark 7 quadruple	mesh	high
+576	40	cannon	4 cm Flak 28 (Bofors)	aa_rates	high
+578	20	cannon	2 cm Flak 38	aa_rates	high
+579	406	gun	406 mm/50 B-37	onemode	high
+580	406	gun	40.6 cm/52 SK C/34 twin	mesh	high
+589	127	gun	5 in/54 Mark 42	mesh	high
+600	510	gun	51 cm/45 quadruple model, fires the 16 in shell	mesh	medium
+601	406.4	gun	16 in/50 Mark 7 (Iowa 1945; 16 in/45 Mark 6 model)	ships	high
+602	380	gun	38 cm/52 SK C/34	onemode	high
+603	150	gun	15 cm/55 SK C/28 twin	mesh	high
+604	105	gun	10.5 cm/65 SK C/33 twin	mesh	high
+605	20	cannon	2 cm Flak 38	aa_rates	high
+606	20	cannon	2 cm Flak 38	aa_rates	high
+607	203.2	gun	20.3 cm/60 SK C/34	mesh	high
+609	220	gun	220 mm/65 SM-6 (Moskva)	onemode	high
+610	45	cannon	45 mm SM-20-ZIF	aa_rates	high
+611	25	cannon	25 mm/79 (Soviet)	aa_rates	high
+620	283	gun	28 cm/54.5 SK C/34 (Scharnhorst)	onemode	high
+621	150	gun	15 cm/55 SK C/28 twin	mesh	high
+622	150	gun	15 cm/55 SK C/28 single	mesh	high
+623	380	gun	380 mm/45 Model 1935 (Richelieu)	onemode	high
+624	152.4	gun	152 mm/55 Model 1936 mount (Richelieu)	onemode	high
+625	380	gun	38 cm/52 SK C/34	onemode	high
+626	150	gun	15 cm/55 SK C/28 twin	mesh	high
+627	105	gun	10.5 cm/65 SK C/33 twin	mesh	high
+628	20	cannon	2 cm Flak 38	aa_rates	high
+629	20	cannon	2 cm Flak 38	aa_rates	high
+630	37	cannon	3.7 cm twin (SK C/30 by aa_rates)	aa_rates	high
+633	37	cannon	37 mm/54 Breda	aa_rates	high
+634	90	gun	90 mm/50 Ansaldo M1939	mesh	high
+635	20	cannon	20 mm/65 Breda	aa_rates	high
+636	150	gun	15 cm SK C/28 in casemate mount C/36	mesh	high
+638	37	cannon	3.7 cm Flak M43	aa_rates	high
+640	127	gun	127 mm/54 Model 1948 twin	onemode	high
+641	240	gun	240 mm/55 (Henri IV, planned)	mesh	high
+642	57	cannon	57 mm/60 Model 1951	aa_rates	high
+644	105	gun	10.5 cm Dopp L C/38	mesh	high
+645	203.2	gun	20.3 cm triple SK L/56 (Hindenburg)	mesh	high
+646	152.4	gun	152 mm/55 M1936 triple model (Piemonte); one mode gives 90 mm/50	mesh	low
+647	76.2	gun	76 mm/62 OTO Melara	mesh	high
+648	128	gun	12.7 cm/45 SK C/34 (Type 1934); the model is a 15 cm C/36	onemode	low
+649	150	gun	15 cm destroyer / twin mounts (TbtsK C/36, C/38, KC/42)	mesh	high
+650	152.4	gun	152 mm/55 Model 1934/36 (Roma)	onemode	high
+651	406	gun	40.6 cm/52 SK C/34 (model file named 420 mm)	onemode	high
+652	381	gun	381 mm/50 Model 1934 (Roma)	onemode	high
+653	254	gun	254 mm/60 (Piemonte)	mesh	high
+654	128	gun	12.8 cm twin (C/41, KC/40)	onemode	high
+655	30	cannon	3 cm Flak 38 / 103 (MK 103)	aa_rates	high
+656	30	cannon	3 cm Flak 38 / 103 (MK 103)	aa_rates	high
+657	40	cannon	4 cm Flak 28 (Bofors)	aa_rates	high
+660	150	gun	15 cm destroyer / twin mounts (TbtsK C/36, C/38, KC/42)	mesh	high
+661	203.2	gun	203 mm/50 Model 1924 twin (Surcouf)	mesh	high
+662	100	gun	100 mm/55 Model 1945 twin (Jean Bart); one mode gives 5 in	mesh	high
+663	100	gun	100 mm/45 Model 1930 twin (Richelieu); one mode gives 5 in	mesh	high
+664	381	gun	15 in/42 Mark I (Renown)	mesh	high
+665	419	gun	16.5 in/45 (Conqueror)	mesh	high
+666	355.6	gun	36 cm/45 41st Year (Haruna)	mesh	high
+667	150	gun	Bofors 15 cm/50 Mark 6 (Java)	onemode	high
+668	114.3	gun	4.5 in/45 Mark 5 twin (Malta)	onemode	high
+669	304.8	gun	12 in/50 Mark 7 (Arkansas)	onemode	high
+670	127	gun	5 in/54 Mark 42 (Adams)	mesh	high
+671	337	missile	RUR-5 ASROC	mesh	high
+672	343	missile	RIM-24 Tartar	mesh	high
+673	337	missile	ASROC / rocket launcher without a model	names	medium
+674	343	missile	RIM-66 / RIM-67 Standard	names	high
+675	20	gatling	20 mm Phalanx	aa_rates	high
+676	343	missile	RGM-84 Harpoon (Function TORPEDO)	names	high
+677	127	gun	5 in/54 Mark 45	names	high
+678	518	missile	BGM-109 Tomahawk	names	high
+680	0	none	placeholder of the missile vehicles, no fire effect	names	high
+681	343	missile	RIM-66 / RIM-67 Standard	names	high
+682	130	gun	130 mm/70 AK-130	names	high
+683	130	gun	130 mm/70 H/PJ-45	names	high
+684	30	gatling	30 mm AK-630	aa_rates	high
+686	0	missile	P-1000 Vulkan (Function TORPEDO)	names	high
+687	0	missile	YJ-18	names	high
+688	0	missile	P-700 Granit	names	high
+689	130	gun	130 mm/70 AK-130	names	high
+690	76.2	gun	76 mm/62 Mark 75 (OTO)	onemode	high
+695	343	missile	SM-1 on the Mk 13 launcher	names	high
+696	0	missile	cruise missile tubes of submarines, no fire effect	names	high
+697	0	none	decoy launcher, no fire effect	aa_rates	high
+698	0	none	missile hatch, no fire effect	names	high
+699	0	none	missile hatch, no fire effect	names	high
+700	0	none	torpedo door, no fire effect	names	high
+701	0	none	torpedo door, no fire effect	names	high
+702	0	none	torpedo door, no fire effect	names	high
+703	0	none	torpedo door, no fire effect	names	high
+704	0	none	torpedo door, no fire effect	names	high
+705	0	none	torpedo door, no fire effect	names	high
+706	0	none	torpedo door, no fire effect	names	high
+707	0	none	torpedo door, no fire effect	names	high
+708	0	none	torpedo door, no fire effect	names	high
+709	0	none	torpedo door, no fire effect	names	high
+710	0	none	torpedo door, no fire effect	names	high
+711	0	none	torpedo door, no fire effect	names	high
+712	0	none	torpedo door, no fire effect	names	high
+713	0	none	torpedo door, no fire effect	names	high
+714	0	none	torpedo door, no fire effect	names	high
+715	0	none	torpedo door, no fire effect	names	high
+716	0	none	torpedo door, no fire effect	names	high
+717	0	none	torpedo door, no fire effect	names	high
+718	0	none	torpedo door, no fire effect	names	high
+719	0	none	torpedo door, no fire effect	names	high
+720	0	none	torpedo door, no fire effect	names	high
+721	0	none	torpedo door, no fire effect	names	high
+722	0	none	torpedo door, no fire effect	names	high
+723	0	none	torpedo door, no fire effect	names	high
+724	0	none	torpedo door, no fire effect	names	high
+725	0	none	torpedo door, no fire effect	names	high
+726	0	none	torpedo door, no fire effect	names	high
+727	0	none	torpedo door, no fire effect	names	high
+728	0	none	torpedo door, no fire effect	names	high
+729	0	none	torpedo door, no fire effect	names	high
+730	0	none	torpedo door, no fire effect	names	high
+731	0	none	torpedo door, no fire effect	names	high
+732	0	none	torpedo door, no fire effect	names	high
+733	0	none	torpedo door, no fire effect	names	high
+734	0	none	torpedo door, no fire effect	names	high
+735	0	none	torpedo door, no fire effect	names	high
+736	0	none	torpedo door, no fire effect	names	high
+737	0	none	torpedo door, no fire effect	names	high
+738	0	none	torpedo door, no fire effect	names	high
+739	0	none	torpedo door, no fire effect	names	high
+740	0	none	torpedo door, no fire effect	names	high
+741	0	none	torpedo door, no fire effect	names	high
+742	0	none	torpedo door, no fire effect	names	high
+743	0	none	torpedo door, no fire effect	names	high
+744	0	none	torpedo door, no fire effect	names	high
+745	0	none	torpedo door, no fire effect	names	high
+746	0	none	torpedo door, no fire effect	names	high
+747	0	none	torpedo door, no fire effect	names	high
+748	0	none	torpedo door, no fire effect	names	high
+749	0	none	torpedo door, no fire effect	names	high
+750	0	none	torpedo door, no fire effect	names	high
+751	0	none	torpedo door, no fire effect	names	high
+752	0	none	torpedo door, no fire effect	names	high
+753	0	none	torpedo door, no fire effect	names	high
+754	0	none	torpedo door, no fire effect	names	high
+755	0	none	torpedo door, no fire effect	names	high
+756	0	none	torpedo door, no fire effect	names	high
+757	0	none	torpedo door, no fire effect	names	high
+758	0	none	torpedo door, no fire effect	names	high
+759	0	none	torpedo door, no fire effect	names	high
+760	0	none	torpedo door, no fire effect	names	high
+761	0	none	torpedo door, no fire effect	names	high
+762	0	none	torpedo door, no fire effect	names	high
+763	0	none	torpedo door, no fire effect	names	high
+764	203.2	gun	203 mm/50 Model 1924 twin (Surcouf)	onemode	high
+765	0	none	torpedo door, no fire effect	names	high
+766	0	none	torpedo door, no fire effect	names	high
+767	0	none	torpedo door, no fire effect	names	high
+768	0	none	torpedo door, no fire effect	names	high
+769	0	missile	5V55R (S-300F)	names	high
+770	518	missile	Mk 143 ABL (Tomahawk), no fire effect	names	high
+771	343	missile	Mk 141 (Harpoon), no fire effect	names	high
+772	343	missile	Mk 141 (Harpoon), no fire effect	names	high
+777	127	gun	127 mm/54 OTO Compact (Kongo)	names	high
+782	12.7	mg	.50 in Browning M2	names	high
+783	25	cannon	25 mm Typhoon	aa_rates	high
+784	100	gun	100 mm A-190	onemode	high
+785	25	cannon	25 mm Mk 38	aa_rates	high
+786	12.7	mg	.50 in Browning M2	mesh	high
+787	30	gatling	30 mm AK-630M	aa_rates	high
+788	30	gatling	30 mm H/PJ-11	aa_rates	high
+789	7.62	mg	.30 in Browning	names	high
+790	12.7	mg	.50 in Browning M2 (PBY waist)	names	high
+791	7.62	mg	.30 in Browning	names	high
+792	7.62	mg	.30 in Browning	names	high
+793	7.7	mg	7.7 mm Type 99 (Daihatsu)	names	high
+794	90	gun	90 mm M1	names	high
+795	101.6	gun	4 in/50 deck gun model (coastal gun)	mesh	medium
+796	28	cannon	1.1 in (28 mm) quad model, fires the 25 mm bullet	mesh	medium
+797	90	gun	90 mm M1 model on Japanese heavy AA platforms	mesh	medium
+798	127	gun	Japanese flak gun model on US heavy AA platforms	mesh	medium
+799	25	cannon	25 mm Type 96 quad model on US-type land AA, fires the 28 mm bullet	mesh	medium
+800	127	gun	Japanese flak gun model, 5 in bullet (command building)	names	medium
+801	7.7	mg	7.7 mm landing craft gun model, fires the .50 bullet (Japanese bunker)	mesh	medium
+802	127	gun	5 in/38 twin model (land)	mesh	high
+803	127	gun	5 in/38 twin model (land)	mesh	high
+804	101.6	gun	4 in/50 twin model (fortress)	mesh	high
+805	200	gun	Japanese 20 cm coast gun; fires the 36 cm shell of the huge battery	mesh	medium
+806	518	missile	Mk 143 ABL (Tomahawk), no fire effect	names	high
+882	150	gun	15 cm SK C/28 in casemate mount C/36	mesh	high
+998	355.6	gun	fortress heavy gun without a model, fires the 14 in/45 shell	names	medium
+2012	37	cannon	37 mm M4 (P-63)	names	high
+2013	40	cannon	40 mm Ho-301 (Ki-44)	names	high
+2027	57	cannon	57 mm Ho-401 (Ki-102)	names	high
+2028	57	cannon	57 mm Molins (Mosquito)	names	high
+2031	12.7	mg	.50 in Browning M2	mesh	high
+2033	12.7	mg	.50 in Browning M2	mesh	high
+2034	12.7	mg	.50 in Browning M2	mesh	high
+2035	12.7	mg	.50 in Browning M2	mesh	high
+2036	12.7	mg	.50 in Browning M2	mesh	high
+2037	75	cannon	75 mm (PBJ-1H)	names	high
+2038	37	cannon	37 mm NS-37 (Yak-9T); named 40 mm, the Yak-9K had 45 mm	ships	medium
+2040	12.7	mg	12.7 mm UBT	mesh	high
+2045	30	cannon	30 mm GSh-30-2	names	high

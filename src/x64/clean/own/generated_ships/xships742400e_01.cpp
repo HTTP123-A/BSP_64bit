@@ -10,6 +10,7 @@ namespace {
 // 742400
 // to polish: long
 void LandConvoy_PlaceMembers(LandConvoy* self) {
+    if (!self->cameraPath_344) return;                                    // memreview: see drive (units/land.cpp)
     const s32 value_354 = self->field_354;
     auto* new_ = exe::operator_new((highProductUnsigned(u32(value_354), 4u) != 0u ? -1 : 0) | value_354 * 4);
     for (s32 i = 0; i < self->field_354; ++i) advance(new_, s32(u32(i) << 2))->address = 0;

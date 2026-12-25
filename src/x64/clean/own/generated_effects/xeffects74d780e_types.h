@@ -10,7 +10,6 @@ struct Object_2;
 struct LeakManager;
 struct SessionMessage;
 struct Object_4;
-struct Object_6;
 struct Object_7;
 struct Object_8;
 struct Object_9;
@@ -31,15 +30,10 @@ struct PlaneEngineEffect;
 struct Object_25;
 struct Vector3;
 struct EffectVector;
-struct Object_28;
 struct PointEffect;
-struct Object_30;
 struct Vector3f;
-struct Object_31;
 struct Object_33;
 struct Object_34;
-struct Object_35;
-struct Object_36;
 struct EntityPose;
 struct PlaneEngineEffectVector;
 struct Object_39;
@@ -89,13 +83,6 @@ struct Object_4 {
     u32 field_EC;
 };
 static_assert(sizeof(Object_4) == 0xF0);
-struct Object_6 {
-    u8 unknown_0[0x19EC];
-    s32 field_19EC;
-    u8 unknown_19F0[0x5F4];
-    s32 field_1FE4;
-};
-static_assert(sizeof(Object_6) == 0x1FE8);
 struct Object_7 {
     u8 unknown_0[0x4];
 };
@@ -271,13 +258,6 @@ struct EffectVector {
     Vector3 field_20;
 };
 static_assert(sizeof(EffectVector) == 0x24);
-struct Object_28 {
-    Ref<Object_33> field_0;
-    Ref<float> field_4;
-    s32 field_8;
-    s32 field_C;
-};
-static_assert(sizeof(Object_28) == 0x10);
 struct PointEffect {
     float field_0;
     float field_4;
@@ -286,43 +266,10 @@ struct PointEffect {
     u8 unknown_A[0x2];
 };
 static_assert(sizeof(PointEffect) == 0xC);
-struct Object_30 {
-    float field_0;
-    float field_4;
-    float field_8;
-    float field_C;
-    float field_10;
-    float field_14;
-    float field_18;
-    float field_1C;
-    float field_20;
-    float field_24;
-    float field_28;
-    float field_2C;
-    float field_30;
-    float field_34;
-    float field_38;
-    float field_3C;
-    float field_40;
-    float field_44;
-    float field_48;
-    float field_4C;
-    float field_50;
-    float field_54;
-    float field_58;
-};
-static_assert(sizeof(Object_30) == 0x5C);
 struct Vector3f {
     u8 unknown_0[0x4];
 };
 static_assert(sizeof(Vector3f) == 0x4);
-struct Object_31 {
-    Ref<PointEffect> pointEffect_0;
-    Vector3f field_4;
-    u8 unknown_8[0x8];
-    u32 field_10;
-};
-static_assert(sizeof(Object_31) == 0x14);
 struct Object_33 {
     u8 unknown_0[0x4];
     s32 field_4;
@@ -335,19 +282,6 @@ struct Object_34 {
     u32 field_10;
 };
 static_assert(sizeof(Object_34) == 0x14);
-struct Object_35 {
-    u8 items_0[1];
-    u8 unknown_1[0x3];
-    s32 field_4;
-    u8 unknown_8[0x14];
-    Ref<Object_36> field_1C;
-};
-static_assert(sizeof(Object_35) == 0x20);
-struct Object_36 {
-    u8 unknown_0[0x19C];
-    float field_19C;
-};
-static_assert(sizeof(Object_36) == 0x1A0);
 struct EntityPose {
     u8 unknown_0[0xCC];
     u32 world;

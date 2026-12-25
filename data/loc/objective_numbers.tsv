@@ -1,0 +1,970 @@
+mission	id	number	source	expr
+CHG07	L.75d9e8254c8871b8	2	count(cargoTbl)	n
+CHG07	L.f4ee373f8933bf23	2	count(cargoTbl)	n
+CHG07	L.b0626e5403fc0df2	2	count(cargoTbl)	n
+CHG07	L.d53fb49966b97367	2	count(cargoTbl)	n
+CHG07	L.a0a39c0c77292d02	2	count(cargoTbl)	n
+CHG07	L.19dc588d5d2ad478	2	count(this.Warships)	n
+CHG01	L.2d8b8fc81cf2fbd7	9	Mission.Enemies = luaGetShipsAround(this.Fuso, <n>, "enemy")	n/1000
+CHG05	L.b150064ae533962a	2	count(this.DDsTmpl)	n
+CHG05	L.b150064ae533962a	1	scene	the script fails on "not next(Mission.DDs)" (366): one destroyer left is enough
+CHG05	L.284a40c0cecd389e	4	count(this.SYs)	n
+CHG05	L.284a40c0cecd389e	1	scene	the script fails on "not next(Mission.SYs)" (446): one building left is enough
+CHG05	L.693463eeb8065f8e	5	this.LandedBoatMaxNum = <n>	n
+CHG04	L.5ef6b04b411a867e	56	Countdown("Locate the allied carrier group before they escape!", 1, <n>, "luaMightCountdownExpired")	n/60
+CHG04	L.2aeb776df1cc7cf6	56	Countdown("Locate the allied carrier group before they escape!", 1, <n>, "luaMightCountdownExpired")	n/60
+IJN01	L.9703e9c05ae57637	25	count(Mission.StrafeShips)	n
+IJN01	L.aef5819e7c1366a3	6	count(Mission.PearlObjOne)	n
+IJN01	L.6e1a78134c3101c5	6	count(Mission.PearlObjOne)	n
+IJN01	L.6b715ab745d22619	2	count(Mission.Hidden)	n
+IJN01	L.656793e906701a6b	2	count(Mission.Hidden)	n
+IJN02	L.8eb6e0745eae79ab	6	luaRemoveDeadsFromTable(Mission.JapTrans)) <= <n>	n+1
+IJN02	L.8eb6e0745eae79ab	9	count(Mission.JapTrans)	n
+IJN02	L.778974044c985512	2	count(Mission.ForceHOne)	n-3
+IJN02	L.778974044c985512	3	count(Mission.ForceHOne)	n-2
+IJN02	L.82390282f3439f56	2	count(Mission.Hidden)	n
+IJN03	L.5472000d3d6baf43	25	count(Mission.RaidGroup)	n
+IJN03	L.e43fc422802efdb9	25	count(Mission.RaidGroup)	n
+IJN03	L.9be1ccb4b12690f7	3	count(Mission.Cruza)	n-8
+IJN03	L.fc69ebf07f5a1bcf	3	count(Mission.Cruza)	n-8
+IJN03	L.9be1ccb4b12690f7	8	count(Mission.Cruza)	n-3
+IJN03	L.fc69ebf07f5a1bcf	8	count(Mission.Cruza)	n-3
+IJN03	L.e795e768307083fd	5	count(Mission.Mahan)	n
+IJN03	L.25d2ac333b3b6103	3	count(Mission.Shipyards)	n
+IJN03	L.2dd339431ae9706e	2	count(Mission.Subs)	n
+IJN03	L.6ce0a42b47cfc7cb	2	count(Mission.Subs)	n
+IJN04	L.2365275149c1d895	6	count(Mission.PhaseOneTrgs)	n
+IJN04	L.8ac29b31937da8ef	6	count(Mission.PhaseOneTrgs)	n
+IJN04	L.48361ad7574a580f	1	luaRemoveDeadsFromTable(Mission.JapTrans)) == <n>	n+1
+IJN04	L.b9a49c5dfefb2ff2	1	luaRemoveDeadsFromTable(Mission.JapTrans)) == <n>	n+1
+IJN04	L.c26269da0dcd1831	8	count(Mission.JapTrans)	n
+IJN05	L.a8d4e40838703b5d	2	count(Mission.JapTrans)	n
+IJN05	L.a8d4e40838703b5d	1	luaRemoveDeadsFromTable(Mission.JapTrans)) == <n>	n+1
+IJN05	L.53e0284ff144735d	2	if CapCount == <n> then	n
+IJN05	L.2e417f6fc316e784	7	count(Mission.Cargos)	n
+IJN05	L.e5cbc31e0a356701	3	count(Mission.Hidden)	n-3
+IJN06	L.f8183bb124289f84	3	luaRemoveDeadsFromTable(Mission.JapFleetCV)) <= <n>	n+1
+IJN06	L.6d5dec8f97aeb649	3	luaRemoveDeadsFromTable(Mission.JapFleetCV)) <= <n>	n+1
+IJN06	L.f8183bb124289f84	4	count(Mission.JapFleetCV)	n
+IJN06	L.6d5dec8f97aeb649	4	count(Mission.JapFleetCV)	n
+IJN06	L.54896da1c7a9dc4a	11	count(Mission.ForceA)	n
+IJN07	L.5538e3de5fc8fc0c	2	luaRemoveDeadsFromTable(Mission.SiegTable)) <= <n>	n+1
+IJN07	L.96ce68eb78d06cd3	2	luaRemoveDeadsFromTable(Mission.SiegTable)) <= <n>	n+1
+IJN07	L.9d22858f3647577b	2	count(Mission.Cruza)	n
+IJN07	L.da1833cd2f839ade	1	luaRemoveDeadsFromTable(Mission.AxisShips)) <= <n>	9-n-1
+IJN08	L.aead1d53cbbb1a03	6	count(Mission.CargoGang)	n
+IJN08	L.d72764d2f3ec5221	6	count(Mission.CargoGang)	n
+IJN08	L.0c15b2db3ad3b409	2	count(Mission.JapTrans)	n
+IJN08	L.ac81a93048192eba	2	count(Mission.JapTrans)	n
+IJN08	L.0c15b2db3ad3b409	1	luaRemoveDeadsFromTable(Mission.JapTrans)) == <n>	n+1
+IJN08	L.ac81a93048192eba	1	luaRemoveDeadsFromTable(Mission.JapTrans)) == <n>	n+1
+IJN08	L.1b46c6222828f946	4	count(Mission.Airfields)	n
+IJN08	L.675032a373c65571	4	count(Mission.Airfields)	n
+IJN08	L.1b46c6222828f946	4	count(Mission.Shipyards)	n
+IJN08	L.675032a373c65571	4	count(Mission.Shipyards)	n
+IJN08	L.319c4115dd72ffa5	4	count(Mission.DestroyaGang)	n
+IJN08	L.bc8f3ad2104968d2	5	count(Mission.HiddenTable)	n
+IJN08	L.bc8f3ad2104968d2	3	scene	Bruh1, Bruh3, Sussy2 are cargo ships in ijn_8_north_sol.scn
+IJN08	L.bc8f3ad2104968d2	2	scene	Bruh2, Sussy1 are troop transports in ijn_8_north_sol.scn
+IJN08	L.bc8f3ad2104968d2	2	scene	Bruh1-3 and Sussy1-2 stand in two places of ijn_8_north_sol.scn (x -8000 z 1800 and x 18 z -48003)
+IJN09	L.c39c852eec067be0	3	luaRemoveDeadsFromTable(Mission.JapTrans)) <= <n>	n+1
+IJN09	L.12cf59811c17fa2b	3	luaRemoveDeadsFromTable(Mission.JapTrans)) <= <n>	6-n-1
+IJN09	L.b440436d694bdb5b	3	luaRemoveDeadsFromTable(Mission.JapTrans)) <= <n>	6-n-1
+IJN09	L.db7e9f1924f211ea	15	count(Mission.ConvoyGang)	n
+IJN10	L.d47a4a87229e9dc1	6	count(Mission.JapTrans)	n
+IJN10	L.d47a4a87229e9dc1	1	luaRemoveDeadsFromTable(Mission.JapTrans)) == <n>	n+1
+IJN10	L.77f98fae41e494ac	3	if CapCount == <n> and	n
+IJN10	L.3911f475986bb3ea	8	count(Mission.Convoy)	n
+IJN10	L.448b1244880f7836	6	count(Mission.PTGang)	n
+IJN10	L.448b1244880f7836	9	luaDelay(luaFailPT, <n>)	n/60
+IJN10	L.58f3047efca31c1c	6	luaRemoveDeadsFromTable(Mission.NewTransTable)) == <n>	n
+IJN10	L.b10f427b96f4ac25	6	luaRemoveDeadsFromTable(Mission.NewTransTable)) == <n>	n
+IJN11	L.8a6e3809ca26c09a	8	count(Mission.HenryGang)	n
+IJN11	L.22509609594c46f0	3	count(Mission.BBTable)	n
+IJN11	L.5054d8ee24433336	3	count(Mission.BBTable)	n
+IJN12	L.8d21583f0af7c02a	7	Countdown("Surface the I-400 and radio the message!", 1, <n>, "luaPh2FadeOut")	n/60
+IJN12	L.a878f127e9eea4f6	7	Countdown("Surface the I-400 and radio the message!", 1, <n>, "luaPh2FadeOut")	n/60
+IJN12	L.80bf13647d64cfa9	2	count(Mission.CruzaTable)	n
+IJN12	L.1340985c9b4d3373	2	count(Mission.CruzaTable)	n
+IJN12	L.0f2b0ed8efefea7a	5	count(Mission.FlyingBoats)	n
+IJN13	L.73d69040412fb6c4	10	count(Mission.ConvoyGang)	n
+IJN13	L.73d69040412fb6c4	1	luaRemoveDeadsFromTable(Mission.JapSubs)) == <n>	n+1
+IJN13	L.73d69040412fb6c4	2	count(Mission.JapSubs)	n
+IJN13	L.4bf2d9f5ecb57aac	10	count(Mission.ConvoyGang)	n
+IJN13	L.3ad93370c8924501	2	count(Mission.Subs)	n
+IJN13	L.ef17744a6fec1d69	2	count(Mission.Subs)	n
+IJN14	L.3cb8c08669b46c78	1	luaRemoveDeadsFromTable(Mission.ShinzanGang)) == <n>	n+1
+IJN14	L.3cb8c08669b46c78	8	count(Mission.ShinzanGang)	n
+IJN14	L.36b7871fe46ee8d3	1	luaRemoveDeadsFromTable(Mission.ShinzanGang)) == <n>	n+1
+IJN14	L.36b7871fe46ee8d3	8	count(Mission.ShinzanGang)	n
+IJN14	L.0aa5922a333b27de	1	luaRemoveDeadsFromTable(Mission.TransGang)) == <n>	n+1
+IJN14	L.0aa5922a333b27de	4	count(Mission.TransGang)	n
+IJN14	L.f910c691ae7d2c00	2	scene	CapitalShips = Iowa + Inde1 + Inde2, l.1233-1236
+IJN14	L.4b02d8a14e28877d	1	luaRemoveDeadsFromTable(Mission.TransGang)) == <n>	n+1
+IJN14	L.4b02d8a14e28877d	4	count(Mission.TransGang)	n
+IJN14	L.d76a49d9241d43a6	22	scene	LandInstall l.357-378: 22 AA and coastal guns
+IJN14	L.d76a49d9241d43a6	6	scene	LandInstall l.379-384: Clem1-6
+IJN14	L.d76a49d9241d43a6	8	scene	LandInstall l.385-392: TopPT1-4, LowPT1-4
+IJN14	L.4ecc8ae08897ec0d	11	luaRemoveDeadsFromTable(Mission.FinalGuns)) <= <n>	20-n
+IJN14	L.dd3a9a3db75cc588	2	scene	CapitalShips = Iowa + Inde1 + Inde2, l.1233-1236
+IJN14	L.dd3a9a3db75cc588	1	luaRemoveDeadsFromTable(Mission.TransGang)) == <n>	n+1
+IJN14	L.2e464435a782cac4	6	count(Mission.Cargo)	n
+IJN15	L.b4e4afedf2e07ca4	3	count(Mission.PhaseOneTrgs)	n
+IJN15	L.c4a6045319319183	3	count(Mission.PhaseOneTrgs)	n
+IJN15	L.473737ad55f94dea	2	if CapCount == <n> then	n
+IJN15	L.473737ad55f94dea	1	luaRemoveDeadsFromTable(Mission.JapCV)) == <n>	n+1
+IJN15	L.473737ad55f94dea	4	count(Mission.JapCV)	n
+IJN15	L.473737ad55f94dea	1	luaRemoveDeadsFromTable(Mission.JapTrans)) == <n>	n+1
+IJN15	L.473737ad55f94dea	6	count(Mission.JapTrans)	n
+IJN15	L.2a3bed4a4646b6f0	5	scene	USCV = MotherShips of WaspGang and EssexGang: Wasp, Essex1-4, l.1385-1433
+IJN15	L.7161323710c85e31	5	scene	USCV = MotherShips of WaspGang and EssexGang: Wasp, Essex1-4, l.1385-1433
+IJN15	L.31b93e5860da0c80	5	scene	USCV = MotherShips of WaspGang and EssexGang: Wasp, Essex1-4, l.1385-1433
+IJN15	L.ac7289997b7efb4a	1	luaRemoveDeadsFromTable(Mission.JapCV)) == <n>	n+1
+IJN15	L.ac7289997b7efb4a	4	count(Mission.JapCV)	n
+IJN15	L.c3028418305f8d7f	1	luaRemoveDeadsFromTable(Mission.JapTrans)) == <n>	n+1
+IJN15	L.c3028418305f8d7f	6	count(Mission.JapTrans)	n
+IJN15	L.377881e1482d31b5	2	if CapCount == <n> then	n
+IJN15	L.e13a67b1be0e5955	8	count(Mission.Convoy)	n
+IJN15	L.810210c0507a9893	9	count(Mission.OilTanks)	n
+IJN15	L.c8204330ddb17a02	9	count(Mission.OilTanks)	n
+IJN16	L.c3028418305f8d7f	1	luaRemoveDeadsFromTable(Mission.JapTrans)) == <n>	n+1
+IJN16	L.c3028418305f8d7f	6	count(Mission.JapTrans)	n
+IJN16	L.0f46749ec8a63bdb	4	if CapCount == <n> then	n
+IJN16	L.bb287aee54cdc2d4	24	scene	IndeGang 7 + CruzaGang 10 + ReinBBGang 7, l.1208-1302
+IJN16	L.811bcbb7fe4666f1	24	scene	IndeGang 7 + CruzaGang 10 + ReinBBGang 7, l.1208-1302
+IJN16	L.6c25c371149abe8b	2	luaRemoveDeadsFromTable(Mission.JapOilers)) <= <n>	n+1
+IJN16	L.6fd3eed1346ca606	2	luaRemoveDeadsFromTable(Mission.JapOilers)) <= <n>	n+1
+IJN16	L.a3d38c8e312bdfa3	2	luaRemoveDeadsFromTable(Mission.JapOilers)) <= <n>	n+1
+IJN16	L.e31ac4d3887a19cc	9	count(Mission.PTGang)	n
+IJN16	L.84cdd494e6874ed9	16	local bruh = Mission.TotalIJNShips - <n>	n-1
+IJN16	L.adcaa05a62cbe981	16	local bruh = Mission.TotalIJNShips - <n>	n-1
+IJN17	L.c972deb842178f70	5	scene	TulagiStuff l.321-325: Cargo1-5
+IJN17	L.3a13dfd32b9852f2	5	scene	TulagiStuff l.321-325: Cargo1-5
+IJN17	L.23d45a0f3550a0bf	6	scene	USCV = Essex1-3 + Essex4-6; NimitzGang never spawns (NimitzHere = false, l.61)
+IJN17	L.4efabedd5818a9be	2	scene	LeftEmilyNav and RightEmilyNav, l.802-804
+IJN17	L.c04a49612868672e	2	scene	LeftEmilyNav and RightEmilyNav, l.802-804
+IJN17	L.4b02d8a14e28877d	1	luaRemoveDeadsFromTable(Mission.JapTrans)) == <n>	n+1
+IJN17	L.4b02d8a14e28877d	4	count(Mission.JapTrans)	n
+IJN17	L.0f46749ec8a63bdb	4	if CapCount == <n> then	n
+IJN17	L.d7115acb275ae6d6	4	if CapCount == <n> then	n
+IJN17	L.d7115acb275ae6d6	1	luaRemoveDeadsFromTable(Mission.JapTrans)) == <n>	n+1
+IJN17	L.d7115acb275ae6d6	4	count(Mission.JapTrans)	n
+IJN18	L.ab1c61718732511e	9	Countdown("Either reach the nav point or wait out the timer!", 1, <n>, "luaPh2FadeOut")	n/60
+IJN18	L.c4aefeb4aaaa45ff	9	Countdown("Either reach the nav point or wait out the timer!", 1, <n>, "luaPh2FadeOut")	n/60
+IJN18	L.439604574cc167ff	6	count(Mission.Convoy)	n
+IJN18	L.4d0a1e0830900b68	13	count(Mission.NCGang)	n
+IJN19	L.90be11e89fdfb3b9	2	luaRemoveDeadsFromTable(Mission.Installations)) <= <n>	n+1
+IJN19	L.90be11e89fdfb3b9	3	count(Mission.Installations)	n
+IJN19	L.0ce05b6c262c67b6	2	luaRemoveDeadsFromTable(Mission.Installations)) <= <n>	n+1
+IJN19	L.0ce05b6c262c67b6	3	count(Mission.Installations)	n
+IJN19	L.7f952bca636864a8	4	luaRemoveDeadsFromTable(Mission.JapCV)) <= <n>	n+1
+IJN19	L.6ad773452dffce3b	3	count(Mission.Installations)	n
+IJN19	L.8bb5c4ec605b1e27	2	scene	Airfield2 and Airfield5, l.285-286
+IJN19	L.8bb5c4ec605b1e27	1	luaRemoveDeadsFromTable(Mission.Installations)) <= <n>	3-n
+IJN19	L.5ed9b73a9b791642	2	luaRemoveDeadsFromTable(Mission.ProtBB)) <= <n>	n+1
+IJN21	L.f04536af7498a60f	4	scene	TotalSubs = SubWaveOne (Sub1, Sub2) + SubWaveTwo (Sub3, Sub4)
+IJN21	L.f04536af7498a60f	1	if table.getn(luaRemoveDeadsFromTable(Mission.CargoTrgs)) == <n> then	n+1
+IJN21	L.f04536af7498a60f	8	count(Mission.CargoTrgs)	n
+IJN21	L.7586663a9d4f34be	4	scene	TotalSubs = SubWaveOne (Sub1, Sub2) + SubWaveTwo (Sub3, Sub4)
+IJN21	L.b06e3c7ab8718b74	4	scene	TotalSubs = SubWaveOne (Sub1, Sub2) + SubWaveTwo (Sub3, Sub4)
+IJN21	L.52af030a52101519	22	scene	USNPhaseTwo = IowaOne 11 ships + IowaTwo 11 ships
+IJN21	L.90c9bf5cf280f5a3	50	if sd >= <n> then	n
+IJN21	L.48eda912318db310	6	luaRemoveDeadsFromTable(Mission.CargoTrgs)) <= <n>	n+1
+IJN21	L.48eda912318db310	8	count(Mission.CargoTrgs)	n
+IJN21	L.a0b04bc4255b31bd	22	scene	USNPhaseTwo = IowaOne 11 ships + IowaTwo 11 ships
+IJN21	L.69f53960218f7a3b	50	if sd >= <n> then	n
+IJN21	L.29ff81697f401a2b	6	luaRemoveDeadsFromTable(Mission.CargoTrgs)) <= <n>	n+1
+IJN21	L.29ff81697f401a2b	8	count(Mission.CargoTrgs)	n
+IJN21	L.b10dc452e8ac741f	8	count(Mission.CargoTrgs)	n
+IJN21	L.b10dc452e8ac741f	6	luaRemoveDeadsFromTable(Mission.CargoTrgs)) <= <n>	n+1
+IJN22	L.9cebf4a64dcab633	1	if table.getn(luaRemoveDeadsFromTable(Mission.CargoGang)) == <n> then	n+1
+IJN22	L.9cebf4a64dcab633	3	elseif Mission.PhOneAttackWaves == <n> then	n
+IJN22	L.558eba426bd99d54	5	count(Mission.HiddenBlockade)	n
+IJN22	L.e3fde2171358dd9f	8	scene	WaveOne 3 + WaveTwo 3 (scene groups), Northampton and ExtraCol added l.1106-1107
+IJN22	L.30eba3bf21e3102b	8	scene	WaveOne 3 + WaveTwo 3 (scene groups), Northampton and ExtraCol added l.1106-1107
+IJN22	L.bed9c89fe29c4f2a	4	count(Mission.USConvoy)	n
+IJN22	L.2eb473a099035d07	4	count(Mission.USConvoy)	n
+IJN22	L.bf97d5f1e17badf8	4	count(Mission.USConvoy)	n
+IJN23	L.c9b7804399c07349	2	count(Mission.JapHQ)	n
+IJN23	L.c9b7804399c07349	4	elseif Mission.AttackWaves == <n> then	n
+IJN23	L.578838891d2948af	2	count(Mission.JapHQ)	n
+IJN23	L.4c7337682c5f4210	4	elseif Mission.AttackWaves == <n> then	n
+IJN23	L.e2c0670cfcc6b607	3	count(Mission.JapAirfields)	n
+IJN23	L.2e4d8997c3e79590	3	count(Mission.JapAirfields)	n
+IJN23	L.cb9bbf5d255f5afb	8	count(Mission.EndTroop)	n
+IJN23	L.a640fc068a1ae621	8	count(Mission.EndTroop)	n
+IJN24	L.b27a3e4c116fbb03	9	count(Mission.InitAttackers)	n
+IJN24	L.b27a3e4c116fbb03	2	if table.getn(luaRemoveDeadsFromTable(Mission.JapCruzas)) < <n> then	n
+IJN24	L.b27a3e4c116fbb03	4	count(Mission.JapCruzas)	n
+IJN24	L.05769b4d1dcf1435	2	if table.getn(luaRemoveDeadsFromTable(Mission.JapCruzas)) < <n> then	n
+IJN24	L.05769b4d1dcf1435	4	count(Mission.JapCruzas)	n
+IJN24	L.344f9175decb2e1b	8	if table.getn(luaRemoveDeadsFromTable(Mission.USTroops)) < <n> then	13-n
+IJN24	L.344f9175decb2e1b	12	scene	TroopTrans1-12, l.408-419
+IJN24	L.971de69ba92c2aa6	9	count(Mission.InitAttackers)	n
+IJN24	L.971de69ba92c2aa6	2	if table.getn(luaRemoveDeadsFromTable(Mission.JapCruzas)) < <n> then	n
+IJN24	L.971de69ba92c2aa6	4	count(Mission.JapCruzas)	n
+IJN24	L.e7aaa02dac1944b1	2	if table.getn(luaRemoveDeadsFromTable(Mission.JapCruzas)) < <n> then	n
+IJN24	L.e7aaa02dac1944b1	4	count(Mission.JapCruzas)	n
+IJN24	L.e26c651cd5c5bca4	8	if table.getn(luaRemoveDeadsFromTable(Mission.USTroops)) < <n> then	13-n
+IJN24	L.e26c651cd5c5bca4	12	scene	TroopTrans1-12, l.408-419
+IJN24	L.357e01a275696a5c	2	if table.getn(luaRemoveDeadsFromTable(Mission.Midways)) < <n> then	5-n
+IJN24	L.7434252f3068a638	3	count(Mission.MaruAttackas)	n
+IJN24	L.4d9c3fa58622bd61	3	count(Mission.MaruAttackas)	n
+IJN24	L.fef91895af333a26	2	if table.getn(luaRemoveDeadsFromTable(Mission.JapCruzas)) < <n> then	n
+IJN24	L.30c4b43df4dbc6de	8	if table.getn(luaRemoveDeadsFromTable(Mission.USTroops)) < <n> then	13-n
+IJN24	L.30c4b43df4dbc6de	12	scene	TroopTrans1-12, l.408-419
+IJN24	L.452f7851a4050ae9	3	count(Mission.MaruAttackas)	n
+IJN25	L.1bc921b993f968a7	4	count(Mission.CVTrgs)	n
+IJN25	L.1bc921b993f968a7	3	if Mission.AttackWaves < <n> then	n
+IJN25	L.1bc921b993f968a7	1	if table.getn(luaRemoveDeadsFromTable(Mission.JapCapitalShips)) < <n> then	4-n
+IJN25	L.1bc921b993f968a7	4	scene	JapCapitalShips = Shimotsuke, Iwaki, Yamato, Musashi
+IJN25	L.1453088a9524ac05	4	count(Mission.CVTrgs)	n
+IJN25	L.c9a48eeb12690105	1	if table.getn(luaRemoveDeadsFromTable(Mission.JapCapitalShips)) < <n> then	4-n
+IJN25	L.befbe93f48d25615	1	if table.getn(luaRemoveDeadsFromTable(Mission.JapCapitalShips)) < <n> then	4-n
+IJN25	L.61b0cbb29c19834e	1	elseif Mission.AttackWaves == <n> then	n
+IJN25	L.61b0cbb29c19834e	2	elseif Mission.AttackWaves == <n> then	n
+IJN25	L.61b0cbb29c19834e	3	elseif Mission.AttackWaves == <n> then	n
+IJN25	L.4b44cbe39a6ef016	3	if table.getn(luaRemoveDeadsFromTable(Mission.JapBattleships)) < <n> then	12-n
+IJN25	L.4b44cbe39a6ef016	12	count(Mission.JapBattleships)	n
+IJN25	L.0ae58dfb17fec700	3	if table.getn(luaRemoveDeadsFromTable(Mission.JapBattleships)) < <n> then	12-n
+IJN25	L.f89b0633b0ff6369	3	if Mission.AttackWaves < <n> then	n
+IJN26	L.caae4ec1f4a98a6b	17	scene	IntroCv Hornet, Wasp, Inde1 + USCarria: Essex1-3, Ranger, Essex6-7, Enterprise, Essex4-5, Inde2-3 (11, l.1326) + Shidway1-2, Essex8 (3, l.1445)
+IJN26	L.caae4ec1f4a98a6b	8	if table.getn(luaRemoveDeadsFromTable(Mission.JapCarria)) <= <n> then	n+1
+IJN26	L.caae4ec1f4a98a6b	11	count(Mission.JapCarria)	n
+IJN26	L.dae67cbe3144869c	2	scene	IntroCv = Hornet, Wasp, Inde1, l.456-458, 487: 3 - 1
+IJN26	L.7c8dcd1a00bca43d	8	if table.getn(luaRemoveDeadsFromTable(Mission.JapCarria)) <= <n> then	n+1
+IJN26	L.7c8dcd1a00bca43d	11	count(Mission.JapCarria)	n
+IJN26	L.987dbb23c395b5ac	14	scene	USCarria: Essex1-3, Ranger, Essex6-7, Enterprise, Essex4-5, Inde2-3 (11, l.1326) + Shidway1-2, Essex8 (3, l.1445)
+IJN26	L.9809cd2359c267d2	5	count(Mission.UsFastBB)	n
+IJN26	L.1b3d8cde38b26cf3	5	count(Mission.UsFastBB)	n
+IJN27	L.6c1c086442d1805b	6	count(Mission.Cargos)	n
+IJN27	L.6c1c086442d1805b	19	count(Mission.AlphaGuns)	n
+IJN27	L.a0b7e9a45f727a9a	1	luaRemoveDeadsFromTable(Mission.JapTrans)) == <n>	n+1
+IJN27	L.a0b7e9a45f727a9a	4	count(Mission.JapTrans)	n
+IJN27	L.9a8148e6ad19f4c3	5	count(Mission.Targets)	n
+IJN27	L.9a8148e6ad19f4c3	6	count(Mission.Transports)	n
+IJN27	L.4aafcd87de05a732	6	count(Mission.Cargos)	n
+IJN27	L.dbda18e14de810e3	19	count(Mission.AlphaGuns)	n
+IJN27	L.b8efbb69b7653f74	5	count(Mission.Targets)	n
+IJN27	L.4b02d8a14e28877d	1	luaRemoveDeadsFromTable(Mission.JapTrans)) == <n>	n+1
+IJN27	L.4b02d8a14e28877d	4	count(Mission.JapTrans)	n
+IJN27	L.ab2c8a69b2368b79	6	count(Mission.Transports)	n
+IJN27	L.53a52f37bb9ca36b	4	count(Mission.PrisonGuns)	n-1
+IJN27	L.5652444c2f14f4f7	4	count(Mission.PrisonGuns)	n-1
+IJN28	L.ecc8337db8df5547	4	scene	USCV = Midway1-4
+IJN28	L.e52189c87f496443	9	scene	luaAirStrike spawns 9 groups with SpawnNew, l.1522-1596
+IJN28	L.6f9f1193e6b8dcf6	4	scene	USCV = Midway1-4
+IJN28	L.09cd5435430e9953	9	scene	luaAirStrike spawns 9 groups with SpawnNew, l.1522-1596
+IJN28	L.f804c8797f177735	4	if table.getn(luaRemoveDeadsFromTable(Mission.IJNCapitalShips)) < <n> then	9-n
+IJN28	L.f804c8797f177735	9	count(Mission.IJNCapitalShips)	n
+IJN28	L.d81f07460f90c694	4	if table.getn(luaRemoveDeadsFromTable(Mission.IJNCapitalShips)) < <n> then	9-n
+IJN29	L.13dc84e86eb75932	4	if count == <n> then	n
+IJN29	L.13dc84e86eb75932	1	table.getn(luaRemoveDeadsFromTable(Mission.JapTroops)) == <n>	n+1
+IJN29	L.3229b75a762d6597	1	table.getn(luaRemoveDeadsFromTable(Mission.JapTroops)) == <n>	n+1
+IJN29	L.aac80cedbc6121cb	4	if count == <n> then	n
+IJN29	L.3e1ca6a95b8b416e	1	table.getn(luaRemoveDeadsFromTable(Mission.JapTroops)) == <n>	n+1
+IJN29	L.4c406741b848ac93	4	if count == <n> then	n
+IJN30	L.81cd33df695aff9c	1	table.getn(luaRemoveDeadsFromTable(Mission.Airfields)) == <n>	n+1
+IJN30	L.8ce482cbd11106ee	1	table.getn(luaRemoveDeadsFromTable(Mission.Airfields)) == <n>	n+1
+BSM01	L.d27988c8dbe15b8a	30	sd >= <n>	n
+BSM01	L.f9117413fb8656ce	10	Mission.DonaldShotDown >= <n>	n
+BSM02	L.0f354b2f203c7e86	4	Mission.JapBoatsLanded >= <n>	n-1
+BSM02	L.adb157000781b860	4	Mission.JapBoatsLanded >= <n>	n-1
+BSM02	L.2a213d667c0bbc85	4	Mission.JapBoatsLanded >= <n>	n-1
+BSM02	L.9fa3a368f201dfe1	3	count(Mission.InvasionMain)	n
+BSM02	L.c10fc6e0ba07b551	3	count(Mission.InvasionMain)	n
+BSM02	L.3d75564bf08ad4f4	5	Mission.SpawnedInvasionNum == <n> then	n
+BSM03	L.2b5c2714136f4c0f	17	luaDelay(luaCheckHiddenTimer, <n>)	n/60
+BSM03	L.2b5c2c14136f548e	17	luaDelay(luaCheckHiddenTimer, <n>)	n/60
+BSM03	L.7223db9d1067eb71	5	count(Mission.CargoBruh)	n
+BSM03	L.cc616a5f6700f0fc	5	count(Mission.CargoBruh)	n
+BSM04	L.4ebf8b80a7c63c53	2	count(Mission.DDGang)	n
+BSM04	L.4ebf8b80a7c63c53	2	count(Mission.FusoEscGang)	n
+BSM05	L.2a1859f37e197cb6	2	count(Mission.HenryGang)	n
+USN01	L.0c81656d15d87934	2	table.getn(luaRemoveDeadsFromTable(Mission.Cruisers)) < <n>	n
+USN01	L.a7f4023d53d5c67c	2	table.getn(luaRemoveDeadsFromTable(Mission.Cruisers)) < <n>	n
+USN01	L.50ddde37a12b5670	2	table.getn(luaRemoveDeadsFromTable(Mission.Cruisers)) < <n>	n
+USN01	L.0c81656d15d87934	6	count(Mission.Convoy)	n
+USN01	L.a7f4023d53d5c67c	5	count(Mission.MavisGang)	n
+USN01	L.bddc2a5f1a38fe97	6	count(Mission.Convoy)	n
+USN01	L.a5a38b44b63d406c	6	count(Mission.Nells)	n
+USN01	L.6eab87b284778e43	6	table.getn(luaRemoveDeadsFromTable(Mission.MainAttack)) < <n>	n
+BSM06	L.7802c90619c53300	8	count(Mission.JapKeyTrgs)	n
+BSM06	L.7802c90619c53300	11	count(Mission.BunkerGang)	n
+BSM06	L.842ba5d51fe21947	50	Mission.PercentageLimit = <n>	n
+USN03	L.2e8f059d680747c7	3	Countdown("Repel the incoming Japanese air attack", 1, <n>, "luaMissionFailed")	n/60
+USN03	L.5f1f59e5602370a3	1	table.getn(luaRemoveDeadsFromTable(Mission.Cargo)) == <n>	n+1
+USN03	L.5f1f59e5602370a3	6	count(Mission.Cargo)	n
+USN03	L.5f1f59e5602370a3	5	count(Mission.SubNames)	n
+USN03	L.b4ea768162e01ae8	11	table.getn(luaRemoveDeadsFromTable(Mission.SlowForce)) <= <n>	n+1
+USN03	L.b4ea768162e01ae8	14	count(Mission.SlowForceTMPL)	n
+USN03	L.b4ea768162e01ae8	8	Countdown("Defend Force B", 2, <n>*60, "luaFleetBDefended")	n
+USN03	L.02e32bcb96bb7bc2	5	Mission.CarriersSunk == <n>	n
+USN03	L.900599f3c516a33d	5	Mission.CarriersSunk == <n>	n
+USN03	L.f8ef88d891fe5a52	4	Mission.HermesTime < 60*<n>	n
+USN03	L.91b36e66f6deecbe	5	count(Mission.SubNames)	n
+USN03	L.4e41e8acfaed3ca1	5	count(Mission.SubNames)	n
+BSM08	L.2f631ceebcbee703	3	Mission.LandedNum >= <n>	n
+BSM08	L.a08c9027c5a0529b	3	count(Mission.CargoGang)	n
+BSM08	L.3a087c2f7cb11fb6	3	count(Mission.CargoGang)	n
+BSM09	L.69b5e7623fb00c90	10	local hplimit = <n>	n*100
+BSM09	L.2982a088b696fd21	30	sd >= <n>	n
+BSM10	L.6c5d70742c788d66	3	Mission.AirRaidWaves == <n>	n
+BSM10	L.cd23f0088e2296db	4	count(Mission.JapCargos)	n
+BSM10	L.cd23f0088e2296db	6	Mission.BoatsLanded >= <n>	n-1
+BSM10	L.2277bf71870a951a	2	count(Mission.JapCVs)	n
+BSM11	L.4799fa06e0dc03f3	1	table.getn(luaRemoveDeadsFromTable(Mission.CVGang)) == <n>	n+1
+BSM11	L.11ce5868afc30735	1	scene (first hit on the carrier group, 1155-1161)	n
+BSM11	L.7f8b0a0b3de14d29	4	count(Mission.BruhGang)	n
+USN06	L.723c9b9e004f6be2	10	count(Mission.IntroTrgs)	n-2
+USN06	L.970ce1a540fdea92	10	count(Mission.IntroTrgs)	n-2
+USN06	L.031f77564925a995	1	table.getn(luaRemoveDeadsFromTable(Mission.USTransports)) == <n>	n+1
+USN06	L.0333499be21fbb4e	1	table.getn(luaRemoveDeadsFromTable(Mission.USTransports)) == <n>	n+1
+USN06	L.031f77564925a995	6	count(Mission.USTransports)	n
+USN06	L.0333499be21fbb4e	6	count(Mission.USTransports)	n
+USN06	L.0e041f31d32076e3	6	count(Mission.USTransports)	n
+USN06	L.18845f15fc0509fc	4	count(Mission.Marus)	n
+USN06	L.a4ee79d12adaf0ca	4	count(Mission.Marus)	n
+USN06	L.91fe59fb9d3b6501	4	count(Mission.Marus)	n
+USN06	L.cee4b159def9449f	2	count(Mission.HiddenNells)	n
+USN06	L.bb4e360b934b2afd	2	count(Mission.HiddenNells)	n
+USN07	L.99f3d4560d58a493	28	Countdown("Locate the IJN Mobile Force!", 2, <n>, "FailurePrim1")	n/60
+USN07	L.bc27c3e316c76f24	16	count(Mission.AttackPlanes)	n
+USN07	L.5417bbc1e2c2f925	40	GetHpPercentage(Mission.Zuikaku) < <n>	n*100
+USN08	L.067c2e7a2b28ebdd	3	count(Mission.AobaGrp)	n-2
+USN08	L.067c2e7a2b28ebdd	2	count(Mission.AobaGrp)	n-3
+USN08	L.53f7b137f515d118	4	count(Mission.Convoy)	n-2
+USN08	L.53f7b137f515d118	2	count(Mission.Convoy)	n-4
+USN08	L.b4094bcaec2ad13d	4	count(Mission.Convoy)	n-2
+USN08	L.b4094bcaec2ad13d	2	count(Mission.Convoy)	n-4
+USN08	L.251c446978ae3f91	4	count(Mission.Convoy)	n-2
+USN08	L.251c446978ae3f91	2	count(Mission.Convoy)	n-4
+USN08	L.057ba7e38a09cbef	6	if NavDist < <n> then	n/1000
+USN09	L.d2a813aa0e54f11f	20	Countdown("Find the enemy forces", 1, <n>, "luaMissionFailed")	n/60
+USN09	L.d2a813aa0e54f11f	50	if shokakuHp < <n> then	n*100-1
+USN09	L.16fb6cdac66394cf	50	if shokakuHp < <n> then	n*100-1
+USN09	L.822eff72345174f4	50	if shokakuHp < <n> then	n*100-1
+USN09	L.1522b7fdfe318a11	50	if shokakuHp < <n> then	n*100-1
+USN09	L.5d1db47605619733	4	count(Mission.VanguardForce)	n-3
+USN10	L.d61a5224d54129e9	50	GetHpPercentage(Mission.Hiei) < <n> then	n*100
+USN10	L.d8f6b6ddd80c232c	7	table.getn(luaRemoveDeadsFromTable(Mission.Mikawa)) < <n> then	10-n+1
+USN10	L.d8f6b6ddd80c232c	10	count(Mission.Mikawa)	n
+USN10	L.5a125f62d8b7b938	7	table.getn(luaRemoveDeadsFromTable(Mission.Mikawa)) < <n> then	10-n+1
+USN10	L.5a125f62d8b7b938	10	count(Mission.Mikawa)	n
+USN10	L.817be4362f941712	7	this.LostUSShipsLimit = <n>	n
+USN10	L.0a28a568cc54f3a8	75	GetHpPercentage(Mission.Kirishima) < <n> then	n*100
+USN10	L.9c30e2da0e6314e4	50	GetHpPercentage(Mission.Hiei) < <n> then	n*100
+USN10	L.9c30e2da0e6314e4	12	Mission.HieiHiddenTimer = <n>	n
+USN10	L.9c30e2da0e6314e4	10	Mission.HieiHiddenTimer = <n>	n
+USN10	L.9c30e2da0e6314e4	8	Mission.HieiHiddenTimer = <n>	n
+USN11	usn06.obj_p1	12	this.MaxConvoyNum = <n>	n
+USN11	usn06.obj_p1	1	if (Mission.DockedConvoyShip > <n>) then	n+1
+USN11	L.a7a25c93f6fcb1ca	12	this.MaxConvoyNum = <n>	n
+USN11	L.a7a25c93f6fcb1ca	1	if (Mission.DockedConvoyShip > <n>) then	n+1
+USN11	usn06.obj_s1	70	this.SubDeepLevel = -<n>	n
+USN11	L.077f1dd630e87b4e	2	tTempTable[<n>] = Mission.USN_Washington[1]	n
+USN11	usn06.obj_s2	2	tTempTable[<n>] = Mission.USN_Washington[1]	n
+USN11	usn06.obj_h1	3	count(Mission.PlanesHidden)	n
+USN12	L.b791403fb87844c9	3	count(Mission.DDrow)	n
+USN12	L.b791403fb87844c9	4	count(Mission.IJNGrp)	n-3
+USN12	L.b791403fb87844c9	3	count(Mission.IJNGrp)	n-4
+USN12	L.42a7e8cc5176c342	4	count(Mission.IJNGrp)	n-3
+USN12	L.42a7e8cc5176c342	3	count(Mission.IJNGrp)	n-4
+USN12	L.48e77bb94bbe6114	30	if sd >= <n> then	n
+USN12	L.7b4cb598071a40ec	30	if sd >= <n> then	n
+USN12	L.c5fcf9d90a96ccbc	4	count(Mission.MontGrp)	n-8
+USN12	L.c5fcf9d90a96ccbc	8	count(Mission.MontGrp)	n-4
+USN13	L.a6ec6feef55ffae4	8	table.getn(luaRemoveDeadsFromTable(Mission.USCV)) <= <n> then	n+1
+USN14	L.a6ec6feef55ffae4	8	table.getn(luaRemoveDeadsFromTable(Mission.USCV)) <= <n> then	n+1
+USN13	L.3fdeb1c3c899ddf2	1	table.getn(luaRemoveDeadsFromTable(Mission.USCV)) <= <n> then	9-n-1
+USN13	L.9146d0368e384922	1	table.getn(luaRemoveDeadsFromTable(Mission.USCV)) <= <n> then	9-n-1
+USN13	L.f3ddef8d56616387	1	table.getn(luaRemoveDeadsFromTable(Mission.USBomba)) == <n> then	n+1
+USN13	L.f3ddef8d56616387	1	table.getn(luaRemoveDeadsFromTable(Mission.USFighta)) == <n> then	n+1
+USN13	L.d46e2836a881f91b	1	table.getn(luaRemoveDeadsFromTable(Mission.Sus)) == <n> then	n+1
+USN13	L.40bc942d61a61d81	1	table.getn(luaRemoveDeadsFromTable(Mission.Sus)) == <n> then	n+1
+USN13	L.b811eb2f796019bc	2	count(Mission.KatoriGang)	n-3
+USN13	L.b811eb2f796019bc	2	count(Mission.KatoriGang)	(n-1)/2
+USN14	L.14597c0a577d3ef8	8	table.getn(luaRemoveDeadsFromTable(Mission.USCV)) <= <n> then	n+1
+USN14	L.56cc01c8c119aacb	8	table.getn(luaRemoveDeadsFromTable(Mission.USCV)) <= <n> then	n+1
+USN14	L.3ae116ebfa7ecc2c	50	if sd >= <n> then	n
+USN14	L.7ab8bf0ed089e661	50	if sd >= <n> then	n
+USN21	L.a83e8022ae396fe1	60	if Mission.HPPercent <= <n> then	n
+USN21	L.afef05e5c5ecd8d6	60	if Mission.HPPercent <= <n> then	n
+USN21	L.2d68563da90de8cd	60	if Mission.HPPercent <= <n> then	n
+USN21	L.4449183ddd12e9d4	95	GetHpPercentage(Mission.Cabot) > <n> then	n*100
+USN15	L.dbba0d27acead3ec	2	count(Mission.USShipyards)	n
+USN15	L.233c140fb60de1f4	17	count(Mission.IJNShips)	n
+USN16	L.533a11ecfe03bff7	6	if Mission.SqLaunched < <n> then	n
+USN16	L.533a11ecfe03bff7	50	if Mission.AvgHP <= <n> then	n*100
+USN16	L.961095dcbbcbe4bd	6	if Mission.SqLaunched < <n> then	n
+USN16	L.b7345a06a16ef8bd	6	if Mission.SqLaunched < <n> then	n
+USN16	L.8748d076e5a9705e	50	if Mission.AvgHP <= <n> then	n*100
+USN17	L.b6e46f0feedc4b00	1	table.getn(luaRemoveDeadsFromTable(Mission.USCV)) <= <n> then	7-n
+USN17	L.575547ef1dd63172	3	if Mission.ZuiHitCount >= <n> then	n
+USN17	L.89304391eb1b47b3	4	count(Mission.HiddenTrgs)	n
+USN22	L.7b3d32a774d7cf06	1	if Mission.AllenNum == <n> then	n+1
+USN22	L.7b3d32a774d7cf06	3	count(Mission.AllenGang)	n
+USN22	L.32722aaa97661069	1	if Mission.AllenNum == <n> then	n+1
+USN22	L.32722aaa97661069	3	count(Mission.AllenGang)	n
+USN22	L.6fb9bf0663357d30	1	if Mission.AllenNum == <n> then	n+1
+USN22	L.6fb9bf0663357d30	3	count(Mission.AllenGang)	n
+USN22	L.d5a4c72741fa98bc	5	count(Mission.FinConvoy)	n
+USN22	L.90dc6fcc6b575a1f	5	count(Mission.FinConvoy)	n
+USN22	L.ad08fa322bd5f030	2	table.getn(luaRemoveDeadsFromTable(Mission.SecDDs)) < <n> then	n
+USN22	L.ac728f79621d3a12	2	table.getn(luaRemoveDeadsFromTable(Mission.SecDDs)) < <n> then	n
+USN22	L.d4b2258941358819	5	count(Mission.TA5)	n
+USN18	usn13.obj_p1	1	if table.getn(Mission.Bombas) == <n> then	n+1
+USN18	usn13.obj_p1	12	count(Mission.Bombas)	n
+USN18	L.b16089055f678e91	1	if Mission.BBNum == 0 or Mission.CVNum == <n> then	n+1
+USN18	L.b16089055f678e91	1	if Mission.BBNum == <n> or Mission.CVNum == 0 then	n+1
+USN18	L.0052e25030e21534	1	if Mission.TroopNum == <n> then	n+1
+USN18	L.d3dca34f24269dfd	4	if Mission.TroopNum < <n> then	16-n
+USN18	L.d3dca34f24269dfd	16	count(Mission.Troops)	n
+USN18	L.2db27c8d79ebe98f	4	if Mission.TroopNum < <n> then	16-n
+USN18	L.445caf2832868f7c	4	if Mission.TroopNum < <n> then	16-n
+USN18	L.25179749baa83ced	16	count(Mission.Troops)	n
+USN18	L.ed218e3a21a705d8	4	table.getn(luaRemoveDeadsFromTable(Mission.USCV)) < <n> then	n
+USN18	L.ed218e3a21a705d8	8	count(Mission.BBSquad)	n
+USN18	L.3bb6b1ba43cff96a	4	table.getn(luaRemoveDeadsFromTable(Mission.USCV)) < <n> then	n
+USN19	L.c0a863115dcabb34	1	table.getn(luaRemoveDeadsFromTable(Mission.APs)) == <n> then	n+1
+USN19	L.02c25f3ae484bc88	3	if table.getn(Mission.HQsCaptured) == <n> then	n
+USN19	L.02c25f3ae484bc88	1	table.getn(luaRemoveDeadsFromTable(Mission.APs)) == <n> then	n+1
+USN19	L.7462001b1f5ced79	1	table.getn(luaRemoveDeadsFromTable(Mission.APs)) == <n> then	n+1
+USN19	L.7462001b1f5ced79	3	if table.getn(Mission.HQsCaptured) == <n> then	n
+USN19	L.aae60e1d94ee48f5	5	table.getn(luaRemoveDeadsFromTable(Mission.Escorts)) <= <n> then	9-n
+USN19	L.aae60e1d94ee48f5	9	count(Mission.Escorts)	n
+USN19	L.ed7e8f7b93a2e513	5	table.getn(luaRemoveDeadsFromTable(Mission.Escorts)) <= <n> then	9-n
+USN19	L.ed7e8f7b93a2e513	9	count(Mission.Escorts)	n
+USN20	L.13467d8fa5f7ffe5	2	count(Mission.Airfields)	n
+USN20	L.13467d8fa5f7ffe5	2	count(Mission.Shipyards)	n
+USN20	L.c0075e65b76c21e5	2	count(Mission.HQ)	n-1
+WW2DMST	FE.mtree_ww2dmst_obj_p1	30	this.TimeLimit = <n> * 60	n
+WW2DMST	missionglobals.newmis_dstrait_obj1	30	this.TimeLimit = <n> * 60	n
+WW2DMST	FE.mtree_ww2dmst_obj_s2	80	if bhp < <n> and luaObj_GetSuccess("secondary", 2) == nil	n*100
+WW2DMST	missionglobals.newmis_dstrait_sec2	80	if bhp < <n> and luaObj_GetSuccess("secondary", 2) == nil	n*100
+JM02	L.4424127080e62f0a	2	table.getn(luaRemoveDeadsFromTable(Mission.DDs)) <= <n>	4-n
+JM02	L.4424127080e62f0a	4	count(Mission.DDs)	n
+JM02	L.9e7b06a1523a218f	4	count(Mission.DDs)	n
+JM02	L.30a703985ef56773	4	Countdown("Search for the missing G3M Nells at their last location!", 2, <n>, "FailurePrim1")	n/60
+JM02	L.bee8d8b699fa24c1	6	Countdown("Search for Force Z!", 2, <n>, "FailurePrim3")	n/60
+JM02	L.e9e5e567f674ac67	2	table.getn(luaRemoveDeadsFromTable(Mission.DDs)) <= <n>	4-n
+CRIJNE	L.2acf0b79e873896c	1.3	Mission.DetectionDistanceMeters = <n>	n/1000
+CRIJNE	L.66842c6464fc38bc	1.3	Mission.DetectionDistanceMeters = <n>	n/1000
+CRIJNE	L.9b8d2d1c1e84a1d3	1.3	Mission.DetectionDistanceMeters = <n>	n/1000
+CRIJNE	L.9b8d2d1c1e84a1d3	0.7	Mission.DetectionDistanceMeters = <n>	n/1852
+ALT01	L.7094804f0aedc561	40	if hp < <n> then	n*100
+ALT01	L.b719fb151f7d7051	40	if hp < <n> then	n*100
+EMPFL	L.1751eaaba256ccb2	2	if capCount == <n> then	n
+EMPFL	L.1751eaaba256ccb2	1	if table.getn(luaRemoveDeadsFromTable(Mission.Troops)) == <n> then	n+1
+EMPFL	L.1751eaaba256ccb2	4	count(Mission.Troops)	n
+EMPFL	L.f1cd9fefcf691dd2	2	if capCount == <n> then	n
+EMPFL	L.f1cd9fefcf691dd2	1	if table.getn(luaRemoveDeadsFromTable(Mission.Troops)) == <n> then	n+1
+EMPFL	L.f1cd9fefcf691dd2	4	count(Mission.Troops)	n
+EMPFL	L.2338c5ca2ba8878b	6	count(Mission.UKBB)	n
+EMPFL	L.4c56d01cdeacf726	6	count(Mission.UKBB)	n
+EMPFL	L.95da21e85747d3d9	6	count(Mission.InitAttackers)	n
+EMPFL	L.6d84122cf6e5b394	4	count(Mission.UKCV)	n
+EMPFL	L.9d94706d8ebfb6e8	4	count(Mission.UKCV)	n
+EMPFL	L.a94569ee40f477a3	2	if capCount == <n> then	n
+ESMP01	L.0b7327090305a3c9	12	Countdown("Locate and destroy the US carrier", 1, <n>, "luaMissionFailed")	n/60
+ESMP01	L.bfa8f1ef3df8f086	1	if table.getn(luaRemoveDeadsFromTable(Mission.JPCV)) == <n> then	n+1
+ESMP02	L.bfa8f1ef3df8f086	1	if table.getn(luaRemoveDeadsFromTable(Mission.Carriers)) == <n> then	n+1
+ESMP01	L.d18e6d19a4ee2d14	45	if GetHpPercentage(Mission.Yorktown) <= <n> then	n*100
+ESMP01	L.8347d95249626418	5	if Mission.FleetShipsSunk >= <n> and	n
+ESMP01	L.a0069a601d980fa9	5	if Mission.FleetShipsSunk >= <n> and	n
+ESMP01	L.a8b2bc6b7efa1b63	5	if Mission.FleetShipsSunk >= <n> and	n
+JM04	L.f5efe7e9aea5d725	2	count(Mission.RadarTargets)	n-1
+JM04	L.74f29b9f4b381b8a	50	if GetHpPercentage(Mission.Lexington) == <n> and not luaObj_GetSuccess("primary",2)	n*100
+JM05	L.cc2b5f9b581cc7a1	5	count(Mission.Sec2Bunkers)	n
+JM05	ijn05.obj_s1	5	count(Mission.Sec2Bunkers)	n
+JM05	L.fd669149c4f31f0d	2	scene	Zuikaku and Shokaku, one lost = failed (2700)
+JM06	ijn06.obj_s3	24	Countdown("ijn06.obj_s3", 1, <n>, "luaJM6MessageTransmitted")	n
+JM06	ijn06.obj_p3	5	count(Mission.EscortTemplate)	n
+JM06	L.e45d17eeef9f448c	2	count(Mission.CargoEscort)	n-2
+JM07	ijn07.obj_p1	3	count(Mission.Airfields)	n
+JM07	L.9c610719a67aa00a	3	count(Mission.Airfields)	n
+JM07	L.a9929e94042b84c0	2	count(Mission.HQs)	n
+JM07	L.a9929e94042b84c0	4	count(Mission.HiddenYama)	n-1
+JM07	L.a9929e94042b84c0	1	if table.getn(luaRemoveDeadsFromTable(Mission.Troops)) == <n> then	n+1
+JM07	L.1e5b072cdb816851	2	count(Mission.HQs)	n
+JM07	L.e1e804dfecd7f954	4	count(Mission.USCV)	n
+JM07	L.3c259a4f8c2dd54e	9	count(Mission.OilTanks)	n
+ESMP02	L.4042eceb0b4e63c8	3	count(Mission.Airfields)	n
+ESMP02	L.2d7eea950395b91e	3	if Mission.SubTimeAlive < <n>*60 then	n
+ESMP02	L.d1eafed81dadfc9f	4	if table.getn(luaRemoveDeadsFromTable(Mission.Carriers)) == <n> then	n
+WW2SAVO	FE.mtree_ww2savo_obj_p1	3	if sunk >= <n> and not this.ThreeAt then	n
+WW2SAVO	FE.mtree_ww2savo_obj_p1	5	if sunk >= <n> then	n
+WW2SAVO	FE.mtree_ww2savo_obj_p1	40	this.TimeLimit = <n> * 60	n
+WW2SAVO	missionglobals.newmis_savo_obj1	3	if sunk >= <n> and not this.ThreeAt then	n
+WW2SAVO	missionglobals.newmis_savo_obj1	5	if sunk >= <n> then	n
+WW2SAVO	missionglobals.newmis_savo_obj1	40	this.TimeLimit = <n> * 60	n
+WW2SAVO	FE.mtree_ww2savo_obj_s2	5	if sunk >= <n> then	n
+WW2SAVO	FE.mtree_ww2savo_obj_s2	4	t - this.ThreeAt >= <n> then	n/60
+WW2SAVO	missionglobals.newmis_savo_sec2	5	if sunk >= <n> then	n
+WW2SAVO	missionglobals.newmis_savo_sec2	4	t - this.ThreeAt >= <n> then	n/60
+ESMP03	L.825f69321f1b752f	2	scene	Hornet and Enterprise are the only US carriers
+ESMP03	L.c055af7677a114d5	1	scene	not tested by the script (fault)
+ESMP03	L.f1767714a68d2545	1	scene	not tested by the script (fault)
+ESMP03	L.b935a2c0dd4c4f42	50	if Mission.ShotDown > <n> then	n+1
+ESMP03	L.4c0c9aa955d55e91	20	if GetHpPercentage(Mission.Hornet) <= <n> then	n*100-1
+ESMP03	L.ccb3414330590e02	20	if GetHpPercentage(Mission.Enterprise) <= <n> and not Mission.EnterpriseRetreating	n*100-1
+JM08	ijn08.obj_p1	11	count(Mission.LandShips)	n
+JM08	ijn08.obj_p2	11	count(Mission.LandShips)	n
+JM08	ijn08.obj_p3	3	luaDelay(luaBomberWave<n>, 180)	n
+JM09	L.eb3fa07614b82148	5	Reinforcements will arive in: ", 1, <n>, "luaPh2FadeOut")	n/60
+JM09	L.1a72959f467d109e	2	luaRemoveDeadsFromTable(Mission.CapitalShips)) < <n>	7-n
+JM09	L.ecb90e79f973258a	2	luaRemoveDeadsFromTable(Mission.CapitalShips)) < <n>	7-n
+JM09	ijn09.obj_h1	2	count(Mission.JapBB)	n
+JM09	L.c5b7525d0ffc5c83	2	count(Mission.JapBB)	n
+ESMP04	L.da68a4f4e7ea0cef	4	count(Mission.USNDDs)	n
+ESMP04	L.da68a4f4e7ea0cef	2	scene	USS South Dakota and USS Washington
+ESMP04	L.9842f43be4b128cf	5	luaRemoveDeadsFromTable(Mission.IJNFleet)) < <n>	n
+ESMP04	L.20ae2a79fce4489a	5	luaRemoveDeadsFromTable(Mission.IJNFleet)) < <n>	n
+ESMP04	L.6fc5b443c6d7bf56	25	GetHpPercentage(Mission.Kirishima) < <n>	n*100
+ESMP04	L.cc16e4ed302d32a6	25	GetHpPercentage(Mission.Kirishima) < <n>	n*100
+ESMP04	L.d6eeb54c650f2817	1	scene	one hit event completes it, l.695-700
+WW2TASS	FE.mtree_ww2tass_obj_p1	2	if ko >= <n> and not this.TwoAt	n
+WW2TASS	FE.mtree_ww2tass_obj_p1	5	if ko >= <n> then	n
+WW2TASS	FE.mtree_ww2tass_obj_p1	35	this.TimeLimit = <n> * 60	n
+WW2TASS	FE.mtree_ww2tass_obj_p2	4	if lost >= <n> then	n-1
+WW2TASS	FE.mtree_ww2tass_obj_p2	8	scene	8 own destroyers
+WW2TASS	FE.mtree_ww2tass_obj_s1	1	if sunk >= <n> and	n
+WW2TASS	FE.mtree_ww2tass_obj_s2	1	if lost >= <n> and	n-1
+WW2TASS	missionglobals.newmis_tassa_obj1	2	if ko >= <n> and not this.TwoAt	n
+WW2TASS	missionglobals.newmis_tassa_obj1	5	if ko >= <n> then	n
+WW2TASS	missionglobals.newmis_tassa_obj1	35	this.TimeLimit = <n> * 60	n
+WW2TASS	missionglobals.newmis_tassa_obj2	4	if lost >= <n> then	n-1
+WW2TASS	missionglobals.newmis_tassa_obj2	8	scene	8 own destroyers
+WW2TASS	missionglobals.newmis_tassa_sec1	1	if sunk >= <n> and	n
+WW2TASS	missionglobals.newmis_tassa_sec2	1	if lost >= <n> and	n-1
+JM12	ijn11.obj_p1	4	if CapCount == <n> and	n
+JM12	ijn11.obj_p1	1	luaRemoveDeadsFromTable(Mission.Transports)) == <n>	n+1
+JM12	ijn11.obj_p1	4	count(Mission.Transports)	n
+JM12	L.4b02d8a14e28877d	1	luaRemoveDeadsFromTable(Mission.Transports)) == <n>	n+1
+JM12	L.4b02d8a14e28877d	4	count(Mission.Transports)	n
+JM12	L.0f46749ec8a63bdb	4	if CapCount == <n> and	n
+JM12	L.92d2f937ff5293c7	15	count(Mission.FleetTmpl)	n
+JM12	L.ccbfb32bdea13db0	4	if CapCount == <n> and	n
+JM12	L.6b00c09e52504e30	4	if CapCount == <n> and	n
+JM12	L.e22d33ccd6339c49	4	if CapCount == <n> and	n
+JM12	L.777843f2cd2ead5c	4	if CapCount == <n> and	n
+JM13	L.7d6e1f5472b5bef3	4	luaDelay(luaBomberWave<n>, 120)	n
+JM13	L.7d6e1f5472b5bef3	2	scene	Eagle and Independence, the two carriers of CarrierFleet
+JM13	L.7d6e1f5472b5bef3	6	count(Mission.LandShips)	n
+JM13	L.8185ae902054d670	4	luaDelay(luaBomberWave<n>, 120)	n
+JM13	L.202662dbdbed061e	2	scene	Eagle and Independence, the two carriers of CarrierFleet
+JM13	L.13055e7c21c064bf	6	count(Mission.LandShips)	n
+JM13	L.0319ed2f3df02b40	3	["z"] = 0}, <n>, PARTY_ALLIED, "own")	n/1000
+JM13	L.0f208a28712f800a	6	count(Mission.LandShips)	n
+JM13	L.0f208a28712f800a	3	["z"] = 0}, <n>, PARTY_ALLIED, "own")	n/1000
+JM14	L.bb23d489e0eed16b	200	luaGetDistance(Mission.GermanSub,unit) < <n>	n
+JM14	ijn12.obj_p2	200	luaGetDistance(Mission.GermanSub,unit) < <n>	n
+JM14	L.c96729fa3e4e86fe	7	luaRemoveDeadsFromTable(Mission.ConvoyTargets)) <= <n>	12-n
+JM14	L.c96729fa3e4e86fe	12	count(Mission.ConvoyTargets)	n
+JM14	L.7e9ccbf7fb66eafb	7	luaRemoveDeadsFromTable(Mission.ConvoyTargets)) <= <n>	12-n
+JM14	L.7e9ccbf7fb66eafb	12	count(Mission.ConvoyTargets)	n
+JM14	L.67a8dad885595e6d	20	before being spotted!", 2, <n>, "FailurePrim3")	n/60
+JM14	L.24482a9b17d5961c	7	luaRemoveDeadsFromTable(Mission.ConvoyTargets)) <= <n>	12-n
+JM14	L.a7e590efa226a8ee	3	scene	Hermione, Trinidad, Black Prince
+JM14	L.dfef1ed330c17abc	4	count(Mission.Escorts)	n
+JM14	L.dfef1ed330c17abc	7	luaRemoveDeadsFromTable(Mission.ConvoyTargets)) <= <n>	12-n
+JM15	L.f27a84355db01299	7	count(Mission.ConvoyTargets)	n
+JM15	L.f27a84355db01299	1	luaRemoveDeadsFromTable(Mission.APs)) == <n>	n+1
+JM15	L.f27a84355db01299	6	scene	AP 01 to AP 06, l.274-279
+JM15	L.f27a84355db01299	12	reinforcements arrive!!", 1, <n>, "Prim5Victory")	n/60
+JM15	L.743c6071b8e9ec96	7	count(Mission.ConvoyTargets)	n
+JM15	L.2f1bb3f71fe4a5d9	1	luaRemoveDeadsFromTable(Mission.APs)) == <n>	n+1
+JM15	L.2f1bb3f71fe4a5d9	6	scene	AP 01 to AP 06, l.274-279
+JM15	L.10ac0ecd62f9a5b4	4	count(Mission.CapitalTargets)	n
+JM15	L.365ee4ea5652052b	12	reinforcements arrive!!", 1, <n>, "Prim5Victory")	n/60
+JM15	L.1e0ee2cf6f4909ff	1	scene	B1 or C1 dead, l.2471
+JM15	L.1e0ee2cf6f4909ff	2	scene	New Mexico and Mississippi
+IJN31	L.2af1e9a671533137	4	if CapCount == <n> then	n
+IJN31	L.2c68c889834b54a4	4	count(Mission.Finale)	n-8
+IJN31	L.2c68c889834b54a4	8	count(Mission.Finale)	n-4
+IJN31	L.42423d494e5165ac	4	luaRemoveDeadsFromTable(Mission.JapCapitalShips)) <= <n>	n+1
+IJN31	L.3de7a1b33009e01e	100	if sd >= <n> then	n
+IJN31	L.4b02d8a14e28877d	1	luaRemoveDeadsFromTable(Mission.JapTrans)) == <n>	n+1
+IJN31	L.4b02d8a14e28877d	4	count(Mission.JapTrans)	n
+JM16	L.47a9cbbf3875c7d3	3	scene	Iowa, Winsconsin, Tennessee, l.969
+JM16	ijn14.obj_p2	27	count(Mission.Blocade)	n
+JM16	L.3fcc77ab0ba8de08	3	scene	Iowa, Winsconsin, Tennessee, l.969
+JM16	L.c368af817da7a271	20	Mission.CountDownTimeLeft = <n>	n/60
+JM16	ijn14.obj_s1	20	Mission.CountDownTimeLeft = <n>	n/60
+JM16	L.17648530ac346faf	6	count(Mission.SecCarriers)	n
+ESMP05	L.5e08ba513cf14f42	3	for i = 1,<n> do local idx = random	n
+ESMP05	L.a7539719f6034820	3	for i = 1,<n> do local idx = random	n
+ESMP05	L.295f49b1ffa4a9b4	3	if totalcv-alivecv > <n> then	n
+IJN36	L.57ec7c2a4d4be886	2	count(Mission.PrimFourTable)	n
+IJN36	L.f9ca01a49b25eb4c	40	if Mission.AvgHP <= <n> then	n*100
+IJN36	L.382786ebb22697eb	40	if Mission.AvgHP <= <n> then	n*100
+IJN36	L.27f07bfdfe639592	26	count(Mission.USRight)	n*2
+IJN36	L.284f1715c9386e39	26	count(Mission.USRight)	n*2
+IJN36	L.c9bd400f4ad1d4fb	150	if sd >= <n> then	n
+IJN36	L.34afc78de877f72f	150	if sd >= <n> then	n
+IJN36	L.42ab4c2471eeed86	7	Mission.HiddenNum = shipCount - <n>	n-1
+IJN37	L.d9ec006b4e7a2769	2	luaRemoveDeadsFromTable(Mission.CapitalShips)) <= <n>	4-(n+1)
+IJN37	L.d9ec006b4e7a2769	4	count(Mission.CapitalShips)	n
+IJN37	L.4bd0b925d7aab8b5	2	luaRemoveDeadsFromTable(Mission.CapitalShips)) <= <n>	4-(n+1)
+IJN37	L.da711cdd5a76bb50	2	luaRemoveDeadsFromTable(Mission.CapitalShips)) <= <n>	n+1
+IJN37	L.019061978c863014	6	count(Mission.WarshipRow)	n-8
+IJN37	L.019061978c863014	8	count(Mission.WarshipRow)	n-6
+ESMP06	L.a0ceaa4b5379ffcc	3	luaRemoveDeadsFromTable(Mission.IJNFleet)) > <n>	n
+ESMP07	L.352638422097fdce	1	scene	loop over the 2 battleships, the first one within 500 wins, l.615-618
+ESMP07	L.352638422097fdce	2	count(Mission.BBs)	n
+ESMP07	L.74f1fc96a750ef76	5	if allships - aliveships > <n> then	n
+IJN38	L.358f5f387933cde8	3	count(Mission.CapitalShips)	n-2
+IJN38	L.358f5f387933cde8	2	count(Mission.CapitalShips)	n-3
+IJN38	L.0031b4f0b855a079	3	count(Mission.CapitalShips)	n-2
+IJN38	L.0031b4f0b855a079	2	count(Mission.CapitalShips)	n-3
+IJN38	L.30d1ffef51182065	8	scene	Essex1-6, Yorktown, Enterprise, l.1111-1196
+IJN38	L.30d1ffef51182065	4	luaRemoveDeadsFromTable(Mission.JapCV)) <= <n>	7-(n+1)
+IJN38	L.30d1ffef51182065	7	count(Mission.JapCV)	n
+IJN38	L.b6ce60cfc682b3b1	8	scene	Essex1-6, Yorktown, Enterprise, l.1111-1196
+IJN38	L.603281f95a5c822b	8	scene	Essex1-6, Yorktown, Enterprise, l.1111-1196
+IJN38	L.efe3e04e7013504d	4	luaRemoveDeadsFromTable(Mission.JapCV)) <= <n>	7-(n+1)
+IJN38	L.b7993d10299ce2b3	4	luaRemoveDeadsFromTable(Mission.JapCV)) <= <n>	7-(n+1)
+IJN38	L.8f077d4dbea72853	6	count(Mission.SecTrgs)	n
+IJN38	L.a95f507ba17aef6f	4	count(Mission.InitConvoy)	n
+ESMP08	L.87107bbc0d5a16de	15	count(Mission.USNFleet)	n
+ESMP08	L.b9a41d8e4d8a2b19	2	if Mission.CarriersAlive < <n> then	n
+ESMP08	L.b9a41d8e4d8a2b19	4	count(Mission.IJNCarriers)	n
+ESMP08	L.b8e913362ef5664b	3	count(Mission.USNBattleships)	n
+ESMP08	L.b8e913362ef5664b	10.5	if luaGetDistance(unit, unit2) < <n> then	n/1000
+ESMP09	L.622ed923470faf19	6	count(Mission.CVs)	n
+ESMP09	L.c70b19b0cdc46be5	6	count(Mission.CVs)	n
+ESMP09	L.c70b19b0cdc46be5	4	tostring(Mission.CarriersRemaining).."/<n>"	n
+ESMP09	L.c70b19b0cdc46be5	60	Countdown("Sink the US carriers before reinforcements arrive", 0, 60*<n>,	n
+ESMP09	L.3ece6ccdc81bcc5a	4	tostring(Mission.CarriersRemaining).."/<n>"	n
+ESMP09	L.3ece6ccdc81bcc5a	60	Countdown("Sink the US carriers before reinforcements arrive", 0, 60*<n>,	n
+ESMP09	L.acd397d25a78f6c1	7	count(Mission.DDs)	n
+ESMP09	L.6955651225357adb	35	Mission.AvgHP <= <n>	n*100
+ESMP10	L.43cb463b073bf11d	8	count(Mission.SanJoseForce)	n
+HRV	L.88c447e5b6789c75	10	count(Mission.FletcherWave)	n
+HRV	L.c81a599dbc4ce1b9	3	count(Mission.CBGang)	n
+HRV	L.d38eb2265b2aadb9	3	if CapCount == <n> then	n
+HRV	L.3de7a1b33009e01e	100	if sd >= <n> then	n
+HRV	L.3c66b400e87d077c	100	if sd >= <n> then	n
+YAMA	L.41a557180bef781c	2	luaRemoveDeadsFromTable(Mission.AnothaTable)) < <n>	n
+YAMA	L.3542e77213c02ec7	2	luaRemoveDeadsFromTable(Mission.AnothaTable)) < <n>	n
+YAMA	L.dba32a8a3cc9cc2f	200	if sd >= <n> then	n
+YAMA	L.115ef783fd4a791e	6	luaRemoveDeadsFromTable(Mission.CargoShips)) < <n>	n
+YAMA	L.115ef783fd4a791e	9	count(Mission.CargoShips)	n
+ESMP11	L.67b8fbc0b350aef3	6	count(Mission.BattleshipsTMPL)	n
+WW2RPLT	FE.mtree_ww2rplt_obj_p2	3	count(RN)	n
+WW2RPLT	FE.mtree_ww2rplt_obj_p2	2	scene	the mission is lost with the second cruiser (fail_lost)
+WW2RPLT	FE.mtree_ww2rplt_obj_p3	22	contact_range = <n>,	n/500
+WW2RPLT	FE.mtree_ww2rplt_hhint1	3	count(RN)	n
+WW2RPLT	missionglobals.mk_rplate_obj_p2	2	scene	the mission is lost with the second cruiser (fail_lost)
+WW2RPLT	missionglobals.mk_rplate_obj_p2	3	count(RN)	n
+WW2RPLT	missionglobals.mk_rplate_obj_p3	22	contact_range = <n>,	n/500
+USNRM01	L.f80cdf8637e22d9d	3	count(Mission.FinalSquadTable)	n
+USNRM01	L.779920fd5d35c884	3	count(Mission.FinalSquadTable)	n
+USNRM01	L.0070c3847e28589a	15	elseif sd > <n> and	n+1
+USNRM01	L.7947b218fdea3f99	15	elseif sd > <n> and	n+1
+LOMP01	L.9b27ca870f7a9cf1	1	luaRemoveDeadsFromTable(Mission.BBs)) == <n> then luaObj_Failed("primary",1)	n+1
+LOMP01	L.9b27ca870f7a9cf1	2	luaRemoveDeadsFromTable(Mission.BBs)) == <n> then luaObj_Completed("secondary",1)	n
+LOMP01	L.f4e95329c39384b6	1	luaRemoveDeadsFromTable(Mission.BBs)) == <n> then luaObj_Failed("primary",1)	n+1
+LOMP01	L.a5880e0230996514	2	luaRemoveDeadsFromTable(Mission.BBs)) == <n> then luaObj_Completed("secondary",1)	n
+USNSY	L.81b830c3e53580eb	20	count(Mission.JapRaid)	n-1
+USNSY	L.81b830c3e53580eb	2	luaRemoveDeadsFromTable(Mission.KeyHarborUnits)) < <n>	n/2
+USNSY	L.1a911648126c0b1f	4	Mission.HarborNum = Mission.HarborNum - <n>	n
+USNSY	L.b7ea29880fc9e3c3	4	Mission.HarborNum = Mission.HarborNum - <n>	n
+USNSY	L.ba76e55c615d6c44	8	luaRemoveDeadsFromTable(Mission.HarborPTs)) < <n>	n
+USN02	L.b73b959a6e824f87	8	count(Mission.EnemyDestroya)	n
+USN02	L.b55f416548af1212	8	count(Mission.EnemyDestroya)	n
+USN02	L.bd82caa0bf18ff67	2	count(Mission.HiddenTrgs)	n
+USN04	L.e7a33d37ea2aa851	2	luaRemoveDeadsFromTable(Mission.USCVs)) <= <n> then	n+1
+USN04	L.e60c9711b638e76e	2	luaRemoveDeadsFromTable(Mission.USCVs)) <= <n> then	n+1
+USN04	L.c50169cad80dff1c	2	count(Mission.IJNCVs)	n
+USN04	L.f1fc09e0d5f161f0	50	Mission.ZuikakuHP <= <n> or	n
+USN04	L.d22b53b726f67637	20	Mission.ZuikakuHP <= <n> and Mission.ShokakuHP <= 20.0	n
+USN04	L.62f49bc308407bb2	1	Mission.Difficulty == <n> then local line1 = "Damage one of the"	n+1
+USN04	L.0564cbde19ed20bb	2	count(Mission.IJNCVs)	n
+USN05	L.c52b9f974d783d92	3	Mission.AttackWaves < <n> then	n
+USN05	L.c52b9f974d783d92	3	luaRemoveDeadsFromTable(Mission.Airfields)) < <n> then	n
+USN05	L.0110782d1dfc4fb9	3	Mission.AttackWaves < <n> then	n
+USN05	L.0110782d1dfc4fb9	3	luaRemoveDeadsFromTable(Mission.Airfields)) < <n> then	n
+USN05	L.493b9bdbcebe0921	3	luaRemoveDeadsFromTable(Mission.USCV)) < <n> then	n
+USN05	L.b509a16254a44bbd	3	luaRemoveDeadsFromTable(Mission.USCV)) < <n> then	n
+USN05	L.988fe72620571d76	50	if sd >= <n> then	n
+USN05	L.d814ee7d8c4d5202	50	if sd >= <n> then	n
+LOMP03	L.5ea33e65fd1390ad	1	luaRemoveDeadsFromTable(Mission.MidwayTargets)) == <n> then	n+1
+LOMP03	L.5ea33e65fd1390ad	4	count(Mission.MidwayTargets)	n
+LOMP03	L.5ea33e65fd1390ad	3	count(Mission.Airfields)	n
+LOMP03	L.5ea33e65fd1390ad	1	scene	one shipyard: FindEntity("Shipyard 02") (344, 350)
+LOMP03	L.93a4314c482aab49	1	luaRemoveDeadsFromTable(Mission.MidwayTargets)) == <n> then	n+1
+LOMP03	L.93a4314c482aab49	4	count(Mission.MidwayTargets)	n
+LOMP03	L.3037b2df6f7c8e7f	4	scene	the 4 MotherShips of Mission.IJNFleetTMPL: Akagi, Kaga, Hiryu, Soryu (385-388, 859)
+LOMP03	L.54638046629da035	4	scene	the 4 MotherShips of Mission.IJNFleetTMPL: Akagi, Kaga, Hiryu, Soryu (385-388, 859)
+LOMP03	L.8cc41b0b3f8b60b0	1	luaRemoveDeadsFromTable(Mission.USCarriers)) == <n> then	n+1
+LOMP03	L.12651efb6b1acdd9	4	count(Mission.MidwayTargets)	n
+USNMD	L.e2f3934d083e9de4	1	luaRemoveDeadsFromTable(Mission.Airfields)) == <n> then	n+1
+USNMD	L.e2f3934d083e9de4	3	count(Mission.Airfields)	n
+USNMD	L.a1305989f0d0889d	1	luaRemoveDeadsFromTable(Mission.Airfields)) == <n> then	n+1
+USNMD	L.a1305989f0d0889d	3	count(Mission.Airfields)	n
+USNMD	L.6b334faa70a5e9ba	2	luaRemoveDeadsFromTable(Mission.USBB)) < <n> then	n
+USNMD	L.a771d3e0aadcdfe6	2	luaRemoveDeadsFromTable(Mission.USBB)) < <n> then	n
+USNMD	L.ac0578ca477d5b2e	2	luaRemoveDeadsFromTable(Mission.USBB)) < <n> then	n
+USNMD	L.ade08f95c4b73ce1	2	count(Mission.BBTrgs)	n
+USNMD	L.fecda22e81a0dd58	5	luaRemoveDeadsFromTable(Mission.USCV)) < <n> then	n
+USDA	L.f5791f1023e08cd2	1	luaRemoveDeadsFromTable(Mission.DMTable)) < <n> then	4-n
+USDA	L.0b23cf1e2dc5e046	1	luaRemoveDeadsFromTable(Mission.HizenGrp)) < <n> then	4-n
+USDA	L.0b23cf1e2dc5e046	3	count(Mission.HizenGrp)	n
+USDA	L.bff301912c30702b	1	luaRemoveDeadsFromTable(Mission.HizenGrp)) < <n> then	4-n
+LOMP04	L.0983bce32b85bb6b	3	count(this.PlayerFleet)	n
+PRCP01	usn03.obj_p1	2	if Mission.activeSquads == <n> then	n
+PRCP01	usn03.obj_p1	5	Mission.Timer = GameTime() + <n>	n/60
+LOMP05	L.5c5d0507dc0a5b7e	2	if Mission.CarriersSunk >= <n> then	n
+LOMP05	L.fe1b70bc8ba29824	2	if Mission.CarriersSunk >= <n> then	n
+LOMP05	L.b92d935a647f50ce	2	Countdown("Torpedo the abandoned USS Hornet within 2 minutes", 1, <n>,	n/60
+LOMP05	L.b3cbcc6b9dbb7d09	50	if Mission.ShotDown > <n> then	n+1
+LOMP05	L.ec2f9e74bccbccda	50	if Mission.ShotDown > <n> then	n+1
+PRCP02	L.f71aed939a9315d4	4	luaDelay(CheckPrimObjective1, <n>)	n/60
+PRCP02	L.496440dd33deb639	3	count(Mission.AssaultUnit)	n
+PRCP02	L.900da5b7301b12fb	3	count(Mission.AssaultUnit)	n
+PRCP02	L.ffcf290613499f5a	6	count(Mission.Targets)	n
+PRCP02	L.feabd0c03a485569	20	GetHpPercentage(Mission.Hiyo) < <n> or	n*100
+PRCP02	L.9f7180303f7df56c	2	scene	the script names the two minesweepers: Zane and Trever (639-640, 755)
+PRCP02	L.268110d5443d7078	2	luaRemoveDeadsFromTable(Mission.SecTargets)) <= <n> then	6-n
+LOMP06	L.e88c53ca1aaf96c9	2	count(Mission.Crucials)	n
+LOMP06	L.4fcaf297993f655c	2	count(Mission.Crucials)	n
+LOMP06	L.e446befdc4f335dc	2	count(Mission.Crucials)	n
+LOMP06	L.59fd68c775a0fba9	12	count(Mission.Cargos)	n-1
+USNC2	L.712465a321ef9d56	2	count(Mission.JapCV)	n
+USNC2	L.6ecbe9024c8b873b	2	count(Mission.JapCV)	n
+USNC2	L.6e83a63f5be0a0ac	5	count(Mission.JapTransports)	n
+USNC2	L.988fe72620571d76	50	if sd >= <n> then	n
+USNAS	L.e5a80616912ff3f3	1	scene	fails when no transport is left (525)
+USNAS	L.e5a80616912ff3f3	6	scene	5 transports + the hospital ship, all of class type Cargo (286-288)
+USNAS	L.6ae2bf3642c543bd	4	Mission.ShinPhaseDelay = <n>	n/60
+USNAS	L.6ae2bf3642c543bd	1	scene	fails when no transport is left (603)
+USNAS	L.0c11f0e5c5343793	5	scene	4 Akizuki + 1 submarine chaser go into ShinanoEscorts (911-947)
+USNAS	L.f0ab18751273b6f6	2	scene	2 Maru in HiddenGrp
+USNAS	L.5333442ecbddf406	1	scene	fails when no transport is left (525)
+USNAS	L.aaa4aa50c0c66866	1	scene	fails when no transport is left (603)
+LOMP07	L.35c7bc3bffcddd14	2	scene	AsakaGroup: Asaka Maru and Sakito Maru (532)
+LOMP07	L.ae6748b9b80e8f68	1	luaRemoveDeadsFromTable(Mission.Cruisers)) == <n>	n+1
+LOMP08	L.9b0570f38f5e5cb4	2	scene	2 Betty flights of one plane (503-508)
+LOMP08	L.9b0570f38f5e5cb4	3	count(Mission.Cargos)	n
+LOMP08	L.680e88c5fed54a5e	15	Countdown("Reach the navigation point", 1, <n>, "luaMissionFailed")	n/60
+LOMP08	L.5dded243601e4b6d	1	scene	fails when no plane is left (655)
+LOMP08	L.375b7d3436a7de2d	2	scene	2 Betty flights of one plane (503-508)
+LOMP08	L.15c384d87e5242b9	3	count(Mission.Cargos)	n
+LOMP08	L.15c384d87e5242b9	3	Mission.CargoBombers = <n>	n+1
+LOMP08	L.8113370c04a0f28c	100	if pos.y > <n> then	n*2
+LOMP08	L.d9a100fe834ac86c	100	if pos.y > <n> then	n*2
+LOMP08	L.d96ede69d8468b45	6	scene	2 Zero flights of 3 planes
+USNCH	L.7262cf0172c7db90	12	count(Mission.BlockadeA)	n*3
+USNCH	L.9c8140045f5397f6	12	count(Mission.BlockadeA)	n*3
+USNCH	L.3eeaa73ae272e1d3	35	count(Mission.HiddenConvoy)	n
+USNCH	L.409a028a41020675	2	count(Mission.JapAF)	n
+USNCH	L.409a028a41020675	2	scene	carriers Katsuragi and Unryu (1129-1130)
+USNCH	L.f1264961486d910d	35	count(Mission.HiddenConvoy)	n
+USNCH	L.ade1f0ac5fb9d8c7	2	count(Mission.JapAF)	n
+USNCH	L.ade1f0ac5fb9d8c7	2	scene	carriers Katsuragi and Unryu (1129-1130)
+USNCH	L.4cac9336be0ca31f	2	count(Mission.JapHQ)	n
+PRCP03	usn07.obj_p1	1	scene	fails only when both ships of Carriers (847) are lost
+PRCP03	usn07.obj_p1	1	scene	fails only when both ships of Support (1002) are lost
+PRCP03	usn07.obj_p1	1	scene	fails only when both ships of DDs (1333) are lost
+PRCP03	usn07.obj_p2	4	luaRemoveDeadsFromTable(Mission.AP)) < <n> then	n
+PRCP03	usn07.obj_p2	7	count(Mission.Transports)	n
+PRCP03	L.11c66da8358674d1	1	scene	fails only when both ships of Carriers (847) are lost
+PRCP03	L.11c66da8358674d1	2	count(Mission.Carriers)	n
+PRCP03	L.46a211a97d4ec61c	1	scene	fails only when both ships of Support (1002) are lost
+PRCP03	L.46a211a97d4ec61c	2	count(Mission.Support)	n
+PRCP03	L.83249102ca17e4f2	1	scene	fails only when both ships of DDs (1333) are lost
+PRCP03	L.83249102ca17e4f2	2	count(Mission.DDs)	n
+PRCP03	L.50a9465c6a4b0539	4	luaRemoveDeadsFromTable(Mission.AP)) < <n> then	n
+PRCP03	L.50a9465c6a4b0539	7	count(Mission.Transports)	n
+PRCP03	L.3343ea41a1f382f2	2	count(Mission.Carriers)	n
+PRCP03	L.5ea26f52d324e7c7	2	count(Mission.Support)	n
+PRCP03	L.3badae30a86c8029	2	count(Mission.DDs)	n
+PRCP03	L.107397fc0dbe0fea	2	count(Mission.DDs)	n
+USNFJ	L.2662b674ae4a0fb8	200	if dist < <n> then	n
+USNFJ	L.15365e166db5dd2b	200	if dist < <n> then	n
+USNFJ	L.fdf41be4631bf8bc	200	if dist < <n> then	n
+USNFJ	L.457e8b166bcee302	3	luaRemoveDeadsFromTable(Mission.USCV)) < <n> then	n
+USNFJ	L.6287162cb384bbdf	4	count(Mission.JapHQs)	n
+USNFJ	L.6287162cb384bbdf	1.5	if dist < <n> then	n/1000
+USNFJ	L.6287162cb384bbdf	1	luaRemoveDeadsFromTable(Mission.Troops)) == <n> then	n+1
+USNFJ	L.6287162cb384bbdf	4	count(Mission.Troops)	n
+USNFJ	L.e7ff43db0cba846e	4	count(Mission.JapHQs)	n
+USNFJ	L.e7ff43db0cba846e	1.5	if dist < <n> then	n/1000
+USNFJ	L.e892dd0f6a02c804	41	count(Mission.LandInstallations)	n
+USNSS	L.dbec23dc2954f390	2	luaRemoveDeadsFromTable(Mission.Troops)) < <n> then	n
+USNSS	L.dbec23dc2954f390	4	count(Mission.Troops)	n
+USNSS	L.f82633537250fe7f	6	if Mission.LocsSecured == <n> then	n
+USNSS	L.d236d60d47b1ffc6	6	if Mission.LocsSecured == <n> then	n
+USNSS	L.594dd6209d236a32	2	scene	HiryuGang and IbukiGang (509)
+USNSS	L.594dd6209d236a32	17	count(Mission.HiryuGang)	n+8
+USNSS	L.b5a3acdf889c5c19	3	count(Mission.JapAFs)	n
+USNSS	L.e96e1fced0f6a8ca	200	GetPosition(Mission.I400), <n>, PARTY_ALLIED, "own")	n
+USNSS	L.21d3d86ffc5c9694	2	luaRemoveDeadsFromTable(Mission.Troops)) < <n> then	n
+USNCV	L.5a8b61c88862170c	5	count(Mission.CaptitalShipsTrgs)	n
+USNCV	L.5a8b61c88862170c	2	if Mission.AttackWaves == <n> then	n
+USNCV	L.6165b32443bb227c	12	if Mission.CapitalNum <= <n> then	n+1
+USNCV	L.6165b32443bb227c	7	luaRemoveDeadsFromTable(Mission.USCapitalGang)) <= <n> then	n+1
+USNCV	L.a4464dad6e9c9437	5	count(Mission.HiddenTable)	n
+USNCV	L.d09871a32fe0a976	5	count(Mission.CaptitalShipsTrgs)	n
+USNCV	L.34ebd5ed7b35871e	2	luaRemoveDeadsFromTable(Mission.HornetCapitalGang)) < <n> then	n
+USNCV	L.7c65daabea30eb93	2	if Mission.AttackWaves == <n> then	n
+USNCV	L.477ccd5b056b24e2	7	luaRemoveDeadsFromTable(Mission.USCapitalGang)) <= <n> then	n+1
+USNCV	L.aac27ac48222138d	12	if Mission.CapitalNum <= <n> then	n+1
+USNCV	L.867b0c6f8252a677	5	count(Mission.HiddenTable)	n
+USNCV	L.e435b4aa350f7759	7	luaRemoveDeadsFromTable(Mission.USCapitalGang)) <= <n> then	n+1
+PRCP04	L.431329765ffbc96f	6	count(Mission.IJNCarriers)	n
+PRCP04	usn08.obj_p2	1	scene	objective is shown but never tested (fault)
+USNBR	L.f64f976e94c1c122	20	count(Mission.Kurita)	n
+USNBR	L.514829389fdbed56	2	if Mission.BBNum < <n> then	n
+USNBR	L.2f49ca741f605966	30	if Mission.ShotDown >= <n> then	n
+USNBR	L.aa2b2631b8c18ed4	30	if Mission.ShotDown >= <n> then	n
+USNBR	L.8174214226e6f3c4	3	luaRemoveDeadsFromTable(Mission.USNCLs)) < <n> then	n
+PRCP05	usn09.obj_p1_briefing	3	if table.getn(Mission.CVs) < <n> and	n
+PRCP05	usn09.obj_p1_briefing	6	count(Mission.CVs)	n
+PRCP05	usn09.obj_p1_briefing	2	scene	P5 Nagato group (1650) and P6 Kongo group (1323)
+PRCP05	usn09.obj_p1	3	if table.getn(Mission.CVs) < <n> and	n
+PRCP05	usn09.obj_p1	6	count(Mission.CVs)	n
+PRCP05	usn09.obj_p2	3	count(Mission.PTHangars)	n
+PRCP05	L.db894e3bdddf41b5	8	count(Mission.NagatoTargets)	n
+PRCP05	L.758e6736af1678b5	8	count(Mission.KongoFleet)	n
+PRCP05	usn09.obj_s1	42	count(Mission.Turrets)	n
+PRCP05	L.d72c5bc8f7f74241	3	count(Mission.Fortresses)	n
+PRCP05	usn09.obj_h1	3	count(Mission.Fortresses)	n
+PRCP06	L.7ca82480dfc3f8e5	1	luaRemoveDeadsFromTable(Mission.USCV)) == <n> then	n+1
+PRCP06	L.7ca82480dfc3f8e5	3	count(Mission.USCV)	n
+PRCP06	L.56814874d849c2c2	4	count(Mission.VMB)	n
+PRCP07	L.86ff240db783a0dc	6	count(Mission.AP)	n
+PRCP07	L.b9036c8e79fa14a1	4	count(Mission.AK)	n
+PRCP07	L.39590030388db560	5	Countdown("Defend the position until USS Nautilus arrives!", 1, <n>, "StartScenario2Phase4")	n/60
+PRCP07	L.9df1feebf7f5ebe7	10	count(Mission.Points)	n
+PRCP07	L.f8efa9f9112cab50	6	count(Mission.PT)	n
+PRCP07	L.f8efa9f9112cab50	4	count(Mission.AK)	n
+PRCP07	L.9df1f3ebf7f5d936	100	if luaGetDistance(Mission.PlayerSub4, Mission.Points[1]) < <n> then	n
+FINAL	L.d108565dc5c5c537	4	if Mission.USCapNum < <n> then	n
+FINAL	L.d108565dc5c5c537	10	count(Mission.USNCapitals)	n
+FINAL	L.3196013f67a24a9c	4	if Mission.USCapNum < <n> then	n
+FINAL	L.3196013f67a24a9c	10	count(Mission.USNCapitals)	n
+FINAL	L.59b3248ccd835223	2	luaObj_Add("primary", <n>, Mission.JapWaveTwo)	n-2
+FINAL	L.9b4e4c7c9f748f90	3	if Mission.CruiserNum < <n> then	n
+FINAL	L.9b4e4c7c9f748f90	10	count(Mission.USCruisers)	n
+FINAL	L.603ed71088c8e4b1	2	count(Mission.Airfields)	n
+FINAL	L.72148ecd50a9d380	8	count(Mission.JapSubs)	n
+FINAL	L.23b13ffba9f898f3	200	GetPosition(Mission.Zao), <n>, PARTY_ALLIED	n
+FINAL	L.d06feabff0695b10	4	if Mission.USCapNum < <n> then	n
+FINAL	L.822e23fc7ab8d0e4	3	if Mission.CruiserNum < <n> then	n
+LOMP10	L.4181087963e770ac	5	luaRemoveDeadsFromTable(Mission.SanJoseForce)) <= <n>	8-n
+LOMP10	L.4181087963e770ac	8	count(Mission.SanJoseForce)	n
+LOMP10	L.6683fa588e0f3e85	5	luaRemoveDeadsFromTable(Mission.SanJoseForce)) <= <n>	8-n
+LOMP10	L.6683fa588e0f3e85	8	count(Mission.SanJoseForce)	n
+LOMP10	L.cfd447c2aee77f9e	75	GetHpPercentage(Mission.HQ) < <n>	n*100
+PRCP08	usn12.obj_p1	14	count(this.PrimaryTargets)	n
+PRCP08	usn12.obj_p1	6	this.FirstPhaseTimer = <n>	n
+PRCP08	L.9ab3dddb83bf9ae7	8	this.B29LossLimit = <n>	n-1
+PRCP08	L.9ab3dddb83bf9ae7	15	Mission.B29SumPlanes = Mission.B29SumPlanes + <n>	n*5
+PRCP08	usn12.obj_p2	8	this.B29LossLimit = <n>	n-1
+PRCP08	usn12.obj_p2	15	Mission.B29SumPlanes = Mission.B29SumPlanes + <n>	n*5
+PRCP08	L.273c8e840a6f3bdf	30	count(this.SecondaryObjects)	n
+PRCP08	usn12.obj_s1	30	count(this.SecondaryObjects)	n
+PRCP08	usn12.obj_h1	6	count(this.ConvoyShips)	n
+USNIJ	L.d680b0303c6fb43b	9	scene	JapCV: three groups of 3 carriers of the scene
+USNIJ	L.d680b0303c6fb43b	4	luaRemoveDeadsFromTable(Mission.FreedomGang)) <= <n>	n+1
+USNIJ	L.d680b0303c6fb43b	8	count(Mission.FreedomGang)	n
+USNIJ	L.9a8f96f8d6ed6932	9	scene	JapCV: three groups of 3 carriers of the scene
+USNIJ	L.048bdb8763425575	4	count(Mission.JapBB)	n
+USNIJ	L.048bdb8763425575	12	count(Mission.JapEscorts)	n
+USNIJ	L.8707810ffa372956	4	count(Mission.JapBB)	n
+USNIJ	L.8707810ffa372956	12	count(Mission.JapEscorts)	n
+USNIJ	L.cba25dabd6b969ca	34	count(Mission.Guns)	n
+USNIJ	L.d34594a3a21b1d32	34	count(Mission.Guns)	n
+USNIJ	L.4c34d095c832bb7a	8	count(Mission.FreedomGang)	n
+USNIJ	L.fcc92c4be2520f8c	8	count(Mission.FreedomGang)	n
+USNIJ	L.deee12069a02db86	30	if sd >= <n> then	n
+USNIJ	L.7b4cb598071a40ec	30	if sd >= <n> then	n
+LOMP11	L.8330ebee5c8e3e73	21	luaDelay(luaAnnounceFM2Reinforcements, <n>*60)	n+4+6+4+5
+LOMP11	L.37276ef91832b5a0	21	luaDelay(luaAnnounceFM2Reinforcements, <n>*60)	n+4+6+4+5
+LOMP11	L.c1eb2ee913640c4c	2	count(Mission.LCS)	n
+LOMP11	L.2ab22bec656acdb7	2	count(Mission.LCS)	n
+USNOS	L.1ae3734f005f8ed0	1	scene	noTroops = next(luaRemoveDeadsFromTable(Mission.Troops)) == nil: lost when none is left
+USNOS	L.1ae3734f005f8ed0	6	count(Mission.Troops)	n
+USNOS	L.d500f1a380713cc0	1	scene	noTroops = next(luaRemoveDeadsFromTable(Mission.Troops)) == nil: lost when none is left
+USNOS	L.d500f1a380713cc0	6	count(Mission.Troops)	n
+USNOS	L.94799d7e7f2b579f	1	scene	noTroops = next(luaRemoveDeadsFromTable(Mission.Troops)) == nil: lost when none is left
+USNOS	L.94799d7e7f2b579f	6	count(Mission.Troops)	n
+USNOS	L.750f558ccc2e3b70	3	if capCount == <n> then	n
+USNOS	L.77f98fae41e494ac	3	if capCount == <n> then	n
+USNOS	L.343472ae507f878f	14	Mission.Counts = {<n>,2,1,2}	n+5
+USNOS	L.343472ae507f878f	60	gets here!", 1, <n>, "luaReinTime")	n/60
+USNOS	L.25e91ed4043584af	14	Mission.Counts = {<n>,2,1,2}	n+5
+USNOS	L.25e91ed4043584af	60	gets here!", 1, <n>, "luaReinTime")	n/60
+USNOS	L.bbc9030ccdef05eb	4	count(Mission.JapCV)	n
+USNOS	L.bbc9030ccdef05eb	6	count(Mission.Funryus)	n
+USNOS	L.1d2b0ba20bb8c06e	4	count(Mission.JapCV)	n
+USNOS	L.1d2b0ba20bb8c06e	6	count(Mission.Funryus)	n
+USNOS	L.237a4995f62f66cb	9	count(Mission.Convoy)	n
+USNOS	L.9f8367071ba89c88	11	count(Mission.Forts)	n
+USNOS	L.4f43c0151dd1ea40	11	count(Mission.Forts)	n
+USNOS	L.9e83cd313ce68ffc	2	count(Mission.RadioTowers)	n
+USNOS	L.55030dd2c03e4c1e	2	count(Mission.RadioTowers)	n
+USNOS	L.81837e8719111a35	2	count(Mission.RadioTowers)	n
+TRN1	L.7eb4567783a6012c	3	Mission.DeadEventCargo > <n>	n+1
+TRN3	L.7eb4567783a6012c	3	Mission.DeadEventCargo > <n>	n+1
+TRN2	L.79e100276e6c2bfa	3	Mission.DDAttackPhase < <n> and	n
+TRN2	trn.nar_pri1	3	Mission.DDAttackPhase < <n> and	n
+TRN5	L.79e100276e6c2bfa	3	Mission.DDAttackPhase < <n> and	n
+TRN5	trn.nar_pri1	3	Mission.DDAttackPhase < <n> and	n
+TRN5_2	L.79e100276e6c2bfa	3	Mission.DDAttackPhase < <n> and	n
+TRN5_2	trn.nar_pri1	3	Mission.DDAttackPhase < <n> and	n
+TRN5F	L.79e100276e6c2bfa	3	Mission.DDAttackPhase < <n> and	n
+TRN5F	trn.nar_pri1	3	Mission.DDAttackPhase < <n> and	n
+TRN7	L.79e100276e6c2bfa	3	Mission.DDAttackPhase < <n> and	n
+TRN7	trn.nar_pri1	3	Mission.DDAttackPhase < <n> and	n
+TRN4	L.79e100276e6c2bfa	3	Mission.DDAttackPhase < <n> and	n
+TRN4	trn.nar_pri1	3	Mission.DDAttackPhase < <n> and	n
+TRN4_2	L.79e100276e6c2bfa	3	Mission.DDAttackPhase < <n> and	n
+TRN4_2	trn.nar_pri1	3	Mission.DDAttackPhase < <n> and	n
+TRN4F	L.79e100276e6c2bfa	3	Mission.DDAttackPhase < <n> and	n
+TRN4F	trn.nar_pri1	3	Mission.DDAttackPhase < <n> and	n
+TRN6	L.79e100276e6c2bfa	3	Mission.DDAttackPhase < <n> and	n
+TRN6	trn.nar_pri1	3	Mission.DDAttackPhase < <n> and	n
+TRN8	L.79e100276e6c2bfa	3	Mission.DDAttackPhase < <n> and	n
+TRN8	trn.nar_pri1	3	Mission.DDAttackPhase < <n> and	n
+TRN9	L.79e100276e6c2bfa	3	Mission.DDAttackPhase < <n> and	n
+TRN9	trn.nar_pri1	3	Mission.DDAttackPhase < <n> and	n
+TRN10	L.79e100276e6c2bfa	3	Mission.DDAttackPhase < <n> and	n
+TRN10	trn.nar_pri1	3	Mission.DDAttackPhase < <n> and	n
+PW02	FE.mtree_pw02_obj_p1	3	if bs >= <n> and	n
+PW02	FE.mtree_pw02_obj_p1	4	count(this.Boats)	n
+PW02	FE.mtree_pw02_obj_p1	20	this.TimeLimit = <n> * 60	n
+PW02	missionglobals.newmis_p02_obj1	3	if bs >= <n> and	n
+PW02	missionglobals.newmis_p02_obj1	4	count(this.Boats)	n
+PW02	missionglobals.newmis_p02_obj1	20	this.TimeLimit = <n> * 60	n
+PW02	FE.mtree_pw02_obj_s1	4	if as >= <n> then	n
+PW02	FE.mtree_pw02_obj_s1	6	for i = 1, <n> do table.insert(this.Ammo	n
+PW02	missionglobals.newmis_p02_sec1	4	if as >= <n> then	n
+PW02	missionglobals.newmis_p02_sec1	6	for i = 1, <n> do table.insert(this.Ammo	n
+IJN20	FE.mtree_ijn20_obj_p1	1	if table.getn(luaRemoveDeadsFromTable(Mission.IJNTransports)) == <n> and CapCount	n+1
+IJN20	FE.mtree_ijn20_obj_p1	6	count(Mission.IJNTransports)	n
+IJN20	FE.mtree_ijn20_obj_p2	4	if table.getn(luaRemoveDeadsFromTable(Mission.IJNTransports)) == 0 and CapCount < <n> then	n
+IJN20	FE.mtree_ijn20_obj_p3	3	scene	Essex1-3 / the three shipyards of the north
+IJN20	FE.mtree_ijn20_obj_s1	3	scene	Essex1-3 / the three shipyards of the north
+IJN20	FE.mtree_ijn20_obj_h1	24	scene	the cargo ships of the southern islands
+IJN20	FE.mtree_ijn20_hhint1	24	scene	the cargo ships of the southern islands
+IJN20	missionglobals.mk_ijn20_obj_p1	1	if table.getn(luaRemoveDeadsFromTable(Mission.IJNTransports)) == <n> and CapCount	n+1
+IJN20	missionglobals.mk_ijn20_obj_p1	6	count(Mission.IJNTransports)	n
+IJN20	missionglobals.mk_ijn20_obj_p2	4	if table.getn(luaRemoveDeadsFromTable(Mission.IJNTransports)) == 0 and CapCount < <n> then	n
+IJN20	missionglobals.mk_ijn20_obj_p3	3	scene	Essex1-3 / the three shipyards of the north
+IJN20	missionglobals.mk_ijn20_obj_s1	3	scene	Essex1-3 / the three shipyards of the north
+IJN20	missionglobals.mk_ijn20_obj_h1	24	scene	the cargo ships of the southern islands
+WW2RPLS	FE.mtree_ww2rpls_obj_s1	18	shake_range = <n>,	n/500
+WW2RPLS	FE.mtree_ww2rpls_obj_s2	50	scene	spee_hull objective, half her hull
+WW2RPLS	FE.mtree_ww2rpls_obj_h1	3	scene	Exeter, Ajax, Achilles
+WW2RPLS	missionglobals.mk_rpls_obj_s1	18	shake_range = <n>,	n/500
+WW2RPLS	missionglobals.mk_rpls_obj_s2	50	scene	spee_hull objective, half her hull
+WW2RPLS	missionglobals.mk_rpls_obj_h1	3	scene	Exeter, Ajax, Achilles
+WW2JAVA	FE.mtree_ww2java_obj_p1	2	scene	two of the five
+WW2JAVA	FE.mtree_ww2java_obj_p1	5	scene	De Ruyter, Java, Houston, Perth, Exeter
+WW2JAVA	missionglobals.newmis_java_obj1	2	scene	two of the five
+WW2JAVA	missionglobals.newmis_java_obj1	5	scene	De Ruyter, Java, Houston, Perth, Exeter
+WW2CESP	FE.mtree_ww2cesp_obj_p2	2	scene	two ships, one of them a cruiser
+WW2CESP	missionglobals.newmis_esper_obj2	2	scene	two ships, one of them a cruiser

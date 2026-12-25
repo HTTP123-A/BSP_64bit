@@ -37,7 +37,7 @@ void enter_CCBA80(Cpu& c) {
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4);
     word4 = game::exe::var::strings::empty;
-    ecx = game::exe::var::data::data_E1953C;
+    ecx = game::exe::var::data::paddedMessageText;
     enter(c, entry - 4, game::exe::fn::other::BSP_WideString_ConstructFromCString, game::exe::fn::shared::fn_CCBA80 + 0xF);  // WideString_ConstructFromCString
     word4 = game::exe::fn::shared::fn_CDAD10;
     enter(c, entry - 4, game::exe::fn::scene::atEnd, game::exe::fn::shared::fn_CCBA80 + 0x19);

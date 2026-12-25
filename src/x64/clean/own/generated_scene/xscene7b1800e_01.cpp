@@ -237,21 +237,6 @@ Object_6* Point3PtrArray_Clear(Point3PtrArray* self) {
     }
 }
 
-// 7B2250
-EntityPathSource* EntityPathSource_CreateForSlot(EntityPathSource* self, s32 extra) {
-    auto* allocate2 = as<Object_24>(allocate(12u));
-    if (!allocate2) {
-        self->field_0.address = 0;
-        return self;
-    }
-    allocate2->field_0 = kTable_LogicalTextureBase;
-    allocate2->field_8 = extra;
-    self->field_0.address = addressOf(allocate2);
-    allocate2->field_4 = 1;
-    allocate2->field_0 = kTable_EntityPathSource;
-    return self;
-}
-
 // 7B2350
 void function_7B2350() {
     CharacterString characterString{};
@@ -278,7 +263,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_Point3Vector_ClipToWorldBounds), "auto_scene", "Point3Vector_ClipToWorldBounds", GAME_MEMBER(Point3Vector_ClipToWorldBounds)},
     {EXE_ROW(fn::other::BSP_Point3Vector_PruneFromIndex), "auto_scene", "Point3Vector_PruneFromIndex", GAME_MEMBER(Point3Vector_PruneFromIndex)},
     {EXE_ROW(fn::scene::Point3PtrArray_Clear), "auto_scene", "Point3PtrArray_Clear", GAME_MEMBER(Point3PtrArray_Clear)},
-    {EXE_ROW(fn::path::sourceFromPoints), "auto_scene", "EntityPathSource_CreateForSlot", GAME_REGISTERS(EntityPathSource_CreateForSlot)},
     {EXE_ROW(fn::scene::function_7B2350), "auto_scene", "function_7B2350", GAME_STDCALL(function_7B2350)},
 };
 extern "C" const x32::Fn k3a_007B1A80 = GAME_MEMBER(Point3PtrArray_Destruct); extern "C" void k3_007B1A80(x32::Cpu& c) { k3a_007B1A80(c); }   // K3 direct target
@@ -288,7 +272,6 @@ extern "C" const x32::Fn k3a_007B1C50 = GAME_MEMBER(EntityCommand_PathCursorStar
 extern "C" const x32::Fn k3a_007B1D30 = GAME_MEMBER(EntityCommand_PathCursorStartThunk); extern "C" void k3_007B1D30(x32::Cpu& c) { k3a_007B1D30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007B1EC0 = GAME_MEMBER(Point3Vector_ClipToWorldBounds); extern "C" void k3_007B1EC0(x32::Cpu& c) { k3a_007B1EC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007B1FB0 = GAME_MEMBER(Point3Vector_PruneFromIndex); extern "C" void k3_007B1FB0(x32::Cpu& c) { k3a_007B1FB0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_007B2250 = GAME_REGISTERS(EntityPathSource_CreateForSlot); extern "C" void k3_007B2250(x32::Cpu& c) { k3a_007B2250(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

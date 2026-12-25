@@ -2,6 +2,7 @@
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
 #include "xmenu614600e_calls.h"
+#include "own/menu/set_symbol.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -664,13 +665,8 @@ void HudPowerupCarousel_Update(HudPowerupCarousel* self, float x1) {
         callVirtual(g_E198C4->supportManager_BC->gui_158.get(), 34, {0, 0, 1.0f});
     }
     else {
-        auto* record = exe::class_loadout_record(object5->field_20, value14);
-        auto* resolveAndActivate = exe::DeviceClass_ResolveAndActivate(record->field_4->field_8->deviceClass_4, 0);
-        const s32 value_7C = resolveAndActivate->field_74->field_34->field_7C;
-        auto* record2 = as<Object_44>(exe::class_loadout_record(object5->field_20, object5->field_1C));
-        auto* child_43 = record2->field_4.get();
-        auto* resolveAndActivate2 = exe::DeviceClass_ResolveAndActivate(child_43->field_8->deviceClass_4, addressOf(child_43) & 0xFFFFFF00u);
-        auto* child_34 = resolveAndActivate2->field_74->field_34.get();
+        auto* child_34 = pointer<Object_43>(::menu::setSymbol(object5->field_20.address, value14));
+        const s32 value_7C = child_34->field_7C;
         local2.field_0 = floatOf(child_34->field_90);
         local2.field_4 = floatOf(child_34->field_94);
         local2.field_8 = floatOf(child_34->field_98);
@@ -869,13 +865,8 @@ void HudPowerupManagerScreen_UpdateSelection(HudPowerupManagerScreen* self, HudP
         callVirtual(g_E198C4->supportManager_BC->gui_158.get(), 34, {0, 0, 1.0f});
     }
     else {
-        auto* record = as<Object_51>(exe::class_loadout_record(object5->field_20, value17));
-        auto* resolveAndActivate = exe::DeviceClass_ResolveAndActivate(record->field_4->field_8->deviceClass_4, 0);
-        const s32 value_7C = resolveAndActivate->field_74->field_34->field_7C;
-        auto* record2 = as<Object_54>(exe::class_loadout_record(object5->field_20, object5->field_1C));
-        auto* child_48 = record2->field_4.get();
-        auto* resolveAndActivate2 = exe::DeviceClass_ResolveAndActivate(child_48->field_8->deviceClass_4, addressOf(child_48) & 0xFFFFFF00u);
-        auto* child_34 = resolveAndActivate2->field_74->field_34.get();
+        auto* child_34 = pointer<Object_43>(::menu::setSymbol(object5->field_20.address, value17));
+        const s32 value_7C = child_34->field_7C;
         local.field_0 = floatOf(child_34->field_90);
         local.field_4 = floatOf(child_34->field_94);
         local.field_8 = floatOf(child_34->field_98);

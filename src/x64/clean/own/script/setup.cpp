@@ -61,14 +61,16 @@ void prepareClass(Call& call) {
 void unloadClass(Call& call) {
     for (int32_t k = 0; k < call.count(); ++k) {
         ClassList* const list = classList();
-        const int32_t place = list->placeOf[call.integer(k)];
+        const int32_t number = call.place(k, game::limits::kUnitClasses);
+        if (number < 0) continue;
+        const int32_t place = list->placeOf[number];
         if (place >= list->count) growClassList(list, place + 1);
         list->loaded.get()[place].set(nullptr);
     }
 }
 void isClassChanged(Call& call) {
-    const int32_t number = call.integer(0);
-    call.push(classList()->usedInstead[number] != number);
+    const int32_t number = call.place(0, game::limits::kUnitClasses);
+    call.push(number >= 0 && classList()->usedInstead[number] != number);
 }
 
 // ---- light, sky, water. SetLight({Ambient = {r, g, b}, Diffuse = {r, g, b}, HorizontalAngle, VerticalAngle}): colours 0 .. 255, degrees

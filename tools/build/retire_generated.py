@@ -1,5 +1,5 @@
 """retire_generated.py - remove the generated text of functions that now have a readable row (one path): the function body
-("// VA" block), its row lines and its K3 direct target line. A unit left without functions is removed with its _calls.h, _types.h
+("// VA" block), its row lines, its enter_VA adapter and its K3 direct target line. A unit left without functions is removed with its _calls.h, _types.h
 and its modules.json entry. A function whose C++ name is still used elsewhere in its unit is left alone and reported.
 
 python -B tools/build/retire_generated.py [--dry] VA [VA ...]      prints: retired, kept (used), K3 targets that must move
@@ -51,12 +51,14 @@ def main():
             block = s[m.start():m.end() + len('\n'.join(lines[:stop])) + (1 if stop < len(lines) else 0)]
             name = (re.search(r'([A-Za-z_][A-Za-z0-9_]*)\(', head) or [None, None])[1]
             rest = s[:m.start()] + s[m.start() + len(block):]
+            rest = re.sub(r'^.*\benter_0*' + va + r'\b.*\n', '', rest, flags=re.M)   # arguments in registers: the adapter and its row
             body_rest = re.sub(r'^.*GAME_[A-Z]+\(\(?' + re.escape(name or '#') + r'\)?\).*$', '', rest, flags=re.M) if name else rest
             if not name or re.search(r'(?<!exe::)\b' + re.escape(name) + r'\b', body_rest):   # exe::Name( is the call helper (it goes through K3)
                 kept.append((va, os.path.relpath(path, OWN), name))
                 continue
-            if re.search(r'k3a_00' + va + r'\b', rest):
+            if re.search(r'k3a_00' + va + r'\b', s):
                 k3.append(va)
+            rest = re.sub(r'^// -+ functions whose arguments come in registers\n(?!void enter_)', '', rest, flags=re.M)
             rest = re.sub(r'^.*GAME_[A-Z]+\(\(?' + re.escape(name) + r'\)?\).*\n', '', rest, flags=re.M)
             s = rest
             retired.append((va, os.path.relpath(path, OWN)))
@@ -72,7 +74,7 @@ def main():
             siblings = [f for f in glob.glob(base + '_*.cpp') if os.path.normcase(f) != os.path.normcase(path)]
             for f in [path] + ([] if siblings else [base + '_calls.h', base + '_types.h']):
                 if os.path.exists(f):
-                    subprocess.run(['git', 'rm', '-q', f], cwd=ROOT, check=True)
+                    subprocess.run(['git', 'rm', '-qf', f], cwd=ROOT, check=True)
             rel = os.path.relpath(path, OWN).replace('\\', '/')
             mods = re.sub(r'^ "[^"]+": \{"own": "' + re.escape(rel) + r'".*\n', '', mods.replace('\r\n', '\n'), flags=re.M)
         write(mods_path, mods.replace('\r\n', '\n'), mcrlf)

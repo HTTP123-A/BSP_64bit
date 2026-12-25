@@ -77,7 +77,7 @@ void profile_on_settings_written_7fa220(E& e) {
     e.w32(op, ::game::exe::vtable::FileWriter);
     e.w32(op + 4, 0);
     call_v(e, ::game::exe::fn::files::BSP_PlayerProfile_WriteArchive, e.r32(::game::exe::var::theGame) + 0x650, {op});
-    e.w32(op, ::game::exe::var::rdata::rdata_CE3784);
+    e.w32(op, ::game::exe::vtable::WriteArchive);
     call_v(e, ::game::exe::fn::mission::afterStorage, ::game::exe::fn::files::BSP_PlayerProfile_OnArchiveWriteComplete, {});
     e.local_release(m);
 }
@@ -199,7 +199,7 @@ u32 pak_ref_base_dtor_bb3f50(E& e, u32 s) {
 }
 // 00BD8FE0 VfsNameProbeVisitor_ResetBase(): vt = D68380 (EAX untouched by the exe: callers do not read it).
 template <class E>
-void name_probe_reset_bd8fe0(E& e, u32 s) { e.w32(s, ::game::exe::var::rdata::rdata_D68380); }
+void name_probe_reset_bd8fe0(E& e, u32 s) { e.w32(s, ::game::exe::vtable::EndedQuestion); }
 // 00991310 std::basic_ifstream vbase dtor (ECX = this + 58h, MSVC vbase adjustor): vtables through the vbtable
 // offsets; basic_filebuf dtor(ECX this-50h).
 template <class E>

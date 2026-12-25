@@ -14,19 +14,7 @@
 // +0Ch end}; a failed iterator check calls _invalid_parameter_noinfo (0xBF6713) = the exe stops (crash): h.Crash().
 #pragma once
 
-// ours (scale plan 21.12): config/game/bsp_ultra.ini [scale_fire] big_map=1 lifts the fixed limits that end at 50 km for maps above 80 km
-// (MOD WORLD_PLAN.md "Nav grid v2"). A missing key = the game's numbers. Read once.
-namespace ultra { int IniInt(const char*, const char*, int); }
-extern "C" inline int scale_fire_no_int(const char*, const char*, int value) { return value; }   // builds without the settings reader: the default
-#pragma comment(linker, "/alternatename:?IniInt@ultra@@YAHPEBD0H@Z=scale_fire_no_int")
-
 namespace luabinding {
-// GetBorderCross looks this far for the border (the game 50 km; ours [scale_fire] big_map=1: 300 km, maps up to 200 km)
-inline double border_cross_reach() {
-    static const double reach = [] { int (*volatile keep)(const char*, const char*, int) = &scale_fire_no_int; (void)keep;
-        return ::ultra::IniInt("scale_fire", "big_map", 0) != 0 ? 300000.0 : 50000.0; }();
-    return reach;
-}
 // ---- engine functions of this group (conventions = ENG in test/lb_t4_stl.py)
 constexpr u32 F_RefreshFirepower = 0x8127E0,    // Unit_RefreshFirepowerRatios(e)
     F_OrdnanceTrigCreate = 0x750660,            // SquadOrdnanceTrigger_Create() (operator new 34h + ctor), no ecx
@@ -350,7 +338,7 @@ template <class H> int GetBorderCross(H& h) {
     const u32 g = h.U32(kGame);
     float q[3];
     if (!StlOutsideMap(h, g, p)) {
-        const float dx = F(x.mul(-s, border_cross_reach())), dz = F(x.mul(border_cross_reach(), c));   // ours [scale_fire] big_map
+        const float dx = F(x.mul(-s, 50000.0)), dz = F(x.mul(50000.0, c));
         q[0] = F(x.add(dx, p[0]));
         q[1] = F(x.add(p[1], 0.0));
         q[2] = F(x.add(dz, p[2]));

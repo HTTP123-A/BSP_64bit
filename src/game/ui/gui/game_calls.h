@@ -75,7 +75,7 @@ constexpr uint32_t kBlocked = ::game::exe::var::mission::windowIsAway;
 constexpr uint32_t kBriefingVtable = ::game::exe::var::rdata::briefingVtable;
 constexpr uint32_t kBriefingVtable08 = ::game::exe::var::rdata::briefingVtable08;
 constexpr uint32_t kBriefingVtable0C = ::game::exe::var::rdata::briefingVtable0C;
-constexpr uint32_t kBuffer = ::game::exe::var::data::buffer;
+constexpr uint32_t kBuffer = ::game::exe::var::text::formatted;
 constexpr uint32_t kCellSizeName = ::game::exe::var::rdata::cellSizeName;
 constexpr uint32_t kClassFound = ::game::exe::var::data::classFound;
 constexpr uint32_t kClassListGrow = ::game::exe::fn::other::classListGrow;
@@ -109,7 +109,7 @@ constexpr uint32_t kEmptyWideSource = ::game::exe::var::strings::empty;
 constexpr uint32_t kEmptyWideText = ::game::exe::var::data::emptyWideText;
 constexpr uint32_t kEndOfFirstUnits = ::game::exe::var::data::endOfFirstUnits;
 constexpr uint32_t kEntryTexts = ::game::exe::var::data::entryTexts;
-constexpr uint32_t kFalseText = ::game::exe::var::data::falseText;
+constexpr uint32_t kFalseText = ::game::exe::var::text::falseWord;
 constexpr uint32_t kFile = ::game::exe::var::data::file;
 constexpr uint32_t kFileName = ::game::exe::var::data::fileName;
 constexpr uint32_t kFileSystem = ::game::exe::var::mission::fileSystem;
@@ -295,7 +295,7 @@ constexpr uint32_t kMultiSessionBrowserScreenGetSelectedXuid = ::game::exe::fn::
 constexpr uint32_t kNativeStringRangeDestroy = ::game::exe::fn::other::STL_NativeStringRange_Destroy_00432050;
 constexpr uint32_t kNearPlaneBefore = ::game::exe::var::data::nearPlaneBefore;
 constexpr uint32_t kNextRepeatTimes = ::game::exe::var::data::nextRepeatTimes;
-constexpr uint32_t kNextTip = ::game::exe::var::data::nextTip;
+constexpr uint32_t kNextTip = ::game::exe::var::menu::loadingTexts;
 constexpr uint32_t kNoText = ::game::exe::var::data::noText;
 constexpr uint32_t kNumberBuffer = ::game::exe::var::data::numberBuffer;
 constexpr uint32_t kOnlineEntry = ::game::exe::var::data::onlineEntry;
@@ -395,7 +395,7 @@ constexpr uint32_t kTextSpaceBar = ::game::exe::var::strings::bar;
 constexpr uint32_t kTextTwoExclamationMarks = ::game::exe::var::rdata::textTwoExclamationMarks;
 constexpr uint32_t kTitles = ::game::exe::var::data::titles;
 constexpr uint32_t kTmplRec2CDestroyRange = ::game::exe::fn::other::TMPL_Rec2C_DestroyRange_005052b0;
-constexpr uint32_t kTrueText = ::game::exe::var::data::trueText;
+constexpr uint32_t kTrueText = ::game::exe::var::text::trueWord;
 constexpr uint32_t kTypes = ::game::exe::var::data::types;
 constexpr uint32_t kUnitCountRemainingOrdnanceRounds = ::game::exe::fn::other::BSP_Unit_CountRemainingOrdnanceRounds;
 constexpr uint32_t kUnitListGrow = ::game::exe::fn::other::BSP_NativeUnitRegistry_GrowCount;
@@ -479,7 +479,7 @@ template <class... A> inline void childListInsert(const void* self, A... a) { re
 template <class... A> inline const support_rings::LoadoutRecord* classLoadoutRecord(const void* self, A... a) { return thiscall<const support_rings::LoadoutRecord*, int(::game::exe::fn::rack::loadoutOf)>(self, a...); }
 template <class... A> inline void clearMarkedUnits(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::AI::fn_63BCD0)>(self, a...); }
 template <class... A> inline void clearMarkerList258(const void* self, A... a) { return thiscall<void, 0x613DF0>(self, a...); }
-template <class... A> inline void clearSessionResult(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::network::function_A44840)>(self, a...); }
+template <class... A> inline void clearSessionResult(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::text::clearString)>(self, a...); }
 template <class... A> inline void closeMissionMapObject(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::other::fn_5822A0)>(self, a...); }
 template <class... A> inline void collectChildren(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::gui::addPage)>(self, a...); }
 template <class... A> inline void colorLinearizeRgbGamma22(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::render::BSP_Color_LinearizeRgbGamma22)>(self, a...); }
@@ -491,7 +491,7 @@ template <class... A> inline void copyConstructElements(A... a) { return stdcall
 template <class... A> inline void copyIconStates(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::menu::function_AB58F0)>(self, a...); }
 template <class R, class... A> inline R copyOptionRowsBehind(const void* self, A... a) { return thiscall<R, 0x5F5FD0>(self, a...); }
 template <class... A> inline pause_options::OptionRow* copyOptionRowsToRaw(const void* first, Word second, A... a) { return fastcall<pause_options::OptionRow*, 0x5F3AA0>(first, second, a...); }
-template <class R, class... A> inline R copyPages(const void* self, A... a) { return thiscall<R, int(::game::exe::fn::menu::fn_4D35D0)>(self, a...); }
+template <class R, class... A> inline R copyPages(const void* self, A... a) { return thiscall<R, int(::game::exe::fn::menu::copyPageList)>(self, a...); }
 template <class... A> inline void copySample(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::scene::fn_457FF0)>(self, a...); }
 template <class... A> inline int32_t copyTextChecked(A... a) { return cdecl_<int32_t, int(::game::exe::fn::other::fn_BF93A4)>(a...); }
 template <class... A> inline uint32_t countInRange(const void* self, A... a) { return thiscall<uint32_t, int(::game::exe::fn::menu::fn_519D50)>(self, a...); }
@@ -553,11 +553,11 @@ template <class... A> inline void findIcon(const void* self, A... a) { return th
 template <class... A> inline const Vec3* float3LerpRounded(const void* first, Word second, A... a) { return fastcall<const Vec3*, int(::game::exe::fn::other::BSP_Float3_LerpRounded)>(first, second, a...); }
 template <class... A> inline void floatArrayResize(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::floatArray::resize)>(self, a...); }
 template <class... A> inline float floatClampByPointer(const void* first, Word second, A... a) { return fastcall<float, int(::game::exe::fn::other::BSP_Float_ClampByPointer)>(first, second, a...); }
-template <class... A> inline void fontDestroy(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::hud::BSP_Font_Destroy)>(self, a...); }
-template <class... A> inline void* fontRegistryConstruct(const void* self, A... a) { return thiscall<void*, int(::game::exe::fn::menu::FontRegistry_Construct)>(self, a...); }
+template <class... A> inline void fontDestroy(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::fonts::destroyFont)>(self, a...); }
+template <class... A> inline void* fontRegistryConstruct(const void* self, A... a) { return thiscall<void*, int(::game::exe::fn::fonts::construct)>(self, a...); }
 template <class R, class... A> inline R fontSelectGlyph(const void* self, A... a) { return thiscall<R, int(::game::exe::fn::menu::glyph)>(self, a...); }
 template <class... A> inline void formatString256(A... a) { return cdecl_<void, int(::game::exe::fn::other::BSP_FormatString256)>(a...); }
-template <class... A> inline void formatString512(A... a) { return cdecl_<void, int(::game::exe::fn::other::BSP_FormatString512)>(a...); }
+template <class... A> inline void formatString512(A... a) { return cdecl_<void, int(::game::exe::fn::text::formatText)>(a...); }
 template <class... A> inline uint32_t formationSize(const void* self, A... a) { return thiscall<uint32_t, int(::game::exe::fn::mission::function_644270)>(self, a...); }
 template <class R, class... A> inline R formationUnitAt(const void* self, A... a) { return thiscall<R, int(::game::exe::fn::menu::fn_644290)>(self, a...); }
 template <class... A> inline void freeArray(A... a) { return cdecl_<void, int(::game::exe::fn::crt::free)>(a...); }
@@ -746,7 +746,7 @@ template <class... A> inline void gunBotInterceptSolution(const void* first, Wor
 template <class... A> inline bool hasCheckpoint(const void* self, A... a) { return thiscall<bool, int(::game::exe::fn::script::hasCheckpointCall)>(self, a...); }
 template <class... A> inline uint32_t hintCount(const void* self, A... a) { return thiscall<uint32_t, int(::game::exe::fn::weapons::function_439180)>(self, a...); }
 template <class... A> inline const void* hintDefinitionAt(const void* self, A... a) { return thiscall<const void*, int(::game::exe::fn::menu::fn_5FFB20)>(self, a...); }
-template <class... A> inline void hintDefinitionCopyConstruct(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::app::BSP_HintDefinition_CopyConstruct_005fe010)>(self, a...); }
+template <class... A> inline void hintDefinitionCopyConstruct(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::hints::copyDefinition)>(self, a...); }
 template <class... A> inline void hintDefinitionDestruct(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::app::BSP_HintDefinition_Destruct_004c8f00)>(self, a...); }
 template <class... A> inline bool hintIteratorEquals(const void* self, A... a) { return thiscall<bool, int(::game::exe::fn::other::STL_inst_004487d0)>(self, a...); }
 template <class... A> inline const NativeString* hintQueueFront(const void* self, A... a) { return thiscall<const NativeString*, int(::game::exe::fn::menu::function_68E730)>(self, a...); }
@@ -881,7 +881,7 @@ template <class... A> inline bool inGameInterfaceIsBaseScreenActive(const void* 
 template <class... A> inline bool inGameInterfaceManagerTransitionPending(const void* self, A... a) { return thiscall<bool, int(::game::exe::fn::other::BSP_InGameInterfaceManager_TransitionPending)>(self, a...); }
 template <class... A> inline void inGameInterfaceStoreField1C(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::other::BSP_InGameInterface_StoreField1C)>(self, a...); }
 template <class... A> inline void incrementNativeSoldierLoopIterator(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::other::BSP_increment_native_soldier_loop_iterator_00443)>(self, a...); }
-template <class... A> inline bool inputActionAnyBindingForcesUnitScale(const void* self, A... a) { return thiscall<bool, int(::game::exe::fn::camera::BSP_InputAction_AnyBindingForcesUnitScale)>(self, a...); }
+template <class... A> inline bool inputActionAnyBindingForcesUnitScale(const void* self, A... a) { return thiscall<bool, int(::game::exe::fn::input::hasScaledBinding)>(self, a...); }
 template <class... A> inline bool inputActionHasDeviceQuery1C(const void* self, A... a) { return thiscall<bool, int(::game::exe::fn::camera::BSP_InputAction_HasDeviceQuery1C)>(self, a...); }
 template <class R, class... A> inline R inputActionWasPressedThisFrame(const void* self, A... a) { return thiscall<R, int(::game::exe::fn::input::actionPressed)>(self, a...); }
 template <class... A> inline bool inputActionWasReleasedThisFrame(A... a) { return stdcall_<bool, int(::game::exe::fn::camera::BSP_InputAction_WasReleasedThisFrame)>(a...); }
@@ -1064,19 +1064,19 @@ template <class... A> inline void multiSessionBrowserScreenReturnToList(const vo
 template <class... A> inline void multiSessionBrowserScreenSetPage(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::network::BSP_MultiSessionBrowserScreen_SetPage)>(self, a...); }
 template <class... A> inline void nativeAliasListGrowCount(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::other::BSP_NativeAliasList_GrowCount)>(self, a...); }
 template <class... A> inline void nativeLegacyLogicErrorConstruct(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::other::BSP_NativeLegacyLogicError_Construct)>(self, a...); }
-template <class... A> inline void nativePooledTextAssign(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::hud::BSP_NativePooledText_Assign)>(self, a...); }
+template <class... A> inline void nativePooledTextAssign(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::text::assignPooledText)>(self, a...); }
 template <class... A> inline uint32_t nativePooledTextAssignSuffix(const void* self, A... a) { return thiscall<uint32_t, int(::game::exe::fn::hud::BSP_NativePooledText_AssignSuffix)>(self, a...); }
 template <class... A> inline void nativePooledTextClear(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::scene::endText)>(self, a...); }
-template <class... A> inline const frame_font_scanner::PooledText* nativePooledTextConstruct(const void* self, A... a) { return thiscall<const frame_font_scanner::PooledText*, int(::game::exe::fn::hud::BSP_NativePooledText_Construct)>(self, a...); }
+template <class... A> inline const frame_font_scanner::PooledText* nativePooledTextConstruct(const void* self, A... a) { return thiscall<const frame_font_scanner::PooledText*, int(::game::exe::fn::text::constructPooledText)>(self, a...); }
 template <class... A> inline void nativePooledTextCopyConstruct(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::hud::BSP_NativePooledText_CopyConstruct)>(self, a...); }
-template <class... A> inline void nativePooledTextReleaseBytes(A... a) { return stdcall_<void, int(::game::exe::fn::menu::NativePooledText_ReleaseBytes)>(a...); }
+template <class... A> inline void nativePooledTextReleaseBytes(A... a) { return stdcall_<void, int(::game::exe::fn::text::releasePooledText)>(a...); }
 template <class... A> inline void nativeQwordVectorReserve(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::other::BSP_NativeQwordVector_Reserve_0086A350)>(self, a...); }
 template <class... A> inline library_hints::StringListNode* nativeRenderResourceAliasNodeAllocateCopy(const void* self, A... a) { return thiscall<library_hints::StringListNode*, int(::game::exe::fn::render::BSP_NativeRenderResourceAliasNode_AllocateCopy)>(self, a...); }
 template <class... A> inline void* nativeResourceManagerLoadDefaultFactory(const void* self, A... a) { return thiscall<void*, int(::game::exe::fn::effects::loadDefaultResource)>(self, a...); }
 template <class R, class... A> inline R nativeStringAssign(const void* self, A... a) { return thiscall<R, int(::game::exe::fn::other::BSP_NativeString_Assign)>(self, a...); }
 template <class... A> inline void nativeStringAssignCString(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::other::BSP_NativeString_AssignCString)>(self, a...); }
 template <class... A> inline void nativeStringAssignHeader(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::other::BSP_NativeString_AssignHeader)>(self, a...); }
-template <class... A> inline void nativeStringAt4DestroyStorage(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::scene::NativeStringAt4_DestroyStorage)>(self, a...); }
+template <class... A> inline void nativeStringAt4DestroyStorage(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::text::destroyStringAt4)>(self, a...); }
 template <class R, class... A> inline R nativeStringConcat(const void* self, A... a) { return thiscall<R, int(::game::exe::fn::other::BSP_NativeString_Concat)>(self, a...); }
 template <class R, class... A> inline R nativeStringConcatInt(const void* self, A... a) { return thiscall<R, int(::game::exe::fn::other::BSP_NativeString_ConcatInt)>(self, a...); }
 template <class... A> inline void* nativeStringConstructFromWideLowBytes(const void* self, A... a) { return thiscall<void*, int(::game::exe::fn::other::BSP_NativeString_ConstructFromWideLowBytes)>(self, a...); }
@@ -1206,11 +1206,11 @@ template <class... A> inline const void* sampleAtIterator(const void* self, A...
 template <class... A> inline void sampleListGrow(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::other::fn_459900)>(self, a...); }
 template <class... A> inline void sampleListInsert(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::menu::function_45B0A0)>(self, a...); }
 template <class... A> inline const movie_tracks::TimedSample* sampleOfIterator(const void* self, A... a) { return thiscall<const movie_tracks::TimedSample*, int(::game::exe::fn::scene::function_4552C0)>(self, a...); }
-template <class... A> inline const char* sceneEnumDeclFindNameByValue(const void* self, A... a) { return thiscall<const char*, int(::game::exe::fn::other::BSP_SceneEnumDecl_FindNameByValue)>(self, a...); }
+template <class... A> inline const char* sceneEnumDeclFindNameByValue(const void* self, A... a) { return thiscall<const char*, int(::game::exe::fn::sceneEnumeration::nameOf)>(self, a...); }
 template <class... A> inline void* sceneGetLightingOwner(const void* self, A... a) { return thiscall<void*, int(::game::exe::fn::render::BSP_Scene_GetLightingOwner)>(self, a...); }
 template <class... A> inline void sceneNodeInvalidateSubtreePose(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::entity::forgetWorld)>(self, a...); }
 template <class... A> inline void sceneNodeSetVisibilityFactor(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::node::setVisibility)>(self, a...); }
-template <class... A> inline uint32_t scenePropertyArrayElementCount(const void* self, A... a) { return thiscall<uint32_t, int(::game::exe::fn::other::BSP_SceneProperty_ArrayElementCount)>(self, a...); }
+template <class... A> inline uint32_t scenePropertyArrayElementCount(const void* self, A... a) { return thiscall<uint32_t, int(::game::exe::fn::sceneProperty::elementCount)>(self, a...); }
 template <class... A> inline const support_rings::Property* scenePropertyBagFind(const void* self, A... a) { return thiscall<const support_rings::Property*, int(::game::exe::fn::scenePropertyBag::find)>(self, a...); }
 template <class... A> inline void scenePropertyBagIteratorBegin(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::other::BSP_ScenePropertyBag_IteratorBegin)>(self, a...); }
 template <class... A> inline void scenePropertyBagIteratorNext(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::other::BSP_ScenePropertyBag_IteratorNext)>(self, a...); }
@@ -1267,7 +1267,7 @@ template <class... A> inline void* stringBuilderAppendCString(const void* self, 
 template <class... A> inline void* stringBuilderConstruct(const void* self, A... a) { return thiscall<void*, int(::game::exe::fn::other::BSP_StringBuilder_Construct)>(self, a...); }
 template <class... A> inline void stringBuilderDestroy(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::other::BSP_StringBuilder_Destroy)>(self, a...); }
 template <class... A> inline void stringFloatMapEraseIterator(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::other::STL_StringFloatMap_EraseIterator_00444490)>(self, a...); }
-template <class... A> inline const char* stringFormatStatic(A... a) { return cdecl_<const char*, int(::game::exe::fn::other::BSP_String_FormatStatic)>(a...); }
+template <class... A> inline const char* stringFormatStatic(A... a) { return cdecl_<const char*, int(::game::exe::fn::text::formatStatic)>(a...); }
 template <class... A> inline const uint16_t* stringMapCISubscript(const void* self, A... a) { return thiscall<const uint16_t*, int(::game::exe::fn::script::STL_StringMapCI_Subscript)>(self, a...); }
 template <class... A> inline void stringVectorAssign(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::other::BSP_StringVector_Assign)>(self, a...); }
 template <class... A> inline char* strncpy(A... a) { return cdecl_<char*, int(::game::exe::fn::other::strncpy)>(a...); }
@@ -1302,7 +1302,7 @@ template <class... A> inline map_minimap::TextNode* textEntryLowerBound(const vo
 template <class... A> inline void textListenerBaseDestroy(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::hud::BSP_TextListenerBase_Destroy)>(self, a...); }
 template <class... A> inline void textOwnerHandleKeyFallback(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::menu::TextOwner_HandleKeyFallback)>(self, a...); }
 template <class... A> inline const char* textScannerPeekToken(const void* self, A... a) { return thiscall<const char*, int(::game::exe::fn::mission::peekWord)>(self, a...); }
-template <class... A> inline void textScannerSkipWhitespace(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::hud::BSP_TextScanner_SkipWhitespace)>(self, a...); }
+template <class... A> inline void textScannerSkipWhitespace(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::text::skipScannedBlanks)>(self, a...); }
 template <class R, class... A> inline R textToLong(A... a) { return cdecl_<R, int(::game::exe::fn::other::fn_BF8417)>(a...); }
 template <class... A> inline void textureAtlasLoad(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::scene::loadAtlas)>(self, a...); }
 template <class... A> inline void throwException(A... a) { return stdcall_<void, int(::game::exe::fn::other::fn_BF6885)>(a...); }
@@ -1391,7 +1391,7 @@ template <class... A> inline void wordArrayReserve(const void* self, A... a) { r
 template <class... A> inline uint32_t xenonSystemManagerFindSlotForInvitee(const void* self, A... a) { return thiscall<uint32_t, int(::game::exe::fn::other::BSP_XenonSystemManager_FindSlotForInvitee)>(self, a...); }
 template <class R, class... A> inline R xenonSystemManagerGetActiveUserSlot(const void* self, A... a) { return thiscall<R, int(::game::exe::fn::other::BSP_XenonSystemManager_GetActiveUserSlot)>(self, a...); }
 template <class... A> inline const char* xenonSystemManagerGetSelectedUsername(const void* self, A... a) { return thiscall<const char*, int(::game::exe::fn::other::BSP_XenonSystemManager_GetSelectedUsername)>(self, a...); }
-template <class... A> inline bool xenonSystemManagerHasSelectedUser(const void* self, A... a) { return thiscall<bool, int(::game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser)>(self, a...); }
+template <class... A> inline bool xenonSystemManagerHasSelectedUser(const void* self, A... a) { return thiscall<bool, int(::game::exe::fn::users::hasSelectedUser)>(self, a...); }
 template <class... A> inline void xlenThrow(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::other::STL_xlen_throw_00a9d480)>(self, a...); }
 template <class... A> inline uint64_t rewardsScreenGetSelectedXuid(const void* self, A... a) { return thiscall<uint64_t, int(::game::exe::fn::menu::selectedXuid)>(self, a...); }
 template <class... A> inline uint64_t xenonSystemManagerGetOnlineXuid(const void* self, A... a) { return thiscall<uint64_t, int(::game::exe::fn::network::XenonSystemManager_GetOnlineXuid)>(self, a...); }

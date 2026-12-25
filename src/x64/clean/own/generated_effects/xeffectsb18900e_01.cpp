@@ -6,41 +6,6 @@
 
 namespace game::xeffectsb18900e {
 namespace {
-// B18900
-Material* Material_ConstructWithEffect(Material* self, Object_3* object) {
-    self->vtable = kTable_LogicalTextureBase;
-    self->references = 1;
-    self->vtable = kTable_Material;
-    self->field_8 = 0;
-    self->actualPhysicalTypeIds0109dc30 = 0;
-    self->textureCount = 0;
-    self->firstTexture = 0;
-    self->field_14 = 0;
-    self->field_18 = 0;
-    self->field_1C = 0;
-    self->field_20 = 0;
-    self->field_24 = 0;
-    self->field_28 = 0;
-    self->field_2C = 0;
-    self->field_30 = 0;
-    exe::LightingRecord_Initialize(&self->colour);
-    self->shader.address = 0;
-    self->parameterCount = 0;
-    self->field_104 = -1;
-    self->field_108 = -1;
-    self->field_10C = 0;
-    self->field_10D = 0;
-    auto* shader = self->shader.get();
-    if (shader != object) {
-        self->shader.address = addressOf(object);
-        hold(object);
-        if (shader && call<s32>(imported(kImport_InterlockedDecrement), 0, {&shader->field_4}) == 0) callVirtual(shader, 0);
-    }
-    auto* shader2 = self->shader.get();
-    if (shader2) shader2->field_B4 = 1;
-    return self;
-}
-
 // B18D50
 void MaterialEffect_DestroyElevenNameHeaders(MaterialEffect* self) {
     exe::destroyArray(self, 8, 11, kFunction_NativeString_DestroyStorage);
@@ -126,52 +91,6 @@ atB18FA4:
 
 // B18F70 typed name kept for callers in this unit
 void MaterialEffect_AssignName(MaterialEffect* self, String* string) { callVia<u32>(enter_B18F70, ::game::exe::fn::render::BSP_MaterialEffect_AssignName, self, {string}); }   // lane F 17.12: forwards to the plain form at B18F70 (direct), one path; typed text in tools/_retired/laneF_gen
-
-// B19000
-// to polish: 12 places without a name, block left with break
-void MaterialEffectBase_RefreshTextures(MaterialEffectBase* self) {
-    struct { String part; u8 rest[12]; } string_{};
-    String& string = string_.part;
-    char* characters{};
-    MaterialEffect* materialEffect{};
-    String* string2{};
-    for (u32 i = 0u; i < u32(s16(part<u16>(self->items_3C, 88))); ++i) {
-        string.length = 0;
-        string.characters.address = 0;
-        if (i >= u32(s16(part<u16>(self->items_3C, 88)))) part<u16>(self->items_3C, 88) = u16(i + 1);
-        do {
-            exe::RendererLua_ResolveStringOverride(g_F8D434, 0, advance(&string, 8), advance(self, s32(i) * 8 + 60));
-            materialEffect = pointer<MaterialEffect>(at<s32>(&string, 8));
-            if (!materialEffect) {
-                if (i >= u32(s16(part<u16>(self->items_3C, 88)))) part<u16>(self->items_3C, 88) = u16(i + 1);
-                string2 = as<String>(advance(self, s32(i) * 8 + 60));
-                if (&string == string2) break;
-                exe::NativeString_Resize(&string, string2->length, 1);
-                if (string2->length == 0) break;
-                characters = string2->characters.get();
-            }
-            else {
-                exe::NativeString_Resize(&string, materialEffect, 1);
-                if (at<s32>(&string, 8) == 0) break;
-                characters = pointer<char>(at<s32>(&string, 12));
-            }
-            std::memcpy(string.characters.get(), characters, u32(string.length));
-        } while (false);
-        if (string.length != 0) {
-            auto* result = callVirtual<Object_10*>(g_F8D394.get(), 25, {&string, 0});
-            if (i >= u32(s16(part<u16>(self->items_C, 44)))) part<u16>(self->items_C, 44) = u16(i + 1);
-            Object_10* object = pointer<Object_10>(at<s32>(self, s32(i) * 4 + 12));
-            if (object != result) {
-                at<s32>(self, s32(i) * 4 + 12) = addressOf(result);
-                hold(result);
-                if (object && call<s32>(imported(kImport_InterlockedDecrement), 0, {&object->field_4}) == 0) callVirtual(object, 0);
-            }
-            if (result && call<s32>(imported(kImport_InterlockedDecrement), 0, {&result->field_4}) == 0) callVirtual(result, 0);
-        }
-        advance(&string, 8)->destroy();
-        string.destroy();
-    }
-}
 
 // B1B680
 void ParticleClock_Destroy(ParticleClock* self, s32 extra) {
@@ -318,13 +237,11 @@ MaterialEffectCacheEntry* MaterialEffectCacheEntry_CopyConstruct(MaterialEffectC
 void enter_B1B680(Cpu& c) { enterPrivate(c, 0, [&] { return ParticleClock_Destroy(incoming<ParticleClock*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::render::BSP_Material_ConstructWithEffect), "auto_effects", "Material_ConstructWithEffect", GAME_MEMBER(Material_ConstructWithEffect)},
     {EXE_ROW(fn::effects::MaterialEffect_DestroyElevenNameHeaders), "auto_effects", "MaterialEffect_DestroyElevenNameHeaders", GAME_MEMBER(MaterialEffect_DestroyElevenNameHeaders)},
     {EXE_ROW(fn::render::BSP_MaterialEffectBase_Construct), "auto_effects", "MaterialEffectBase_Construct", GAME_MEMBER(MaterialEffectBase_Construct)},
     {EXE_ROW(fn::effects::function_B18E90), "auto_effects", "function_B18E90", GAME_STDCALL(function_B18E90)},
     {EXE_ROW(fn::render::BSP_MaterialEffectBase_Destroy), "auto_effects", "MaterialEffectBase_Destroy", GAME_MEMBER(MaterialEffectBase_Destroy)},
     {EXE_ROW(fn::render::BSP_MaterialEffect_AssignName), "auto_effects", "MaterialEffect_AssignName", enter_B18F70},
-    {EXE_ROW(fn::effects::MaterialEffectBase_RefreshTextures), "auto_effects", "MaterialEffectBase_RefreshTextures", GAME_MEMBER(MaterialEffectBase_RefreshTextures)},
     {s32(game::exe::fn::effects::BSP_ParticleClock_Destroy), "auto_effects", "ParticleClock_Destroy", enter_B1B680},
     {EXE_ROW(fn::effects::MaterialEffectRegistry_ResolveKey), "auto_effects", "MaterialEffectRegistry_ResolveKey", GAME_STDCALL(MaterialEffectRegistry_ResolveKey)},
     {EXE_ROW(fn::effects::MaterialEffectRegistry_Load), "auto_effects", "MaterialEffectRegistry_Load", GAME_STDCALL(MaterialEffectRegistry_Load)},
@@ -332,7 +249,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_MaterialEffectCacheEntry_CopyConstruct), "auto_effects", "MaterialEffectCacheEntry_CopyConstruct", GAME_MEMBER(MaterialEffectCacheEntry_CopyConstruct)},
 };
 extern "C" const x32::Fn k3a_00B18D60 = GAME_MEMBER(MaterialEffectBase_Construct); extern "C" void k3_00B18D60(x32::Cpu& c) { k3a_00B18D60(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00B18900 = GAME_MEMBER(Material_ConstructWithEffect); extern "C" void k3_00B18900(x32::Cpu& c) { k3a_00B18900(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B18EB0 = GAME_MEMBER(MaterialEffectBase_Destroy); extern "C" void k3_00B18EB0(x32::Cpu& c) { k3a_00B18EB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B18F70 = enter_B18F70; extern "C" void k3_00B18F70(x32::Cpu& c) { k3a_00B18F70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B2FA10 = GAME_MEMBER(MaterialEffectCacheEntry_DestroyStorage); extern "C" void k3_00B2FA10(x32::Cpu& c) { k3a_00B2FA10(c); }   // K3 direct target

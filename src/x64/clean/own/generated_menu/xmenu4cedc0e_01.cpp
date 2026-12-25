@@ -470,7 +470,7 @@ s32 MovieCamPos_RegisterInWorldLists(MovieCamPos* self) {
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::menu::fn_4CEDC0), "auto_menu", "function_4CEDC0", GAME_STDCALL(function_4CEDC0)},
-    {EXE_ROW(fn::menu::fn_4D35D0), "auto_menu", "function_4D35D0", GAME_MEMBER(function_4D35D0)},
+    {EXE_ROW(fn::menu::copyPageList), "auto_menu", "function_4D35D0", GAME_MEMBER(function_4D35D0)},
     {EXE_ROW(fn::menu::fn_4D63D0), "auto_menu", "function_4D63D0", GAME_MEMBER(function_4D63D0)},
     {EXE_ROW(fn::menu::function_4D69D0), "auto_menu", "function_4D69D0", GAME_MEMBER(function_4D69D0)},
     {EXE_ROW(fn::menu::function_4D7020), "auto_menu", "function_4D7020", GAME_MEMBER(function_4D7020)},

@@ -7,109 +7,6 @@
 
 namespace game::xmission4293f0 {
 namespace {
-// 4293F0
-void BitCursor_ReadNumericFloat(BitCursor* self, Object_48* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    Object_48& local = argumentObject<Object_48>(2);
-    if (part<u8>(local.field_0, 0) != 0) {
-        part<u8>(local.field_0, 0) = 0;
-        exe::BitCursor_ReadBits(self, &local, 1);
-        if (part<u8>(local.field_0, 0) == 1) {
-            object->field_0 = bitsOf(0.0f);
-            return;
-        }
-    }
-    const s32 value_C = local.field_C;
-    if (value_C == 32) {
-        exe::BitCursor_ReadBits(self, object, value_C);
-    }
-    else {
-        local.field_0 = 0;
-        float x{};
-        if (local.field_4 == 0) {
-            exe::BitCursor_ReadBits(self, &local, value_C);
-            float x2 = float(local.field_0);
-            if (local.field_0 < 0) x2 += 4.2949673e+09f;
-            local.field_0 = (1u << s32(value_C & 0x1Fu)) - 1;
-            x = x2 / float(local.field_0);
-        }
-        else {
-            exe::BitCursor_ReadBits(self, &local, value_C);
-            if (value_C < 32) {
-                const u32 value = 0xFFFFFFFFu << s32((value_C - 1) & 0x1Fu);
-                if (local.field_0 & value) local.field_0 |= value;
-            }
-            const float x3 = float(local.field_0);
-            local.field_0 = (1u << s32((value_C - 1) & 0x1Fu)) - 1;
-            x = x3 / float(local.field_0);
-        }
-        object->field_0 = bitsOf(x);
-    }
-    const float x_8 = local.field_8;
-    if (x_8 != 3.4028235e+38f) object->field_0 = bitsOf(x_8 * floatOf(object->field_0));
-}
-
-// 4295C0
-// to polish: block left with break
-void BitCursor_WriteNumericFloat(BitCursor* self, float x1, s32 arg2, s32 arg3, s32 arg4, u32 arg5) {
-    Object_49& local2 = argumentObject<Object_49>(2);
-    if (part<u8>(local2.field_0, 0) != 0) {
-        const bool yes = x1 == 0.0f;
-        part<u8>(local2.field_0, 0) = yes;
-        exe::BitCursor_WriteBits(self, &local2, 1);
-        if (yes) return;
-    }
-    do {
-        const float x_8 = local2.field_8;
-        if (x_8 != 3.4028235e+38f) {
-            local2.field_0 = x1 / x_8;
-            if (-1.0f > local2.field_0) {
-                x1 = -1.0f;
-            }
-            else {
-                x1 = local2.field_0;
-                if (x1 > 1.0f) {
-                    local2.field_0 = 1.0f;
-                    break;
-                }
-            }
-        }
-        local2.field_0 = x1;
-    } while (false);
-    const u32 value_C = local2.field_C;
-    if (value_C == 32u) {
-        exe::BitCursor_WriteBits(self, &local2, value_C);
-        return;
-    }
-    if (part<u8>(local2.field_4, 0) != 0) {
-        local2.field_4 = (1u << s32((value_C - 1) & 0x1Fu)) - 1;
-        const float x = float(local2.field_4) * local2.field_0;
-        if (!(x > 0.0f)) {
-            local2.field_0 = floatOf(s32(x - 0.5f));
-            exe::BitCursor_WriteBits(self, &local2, value_C);
-            return;
-        }
-        local2.field_0 = floatOf(s32(x + 0.5f));
-        exe::BitCursor_WriteBits(self, &local2, value_C);
-        return;
-    }
-    local2.field_4 = (1u << s32(value_C & 0x1Fu)) - 1;
-    const float x2 = float(local2.field_4) * local2.field_0;
-    s32 local{};
-    s32 local3{};
-    if (x2 > 0.0f) {
-        local2.field_4 = part<u16>(local2.field_0, 0) | 0xC00u;
-        local = s32(s64(x2 + 0.5f));
-        local3 = local;
-    }
-    else {
-        local2.field_4 = part<u16>(local2.field_0, 0) | 0xC00u;
-        local = s32(s64(x2 - 0.5f));
-        local3 = local;
-    }
-    local2.field_0 = floatOf(local3);
-    exe::BitCursor_WriteBits(self, &local2, value_C);
-}
-
 // 44D0C0
 String* STL_NativeStringRange_UninitializedCopy(s32 value, s32 extra, String* string, u32, u32, u32) {
     for (;;) {
@@ -320,7 +217,7 @@ void enter_53BAB0(Cpu& c) {
     word8 = ecx;
     wordC = 0x210u;
     word10 = edx;
-    enter(c, entry - 0x10, game::exe::fn::other::fn_BF7289, game::exe::fn::app::BSP_FrameStats_Printf + 0x19);
+    enter(c, entry - 0x10, game::exe::fn::crt::printInto, game::exe::fn::app::BSP_FrameStats_Printf + 0x19);
     c.esp = entry + 4; return;
 }
 
@@ -1106,8 +1003,6 @@ float PerfCounter_TicksToSeconds(PerfCounter* self) {
 void enter_45F970(Cpu& c) { enterPrivate(c, 1, [&] { return EngineMovie_Advance(incoming<EngineMovie*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<float>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::reader::float32), "lanec_mission", "BitCursor_ReadNumericFloat", GAME_MEMBER(BitCursor_ReadNumericFloat)},
-    {EXE_ROW(fn::other::BSP_BitCursor_WriteNumericFloat), "lanec_mission", "BitCursor_WriteNumericFloat", GAME_MEMBER(BitCursor_WriteNumericFloat)},
     {EXE_ROW(fn::app::STL_NativeStringRange_UninitializedCopy_0044D0C0), "lanec_mission", "STL_NativeStringRange_UninitializedCopy", GAME_REGISTERS(STL_NativeStringRange_UninitializedCopy)},
     {s32(game::exe::fn::planes::BSP_EngineMovie_Advance), "lanec_mission", "EngineMovie_Advance", enter_45F970},
     {EXE_ROW(fn::mission::Game_EnterFrontEndShell), "lanec_mission", "Game_EnterFrontEndShell", GAME_MEMBER(Game_EnterFrontEndShell)},
@@ -1132,8 +1027,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mission::ProfilerCounterRecord_Reset), "lanec_mission", "ProfilerCounterRecord_Reset", GAME_MEMBER(ProfilerCounterRecord_Reset)},
     {EXE_ROW(fn::mission::PerfCounter_TicksToSeconds), "lanec_mission", "PerfCounter_TicksToSeconds", GAME_MEMBER(PerfCounter_TicksToSeconds)},
 };
-extern "C" const x32::Fn k3a_004293F0 = GAME_MEMBER(BitCursor_ReadNumericFloat); extern "C" void k3_004293F0(x32::Cpu& c) { k3a_004293F0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_004295C0 = GAME_MEMBER(BitCursor_WriteNumericFloat); extern "C" void k3_004295C0(x32::Cpu& c) { k3a_004295C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0044D0C0 = GAME_REGISTERS(STL_NativeStringRange_UninitializedCopy); extern "C" void k3_0044D0C0(x32::Cpu& c) { k3a_0044D0C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005663B0 = GAME_MEMBER(function_5663B0); extern "C" void k3_005663B0(x32::Cpu& c) { k3a_005663B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00750F90 = GAME_MEMBER(STL_allocator_allocate); extern "C" void k3_00750F90(x32::Cpu& c) { k3a_00750F90(c); }   // K3 direct target

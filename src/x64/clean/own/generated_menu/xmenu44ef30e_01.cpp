@@ -3,6 +3,7 @@
 #include "xmenu44ef30e_calls.h"
 #include "own/auto/checked_iterators.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include "own/menu/dialog_kills.h"
 
 namespace game::xmenu44ef30e {
 namespace {
@@ -329,6 +330,7 @@ void PanelOwner_KillDialog(PanelOwner* self, s32 arg1, char* to) {
             exe::NativeString_AssignCString(string2, s32(game::exe::var::strings::empty));
             exe::PanelOwner_StopVoice(g_E198C4->panelOwner_A4);
             at<s32>(&self->sequences, 24) = 0;
+            ++::menu::runningDialogsKilled;                                  // memreview: read by 452360 and 452740
         }
     }
     string.destroy();

@@ -12,68 +12,6 @@ s32 RenderCommand_GetCamera(RenderCommand* self) {
     return self->field_28->field_8;
 }
 
-// B285A0
-void Renderer_PrepareCamera(D3D9Renderer* self, Camera* camera) {
-    exe::D3D9Renderer_SetRenderStateCached(self, 152, 0);
-    exe::Camera_GetInverseViewProjection(camera);
-    auto* frustum = exe::Camera_GetFrustum(camera);
-    auto* planeSet = &self->field_17C0;
-    exe::PlaneSet_CopyInlineRecords(planeSet, frustum);
-    planeSet->count = frustum->field_140;
-    self->field_19EC = 0u;
-    self->field_19F0 = 0u;
-    Color color{};
-    if (self->field_1B51 != 0) {
-        color.field_0 = 0u;
-        u32 value_0 = 0u;
-        struct { Object_7 part; u8 rest[4]; } local_{};
-        Object_7& local = local_.part;
-        struct { Object_8 part; u8 rest[60]; } local2_{};
-        Object_8& local2 = local2_.part;
-        u32 local3[16]{};
-        struct { Matrix4f part; u8 rest[60]; } matrix4f_{};
-        Matrix4f& matrix4f = matrix4f_.part;
-        while (value_0 < exe::PlaneSet_GetCount(planeSet)) {
-            if (!(exe::PlaneSet_GetFlags(planeSet, value_0) & 4) && exe::PlaneSet_GetFlags(planeSet, value_0) & 2) {
-                const s32 result = exe::Matrix_InvertOrthogonalScaledAffine(&local2.field_10, exe::Camera_GetViewMatrix(camera));
-                const s32 multiply4x4 = exe::Matrix_Multiply4x4(exe::Matrix4f_InvertGeneral(&matrix4f, exe::Camera_GetProjectionMatrix(camera)), local3, result);
-                std::memcpy(&local, pointer<void>(multiply4x4), 64u);
-                const float x_4 = local.field_4;
-                local.field_4 = local.field_10;
-                local.field_10 = x_4;
-                const float x_8 = local.field_8;
-                local.field_8 = local.field_20;
-                local.field_20 = x_8;
-                const float x_C = local.field_C;
-                local.field_C = local.field_30;
-                local.field_30 = x_C;
-                const float x_18 = local.field_18;
-                local.field_18 = local.field_24;
-                local.field_24 = x_18;
-                const float x_1C = local.field_1C;
-                local.field_1C = local.field_34;
-                local.field_34 = x_1C;
-                const float x_2C = local.field_2C;
-                local.field_2C = local.field_38;
-                local.field_38 = x_2C;
-                exe::Plane_Transform(exe::PlaneSet_GetPlane(planeSet, color.field_0), &local2, &local);
-                exe::Renderer_SetClipPlane(self, self->field_19F0, &local2);
-                ++self->field_19F0;
-                value_0 = color.field_0;
-            }
-            ++value_0;
-            color.field_0 = value_0;
-        }
-        exe::D3D9Renderer_SetRenderStateCached(self, 152, (1u << s32(self->field_19F0 & 0x1Fu)) - 1);
-        self->field_19EC = self->field_19F0;
-    }
-    auto* ambientLight_184 = static_cast<AmbientLight*>(optics::camera(camera).fog);
-    if (ambientLight_184) {
-        auto* convertFloatRgbaToArgb = exe::Color_ConvertFloatRgbaToArgb(&color, exe::AmbientLight_GetColor(ambientLight_184));
-        exe::D3D9Renderer_SetRenderStateCached(self, 34, *convertFloatRgbaToArgb);
-    }
-}
-
 // B35820
 // to polish: 5 places without a name
 void ShaderBuilder_AppendVertexInputDecode(ShaderBuilder* self) {
@@ -253,7 +191,6 @@ s32 CameraParser_DeleteSecondary(CameraParser* self, s32 arg1) {
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_RenderCommand_GetCamera), "auto_camera_and_input", "RenderCommand_GetCamera", GAME_MEMBER(RenderCommand_GetCamera)},
-    {EXE_ROW(fn::camera_and_input::Renderer_PrepareCamera), "auto_camera_and_input", "Renderer_PrepareCamera", GAME_MEMBER(Renderer_PrepareCamera)},
     {EXE_ROW(fn::render::BSP_ShaderBuilder_AppendVertexInputDecode), "auto_camera_and_input", "ShaderBuilder_AppendVertexInputDecode", GAME_MEMBER(ShaderBuilder_AppendVertexInputDecode)},
     {EXE_ROW(fn::render::BSP_ShaderBuilder_AppendVertexInputs), "auto_camera_and_input", "ShaderBuilder_AppendVertexInputs", GAME_MEMBER(ShaderBuilder_AppendVertexInputs)},
     {EXE_ROW(fn::camera_and_input::NativeInstanceGeneratorBinding_Construct_Unrefer), "auto_camera_and_input", "NativeInstanceGeneratorBinding_Construct_Unreferenced", GAME_MEMBER(NativeInstanceGeneratorBinding_Construct_Unreferenced)},

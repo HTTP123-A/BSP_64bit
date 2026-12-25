@@ -7,12 +7,8 @@ namespace game::xeffectsb84f70e {
 #pragma pack(push, 1)
 struct Object_2;
 struct SystemFogOwner;
-struct Object_3;
 struct FogOwner;
 struct Model;
-struct Object_6;
-struct Object_7;
-struct Object_8;
 struct Object_9;
 struct Material;
 struct Object_11;
@@ -45,13 +41,6 @@ struct SystemFogOwner {
     Object_2 items_28[1];
 };
 static_assert(sizeof(SystemFogOwner) == 0x38);
-struct Object_3 {
-    s32 field_0;
-    s32 field_4;
-    s32 field_8;
-    s32 field_C;
-};
-static_assert(sizeof(Object_3) == 0x10);
 struct FogOwner {
     u8 unknown_0[0x28];
     u8 items_28[16];
@@ -65,25 +54,6 @@ struct Model {
     Ref<Model> model_3C;
 };
 static_assert(sizeof(Model) == 0x40);
-struct Object_6 {
-    u8 unknown_0[0x4];
-    s32 field_4;
-};
-static_assert(sizeof(Object_6) == 0x8);
-struct Object_7 {
-    s32 field_0;
-    s32 field_4;
-    s32 field_8;
-    s32 field_C;
-};
-static_assert(sizeof(Object_7) == 0x10);
-struct Object_8 {
-    s32 field_0;
-    s32 field_4;
-    s32 field_8;
-    s32 field_C;
-};
-static_assert(sizeof(Object_8) == 0x10);
 struct Object_9 {
     u8 unknown_0[0x20];
     Ref<Material> material_20;

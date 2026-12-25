@@ -1,0 +1,29 @@
+inverse: divided by the length, not its square	own/shared/geometry.cpp	const Real squared = lengthSquaredAs<Real>(row);	const Real squared = std::sqrt(lengthSquaredAs<Real>(row));
+inverse: a row without length is guarded	own/shared/geometry.cpp	const Real squared = lengthSquaredAs<Real>(row);	Real squared = lengthSquaredAs<Real>(row); if (squared == 0) squared = 1;
+inverse: the turn is not transposed	own/shared/geometry.cpp	{{x.x, y.x, z.x}, m.right.w}	{{x.x, x.y, x.z}, m.right.w}
+inverse: the place without its sign	own/shared/geometry.cpp	-dotAs<Real>(place, y)	dotAs<Real>(place, y)
+inverse: the place along the wrong row	own/shared/geometry.cpp	-dotAs<Real>(place, z)	-dotAs<Real>(place, y)
+inverse: the fourth column is lost (B63B30)	own/shared/geometry.cpp	m.front.w}	0.0f}
+inverse of a pose: the fourth column is copied (B63D50)	own/shared/geometry.cpp	*out = Matrix::of(inverseOf(*m).pose());	*out = inverseOf(*m);
+inverse of a pose: eax is overwritten	own/shared/geometry.cpp	static void inverseOfPoseEntry(Matrix* out, const Matrix* m) { *out = Matrix::of(inverseOf(*m).pose()); }	static Matrix* inverseOfPoseEntry(Matrix* out, const Matrix* m) { *out = Matrix::of(inverseOf(*m).pose()); return out; }
+inverse of a pose: 53 bits on every thread	own/shared/geometry.cpp	worksAt24Bits() ? inverseAs<float>(m)	false ? inverseAs<float>(m)
+inverse of a pose: 24 bits on every thread	own/shared/geometry.cpp	worksAt24Bits() ? inverseAs<float>(m)	true ? inverseAs<float>(m)
+view: 53 bits on every thread	own/shared/geometry.cpp	worksAt24Bits() ? viewAs<float>	false ? viewAs<float>
+view: 24 bits on every thread	own/shared/geometry.cpp	worksAt24Bits() ? viewAs<float>	true ? viewAs<float>
+view: a vector without length stays as it is	own/shared/geometry.cpp	length > 0.0f ? 1.0f / length : 0.0f	length > 0.0f ? 1.0f / length : 1.0f
+view: no length gives infinities	own/shared/geometry.cpp	(length > 0.0f ? 1.0f / length : 0.0f)	(1.0f / length)
+view: up is not nudged	own/shared/geometry.cpp	nudgedAs<Real>(upward, sight)	upward
+view: against the sight up is not nudged	own/shared/geometry.cpp	std::fabs(dotAs<Real>(up, sight)) > kAlong	dotAs<Real>(up, sight) > kAlong
+view: nudged too early	own/shared/geometry.cpp	kAlong = 0.999	kAlong = 0.998
+view: two longest parts are nudged as well (the old version)	own/shared/geometry.cpp	else if (s.z > s.x && s.z > s.y) up.x	else up.x
+view: along x the wrong part is pushed	own/shared/geometry.cpp	up.z = pushed(up.z, sight.x)	up.x = pushed(up.x, sight.x)
+view: along y the wrong part is pushed	own/shared/geometry.cpp	up.x = pushed(up.x, sight.y)	up.z = pushed(up.z, sight.y)
+view: along z the wrong part is pushed	own/shared/geometry.cpp	up.x = pushed(up.x, sight.z)	up.y = pushed(up.y, sight.z)
+view: the right hand is the left	own/shared/geometry.cpp	crossAs<Real>(nudgedAs<Real>(upward, sight), sight)	crossAs<Real>(sight, nudgedAs<Real>(upward, sight))
+view: top is not made a unit	own/shared/geometry.cpp	top = unitAs<Real>(crossAs<Real>(sight, right))	top = crossAs<Real>(sight, right)
+view: the place of the target	own/shared/geometry.cpp	-dotAs<Real>(sight, eye)}, 1.0f	-dotAs<Real>(sight, target)}, 1.0f
+node: the inverse is made every time	own/scene/node_places.cpp	if (!(node->state & kInverseKnown)) {	{
+node: the place is refreshed every time	own/scene/node_places.cpp	if (!(node->state & kPlaceKnown)) call(::game::exe::fn::node::refreshWorld, node);	call(::game::exe::fn::node::refreshWorld, node);
+node: the inverse is not marked as known	own/scene/node_places.cpp	node->state |= kInverseKnown;	
+node: the inverse of the wrong place	own/scene/node_places.cpp	inverseOf(node->worldPlace)	inverseOf(node->place)
+node: the place in the world is not asked for	own/scene/node_places.cpp	void placeInWorld(SceneNode* node) { if (!(node->state & kPlaceKnown))	void placeInWorld(SceneNode* node) { if (false)

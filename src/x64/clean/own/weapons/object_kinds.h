@@ -9,7 +9,7 @@ enum Kind : int32_t {
     kInWorld0 = 0, kInWorld1 = 1, kInWorld2 = 2,                          // ? every thing in the world answers these three (also bombs)
     kDevice = 4, kUnit = 5, kShip = 6,
     kMotherShip = 9, kBattleship = 13,                                    // scene/kind_rows.inc (MMothership, MBattleship and their classes)
-    kTorpedoBoat = 14,
+    kLandingShip = 12, kTorpedoBoat = 14,
     kPlane = 15, kLevelBomber = 16, kTorpedoBomber = 17, kDiveBomber = 18, kKamikaze = 23,
     kSquadron = 24,                                                       // ? parts/movie.cpp
     kLandVehicle = 25, kLandConvoy = 26, kCommandBuilding = 28,           // scene/kind_rows.inc; a command building is also kind 27 (?)

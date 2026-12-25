@@ -42,9 +42,9 @@ out=[];use=set();ins=[]
 for k,v in enumerate(V):
     if v not in src: print('no body',v); continue
     b=src[v].replace('void f_%s('%v,'void cnt_%s('%v); lab=[int(x,16) for x in re.findall(r'^L_([0-9A-F]{8}):',b,re.M)]; E=set(lab); use|=set(re.findall(r'\bs_[0-9A-F]{8}\b',b))|set(re.findall(r'\bf_[0-9A-F]{8}\b',b))
-    b=body(k,b,int(v,16),E); out.append(b); ins.append('set_fn(0x%su, Tm<0x%su,%d>::fn, "time");'%(v,v,k) if 'time' in sys.argv else 'set_fn(0x%su, cnt_%s, "count");'%(v,v))
+    b=body(k,b,int(v,16),E); out.append(b); ins.append('wrap_fn(0x%su, Tm<0x%su,%d>::fn);'%(v,v,k) if 'time' in sys.argv else 'wrap_fn(0x%su, cnt_%s);'%(v,v))
 pre='\n'.join('extern Fn %s;'%u if u[0]=='s' else 'void %s(Cpu&);'%u for u in sorted(use))
-os.makedirs(D,exist_ok=True); hk=open('boot/hooks.cpp',encoding='utf-8').read().replace('../eh/','../../../eh/').replace('void boot_hooks() {','void cnt_install(); void boot_hooks() { cnt_install();',1)
+os.makedirs(D,exist_ok=True); hk=open('boot/hooks.cpp',encoding='utf-8').read().replace('../eh/','../../../eh/').replace('void boot_marks() {','void cnt_install(); void boot_marks() { cnt_install();',1)
 open(D+'/hooks.cpp','w',encoding='utf-8').write('''#include "x32lift.h"
 #define NOMINMAX
 #include <windows.h>
@@ -55,7 +55,7 @@ static long long g_n[256], g_calls[256];      // plain adds: two threads in one 
 #define N(k,n) g_n[k] += n;
 %s
 static const u32 g_va[] = {%s};
-bool set_fn(u32, Fn, const char*); Fn core_fn(u32);
+Fn wrap_fn(u32, Fn); Fn core_fn(u32);
 static DWORD WINAPI cnt_out(void*) { const ULONGLONG t0 = GetTickCount64(); FILE* f = fopen("prof_cnt.tsv", "w"); for (;;) { Sleep(5000); for (u32 k = 0; k < %d; ++k) fprintf(f, "CNT %%.2f %%08X %%lld %%lld\\n", (GetTickCount64() - t0) / 1e3, g_va[k], g_calls[k], g_n[k]); fflush(f); } }
 template <u32 V, int K> struct Tm { static void fn(Cpu& c) { static const Fn f = core_fn(V); const unsigned long long t = __rdtsc(); ++g_calls[K]; f(c); g_n[K] += __rdtsc() - t; } };   // mode time: ticks with everything called
 void cnt_install() { %s CloseHandle(CreateThread(nullptr, 0, cnt_out, nullptr, 0, nullptr)); }

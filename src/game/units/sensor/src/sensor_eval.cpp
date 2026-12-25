@@ -20,7 +20,7 @@ float sub_wrapped(float a, float b) {
 }
 }  // namespace
 
-extern "C" int bsr_evaluate_ex(const BsrIn* in, const BsrEntry* e, int n, BsrAtan2Fn at, BsrHeadingFn hd, void* ctx, float* outBest) {
+extern "C" int bsr_evaluate_ex(const BsrIn* in, const BsrEntry* e, int n, BsrAtan2Fn at, BsrHeadingFn hd, void* ctx, float* outBest, uint32_t* held) {
     if (!in->hasTable) return 0;                                       // 0x8048B8
     float sig = in->tgtKind5 ? in->tgtSig : 1.0f;                      // 0x8048D7..0x804903 -> [B+10h]
     float env = in->envOn ? in->env : 1.0f;                            // [B+14h]
@@ -58,6 +58,7 @@ extern "C" int bsr_evaluate_ex(const BsrIn* in, const BsrEntry* e, int n, BsrAta
             if (ad > en.halfArc) continue;                             // 0x804B29 FCOMPI ; JA
         }
         found = 1;                                                     // 0x804B40
+        if (held) *held |= 1u << (en.kindBit & 31);
         float r = en.rangeFactor * in->scale;                          // 0x804B32
         slot10 = r;
         const float s = in->tgtSlot + r;                               // 0x804B50 FADDP
@@ -75,7 +76,7 @@ extern "C" int bsr_evaluate_ex(const BsrIn* in, const BsrEntry* e, int n, BsrAta
 }
 
 extern "C" int bsr_evaluate(const BsrIn* in, const BsrEntry* e, int n, BsrAtan2Fn at, void* ctx, float* outBest) {
-    return bsr_evaluate_ex(in, e, n, at, nullptr, ctx, outBest);
+    return bsr_evaluate_ex(in, e, n, at, nullptr, ctx, outBest, nullptr);
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -178,7 +179,7 @@ struct X87 {
 }  // namespace
 
 extern "C" int bsr_evaluate_x87(const BsrIn* in, const BsrEntry* e, int n, BsrAtan2Fn at, BsrHeadingFn hd, void* ctx, float* outBest,
-                                int pc) {
+                                int pc, uint32_t* held) {
     if (!in->hasTable) return 0;
     const X87 x{pc};
     // [B+10h] sig: movss copy (raw bits); [B+14h] env: fstp of 0x8E6430's ST0 (quiet); [B+18h] w74: fld/fstp
@@ -219,6 +220,7 @@ extern "C" int bsr_evaluate_x87(const BsrIn* in, const BsrEntry* e, int n, BsrAt
             if (X87::Ld(ad) > X87::Ld(en.halfArc)) continue;              // 0x804B18 fld [halfArc] ; 0x804B29 fcompi ; ja
         }
         found = 1;
+        if (held) *held |= 1u << (en.kindBit & 31);
         const float r = X87::St(x.MulM(X87::Ld(en.rangeFactor), in->scale));   // 0x804B35 fmul [scale] (raw stack argument)
         float slot10 = r;
         const float s = X87::St(x.Add(X87::Ld(in->tgtSlot), X87::Ld(r)));      // 0x804B52 faddp ; fstp [B+28h]
@@ -235,6 +237,6 @@ extern "C" int bsr_evaluate_x87(const BsrIn* in, const BsrEntry* e, int n, BsrAt
     return found;
 }
 
-extern "C" int bsr_evaluate_pc53(const BsrIn* in, const BsrEntry* e, int n, BsrAtan2Fn at, BsrHeadingFn hd, void* ctx, float* outBest) {
-    return bsr_evaluate_x87(in, e, n, at, hd, ctx, outBest, 53);
+extern "C" int bsr_evaluate_pc53(const BsrIn* in, const BsrEntry* e, int n, BsrAtan2Fn at, BsrHeadingFn hd, void* ctx, float* outBest, uint32_t* held) {
+    return bsr_evaluate_x87(in, e, n, at, hd, ctx, outBest, 53, held);
 }

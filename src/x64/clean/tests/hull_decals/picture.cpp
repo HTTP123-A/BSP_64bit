@@ -1,5 +1,5 @@
 // picture.cpp - an offline picture of the hull decal pass (no game): a simple hull drawn with D3D11 WARP (the CPU rasteriser), then the SAME
-// draw again with hull_decal_ps.hlsl bound as bsp_r4host_hulldecal.inl binds it (b8 draw constants from localFromNdc, b9 the decal list, blend
+// draw again with hull_decal_ps.hlsl bound as bsp_r4host_hulldecal.inl binds it (b8 draw constants from placeToLocal, b9 the decal list, blend
 // dest x src RGB, depth EQUAL without depth write). Two poses of the ship (the second moved, turned 25 degrees, rolled 15 degrees): the marks
 // must sit on the same hull places in both. Writes <prefix>_a.bmp and <prefix>_b.bmp.
 //   picture.exe <hull_decal_ps.hlsl> <out prefix> [debug 0|1|2]
@@ -17,17 +17,18 @@
 using namespace hulldecal;
 
 static const char* kSrc = R"(
-cbuffer cbDX9 : register(b0) { float4 vp[4]; float4 world[3]; };
+cbuffer cbDX9 : register(b0) { float4 vp[4]; float4 world[3]; float4 eye; };
 struct VI { float3 p : POSITION0; float3 n : NORMAL0; };
-struct VO { float4 pos : SV_Position; float3 n : TEXCOORD0; };
+struct VO { float4 pos : SV_Position; float4 n : TEXCOORD0; float4 t1[7] : TEXCOORD1; float4 t8 : COLOR0; };
 VO VS(VI i) {
-    VO o; float4 p = float4(i.p, 1);
+    VO o = (VO)0; float4 p = float4(i.p, 1);
+    o.t8 = float4(float3(dot(world[0].xyz, i.p), dot(world[1].xyz, i.p), dot(world[2].xyz, i.p)) + (float3(world[0].w, world[1].w, world[2].w) - eye.xyz), 0);
     float4 w = float4(dot(world[0], p), dot(world[1], p), dot(world[2], p), 1);
     o.pos = float4(dot(vp[0], w), dot(vp[1], w), dot(vp[2], w), dot(vp[3], w));
-    o.n = float3(dot(world[0].xyz, i.n), dot(world[1].xyz, i.n), dot(world[2].xyz, i.n));
+    o.n = float4(dot(world[0].xyz, i.n), dot(world[1].xyz, i.n), dot(world[2].xyz, i.n), 0);
     return o;
 }
-float4 PS(VO i) : SV_Target0 { float3 n = normalize(i.n); float l = 0.35 + 0.65 * saturate(dot(n, normalize(float3(0.4, 0.8, -0.3)))); return float4(float3(0.55, 0.57, 0.6) * l, 1); }
+float4 PS(VO i) : SV_Target0 { float3 n = normalize(i.n.xyz); float l = 0.35 + 0.65 * saturate(dot(n, normalize(float3(0.4, 0.8, -0.3)))); return float4(float3(0.55, 0.57, 0.6) * l, 1); }
 float4 PSSea(VO i) : SV_Target0 { return float4(0.08, 0.2, 0.3, 1); }
 )";
 struct V { float p[3], n[3]; };
@@ -109,8 +110,8 @@ int main(int argc, char** argv) {
     ID3D11DepthStencilState *dsGame, *dsEq; OK(dev->CreateDepthStencilState(&dd, &dsGame));
     dd.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ZERO; dd.DepthFunc = D3D11_COMPARISON_EQUAL; OK(dev->CreateDepthStencilState(&dd, &dsEq));
     D3D11_RASTERIZER_DESC rd{D3D11_FILL_SOLID, D3D11_CULL_NONE, FALSE, 0, 0, 0, TRUE}; ID3D11RasterizerState* rs; OK(dev->CreateRasterizerState(&rd, &rs));
-    D3D11_BUFFER_DESC cd{112, D3D11_USAGE_DEFAULT, D3D11_BIND_CONSTANT_BUFFER}; ID3D11Buffer *cbDraw, *cbShip, *cbVs;
-    OK(dev->CreateBuffer(&cd, nullptr, &cbDraw)); OK(dev->CreateBuffer(&cd, nullptr, &cbVs)); cd.ByteWidth = kMostPerShip * 3 * 16; OK(dev->CreateBuffer(&cd, nullptr, &cbShip));
+    D3D11_BUFFER_DESC cd{80, D3D11_USAGE_DEFAULT, D3D11_BIND_CONSTANT_BUFFER}; ID3D11Buffer *cbDraw, *cbShip, *cbVs;
+    OK(dev->CreateBuffer(&cd, nullptr, &cbDraw)); cd.ByteWidth = 128; OK(dev->CreateBuffer(&cd, nullptr, &cbVs)); cd.ByteWidth = kMostPerShip * 3 * 16; OK(dev->CreateBuffer(&cd, nullptr, &cbShip));
     // hits made on pose A (as the game: world place -> body-local); two of them started fires that burned 12 s
     float A[12]; pose(0.5f, 0.0f, 0.06f, 0.f, 0.3f, 0.f, A);
     struct Shot { float local[3], way[3]; uint8_t kind; float cal; bool fire; };
@@ -137,8 +138,8 @@ int main(int argc, char** argv) {
         const float side[3] = {160.f, 30.f, 30.f}; float eye[3]; toWorld(m, side, eye); eye[1] = 40.f;
         const float aim[3] = {0.f, 2.f, 0.f}; float at[3]; toWorld(m, aim, at);
         float vp[4][4]; camera(eye, at, (float)W / H, vp);
-        float cbv[7][4]; memcpy(cbv, vp, 64); for (int i = 0; i < 3; ++i) { cbv[4 + i][0] = m[i]; cbv[4 + i][1] = m[3 + i]; cbv[4 + i][2] = m[6 + i]; cbv[4 + i][3] = m[9 + i]; }
-        float cbs[7][4]; memcpy(cbs, vp, 64); const float I[3][4] = {{1, 0, 0, 0}, {0, 1, 0, 0}, {0, 0, 1, 0}}; memcpy(cbs[4], I, 48);
+        float cbv[8][4] = {}; memcpy(cbv[7], eye, 12); memcpy(cbv, vp, 64); for (int i = 0; i < 3; ++i) { cbv[4 + i][0] = m[i]; cbv[4 + i][1] = m[3 + i]; cbv[4 + i][2] = m[6 + i]; cbv[4 + i][3] = m[9 + i]; }
+        float cbs[8][4] = {}; memcpy(cbs, vp, 64); const float I[3][4] = {{1, 0, 0, 0}, {0, 1, 0, 0}, {0, 0, 1, 0}}; memcpy(cbs[4], I, 48);
         const float clear[4] = {0.55f, 0.65f, 0.75f, 1}; ctx->ClearRenderTargetView(rtv, clear); ctx->ClearDepthStencilView(dsv, D3D11_CLEAR_DEPTH, 1.f, 0);
         D3D11_VIEWPORT v{0, 0, (float)W, (float)H, 0, 1}; ctx->RSSetViewports(1, &v); ctx->RSSetState(rs);
         ctx->OMSetRenderTargets(1, &rtv, dsv); ctx->IASetInputLayout(il); ctx->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
@@ -146,10 +147,9 @@ int main(int argc, char** argv) {
         ctx->VSSetShader(vs, nullptr, 0); ctx->VSSetConstantBuffers(0, 1, &cbVs); ctx->OMSetDepthStencilState(dsGame, 0); ctx->OMSetBlendState(nullptr, nullptr, ~0u);
         ctx->UpdateSubresource(cbVs, 0, nullptr, cbs, 0, 0); ctx->PSSetShader(psSea, nullptr, 0); ctx->DrawIndexed(6, hullIdx, 0);
         ctx->UpdateSubresource(cbVs, 0, nullptr, cbv, 0, 0); ctx->PSSetShader(ps, nullptr, 0); ctx->DrawIndexed(hullIdx, 0, 0);
-        struct { float L[4][4]; float vpx[4]; float z[4]; float n[4]; } cb;   // afterDraw() of the host
-        const float zero[3] = {0, 0, 0}; if (!localFromNdc(vp, frameOf(m, zero), cb.L)) { printf("singular\n"); return 1; }
-        cb.vpx[0] = 0; cb.vpx[1] = 0; cb.vpx[2] = 2.f / W; cb.vpx[3] = 2.f / H; cb.z[0] = 0; cb.z[1] = 1; cb.z[2] = 1; cb.z[3] = (float)dbg;
-        cb.n[0] = (float)s.count; cb.n[1] = 3; cb.n[2] = 1; cb.n[3] = 0;
+        struct { float P[3][4]; float n[4]; float f[4]; } cb{};   // afterDraw() of the host
+        if (!placeToLocal(frameOf(m), eye, cb.P)) { printf("singular\n"); return 1; }
+        cb.n[0] = (float)s.count; cb.n[1] = 3; cb.n[2] = 1; cb.n[3] = (float)dbg; cb.f[0] = 1;
         ctx->UpdateSubresource(cbDraw, 0, nullptr, &cb, 0, 0);
         ID3D11Buffer* cbs2[2] = {cbDraw, cbShip}; ctx->PSSetConstantBuffers(8, 2, cbs2);
         ctx->PSSetShader(psDecal, nullptr, 0); ctx->OMSetBlendState(bsm, nullptr, ~0u); ctx->OMSetDepthStencilState(dsEq, 0);

@@ -1,0 +1,7 @@
+# QUIT in the main menu, YES, and then the game has to come to its end by itself
+screen main 1 30
+mark QUIT
+row main -1
+key Return
+prompt yes
+quit 60

@@ -1,9 +1,17 @@
 // squadron_targets.cpp - how a squadron of the computer looks for targets itself, and when it gives an order up.
 #include "director.h"
 #include "squadron_orders.h"
+#include "radar_contacts.h"   // ours: [realism] radar_contact
 #include "own/shared/working_precision.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../exe/addresses.h"
+#include <cmath>
+#include <mutex>
+#include <set>
+#include <string_view>
+#include <tuple>
+
+namespace ultra { void Log(const char*, ...); }
 
 namespace game::ai {
 
@@ -19,7 +27,10 @@ bool isSpared(const Unit* unit) {                                            // 
 }
 struct Sighting { u32 unknown00; Ref<Unit> unit; };
 struct SightingNode { u32 unknown00; Ref<SightingNode> next; Ref<Sighting> sighting; };
-struct Sightings { u8 unknown000[0xDE8]; Ref<SightingNode> first; };
+struct SightingList { u8 unknown00[0x14]; Ref<SightingNode> first; };
+enum { kSeen, kEchoes };                                                      // the enemies the side sees; the units it has at level 1 only, neutral ones too
+struct Sightings { u8 unknown000[0xDD4]; SightingList lists[2]; };
+static_assert(offsetof(Sightings, lists[kSeen].first) == 0xDE8 && offsetof(Sightings, lists[kEchoes].first) == 0xE00);
 const Sightings* enemiesSeenBy(s32 side) { return callRegisters<const Sightings*>(::game::exe::fn::entity::knowledgeOf, side, 0); }
 
 // ---- the filters: which targets count, and how much
@@ -102,7 +113,7 @@ void chooseTarget(Picker* picker, float) {
     picker->unknown0C = static_cast<float>(addressOf(picker) >> 4 & 0xFF) * 0.001f + 0.9f;                             // ? a little different for every squadron
     Unit* best = nullptr;
     float most = 0.0f;
-    for (const SightingNode* node = enemiesSeenBy(linksOf(picker->owner.get()).squadron->side)->first.get(); node; node = node->next.get()) {
+    for (const SightingNode* node = enemiesSeenBy(linksOf(picker->owner.get()).squadron->side)->lists[kSeen].first.get(); node; node = node->next.get()) {
         Unit* target = node->sighting->unit.get();
         if (!target || !isAllowed(picker, target) || isSpared(target)) continue;
         const float score = scoreOf(picker->filter.get(), target);
@@ -275,12 +286,24 @@ bool canReachDepth(const Unit* self, const Unit* target) {                   // 
     }
     return false;
 }
-struct Search { u8 unknown00[0x14]; Ref<Unit> self; Ref<Unit> best; float score; };
+struct Search { u8 unknown00[0x10]; float reach; Ref<Unit> self; Ref<Unit> best; float score; };   // reach: 2500 m of a torpedo boat, 3000 of a submarine or cruiser, 3500 of a destroyer or battleship
+static_assert(offsetof(Search, self) == 0x14);
+void searchList(Search* search, int list) {
+    for (const SightingNode* node = enemiesSeenBy(search->self->side)->lists[list].first.get(); node; node = node->next.get())
+        if (const Unit* target = node->sighting->unit.get(); target && !isSpared(target) && (list == kSeen || closesOnContact(search->self.get(), target))) call<u32>(::game::exe::fn::autoTarget::scoreCandidate, search, {target});
+}
+void searchEchoes(Search* search) {                                          // ours: nobody in sight, so the best of the echoes on its own radar
+    const float reach = search->reach;
+    search->reach = 1.0e6f;                                                  // the radar that holds it is the limit: the game's few kilometres end before most echoes begin
+    searchList(search, kEchoes);
+    search->reach = reach;
+    if (search->best) radar_contacts::tell("goes for", search->self.get(), search->best.get());
+}
 void searchTargets(Search* search) {
-    const SightingNode* node = enemiesSeenBy(search->self->side)->first.get();
     search->best.address = 0;
     search->score = 0.0f;
-    for (; node; node = node->next.get()) if (const Unit* target = node->sighting->unit.get(); target && !isSpared(target)) call<u32>(::game::exe::fn::autoTarget::scoreCandidate, search, {target});
+    searchList(search, kSeen);
+    if (::radar_contact::isOn() && !search->best) searchEchoes(search);      // ours
 }
 s32 rankOf(const Vector<s32>* kinds, const Unit* unit) {                     // the first kind of the list counts most; 0 = none fits
     s32 rank = kinds->first ? static_cast<s32>(kinds->last.address - kinds->first.address) >> 2 : 0, found = 0;   // sar, not the division of size()                                     // 9F7B00: the checked iterator of the library walks the list
@@ -293,6 +316,20 @@ s32 rankOf(const Vector<s32>* kinds, const Unit* unit) {                     // 
 }
 bool isArmedKamikaze(const Unit* unit) { return isKind(unit, static_cast<UnitKind>(kKamikaze)) && static_cast<const Plane*>(unit)->unknownC24 != 0; }                         // ?
 
+}  // namespace
+void radar_contacts::tell(const char* what, const Unit* ship, const Unit* target) {
+    static const bool logs = ultra::IniInt("realism", "detection_log", 0) != 0;
+    const Vec3 &from = positionOf(ship), &at = positionOf(target);
+    const float metres = std::hypot(at.x - from.x, at.z - from.z);
+    constexpr float kFarthestContact = 12000.0f;                             // a target of an order may lie 50 km away: nothing to tell yet
+    if (!logs || metres > kFarthestContact) return;
+    static struct { std::mutex lock; std::set<std::tuple<std::string_view, u16, u16>> pairs; int mission = 0; } told;   // the gunnery may run in jobs
+    const std::lock_guard guard(told.lock);
+    if (const int mission = ::day_clock::missionNumber; mission != told.mission) { told.pairs.clear(); told.mission = mission; }
+    if (told.pairs.size() >= 200 || !told.pairs.emplace(what, ship->id, target->id).second) return;
+    ultra::Log("radar_contact: t %.1f s: side %d class %d (unit %d) %s class %d (unit %d) at %.0f m", gameTime(), ship->side, classOf(ship), ship->id, what, classOf(target), target->id, metres);
+}
+namespace {
 x32::Rep rows[] = {
     {0x9F5610, "ai_targets", "looksForTargets", GAME_MEMBER(looksForTargets)},
     {0x9F59F0, "ai_targets", "canReachDepth", GAME_STDCALL(canReachDepth)},

@@ -44,12 +44,16 @@ struct Widget {
     s32 kind;                                                             // WidgetKind
     List<Ref<Widget>> children;
     Ref<Widget> parent;
-    u8 flag74, visible75, flag76, isDisabled;
+    u8 flag74, visible75, isToBeDeleted, isDisabled;
     u8 takesInput, doubleClickMode, gap7A[2];
     float pressTime, clock;
     u8 unknown84, isActive, gap86[2];
     Array<Ref<void>> timedEntries;                                        // fades and moves that run on the widget
-    GAP(94, D4);
+    float unknown94;                                                      // ?
+    GAP(98, A4);
+    Vec3 unknownA4;                                                       // ?
+    float unknownB0[5], unknownC4;                                        // ? 1 and 0 in a new widget
+    GAP(C8, D4);
     u8 hovered, gapD5[3];
     u32 userData;                                                         // rows of a list: what the row stands for
     Ref<void> listener;
@@ -57,7 +61,7 @@ struct Widget {
     u32 unknownE4, unknownE8;
 };
 AT_OFFSET(Widget, position, 0xC); AT_OFFSET(Widget, rotation, 0x48); AT_OFFSET(Widget, node, 0x4C); AT_OFFSET(Widget, kind, 0x60); AT_OFFSET(Widget, parent, 0x70);
-AT_OFFSET(Widget, isDisabled, 0x77); AT_OFFSET(Widget, isActive, 0x85); AT_OFFSET(Widget, timedEntries, 0x88); AT_OFFSET(Widget, hovered, 0xD4); AT_OFFSET(Widget, listener, 0xDC); static_assert(sizeof(Widget) == 0xEC);
+AT_OFFSET(Widget, isDisabled, 0x77); AT_OFFSET(Widget, isActive, 0x85); AT_OFFSET(Widget, timedEntries, 0x88); AT_OFFSET(Widget, unknownA4, 0xA4); AT_OFFSET(Widget, hovered, 0xD4); AT_OFFSET(Widget, listener, 0xDC); static_assert(sizeof(Widget) == 0xEC);
 enum WidgetKind : s32 { kPlain, kLayer, kGroup, kText, kLine, kProgressBar, kIcon, kScrollbar, kGrid, kModel, kFilm, kList, kAnimatedIcon, kCurve, kSound, kButton, kClipBox, kSection, kFrame };
 
 // functions of a widget's table

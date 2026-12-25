@@ -13,12 +13,10 @@ ITEMS = {
                                              's->air = sub_realism::airAfter(airBefore, s->air, sub_realism::shareOf(speed, top), s->airIsUnlimited != 0);']),
                  (OWN + 'weapons/racks/launch.cpp', ['sub_realism::takeNumber(key, numberOf(value));'])]),
     'sensors': (['deaf_off', 'blind_off', 'noise_flat', 'slick_forever', 'cap_off'],   # fast ship hears, no blind zone, speed ignored, old slick, no periscope cap
-                [(OWN + 'lanec_planes/xplanes4011d0_01.cpp', ['const bool isBoat = u8(result) != 0;',
-                    'const bool hunts = ::sub_realism::settings().sensors && isBoat && result2 != ::sub_realism::kBoatSurfaced && object->field_4 != 0;',
-                    'const ::sub_realism::Hunt hunt = hunts ? ::sub_realism::huntOf(self, entity, result2, x4 * x4 + x5 * x5, x) : ::sub_realism::Hunt{};',
-                    'const float distSq = hunts ? ::sub_realism::boatDistSq(s32(child_0->field_10), child_0->field_4, hunt, ::sub_realism::numbers()) : child_0->field_4;',
-                    'if ((!hunts || distSq >= 0.0f) && !(x6 > distSq * (child_0->field_10 < 3u ? rangeSq[child_0->field_10] : 1.0f))',
-                    ]),
+                [(OWN + 'ships/detection.cpp', ['return p.isBoat && p.targetState != sub_realism::kBoatSurfaced; }\nbool isHunted(const Pair& p) { return sub_realism::settings().sensors && isUnderWater(p); }',
+                    'sub_realism::huntOf(p.observer, p.target, p.targetState, square, p.signature)',
+                    'if (hunted) now.distSq = sub_realism::boatDistSq(e->raw, e->distSq, hunt, sub_realism::numbers());']),
+                 ('src/game/units/sensor/hook/hook/sensorshadow.cpp', ['p.isBoat = in.tgtKind8 != 0;', 'detection::entriesNow(pair, factors, given.first, n, in.mask)']),
                  (OWN + 'ships/motion.cpp', ['h.byShip = observer->is(::script::Kind::Ship) && !observer->is(::script::Kind::Submarine);',
                     'h.share = ::sub_realism::shareOf(horizontalSpeed(boat), top);',
                     'h.slick = ::sub_realism::slickIsFresh(now, ::sub_realism::boatAt(boatUnit, now).slickAt, ::sub_realism::numbers());'])]),
@@ -89,16 +87,16 @@ ITEMS = {
                     'ships::thiscall<void, ::game::exe::fn::hit::letGo>(found);']),
                 (OWN + 'fx/water_rounds.h', ['return stop < kStopShellMost ? std::max(stop, kStopShellLeast) : kStopShellMost;'])]),
     'arc': (['sweep_off', 'hold_off', 'baffle_off', 'blind_flat', 'scan_as_qc'],   # whole arc in one ping, no hold, no baffles, no depth blind, modern as QC
-            [(OWN + 'lanec_planes/xplanes4011d0_01.cpp', ['const bool sweeps = hunts && hunt.byShip && ::sonar_arc::settings().on;',
-                    'const auto offTheBow = [&] { return exe::Math_SubtractWrappedAngle(float(std::atan2(double(x4), double(x5))), callVirtualFloat(self, 20)); };',
-                    'look.rel = offTheBow();',   # fix23 6d: the bearing off the bow as one lambda (also the AI's own use)
-                    'look.depth = -at<float>(entity, 0x100);',
-                    'look.deep = result2 == ::sub_realism::kBoatUnder;',
-                    'if (sweeps && child_0->field_10 == u32(::sub_realism::kSound)) {',
-                    'look.arcHalf = child_0->field_18 != 0 ? child_0->field_14 : 0.0f;',
-                    'heard = ::sonar_arc::hear(self, entity, look);',
-                    'if (heard == ::sonar_arc::kDeaf) break;',
-                    'if (child_0->field_18 != 0 && heard != ::sonar_arc::kHeld) {'])]),
+            [(OWN + 'ships/detection.cpp', ['const bool sweeps = hunted && hunt.byShip && sonar_arc::settings().on;',
+                    'look.rel = bearingOffBow(p);',
+                    'look.depth = -p.ty;',
+                    'look.deep = p.targetState == sub_realism::kBoatUnder;',
+                    'if (sweeps && e->raw == realism::kSonar && inRange',
+                    'look.arcHalf = e->hasArc ? e->halfArc : 0.0f;',
+                    'heard = sonar_arc::hear(p.observer, p.target, look);',
+                    'if (heard == sonar_arc::kDeaf) continue;',
+                    'if (heard == sonar_arc::kHeld) now.hasArc = 0;']),
+             ('src/game/units/sensor/hook/hook/sensorshadow.cpp', ['if (detection::needsHeading(p)) p.heading = HeadCb(obs);'])]),
 }
 PLANTS = [p for plants, _ in ITEMS.values() for p in plants]
 SITES = [s for _, sites_ in ITEMS.values() for s in sites_]

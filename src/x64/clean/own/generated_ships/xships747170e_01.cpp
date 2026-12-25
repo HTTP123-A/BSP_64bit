@@ -2,6 +2,7 @@
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
 #include "xships747170e_calls.h"
+#include "own/ships/loose_parts.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xships747170e {
@@ -24,6 +25,7 @@ void LandFort_OnDestroyed(LandFort* self) {
                 checked::checkIteratorNode(addressOf(advance(child_3602, 0x194)), addressOf(child_0));
                 auto* child_3604 = self->field_360.get();
                 const s32 value_F8 = child_3604->field_F8;
+                if (u32(value_F8) >= ::ships::kMostParts) { ::ships::tooManyParts(); break; }   // memreview
                 at<s32>(child_3604, value_F8 * 4 + 208) = addressOf(&child_0->field_8);
                 ++child_3604->field_F8;
                 checked::checkIterator(child_0 != child_3602->field_198.get());

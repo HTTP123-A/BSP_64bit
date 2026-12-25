@@ -8,6 +8,7 @@
 #include "imp.h"
 #include "../runtime/quit.h"
 #include "live.h"
+#include "msg_box.h"
 #include "mouse_clip_core.h"   // copy of the 32-bit hybrid's header-only clip rule (docs/proposals/mouse_clip.md)
 #include <map>
 #include <mutex>
@@ -86,8 +87,7 @@ LRESULT CALLBACK host_proc(HWND h, UINT m, WPARAM w, LPARAM l) {
 }
 void play(HWND h, UINT m, u32 w, u32 l) { if (Win* k = win(h); k && cur()) { Cur z{h, m, l, (LPARAM)(s32)l, t_cur}; t_cur = &z; gcall(*cur(), k->proc, {h32(h), m, w, l}); t_cur = z.up; } }
 int box(const char* kind, const std::string& text, const std::string& cap, u32 type) {   // the default button of a box nobody sees
-    const u32 t = type & 15, d = (type >> 8) & 3; static const int b[7][3] = {{1, 1, 1}, {1, 2, 2}, {3, 4, 5}, {6, 7, 2}, {6, 7, 7}, {4, 2, 2}, {2, 10, 11}};
-    const int r = t < 7 ? b[t][d < 3 ? d : 0] : 1; glog("%s [%s] %s -> button %d", kind, cap.c_str(), text.c_str(), r); return r;
+    const int r = msgbox::defaultButton(type); glog("%s [%s] %s -> button %d", kind, cap.c_str(), text.c_str(), r); return r;
 }
 std::string narrow(const wchar_t* w) { if (!w) return ""; char b[2048] = ""; WideCharToMultiByte(CP_ACP, 0, w, -1, b, sizeof b - 1, nullptr, nullptr); return b; }
 const u32 VIS = WS_VISIBLE;

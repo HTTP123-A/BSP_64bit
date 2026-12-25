@@ -18,14 +18,11 @@ constexpr u32 kText_Shader = game::exe::var::text::Shader;   // "Shader"
 constexpr u32 kText_Size = game::exe::var::text::Size;   // "Size"
 constexpr u32 kText_Texture = game::exe::var::text::Texture;   // "Texture"
 constexpr u32 kText_cDecalList_AddDecal = game::exe::var::text::cDecalList_AddDecal;   // "cDecalList::AddDecal"
-constexpr u32 kText_cDecalManager_Update = game::exe::var::text::cDecalManager_Update;   // "cDecalManager::Update"
 constexpr u32 kText_decal_mvfm = game::exe::var::text::decal_mvfm;   // "decal.mvfm"
 constexpr u32 kText_scripts_datatables_decals_lua = game::exe::var::text::scripts_datatables_decals_lua;   // "scripts/datatables/decals.lua"
 inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
 inline s32& g_E1AEA4 = global<s32>(game::exe::var::data::data_E1AEA4);
 inline u8& g_E1AEA8 = global<u8>(game::exe::var::data::data_E1AEA8);
-inline s32& g_E1AEAC = global<s32>(game::exe::var::data::data_E1AEAC);
-inline u8& g_E1AEB0 = global<u8>(game::exe::var::data::data_E1AEB0);
 inline Ref<Object_33>& g_F8D394 = global<Ref<Object_33>>(game::exe::var::mission::renderer);
 inline s32& g_108FF50 = global<s32>(game::exe::var::data::lightLockSlot);
 namespace exe {
@@ -45,10 +42,8 @@ inline LuaObject* LuaStateOwner_GetGlobals(Word self, Word a1) { return callVia<
 inline s32 LuaStateOwner_RunScriptWithOverrides(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B69D40, game::exe::fn::mission::runFile, self, {a1, a2}); }
 inline s32 LuaStateOwner_Open(Word self, Word a1) { return callVia<s32>(k3_00B6A020, game::exe::fn::mission::openScripts, self, {a1}); }
 inline s32 Transform_RefreshWorldMatrix(Word self) { return callVia<s32>(k3_00B6DB70, game::exe::fn::node::refreshWorld, self); }
-inline s32 RefChain_UnlinkAndRelease(Word self, Word a1) { return callVia<s32>(k3_00B85B30, game::exe::fn::other::BSP_RefChain_UnlinkAndRelease, self, {a1}); }
 inline char* SizedStoragePool_AllocateBlock(Word self, Word a1, Word a2) { return callVia<char*>(k3_00BD1120, game::exe::fn::other::BSP_SizedStoragePool_AllocateBlock, self, {a1, a2}); }
 inline char* SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<char*>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, game::exe::fn::counted::end, self); }
 inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
 inline s32 Matrix_Multiply4x4(Word self, Word a1, Word a2) { return callVia<s32>(k3_00413920, game::exe::fn::ship::multiplied, self, {a1, a2}); }
@@ -60,7 +55,6 @@ inline s32 DecalRecordVector_Reserve(Word self, Word a1) { return callVia<s32>(k
 inline s32 NativeDwordVector_Resize_73EA40(Word self, Word a1) { return callVia<s32>(k3_0073EA40, game::exe::fn::other::BSP_NativeDwordVector_Resize_0073ea40, self, {a1}); }
 inline s32 DecalSystem_BaseCtor(Word self) { return callVia<s32>(k3_0073FA70, game::exe::fn::effects::BSP_DecalSystem_BaseCtor, self); }
 inline s32 DecalManager_Destruct(Word self) { return callVia<s32>(k3_0073FB10, game::exe::fn::effects::BSP_DecalManager_Destruct, self); }
-inline s32 NativeDwordVector_Resize(Word self, Word a1) { return callVia<s32>(k3_0073FC70, game::exe::fn::other::BSP_NativeDwordVector_Resize_0073fc70, self, {a1}); }
 inline s32 DecalRecordVector_Resize(Word self, Word a1) { return callVia<s32>(k3_0073FD00, game::exe::fn::effects::BSP_DecalRecordVector_Resize, self, {a1}); }
 inline s32 RefPairHolder_ReleaseAll(Word self) { return callVia<s32>(k3_007401B0, game::exe::fn::other::BSP_RefPairHolder_ReleaseAll, self); }
 inline DecalDefinition* DecalDefinition_Ctor(Word self) { return callVia<DecalDefinition*>(k3_00740410, game::exe::fn::effects::BSP_DecalDefinition_Ctor, self); }

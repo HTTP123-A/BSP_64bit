@@ -21,7 +21,6 @@ inline Node* Group_Construct(Word self, Word a1) { return callVia<Node*>(k3_00B8
 inline s32 CloudInstanceVector_Reserve(Word self, Word a1) { return callVia<s32>(k3_00BBD110, game::exe::fn::ocean::BSP_CloudInstanceVector_Reserve, self, {a1}); }
 inline s32 CloudClassVector_Resize(Word self, Word a1) { return callVia<s32>(k3_00BBD170, game::exe::fn::ocean::BSP_CloudClassVector_Resize, self, {a1}); }
 inline s32 CloudInstanceVector_Resize(Word self, Word a1) { return callVia<s32>(k3_00BBD1D0, game::exe::fn::ocean::BSP_CloudInstanceVector_Resize, self, {a1}); }
-inline s32 CloudManager_UpdateFrameAndInstances(Word self, Word a1, Word a2) { return callVia<s32>(k3_00BBD310, game::exe::fn::ocean::BSP_CloudManager_UpdateFrameAndInstances, self, {a1, a2}); }
 inline s32 TMPL_PointerArray_Resize(Word self, Word a1) { return callVia<s32>(k3_00BBD640, game::exe::fn::other::TMPL_PointerArray_Resize_00bbd640, self, {a1}); }
 inline bool PointerVector_RemoveSwapLast(Word self, Word a1) { return callVia<bool>(k3_00BBD880, game::exe::fn::other::BSP_PointerVector_RemoveSwapLast, self, {a1}); }
 inline s32 Atmosphere_GetSource(Word self) { return callVia<s32>(k3_00BBDDC0, game::exe::fn::other::BSP_Atmosphere_GetSource, self); }

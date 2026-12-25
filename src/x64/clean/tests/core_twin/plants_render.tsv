@@ -1,0 +1,87 @@
+lock: another flag	own/render/buffers.cpp	kNoDirtyUpdate = 0x800, kReadOnly	kNoDirtyUpdate = 0x400, kReadOnly
+lock: read only is not told	own/render/buffers.cpp	isReadOnly ? kNoDirtyUpdate | kReadOnly : kNoDirtyUpdate	isReadOnly ? kNoDirtyUpdate : kNoDirtyUpdate
+lock: throws away what is used	own/render/buffers.cpp	self->used != 0 ? kNoOverwrite : kDiscard	self->used == 0 ? kNoOverwrite : kDiscard
+lock: the checks at a full buffer	own/render/buffers.cpp	> static_cast<s32>(self->size)) touch	>= static_cast<s32>(self->size) + 40) touch
+lock: the checks of a buffer for one frame	own/render/buffers.cpp	if (from) touchDiagnostics();	
+lock: not counted as full	own/render/buffers.cpp	++self->isFull;	
+lock: from its own start	own/render/buffers.cpp	tell(self->made, card::kLock, self->used + from, size	tell(self->made, card::kLock, from, size
+lock: used stays without a card	own/render/buffers.cpp	else { self->used = 0; memory	else { memory
+lock: the place comes after	own/render/buffers.cpp	*place = self->used;	*place = self->used + from;
+lock: the start is not used up	own/render/buffers.cpp	self->used += size + from;	self->used += size;
+lock: not counted	own/render/buffers.cpp	++self->locks;	
+unlock: not counted	own/render/buffers.cpp	--self->locks;	
+unlock: also without a card	own/render/buffers.cpp	if (!self->made) return;	if (!self->made) { --self->locks; return; }
+unlock: another function of the card	own/render/buffers.cpp	kUnlock = 12;	kUnlock = 13;
+camera: clipping goes on	own/render/camera_planes.cpp	setCardState(self, kClipPlaneEnable, 0);	
+camera: another state	own/render/camera_planes.cpp	kFogColour = 34	kFogColour = 36
+camera: the inverse stays old	own/render/camera_planes.cpp	callVia(k3_00B70510, exe::fn::camera::BSP_Camera_GetInverseViewProjection, camera);	
+camera: the planes are not kept	own/render/camera_planes.cpp	self->known.viewPlanes = *callVia	[[maybe_unused]] const hot::PlaneSet unused = *callVia
+camera: old clip planes stay	own/render/camera_planes.cpp	self->clipPlanesOn = self->cameraClipPlanes = 0;	self->cameraClipPlanes = 0;
+camera: clips on every card	own/render/camera_planes.cpp	if (self->hasClipPlanes) clip	clip
+camera: no fog colour	own/render/camera_planes.cpp	if (const auto* fog =	if (const auto* fog = true ? nullptr :
+planes: the sides clip too	own/render/camera_planes.cpp	(plane.kind & kSideOfView) || 	
+planes: all kinds clip	own/render/camera_planes.cpp	(plane.kind & kSideOfView) || !(plane.kind & kClips)	(plane.kind & kSideOfView)
+planes: not turned	own/render/camera_planes.cpp	return transposed(fromPicture.times(toWorld));	return fromPicture.times(toWorld);
+planes: the other order	own/render/camera_planes.cpp	fromPicture.times(toWorld)	toWorld.times(fromPicture)
+planes: without their distance	own/render/camera_planes.cpp	{{plane.normal, plane.distance}	{{plane.normal, 0.0f}
+planes: all in one place	own/render/camera_planes.cpp	++self->cameraClipPlanes;	
+planes: one too many is on	own/render/camera_planes.cpp	(1u << (self->cameraClipPlanes & 31)) - 1	(2u << (self->cameraClipPlanes & 31)) - 1
+planes: which are on is not kept	own/render/camera_planes.cpp	self->clipPlanesOn = self->cameraClipPlanes;	
+planes: 32 are none	own/render/camera_planes.cpp	(1u << (self->cameraClipPlanes & 31)) - 1	(self->cameraClipPlanes > 31 ? 0u : 1u << self->cameraClipPlanes) - 1
+skin: always its own size	own/scene/skin_model.cpp	if (self->sizeFromParent) {	{
+skin: the camera of the picture	own/scene/skin_model.cpp	walk->sizeCamera.get()	walk->camera.get()
+skin: comes too near	own/scene/skin_model.cpp	kNearest = 0.01f	kNearest = 0.02f
+skin: a place behind the camera	own/scene/skin_model.cpp	inPicture.centre.z > kNearest ? inPicture.centre.z : kNearest	inPicture.centre.z
+skin: a size below 0	own/scene/skin_model.cpp	hot::limit(1.0f - std::fabs(inPicture.radius / depth) * camera.screenScale)	1.0f - std::fabs(inPicture.radius / depth) * camera.screenScale
+skin: the sign of the radius	own/scene/skin_model.cpp	std::fabs(inPicture.radius / depth)	(inPicture.radius / depth)
+skin: opacity lost	own/scene/skin_model.cpp	{walk, size, opacity, sides}	{walk, size, 1.0f, sides}
+shadow: always its own	own/camera_input/shadow_map.cpp	renderer->shadows && renderer->shadowsReady ?	false ?
+shadow: not ready yet	own/camera_input/shadow_map.cpp	(renderer->shadows && renderer->shadowsReady ?	(renderer->shadows ?
+shadow: does not ask for the wish	own/camera_input/shadow_map.cpp	(renderer->shadows && renderer->shadowsReady ?	(renderer->shadowsReady ?
+material: one user is not counted	own/render/materials.cpp	if (with) _Interlocked	if (!with) _Interlocked
+material: two users	own/render/materials.cpp	self->users = 1;	self->users = 2;
+material: another table	own/render/materials.cpp	rdata_D5E520	rdata_D5E534
+material: always a user of C	own/render/materials.cpp	if (self->isUserOfC) share	share
+material: a count below 0 stays	own/render/materials.cpp	std::max<s16>(from->textureCount, 0)	from->textureCount
+material: a picture too few	own/render/materials.cpp	i < self->textureCount	i + 1 < self->textureCount
+material: old places stay	own/render/materials.cpp	for (Ref<Texture>& texture : self->textures) texture.address = 0;	
+material: only some of the colours	own/render/materials.cpp	sizeof(self->colours)	sizeof(self->colours) - 4
+material: the effect is not shared	own/render/materials.cpp	share(self->effect, from->effect);	self->effect = from->effect;
+material: takes the parameters along	own/render/materials.cpp	self->parameterCount = 0;	self->parameterCount = from->parameterCount;
+material: does not say it is a copy	own/render/materials.cpp	self->isCopy = 1;	self->isCopy = 0;
+parameter: without an effect	own/render/materials.cpp	if (!self->effect) return 0;	if (!self->effect) return 1;
+parameter: the last of the name	own/render/materials.cpp	i < self->parameterCount && !known	i < self->parameterCount
+parameter: never a known one	own/render/materials.cpp	known = self->parameters[i].get()	known = nullptr
+parameter: a name of another length	own/render/materials.cpp	sameName(self->parameters[i]->name, *name)	compareNames(self->parameters[i]->name.text(), name->text()) <= 0
+parameter: another function of the effect	own/render/materials.cpp	kSetParameter = 4	kSetParameter = 5
+parameter: words and kind	own/render/materials.cpp	value, words, isMatrix}	value, isMatrix, words}
+command: the view of another kind	own/render/scene_command.cpp	rdata_D5E5C4	rdata_D5E5E0
+command: the view without a user	own/render/scene_command.cpp	view->users = 1;	
+command: the scene without a user	own/render/scene_command.cpp	self->scene.set(scene);	setRef(self->scene, scene);
+command: one camera for both	own/render/scene_command.cpp	view->sizeCamera.set(sizeCamera);	view->sizeCamera.set(camera);
+command: no targets	own/render/scene_command.cpp	view->targets.set(targets);	
+command: the view does not know it	own/render/scene_command.cpp	setRef(view->command, self);	
+command: a batch of anywhere	own/render/scene_command.cpp	takeBatch(&batchPool()->unused)	static_cast<Batch*>(allocate(sizeof(Batch)))
+command: another name	own/render/scene_command.cpp	assign("X")	assign("Y")
+end: another table	own/render/scene_command.cpp	rdata_D5E5E0	rdata_D5E5C4
+end: batches keep their user	own/render/scene_command.cpp	for (const Counted<Batch>& batch : self->batches) letGo(batch.get());	
+end: groups are only freed	own/render/scene_command.cpp	callVia(k3_00B1D760, exe::fn::other::BSP_InstanceGroup_Destroy, group);	
+end: groups are not freed	own/render/scene_command.cpp	release(group.get());	
+end: the place of a group stays	own/render/scene_command.cpp	group.address = 0;	
+end: the view before the scene	own/render/scene_command.cpp	letGo(self->scene.get());	letGo(self->view.get()); letGo(self->scene.get()); if (true) self->view.address = 0;
+end: the scene stays	own/render/scene_command.cpp	self->scene.address = 0;	
+end: the groups before the others	own/render/scene_command.cpp	self->unknown38.destroy();	self->groups.destroy(); self->unknown38.destroy(); if (true) return;
+end: the name is not given back	own/render/scene_command.cpp	self->label.destroy();	
+pool: another table	own/render/batches.cpp	rdata_D5E5DC	rdata_D5E5AC
+pool: does not end with the game	own/render/batches.cpp	call(::game::exe::fn::scene::endSingleton, &singletons(), {place});	
+pool: made twice	own/render/batches.cpp	if (!place) {                                                         // another	{                                                         // another
+pool: without the lock	own/render/batches.cpp	const Guard guard(singletons().lock.get());	
+batch: never a new one	own/render/batches.cpp	unused->isEmpty() ? static_cast<Batch*>(allocate(sizeof(Batch)))	unused->isEmpty() ? nullptr
+batch: the lock of the games objects	own/render/batches.cpp	return made->lock.get();	return singletons().lock.get();
+batch: stays in the list	own/render/batches.cpp	(*unused)[--unused->count]	(*unused)[unused->count - 1]
+batch: the first one	own/render/batches.cpp	(*unused)[--unused->count]	(*unused)[0 * --unused->count]
+batch: of the plain kind	own/render/batches.cpp	batch->table = ::game::exe::var::rdata::rdata_D5E5AC;	
+particles: ends as the whole object	own/shared/library_objects.h>own/shared/library_objects.cpp	registerSingleton(place ? place + 4 : 0);	registerSingleton(place);
+particles: one table	own/shared/library_objects.h>own/shared/library_objects.cpp	object[1] = SECOND_TABLE;	object[1] = TABLE;
+particles: null ends as 4	own/shared/library_objects.h>own/shared/library_objects.cpp	place ? place + 4 : 0	place + 4
+batch: as it was left	own/render/batches.cpp	if (!batch) return nullptr;	if (!batch) return nullptr; if (batch->users > 0) { batch->table = ::game::exe::var::rdata::rdata_D5E5AC; return batch; }

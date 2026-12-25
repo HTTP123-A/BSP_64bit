@@ -21,6 +21,9 @@ constexpr Pair kKeys[] = {
     {83, 0x45}, {84, 0xB5}, {85, 0x37}, {86, 0x4A}, {87, 0x4E}, {88, 0x9C},   // NumLock, keypad / * - + Enter
     {89, 0x4F}, {90, 0x50}, {91, 0x51}, {92, 0x4B}, {93, 0x4C}, {94, 0x4D}, {95, 0x47}, {96, 0x48}, {97, 0x49}, {98, 0x52}, {99, 0x53},   // keypad 1..9, 0, .
     {100, 0x56}, {101, 0xDD}, {103, 0x8D}, {104, 0x64}, {105, 0x65}, {106, 0x66},   // NonUS\ (OEM_102), Application, keypad =, F13..F15
+    {133, 0x7E}, {135, 0x73}, {136, 0x70}, {137, 0x7D}, {138, 0x79}, {139, 0x7B},   // Brazilian keypad . and / \\ ? key (ABNT C2, C1), Japanese Kana, Yen, Convert, NonConvert
+    {127, 0xA0}, {262, 0xA0}, {128, 0xB0}, {129, 0xAE}, {258, 0x99}, {259, 0x90}, {260, 0xA4}, {261, 0xA2}, {263, 0xED}, {265, 0xEC}, {266, 0xA1}, {267, 0xEB},   // Mute (two SDL numbers), volume, next, previous, stop, play, media, mail, calculator, computer
+    {268, 0xE5}, {269, 0xB2}, {270, 0xEA}, {271, 0xE9}, {272, 0xE8}, {273, 0xE7}, {274, 0xE6}, {282, 0xDF},   // browser search, home, back, forward, stop, refresh, favorites; sleep
     {224, 0x1D}, {225, 0x2A}, {226, 0x38}, {227, 0xDB}, {228, 0x9D}, {229, 0x36}, {230, 0xB8}, {231, 0xDC},   // LCtrl LShift LAlt LGUI RCtrl RShift RAlt RGUI
 };
 struct Table { uint8_t dik[512] = {}; Table() { for (const Pair& p : kKeys) dik[p.sdl] = p.dik; const char* plant = std::getenv("NATIVE_INPUT_PLANT"); if (plant && std::strcmp(plant, "key") == 0) dik[26] = 0x10; } };

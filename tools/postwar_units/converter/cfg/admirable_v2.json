@@ -1,0 +1,70 @@
+{
+ "unit": "admirable_v2",
+ "template": "ships/rn/Vampire.MMOD",
+ "out": "models/ships/us/admirable_v2.mmod",
+ "items": {
+  "Vampire:Bow": "section",
+  "Vampire:Mid": "section",
+  "Vampire:Mid2": "section",
+  "Vampire:Stern": "section",
+  "Vampire:Det1": "det",
+  "Vampire:Det2": "det",
+  "Vampire:Det3": "det",
+  "Vampire:Det4": "det",
+  "Vampire:Det5": "det",
+  "Vampire:LOD4": "far",
+  "Vampire:bridge-ep_fizika_00": "ep",
+  "Vampire:bridge-roncs_fizika_00": "roncs",
+  "Vampire:bridge-fizika_00": "fizika"
+ },
+ "parts": {
+  "bridge": {
+   "z": [
+    2.6,
+    12.2
+   ],
+   "y": [
+    5.33,
+    5.38
+   ],
+   "extra": [
+    [
+     [
+      -6,
+      11.7,
+      -3.0
+     ],
+     [
+      6,
+      30,
+      -1.0
+     ]
+    ],
+    [
+     [
+      -6,
+      10.5,
+      -1.0
+     ],
+     [
+      6,
+      30,
+      2.6
+     ]
+    ]
+   ]
+  },
+  "fizika_box": [
+   [
+    -1.5,
+    9.3,
+    4.4
+   ],
+   [
+    1.5,
+    11.8,
+    8.0
+   ]
+  ]
+ }
+}

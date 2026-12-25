@@ -4,7 +4,7 @@
 namespace game::xlayouta435e0e::exe {
 inline OnlineStats* cNetworkClient_StartSession(Word self) { return callVia<OnlineStats*>(k3_00A39690, game::exe::fn::network::BSP_cNetworkClient_StartSession, self); }
 inline s32 cNetworkClient_EndSession(Word self) { return callVia<s32>(k3_00A396B0, game::exe::fn::network::BSP_cNetworkClient_EndSession, self); }
-inline u8 XenonSystemManager_HasSelectedUser(Word self) { return callVia<u8>(k3_00A3E510, game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, self); }
+inline u8 XenonSystemManager_HasSelectedUser(Word self) { return callVia<u8>(k3_00A3E510, game::exe::fn::users::hasSelectedUser, self); }
 inline s32 XenonSystemManager_GetActiveUserSlot(Word self) { return callVia<s32>(k3_00A3EAC0, game::exe::fn::other::BSP_XenonSystemManager_GetActiveUserSlot, self); }
 inline u64 XenonSystemManager_GetActiveXuid(Word self) { callVia<u32>(k3_00A3EB00, game::exe::fn::other::BSP_XenonSystemManager_GetActiveXuid, self); return bothWords(); }
 inline s32 function_A43D80() { return callVia<s32>(k3_00A43D80, game::exe::fn::other::fn_A43D80, 0); }

@@ -8,23 +8,33 @@
 //     queued slot only after 1 s); the queue behind it waits too: one deck
 //   - airgroupPanel / airgroupKey: what menu/airgroup_panel.cpp shows in the Support Manager and the keys F5-F7 (preset), Shift+F5-F7 (save
 //     the carrier as that preset), F8 (launch all)
-//   - profiles\airgroup_presets.ini: the chosen preset and the three presets of every carrier class (written with the defaults the first time)
+//   - profiles\airgroup_presets.ini: the chosen preset and the three presets of every carrier class (written with the defaults the first time);
+//     a path of the game folder, opened through the file overlay (x32::path_map): writes land in the overlay (BSP64\user\profiles), folders made
 // AI carriers keep the mission's hangar unless [airgroup] ai_presets=1. Without the switch nothing is wrapped: the game as before.
 #include <mutex>
 #include "../shared/owners.h"
+#include "../shared/exe_fields.h"
 #include "air_base.h"
 #include "airgroup.h"
+#include "own/shared/mission_end.h"
+#include <cerrno>
 #include <cstdio>
 #include <cstdlib>
 #include <map>
 #include <string>
 #include <vector>
 
-namespace x32 { void glog(const char* format, ...); }
+#if defined(_WIN32)
+extern "C" __declspec(dllimport) int __stdcall MoveFileExW(const wchar_t* from, const wchar_t* to, unsigned long flags);   // lp64-ok: a DWORD of Windows, only compiled there
+static bool bsp_replaceFile(const wchar_t* from, const wchar_t* to) { return MoveFileExW(from, to, 1) != 0 || (_wremove(from), false); }   // 1 = MOVEFILE_REPLACE_EXISTING
+static void bsp_removeFile(const wchar_t* name) { _wremove(name); }
+#endif                                                                       // Linux: the same two in linux/native/compat_gcc.h
+namespace x32 { void glog(const char* format, ...); std::wstring path_map(const std::wstring& guest, bool write); const std::wstring& game_dir(); }
 namespace ultra { int IniInt(const char*, const char*, int); float IniFloat(const char*, const char*, float); void IniString(const char*, const char*, const char*, char*, unsigned); }
 
 namespace game::planes {
 namespace {
+using ::text::playerText;
 using namespace ::airgroup;
 struct Settings {
     bool on = false, ai = false;
@@ -52,27 +62,41 @@ const Settings& settings() {
     }();
     return s;
 }
-float now() { return global<float>(::game::exe::var::gameTime); }
-int numberOf(const void* cls) { return cls ? at<s32>(cls, 0x70) : 0; }                       // VehicleClass +70h: its number in VehicleClass[]
+float now() { return missionSeconds(); }                                    // planes_types.h: the one reader of the mission clock
+int numberOf(const void* cls) { return cls ? at<s32>(cls, offsetof(exe_fields::VehicleClass, number)) : 0; }                       // VehicleClass +70h: its number in VehicleClass[]
 int carrierClassOf(const Unit* u) { return u ? numberOf(at<Ref<void>>(u, 0x538).get()) : 0; }
 
 // ---- the profile file
 const char* kProfileFile = "profiles\\airgroup_presets.ini";
+// carrierproof (23.12): the file was opened with a path relative to the PROCESS's folder, which is never the game folder (runtime/paths.cpp:
+// the guest's folder is a variable): every write failed ("airgroup: cannot write profiles\airgroup_presets.ini" in AG_F2311) and a Shift+F5..F7
+// save or a preset chosen lived only until the game closed. Now the guest path of the game folder, through the overlay as every file of the game.
+std::wstring profilePath(bool write) { return x32::path_map(x32::game_dir() + L"\\profiles\\airgroup_presets.ini", write); }
 Profile g_profile;
-bool g_profileRead = false;
+bool g_profileRead = false, g_profileKept = false;                          // kept: the file is there but could not be read, so it is not written over
 void saveProfile() {
-    if (FILE* f = std::fopen(kProfileFile, "wb")) { const std::string text = format(g_profile); std::fwrite(text.data(), 1, text.size(), f); std::fclose(f); }
-    else x32::glog("airgroup: cannot write %s", kProfileFile);
+    const std::wstring path = profilePath(true);
+    const std::string text = format(g_profile);
+    // review5: a file of its own first, then in the place of the old one. Written in place, a full disk or a game killed here left an empty or cut file,
+    // and the next start filled it with the defaults: the presets of the player were gone
+    const std::wstring part = path + L".new";
+    FILE* file = g_profileKept ? nullptr : _wfopen(part.c_str(), L"wb");    // not std::filesystem: on Linux a path made from wide text throws at the first accent
+    bool written = file && std::fwrite(text.data(), 1, text.size(), file) == text.size();
+    if (file) written = std::fclose(file) == 0 && written;
+    if (file && !written) bsp_removeFile(part.c_str());
+    if (!written || !bsp_replaceFile(part.c_str(), path.c_str())) x32::glog("airgroup: cannot write %s (%ls)", kProfileFile, path.c_str());
 }
 Profile& profile() {
     if (g_profileRead) return g_profile;
     g_profileRead = true;
     std::string text;
-    if (FILE* f = std::fopen(kProfileFile, "rb")) {
-        char buffer[4096];
-        for (size_t n; (n = std::fread(buffer, 1, sizeof buffer, f)) > 0;) text.append(buffer, n);
-        std::fclose(f);
-    }
+    if (FILE* file = _wfopen(profilePath(false).c_str(), L"rb")) {
+        char part[4096];
+        for (size_t n; (n = std::fread(part, 1, sizeof part, file)) > 0;) text.append(part, n);
+        g_profileKept = std::ferror(file) != 0;
+        std::fclose(file);
+    } else g_profileKept = errno != ENOENT && errno != ENOTDIR;             // a rule of the file, or an editor holds it (Windows)
+    if (g_profileKept) x32::glog("airgroup: cannot read %s, it is left as it is and nothing is saved in this run", kProfileFile);
     parse(g_profile, text);
     bool added = false;                                                     // every carrier class of the game with its defaults, to edit
     for (const CarrierRow& c : kCarriers) if (!g_profile.carriers.count(c.cls)) { profileOf(g_profile, c.cls); added = true; }
@@ -86,10 +110,11 @@ struct BaseState {
     Unit* owner = nullptr;
     bool player = false, launched = false;
     int carrierCls = 0, preset = 1;
+    int missionSquad = kMissionSquad;                                       // planes of the largest squadron the mission put on a slot
     float crewFreeAt = 0.0f, seen = 0.0f, steppedAt = 0.0f;                  // steppedAt: fix2010, the last step of this base
     std::map<int, int> missionLimit;                                        // SquadLimit of each plane class as the mission gave it
     std::vector<Shadow> slots;
-    char message[96] = "";
+    std::string message;                                                     // player_text.h: format and values
     float messageAt = -100.0f;
 };
 std::map<const AirBase*, BaseState> g_bases;
@@ -99,8 +124,10 @@ std::map<const AirBase*, BaseState> g_bases;
 std::recursive_mutex g_basesLock;
 float g_lastTime = 0.0f;
 
-void say(BaseState& b, const char* text) { std::snprintf(b.message, sizeof b.message, "%s", text); b.messageAt = now(); x32::glog("airgroup: %s", text); }
+void say(BaseState& b, const std::string& text) { b.message = text; b.messageAt = now(); x32::glog("airgroup: %s", ::text::inEnglish(text).c_str()); }
 bool isFreeState(s32 state) { return state == kSlotFree || state == kSlotFilled; }
+// no class, or a class without planes: the game leaves the class on a slot whose planes went to another slot or were not there to refill it
+bool isEmptySlot(const Slot& s) { return !s.cls || (isFreeState(s.state) && !s.squadron && s.planes <= 0); }
 SlotLook lookOf(const Slot& s) { return SlotLook{numberOf(s.cls.get()), s.ordnance, s.planes}; }
 
 // ---- putting a preset on a base. whole: also share the hangar out again (only in the setup phase: in battle a bomber does not become a fighter)
@@ -126,7 +153,7 @@ void applyPreset(AirBase* base, BaseState& b, int number, bool whole) {
         if (!b.missionLimit.count(cls)) b.missionLimit[cls] = items[i]->ordnance;
         items[i]->ordnance = squadFor(p, role, b.missionLimit[cls], base->mostPlanes);
     }
-    // the free slots, role by role as the shares say (fighters first on the ring), each with the carrier type of that role that has most left
+    // the free slots, as the shares say (fighters first on the ring), each with the carrier type of its role that has most left
     std::vector<int> freeSlots;
     {
         Guard guard(base->slotLock.get());
@@ -139,37 +166,30 @@ void applyPreset(AirBase* base, BaseState& b, int number, bool whole) {
             s.state = kSlotFree;
         }
     }
-    int leftOfItem[64] = {}, left[kRoles] = {};
-    auto readLeft = [&] {
-        for (int i = 0; i < n; ++i) { Stock stock{}; call(::game::exe::fn::planes::stockOf, base, {&stock, items[i]->cls.get()}); leftOfItem[i] = stock.left; }
-    };
-    readLeft();
-    for (int i = 0; i < n; ++i) if (in[i].role < kRoles) left[in[i].role] += std::max(0, leftOfItem[i]);
-    double weight[kRoles];
-    int present = 0;
-    for (int r = 0; r < kRoles; ++r) { weight[r] = left[r] > 0 ? std::max(1, p.share[r]) : 0; present += left[r] > 0; }
-    const int k = static_cast<int>(freeSlots.size());
-    int perRole[kRoles] = {};
-    if (k > 0 && present > 0) {
-        const int least = k >= present ? 1 : 0;
-        for (int r = 0; r < kRoles; ++r) perRole[r] = left[r] > 0 ? least : 0;
-        int extra[kRoles] = {};
-        largestRemainder(weight, kRoles, k - least * present, extra);
-        for (int r = 0; r < kRoles; ++r) perRole[r] += extra[r];
+    // what the deck may carry is shared out first (planSlots); FillSlot would take the planes for a squadron too many out of the slots before it
+    int leftOfItem[64] = {}, limits[64] = {};
+    for (int i = 0; i < n; ++i) {
+        Stock stock{};
+        call(::game::exe::fn::planes::stockOf, base, {&stock, items[i]->cls.get()});
+        leftOfItem[i] = stock.left;
+        limits[i] = items[i]->ordnance;
     }
-    int next = 0;
-    for (int role = 0; role < kRoles; ++role)
-        for (int j = 0; j < perRole[role] && next < k; ++j) {
-            readLeft();
-            const int i = pickSlotClass(in, leftOfItem, n, role, true);
-            if (i < 0) continue;
-            const int slot = freeSlots[next++];
-            const int cls = in[i].cls;
-            call(::game::exe::fn::planes::fillSlot, base, {slot, items[i]->cls.get(), std::min(items[i]->ordnance, leftOfItem[i])});
-            const int index = pickLoadout(cls, p.want[role]);
+    SlotPlan plan[32];
+    const int squadrons = planSlots(in, leftOfItem, n, limits, p, b.missionSquad, static_cast<int>(freeSlots.size()), availableSpace(base), plan);
+    std::string deck;
+    for (size_t k = 0; k < freeSlots.size(); ++k) {
+        const s32 slot = freeSlots[k];
+        if (static_cast<int>(k) < squadrons) {
+            const SlotPlan& s = plan[k];
+            call(::game::exe::fn::planes::fillSlot, base, {slot, items[s.item]->cls.get(), s.planes});
+            const int index = pickLoadout(in[s.item].cls, p.want[in[s.item].role]);
             if (index >= 0) base->slot(slot)->ordnance = index;
-            publishSlot(base, slot);
         }
+        deck += " " + std::to_string(slot + 1) + ":" + std::to_string(base->slot(slot)->planes);
+        publishSlot(base, slot);                                            // an emptied slot too
+    }
+    x32::glog("airgroup: deck of carrier class %d, preset %d:%s, outside %d / %d", b.carrierCls, number, deck.c_str(),
+              call<s32>(::game::exe::fn::planes::committed, base), base->mostPlanes);
     b.preset = number;
     if (!b.player) return;                                                  // fix2010 (item 12): an AI carrier of the class must not overwrite the player's choice
     profileOf(profile(), b.carrierCls).chosen = number;
@@ -187,14 +207,17 @@ void savePreset(AirBase* base, BaseState& b, int number) {
         p.squad[role] = std::clamp(item.ordnance, 1, kMostPerSquadron);
     }
     for (int r = 0; r < kRoles && total > 0; ++r) p.share[r] = planes[r] * 100 / total;
+    int largest[kRoles] = {};                                               // the squadrons as they are; the stock row only has the most a slot may get
     for (s32 i = 0; i < base->slotCount; ++i) {
         const Slot& s = *base->slot(i);
         const int cls = numberOf(s.cls.get()), role = baseRole(cls, true);
-        if (!cls || role >= kRoles) continue;
+        if (isEmptySlot(s) || role >= kRoles) continue;
+        largest[role] = std::max(largest[role], static_cast<int>(isFreeState(s.state) ? s.planes : std::max(s.planes, s.wantedPlanes)));   // under way: as it took off
         const LoadoutRow* l = loadout(cls, s.ordnance);
         p.want[role] = !l ? (role == kFighter ? kGuns : kKeep) : l->kind == kTorpedoW ? kTorpedoWant : l->kind == kDepthW ? kDepthWant
                      : l->kind == kRocketW ? kRocketWant : l->kind == kBombW ? (pickLoadout(cls, kHeavyBomb) == s.ordnance ? kHeavyBomb : kLightBomb) : kKeep;
     }
+    for (int r = 0; r < kRoles; ++r) if (largest[r] > 0) p.squad[r] = std::min(largest[r], kMostPerSquadron);
     saveProfile();
 }
 
@@ -225,10 +248,11 @@ void launchAll(AirBase* base, BaseState& b) {
         const Order& o = L.order[i];
         call(::game::exe::fn::planes::slotCommand, base, {o.slot, o.cmd, o.cmd == 3 ? aim : nullptr, 9, 1});
     }
-    char text[96];
-    std::snprintf(text, sizeof text, "Launch all: %d squadrons%s%s", L.count, target == kNoTarget ? " (no target: CAP only)" : "",
-                  L.wrongLoadout ? ", wrong loadout stays on deck" : "");
-    say(b, text);
+    const std::string count = std::to_string(L.count);
+    say(b, target == kNoTarget ? L.wrongLoadout ? playerText("Launch all: %1 squadrons (no target: CAP only), wrong loadout stays on deck", {count})
+                                                : playerText("Launch all: %1 squadrons (no target: CAP only)", {count})
+           : L.wrongLoadout ? playerText("Launch all: %1 squadrons, wrong loadout stays on deck", {count})
+                            : playerText("Launch all: %1 squadrons", {count}));
 }
 // a strike needs the target the carrier has; the line names it
 const char* targetName(Target t) { return t == kShipTarget ? "ship" : t == kSubTarget ? "submarine" : t == kLandTarget ? "land" : "none"; }
@@ -255,12 +279,16 @@ BaseState* stateOf(AirBase* base) {
     b.seen = b.steppedAt = t;
     b.carrierCls = carrierClassOf(owner);
     b.player = callRegisters<bool>(::game::exe::fn::unit::isSelectableForCurrentPlayer, owner, 1);
+    if (b.player && carrier(b.carrierCls)) b.preset = profileOf(profile(), b.carrierCls).chosen;   // review5: also in a mission loaded later than 10 s: the panel said "Preset 1" and F8 sent no escorts
     for (StockItem& item : base->stock) {
         const int cls = numberOf(item.cls.get());
         b.missionLimit[cls] = item.ordnance;
         if (item.planes > 0 && !carrierCapable(cls))                         // the mission put a land plane on a carrier: kept (scripted), never grown or launched by a preset
             x32::glog("airgroup: LAND PLANE ON CARRIER kept as the mission put it: class %d (%s) x%d on carrier class %d", cls, plane(cls) ? plane(cls)->name : "?", item.planes, carrierClassOf(owner));
     }
+    int largest = 0;
+    for (s32 i = 0; i < base->slotCount; ++i) largest = std::max(largest, static_cast<int>(base->slot(i)->planes));
+    if (largest > 0) b.missionSquad = std::min(largest, kMostPerSquadron);
     const bool fresh = t < 10.0f;
     x32::glog("airgroup: carrier class %d (%s) %s, %d slots, %d outside at most, at %.1f s%s", b.carrierCls,
               carrier(b.carrierCls) ? carrier(b.carrierCls)->name : "not in the table", b.player ? "player" : "AI", base->slotCount, base->mostPlanes, t,
@@ -268,14 +296,17 @@ BaseState* stateOf(AirBase* base) {
     if (fresh && carrier(b.carrierCls) && (b.player || settings().ai)) {
         const int chosen = b.player ? profileOf(profile(), b.carrierCls).chosen : 1;
         applyPreset(base, b, chosen, true);
-        char text[96];
-        std::snprintf(text, sizeof text, "Preset %d (%s) on %s", chosen, profileOf(profile(), b.carrierCls).preset[chosen - 1].name, carrier(b.carrierCls)->name);
-        say(b, text);
+        say(b, playerText("Preset %1 (%2) on %3", {std::to_string(chosen), profileOf(profile(), b.carrierCls).preset[chosen - 1].name, carrier(b.carrierCls)->name}));
     }
     return &b;
 }
 size_t g_testNext = 0;
 const AirBase* g_testBase = nullptr;
+const mission_end::Registered kMissionEnd("airgroup", nullptr, +[] {        // the clock runs on over RESTART MISSION, "time ran back" does not see it
+    const std::lock_guard<std::recursive_mutex> hold(g_basesLock);
+    g_bases.clear();
+    g_testBase = nullptr;
+});
 float g_testLog = 0.0f;
 void testActions(AirBase* base, BaseState& b, float t);
 void watchSlots(AirBase* base) {
@@ -296,10 +327,9 @@ void watchSlots(AirBase* base) {
             const float cost = rearmSeconds(sh.look, look, settings().rearmScale);
             if (cost > 0.0f) {
                 sh.readyAt = schedule(b->crewFreeAt, t, cost);
-                char text[96], c[16];
+                char c[16];
                 clock(c, sizeof c, sh.readyAt - t);
-                std::snprintf(text, sizeof text, "Slot %d: rearming, ready in %s", i + 1, c);
-                say(*b, text);
+                say(*b, playerText("Slot %1: rearming, ready in %2", {std::to_string(i + 1), c}));
             }
         }
         sh.look = look;
@@ -335,25 +365,28 @@ AirBase* carrierBase(u32 unit) {
     if (!u || u->dead || !isKind(u, 9)) return nullptr;
     return &at<AirBase>(u, 0x1188);
 }
-int panelOf(AirBase* base, BaseState& b, char (*lines)[96], int most) {
+int panelOf(AirBase* base, BaseState& b, std::string* lines, int most, bool* message = nullptr) {
     const float t = now();
     int n = 0;
     const CarrierProfile& cp = profileOf(profile(), b.carrierCls);
     const bool setup = isSetup(b.launched, t, settings().setupSeconds);
-    std::snprintf(lines[n++], 96, "%s - Preset %d: %s%s   F5/F6/F7 preset  F8 launch all", carrier(b.carrierCls) ? carrier(b.carrierCls)->name : "Carrier",
-                  b.preset, cp.preset[b.preset - 1].name, setup ? " (setup: changes free)" : "");
-    for (s32 i = 0; i < base->slotCount && n < most - 2; ++i) {
+    const char* const carrierName = carrier(b.carrierCls) ? carrier(b.carrierCls)->name : "Carrier";
+    lines[n++] = setup ? playerText("%1 - Preset %2: %3 (setup: changes free)", {carrierName, std::to_string(b.preset), cp.preset[b.preset - 1].name})
+                       : playerText("%1 - Preset %2: %3", {carrierName, std::to_string(b.preset), cp.preset[b.preset - 1].name});
+    lines[n++] = "F5/F6/F7 preset  F8 launch all";                          // a line of its own: with the title it was too long and wrapped into slot 1 (24.12)
+    for (s32 i = 0; i < base->slotCount && n < most - 3; ++i) {
         const Slot& s = *base->slot(i);
         const int cls = numberOf(s.cls.get());
-        if (!cls) { std::snprintf(lines[n++], 96, "%d  -", i + 1); continue; }
-        char state[24] = "ready";
+        if (isEmptySlot(s)) { lines[n++] = std::to_string(i + 1) + "  -"; continue; }
+        const char* state = "ready";
+        char rearm[16] = "";
         const float ready = static_cast<size_t>(i) < b.slots.size() ? b.slots[static_cast<size_t>(i)].readyAt : 0.0f;
-        if (ready > t) { char c[12]; clock(c, sizeof c, ready - t); std::snprintf(state, sizeof state, "rearm %s", c); }
-        else if (s.state == kSlotQueued) std::snprintf(state, sizeof state, "queued");
-        else if (s.state == kSlotAway || s.state == 4) std::snprintf(state, sizeof state, "airborne");
-        else if (s.state == kSlotLost) std::snprintf(state, sizeof state, "lost");
+        if (ready > t) clock(rearm, sizeof rearm, ready - t);
+        else if (s.state == kSlotQueued) state = "queued";
+        else if (s.state == kSlotAway || s.state == 4) state = "airborne";
+        else if (s.state == kSlotLost) state = "lost";
         const PlaneRow* pr = plane(cls);
-        slotLine(lines[n++], 96, i + 1, pr ? pr->name : "plane", s.state == kSlotAway ? s.planesOut() : s.planes, labelOf(cls, s.ordnance), state);
+        lines[n++] = slotLine(i + 1, pr ? pr->name : "plane", s.state == kSlotAway ? s.planesOut() : s.planes, labelOf(cls, s.ordnance), state, rearm);
     }
     int hangar[kRoles] = {};
     for (StockItem& item : base->stock) { const int r = baseRole(numberOf(item.cls.get()), true); if (r < kRoles) hangar[r] += item.planes; }
@@ -361,24 +394,25 @@ int panelOf(AirBase* base, BaseState& b, char (*lines)[96], int most) {
     const Target tk = targetOf(base, &target);
     char crew[16] = "free";
     if (b.crewFreeAt > t) clock(crew, sizeof crew, b.crewFreeAt - t);
-    std::snprintf(lines[n++], 96, "Hangar %d F / %d B / %d T   outside %d / %d   crew %s   target %s", hangar[0], hangar[1], hangar[2],
-                  call<s32>(::game::exe::fn::planes::committed, base), base->mostPlanes, crew, targetName(tk));
-    if (t - b.messageAt < 8.0f && n < most) std::snprintf(lines[n++], 96, "%s", b.message);
+    lines[n++] = playerText("Hangar %1 F / %2 B / %3 T", {std::to_string(hangar[0]), std::to_string(hangar[1]), std::to_string(hangar[2])});
+    lines[n++] = playerText("Outside %1 / %2   crew %3   target %4",
+                            {std::to_string(call<s32>(::game::exe::fn::planes::committed, base)), std::to_string(base->mostPlanes), crew, targetName(tk)});
+    const bool said = t - b.messageAt < 8.0f && n < most;
+    if (said) lines[n++] = b.message;
+    if (message) *message = said;                                            // the last line is what happened, not the state
     return n;
 }
 // 1..3 = preset, 11..13 = save as preset, 20 = launch all
 void act(AirBase* base, BaseState& b, int action) {
-    char text[96];
     if (action >= 1 && action <= kPresets) {
         const bool setup = isSetup(b.launched, now(), settings().setupSeconds);
         applyPreset(base, b, action, setup);
-        std::snprintf(text, sizeof text, "Preset %d (%s)%s", action, profileOf(profile(), b.carrierCls).preset[action - 1].name,
-                      setup ? "" : ": squadrons rearm (hangar stays)");
-        say(b, text);
+        const char* const name = profileOf(profile(), b.carrierCls).preset[action - 1].name;
+        say(b, setup ? playerText("Preset %1 (%2)", {std::to_string(action), name})
+                     : playerText("Preset %1 (%2): squadrons rearm (hangar stays)", {std::to_string(action), name}));
     } else if (action >= 11 && action < 11 + kPresets) {
         savePreset(base, b, action - 10);
-        std::snprintf(text, sizeof text, "Saved as preset %d of %s", action - 10, carrier(b.carrierCls) ? carrier(b.carrierCls)->name : "this class");
-        say(b, text);
+        say(b, playerText("Saved as preset %1 of %2", {std::to_string(action - 10), carrier(b.carrierCls) ? carrier(b.carrierCls)->name : "this class"}));
     } else if (action == 20) launchAll(base, b);
 }
 // TEST ONLY ([airgroup] test_actions, written by the flight into the test package): the actions at their mission seconds on the player's
@@ -392,9 +426,9 @@ void testActions(AirBase* base, BaseState& b, float t) {
     }
     if (t - g_testLog < 20.0f) return;
     g_testLog = t;
-    char lines[12][96];
+    std::string lines[12];
     const int n = panelOf(base, b, lines, 12);
-    for (int i = 0; i < n; ++i) x32::glog("airgroup: PANEL %.0f | %s", t, lines[i]);
+    for (int i = 0; i < n; ++i) x32::glog("airgroup: PANEL %.0f | %s", t, ::text::inEnglish(lines[i]).c_str());
 }
 }  // namespace
 
@@ -405,11 +439,11 @@ BaseState* playerBase(u32 unit, AirBase** base) {
     auto it = g_bases.find(*base);
     return it == g_bases.end() || !it->second.player ? nullptr : &it->second;
 }
-int airgroupPanel(u32 unit, char (*lines)[96], int most) {
+int airgroupPanel(u32 unit, std::string* lines, int most, bool* message) {
     const std::lock_guard<std::recursive_mutex> hold(g_basesLock);
     AirBase* base = nullptr;
     BaseState* b = playerBase(unit, &base);
-    return b ? panelOf(base, *b, lines, most) : 0;
+    return b ? panelOf(base, *b, lines, most, message) : 0;
 }
 void airgroupKey(u32 unit, int action) {
     const std::lock_guard<std::recursive_mutex> hold(g_basesLock);

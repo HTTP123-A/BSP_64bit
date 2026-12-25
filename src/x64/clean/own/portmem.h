@@ -5,7 +5,7 @@
 #include "exe/addresses.h"
 namespace x32 {
 struct PortMem {
-    Cpu& c; const u32 esp0; const bool pc53;
+    Cpu& c; const uint32_t esp0; const bool pc53;   // uint32_t, not u32: the member function u32() below would change its meaning (g++ 11 refuses)
     explicit PortMem(Cpu& k) : c(k), esp0(k.esp), pc53(((k.cw >> 8) & 3) >= 2) {}
     ~PortMem() { c.esp = esp0; }
     double r(double v) const { return pc53 ? v : (double)(float)v; }  double rnd(double v) const { return r(v); }

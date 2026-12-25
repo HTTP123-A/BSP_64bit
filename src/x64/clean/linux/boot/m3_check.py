@@ -3,8 +3,11 @@
 PASS needs (the meter lines of input_script_linux.cpp between the scenario's marks):
   input only     no autostart (no 'test: linked driver'); the mission reached (state 13) and a player unit
   menus          every menu mark passed; back at the main menu (state 5) after 'pause menu' / 'confirm'
-  speed          'slow down' lowers the speed by >= 3, 'speed up' raises it by >= 2 from the lowest speed in its window (the Zero answers the throttle slowly)
-  rudder         'rudder left' and 'rudder right' turn the heading by >= 2 degrees each
+  speed          'slow down' lowers the speed by >= 3 from the highest speed of its window, 'speed up' raises it by >= 2 from the lowest one (the Zero
+                 answers the throttle slowly: what the step before left over is not counted against the key)
+  rudder         'rudder left' turns left, 'rudder right' turns right: >= 4 degrees from the furthest heading to the other side in its window (the plane
+                 still swings on from the step before), AND at the end of the window, the key still down, it still turns that way at >= 4 degrees a second
+                 (a swing of its own dies out; see TURN / RATE)
   DirectInput    the keys held were in the game's keyboard state (W 11, S 1F, A 1E, D 20) and the fire button in its mouse state
   pause          the mission clock stands still while the pause menu (Escape) is open
   pad            the virtual controller is connected and its right trigger was seen pressed
@@ -15,6 +18,11 @@ import sys
 
 BAD = re.compile(r'guest fault|unhandled|STOP:|import without shim|gstop')
 M = re.compile(r'INPUT meter( \(step\))? t ([\d.]+) state (-?\d+) clock (-?[\d.]+) unit (\w+) pos \S+ \S+ alt (-?\d+) heading (-?[\d.]+) speed ([\d.]+) shells \d+ events (\d+) pushed (\d+) dropped (\d+) focus \w+ di kb (\d+)/\d+(?: \[([^\]]*)\])? mouse (\d+)/\d+.* pad(.*)$')
+
+# rudder limits, from real flights (tests/m3_judge/flights, 24.12). With the key: 7.6 .. 12.3 degrees from the extreme (right), 7 .. 11 degrees a second at the end.
+# Without it: a bank left over turns the plane by up to 1.5 degrees a second either way, a released rudder swings back by at most 3.2 degrees at 1.9 a second,
+# and after A alone the heading runs on 16.5 degrees to the LEFT in the 'rudder right' window: the old rule (2 degrees, either way) took that for D.
+TURN, RATE = 4.0, 4.0
 
 
 def parse(text):
@@ -36,29 +44,40 @@ def last_step(rows):
     return s[-1] if s else None
 
 
+def turn(before, rows, sign):
+    """(degrees turned to the sign's side (+1 right, -1 left) from the furthest heading to the other side, degrees a second over the last >= 0.5 s)"""
+    rows = ([before] if before else []) + rows
+    if len(rows) < 2: return None
+    x = [0.0]
+    for a, b in zip(rows, rows[1:]): x.append(x[-1] + sign * ((b['heading'] - a['heading'] + 180) % 360 - 180))   # unwrapped: + = to the key's side
+    k = max([i for i, r in enumerate(rows) if rows[-1]['t'] - r['t'] >= 0.5], default=0)
+    return x[-1] - min(x), (x[-1] - x[k]) / max(rows[-1]['t'] - rows[k]['t'], 0.1)
+
+
 def verdict(text):
     why, facts = [], []
     marks = parse(text)
     if 'test: linked driver' in text: why.append('autostart was on (G64_TEST): not input only')
     if 'INPUT state 13 reached' not in text: why.append('the mission was not reached by input')
     if 'INPUT unit there' not in text: why.append('no player unit')
-    def delta(name, field, before):
-        a, b = last_step(marks.get(before, [])), last_step(marks.get(name, []))
-        return None if not a or not b else b[field] - a[field]
     order = list(marks)
     def prev(name):
         i = order.index(name) if name in order else -1
         return order[i - 1] if i > 0 else None
     for name, want in (('slow down', -3), ('speed up', 2)):
-        rows = marks.get(name, [])   # speed up: the rise from the lowest speed in its window (the Zero still slows from the S before it)
-        d = (delta(name, 'speed', prev(name)) if name == 'slow down' else (rows[-1]['speed'] - min(r['speed'] for r in rows))) if rows else None
+        rows = marks.get(name, [])   # from the extreme of the window: the Zero still slows from the S before 'speed up', and may still gain speed when S comes
+        first = last_step(marks.get(prev(name), []))
+        speeds = [r['speed'] for r in ([first] if first else []) + rows]
+        d = (speeds[-1] - (max(speeds) if want < 0 else min(speeds))) if rows else None
         facts.append(f'{name} {d:+.1f}' if d is not None else f'{name} ?')
-        if d is None or (d > want if want < 0 else d < want): why.append(f'{name}: speed change {d}')
-    for name in ('rudder left', 'rudder right'):
-        d = delta(name, 'heading', prev(name)) if name in marks else None
-        if d is not None: d = (d + 180) % 360 - 180
-        facts.append(f'{name} {d:+.1f} deg' if d is not None else f'{name} ?')
-        if d is None or abs(d) < 2: why.append(f'{name}: heading change {d}')
+        if d is None or (d > want if want < 0 else d < want): why.append(f'{name}: ' + ('no speed' if d is None else f'speed change {d:+.1f}, want {want:+d}'))
+    for name, sign in (('rudder left', -1), ('rudder right', 1)):
+        got = turn(last_step(marks.get(prev(name), [])), marks[name], sign) if marks.get(name) else None
+        if got is None: facts.append(f'{name} ?'); why.append(f'{name}: no heading'); continue
+        facts.append(f'{name} {sign * got[0]:+.1f} deg')
+        side = 'left' if sign < 0 else 'right'
+        if got[0] < TURN: why.append(f'{name}: turned {got[0]:.1f} deg to the {side}, want {TURN:g}')
+        if got[1] < RATE: why.append(f'{name}: {got[1]:.1f} deg/s to the {side} at the end of the window, want {RATE:g} (a leftover swing, or a dead rudder)')
     for name, key in (('slow down', '1F'), ('speed up', '11'), ('rudder left', '1E'), ('rudder right', '20')):
         if not any(key in r['keys'] and r['kb'] > 0 for r in marks.get(name, [])): why.append(f'{name}: DIK {key} never in the game\'s keyboard state')
     if not any(r['mouse'] > 0 for r in marks.get('fire', [])): why.append('fire: the button never in the game\'s mouse state')

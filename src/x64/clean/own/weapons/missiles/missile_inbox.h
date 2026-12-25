@@ -7,4 +7,5 @@
 namespace weapons::missile {
 using MissileInbox = ShotInbox<::game::limits::kMissilesInFlight>;
 MissileInbox& missileInbox();
+extern std::atomic<void (*)(uint32_t rocket)> endedInList;                  // the list's part of ended() (missile_flight.cpp sets it: this file links without it)
 }  // namespace weapons::missile

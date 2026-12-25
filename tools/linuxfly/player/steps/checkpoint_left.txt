@@ -1,0 +1,12 @@
+# the mission has saved its checkpoint 1 (continue_tail.lua); then the PLAYER leaves: pause > QUIT MISSION > YES. The game comes back with the MAIN menu, not with the list of missions (0x59054F)
+hints on
+w 130
+hints off
+mark checkpoint saved, mission left
+key Escape
+w 2
+row pause 5
+key Return
+prompt yes
+state 5 90
+w 6

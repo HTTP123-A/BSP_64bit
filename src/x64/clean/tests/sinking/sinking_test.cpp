@@ -15,6 +15,9 @@
 //   S8 cost: attitudeOf + damageControl per ship-step below 1000 ns (100 ships x 20 steps/s)                             plant slow
 //   S9 fix2010: a dead ship of fate even / afloat keeps |list| below its capsize angle while its water keeps rising (to share 3), every kind and
 //      hull; capsize / bow / stern still reach their final pose (poseOf, as hydro.cpp uses it)                         plant even_uses_now
+//   S10 sinkfix: a capsizing wreck stood by heel2's push (fb 0, as heel.cpp) on a hull whose own buoyancy fades past 50 deg and turns over past
+//      90 deg never goes past 90 deg nor spins, settles within 8 deg of the capsize pose, every kind, both sides, three buoyancy curves;
+//      standShare is 1 for every command up to kFarRoll; fullRollOf reads the whole turn                            plant no_stand
 #define _CRT_SECURE_NO_WARNINGS
 #include "../../own/ships/sinking.h"
 #include <chrono>
@@ -24,8 +27,7 @@
 #include <string>
 
 using namespace sinking;
-static const char* g_plant = "";
-static bool planted(const char* name) { return std::strcmp(g_plant, name) == 0; }
+#include "../test_plant.h"
 static int g_fail = 0;
 static std::string fmt(const char* f, double a = 0, double b = 0, double c = 0, double d = 0, double e = 0, double g = 0) {
     char t[400]; std::snprintf(t, sizeof t, f, a, b, c, d, e, g); return t;
@@ -458,6 +460,46 @@ static void s9() {
     ck.report(fmt("%.0f even sinkers x 60 steps, worst |list| %.2f of capsize", evens, worst));
 }
 
+// ---- S10 the wreck is not pushed past its capsize pose (sinkfix)
+static float standW(float roll, float commanded) { return planted("no_stand") ? 1.0f : standShare(roll, commanded); }   // the B20.11 heel2 push
+static void s10() {
+    Check ck("S10 capsize stands");
+    for (float c = -kFarRoll; c <= kFarRoll; c += 0.05f)
+        for (float r = -3.1f; r <= 3.1f; r += 0.1f) ck(standW(r, c) == 1.0f, fmt("command %.2f roll %.2f: share %.2f, not 1", c, r, standW(r, c)));
+    for (float a = -3.1f; a <= 3.1f; a += 0.01f) ck(std::fabs(fullRollOf(std::sin(a), std::cos(a)) - a) < 1e-4f, fmt("fullRollOf(%.2f) = %.4f", a, fullRollOf(std::sin(a), std::cos(a))));
+    float worst = 0.0f, worstEnd = 0.0f; int runs = 0;
+    for (int k = 0; k < kKinds; ++k)
+        for (float sideSign : {-1.0f, 1.0f})
+            for (float vanish : {75.0f, 90.0f, 110.0f}) {                // where the hull's own righting is gone (deg); beyond it the hull rolls on
+                const KindData& kd = kDefault.kinds[k];
+                Attitude atDeath{}; atDeath.list = sideSign * 0.6f * kd.capsizeDegrees * kDegree;
+                const float own = 1.0f, inertia = 1.0f, damping = 2.0f * 0.1f * std::sqrt(own * inertia);   // heel.cpp: zeta_body 0.1, fb 0
+                const float slew = 4.0f * kDegree;                       // heel.cpp kFloodSlew
+                float roll = atDeath.list, rate = 0.0f, flood = atDeath.list, most = 0.0f, dt = 0.02f;
+                const float last = sideSign * kDefault.capsizeFinalDegrees * kDegree;
+                for (int i = 0; i < 6000; ++i) {                             // 120 s
+                    const float t = static_cast<float>(i) * dt;
+                    const float wanted = sinkingPose(kCapsize, atDeath, t, kDefault).list;
+                    flood = clampTo(wanted, flood - slew * dt, flood + slew * dt);
+                    const float limit = clampTo(std::fabs(flood) + 0.3f, 1.2f, 1.5f);
+                    const float commanded = clampTo(flood, -limit, limit);
+                    const float x = std::fabs(roll) / kDegree;           // the hull's own righting: sin, fading from 50 deg to 0 at vanish, then -0.3
+                    const float f = x <= 50.0f ? 1.0f : x <= vanish ? 1.0f - (x - 50.0f) / (vanish - 50.0f) : -0.3f * std::fmin(1.0f, (x - vanish) / 20.0f);
+                    const float own_ = -own * std::sin(roll) * f;
+                    const float push = own * std::sin(commanded) * standW(fullRollOf(std::sin(roll), std::cos(roll)), commanded) - damping * rate;
+                    rate += (own_ + push) / inertia * dt;
+                    roll += rate * dt;
+                    most = std::fmax(most, std::fabs(roll));
+                }
+                ++runs;
+                worst = std::fmax(worst, most);
+                worstEnd = std::fmax(worstEnd, std::fabs(roll - last));
+                ck(most < 0.5f * kPi && std::fabs(roll - last) < 8.0f * kDegree && finite(roll),
+                   fmt("kind %.0f side %.0f vanish %.0f: most %.1f deg, after 120 s %.1f deg (pose %.1f)", k, sideSign, vanish, deg(most), deg(roll), deg(last)));
+            }
+    ck.report(fmt("%.0f wrecks, most roll %.1f deg, worst end off the pose %.1f deg", runs, deg(worst), deg(worstEnd)));
+}
+
 int main(int argc, char** argv) {
     if (argc > 1) g_plant = argv[1];
     g_s.isOn = true;
@@ -472,6 +514,7 @@ int main(int argc, char** argv) {
     checkNumbers();
     checkCost();
     s9();
+    s10();
     std::printf("sinking%s%s: %d checks failed\n", *g_plant ? " plant " : "", g_plant, g_fail);
     return g_fail ? 1 : 0;
 }

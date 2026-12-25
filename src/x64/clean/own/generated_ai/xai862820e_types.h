@@ -9,14 +9,12 @@ struct Object_2;
 struct Object_3;
 struct Object_4;
 struct UnitGunneryAi;
-struct Entity;
 struct Object_6;
 struct Object_7;
 struct Object_8;
 struct Object_9;
 struct EntityPose;
 struct Object_11;
-struct Vector3;
 struct Object_13;
 struct UnitGunneryDirectorBridge;
 struct Object_15;
@@ -70,17 +68,6 @@ struct UnitGunneryAi {
     u8 unknown_131[0x3];
 };
 static_assert(sizeof(UnitGunneryAi) == 0x134);
-struct Entity {
-    u8 unknown_0[0x5C];
-    u8 inWorld;
-    u8 gone;
-    u8 isRemoved;
-    u8 unknown_5F[0x1];
-    u8 dying;
-    u8 unknown_61[0x63];
-    s32 scriptKind;
-};
-static_assert(sizeof(Entity) == 0xC8);
 struct Object_6 {
     u8 unknown_0[0x4];
 };
@@ -118,12 +105,6 @@ struct Object_11 {
     Ref<Gun> gun_8;
 };
 static_assert(sizeof(Object_11) == 0xC);
-struct Vector3 {
-    float field_0;
-    float field_4;
-    float field_8;
-};
-static_assert(sizeof(Vector3) == 0xC);
 struct Object_13 {
     u8 unknown_0[0x4];
 };

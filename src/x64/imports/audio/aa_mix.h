@@ -52,7 +52,12 @@ inline const Family kFamilies[] = {
 constexpr int kNumFamilies = int(sizeof kFamilies / sizeof kFamilies[0]);
 // SFX_1223 (tools/sfx_layer): with the sound layer on, the waves of these families have longer natural tails (5" 6 s, 6-8" 5 s, 14-18" 8 s,
 // Bofors 3-4 s) at the same loudness, so overlapping voices sum higher: extra trim per family, dB, only while the layer is on (off = the v3 numbers)
-inline const float kLayerTrimDb[] = {-1.f, 0.f, 0.f, -1.f, 0.f, 0.f, -2.5f, 0.f, 0.f, 0.f, 0.f, 0.f};
+// GUNSND_1224 (owner 24.12: the 5" hardly audible, levels uneven): with the layer on the guns stand in the order of their calibres, measured near and at 300 m
+// (tools/sfx_layer/loudness.py, tools/checks/gun_sound_ladder.py). Highest 400 ms at 60 m: 20-25 mm -21 ... -26, 40 mm -21, 3" -19, 5" -15.5, 6" -15, 8" -13.5, 12-18" -13.5 ... -11.5;
+// the level of the whole ladder is what the Ten-Go barrage of aa_ab.py check leaves room for
+inline const float kLayerTrimDb[] = {0.f, -5.f, 0.f, -6.5f, 4.f, 6.2f, -1.8f, -3.1f, -1.8f, -2.3f, 0.f, 0.f};
+constexpr float kLayerDuckDb = -9.f;   // GUNSND_1224: the light AA steps back further under a big gun's shot (the v3 mix: -5): the 5" is heard through the barrage and the sum keeps its headroom
+constexpr float kLayerBedDb = -6.f;    // GUNSND_1224: the massed-fire bed takes no family trim: at full level a destroyer's 40 mm barrage was as loud as its 5" at 150 m and 5 dB over it at 400 m (flight of 24.12, sound_mix.wav)
 static_assert(sizeof kLayerTrimDb / sizeof kLayerTrimDb[0] == sizeof kFamilies / sizeof kFamilies[0], "one layer trim per family");
 inline int Classify(const char* eventName) {
     if (!eventName) return -1;
@@ -68,13 +73,13 @@ constexpr float kClusterM = 120.f, kMergeS = 0.025f, kReleaseS = 0.07f, kLoopFad
 constexpr float kBedBase = 1.0f;       // bed level at saturation, as a voice gain (the bed wave is normalised to -8 dBFS RMS: about one close gun firing; float, may peak over 1)
 
 struct Cfg {
-    int mix = 1, voices = 4, bed = 1, distEq = 1; bool layer = false /* SFX_1223: the sound layer is on (set by the glue, not by Load) */, unlimited = false, plantBed = false, plantHot = false, plantRain = false, plantContinuous = false;   // plants: the checks must catch them
+    int mix = 1, voices = 4, bed = 1, distEq = 1; bool layer = false /* SFX_1223: the sound layer is on (set by the glue, not by Load) */, unlimited = false, plantBed = false, plantHot = false, plantRain = false, plantContinuous = false, plantBedLoud = false;   // plants: the checks must catch them
     float duckDb = -5.f, shelfHz = 6500.f, shelfDb = -2.f, echoWet = 0.16f;   // v2b: shelf only on the top air (the 2-4 kHz crack is what real fire has)
     template <class Get> void Load(Get get) {   // get(key, default): the ini reader; the environment wins
         auto env = [](const char* k, int d) { const char* e = std::getenv(k); return e && *e ? std::atoi(e) : d; };
         mix = env("G64_AA_MIX", get("aa_mix", 1)); voices = std::clamp(env("G64_AA_VOICES", get("aa_voices", 4)), 1, 16);
         bed = env("G64_AA_BED", get("aa_bed", 1)); distEq = env("G64_DISTANCE_EQ", get("distance_eq", 1));
-        const char* p = std::getenv("G64_AA_PLANT"); unlimited = p && !std::strcmp(p, "unlimited"); plantBed = p && !std::strcmp(p, "bed"); plantHot = p && !std::strcmp(p, "hot"); plantRain = p && !std::strcmp(p, "rain"); plantContinuous = p && !std::strcmp(p, "continuous");
+        const char* p = std::getenv("G64_AA_PLANT"); unlimited = p && !std::strcmp(p, "unlimited"); plantBed = p && !std::strcmp(p, "bed"); plantHot = p && !std::strcmp(p, "hot"); plantRain = p && !std::strcmp(p, "rain"); plantContinuous = p && !std::strcmp(p, "continuous"); plantBedLoud = p && !std::strcmp(p, "bedloud");
     }
 };
 
@@ -87,10 +92,11 @@ inline float BedLevel(float guns) { return guns <= 0.f ? 0.f : kBedBase * (1.f -
 inline float DbToLin(float db) { return std::pow(10.f, db / 20.f); }
 // background make-up (owner 22.12: background MGs too quiet): the events' own distance curves fall steeply (to ~1/3 at a fifth of their range);
 // AA voices and beds get back up to +5 dB between 200 and 800 m, close guns are untouched (they set the limiter)
+inline float BigMakeup(float d) { return DbToLin(4.f * std::clamp((d - 150.f) / 250.f, 0.f, 1.f)); }   // GUNSND_1224, layer on: big guns far off; the 2009 game had the 5" 15 dB over a 40 mm gun at 300 m
 inline float DistMakeup(float d) { return DbToLin(5.f * std::clamp((d - 200.f) / 600.f, 0.f, 1.f)); }
 
 struct Voice { uint32_t id = 0; int fam = -1, cl = -1; double t0 = 0; bool loop = false, releasing = false, muted = false; float gain = 1.f, fade = 1.f, d = 0.f; };
-struct Cluster { int fam = -1; float c[3] = {}; double last = 0, lastShot = -1e9; std::deque<double> shots; int loops = 0; float guns = 0.f, bed = 0.f, target = 0.f; uint32_t bedCh = 0; bool alive = true; };
+struct Cluster { int fam = -1; float c[3] = {}; double last = 0, lastShot = -1e9; std::deque<double> shots; int loops = 0; float guns = 0.f, bed = 0.f, target = 0.f, vol = 1.f /* the volume the game set on the events (EventVol) */; uint32_t bedCh = 0; bool alive = true; };
 struct Stats { int maxAudible = 0, merged = 0, absorbed = 0, released = 0, starts = 0; };
 
 class Mixer {
@@ -146,14 +152,17 @@ public:
             // loop running, or a shot within 1.5 shot intervals - and follows on/off quickly (60 ms up, 100 ms down): runs and silences of the game
             const bool firing = F.kind == K_LOOP ? K.loops > 0 : now - K.lastShot < 1.5 / std::max(0.1f, F.gunRate);
             K.target = !cfg.bed || F.bedShots <= 0.f || !(firing || cfg.plantContinuous) ? 0.f : cfg.plantBed ? kBedBase * std::exp(-K.guns / 4.f) * (K.guns > 0) : BedLevel(K.guns);
+            if (cfg.layer && !cfg.plantBedLoud) K.target *= DbToLin(kLayerBedDb);
             const float tau = cfg.plantContinuous ? (K.target > K.bed ? 0.25f : 0.8f) : (K.target > K.bed ? 0.06f : 0.10f); K.bed += (K.target - K.bed) * float(1.0 - std::exp(-dt / tau));
             if (K.loops) Relevel(int(c), ear);
             if (K.bed < 1e-4f && K.target == 0.f && now - K.last > 3.0 && !K.loops) K.alive = false;   // the glue stops its bed channel
         }
-        const float want = now < duckUntil ? DbToLin(cfg.duckDb) : 1.f; duck = want;   // smoothed in the AA bus node
+        const float want = now < duckUntil ? DbToLin(cfg.layer ? kLayerDuckDb : cfg.duckDb) : 1.f; duck = want;   // smoothed in the AA bus node
         Count();
     }
-    float Gain(uint32_t id) const { auto k = v.find(id); if (k == v.end()) return 1.f; const Voice& y = k->second; return y.gain * y.fade * (kFamilies[y.fam].kind == K_BIG ? 1.f : DistMakeup(y.d)); }
+    float Gain(uint32_t id) const { auto k = v.find(id); if (k == v.end()) return 1.f; const Voice& y = k->second; return y.gain * y.fade * (kFamilies[y.fam].kind == K_BIG ? (cfg.layer ? BigMakeup(y.d) : 1.f) : DistMakeup(y.d)); }
+    // the volume the game set on this event (EventSetVolume, the effects slider: 0.5 on 24.12): the bed of its ship plays at it too; it did not before, so the barrage stood 6 dB too high over the guns
+    void EventVol(uint32_t id, float x) { auto k = v.find(id); if (k != v.end() && k->second.cl >= 0) cl[k->second.cl].vol = x; }
     bool Muted(uint32_t id) const { auto k = v.find(id); return k != v.end() && k->second.fade <= 0.f && (k->second.muted || k->second.releasing); }
     static float Dist(const float a[3], const float b[3]) { const float x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2]; return std::sqrt(x * x + y * y + z * z); }
     int Audible(int c) const { int n = 0; for (auto& [k, y] : v) if (y.cl == c && !y.releasing && !y.muted) ++n; return n; }

@@ -30,10 +30,10 @@ struct KnownCard {
     KnownStage stages[kStages]; KnownSampler samplers[kSamplers];
     Ref<CardShader> pixelShader, vertexShader;
     KnownStream streams[kCardStreams]; Counted<CountedObject> indexes, layout; s32 unknown1788;
-    u8 b[0x18D0 - 0x178C]; u32 viewport; Counted<CountedObject> targets; float numbers[24]; float gamma;
+    hot::PlaneSet viewPlanes; u32 viewport; Counted<CountedObject> targets; Vec4 clipPlanes[6]; float gamma;
 };
 static_assert(sizeof(KnownStage) == 0xAC && sizeof(KnownSampler) == 0x48 && sizeof(KnownCard) == 0x193C);
-AT(KnownCard, stages, 0x428); AT(KnownCard, samplers, 0x1198); AT(KnownCard, streams, 0x1740); AT(KnownCard, targets, 0x18D4);
+AT(KnownCard, stages, 0x428); AT(KnownCard, samplers, 0x1198); AT(KnownCard, streams, 0x1740); AT(KnownCard, viewPlanes, 0x178C); AT(KnownCard, targets, 0x18D4); AT(KnownCard, clipPlanes, 0x18D8);
 
 struct FileDate { u32 parts[5]; };                                        // the greatest part first
 struct MadeThing { String name; u32 unknown8[3]; FileDate date; Ref<CountedObject> object; };
@@ -51,17 +51,17 @@ struct Device {                                                           // the
     Ref<void> worker; Ref<CountedObject> vertexBuffer, indexBuffer; Counted<CardSurface> colours[kCardTargets], depth;
     CardObject direct3d; u32 unknown1994, isInPicture; Ref<Lock> resetLock; Array<Ref<CountedObject>> queries; u32 unknown19AC;
     Array<Ref<CountedObject>> newStreams; u32 a[2]; Array<Ref<CountedObject>> newIndexes; u32 b[3];
-    u32 sizeNow; Ref<Model> lines; u32 c[4]; u8 streamLock[0x1C];
+    u32 sizeNow; Ref<Model> lines; u32 c[2], clipPlanesOn, cameraClipPlanes; u8 streamLock[0x1C];   // cameraClipPlanes: how many the camera brought, clipPlanesOn may hold more for a while
     CardObject card; u32 isWide, unknown1A18, unknown1A1C; Size shown; Screen screen; Registry unknown1A60, textures; u32 d[4]; Registry effects;
     Array<Ref<CountedObject>> vertexStreams, indexStreams, vertexShaders, pixelShaders, thirds, states, samplerStates, madeTextures, madeSurfaces;
-    u8 e[0x3B], hasGammaRamp, hasCalibration, f[0x23]; u32 counters[93]; u32 stateBlocks, thirdBlocks;
+    u8 e[0x39], hasClipPlanes, e2, hasGammaRamp, hasCalibration, f[0x23]; u32 counters[93]; u32 stateBlocks, thirdBlocks;
     Array<SpacePoint> spaceLines; Array<FlatPoint> flatLines; Array<DebugBall> balls; Array<DebugSprite> sprites;
     u32 g[25]; u8 isNvidia, h, isLost, isReady, areBuffersLent, i[3]; u32 pause;
     u32& counter(u32 place) { return *reinterpret_cast<u32*>(reinterpret_cast<u8*>(this) + place); }                        // how often something was told in this picture
     bool canDraw() const { return pause == 0 && !isLost; }
 };
 AT(Device, known, 0x34); AT(Device, worker, 0x1970); AT(Device, direct3d, 0x1990); AT(Device, queries, 0x19A0); AT(Device, newIndexes, 0x19C4); AT(Device, lines, 0x19E0); AT(Device, card, 0x1A10); AT(Device, screen, 0x1A28); AT(Device, textures, 0x1A74); AT(Device, effects, 0x1A98);
-AT(Device, vertexStreams, 0x1AAC); AT(Device, hasGammaRamp, 0x1B53); AT(Device, counters, 0x1B78); AT(Device, spaceLines, 0x1CF4); AT(Device, isNvidia, 0x1D88); AT(Device, pause, 0x1D90);
+AT(Device, clipPlanesOn, 0x19EC); AT(Device, vertexStreams, 0x1AAC); AT(Device, hasClipPlanes, 0x1B51); AT(Device, hasGammaRamp, 0x1B53); AT(Device, counters, 0x1B78); AT(Device, spaceLines, 0x1CF4); AT(Device, isNvidia, 0x1D88); AT(Device, pause, 0x1D90);
 
 
 class OptionalGuard {                                                     // the renderer is only locked when a second thread draws

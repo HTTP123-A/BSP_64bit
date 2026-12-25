@@ -1,0 +1,168 @@
+{
+ "unit": "f86f_rocaf",
+ "template": "planes/us/F86F2.MMOD",
+ "out": "models/planes/us/f86f_rocaf.mmod",
+ "fus_w": 0.78,
+ "tail_z": -3.1,
+ "items": {
+  "AileronL": [
+   "ctrl:aileron_l"
+  ],
+  "AileronR": [
+   "ctrl:aileron_r"
+  ],
+  "ElevatorL": [
+   "ctrl:elevator:L"
+  ],
+  "ElevatorR": [
+   "ctrl:elevator:R"
+  ],
+  "Rudder": [
+   "ctrl:rudder"
+  ],
+  "FlapL": [
+   "anim:Flap_L"
+  ],
+  "FlapR": [
+   "anim:Flap_R"
+  ],
+  "FrontGear": [
+   "anim:gear_nose",
+   "gearproc:nose"
+  ],
+  "FrontGearDoor": [
+   "drop"
+  ],
+  "Fuselage:Fuselage": [
+   "glass"
+  ],
+  "Fuselage:CockpitIn": [
+   "keep_shift"
+  ],
+  "Fuselage:CockpitOut": [
+   "crew"
+  ],
+  "GearDoorL": [
+   "drop"
+  ],
+  "GearDoorR": [
+   "drop"
+  ],
+  "GearL": [
+   "anim:gear_l",
+   "gearproc:main"
+  ],
+  "GearR": [
+   "anim:gear_r",
+   "gearproc:main"
+  ],
+  "Tail": [
+   "body:fus",
+   "body:tail"
+  ],
+  "WingL": [
+   "body:wing_l"
+  ],
+  "WingR": [
+   "body:wing_r"
+  ]
+ },
+ "gear_proc": {
+  "_note": "the GLB's gear nodes also hold the flaps and tank pylons: nodes back into 'body', gear cut out; procedural gear, main 26x6.6 in, nose 0.49 m; nose wheel turns flat (as the real one), the leg lies between belly and intake duct floor",
+  "merge": [
+   "gear_l",
+   "gear_r",
+   "gear_nose"
+  ],
+  "cut": [
+   {
+    "box": [
+     1.1,
+     -2.4,
+     0.1,
+     1.6,
+     -1.1,
+     0.95
+    ],
+    "below": -1.3,
+    "mirror": true
+   },
+   {
+    "box": [
+     0,
+     -2.4,
+     3.9,
+     0.4,
+     -1.0,
+     5.4
+    ],
+    "below": -1.2,
+    "mirror": true,
+    "node": "gear_nose"
+   }
+  ],
+  "main": {
+   "pivot": [
+    1.27,
+    -1.1,
+    0.5
+   ],
+   "axle": [
+    -1.9,
+    0.5
+   ],
+   "wheel": [
+    0.66,
+    0.17
+   ],
+   "leg": 0.05,
+   "fork": [
+    0.015,
+    0.012
+   ],
+   "stow": {
+    "roll": 90.0,
+    "yaw": 0.0,
+    "twist": 0.0,
+    "shift": [
+     -0.2,
+     0.002,
+     -0.0
+    ]
+   }
+  },
+  "nose": {
+   "pivot": [
+    0,
+    -1.1,
+    4.75
+   ],
+   "axle": [
+    -1.985,
+    4.99
+   ],
+   "wheel": [
+    0.49,
+    0.15
+   ],
+   "leg": 0.04,
+   "fork": [
+    0.02,
+    0.012
+   ],
+   "stow": {
+    "roll": 90,
+    "twist": 90,
+    "shift": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "still": [
+  "FlapL",
+  "FlapR"
+ ]
+}

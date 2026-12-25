@@ -2,6 +2,7 @@
 #include "../../shared/owners.h"
 #include "marker_types.h"
 #include "../../weapons/scale_fire.h"
+#include "../aids/aa_hooks.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace menu {
@@ -75,6 +76,10 @@ void writeDistance(void*, String* to, const Unit* unit) {                 // "3.
     to->appendNumber(tenths);
     to->append(&global<char>(game::exe::var::strings::bar));
     to->append(inMiles ? "globals.mile" : "globals.kilometer");
+    if (char altitude[24] = {}; ::aa_aids::hooks.altitude && ::aa_aids::hooks.altitude(unit, altitude, sizeof altitude)) {   // ours [aa_aids] label: a plane's altitude
+        to->append("|  / ");                                                // not strings::bar (" |"): its space would belong to the key before it, "globals.mile " is in no table
+        to->append(altitude);
+    }
 }
 template <class T> T* ofPlayer(u32 table) { return ofGame<Ref<T>>(table + 4 * ofGame<u32>(0x18EC)).get(); }
 u32 playerParty() { return field<u32>(ofPlayer<void>(0x18CC), 0x28); }

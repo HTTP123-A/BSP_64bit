@@ -79,7 +79,7 @@ inline s32 FrontEndScreen_Construct(Word self) { return callVia<s32>(k3_004F7180
 inline s32 FrontEndScreen_Destruct(Word self) { return callVia<s32>(k3_004F71A0, game::exe::fn::weaponGroups::endScreen, self); }
 inline s32 FrontEndScreen_Register(Word self) { return callVia<s32>(k3_004F71D0, game::exe::fn::weaponGroups::beginScreen, self); }
 inline s32 FrontEndScreen_CommitVisibility(Word self) { return callVia<s32>(k3_004F83B0, game::exe::fn::screen::commitVisibility, self); }
-inline String* NativeString_ConstructByte(Word self, Word a1) { return callVia<String*>(k3_00531030, game::exe::fn::other::BSP_NativeString_ConstructByte, self, {a1}); }
+inline String* NativeString_ConstructByte(Word self, Word a1) { return callVia<String*>(k3_00531030, game::exe::fn::text::constructCharacter, self, {a1}); }
 inline s32 TextContext_SetGlyphReference(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00531130, game::exe::fn::hud::BSP_TextContext_SetGlyphReference, self, {a1, a2, a3}); }
 inline s32 WideString_Concat(Word self, Word a1, Word a2) { return callVia<s32>(k3_005CF570, game::exe::fn::other::BSP_WideString_Concat, self, {a1, a2}); }
 inline s32 MultiErrorScreen_Dismiss() { return callVia<s32>(k3_005D2010, game::exe::fn::other::BSP_MultiErrorScreen_Dismiss, 0); }

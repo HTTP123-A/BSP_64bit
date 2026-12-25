@@ -710,19 +710,6 @@ s32 GuiColour_StaticRed() {
     return s32(game::exe::var::data::data_E19498);
 }
 
-// 57BEC0
-void LoadingScreen_ReportProgress(float fraction) {
-    auto* object_24 = g_E194B4.get();
-    if (object_24) {
-        float x_30 = object_24->field_30;
-        if (!(x_30 > fraction)) x_30 = fraction;
-        object_24->field_30 = x_30;
-        const s32 value = s32(fraction * 128.0f);
-        const s32 value_2C = object_24->field_2C;
-        if (value_2C <= value && value_2C != value) object_24->field_2C = value;
-    }
-}
-
 // ---- functions whose arguments come in registers
 void enter_560BF0(Cpu& c) { enterPrivate(c, 1, [&] { return ControlBindingScreen_HandleGuiEvent(incoming<ControlBindingScreen*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<Object_19*>(c, 0)); }); }
 void enter_565D80(Cpu& c) { enterPrivate(c, 0, [&] { return HudLimboScreen_PollRespawnInput(incoming<s32>(c.edi)); }); }
@@ -740,12 +727,10 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::hud::BSP_HudLimboScreen_Register), "auto_menu", "HudLimboScreen_Register", enter_565EE0},
     {EXE_ROW(fn::menu::HudLimboScreen_Enter), "auto_menu", "HudLimboScreen_Enter", GAME_MEMBER(HudLimboScreen_Enter)},
     {EXE_ROW(fn::hud::BSP_GuiColour_StaticRed), "auto_menu", "GuiColour_StaticRed", GAME_STDCALL(GuiColour_StaticRed)},
-    {EXE_ROW(fn::other::BSP_LoadingScreen_ReportProgress), "auto_menu", "LoadingScreen_ReportProgress", GAME_STDCALL(LoadingScreen_ReportProgress)},
 };
 extern "C" const x32::Fn k3a_0055CCC0 = GAME_MEMBER(ControlBindingScreen_AdjustSetting); extern "C" void k3_0055CCC0(x32::Cpu& c) { k3a_0055CCC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0055F710 = enter_55F710; extern "C" void k3_0055F710(x32::Cpu& c) { k3a_0055F710(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00568220 = GAME_STDCALL(GuiColour_StaticRed); extern "C" void k3_00568220(x32::Cpu& c) { k3a_00568220(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0057BEC0 = GAME_STDCALL(LoadingScreen_ReportProgress); extern "C" void k3_0057BEC0(x32::Cpu& c) { k3a_0057BEC0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

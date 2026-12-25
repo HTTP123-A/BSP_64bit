@@ -6,12 +6,13 @@
 #include "own/shared/game.h"
 #include "own/shared/observers.h"
 #include "own/native64/marshal.h"
+#include "../shared/exe_fields.h"
 #include "../exe/addresses.h"
 
 namespace units {
 namespace {
 using namespace ::game;
-constexpr u32 kWatcher = 0x2B0;                                              // where the exe's watcher was: the key of the host watcher
+constexpr u32 kWatcher = offsetof(exe_fields::Unit, attackerWatcher);                                              // where the exe's watcher was: the key of the host watcher
 struct GuestWatcher { u32 table; u32 links[3]; u8 armed, pad[3]; u32 watched; u16 id, pad2; };   // the exe's TargetWatcher (0x1C)
 static_assert(sizeof(GuestWatcher) == 0x1C);
 GuestWatcher& guestAt(u32 at) { GuestWatcher* w; native64::setPointer(w, at); return *w; }

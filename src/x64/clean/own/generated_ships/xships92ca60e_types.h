@@ -17,10 +17,6 @@ struct Object_9;
 struct Object_10;
 struct Vector3f;
 struct Object_12;
-struct UnitController;
-struct Object_14;
-struct Object;
-struct Object_16;
 
 struct Object_1 {
     s32 field_0;
@@ -135,47 +131,5 @@ struct Object_12 {
     float field_28;
 };
 static_assert(sizeof(Object_12) == 0x2C);
-struct UnitController {
-    u8 unknown_0[0x2C];
-    Ref<Object> object_2C;
-    u8 unknown_30[0x10];
-    float field_40;
-    float field_44;
-    float field_48;
-    float field_4C;
-    s32 target;
-    float field_54;
-    float field_58;
-    float field_5C;
-    u8 field_60;
-    u8 unknown_61[0x3];
-};
-static_assert(sizeof(UnitController) == 0x64);
-struct Object_14 {
-    float field_0;
-    float field_4;
-    float field_8;
-    float field_C;
-    u8 unknown_10[0x4];
-    float field_14;
-    float field_18;
-    u8 unknown_1C[0x4];
-    float field_20;
-};
-static_assert(sizeof(Object_14) == 0x24);
-struct Object {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(Object) == 0x4);
-struct Object_16 {
-    u8 unknown_0[0x18];
-    float field_18;
-    u8 unknown_1C[0x4];
-    float field_20;
-    float field_24;
-    u8 unknown_28[0x4];
-    float field_2C;
-};
-static_assert(sizeof(Object_16) == 0x30);
 #pragma pack(pop)
 }

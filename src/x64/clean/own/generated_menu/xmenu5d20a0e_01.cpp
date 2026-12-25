@@ -153,7 +153,7 @@ void MultiErrorScreen_ShowMessage(MultiErrorScreen* self, s32 extra) {
                 if (global_E08898 == 4) {
                     exe::GuiText_SetLocalisedCString(self->guiText_14, extra, s32(game::exe::var::strings::empty), 0);
                     exe::GuiText_SetLocalisedCString(self->guiText_14, extra, kText_FE_multi_connerr_dlcfail, 1);
-                    const s32 concat = exe::WideString_Concat(&self->guiText_14->text, &wideString, game::exe::var::data::data_E1953C);
+                    const s32 concat = exe::WideString_Concat(&self->guiText_14->text, &wideString, game::exe::var::data::paddedMessageText);
                     exe::GuiText_SubmitUtf16(self->guiText_14, concat);
                     exe::WideString_Destruct(&wideString);
                     value = game::exe::var::strings::empty;

@@ -1,0 +1,30 @@
+{
+ "black_swan_v2": {
+  "gain": 0.46412,
+  "gamma": 2.0,
+  "tint": null,
+  "tint_mix": 0.0,
+  "target": {
+   "ref": "rn_ships",
+   "n_ref": 10,
+   "lin_mean": 0.0562,
+   "lin_std": 0.0718,
+   "gmax": 2.0
+  },
+  "measured": {
+   "source": {
+    "srgb_mean": 0.5804,
+    "srgb_std": 0.1357,
+    "lin_mean": 0.3236,
+    "lin_std": 0.1285
+   },
+   "toned": {
+    "srgb_mean": 0.2507,
+    "srgb_std": 0.094,
+    "lin_mean": 0.0562,
+    "lin_std": 0.0323
+   }
+  },
+  "reason": "in game near white next to the stock ships (NEWMIS_PW02_PWU1 shots: ~0.64 sRGB median on screen vs ~0.38 USS Juneau): the pack albedo's used texels have linear mean 0.324 = 6.2x the stock RN ships' median 0.052 (the ship shader linearises with pow 2.2 before lighting). Texture slots/shader/normals are the same as the stock Vampire hull. Toned to the RN stock linear mean (light-grey 507C-like hull, darker 507A-like deck patches kept, contrast capped at gamma 2), hue of the pack kept."
+ }
+}

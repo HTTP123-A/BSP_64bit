@@ -23,7 +23,7 @@ void readLevels(Mesh* mesh, NodeFile* file) {                             // as 
     for (u32 left = readCount(file); left > 0; --left) {
         MeshLevel level;
         level.from = file->readFloat(); level.to = file->readFloat();
-        level.firstSection = static_cast<s32>(file->readNumber()); level.lastSection = static_cast<s32>(file->readNumber());
+        level.firstSection = std::max(static_cast<s32>(file->readNumber()), 0); level.lastSection = static_cast<s32>(file->readNumber());
         appendLevel(mesh, &level);
     }
 }
@@ -119,6 +119,11 @@ void readTexture(void*, CountedObject* material, NodeFile* file) {        // as 
     String name;
     call(::game::exe::fn::scene::fileReadText, file, {&name});
     Texture* texture = loadTexture(name);
+    if (!texture) {                                                       // memreview: the file is there but is no picture (a missing one is error.tga already): the exe wrote at address 4
+        x32::glog("texture \"%s\" is no picture that can be read, error.tga is shown", name.text());
+        OwnedString missing{"error.tga"};
+        texture = loadTexture(missing);
+    }
     const u32 slot = readCount(file);
     call(::game::exe::fn::material::setTextureSlot, material, {slot, texture});
     while (call<bool>(::game::exe::fn::scene::fileHasMore, file)) {
@@ -129,8 +134,8 @@ void readTexture(void*, CountedObject* material, NodeFile* file) {        // as 
         else call(::game::exe::fn::scene::fileSkip, &part);
         call(::game::exe::fn::scene::fileClosePart, &part);
     }
-    Ref<CountedObject> used; used.address = addressOf(texture);          // no test for none, as the exe
-    if (_InterlockedDecrement(reinterpret_cast<WinLong*>(&used->users)) == 0) callVirtual(used.get(), 0);
+    Ref<CountedObject> used; used.address = addressOf(texture);
+    if (texture && _InterlockedDecrement(reinterpret_cast<WinLong*>(&used->users)) == 0) callVirtual(used.get(), 0);
     name.destroy();
 }
 

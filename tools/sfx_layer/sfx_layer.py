@@ -7,12 +7,15 @@
 #   python -B tools/sfx_layer/sfx_layer.py check [out]      the checks, each with its plant (count/order, clipping, loudness, era, off = old path)
 #   python -B tools/sfx_layer/sfx_layer.py offcheck <old aa_render.exe> <new aa_render.exe>   layer off = byte-identical renders (old exe: tools/aa_audio
 #                                                           built from the commit before SFX_1223, e.g. git archive 38a5f3fc8 src/x64 tools/aa_audio); plant: the layer on must differ
-#   python -B tools/sfx_layer/sfx_layer.py tables <dir>     appends the Effects rows / device lines (marker -- SFX_1223) to <dir>\scripts\datatables\...
+#   python -B tools/sfx_layer/sfx_layer.py tables <dir>     writes autoload\zz_weapon_sound.lua (GUNSND_1224, gun_table.py: every gun on the sound of its calibre) and appends the Effects rows / device lines (marker -- SFX_1223) to <dir>\scripts\datatables\...
 #                                                           (a staging copy of the game's tables; refuses when the tables are not as expected; twice = no-op)
 # LICENCE: the pack (E:\AUDIO\Basic sound effect files, the owner's friend, no licence) is PRIVATE: its sound may go into the owner's local install
 # through this layer only, never into git, the web or a public package. This file holds no audio; the built banks stay outside git.
+# GUNSND_1224 (owner 24.12: 5" guns hardly audible, MGs that sound like a jet's 30 mm, uneven levels): 'level' = dB against the game bank's own loudness, set with
+# loudness.py so that the guns stand in the order of their calibres; tools/checks/gun_sound_ladder.py (run by build and check) keeps it so. 'wave' = the game bank the waves come from.
 # Banks marked source 'recipe' are made only from the game's own waves (the style recipe learned from the pack, README section 3).
 import json, os, re, sys, hashlib
+os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')   # the build runs 3 workers: one thread each (memory)
 import numpy as np
 from scipy import signal
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); sys.path.insert(0, os.path.join(H, '..', 'gun_sound'))
@@ -33,20 +36,18 @@ EV = 'planes.fev:planes/muzzle/'
 PLAN = [
     # bank, folder, alias tag, A/B row, era, source, note
     dict(bank='muzzle_bofors', folder='muzzle', row='01-02', era='ww2', source='pack', what='pack Bofors 40MM, 3 variants'),
-    dict(bank='muzzle_50calAA', folder='muzzle', tag='m2', row='03', era='ww2', source='pack', what='pack 12.5mm (Vickers .50 quad, Effects 791)'),
-    dict(bank='muzzle_50calAA', folder='muzzle', tag='t96', row='13', era='any', source='recipe', what='Type 96 25 mm single shots from our Oerlikon end wave, recipe aa25 (Effects 747)'),
-    dict(bank='muzzle_50calAA', folder='muzzle', tag='mk38', row='21', era='modern', source='pack', what='pack 30mm, +1 semitone (Mk 38 25 mm, Effects 749)'),
+    dict(bank='muzzle_50calAA', folder='muzzle', tag='m2', row='03', level=-4.5, era='ww2', source='pack', what='pack 12.5mm (Vickers .50 quad, Effects 791)'),
+    dict(bank='muzzle_50calAA', folder='muzzle', tag='t96', row='13', level=1.0, era='any', source='recipe', what='Type 96 25 mm single shots from our Oerlikon end wave, recipe aa25 (Effects 747)'),
+    dict(bank='muzzle_50calAA', folder='muzzle', tag='mk38', row='21', level=-1.2, era='modern', source='pack', what='pack 30mm, +1 semitone (Mk 38 25 mm, Effects 749)'),
     dict(bank='muzzle_5_inch', folder='muzzle', row='04-05', era='ww2', source='pack', what='pack 127mm, cut at 6 s before the click'),
-    dict(bank='muzzle_5_inch2', folder='muzzle', row='04-05', era='ww2', source='pack', what='pack 127mm, cut at 6 s before the click'),
     dict(bank='muzzle_5_inch', folder='muzzle', tag='3in50', row='11', era='any', source='recipe', what='3"/50: our 5" +4 semitones, recipe mid (Effects 790)'),
-    dict(bank='muzzle_6_inch', folder='muzzle', row='06', era='ww2', source='pack', what='recipe medium + pack 155 MM layer -5 dB'),
+    dict(bank='muzzle_8_inch', folder='muzzle', tag='6in', row='06', level=-1.0, era='ww2', source='pack', what='pack 155 MM over the recipe medium (5.25-6.1 inch)'),
     dict(bank='muzzle_8_inch', folder='muzzle', row='06', era='ww2', source='pack', what='recipe medium + pack 155 MM layer -5 dB'),
-    dict(bank='muzzle_140mm', folder='muzzle', row='06', era='ww2', source='pack', what='recipe medium + pack 155 MM layer -5 dB'),
-    dict(bank='muzzle_12_inch', folder='muzzle', row='07-10', era='any', source='recipe', what='recipe heavy'),
+    dict(bank='muzzle_14_inch', folder='muzzle', tag='12in', wave='muzzle_12_inch', row='07-10', level=-0.8, era='any', source='recipe', what='recipe heavy'),
     dict(bank='muzzle_14_inch', folder='muzzle', row='07', era='any', source='recipe', what='recipe heavy'),
-    dict(bank='muzzle_1600', folder='muzzle', row='08', era='any', source='recipe', what='recipe heavy (clip repaired)'),
+    dict(bank='muzzle_jamato', folder='muzzle', tag='1600', wave='muzzle_1600', row='08', level=0.0, era='any', source='recipe', what='recipe heavy (clip repaired)'),
     dict(bank='muzzle_jamato', folder='muzzle', row='09', era='any', source='recipe', what='recipe heavy (clip repaired)'),
-    dict(bank='muzzle_nagato', folder='muzzle', row='10', era='any', source='recipe', what='recipe heavy'),
+    dict(bank='muzzle_14_inch', folder='muzzle', tag='16in', wave='muzzle_nagato', row='10', level=0.8, era='any', source='recipe', what='recipe heavy'),
     dict(bank='muzzle_oerlikon', folder='muzzle', row='12', era='any', source='recipe', what='recipe aa20 on loop and end'),
     dict(bank='muzzle_torpedolaunch_surface', folder='muzzle', row='14', era='any', source='recipe', what='recipe torp (clip repaired)'),
     dict(bank='muzzle_torpedolaunch_underwater', folder='muzzle', row='14', era='any', source='recipe', what='recipe torp (MPEG source clips: repaired)'),
@@ -54,15 +55,20 @@ PLAN = [
     dict(bank='muzzle_depthcharge_splash', folder='muzzle', row='15', era='any', source='recipe', what='recipe torp'),
     dict(bank='impact_medium_depthchargeunderwater', folder='impact', row='15', era='any', source='recipe', what='recipe depth (+ sub)'),
     dict(bank='impact_medium_depthchargesurface', folder='impact', row='15', era='any', source='recipe', what='recipe depth (+ sub)'),
-    dict(bank='muzzle_us_fighter_50cal', folder='muzzle', row='16', era='any', source='recipe', what='recipe air on loop and end'),
-    dict(bank='muzzle_heavy_fightergun', folder='muzzle', row='17', era='any', source='recipe', what='recipe air on loop and end'),
-    dict(bank='muzzle_jp_fighter', folder='muzzle', row='18', era='any', source='recipe', what='recipe air on loop and end'),
-    dict(bank='muzzle_us_20mm', folder='muzzle', tag='ciws', row='19', era='modern', source='pack', what='pack 20MM CIWS: steady gatling loop + end with tail (Phalanx, Effects 750)'),
-    dict(bank='muzzle_jp_30mm', folder='muzzle', tag='ak630', row='20', era='modern', source='pack', what='pack GAU-8: gatling loop + end (AK-630 / H/PJ-11, Effects 751)'),
+    dict(bank='muzzle_us_fighter_50cal', folder='muzzle', row='16', level=2.3, era='any', source='recipe', what='recipe air on loop and end'),
+    dict(bank='muzzle_heavy_fightergun', folder='muzzle', row='17', level=1.4, era='any', source='recipe', what='recipe air on loop and end'),
+    dict(bank='muzzle_jp_fighter', folder='muzzle', row='18', level=-1.2, era='any', source='recipe', what='recipe air on loop and end'),
+    dict(bank='muzzle_oerlikon', folder='muzzle', tag='ciws', row='19', level=-2.5, era='modern', source='pack', what='pack 20MM CIWS: steady gatling loop + end with tail (Phalanx, Effects 750)'),
+    dict(bank='muzzle_oerlikon', folder='muzzle', tag='ak630', row='20', level=-2.0, era='modern', source='pack', what='pack GAU-8: gatling loop + end (AK-630 / H/PJ-11, Effects 751)'),
+    dict(bank='muzzle_oerlikon', folder='muzzle', tag='30mm', wave='muzzle_jp_30mm', row='-', level=-2.0, era='any', source='recipe', what='recipe aa20 on the 30 mm loop and end of the game (MK 103 ship mounts: the plane event ends at 500 m)'),
+    dict(bank='muzzle_us_20mm', folder='muzzle', tag='m61', row='22', level=4.5, era='modern', source='pack', what='pack 20mm JM-61A1: gatling loop + end (F-14 / F-15 / F-16, Effects of zz_weapon_sound.lua)'),
+    dict(bank='muzzle_jp_30mm', folder='muzzle', tag='gsh30', row='22', level=0.5, era='modern', source='pack', what='pack GSH-30-1: loop + end (Su-25, Su-30)'),
+    dict(bank='muzzle_jp_gunner', folder='muzzle', row='-', level=-7.2, era='any', source='gain', what='the game wave, turned down 13 dB as heard (a rear gunner was louder than a 14" gun)'),
+    dict(bank='muzzle_light_fightergun', folder='muzzle', row='-', level=3.0, era='any', source='recipe', what='recipe air on loop and end'),
     dict(bank='muzzle_rocket_start', folder='muzzle', tag='bgm109', row='23', era='modern', source='pack', what='pack BGM-109 launch, 5 variants (missiles only: Effects 709, 737)'),
     dict(bank='explosion_big_ship', folder='explosions', row='24', era='any', source='recipe', what='recipe heavy on the two explosions, LFE kept'),
 ]
-# not done, on purpose: 22 jet cannon (no post-war jets in the game: P-80 / Kikka are 1945 and keep WW2 guns); muzzle_torpedotravel_underwater (decoded: peak
+# not done, on purpose: muzzle_torpedotravel_underwater (decoded: peak
 # -1.3 dBFS, no clipping: unchanged); muzzle_depthcharge_underwater_splash (not in the A/B).
 
 # devices whose weapons are post-1960 (deviceclasses comments): the only ones that may play an 'modern' sound
@@ -138,10 +144,14 @@ def steady(x, from_s=0.9):
     m = np.abs(x).max(1); env = np.convolve(m, np.ones(2400) / 2400, 'same'); k = int(from_s * SR)
     return k   # the pack gatlings are at full rate from about 0.6-0.8 s
 
-LOOP_BANKS = ('muzzle_oerlikon', 'muzzle_us_fighter_50cal', 'muzzle_heavy_fightergun', 'muzzle_jp_fighter', 'muzzle_us_20mm', 'muzzle_jp_30mm')
+LOOP_BANKS = ('muzzle_oerlikon', 'muzzle_us_fighter_50cal', 'muzzle_heavy_fightergun', 'muzzle_jp_fighter', 'muzzle_us_20mm', 'muzzle_jp_30mm', 'muzzle_jp_gunner', 'muzzle_light_fightergun')
 def is_loop(bank, sub_name):   # the looped wave of a loop + end bank (the event loops it while firing; the other one is the stop sound)
     return bank in LOOP_BANKS and '_end' not in sub_name.lower()
-def build_bank(p, orig):
+def own_waves(subs): return [(to48(fixed(fsbio.decode(s)), s['freq'])) for s in subs]
+def rhythm(g, k, about, span):
+    """the length near about (frames, +- span) at which g repeats best from k on: a loop of whole shots"""
+    m = np.abs(g).max(1); a = m[k:k + about] - m[k:k + about].mean(); n = [(float(np.dot(a, m[k + d:k + d + about] - m[k + d:k + d + about].mean())), d) for d in range(about - span, about + span, 8)]; return max(n)[1]
+def build_bank(p, orig, wave=None):
     """-> [(kind, wave float (frames, ch), rate, target LUFS, source note)] one per original subsound"""
     b = p['bank'].lower(); tag = p.get('tag'); subs = orig
     dec = [fsbio.decode(s) for s in subs]; rates = [s['freq'] for s in subs]
@@ -149,7 +159,7 @@ def build_bank(p, orig):
     own = [fixed(x) for x in dec]
     loops = [is_loop(b, nm) for nm in names]
     L = [loop_loud(x, r) if lp else loud(x, r) for x, r, lp in zip(own, rates, loops)]
-    fam = float(np.mean(L)); out = []
+    lv = p.get('level', 0.0); L = [l + lv for l in L]; fam = float(np.mean(L)); out = []
     def one(w, target, src): out.append(('one', w, SR, target, src))
     if b == 'muzzle_bofors':
         pb = dsp.fade(dsp.lead(pack('Bofors 40MM'))[:int(3.2 * SR)], 0, 0.6)
@@ -170,14 +180,32 @@ def build_bank(p, orig):
     elif b == 'muzzle_5_inch' and tag == '3in50':
         for x, r in zip(own, rates):
             c3 = dsp.pitch(dsp.lead(to48(x, r)), 4)[:int(3.5 * SR)]; one(finish(dsp.recipe(c3, 'mid'), fam - 2.0), fam - 2.0, 'recipe mid on muzzle_5_inch +4 st')
-    elif b in ('muzzle_6_inch', 'muzzle_8_inch', 'muzzle_140mm'):
+    elif b == 'muzzle_8_inch' and tag == '6in':   # 155 mm = 6.1": the pack's own sample in front, a little of our medium gun a tone higher under it
+        for x, r, st in zip(own, rates, (0.0, 0.4)):
+            y = dsp.fade(dsp.pitch(dsp.lead(pack('155 MM')), st)[:int(6.0 * SR)], 0, 1.5); under = dsp.recipe(dsp.pitch(dsp.lead(to48(x, r)), 2), 'mid'); n = min(len(y), len(under)); y[:n] += dsp.gain_db(under[:n], dsp.lufs(y) - dsp.lufs(under) - 4)
+            y = dsp.impose_decay(y, 0.35, 1.2, depth_db=45); one(finish(y, fam), fam, 'pack 155 MM + recipe mid -4 dB')
+    elif b == 'muzzle_8_inch':
         lay = dsp.fade(dsp.eq(dsp.lead(pack('155 MM'))[:int(6.5 * SR)], [('lp', 2500), ('low', 80, 1.5)]), 0, 1.5)
-        for x, r, l in zip(own, rates, L):
+        for x, r in zip(own, rates):
             c8r = dsp.recipe(dsp.lead(to48(x, r)), 'medium'); n = min(len(c8r), len(lay)); y = c8r.copy(); y[:n] += dsp.gain_db(lay[:n], dsp.lufs(c8r) - dsp.lufs(lay) - 5)
-            one(finish(y, l), l, 'recipe medium + pack 155 MM -5 dB')
-    elif p['source'] == 'recipe' and b in ('muzzle_12_inch', 'muzzle_14_inch', 'muzzle_1600', 'muzzle_jamato', 'muzzle_nagato'):
-        for x, r, l in zip(own, rates, L): one(finish(dsp.recipe(dsp.lead(to48(x, r)), 'heavy'), l), l, 'recipe heavy')
-    elif b in ('muzzle_oerlikon', 'muzzle_us_fighter_50cal', 'muzzle_heavy_fightergun', 'muzzle_jp_fighter'):
+            one(finish(y, fam), fam, 'recipe medium + pack 155 MM -5 dB')
+    elif b == 'muzzle_oerlikon' and tag == '30mm':
+        w = [(is_loop(p['wave'], s['name']), fixed(fsbio.decode(s)), s['freq']) for s in wave]
+        for lp, l in zip(loops, L):
+            x, r = next((x, r) for k, x, r in w if k == lp)
+            if lp: y = loop_period(x if x.shape[1] == 2 else np.repeat(x, 2, 1), r, lambda t, rr: dsp.eq(t, dsp.RECIPES['aa20'][0], sr=rr)); out.append(('loop', finish_loop(y, l, r), r, l, 'recipe aa20 on muzzle_jp_30mm (loop)'))
+            else: one(finish(dsp.recipe(to48(x, r), 'aa20'), l), l, 'recipe aa20 on muzzle_jp_30mm')
+    elif wave:   # the event of this gun class with the waves of another bank of the game
+        w = own_waves(wave)
+        for i in range(len(subs)): one(finish(dsp.recipe(dsp.lead(w[i % len(w)]), 'heavy'), fam), fam, 'recipe heavy on %s' % p['wave'])
+    elif p['source'] == 'gain':
+        for x, r, l, nm in zip(own, rates, L, names):
+            y = np.repeat(x, 2, 1) if x.shape[1] == 1 else x
+            if is_loop(b, nm): out.append(('loop', finish_loop(y, l, r), r, l, 'the game wave, level only'))
+            else: one(finish(to48(x, r), l), l, 'the game wave, level only')
+    elif b in ('muzzle_14_inch', 'muzzle_jamato'):
+        for x, r in zip(own, rates): one(finish(dsp.recipe(dsp.lead(to48(x, r)), 'heavy'), fam), fam, 'recipe heavy')   # one level for all variants (the game's Yamato: 6.7 LU apart)
+    elif not tag and b in ('muzzle_oerlikon', 'muzzle_us_fighter_50cal', 'muzzle_heavy_fightergun', 'muzzle_jp_fighter', 'muzzle_light_fightergun'):
         cls = 'aa20' if b == 'muzzle_oerlikon' else 'air'; e, atk = dsp.RECIPES[cls][0], dsp.RECIPES[cls][1]
         for x, r, l, nm in zip(own, rates, L, names):
             if not is_loop(b, nm):   # the stop sound: its 2 s tail rings after every burst, many mounts stop together (v3 runs): 2 LU under the original
@@ -191,9 +219,11 @@ def build_bank(p, orig):
         for x, r, l in zip(own, rates, L): one(finish(dsp.recipe(dsp.lead(to48(x, r)) if b.startswith('muzzle_torpedolaunch') else to48(x, r), 'torp'), l), l, 'recipe torp')
     elif b in ('impact_medium_depthchargeunderwater', 'impact_medium_depthchargesurface'):
         for x, r, l in zip(own, rates, L): one(finish(dsp.recipe(to48(x, r), 'depth'), l), l, 'recipe depth')
-    elif b in ('muzzle_us_20mm', 'muzzle_jp_30mm'):
-        src = '20MM CIWS' if tag == 'ciws' else 'GAU-8'; g = dsp.lead(pack(src)); k = steady(g)
-        n = int(round(0.60 * SR)); xf = int(0.03 * SR); lp = loop_from(g[k:k + n + xf], n, xf)
+    elif tag in ('ciws', 'm61', 'ak630', 'gsh30'):
+        src = {'ciws': '20MM CIWS', 'm61': '20mm JM-61A1', 'ak630': 'GAU-8', 'gsh30': 'GSH-30-1'}[tag]; g = dsp.lead(pack(src)); k = steady(g)
+        n = int(round(0.60 * SR)); xf = int(0.03 * SR)
+        if tag == 'gsh30': n = rhythm(g, k, n, int(0.02 * SR))   # single shots are heard at 1800 rpm: whole shots only
+        lp = loop_from(g[k:k + n + xf], n, xf)
         end = dsp.fade(g[k + n:k + n + int(0.12 * SR)], 0.004, 0.06); end = dsp.fade(dsp.add_tail(end, 1.6, -16), 0, 0.3)
         for s, x, r, l, nm in zip(subs, own, rates, L, names):
             if not is_loop(b, nm): one(finish(end, l), l, 'pack %s (last shots + tail)' % src)
@@ -214,27 +244,34 @@ def build_bank(p, orig):
 def meta_path(out):   # beside the overlay, not in the game layout
     return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(out))), 'layer_meta.json')
 OERLIKON_END = None
-def build(out=OUT):
+def build_one(a):
+    """one bank of the PLAN -> (file name, manifest line, meta, printed line); runs in a worker process"""
     global OERLIKON_END
-    os.makedirs(out, exist_ok=True)
-    _, oe = fsbio.parse(open(os.path.join(GAME, 'sound', 'muzzle', 'muzzle_oerlikon.fsb'), 'rb').read()); OERLIKON_END = oe[0]
-    manifest, meta = [], {}
-    for p in PLAN:
-        raw = open(path_of(p), 'rb').read(); bank, subs = fsbio.parse(raw)
-        made = build_bank(p, subs); items = []; info = []
-        for s, (kind, w, rate, target, src) in zip(subs, made):
-            if kind == 'keep': items.append((s['hdr'], s['data'])); info.append(dict(name=s['name'], kind=kind, src=src)); continue
-            if s['ch'] == 1 and w.shape[1] == 2:   # a mono original stays mono: the mixer pans a mono 3D sound; a stereo copy would play up to 3 dB hotter
-                m2 = np.repeat(w.mean(1, keepdims=True), 2, 1); w = (finish_loop(m2, target, rate) if kind == 'loop' else finish(m2, target))[:, :1]
-            data = fsbio.to_pcm16(w); items.append((fsbio.pcm16_header(s, len(w), w.shape[1], rate), data))
-            q = np.frombuffer(data, '<i2').reshape(-1, w.shape[1]).astype(np.float64) / 32768.0
-            info.append(dict(name=s['name'], kind=kind, src=src, rate=rate, ch=int(w.shape[1]), seconds=round(len(w) / rate, 3), target=round(target, 2),
-                             lufs=round(loop_loud(q, rate) if kind == 'loop' else loud(q, rate), 2), peak_db=round(20 * np.log10(np.abs(q).max() + 1e-12), 2)))
-        fn = name_of(p) + '.fsb'; rel = p['folder'] + '/' + fn; data = fsbio.write(bank, items)
-        os.makedirs(os.path.join(out, p['folder']), exist_ok=True); open(os.path.join(out, p['folder'], fn), 'wb').write(data)
-        manifest.append('%s\t%s' % (fn, rel))
-        meta[fn] = dict(plan=p, original=os.path.relpath(path_of(p), GAME), original_md5=hashlib.md5(raw).hexdigest(), md5=hashlib.md5(data).hexdigest(), bytes=len(data), subs=info)
-        print('%-44s %2d subs %7.2f MB  %s' % (rel, len(items), len(data) / 1e6, ', '.join('%s %.1f/%.1f LU pk %.1f' % (i['kind'], i.get('lufs', 0), i.get('target', 0), i.get('peak_db', 0)) for i in info)))
+    p, out = a
+    if OERLIKON_END is None: OERLIKON_END = fsbio.parse(open(os.path.join(GAME, 'sound', 'muzzle', 'muzzle_oerlikon.fsb'), 'rb').read())[1][0]
+    raw = open(path_of(p), 'rb').read(); bank, subs = fsbio.parse(raw)
+    wave = fsbio.parse(open(os.path.join(GAME, 'sound', p['folder'], p['wave'] + '.fsb'), 'rb').read())[1] if p.get('wave') else None
+    made = build_bank(p, subs, wave); items = []; info = []
+    for s, (kind, w, rate, target, src) in zip(subs, made):
+        if kind == 'keep': items.append((s['hdr'], s['data'])); info.append(dict(name=s['name'], kind=kind, src=src)); continue
+        if s['ch'] == 1 and w.shape[1] == 2:   # a mono original stays mono: the mixer pans a mono 3D sound; a stereo copy would play up to 3 dB hotter
+            m2 = np.repeat(w.mean(1, keepdims=True), 2, 1); w = (finish_loop(m2, target, rate) if kind == 'loop' else finish(m2, target))[:, :1]
+        data = fsbio.to_pcm16(w); items.append((fsbio.pcm16_header(s, len(w), w.shape[1], rate), data))
+        q = np.frombuffer(data, '<i2').reshape(-1, w.shape[1]).astype(np.float64) / 32768.0
+        info.append(dict(name=s['name'], kind=kind, src=src, rate=rate, ch=int(w.shape[1]), seconds=round(len(w) / rate, 3), target=round(target, 2),
+                         lufs=round(loop_loud(q, rate) if kind == 'loop' else loud(q, rate), 2), peak_db=round(20 * np.log10(np.abs(q).max() + 1e-12), 2)))
+    fn = name_of(p) + '.fsb'; rel = p['folder'] + '/' + fn; data = fsbio.write(bank, items)
+    os.makedirs(os.path.join(out, p['folder']), exist_ok=True); open(os.path.join(out, p['folder'], fn), 'wb').write(data)
+    meta = dict(plan=p, original=os.path.relpath(path_of(p), GAME), original_md5=hashlib.md5(raw).hexdigest(), md5=hashlib.md5(data).hexdigest(), bytes=len(data), subs=info)
+    return fn, rel, meta, '%-44s %2d subs %7.2f MB  %s' % (rel, len(items), len(data) / 1e6, ', '.join('%s %.1f/%.1f LU pk %.1f' % (i['kind'], i.get('lufs', 0), i.get('target', 0), i.get('peak_db', 0)) for i in info))
+def build(out=OUT, only=None):
+    """only: bank files to make again in an existing layer (a level changed)"""
+    from concurrent.futures import ProcessPoolExecutor
+    os.makedirs(out, exist_ok=True); plan = [p for p in PLAN if not only or name_of(p) in only]
+    old = json.load(open(meta_path(out))) if only else {}
+    with ProcessPoolExecutor(3) as ex: got = {fn: (rel, m, text) for fn, rel, m, text in ex.map(build_one, [(p, out) for p in plan])}
+    for _, _, text in got.values(): print(text)
+    names = [name_of(p) + '.fsb' for p in PLAN]; meta = {n: got[n][1] if n in got else old[n] for n in names}; manifest = ['%s\t%s/%s' % (n, p['folder'], n) for n, p in zip(names, PLAN)]
     open(os.path.join(out, 'layer.tsv'), 'w', newline='\n').write('# SFX_1223 sound layer (tools/sfx_layer/sfx_layer.py): bank file<TAB>path below sound_layer. PRIVATE: holds pack audio, never in git / web / a package.\n' + '\n'.join(manifest) + '\n')
     json.dump(meta, open(meta_path(out), 'w'), indent=1)
     print('layer: %d banks, %.1f MB -> %s' % (len(manifest), sum(m['bytes'] for m in meta.values()) / 1e6, out))
@@ -427,7 +464,12 @@ def offcheck(old_exe, new_exe, out=OUT):
     print('plant layer on (fletcher): %s' % ('CAUGHT (differs)' if caught else 'NOT CAUGHT')); bad += [] if caught else ['plant not caught: the layer on renders the same']
     print('SFX LAYER OFFCHECK %s' % ('FAIL' if bad else 'PASS')); return 1 if bad else 0
 
+def ladder(out):
+    """the last step of a build: calibre order, wrong sounds, clipping (tools/checks/gun_sound_ladder.py)"""
+    sys.path.insert(0, os.path.join(H, '..', 'checks')); import gun_sound_ladder
+    return gun_sound_ladder.run(out)
 def tables(root):
+    import gun_table; p = os.path.join(root, gun_table.LUA_REL); os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'wb').write(open(gun_table.HERE_LUA, 'rb').read()); print('wrote %s' % p)
     changed, eff, arc = planned_tables(root)
     if not changed: print('%s: already in %s, not written' % (TAG, root)); return 0
     for rel, text in ((EFFECTS_REL, eff), (ARCADE_REL, arc)):
@@ -438,7 +480,7 @@ def tables(root):
 
 if __name__ == '__main__':
     a = sys.argv[1:] or ['check']
-    if a[0] == 'build': build(a[1] if len(a) > 1 else OUT)
+    if a[0] == 'build': build(a[1] if len(a) > 1 else OUT, set(a[2:])); sys.exit(ladder(a[1] if len(a) > 1 else OUT))
     elif a[0] == 'check': sys.exit(check(a[1] if len(a) > 1 else OUT))
     elif a[0] == 'tables': sys.exit(tables(a[1]))
     elif a[0] == 'offcheck': sys.exit(offcheck(a[1], a[2]))

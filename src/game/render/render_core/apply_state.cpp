@@ -199,12 +199,14 @@ struct Constants {
             }
         }
     }
+    // memreview: three of the 256 registers for a bone, and no more bones than fit behind the first one (hot_draw.cpp bonesThatFit)
+    static int bonesThatFit(Word first, int count) { return std::min(count, static_cast<int>((256-first)/3)); }
     // returns the registers written from the bone array's start (render64_scne_1412: the frame packet checks them against the array)
     Word bones() {
         Word wrote=0;
         Word obj=node(), start=byte(desc(false)+0x30);
         if (start!=255) {
-            int n=static_cast<int>(get(obj+0x188));
+            int n=bonesThatFit(start,static_cast<int>(get(obj+0x188)));
             for (int i=0;i<n;++i)
                 writeMatrix(vs+start*16+48*i,world(get(get(obj+0x184)+4*i)),3);
             if (n>0) wrote=3u*n;
@@ -213,9 +215,9 @@ struct Constants {
         if (start==255) return wrote;
         Word dst=vs+16*start, skin=get(obj+0x130);
         if (skin && (d.call(d.method(skin,12),skin,{get(int(::game::exe::var::hotDraw::skinnedAnimator))})&255)) {
-            if (Word src=get(obj+0x190)) { wrote=3*get(get(skin+0x34)+8); copy(dst,src,16*wrote); }
+            if (Word src=get(obj+0x190)) { wrote=3*std::max(bonesThatFit(start,static_cast<int>(get(get(skin+0x34)+8))),0); copy(dst,src,16*wrote); }
         } else {
-            int n=static_cast<int>(get(obj+0x188));
+            int n=bonesThatFit(start,static_cast<int>(get(obj+0x188)));
             for (int i=0;i<n;++i) {
                 Word record=get(obj+0x184)+96*i;
                 Matrix absolute=world(get(record));

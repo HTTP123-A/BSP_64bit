@@ -4,6 +4,7 @@
 //   3. (BSP_CHECK_ADDRESSES) a pointer cut to 32 bits and zero-extended back lands in memory that is not free and that faults
 //      (the low image of every owner block is reserved with no access); no block had its low image taken.
 //   4. (BSP_CHECK_ADDRESSES) addressOf(owner pointer) aborts with "lies above 4 GB" (run as a child of this program).
+//   5. (Linux) 40000 living owners take a handful of mappings in the game's build (BSP_CHECK_ADDRESSES + BSP_LINUX_BOOT), and 3. holds for its shared regions, too.
 // Exit code 77 and "no memory": the machine could not give the memory, nothing is said about the owners (owner_high.py runs it again later).
 // Build (MSVC):  cl /nologo /EHsc /std:c++20 /O1 /DBSP_CHECK_ADDRESSES /I src/x64/clean /I src/x64 owner_high_test.cpp
 // Build (g++):   g++ -std=c++20 -O1 -pthread -DBSP_CHECK_ADDRESSES -I src/x64/clean -I src/x64 owner_high_test.cpp
@@ -38,6 +39,9 @@ static void* observeRegion(HANDLE process, void* base, SIZE_T size, ULONG flags,
 #include <exception>
 #include <new>
 #include <thread>
+#include <atomic>
+#include <barrier>
+#include <chrono>
 #include <cstring>
 #include <string>
 #if !defined(_WIN32)
@@ -139,7 +143,26 @@ void addressOfAborts(const char* self) {
     }
 }
 #endif
-#if defined(_WIN32) && !defined(BSP_CHECK_ADDRESSES)
+#if !defined(BSP_OWNER_PAGES)
+// the region of a large block is given back
+bool gone(void* p) {
+#if defined(_WIN32)
+    MEMORY_BASIC_INFORMATION info{};
+    return VirtualQuery(p, &info, sizeof info) && info.State == MEM_FREE;
+#else
+    unsigned char in = 0;
+    return mincore(reinterpret_cast<void*>(reinterpret_cast<std::uintptr_t>(p) & ~std::uintptr_t(4095)), 4096, &in) != 0;
+#endif
+}
+// a vector that grows and goes, as every order of a ship makes them: the memory comes from the thread's cache, not from the system. The test
+// flavour (a mapping per block, 64 KB apart) ends at Linux's vm.max_map_count, 65,530
+void manyBlocks() {
+    std::vector<void*> all;
+    try { while (all.size() < 70000) { all.push_back(game::ownerAllocate(48)); *static_cast<std::size_t*>(all.back()) = all.size(); } }
+    catch (const std::bad_alloc&) { fail("no memory at 70,000 small blocks", nullptr, all.size()); }
+    for (std::size_t i = 0; i < all.size(); ++i) if (*static_cast<std::size_t*>(all[i]) != i + 1) return fail("a block was written by another", all[i], 48);
+    for (auto p : all) game::ownerRelease(p);
+}
 bool high(void* p) {
     auto address = reinterpret_cast<std::uintptr_t>(p);
     return address >= (8ull << 30) && !(address & 15);
@@ -153,8 +176,7 @@ void exerciseArena() {
     auto big = game::ownerAllocate(65537);
     if (!high(big)) fail("large block", big, 65537);
     game::ownerRelease(big);
-    MEMORY_BASIC_INFORMATION info{};
-    if (!VirtualQuery(big, &info, sizeof info) || info.State != MEM_FREE) fail("large region retained", big, 65537);
+    if (!gone(big)) fail("large region retained", big, 65537);
 
     constexpr int n = 144;
     char* blocks[8][n]{};
@@ -180,7 +202,28 @@ void exerciseArena() {
     });
     for (auto& t : threads) t.join();
     if (bad) fail("concurrent growth", nullptr, 65536);
+#if defined(_WIN32)
     if (missingFloor) fail("missing 8 GB requirement", nullptr, 0);
+#endif
+}
+#endif
+#if defined(__linux__)
+// How many mappings 40000 living owners take (a process may have 65530) and how long 400000 owners take that come and go.
+int mappings() { int n = 0; if (FILE* f = std::fopen("/proc/self/maps", "r")) { for (int c; (c = std::fgetc(f)) != EOF;) n += c == '\n'; std::fclose(f); } return n; }
+void countMappings() {
+    constexpr int kOwners = 40000, kTurns = 10; const int before = mappings(); std::vector<char*> owners; owners.reserve(kOwners);
+    const auto bytes = [](int i) { return 24 + std::size_t(i) * 37 % 900; }; const auto start = std::chrono::steady_clock::now(); int more = 0;
+    for (int turn = 0; turn < kTurns; ++turn) {
+        for (int i = 0; i < kOwners; ++i) { owners.push_back(static_cast<char*>(game::ownerAllocate(bytes(i)))); std::memset(owners.back(), i & 0xFF, bytes(i)); }
+        if (turn == 0) more = mappings() - before;
+        for (int i = 0; i < kOwners; ++i) { if (owners[i][bytes(i) - 1] != char(i)) fail("a block was written by another", owners[i], bytes(i)); game::ownerRelease(owners[i]); }
+        owners.clear();
+    }
+    const double ns = std::chrono::duration<double, std::nano>(std::chrono::steady_clock::now() - start).count() / (kOwners * kTurns);
+    std::printf("mappings: %d for %d living owners; %.0f ns for one that comes, is written and goes\n", more, kOwners, ns);
+#if defined(BSP_LINUX_BOOT)
+    if (more > 100) { ++failures; std::printf("FAIL %d mappings for %d owners: the game ends at 65530\n", more, kOwners); }
+#endif
 }
 #endif
 }  // namespace
@@ -195,9 +238,9 @@ int main(int argc, char** argv) {
     (void)argc; (void)argv;
     game::ownerSink() = capture;
     const std::uintptr_t first = game::ownerHeapStart();
-#if defined(_WIN32) && !defined(BSP_CHECK_ADDRESSES)
+#if !defined(BSP_OWNER_PAGES)
     if (first < (8ull << 30)) fail("first below 8 GB", reinterpret_cast<void*>(first), 1);
-    if (first >> 32) exerciseArena();
+    if (first >> 32) { exerciseArena(); manyBlocks(); }
 #endif
     if (first >> 32 == 0) { ++failures; std::printf("FAIL the owner heap starts at 0x%llx, below 4 GB\n", static_cast<unsigned long long>(first)); }
     char want[80]; std::snprintf(want, sizeof want, "native64: owner heap at 0x%llx", static_cast<unsigned long long>(first));
@@ -208,7 +251,7 @@ int main(int argc, char** argv) {
     constexpr std::size_t largest = std::size_t(64) << 20;
     for (std::size_t bytes = 1; ; ) {
         void* block = game::ownerAllocate(bytes);
-#if defined(_WIN32) && !defined(BSP_CHECK_ADDRESSES)
+#if !defined(BSP_OWNER_PAGES)
         if (!high(block)) fail("below 8 GB or unaligned", block, bytes);
 #endif
         if (!(reinterpret_cast<std::uintptr_t>(block) >> 32)) fail("owner block below 4 GB", block, bytes);
@@ -219,6 +262,9 @@ int main(int argc, char** argv) {
         bytes = bytes < 4096 ? bytes + 1 + bytes / 3 : bytes * 3 + 7;
         if (bytes > largest) bytes = largest;
     }
+#if defined(__linux__)
+    countMappings();
+#endif
     game::OwnedVector<int> list; for (int i = 0; i < 1000; ++i) list.push_back(i);
     if (!(reinterpret_cast<std::uintptr_t>(list.data()) >> 32)) fail("OwnedVector storage below 4 GB", list.data(), 4000);
 

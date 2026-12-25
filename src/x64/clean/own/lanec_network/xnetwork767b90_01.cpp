@@ -297,7 +297,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::SessionMessage34_Write), "lanec_network", "SessionMessage34_Write", GAME_MEMBER(SessionMessage34_Write)},
     {EXE_ROW(fn::network::SessionMessage34_Read), "lanec_network", "SessionMessage34_Read", GAME_MEMBER(SessionMessage34_Read)},
     {EXE_ROW(fn::network::fn_76F6F0), "lanec_network", "function_76F6F0", GAME_MEMBER(function_76F6F0)},
-    {EXE_ROW(fn::other::BSP_LanHostRecord_CopyConstruct), "lanec_network", "LanHostRecord_CopyConstruct", GAME_MEMBER(LanHostRecord_CopyConstruct)},
+    {EXE_ROW(fn::text::constructNetworkName), "lanec_network", "LanHostRecord_CopyConstruct", GAME_MEMBER(LanHostRecord_CopyConstruct)},
     {EXE_ROW(fn::other::STL_List_Sort_007765a0), "lanec_network", "STL_List_Sort", GAME_MEMBER(STL_List_Sort)},
     {EXE_ROW(fn::network::fn_778800), "lanec_network", "function_778800", GAME_STDCALL(function_778800)},
     {EXE_ROW(fn::network::function_784780), "lanec_network", "function_784780", GAME_STDCALL(function_784780)},

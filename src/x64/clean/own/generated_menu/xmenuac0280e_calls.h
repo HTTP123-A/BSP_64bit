@@ -33,8 +33,8 @@ inline s32 GuiWidget_DescribeProperties(Word self, Word a1) { return callVia<s32
 inline float TextContext_GetNormalizedTextHeight(Word self) { return callFloatVia(k3_00AB6BD0, game::exe::fn::hud::BSP_TextContext_GetNormalizedTextHeight, self); }
 inline s32 GuiSection_SetTexture(Word self, Word a1) { return callVia<s32>(k3_00ABF6F0, game::exe::fn::render::BSP_GuiSection_SetTexture, self, {a1}); }
 inline Object_15* FontRegistry_AllocateListSentinel_Provisional() { return callVia<Object_15*>(k3_00AC3400, game::exe::fn::hud::BSP_FontRegistry_AllocateListSentinel_Provisiona, 0); }
-inline s32 FontRegistry_ReplacePath(Word self, Word a1, Word a2) { return callVia<s32>(k3_00AD51D0, game::exe::fn::hud::BSP_FontRegistry_ReplacePath, self, {a1, a2}); }
-inline s32 Font_Destroy(Word self) { return callVia<s32>(k3_00AD53A0, game::exe::fn::hud::BSP_Font_Destroy, self); }
+inline s32 FontRegistry_ReplacePath(Word self, Word a1, Word a2) { return callVia<s32>(k3_00AD51D0, game::exe::fn::fonts::replacePath, self, {a1, a2}); }
+inline s32 Font_Destroy(Word self) { return callVia<s32>(k3_00AD53A0, game::exe::fn::fonts::destroyFont, self); }
 inline Object_29* Viewport_Construct(Word self) { return callVia<Object_29*>(k3_00B1F850, game::exe::fn::render::startViewport, self); }
 inline s32 Node_PropagateRootRegistration(Word self, Word eax_, Word a1) { return callWith<s32>(game::exe::fn::ship::initModel, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1}); }
 inline s32 Camera_SetClearFlags(Word self, Word a1) { return callVia<s32>(k3_00B6FE10, game::exe::fn::render::clearFlags, self, {a1}); }

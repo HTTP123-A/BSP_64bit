@@ -10,18 +10,10 @@ struct Object_2;
 struct Object_3;
 struct Object_4;
 struct DecalDefinition;
-struct DecalListCFF230;
-struct Object_8;
-struct Object_9;
-struct RefChain;
-struct Object_11;
-struct Object_12;
-struct Object_13;
 struct DecalRecordVector;
 struct DecalSystem;
 struct LuaStateOwner;
 struct LuaObject;
-struct DecalManager;
 struct DecalListCFF2A0;
 struct Matrix;
 struct EffectReference;
@@ -72,45 +64,6 @@ struct DecalDefinition {
     float fadeOutTime;
 };
 static_assert(sizeof(DecalDefinition) == 0x28);
-struct DecalListCFF230 {
-    s32 vtable;
-    u8 unknown_4[0x4];
-    Ref<Object_8> field_8;
-    u32 field_C;
-};
-static_assert(sizeof(DecalListCFF230) == 0x10);
-struct Object_8 {
-    u8 items_0[1];
-};
-static_assert(sizeof(Object_8) == 0x1);
-struct Object_9 {
-    u8 unknown_0[0x10];
-    Ref<Object_11> field_10;
-    u8 unknown_14[0x8];
-    Ref<Object_12> field_1C;
-    Ref<RefChain> field_20;
-};
-static_assert(sizeof(Object_9) == 0x24);
-struct RefChain {
-    u8 unknown_0[0x4];
-    s32 field_4;
-};
-static_assert(sizeof(RefChain) == 0x8);
-struct Object_11 {
-    u8 unknown_0[0x4];
-    s32 field_4;
-};
-static_assert(sizeof(Object_11) == 0x8);
-struct Object_12 {
-    u8 unknown_0[0x4];
-    s32 field_4;
-};
-static_assert(sizeof(Object_12) == 0x8);
-struct Object_13 {
-    u8 unknown_0[0x4];
-    s32 field_4;
-};
-static_assert(sizeof(Object_13) == 0x8);
 struct DecalRecordVector {
     Ref<Ref<RefPairHolder>> field_0;
     u32 field_4;
@@ -133,12 +86,6 @@ struct LuaObject {
     u8 unknown_0[0x4];
 };
 static_assert(sizeof(LuaObject) == 0x4);
-struct DecalManager {
-    u8 unknown_0[0x4];
-    s32 decals;
-    s32 field_8;
-};
-static_assert(sizeof(DecalManager) == 0xC);
 struct DecalListCFF2A0 {
     s32 field_0;
     s32 field_4;

@@ -15,17 +15,12 @@ inline s32* const table_E0A4F8 = &global<s32>(game::exe::var::categories::artill
 inline s32* const table_E0A510 = &global<s32>(game::exe::var::categories::antiAir);
 inline s32* const table_E0A520 = &global<s32>(game::exe::var::categories::torpedoes);
 inline s32* const table_E0A528 = &global<s32>(game::exe::var::categories::depthCharges);
-inline s32* const table_E19BF8 = &global<s32>(game::exe::var::targetRanks);
 namespace exe {
 inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline float Vector3_LengthFloatThreshold(Word self) { return callFloatVia(k3_0042B2F0, game::exe::fn::math::length, self); }
 inline s32 Gun_ClearBotFireTarget(Word self) { return callVia<s32>(k3_00728000, game::exe::fn::gun::forgetTarget, self); }
 inline s32 TickSubnodeOwner_DestructBase(Word self) { return callVia<s32>(k3_007293D0, game::exe::fn::other::BSP_TickSubnodeOwner_DestructBase, self); }
 inline s32 GunBot_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0072BBD0, game::exe::fn::weapons::BSP_GunBot_ConstructBase, self, {a1}); }
-inline bool Unit_IsSquadronFlightLeader(Word self) { return callVia<bool>(k3_007B8AD0, game::exe::fn::plane::isLeader, self); }
-inline bool Entity_IsAboveDepthChargeDepth(Word self) { return callVia<bool>(k3_00852820, game::exe::fn::entity::isAtTorpedoDepth, self); }
 inline s32 function_862110(Word self) { return callVia<s32>(k3_00862110, game::exe::fn::other::fn_862110, self); }
 inline s32 UnitGunneryDirectorBridge_Apply(Word self, Word a1) { return callVia<s32>(k3_008624C0, game::exe::fn::weapons::BSP_UnitGunneryDirectorBridge_Apply, self, {a1}); }
 inline bool UnitGunneryAi_CategoryAcceptsTarget(Word self, Word a1, Word a2) { return callVia<bool>(k3_008633D0, game::exe::fn::weapons::BSP_UnitGunneryAi_CategoryAcceptsTarget, self, {a1, a2}); }

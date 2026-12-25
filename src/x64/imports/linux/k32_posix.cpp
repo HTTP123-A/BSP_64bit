@@ -470,11 +470,26 @@ BOOL GetStringTypeA(DWORD,DWORD type,const char* s,int n,WORD* out) {
     return GetStringTypeW(type,w.data(),count,out);
 }
 BOOL IsValidLocale(DWORD id,DWORD) { return id==0x409 || id==0x400 || id==0x800; }
-GEOID GetUserGeoID(GEOCLASS c) { return c==16?244:-1; }
+// The player's country, as the exe asks for it (439100: United States and Canada = "USA", Japan = "JAP", every other = "EU": the start-up films, Lua's
+// Region()). Linux keeps it in the language setting, "vi_VN.UTF-8" = VN. No country there (C, POSIX): the United States, as every Linux start until 24.12.
+static std::string country() {
+    for (const char* name : {"LC_ALL", "LC_MESSAGES", "LANG"}) if (const char* v = getenv(name); v && *v) {
+        const char* u = strchr(v, '_'); return u && isupper((unsigned char)u[1]) && isupper((unsigned char)u[2]) && !isalnum((unsigned char)u[3]) ? std::string(u + 1, 2) : "US";
+    }
+    return "US";
+}
+static constexpr struct { GEOID id; const char *two, *three, *name; } kCountries[] = {{244, "US", "USA", "United States"}, {39, "CA", "CAN", "Canada"}, {122, "JP", "JPN", "Japan"}, {1, "", "", ""}};   // the last: any other
+GEOID GetUserGeoID(GEOCLASS c) {
+    if (c != 16) return -1;
+    const std::string here = country(); for (auto& k : kCountries) if (here == k.two || !*k.two) return k.id;
+    return -1;
+}
 int GetGeoInfoA(GEOID id,DWORD type,char* out,int cap,LANGID) {
-    if (id!=244) return failure(87);
-    std::string s=type==4?"US":type==5?"USA":type==8?"United States":"";
-    return s.empty()?failure(1004):copy_text(s+'\0',out,cap);
+    for (auto& k : kCountries) if (k.id == id) {
+        const std::string two = *k.two ? k.two : country(); const std::string s = type==4 ? two : type==5 ? (*k.three ? k.three : two) : type==8 ? (*k.name ? k.name : two) : "";   // a country without a row: its two letters
+        return s.empty()?failure(1004):copy_text(s+'\0',out,cap);
+    }
+    return failure(87);
 }
 BOOL EnumSystemLocalesA(BOOL(*cb)(char*),DWORD) { char id[]="00000409"; cb(id); return 1; }
 static int format_time(SYSTEMTIME* input,const char* fmt,char* out,int cap) {

@@ -1,0 +1,12 @@
+# the mission is won (player_tail.lua); the test starts the next one of its list (mission=A,B) from the menu
+clock 78 400
+hints off
+state 5 240
+mark the mission is over
+state 13 300
+unit 200
+w 3
+mark in the next mission
+hints on
+w 8
+meter

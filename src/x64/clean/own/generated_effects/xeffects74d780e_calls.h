@@ -17,11 +17,8 @@ constexpr u32 kText_powerlost = game::exe::var::text::powerlost;   // "powerlost
 constexpr u32 kText_rightspinning = game::exe::var::text::rightspinning;   // "rightspinning"
 constexpr u32 kText_spinning = game::exe::var::text::spinning;   // "spinning"
 constexpr u32 kText_splash = game::exe::var::text::splash;   // "splash"
-inline float& g_E0B044 = global<float>(game::exe::var::data::data_E0B044);
-inline float& g_E0B048 = global<float>(game::exe::var::data::data_E0B048);
 inline s32& g_E1870C = global<s32>(game::exe::var::data::data_E1870C);
 inline s32& g_E18710 = global<s32>(game::exe::var::data::data_E18710);
-inline Ref<Object_6>& g_E188A8 = global<Ref<Object_6>>(game::exe::var::theGame);
 namespace exe {
 inline Object_14* LuaObject_GetInteger(Word self) { return callVia<Object_14*>(k3_00B66290, game::exe::fn::scriptArgs::toInteger, self); }
 inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
@@ -32,11 +29,8 @@ inline Object_39* operator_new(Word a1) { return call<Object_39*>(game::exe::fn:
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
 inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
 inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return callVia<s32>(k3_004134F0, game::exe::fn::other::BSP_Matrix_Copy4x4X87, self, {a1}); }
-inline Matrix* Matrix_Multiply4x4(Word self, Word a1, Word a2) { return callVia<Matrix*>(k3_00413920, game::exe::fn::ship::multiplied, self, {a1, a2}); }
-inline s32 Vector3f_TransformAffinePoint(Word self, Word a1, Word a2) { return callVia<s32>(k3_004142E0, game::exe::fn::ship::showImpact, self, {a1, a2}); }
 inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
 inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, game::exe::fn::nativeString::equalsCStringInsensitive, self, {a1}); }
-inline Object_14* PointEffect_SetWorldPoint(Word self, Word a1) { return callVia<Object_14*>(k3_004842C0, game::exe::fn::shot::touchWater, self, {a1}); }
 inline s32 LiveEffectReferences_Reserve(Word self, Word a1) { return callVia<s32>(k3_004C5CE0, game::exe::fn::other::BSP_LiveEffectReferences_Reserve, self, {a1}); }
 inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
 inline SessionMessage* SessionMessage100_Construct(Word self) { return callVia<SessionMessage*>(k3_0075C450, game::exe::fn::network::BSP_SessionMessage100_Construct, self); }
@@ -51,8 +45,5 @@ inline PlaneEngineEffectRecord* PlaneEngineEffectRecord_CopyConstruct(Word self,
 inline s32 PlaneEngineEffectVector_Reserve(Word self, Word a1) { return callVia<s32>(k3_007C9170, game::exe::fn::planes::BSP_PlaneEngineEffectVector_Reserve, self, {a1}); }
 inline s32 Vector3_FillOne(Word self) { return callVia<s32>(k3_007DDDE0, game::exe::fn::other::BSP_Vector3_FillOne_007ddde0, self); }
 inline Object_19* Effect_SpawnOrientedPointEffect(Word self, Word edx_, Word a1) { return callRegistersVia<Object_19*>(k3_0084B6F0, game::exe::fn::shot::endEffect, self, edx_, {a1}); }
-inline s32 PointEffect_FindChildByType(Word self, Word a1, Word a2) { return callVia<s32>(k3_00866E60, game::exe::fn::effect::childOfKind, self, {a1, a2}); }
-inline s32 PointEffect_StopChildren(Word self) { return callVia<s32>(k3_00867B10, game::exe::fn::pointEffect::stopAllParts, self); }
-inline Ref<PointEffect>* PointEffect_CreateFromMatrix(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<Ref<PointEffect>*>(k3_00868420, game::exe::fn::effect::startAtMatrix, self, edx_, {a1, a2, a3, a4}); }
 }
 }

@@ -115,7 +115,14 @@ inline BOOL TryEnterCriticalSection(CRITICAL_SECTION* c) { return pthread_mutex_
 inline void LeaveCriticalSection(CRITICAL_SECTION* c) { pthread_mutex_unlock(&c->m); }
 inline void DeleteCriticalSection(CRITICAL_SECTION* c) { pthread_mutex_destroy(&c->m); }
 inline void Sleep(DWORD ms) { usleep(static_cast<useconds_t>(ms) * 1000u); }
-inline DWORD GetCurrentThreadId() { return static_cast<DWORD>(syscall(SYS_gettid)); }
+// mthread (23.12): gettid was a system call on every call; gfx::Lock (each D3D9 facade call), packet tid() and cs_enter ask it all the time
+// (Linux profile, big: 25-38 % of the game thread). The answer is fixed for the life of a thread: kept per thread, read once. A fork child
+// keeps the parent's thread_local but is a new thread: pthread_atfork clears the cache of the forking thread (the only one in the child).
+inline DWORD& tidCache() { thread_local DWORD t = 0; return t; }
+inline DWORD GetCurrentThreadId() {
+    static const bool forkReset = (pthread_atfork(nullptr, nullptr, [] { tidCache() = 0; }), true); (void)forkReset;
+    DWORD& t = tidCache(); if (!t) t = static_cast<DWORD>(syscall(SYS_gettid)); return t;
+}
 inline DWORD GetCurrentProcessId() { return static_cast<DWORD>(getpid()); }
 inline HANDLE GetCurrentProcess() { return reinterpret_cast<HANDLE>(static_cast<intptr_t>(-1)); }
 inline HANDLE GetCurrentThread() { return reinterpret_cast<HANDLE>(static_cast<intptr_t>(-2)); }
@@ -156,8 +163,13 @@ inline int WinProt(DWORD p) { return p & (PAGE_EXECUTE_READWRITE) ? PROT_READ | 
                                     : p & PAGE_READWRITE ? PROT_READ | PROT_WRITE : p & PAGE_READONLY ? PROT_READ : PROT_NONE; }
 inline LPVOID VirtualAlloc(LPVOID at, SIZE_T n, DWORD, DWORD prot) { void* p = mmap(at, n, WinProt(prot), MAP_PRIVATE | MAP_ANONYMOUS | (at ? MAP_FIXED_NOREPLACE : 0), -1, 0); return p == MAP_FAILED ? nullptr : p; }
 inline BOOL VirtualFree(LPVOID p, SIZE_T n, DWORD) { return p && munmap(p, n ? n : 4096) == 0; }
-inline BOOL VirtualProtect(LPVOID p, SIZE_T n, DWORD prot, DWORD* old) { if (old) *old = PAGE_EXECUTE_READWRITE; const uintptr_t a = reinterpret_cast<uintptr_t>(p) & ~uintptr_t(4095);
-                                                                        return mprotect(reinterpret_cast<void*>(a), n + (reinterpret_cast<uintptr_t>(p) - a), WinProt(prot)) == 0; }
+// in the game the pages may lie in the guest's memory, whose protection boot/inc/windows.h keeps in a table: it makes the change there. Null in the test host
+extern "C" __attribute__((weak)) int bsp_vm_protect(uintptr_t from, uintptr_t end, int prot);
+inline BOOL VirtualProtect(LPVOID p, SIZE_T n, DWORD prot, DWORD* old) {
+    if (old) *old = PAGE_EXECUTE_READWRITE;
+    const uintptr_t a = reinterpret_cast<uintptr_t>(p) & ~uintptr_t(4095), e = (reinterpret_cast<uintptr_t>(p) + n + 4095) & ~uintptr_t(4095);
+    return bsp_vm_protect ? bsp_vm_protect(a, e, WinProt(prot)) : mprotect(reinterpret_cast<void*>(a), e - a, WinProt(prot)) == 0;
+}
 inline SIZE_T VirtualQuery(LPCVOID, MEMORY_BASIC_INFORMATION* m, SIZE_T) { *m = {}; return 0; }
 inline BOOL FlushInstructionCache(HANDLE, LPCVOID, SIZE_T) { return TRUE; }
 
@@ -173,11 +185,18 @@ inline DWORD GetEnvironmentVariableA(const char* name, char* out, DWORD n) { con
 #define INVALID_FILE_ATTRIBUTES 0xFFFFFFFFu
 #define FILE_ATTRIBUTE_NORMAL 0x80u
 inline DWORD GetFileAttributesA(const char* path) { std::string p = path; for (char& c : p) if (c == '\\') c = '/'; return access(p.c_str(), F_OK) == 0 ? FILE_ATTRIBUTE_NORMAL : INVALID_FILE_ATTRIBUTES; }
-inline DWORD GetFileAttributesW(const wchar_t* path) { std::string p; for (; *path; ++path) p += static_cast<char>(*path); return GetFileAttributesA(p.c_str()); }
+// wide text of the host is a path here (runtime/paths.cpp: UTF-8 as wide); its bytes on Linux are UTF-8 whatever the code page asked for
+inline void win_utf8(std::string& s, uint32_t c) {
+    if (c < 0x80) { s += static_cast<char>(c); return; }
+    const int more = c < 0x800 ? 1 : c < 0x10000 ? 2 : 3;
+    s += static_cast<char>((more == 1 ? 0xC0 : more == 2 ? 0xE0 : 0xF0) | c >> 6 * more);
+    for (int k = more; k-- > 0;) s += static_cast<char>(0x80 | (c >> 6 * k & 0x3F));
+}
+inline DWORD GetFileAttributesW(const wchar_t* path) { std::string p; for (; *path; ++path) win_utf8(p, static_cast<uint32_t>(*path)); return GetFileAttributesA(p.c_str()); }
 #define CP_ACP 0u
 #define CP_UTF8 65001u
-inline int WideCharToMultiByte(UINT, DWORD, const wchar_t* w, int n, char* out, int size, const char*, BOOL*) {   // the paths here are ASCII
-    std::string s; for (int i = 0; n < 0 ? w[i] != 0 : i < n; ++i) s += static_cast<char>(w[i]); if (n < 0) s += '\0';
+inline int WideCharToMultiByte(UINT, DWORD, const wchar_t* w, int n, char* out, int size, const char*, BOOL*) {
+    std::string s; for (int i = 0; n < 0 ? w[i] != 0 : i < n; ++i) win_utf8(s, static_cast<uint32_t>(w[i])); if (n < 0) s += '\0';
     if (!size) return static_cast<int>(s.size()); const int k = static_cast<int>(s.size()) < size ? static_cast<int>(s.size()) : size; std::memcpy(out, s.data(), k); return k;
 }
 namespace win_ini {

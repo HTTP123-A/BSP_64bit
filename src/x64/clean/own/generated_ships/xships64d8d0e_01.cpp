@@ -183,37 +183,12 @@ void HudShipView_BindUnitCamera(HudShipView* self, s32 arg1) {
     self->field_30 = 1;
 }
 
-// 650140
-HudSubmarineScreen* HudSubmarineScreen_Construct(HudSubmarineScreen* self) {
-    exe::FrontEndScreen_Construct(self);
-    self->table = kTable_HudSubmarineScreen;
-    return self;
-}
-
-// 650160
-s32 HudSubmarineScreen_GetScreenId() {
-    return 72;
-}
-
-// 650170
-s32 HudSubmarineScreen_Register(HudSubmarineScreen* self) {
-    exe::FrontEndScreen_Register(self);
-    const s32 result = callVirtual<s32>(self, 5 /* LoadLayout */);
-    self->field_1C = 0;
-    self->field_20 = 0.0f;
-    return result;
-}
-
 x32::Rep rows[] = {
     {EXE_ROW(fn::ships::HudShipStatusScreen_Exit), "auto_ships", "HudShipStatusScreen_Exit", GAME_MEMBER(HudShipStatusScreen_Exit)},
     {EXE_ROW(fn::ships::HudShipStatusScreen_CollectChildren), "auto_ships", "HudShipStatusScreen_CollectChildren", enter_64DA00},
     {EXE_ROW(fn::ships::BSP_HudShipView_BindUnitCamera), "auto_ships", "HudShipView_BindUnitCamera", GAME_MEMBER(HudShipView_BindUnitCamera)},
-    {EXE_ROW(fn::ships::BSP_HudSubmarineScreen_Construct), "auto_ships", "HudSubmarineScreen_Construct", GAME_MEMBER(HudSubmarineScreen_Construct)},
-    {EXE_ROW(fn::ships::HudSubmarineScreen_GetScreenId), "auto_ships", "HudSubmarineScreen_GetScreenId", GAME_STDCALL(HudSubmarineScreen_GetScreenId)},
-    {EXE_ROW(fn::ships::HudSubmarineScreen_Register), "auto_ships", "HudSubmarineScreen_Register", GAME_MEMBER(HudSubmarineScreen_Register)},
 };
 extern "C" const x32::Fn k3a_0064DA40 = GAME_MEMBER(HudShipView_BindUnitCamera); extern "C" void k3_0064DA40(x32::Cpu& c) { k3a_0064DA40(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00650140 = GAME_MEMBER(HudSubmarineScreen_Construct); extern "C" void k3_00650140(x32::Cpu& c) { k3a_00650140(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

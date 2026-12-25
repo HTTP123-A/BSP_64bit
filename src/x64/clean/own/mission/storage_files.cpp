@@ -2,6 +2,7 @@
 #include "storage.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "files.h"
+#include <vector>
 
 namespace mission {
 namespace {
@@ -35,6 +36,12 @@ void Storage::findFolder() {
     search.assign(folder);
     search.append(wildcard.view());
     pattern.assign(search);
+    giveBackValid();
+}
+void Storage::giveBackValid() {
+    std::vector<std::string> names;                                       // first the list, then the files: no file is made in a folder that is being listed
+    files::closeSearch(files::eachName(textOf(pattern), [&](const char* found) { if (found[0] != '.') names.push_back(found); }));
+    for (const std::string& name : names) giveBackValid(OwnedString(name));
 }
 bool Storage::isPlayer(const String& name) const { return files::exists(pathOf(name, kValid)) && profileIsSound(name); }
 bool Storage::hasStoredFile(const String& name, s32 kind) const { return callVirtual<bool>(this, kIsPlayerSlot, {&name}) && files::exists(pathOf(name, kFileNames[kind])); }   // BEB1EE: through the table, as the three below
@@ -114,6 +121,7 @@ void Storage::updateWriting() {
     writeFile();
     if (hasFailed) {
         dropBlock();
+        giveBackValid(writeName);                                         // the exe: the file is cut now, the player is gone from the list
         return fail(kSaveFailed);
     }
     if (request == kWriteAll && writeKind == kSettings) {

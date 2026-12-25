@@ -1,0 +1,190 @@
+{
+ "unit": "seafury_fb11",
+ "template": "planes/us/AD2.MMOD",
+ "out": "models/planes/raf/seafury_fb11.mmod",
+ "fus_w": 0.75,
+ "tail_z": -2.6,
+ "items": {
+  "Prop:Still": [
+   "prop:prop_1"
+  ],
+  "Prop:Spin": [
+   "spin:prop_1"
+  ],
+  "Prop:Dead": [
+   "prop:prop_1"
+  ],
+  "Fuselage": [
+   "body:fus",
+   "glass",
+   "crew"
+  ],
+  "Tail": [
+   "body:tail"
+  ],
+  "LeftWing": [
+   "body:wing_l"
+  ],
+  "RightWing": [
+   "body:wing_r"
+  ],
+  "Hook": [
+   "anim:tailhook"
+  ],
+  "RearGear": [
+   "anim:gear_tail",
+   "gearproc:tail"
+  ],
+  "LLGearDoor": [
+   "drop"
+  ],
+  "LRGearDoor": [
+   "drop"
+  ],
+  "LFGearDoor": [
+   "drop"
+  ],
+  "RLGearDoor": [
+   "drop"
+  ],
+  "RRGearDoor": [
+   "drop"
+  ],
+  "RFGearDoor": [
+   "drop"
+  ],
+  "LeftGear": [
+   "anim:gear_l",
+   "gearproc:main"
+  ],
+  "RightGear": [
+   "anim:gear_r",
+   "gearproc:main"
+  ],
+  "LeftFlap": [
+   "anim:Flap_L"
+  ],
+  "RightFlap": [
+   "anim:Flap_R"
+  ],
+  "LeftElevator": [
+   "ctrl:elevator:L"
+  ],
+  "RightElevator": [
+   "ctrl:elevator:R"
+  ],
+  "LeftAileron": [
+   "ctrl:aileron_l"
+  ],
+  "RightAileron": [
+   "ctrl:aileron_r"
+  ],
+  "Rudder": [
+   "ctrl:rudder"
+  ]
+ },
+ "pitch_deg": 12.0,
+ "gear_proc": {
+  "_note": "the GLB's gear nodes hold only the lower half of the legs, the rest (legs, side struts, doors) is in 'body': nodes back into 'body', all of it cut out; procedural gear retracting inward as on the real aircraft (the AD-2 template's goes aft)",
+  "merge": [
+   "gear_l",
+   "gear_r",
+   "gear_tail"
+  ],
+  "cut": [
+   {
+    "box": [
+     1.55,
+     -3.2,
+     2.2,
+     2.6,
+     -1.0,
+     3.6
+    ],
+    "below": -1.45,
+    "mirror": true
+   },
+   {
+    "box": [
+     0,
+     -2,
+     -4.2,
+     0.3,
+     -0.9,
+     -3.2
+    ],
+    "below": 0,
+    "mirror": true,
+    "node": "gear_tail"
+   }
+  ],
+  "main": {
+   "pivot": [
+    2.23,
+    -1.08,
+    2.6
+   ],
+   "axle": [
+    -2.708,
+    3.08
+   ],
+   "wheel": [
+    0.744,
+    0.2
+   ],
+   "leg": 0.055,
+   "fork": [
+    0.015,
+    0.012
+   ],
+   "plate": [
+    0.62,
+    0.16,
+    0.15,
+    -0.75
+   ],
+   "stow": {
+    "roll": 88.2,
+    "yaw": -4.4,
+    "twist": -0.0,
+    "shift": [
+     -0.0,
+     0.026,
+     -0.024
+    ]
+   }
+  },
+  "tail": {
+   "pivot": [
+    0,
+    -1.05,
+    -3.45
+   ],
+   "axle": [
+    -1.515,
+    -3.55
+   ],
+   "wheel": [
+    0.31,
+    0.1
+   ],
+   "leg": 0.03,
+   "fork": [
+    0.015,
+    0.01
+   ],
+   "stow": {
+    "roll": -90,
+    "shift": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "still": [
+  "LeftFlap",
+  "RightFlap"
+ ]
+}

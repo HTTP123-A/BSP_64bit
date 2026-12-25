@@ -13,28 +13,30 @@ inline int32_t __fastcall log(LuaState*, Edx) { return 0; }
 
 // A script may hold a unit that is gone by now: then these functions do nothing (the game read address 0 and ended).
 
+// a command of one kind of unit does nothing for another: the exe wrote behind the shorter object
 // ---- ships and their visibility
 // SetShipMaxSpeed(ship, metres per second)
 inline int32_t __fastcall setShipMaxSpeed(LuaState* L, Edx) {
     BindingCall call(L);
     Ship* const ship = call.unitAs<Ship>(0);
-    if (ship != nullptr) ship->maxSpeed = call.number(1);
+    if (ship != nullptr && isKind(ship, kShip)) ship->maxSpeed = call.number(1);   // memreview: a squadron ends before this place
     return call.results();
 }
+constexpr int32_t kSides = 3;                                                // Unit::detectedBy
 // SetForcedReconLevel(unit, level, side)
 inline int32_t __fastcall setForcedReconLevel(LuaState* L, Edx) {
     BindingCall call(L);
     Unit* const unit = call.unit(0);
-    const int32_t level = call.integer(1), side = call.integer(2);
-    if (unit != nullptr) forEachMember(unit, [&](Unit* member) { forceRecon(&member->detectedBy[side], level); });
+    const int32_t level = call.integer(1), side = call.place(2, kSides);
+    if (unit != nullptr && side >= 0) forEachMember(unit, [&](Unit* member) { forceRecon(&member->detectedBy[side], level); });
     return call.results();
 }
 // ClearForcedReconLevel(unit, side)
 inline int32_t __fastcall clearForcedReconLevel(LuaState* L, Edx) {
     BindingCall call(L);
     Unit* const unit = call.unit(0);
-    const int32_t side = call.integer(1);
-    if (unit != nullptr) forEachMember(unit, [&](Unit* member) { clearForcedRecon(&member->detectedBy[side]); });
+    const int32_t side = call.place(1, kSides);
+    if (unit != nullptr && side >= 0) forEachMember(unit, [&](Unit* member) { clearForcedRecon(&member->detectedBy[side]); });
     return call.results();
 }
 // AddUntouchableUnit(unit): nobody shoots at it
@@ -165,7 +167,7 @@ inline int32_t __fastcall getShipTorpedoes(LuaState* L, Edx) {
 inline int32_t __fastcall squadronSetTravelAlt(LuaState* L, Edx) {
     BindingCall call(L);
     Squadron* const squadron = call.unitAs<Squadron>(0);
-    if (squadron == nullptr) return call.results();
+    if (squadron == nullptr || !isKind(squadron, kSquadron)) return call.results();
     const float height = call.number(1);
     squadron->travelFlag = call.count() == 3 && call.boolean(2);
     squadron->travelValue380 = 0.5f;
@@ -178,7 +180,7 @@ inline int32_t __fastcall squadronSetTravelAlt(LuaState* L, Edx) {
 inline int32_t __fastcall squadronSetSpeed(LuaState* L, Edx) {
     BindingCall call(L);
     const Squadron* const squadron = call.unitAs<Squadron>(0);
-    if (squadron == nullptr) return call.results();
+    if (squadron == nullptr || !isKind(squadron, kSquadron)) return call.results();
     const float speed = call.number(1);
     for (int32_t i = 0; i < squadron->planeCount; ++i) setPlaneSpeed(squadron->planes[i], speed);
     return call.results();
@@ -194,7 +196,7 @@ inline int32_t __fastcall squadronRestoreTravelSpeed(LuaState* L, Edx) {
 inline int32_t __fastcall getSubmarineDepthLevel(LuaState* L, Edx) {
     BindingCall call(L);
     const Submarine* const submarine = call.unitAs<Submarine>(0);
-    if (submarine == nullptr) return call.results();
+    if (submarine == nullptr || !isKind(submarine, kSubmarine)) return call.results();
     int32_t level = submarine->depthLevel;
     if (submarine->blowingTanks != 0 || submarine->dead != 0 || isDiving(submarine)) {     // on its way: the level is where it wants to go
         const SubmarineBody* const body = submarine->body;

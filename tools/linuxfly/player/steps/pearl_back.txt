@@ -1,0 +1,42 @@
+# as pearl, and on the last page before the mission (difficulty) BACK to the unit selection, then ACCEPT again (514FB0 builds the list of units a second time)
+row main 0
+key Return
+screen main 2
+w 1
+row main 0
+key Return
+w 5
+mark campaign: the first mission
+key Return
+w 5
+mark briefing
+key Return
+w 3
+move -3000 -3000 1
+w 0.5
+move 152 422 60
+w 1
+pos 316 630
+w 0.3
+mark objectives, units, difficulty
+click left
+w 4
+click left
+w 4
+mark difficulty: back to the units
+key Escape
+w 4
+mark the units again: ACCEPT
+click left
+w 4
+key Return
+state 12 120
+w 2
+key Return
+state 13 60
+unit 120
+w 3
+mark in the mission
+hints on
+w 8
+meter

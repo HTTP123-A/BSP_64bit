@@ -71,39 +71,9 @@ bool ShipUnit_TriggerFailureByName(SubmarineUnit* self, String* string, Object_3
     return true;
 }
 
-// 82B170
-String* NativeStringPair_Construct(String* self, String* string, String* string2) {
-    self->length = 0;
-    self->characters.address = 0;
-    self->assign(*string);
-    auto* string3 = advance(self, 8);
-    string3->length = 0;
-    string3->characters.address = 0;
-    string3->assign(*string2);
-    return self;
-}
-
-// 82B270
-// to polish: 2 places without a name
-String* NativeStringPair_CopyConstruct(String* self, String* string) {
-    self->length = 0;
-    self->characters.address = 0;
-    self->assign(*string);
-    auto* string2 = advance(string, 8);
-    auto* string3 = advance(self, 8);
-    string3->length = 0;
-    string3->characters.address = 0;
-    string3->assign(*string2);
-    return self;
-}
-
 x32::Rep rows[] = {
     {EXE_ROW(fn::ship::startFailureAtOnce), "auto_script", "ShipUnit_TriggerFailureByName", GAME_MEMBER(ShipUnit_TriggerFailureByName)},
-    {EXE_ROW(fn::other::BSP_NativeStringPair_Construct), "auto_script", "NativeStringPair_Construct", GAME_MEMBER(NativeStringPair_Construct)},
-    {EXE_ROW(fn::other::BSP_NativeStringPair_CopyConstruct), "auto_script", "NativeStringPair_CopyConstruct", GAME_MEMBER(NativeStringPair_CopyConstruct)},
 };
-extern "C" const x32::Fn k3a_0082B170 = GAME_MEMBER(NativeStringPair_Construct); extern "C" void k3_0082B170(x32::Cpu& c) { k3a_0082B170(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0082B270 = GAME_MEMBER(NativeStringPair_CopyConstruct); extern "C" void k3_0082B270(x32::Cpu& c) { k3a_0082B270(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

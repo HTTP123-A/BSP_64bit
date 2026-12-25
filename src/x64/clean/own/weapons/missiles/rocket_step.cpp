@@ -4,6 +4,7 @@
 #include "../../auto/plain_support.h"
 #include "../../exe/addresses.h"
 #include "missile_flight.h"
+#include "missile_look_game.h"
 
 namespace game::xscene7f84e0 {
 namespace {
@@ -263,6 +264,7 @@ void Rocket_AirStep(Rocket* self, float x1) {
             }
         }
     }
+    weapons::missile::look::stepped(addressOf(self), x1);   // ours: booster -> cruise, a fire that is missing
     weapons::missile::afterAirStep(addressOf(self), x1);   // ours: a Missile shot asks for its guidance (run later on the fixed step thread)
 }
 

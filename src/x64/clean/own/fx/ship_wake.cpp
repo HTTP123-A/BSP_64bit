@@ -12,9 +12,11 @@
 // (foam parts, type 4, of the effects BowWave_* / SternWave_* near a listed ship) are kept invisible: 0x872790 runs as before and its ribbon gets
 // alpha 0 (0x872080 SetAlpha is forced to 0 too), so the "old wake under the new one" is gone; torpedo and periscope trails are not touched.
 #include "../shared/owners.h"
+#include "../shared/exe_fields.h"
 #include "ship_wake.h"
 #include "muzzle_blast.h"
 #include "../shared/game.h"
+#include "../weapons/clock.h"   // weapons::gameTime(): the one reader of the mission clock
 #include "../../../d3d9/ring.h"
 #include "../../../renderer/src/host_dx11/ship_wake_packet.h"
 #include "../../../renderer/src/host_dx11/sea_scene_packet.h"
@@ -71,14 +73,16 @@ void fire(float now, const void* shot, float mm, float x, float y, float z, floa
 namespace fx::ship_wake {
 namespace {
 using x32::u32;
-constexpr u32 kGameWorld = 0x19CC, kChains = 0x18, kShipChain = 6;
+constexpr u32 kGameWorld = offsetof(exe_fields::Game, world), kChains = offsetof(exe_fields::World, firstChain), kChainBytes = sizeof(exe_fields::Chain), kShipChain = 6;
+constexpr u32 kBodyOwner = offsetof(exe_fields::BodyControl, unit), kPhysicsBody = offsetof(exe_fields::BodyControl, body);
+constexpr u32 kLengthAt = offsetof(exe_fields::VehicleClass, length), kWidthAt = offsetof(exe_fields::VehicleClass, width), kMassAt = offsetof(exe_fields::VehicleClass, mass);
 
 template <class T> T at(u32 address) { T v; memcpy(&v, x32::gp<void>(address), sizeof v); return v; }
-bool plausible(u32 address) { return address >= 0x10000u && address < 0xFFFF0000u; }
+using exe_fields::plausible;
 
 bool readSwitch() {                                                       // clean\replace.ini: [ship_wake] enabled=N, read once, as replace.cpp reads its file
     int on = 0;
-    if (FILE* f = _fsopen("clean\\replace.ini", "r", 0x40)) {
+    if (FILE* f = _fsopen("clean\\replace.ini", "r", _SH_DENYNO)) {
         char l[200], name[64]; bool inside = false; int v;
         while (fgets(l, sizeof l, f)) {
             if (sscanf_s(l, " [%63[^]]]", name, 64u) == 1) { inside = !_stricmp(name, "ship_wake"); continue; }
@@ -113,8 +117,8 @@ bool shipOf(u32 unit, wake::Ship2& out) {
     const auto* hull = x32::gp<WakeUnit>(unit);
     if (hull->dead) return false;  // dead (sinking hulls keep their trail from the game)
     const u32 ctrl = hull->controller;
-    if (!plausible(ctrl) || at<u32>(ctrl + 0x1C) != unit) return false;
-    const u32 body = at<u32>(ctrl + 0x2C), cls = hull->shipClass;
+    if (!plausible(ctrl) || at<u32>(ctrl + kBodyOwner) != unit) return false;
+    const u32 body = at<u32>(ctrl + kPhysicsBody), cls = hull->shipClass;
     if (!plausible(body) || !plausible(cls)) return false;
     const u32 mot = at<u32>(body + 4);
     if (!plausible(mot)) return false;
@@ -123,14 +127,14 @@ bool shipOf(u32 unit, wake::Ship2& out) {
     const float* r2 = m + 6; const float* pos = m + 9;
     if (pos[1] < kSubmerged) return false;                                // submarine under water
     const float speed = v[0] * r2[0] + v[1] * r2[1] + v[2] * r2[2];
-    const float length = at<float>(cls + 0xA0), beam = at<float>(cls + 0xA4);
+    const float length = at<float>(cls + kLengthAt), beam = at<float>(cls + kWidthAt);
     if (!std::isfinite(speed) || !(length >= kMinLength) || !(beam > 0.5f)) return false;   // also drops NaN
     if (!std::isfinite(pos[0]) || !std::isfinite(pos[2]) || !std::isfinite(r2[0]) || !std::isfinite(r2[2])) return false;
     out = {};
     out.x = pos[0]; out.z = pos[2]; out.fwdX = r2[0]; out.fwdZ = r2[2];
     const bool landed = hull->kind == 12 && hull->rampIsDown && hull->standsStill;
     out.speed = landed ? 0.f : speed; out.yawRate = 0.0f; out.length = length; out.beam = beam;
-    const float mass = at<float>(cls + 0xB0);
+    const float mass = at<float>(cls + kMassAt);
     out.mass = std::isfinite(mass) && mass > 0.0f ? mass : 0.0f;
     return true;
 }
@@ -163,7 +167,7 @@ std::atomic<u32> g_hidden{0}, g_names{0};
 // J3 (22/12): the mission's scene file for the renderer's sea colours (sea_scene_packet.h, ocean_v5/sea_presets.tsv): game [E188A8], mission
 // [game + 5FCh], its file name, a String {length, text} at mission + 90Ch (generated_scene/h4dfb70_types.h: Game::mission, Mission::fileName;
 // Game_LoadMissionScene reads the scene from it). Sent when it changes and every 600 pictures (a renderer started again gets it too).
-constexpr u32 kGameMission = 0x5FC, kMissionFile = 0x90C;
+constexpr u32 kGameMission = offsetof(exe_fields::Game, mission), kMissionFile = offsetof(exe_fields::Mission, sceneFile);
 void sendScene(u32 frame) {
     if (!(*x32::ring::host_caps() & seasc::kHostCapSeaScene)) return;     // a renderer without region colours: nothing to send
     static char last[sizeof(seasc::Scene::path)] = {}; static u32 lastFrame = 0;
@@ -197,14 +201,14 @@ void send() {
     if (!plausible(game)) return;
     const u32 world = at<u32>(game + kGameWorld);
     if (!plausible(world)) return;
-    const u32 chain = world + kChains + 0xC * kShipChain;
+    const u32 chain = world + kChains + kChainBytes * kShipChain;
     std::vector<wake::Ship2> list;
     list.reserve(wake::kMaxShips);
     u32 guard = 0;
     static std::unordered_map<u32, Runout> history;
     static std::vector<Near> nearby;
     nearby.clear();
-    const float now = at<float>(::game::exe::var::gameTime);
+    const float now = ::weapons::gameTime();
     for (u32 node = at<u32>(chain + 4); plausible(node) && guard < 4096; node = at<u32>(node + 4), ++guard) {   // last -> previous
         const u32 unit = at<u32>(node + 8);
         wake::Ship2 ship;
@@ -254,9 +258,11 @@ void wrapped(x32::Cpu& c) {
 // FoamInstance (BSP_Source src/game/effects/effect/cpp/game_types.h): owner PointEffect +10h, trail +34h; PointEffect: position +3Ch, template +84h;
 // EffectTemplate: name {length +1Ch, text +20h} = the Name of effects.lua.
 x32::Fn g_foamNext = nullptr, g_alphaNext = nullptr;
+constexpr u32 kTemplateName = offsetof(exe_fields::EffectTemplate, name), kPartEffect = offsetof(exe_fields::FoamPart, effect), kPartTrail = offsetof(exe_fields::FoamPart, trail);
+constexpr u32 kEffectTemplate = offsetof(exe_fields::PointEffect, templateRow), kEffectX = offsetof(exe_fields::PointEffect, place.x), kEffectZ = offsetof(exe_fields::PointEffect, place.z);
 bool shipTrailName(u32 tmpl) {
     if (!plausible(tmpl)) return false;
-    const u32 len = at<u32>(tmpl + 0x1C), text = at<u32>(tmpl + 0x20);
+    const u32 len = at<u32>(tmpl + kTemplateName), text = at<u32>(tmpl + kTemplateName + 4);
     if (!plausible(text) || len < 7 || len > 64) return false;
     char name[65]; memcpy(name, x32::gp<void>(text), len); name[len] = 0;
     const bool ours = !_strnicmp(name, "BowWave", 7) || !_strnicmp(name, "SternWave", 9) ||
@@ -267,9 +273,9 @@ bool shipTrailName(u32 tmpl) {
 }
 bool hideThis(u32 part) {
     if (!plausible(part)) return false;
-    const u32 owner = at<u32>(part + 0x10);
-    if (!plausible(owner) || !shipTrailName(at<u32>(owner + 0x84))) return false;
-    const float px = at<float>(owner + 0x3C), pz = at<float>(owner + 0x44);
+    const u32 owner = at<u32>(part + kPartEffect);
+    if (!plausible(owner) || !shipTrailName(at<u32>(owner + kEffectTemplate))) return false;
+    const float px = at<float>(owner + kEffectX), pz = at<float>(owner + kEffectZ);
     Snapshot& sn = snapshot();
     const std::lock_guard<std::mutex> guard(sn.lock);
     if (x32::ring::frame() - sn.frame > 120) return false;                // no recent list: the renderer does not draw the wake, keep the game's trail
@@ -280,7 +286,7 @@ void foamWrapped(x32::Cpu& c) {                                           // fas
     const u32 part = c.ecx;
     g_foamNext(c);
     if (!hideThis(part)) return;
-    const u32 trail = at<u32>(part + 0x34);
+    const u32 trail = at<u32>(part + kPartTrail);
     if (plausible(trail)) { game::call(::game::exe::fn::fx::trailSetAlpha, trail, {0.0f}); g_hidden.fetch_add(1, std::memory_order_relaxed); }
 }
 void alphaWrapped(x32::Cpu& c) {                                          // fastcall (part, edx, float alpha): ret 4

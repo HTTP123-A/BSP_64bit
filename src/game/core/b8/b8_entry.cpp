@@ -147,7 +147,7 @@ B8_FN(f4C70C0);
 u32 __cdecl f4C70C0(u32, u32, u32, u32, u32 fmt, u32 firstArg) {   // Diagnostic_FormatLargeBuffer(4 words, fmt, ...): the text is built and dropped
     B8_IN(f4C70C0);
     char text[0xFFC], line[0xFFC];
-    Cdecl<void>(::game::exe::fn::other::fn_BF7289, A(text), 0xFFCu, fmt, A(&firstArg));
+    Cdecl<void>(::game::exe::fn::crt::printInto, A(text), 0xFFCu, fmt, A(&firstArg));
     Cdecl<void>(::game::exe::fn::shared::FormatString4092, A(line), ::game::exe::var::rdata::rdata_CE3A30, A(text));
     return Cdecl(::game::exe::fn::ships::BSP_DiagnosticSink_GetOrCreate);
 }
@@ -297,7 +297,7 @@ u32 FinishTrigger(LuaFrame& f, u32 trigger) {    // arguments 1 / 2 = callback n
     This<void>(::game::exe::fn::luaTrigger::setCallbackName, trigger, A(&table), A(&func));
     u32 obj;
     { LuaArg a(A(&f), 0); obj = This(::game::exe::fn::script::BSP_ObjectHandle_FromLuaTable, A(&a)); }
-    Fast<void>(::game::exe::fn::visitor::forward04, Virt(obj, 0x60), trigger);
+    if (obj) Fast<void>(::game::exe::fn::visitor::forward04, Virt(obj, 0x60), trigger);   // memreview: a unit that has died: the exe read address 0 (as addProximityTrigger in own/script/devices.cpp)
     return This(::game::exe::fn::script::BSP_LuaObject_ResultCount, A(&f));
 }
 B8_FN(f8C9460);

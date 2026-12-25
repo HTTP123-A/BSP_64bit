@@ -1,0 +1,12 @@
+# a flight started by the test (mission=): QUIT MISSION > YES; back in the menu the test ends the game after the last mission of its list, two seconds later
+hints off
+w 1
+key Escape
+w 2
+row pause 5 60
+key Return
+prompt yes
+state 5 90
+mark the mission is left
+mark QUIT
+quit 120

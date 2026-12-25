@@ -97,8 +97,22 @@ bool readAt(int fd, void* buf, uint32_t n, uint64_t off, uint32_t* got, uint32_t
 bool writeAll(int fd, const void* buf, uint32_t n, uint32_t* put, uint32_t* err);
 bool writeAt(int fd, const void* buf, uint32_t n, uint64_t off, uint32_t* put, uint32_t* err);
 bool seek(int fd, int64_t dist, uint32_t method, uint64_t* pos, uint32_t* err);        // method 0/1/2 = FILE_BEGIN/CURRENT/END
+// A file of the game folder that is only read. The game reads its models number by number (4 bytes a ReadFile), and a system call for each was half the time of a class
+// load (24.12); small reads are now answered from a piece read ahead. It has its own file position, the one of fd is not used.
+// Only for files nobody writes while they are open. Any thread may call: one lock for the whole call, as the kernel does for the position of one handle.
+class ReadAhead {
+public:
+    explicit ReadAhead(int fd) : fd_(fd) {}
+    bool read(void* buf, uint32_t n, uint32_t* got, uint32_t* err);                    // as readAll
+    bool seek(int64_t dist, uint32_t method, uint64_t* pos, uint32_t* err);            // as seek
+private:
+    static constexpr uint32_t kFirst = 4096, kMost = 65536;                            // bytes of a piece: the first one is small (many files are asked for a few numbers only)
+    std::mutex lock_; const int fd_; uint64_t pos_ = 0, from_ = 0; uint32_t have_ = 0; std::vector<char> piece_;   // piece_ holds have_ bytes of the file from from_ on
+};
 bool setEnd(int fd, uint32_t* err);                      // SetEndOfFile at the current position
 bool flush(int fd, uint32_t* err);
+bool isWriteError(int err);                             // errno: the disk could not take the bytes; false for all that only says "not offered here"
+bool flushSave(int fd, uint32_t* err);                  // as flush, but a file system without fsync (network, FUSE) is no failure: false = the bytes are not on the disk
 bool setTimes(int fd, const uint64_t* access, const uint64_t* write, uint32_t* err);  // null = keep; the creation time cannot be set on Linux
 bool removeFile(const std::string& host, uint32_t* err);
 bool removeDir(const std::string& host, uint32_t* err);

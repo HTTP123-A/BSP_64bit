@@ -50,48 +50,6 @@ void function_420330() {
     return;
 }
 
-// BF4F50
-s32 PhysicalStream_Write(PhysicalStream* self, s32 arg1, s32 arg2, s32* to) {
-    Object_2& local = argumentObject<Object_2>(2);
-    call(imported(kImport_WriteFile), 0, {self->physical, arg1, local.field_0, &local, 0});
-    const s32 value_0 = local.field_0;
-    const u32 adoptedSubstreams = self->adoptedSubstreams;
-    const u32 value = s32(adoptedSubstreams) + value_0;
-    self->adoptedSubstreams = value;
-    auto* child_4 = local.field_4.get();
-    self->actualFileTypeIds0109db58 = self->actualFileTypeIds0109db58 + (value < adoptedSubstreams);
-    if (child_4) *child_4 = value_0;
-    return value_0;
-}
-
-// BF4F90
-u64 PhysicalStream_GetSize(PhysicalStream* self) {
-    return self->field_18;
-}
-
-// BF5020
-bool PhysicalStream_IsValid(PhysicalStream* self) {
-    return self->physical != -1;
-}
-
-// BF50D0
-PhysicalStream* PhysicalStream_Construct(PhysicalStream* self) {
-    self->vtable = kTable_LogicalTextureBase;
-    self->references = 1;
-    self->vtable = kTable_PhysicalStream;
-    self->physical = -1;
-    self->adoptedSubstreams = 0u;
-    self->actualFileTypeIds0109db58 = 0;
-    part<s32>(self->field_18, 0) = 0;
-    part<s32>(self->field_18, 4) = 0;
-    return self;
-}
-
-// BF5590
-void PhysicalStream_OpenThunk(PhysicalStream* self, s32 arg1, s32 arg2) {
-    exe::PhysicalStream_Open(self, arg1, arg2);
-}
-
 // C37F60
 void function_C37F60(Object_3* self, Vec3* to, Vec3* to2) {
     auto* child_4 = self->field_4.get();
@@ -141,11 +99,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::script::fn_420250), "auto_scene", "function_420250", GAME_STDCALL(function_420250)},
     {EXE_ROW(fn::scene::function_4202C0), "auto_scene", "function_4202C0", GAME_STDCALL(function_4202C0)},
     {EXE_ROW(fn::script::fn_420330), "auto_scene", "function_420330", GAME_STDCALL(function_420330)},
-    {EXE_ROW(fn::scene::PhysicalStream_Write), "auto_scene", "PhysicalStream_Write", GAME_MEMBER(PhysicalStream_Write)},
-    {EXE_ROW(fn::scene::PhysicalStream_GetSize), "auto_scene", "PhysicalStream_GetSize", GAME_MEMBER(PhysicalStream_GetSize)},
-    {EXE_ROW(fn::scene::PhysicalStream_IsValid), "auto_scene", "PhysicalStream_IsValid", GAME_MEMBER(PhysicalStream_IsValid)},
-    {EXE_ROW(fn::scene::PhysicalStream_Construct), "auto_scene", "PhysicalStream_Construct", GAME_MEMBER(PhysicalStream_Construct)},
-    {EXE_ROW(fn::scene::PhysicalStream_OpenThunk), "auto_scene", "PhysicalStream_OpenThunk", GAME_MEMBER(PhysicalStream_OpenThunk)},
     {EXE_ROW(fn::scene::function_C37F60), "auto_scene", "function_C37F60", GAME_MEMBER(function_C37F60)},
     {EXE_ROW(fn::scene::EntityRegistry_InitializePendingInitOwner), "auto_scene", "EntityRegistry_InitializePendingInitOwner", GAME_STDCALL(EntityRegistry_InitializePendingInitOwner)},
     {EXE_ROW(fn::scene::EntityRegistry_InitializeIdPair), "auto_scene", "EntityRegistry_InitializeIdPair", GAME_STDCALL(EntityRegistry_InitializeIdPair)},

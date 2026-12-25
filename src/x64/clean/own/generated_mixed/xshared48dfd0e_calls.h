@@ -18,7 +18,7 @@ inline s32 function_488B80(Word self, Word a1) { return callVia<s32>(k3_00488B80
 inline s32 ListNode_Destruct(Word self) { return callVia<s32>(k3_00489DD0, game::exe::fn::other::BSP_ListNode_Destruct, self); }
 inline s32 LandingTroop_KillAllMemberEntities(Word self) { return callVia<s32>(k3_0048C090, game::exe::fn::planes::BSP_LandingTroop_KillAllMemberEntities, self); }
 inline s32 function_48D100(Word self, Word a1) { return callVia<s32>(k3_0048D100, game::exe::fn::scene::fn_48D100, self, {a1}); }
-inline Object_7* EnumTable_FindNode(Word self, Word a1, Word a2) { return callVia<Object_7*>(k3_0048D4E0, game::exe::fn::other::BSP_EnumTable_FindNode, self, {a1, a2}); }
+inline Object_7* EnumTable_FindNode(Word self, Word a1, Word a2) { return callVia<Object_7*>(k3_0048D4E0, game::exe::fn::namedTable::findNode, self, {a1, a2}); }
 inline s32 TrafficPathSet_Destruct(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::other::BSP_TrafficPathSet_Destruct, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline s32 STL_CheckedBitVector_End(Word self, Word a1) { return callVia<s32>(k3_0048F290, game::exe::fn::other::STL_CheckedBitVector_End_0048F290, self, {a1}); }
 inline Object_11* STL_CheckedBitIterator_CopyAdvance(Word self, Word a1, Word a2) { return callVia<Object_11*>(k3_0048F2E0, game::exe::fn::other::STL_CheckedBitIterator_CopyAdvance_0048F2E0, self, {a1, a2}); }

@@ -21,7 +21,7 @@ void enter_4B7F70(Cpu& c) {
     word8 = ecx;
     wordC = 0x200u;
     word10 = edx;
-    enter(c, entry - 0x10, game::exe::fn::other::fn_BF7289, game::exe::fn::other::BSP_FormatString512 + 0x19);
+    enter(c, entry - 0x10, game::exe::fn::crt::printInto, game::exe::fn::text::formatText + 0x19);
     c.esp = entry + 4; return;
 }
 
@@ -40,12 +40,12 @@ void enter_4B8490(Cpu& c) {
     word8 = ecx;
     wordC = 0x100u;
     word10 = edx;
-    enter(c, entry - 0x10, game::exe::fn::other::fn_BF7289, game::exe::fn::other::BSP_FormatString256 + 0x19);
+    enter(c, entry - 0x10, game::exe::fn::crt::printInto, game::exe::fn::other::BSP_FormatString256 + 0x19);
     c.esp = entry + 4; return;
 }
 
 x32::Rep rows[] = {
-    {s32(game::exe::fn::other::BSP_FormatString512), "auto_mixed", "FormatString512", enter_4B7F70},
+    {s32(game::exe::fn::text::formatText), "auto_mixed", "FormatString512", enter_4B7F70},
     {s32(game::exe::fn::other::BSP_FormatString256), "auto_mixed", "FormatString256", enter_4B8490},
 };
 const bool installed = install(rows);

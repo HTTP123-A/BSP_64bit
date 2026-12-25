@@ -6,7 +6,7 @@
 
 namespace game::xscript885da0e {
 constexpr u32 kText_Scripts_missions = game::exe::var::text::Scripts_missions;   // "Scripts/missions/"
-constexpr u32 kText_d = game::exe::var::rdata::rdata_CE3A34;   // "%d"
+constexpr u32 kText_d = game::exe::var::text::formatOfInteger;   // "%d"
 constexpr u32 kText_lua = game::exe::var::text::lua;   // ".lua"
 constexpr u32 kText_thisTable = game::exe::var::text::thisTable;   // "thisTable"
 namespace exe {

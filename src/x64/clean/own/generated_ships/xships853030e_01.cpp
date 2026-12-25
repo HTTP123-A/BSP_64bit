@@ -138,7 +138,7 @@ void SubmarineUnit_SEntityInit(SubmarineUnit* self) {
             auto* find2 = exe::ScenePropertyBag_Find(child_C0->scenePropertyBag_8, kText_Dive);
             u32 value4{};
             if (find2 && find2->field_4 == 0) {
-                const s32 value_C = find2->field_C;
+                const s32 value_C = std::clamp(s32(find2->field_C), 0, 3);   // memreview: four depths; the scene may say any number
                 self->field_1268 = value_C;
                 const float x = at<float>(&self->field_1200, value_C * 4);
                 self->field_A4 = self->field_A4;
@@ -158,7 +158,7 @@ void SubmarineUnit_SEntityInit(SubmarineUnit* self) {
             }
             find = exe::ScenePropertyBag_Find(self->field_C0->scenePropertyBag_8, kText_TargetDive);
             if (find && find->field_4 == 0) {
-                self->field_1268 = find->field_C;
+                self->field_1268 = std::clamp(s32(find->field_C), 0, 3);   // memreview: as above
                 break;
             }
             if (value4 >> 24 != 0u) break;

@@ -25,6 +25,8 @@ inline Settings readSettings() {
     s.ciws = i("ciws", 1) != 0;
     s.ciwsSwitch = f("ciws_switch", s.ciwsSwitch);
     s.ciwsMissileSpeed = f("ciws_missile_speed", s.ciwsMissileSpeed);
+    s.ciwsReload = f("ciws_reload", s.ciwsReload);
+    s.ciwsLog = f("ciws_log", s.ciwsLog);
     s.merge = i("merge", 1);
     if (s.merge < 1) s.merge = 1;
     if (s.merge > 4) s.merge = 4;

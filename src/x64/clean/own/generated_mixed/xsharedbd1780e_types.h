@@ -5,17 +5,11 @@
 
 namespace game::xsharedbd1780e {
 #pragma pack(push, 1)
-struct GameAllocator;
 struct Event;
 struct RandomState;
 struct Object_4;
-struct RandomThreads;
 struct Object_6;
 
-struct GameAllocator {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(GameAllocator) == 0x4);
 struct Event {
     s32 actualBindings;
     s32 actualCache;
@@ -34,10 +28,6 @@ struct Object_4 {
     s32 field_18;
 };
 static_assert(sizeof(Object_4) == 0x1C);
-struct RandomThreads {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(RandomThreads) == 0x4);
 struct Object_6 {
     s32 field_0;
 };

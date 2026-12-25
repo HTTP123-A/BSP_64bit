@@ -2,6 +2,7 @@
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9ab500e_calls.h"
 #include "../auto/plain_support.h"
+#include "own/script/dead_unit.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai9ab500e {
@@ -19,9 +20,8 @@ s32 BotTask_MakeDogfight(BotTask* self, Object_2* object) {
         if (callVirtual<bool>(object, 23, {15})) return exe::BotTaskDogfight_CreateForSquadron(self, object);
         if (callVirtual<bool>(object, 23, {24})) return exe::BotTaskDogfight_Create(self, object);
     }
-    auto* allocate2 = as<BotTaskDogfight>(allocate(1880u));
-    if (!allocate2) return 0;
-    return exe::BotTaskDogfight_Construct(allocate2, self, 0);
+    ::script::gone(nullptr, "dogfight", "the target is no plane and no squadron");   // memreview: the task reads its target at once (9A6C10)
+    return 0;
 }
 
 // 9AB630
